@@ -13,9 +13,11 @@ failure. The experiment is a rejection gate, not a submission decision.
 
 - Raw per-arm JSON is authoritative and must be written atomically before any
   optional W&B export.
-- Every target-dependent operation occurs after `objective.start_logging()`.
-- JIT preparation before the clock may use only synthetic, problem-independent
-  arrays and shapes.
+- Dfbench's deterministic `warmup_value_and_grad()` runs before the clock as
+  required by its API and permitted by the official JIT-warmup rule. It cannot
+  select or adapt a candidate.
+- Random-base generation, initialization, evaluation, selection, and all other
+  target-dependent adaptation occur after `objective.start_logging()`.
 - Never rerun a successful arm or change this protocol after the first paid arm.
 - Never touch latenttrace, upload to Codabench, or alter submission 42.
 - Preserve a hard RunPod balance floor of `$4.00` before every paid promotion.
