@@ -44,12 +44,14 @@ Run clipped Adam for the entire 300-second clock.
 
 1. Run the identical clipped-Adam path through 85% of the scored clock.
 2. Retain the best finite-feasible Adam incumbent and its parameters.
-3. Initialize Optax L-BFGS at that incumbent.
-4. Spend the final 15% of the clock on L-BFGS local refinement.
+3. Initialize Optax's memory-10 L-BFGS inverse-Hessian direction at that
+   incumbent, followed by global-norm clipping at 1.0 and a fixed 0.2 step.
+4. Spend the final 15% of the clock on this fixed-step local refinement; do not
+   use the zoom line search whose compilation exceeds the short tail.
 5. Keep every earlier feasible evaluation in the same Objective history, so an
    infeasible L-BFGS tail cannot erase the retained incumbent.
-6. Account for line-search work consistently with the packaged reference path
-   and log each main L-BFGS iterate through the public Objective interface.
+6. Log each main L-BFGS-direction iterate through the public Objective
+   interface.
 
 ## Frozen EXP-040 gate
 
