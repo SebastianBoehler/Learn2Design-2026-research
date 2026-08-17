@@ -120,6 +120,16 @@ def build_report(root: Path) -> dict[str, object]:
         selected_validation = next(
             row for row in selection["checkpoints"] if row["fraction"] == selected[0]
         )
+    sealed_transfer = None
+    if selected_validation is not None:
+        sealed_transfer = next(
+            (
+                row
+                for row in selected_validation["decisions"]
+                if row["experiment"].startswith("EXP-047")
+            ),
+            None,
+        )
     winner_count = selected_validation["final_winners"] if selected_validation else 0
     return {
         "schema_version": 1,
@@ -129,6 +139,10 @@ def build_report(root: Path) -> dict[str, object]:
         ),
         "selected_checkpoint": selected_checkpoint,
         "selected_validation": selected_validation,
+        "sealed_transfer": sealed_transfer,
+        "estimated_saved_usd_if_rejected": (
+            round(5.3 * (1.0 - selected[0]), 6) if selected is not None else None
+        ),
         "zero_false_rejection_upper_95": zero_failure_upper_95(winner_count),
         "campaign_count": len(campaigns),
         "pair_count": sum(len(campaign.pairs) for campaign in campaigns),
@@ -147,6 +161,8 @@ def build_report(root: Path) -> dict[str, object]:
 
 def render_markdown(report: dict[str, object]) -> str:
     selected = report["selected_checkpoint"]
+    upper = report["zero_false_rejection_upper_95"]
+    upper_text = f"{upper:.1%}" if upper is not None else "unavailable"
     if selected is None:
         conclusion = "negative: no checkpoint qualifies; retain full gates."
     else:
@@ -169,6 +185,13 @@ def render_markdown(report: dict[str, object]) -> str:
         "",
         f"Campaigns: {report['campaign_count']}; paired topologies: {report['pair_count']}; "
         f"explicit exclusions: {len(report['exclusions'])}.",
+        "",
+        (
+            f"Sealed EXP-047 decision: {report['sealed_transfer']['decision']}; "
+            f"zero-failure 95% upper bound: {upper_text}."
+            if report["sealed_transfer"] is not None
+            else "No sealed EXP-047 decision was available."
+        ),
         "",
         "The replay uses experiment-grouped optimistic catch-up bounds. Missing or invalid prefixes "
         "continue automatically. Budgets and optimizer scopes are heterogeneous, and zero observed "

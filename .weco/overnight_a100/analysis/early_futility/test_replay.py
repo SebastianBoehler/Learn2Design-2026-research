@@ -114,6 +114,7 @@ def test_report_carries_decisions_hashes_exclusions_and_costs(tmp_path):
     assert report["cost_table"][0]["screen_usd"] == 1.325
     assert report["selected_validation"]["final_winners"] == 2
     assert report["zero_false_rejection_upper_95"] > 0.7
+    assert report["sealed_transfer"]["decision"] == "continue"
 
 
 def test_markdown_states_short_run_is_rejection_only(tmp_path):
@@ -122,3 +123,4 @@ def test_markdown_states_short_run_is_rejection_only(tmp_path):
     assert "qualified" in markdown
     assert "rejection-only" in markdown
     assert "never promotion evidence" in markdown
+    assert "Sealed EXP-047 decision: continue" in markdown
