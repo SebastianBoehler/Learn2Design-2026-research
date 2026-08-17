@@ -114,7 +114,13 @@ def build_report(root: Path) -> dict[str, object]:
     selected_checkpoint = (
         {"mode": selected[1], "fraction": selected[0]} if selected is not None else None
     )
-    winner_count = sum(campaign.passed for campaign in campaigns)
+    selected_validation = None
+    if selected is not None:
+        selection = fine if selected[1] == "fine" else coarse
+        selected_validation = next(
+            row for row in selection["checkpoints"] if row["fraction"] == selected[0]
+        )
+    winner_count = selected_validation["final_winners"] if selected_validation else 0
     return {
         "schema_version": 1,
         "outcome": "qualified" if selected is not None else "negative",
@@ -122,6 +128,7 @@ def build_report(root: Path) -> dict[str, object]:
             "use-rejection-only-screen" if selected is not None else "retain-full-gates"
         ),
         "selected_checkpoint": selected_checkpoint,
+        "selected_validation": selected_validation,
         "zero_false_rejection_upper_95": zero_failure_upper_95(winner_count),
         "campaign_count": len(campaigns),
         "pair_count": sum(len(campaign.pairs) for campaign in campaigns),
@@ -143,9 +150,15 @@ def render_markdown(report: dict[str, object]) -> str:
     if selected is None:
         conclusion = "negative: no checkpoint qualifies; retain full gates."
     else:
+        validation = report["selected_validation"]
+        saved = 5.3 * (1.0 - selected["fraction"])
         conclusion = (
             f"qualified: {selected['mode']} checkpoint at {selected['fraction']:.0%}; "
-            "use only as a rejection-only screen."
+            f"rejected {validation['rejected_final_losers']} of "
+            f"{validation['final_losers']} historical losers, continued "
+            f"{validation['continued_final_winners']} of {validation['final_winners']} winners, "
+            f"and would save about ${saved:.3f} per rejected ten-pair 600-second gate. "
+            "Use only as a rejection-only screen."
         )
     lines = [
         "# Early Futility Replay",

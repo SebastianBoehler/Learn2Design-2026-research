@@ -147,6 +147,8 @@ def select_checkpoint(
         rejected_losers = sum(
             row.decision == "reject" and not row.final_passed for row in decisions
         )
+        final_winners = sum(row.final_passed for row in decisions)
+        final_losers = len(decisions) - final_winners
         qualified = false_rejections == 0 and sealed_false == 0 and rejected_losers > 0
         checkpoint_rows.append(
             {
@@ -154,7 +156,11 @@ def select_checkpoint(
                 "qualified": qualified,
                 "false_rejections": false_rejections,
                 "sealed_false_rejections": sealed_false,
+                "final_winners": final_winners,
+                "continued_final_winners": final_winners - false_rejections,
+                "final_losers": final_losers,
                 "rejected_final_losers": rejected_losers,
+                "continued_final_losers": final_losers - rejected_losers,
                 "decisions": tuple(decisions),
             }
         )
@@ -164,6 +170,7 @@ def select_checkpoint(
     return {
         "selected_checkpoint": selected,
         "rejected_final_losers": selected_row["rejected_final_losers"] if selected_row else 0,
+        "campaign_count": len(campaigns),
         "checkpoints": tuple(checkpoint_rows),
     }
 

@@ -182,3 +182,22 @@ def test_base_hash_mismatch_excludes_complete_gate(tmp_path):
 
     assert campaigns == []
     assert exclusions[0].reason == "pair-identity-mismatch"
+
+
+def test_early_stop_gate_is_an_explicit_incomplete_exclusion(tmp_path):
+    results = tmp_path / "exp039_pool_commit" / "results"
+    results.mkdir(parents=True)
+    (results / "gate_report_early_stop.json").write_text(
+        json.dumps(
+            {
+                "experiment": "EXP-039-pool-commit",
+                "losses": {"control": {"1": 2.0}, "candidate": {"1": 3.0}},
+                "gate": {"passed": False},
+            }
+        )
+    )
+
+    campaigns, exclusions = discover_campaigns(tmp_path)
+
+    assert campaigns == []
+    assert exclusions[0].reason == "incomplete-gate"

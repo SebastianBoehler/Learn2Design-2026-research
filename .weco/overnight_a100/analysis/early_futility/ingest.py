@@ -238,6 +238,16 @@ def discover_campaigns(
     campaigns: list[Campaign] = []
     exclusions: list[Exclusion] = []
     for gate_path in sorted(root.rglob("gate_report*.json")):
+        if "early_stop" in gate_path.name:
+            try:
+                report = json.loads(gate_path.read_text(encoding="utf-8"))
+                experiment = _experiment_id(gate_path, report)
+            except (OSError, json.JSONDecodeError, ValueError):
+                experiment = None
+            exclusions.append(
+                Exclusion(gate_path, experiment, "incomplete-gate", "early-stop gate is not complete")
+            )
+            continue
         if "local_recomputed" in gate_path.name or any(
             token in gate_path.parts for token in EXCLUDED_TOKENS
         ):
