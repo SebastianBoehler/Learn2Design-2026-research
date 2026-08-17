@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import re
 from dataclasses import dataclass
 from statistics import fmean
 
@@ -66,7 +67,18 @@ def replay_holdout(
     fine: bool = False,
 ) -> ReplayDecision:
     """Calibrate on other nonsealed experiments and replay one whole campaign."""
-    if not holdout.pairs or len(holdout.pairs) < holdout.rule.required_wins:
+    expected_pairs = None
+    if holdout.experiment.startswith("EXP-047"):
+        expected_pairs = 10
+    elif holdout.experiment.startswith("EXP-049"):
+        expected_pairs = 5
+    elif re.match(r"EXP-\d{3}", holdout.experiment):
+        expected_pairs = 3
+    if (
+        not holdout.pairs
+        or len(holdout.pairs) < holdout.rule.required_wins
+        or (expected_pairs is not None and len(holdout.pairs) != expected_pairs)
+    ):
         return _continue(holdout, fraction)
     holdout_seeds = {pair.seed for pair in holdout.pairs}
     residuals: list[float] = []

@@ -85,7 +85,12 @@ def test_normalized_residual_uses_prefix_control_scale():
 
 def test_sealed_campaign_never_enters_calibration_pool():
     training = _campaign("EXP-TRAIN", [(1, 0.0, -1.0)], passed=True)
-    sealed = _campaign("EXP-047", [(2, 1.0, 1.0)], passed=False, sealed=True)
+    sealed = _campaign(
+        "EXP-047",
+        [(seed, 1.0, 1.0) for seed in range(2, 12)],
+        passed=False,
+        sealed=True,
+    )
 
     decision = replay_holdout([training, sealed], sealed, 0.25)
 
