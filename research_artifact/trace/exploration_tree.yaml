@@ -1,0 +1,104 @@
+schema_version: 1
+snapshot_cutoff: EXP-048
+tree:
+  - id: N001
+    type: question
+    title: Improve feasible minimum loss under a four-hour hidden-topology clock
+    provenance: user
+    children:
+      - id: N010
+        type: decision
+        title: Preserve Adam 0.2 as the paired control
+        provenance: user-revised
+        choice: Use clipped Adam 0.2 until a fresh paired gate promotes a change.
+        alternatives:
+          - broad unpaired optimizer search
+          - promote the best selected-seed minimum
+        evidence: [C01, C02]
+        children:
+          - id: N020
+            type: dead_end
+            title: Per-step feasible line search
+            provenance: ai-executed
+            hypothesis: Rejecting infeasible proposals would preserve useful physical trajectories.
+            failure_mode: EXP-021 lost all three pairs and worsened mean loss.
+            lesson: Preserve a feasible archive, but allow transient infeasible transit.
+            evidence: [EATLAS]
+          - id: N021
+            type: dead_end
+            title: Equal-compute perturbed walkers
+            provenance: ai-executed
+            hypothesis: Small population diversity would find better basins than one deep Adam lane.
+            failure_mode: EXP-023 won two pairs but worsened the paired mean and failed promotion.
+            lesson: Parallel diversity must repay the local-refinement depth it consumes.
+            evidence: [EATLAS]
+          - id: N022
+            type: dead_end
+            title: Cold-hot filtering and orthogonal kicks
+            provenance: ai-executed
+            hypothesis: Structured restoration or history-orthogonal displacement would escape plateaus.
+            failure_mode: EXP-024 and EXP-025 failed their paired mean gates.
+            lesson: Mechanism activation alone is insufficient; require post-action new-best evidence.
+            evidence: [EATLAS]
+          - id: N023
+            type: pivot
+            title: Move from new proposals to optimizer-state resets
+            provenance: user-revised
+            trigger: Population and perturbation branches consumed depth without robust mean gains.
+            rationale: Test the cheaper state intervention while retaining one global archive.
+            children:
+              - id: N030
+                type: experiment
+                title: Fixed 20 percent and 60 percent resets
+                provenance: ai-executed
+                result: EXP-041 confirmation passed on three fresh topologies.
+                evidence: [C02, E041]
+              - id: N031
+                type: experiment
+                title: Remove the second reset
+                provenance: ai-executed
+                result: EXP-043 candidate lost two of three; topology 106 strongly reversed.
+                evidence: [C03, E043]
+              - id: N032
+                type: dead_end
+                title: Add a third fixed reset at 80 percent
+                provenance: ai-executed
+                hypothesis: More frequent state refresh would open another late basin.
+                failure_mode: One reused-topology probe was 0.050760 worse with lower feasible density.
+                lesson: Reset count is not monotonic; do not add another fixed threshold.
+                evidence: [C04, E044]
+              - id: N033
+                type: dead_end
+                title: Event-triggered moment-only second reset
+                provenance: ai-executed
+                hypothesis: Plateau and feasibility evidence would time a current-point state reset better than fixed 60 percent.
+                failure_mode: EXP-045 lost zero of three candidate comparisons with mean delta +1.216818.
+                lesson: This rejects the tested timing-action bundle, not adaptive archive reanchoring.
+                evidence: [C05, E045]
+              - id: N034
+                type: experiment
+                title: Fixed 60 percent feasible-archive reanchor
+                provenance: ai-executed
+                result: EXP-046 passed two of three with mean delta -0.178501.
+                evidence: [C06, E046]
+              - id: N035
+                type: experiment
+                title: Ten-topology fixed archive reanchor confirmation
+                provenance: ai-executed
+                result: EXP-047 improved the mean strongly but won only 5 of 10 and failed the breadth gate.
+                lesson: Archive restore is a high-impact selective rescue, not a uniformly better fixed action.
+                evidence: [C08, E047]
+              - id: N036
+                type: experiment
+                title: Does the EXP-048 timing policy beat a fixed 60 percent action?
+                provenance: user
+                result: EXP-048 passed two of three with mean delta -0.824254.
+                lesson: The two wins used an 80 percent trigger/fallback and the 55 percent trigger lost, so delay is supported more clearly than selector efficacy; a post-paid refreeze further makes the effect estimate preliminary.
+                evidence: [C09, E048]
+      - id: N040
+        type: pivot
+        title: Separate mechanism evidence from leaderboard evidence
+        provenance: user-revised
+        trigger: Shared checkpoints and selected seeds produced strong minima that did not transfer uniformly.
+        rationale: Label evidence scope and reserve hidden-score language for organizer evaluation.
+        evidence: [C01, EATLAS]

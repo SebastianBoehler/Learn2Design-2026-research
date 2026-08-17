@@ -1,0 +1,109 @@
+from pathlib import Path
+
+SNAPSHOT_CUTOFF = "EXP-048"
+LIVE_EXPERIMENT = "none"
+LIVE_PATH_MARKER = "__no_live_experiment__"
+
+SOURCE_SUFFIXES = {
+    ".md",
+    ".py",
+    ".sha256",
+    ".sh",
+    ".toml",
+    ".txt",
+    ".yaml",
+    ".yml",
+}
+SOURCE_ROOTS = (
+    ".weco/overnight_a100",
+    ".weco/a100_first_experiments",
+    ".weco/handoffs",
+    ".weco/research",
+    ".weco/uifo_adam_proxy",
+    "docs",
+    "learn2design",
+)
+SOURCE_FILES = ("README.md", "LICENSE", "pyproject.toml")
+SKIP_SOURCE_PARTS = {
+    ".runs",
+    ".venv",
+    "__pycache__",
+    "artifacts",
+    "htmlcov",
+    "logs",
+    "results",
+}
+
+RAW_ROOTS = (
+    ".weco/overnight_a100",
+    ".weco/a100_first_experiments",
+)
+TRACE_ROOTS = (".weco/uifo_adam_proxy/.runs",)
+TRACE_SUFFIXES = {".json", ".jsonl", ".py", ".txt"}
+RAW_FILES = (".weco/uifo_adam_proxy/last_result.json",)
+
+DERIVED_VIEWS = {
+    ".weco/overnight_a100/analysis/campaign_atlas/artifacts/run_catalog.csv":
+        "evidence/tables/run_catalog.csv",
+    ".weco/overnight_a100/analysis/campaign_atlas/artifacts/experiment_summary.csv":
+        "evidence/tables/experiment_summary.csv",
+    ".weco/overnight_a100/analysis/campaign_atlas/artifacts/paired_gates.csv":
+        "evidence/tables/paired_gates.csv",
+    ".weco/overnight_a100/analysis/campaign_atlas/artifacts/official_baselines.csv":
+        "evidence/tables/official_baselines.csv",
+    ".weco/overnight_a100/analysis/campaign_atlas/artifacts/campaign_atlas_report.md":
+        "evidence/reports/campaign_atlas_report.md",
+    ".weco/overnight_a100/analysis/2026-08-17-full-campaign-retrospective.md":
+        "evidence/reports/full_campaign_retrospective.md",
+    ".weco/overnight_a100/analysis/2026-08-17-final-implementation-review.md":
+        "evidence/reports/final_implementation_review.md",
+}
+
+
+def _is_live(path: Path) -> bool:
+    return LIVE_PATH_MARKER in path.as_posix().lower()
+
+
+def source_paths(repo_root: Path) -> list[Path]:
+    paths: set[Path] = set()
+    for relative in SOURCE_FILES:
+        path = repo_root / relative
+        if path.is_file():
+            paths.add(path)
+    for relative in SOURCE_ROOTS:
+        root = repo_root / relative
+        if not root.exists():
+            continue
+        for path in root.rglob("*"):
+            if not path.is_file() or path.suffix.lower() not in SOURCE_SUFFIXES:
+                continue
+            rel = path.relative_to(repo_root)
+            if _is_live(rel) or any(part in SKIP_SOURCE_PARTS for part in rel.parts):
+                continue
+            paths.add(path)
+    return sorted(paths, key=lambda item: item.relative_to(repo_root).as_posix())
+
+
+def raw_paths(repo_root: Path) -> list[Path]:
+    paths: set[Path] = set()
+    for relative in RAW_FILES:
+        path = repo_root / relative
+        if path.is_file():
+            paths.add(path)
+    for relative in RAW_ROOTS:
+        root = repo_root / relative
+        if not root.exists():
+            continue
+        for path in root.rglob("*.json"):
+            rel = path.relative_to(repo_root)
+            if _is_live(rel) or "results" not in rel.parts:
+                continue
+            paths.add(path)
+    for relative in TRACE_ROOTS:
+        root = repo_root / relative
+        if not root.exists():
+            continue
+        for path in root.rglob("*"):
+            if path.is_file() and path.suffix.lower() in TRACE_SUFFIXES:
+                paths.add(path)
+    return sorted(paths, key=lambda item: item.relative_to(repo_root).as_posix())

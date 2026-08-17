@@ -1,0 +1,34 @@
+\section{Problem and method}
+
+Learn2Design evaluates an optimization algorithm on ten hidden interferometer
+topologies.  For each four-hour run, the recorded value is the smallest finite
+loss whose independent physical-feasibility flag is true; the competition score
+is the arithmetic mean of these ten topology minima
+\citep{learn2design2026challenge}.  Topology is therefore the outer
+generalization unit.  An optimizer seed changes one trajectory but does not create
+another leaderboard instance.
+
+Our control is clipped Adam with learning rate $0.2$ \citep{kingma2015adam}.
+The algorithm maintains a global archive $(x^\star,\loss^\star)$ containing the
+best finite physically feasible point observed anywhere in the run.  This archive
+survives all optimizer interventions and always remains eligible to determine the
+final score.
+
+The current candidate performs two bounded interventions.  At 20\% it copies the
+feasible archive when available and fully reinitializes Adam's first moment,
+second moment, and bias-correction counter.  From 40\% to 80\%, it checks prior
+logged evaluations every five percentage points.  It performs the identical
+archive copy and full reset at the first check combining (i) less than 0.05
+feasible-best improvement over the trailing 10\% with (ii) a currently infeasible
+point or no feasible evaluation over the trailing 5\%; otherwise it acts at 80\%.
+Between interventions, ordinary exact-gradient Adam continues.  A reset does not
+start a new official trial: history, clock, and feasible archive remain shared.
+
+The intervention separates two effects.  First, a full reset removes
+trajectory-dependent moments and makes the next bias-corrected update resemble a
+clipped sign-gradient step.  Second, archive reanchoring returns that update to a
+previously verified physical basin rather than applying it at a potentially
+infeasible current point.  Timing is a third mechanism: it decides when the
+remaining refinement budget is more valuable from the incumbent than from the
+current trajectory.  Reset timing, count, and parameter restoration are therefore
+tested separately.

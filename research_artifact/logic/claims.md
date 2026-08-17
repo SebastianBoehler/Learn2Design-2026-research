@@ -1,0 +1,121 @@
+# Claims
+
+## C01 — topology is the outer generalization unit
+
+- **Statement:** A single topology minimum, even below zero, is not the competition
+  objective; method selection must target the arithmetic mean of topology minima.
+- **Status:** supported
+- **Provenance:** user-revised
+- **Falsification criteria:** official scoring uses optimizer replicates or a global
+  minimum instead of the mean of ten topology-level minima.
+- **Proof:** E00
+- **Scope:** competition scoring contract available on 2026-08-17.
+
+## C02 — fixed two-reset Adam earned broader testing
+
+- **Statement:** Under the completed fresh submission-clock screen, the 20%/60%
+  reset schedule beat matched Adam on all three confirmation topologies with mean
+  paired delta `-0.960`.
+- **Status:** supported-bounded
+- **Provenance:** ai-executed, user-confirmed
+- **Falsification criteria:** the frozen gate or raw paired rows fail replay, or the
+  stated topology-level deltas do not reconstruct the mean.
+- **Proof:** E041
+- **Scope:** seeds 101–103, 1,200 seconds per arm; not a four-hour estimate.
+
+## C03 — removing the second reset is not robust
+
+- **Statement:** A 20%-only reset policy lost two of three matched pairs and
+  increased mean loss by `0.938469` relative to the 20%/60% schedule.
+- **Status:** supported-bounded
+- **Provenance:** ai-executed, user-confirmed
+- **Falsification criteria:** the six raw rows do not validate or reconstruct the
+  frozen gate.
+- **Proof:** E043
+- **Scope:** seeds 104–106, 1,800 seconds per arm. This does not claim that every
+  topology benefits from a second reset; seed 106 strongly reversed.
+
+## C04 — a third fixed reset has no promotion evidence
+
+- **Statement:** Adding a fixed 80% reset was `0.050760` worse than the matched
+  two-reset trajectory and reduced feasible density on the tested topology.
+- **Status:** rejected-for-promotion
+- **Provenance:** ai-executed, user-confirmed
+- **Falsification criteria:** the raw trajectory does not reconstruct the reported
+  minimum or comparison.
+- **Proof:** E044
+- **Scope:** one reused topology, seed 106; this does not reject dynamically timed
+  third resets on fresh topologies.
+
+## C05 — the tested moment-only event scheduler is rejected
+
+- **Statement:** Replacing the fixed second state reset with the EXP-045 event
+  scheduler lost all three fresh pairs and increased paired mean loss by
+  `1.216818`.
+- **Status:** rejected
+- **Provenance:** ai-executed, user-confirmed
+- **Falsification criteria:** raw replay changes any validity condition, win count,
+  or mean delta.
+- **Proof:** E045
+- **Scope:** seeds 107–109, 300 seconds per arm. The tested action retained current
+  parameters and reset moments; this does not reject dynamically timed archive
+  reanchoring.
+
+## C06 — archive reanchoring passed the small mechanism gate
+
+- **Statement:** At fixed 60% timing, restoring the finite-feasible archive before
+  the same full Adam reset won two of three fresh pairs and improved paired mean
+  loss by `0.178501`.
+- **Status:** supported-preliminary
+- **Provenance:** ai-executed, user-confirmed
+- **Falsification criteria:** any of the 19 frozen validity/mechanism conditions
+  fails, or raw replay changes the topology outcomes.
+- **Proof:** E046
+- **Scope:** seeds 110–112, 300 seconds per arm; the broader EXP-047 result is
+  recorded separately rather than pooled into this screen.
+
+## C08 — fixed archive reanchoring has a rescue-dominated observed effect
+
+- **Statement:** In the ten-topology confirmation, fixed-60% archive reanchoring
+  reduced mean loss from `2.007119` to `1.243757`, but won only five of ten pairs
+  and failed the preregistered seven-win breadth condition. The observed gain was
+  strongly skewed toward a few rescues; ten pairs do not establish a heavy-tailed
+  population distribution.
+- **Status:** mixed-rejected
+- **Provenance:** ai-executed, user-confirmed
+- **Falsification criteria:** any frozen validity condition fails, or replay of
+  the 20 raw rows changes the win count, means, or paired deltas.
+- **Proof:** E047
+- **Scope:** seeds 113–122, optimizer seed 47101, 1,200 seconds per arm. The mean
+  delta was `-0.763362`, median delta `+0.000574`, and bootstrap upper 95% bound
+  `-0.053179`; this is public-topology mechanism evidence, not a hidden score.
+
+## C07 — negative loss is attainable but not typical
+
+- **Statement:** The supplied current-format corpus contains independently feasible
+  negative-loss designs, while only a small minority of rows/topology strings are
+  negative.
+- **Status:** supported-descriptive
+- **Provenance:** ai-executed
+- **Falsification criteria:** rebuilding the corpus statistics changes the sign or
+  feasibility of the cited best design, or shows negatives are not sparse.
+- **Proof:** EATLAS
+- **Scope:** optimized saved designs, not timed optimizer trials or hidden seeds.
+
+## C09 — the EXP-048 timing policy passed a preliminary screen
+
+- **Statement:** With both reset actions held identical, the trigger-plus-80%
+  fallback policy reduced the final-row mean from `2.230409` to `1.406156`, won
+  two of three fresh pairs, and passed its frozen gate. The wins aligned with 80%
+  trigger/fallback actions, while the 55% trigger lost; this supports delayed
+  timing more clearly than selector efficacy.
+- **Status:** supported-preliminary-qualified
+- **Provenance:** ai-executed, user-confirmed
+- **Falsification criteria:** any raw row, pairing, trigger replay, reset action,
+  fingerprint, or clock condition fails, or the gate no longer reconstructs two
+  wins and paired mean delta `-0.824254`.
+- **Proof:** E048
+- **Scope:** seeds 123–125, optimizer seed 48101, 600 seconds per arm. One paid
+  seed-123 fixed row preceded the final freeze and was rerun. Substituting the old
+  fixed loss preserves two wins but changes mean delta from `-0.824254` to
+  `-0.161665`. This is not a confirmatory or four-hour estimate.

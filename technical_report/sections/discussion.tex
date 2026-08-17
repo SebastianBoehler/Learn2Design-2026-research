@@ -1,0 +1,63 @@
+\section{Interpretation and reproducibility}
+
+The central empirical lesson is not that resets monotonically improve Adam.
+Rather, an optimizer-state intervention can be useful when it preserves sufficient
+post-reset refinement time and starts from a physically meaningful basin.  The
+large topology reversals motivate breadth across independent topologies before
+spending on longer clocks.  EXP-047 sharpens this point: archive reanchoring
+produced a large mean improvement while winning only half the topologies.  The
+mechanism is therefore promising as a selective rescue, not as an unconditional
+replacement.  EXP-048 tested the corresponding causal timing contrast: fixed and
+adaptive arms used exactly two identical archive-copy/full-reset actions and
+differed only in when the second action executed.  The adaptive arm passed the
+small screen, but the outcome alignment favors a late 80\% action over the 60\%
+control and provides no positive evidence for the early 55\% trigger.  A third
+reset should be tested only after broader timing confirmation, not added here.
+
+This ordering is consistent with, but not established by, adjacent optimization
+literature.  Adaptive accelerated-gradient restarts respond to observed harmful
+momentum rather than a universal iteration count \citep{odonoghue2015adaptive},
+and flexible restarts can be analyzed for one non-convex proximal-gradient family
+\citep{zhou2020flexible}, whereas SGDR primarily restarts the learning-rate schedule
+\citep{loshchilov2017sgdr} and SPAM couples moment resets to gradient-spike
+handling \citep{huang2025spam}.  These are distinct interventions and operate
+under assumptions unlike the present static, constrained objective.  Universal
+independent-restart theory \citep{luby1993optimal} and algorithm portfolios
+\citep{gomes2001portfolios} instead motivate unequal resource allocation under
+uncertain or heavy-tailed search, but do not prescribe our reset count.  We use
+them to formulate ablations, not to transfer performance claims.
+
+The supplied design corpus demonstrates that negative feasible loss is attainable,
+and prior large-scale digital discovery work found many non-human interferometer
+topologies through a pool-based local--global search
+\citep{krenn2025digital}.  Those saved designs and compute regimes are useful
+attainability and mechanism references, not matched Learn2Design timed baselines.
+Our short public-topology experiments likewise cannot establish a four-hour hidden
+score.  The final report will therefore include the submitted implementation and
+organizer result only when those artifacts exist.
+
+More broadly, photonic inverse-design reviews emphasize that exact adjoint
+gradients are efficient local refiners in large non-convex design spaces but do
+not certify global optimality \citep{molesky2018inverse}.  Work on strictly
+feasible photonic parameterizations also treats constraint handling as part of
+the search mechanism rather than an afterthought \citep{schubert2022constraints}.
+This supports a later small proposer--refiner portfolio with a persistent feasible
+archive; it does not justify adding a generator, surrogate, and evolutionary lane
+simultaneously.
+
+We maintain an agent-native research artifact inspired by
+\citet{liu2026agentnative}.  It separates falsifiable claims, executable source,
+a typed exploration graph, and content-addressed raw evidence.  Rejected gates are
+first-class records containing the tested hypothesis, failure mode, scope, and
+lesson.  This prevents the polished report from erasing negative knowledge while
+also avoiding overgeneralization: ``failed on three topologies at five minutes''
+is not rewritten as ``the method never works.''  The present report is generated
+as a concise human-readable view of that larger reproducible record.
+
+\paragraph{Current limitation.}
+The official four-hour behavior remains unknown.  The smallest next causal test is
+fixed 80\% versus fixed 60\%, followed only then by dynamic timing versus fixed
+80\%.  Broader timing evidence, long-horizon evidence, final method, and submission
+score are therefore \pending.
+These omissions are deliberate rather than filled with projections from selected
+minima or the public-topology aggregate.
