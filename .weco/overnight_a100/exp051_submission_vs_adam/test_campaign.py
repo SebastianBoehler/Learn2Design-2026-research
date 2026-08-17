@@ -176,3 +176,12 @@ def test_report_uses_candidate_minus_control_deltas() -> None:
     assert report["gate"]["paired_mean_delta"] == -1.0
     assert report["gate"]["primary_pass"] is True
     assert report["prefix_transfer"]["0.50"]["sign_agreement"] == 1.0
+
+
+def test_campaign_bounds_wandb_and_imports_only_the_existing_pod_secret() -> None:
+    script = (HERE / "run_campaign.sh").read_text(encoding="utf-8")
+
+    assert "/proc/1/environ" in script
+    assert "timeout 60s" in script
+    assert "EXP051_WANDB_ERROR" in script
+    assert "wandb_available=false" in script
