@@ -114,6 +114,21 @@ def build_report(root: Path) -> dict[str, object]:
     selected_checkpoint = (
         {"mode": selected[1], "fraction": selected[0]} if selected is not None else None
     )
+    sealed_evaluations = []
+    for mode, selection in (("coarse", coarse), ("fine", fine)):
+        if selection is None:
+            continue
+        for checkpoint in selection["checkpoints"]:
+            for decision in checkpoint["decisions"]:
+                if decision["experiment"].startswith("EXP-047"):
+                    sealed_evaluations.append(
+                        {
+                            "mode": mode,
+                            "fraction": checkpoint["fraction"],
+                            "decision": decision["decision"],
+                            "final_passed": decision["final_passed"],
+                        }
+                    )
     selected_validation = None
     if selected is not None:
         selection = fine if selected[1] == "fine" else coarse
@@ -140,6 +155,7 @@ def build_report(root: Path) -> dict[str, object]:
         "selected_checkpoint": selected_checkpoint,
         "selected_validation": selected_validation,
         "sealed_transfer": sealed_transfer,
+        "sealed_evaluations": sealed_evaluations,
         "estimated_saved_usd_if_rejected": (
             round(5.3 * (1.0 - selected[0]), 6) if selected is not None else None
         ),
@@ -176,6 +192,19 @@ def render_markdown(report: dict[str, object]) -> str:
             f"and would save about ${saved:.3f} per rejected ten-pair 600-second gate. "
             "Use only as a rejection-only screen."
         )
+    if report["sealed_transfer"] is not None:
+        sealed_text = (
+            f"Sealed EXP-047 decision: {report['sealed_transfer']['decision']}; "
+            f"zero-failure 95% upper bound: {upper_text}."
+        )
+    elif report["sealed_evaluations"]:
+        decisions = {row["decision"] for row in report["sealed_evaluations"]}
+        sealed_text = (
+            f"Sealed EXP-047 was evaluated at {len(report['sealed_evaluations'])} checkpoints; "
+            f"decisions: {', '.join(sorted(decisions))}."
+        )
+    else:
+        sealed_text = "No sealed EXP-047 decision was available."
     lines = [
         "# Early Futility Replay",
         "",
@@ -186,12 +215,7 @@ def render_markdown(report: dict[str, object]) -> str:
         f"Campaigns: {report['campaign_count']}; paired topologies: {report['pair_count']}; "
         f"explicit exclusions: {len(report['exclusions'])}.",
         "",
-        (
-            f"Sealed EXP-047 decision: {report['sealed_transfer']['decision']}; "
-            f"zero-failure 95% upper bound: {upper_text}."
-            if report["sealed_transfer"] is not None
-            else "No sealed EXP-047 decision was available."
-        ),
+        sealed_text,
         "",
         "The replay uses experiment-grouped optimistic catch-up bounds. Missing or invalid prefixes "
         "continue automatically. Budgets and optimizer scopes are heterogeneous, and zero observed "

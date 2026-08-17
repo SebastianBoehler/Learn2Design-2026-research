@@ -115,6 +115,7 @@ def test_report_carries_decisions_hashes_exclusions_and_costs(tmp_path):
     assert report["selected_validation"]["final_winners"] == 2
     assert report["zero_false_rejection_upper_95"] > 0.7
     assert report["sealed_transfer"]["decision"] == "continue"
+    assert len(report["sealed_evaluations"]) == 3
 
 
 def test_markdown_states_short_run_is_rejection_only(tmp_path):
