@@ -78,14 +78,14 @@ def load_result(path: Path) -> RunCurve:
     raw_curve = data.get("feasible_loss_curve")
     if not isinstance(raw_curve, dict) or not raw_curve:
         raise ValueError("result needs a finite feasible_loss_curve")
-    curve: dict[float, float] = {}
+    curve: dict[float, float | None] = {}
     for raw_fraction, raw_value in raw_curve.items():
         try:
             fraction = float(raw_fraction)
         except (TypeError, ValueError) as error:
             raise ValueError("curve fraction is not numeric") from error
-        value = _finite(raw_value, "curve loss")
-        if not 0.0 < fraction <= 1.0 or value <= 0.0 or fraction in curve:
+        value = None if raw_value is None else _finite(raw_value, "curve loss")
+        if not 0.0 < fraction <= 1.0 or (value is not None and value <= 0.0) or fraction in curve:
             raise ValueError("curve checkpoint is invalid")
         curve[fraction] = value
     raw_trace = data.get("diagnostic_trace", [])

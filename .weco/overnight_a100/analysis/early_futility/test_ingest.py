@@ -138,6 +138,32 @@ def test_malformed_result_is_excluded_instead_of_coerced(tmp_path):
     assert "finite numeric best_feasible_loss" in exclusions[0].detail
 
 
+def test_missing_prefix_feasibility_is_preserved_as_missing(tmp_path):
+    results = tmp_path / "exp048_dynamic_archive_timing" / "results"
+    control = _write_result(results, seed=8, arm="fixed", loss=3.0)
+    candidate = _write_result(results, seed=8, arm="dynamic", loss=2.0)
+    for path in (control, candidate):
+        data = json.loads(path.read_text())
+        data["feasible_loss_curve"]["0.25"] = None
+        path.write_text(json.dumps(data))
+    (results / "gate_report.json").write_text(
+        json.dumps(
+            {
+                "experiment": "EXP-048-dynamic-archive-timing",
+                "control": "fixed",
+                "candidate": "dynamic",
+                "losses": {"fixed": {"8": 3.0}, "dynamic": {"8": 2.0}},
+                "gate": {"passed": True},
+            }
+        )
+    )
+
+    campaigns, exclusions = discover_campaigns(tmp_path)
+
+    assert exclusions == []
+    assert campaigns[0].pairs[0].control.coarse_curve[0.25] is None
+
+
 def test_base_hash_mismatch_excludes_complete_gate(tmp_path):
     results = tmp_path / "exp043_second_reset_ablation" / "results"
     _write_result(results, seed=4, arm="control", loss=2.0, base_hash="left")

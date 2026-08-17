@@ -22,7 +22,7 @@ class RunCurve:
     base_hash: str | None
     budget_seconds: float
     final_loss: float
-    coarse_curve: dict[float, float]
+    coarse_curve: dict[float, float | None]
     trace: tuple[dict[str, object], ...]
 
 
