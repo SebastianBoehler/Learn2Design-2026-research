@@ -45,7 +45,7 @@ rsync_ssh="ssh -i $key_path -p $port -o BatchMode=yes -o StrictHostKeyChecking=a
 "${ssh_cmd[@]}" "mountpoint -q /workspace && findmnt -no SOURCE /workspace | grep -Fq 'z4dv28i980'"
 rsync -rtz --delete --exclude results --exclude __pycache__ -e "$rsync_ssh" "$campaign_dir/" "root@$host:$remote_repo/$campaign_rel/"
 rsync -rtz --delete --exclude __pycache__ -e "$rsync_ssh" "$repo_root/$candidate_rel/" "root@$host:$remote_repo/$candidate_rel/"
-"${ssh_cmd[@]}" "cd '$remote_repo' && PYTHONPATH='$remote_repo/$campaign_rel:$remote_repo' /opt/l2d-venv/bin/python -m pytest -q '$campaign_rel/test_campaign.py'"
+"${ssh_cmd[@]}" "cd '$remote_repo' && PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH='$remote_repo/$campaign_rel:$remote_repo' /opt/l2d-venv/bin/python -m pytest -o addopts='' -q '$campaign_rel/test_campaign.py'"
 "${ssh_cmd[@]}" "cd '$remote_repo' && PYTHONPATH='$remote_repo/$campaign_rel:$remote_repo' /opt/l2d-venv/bin/python -c 'import runner; print(runner.require_expected_fingerprint())'"
 "${ssh_cmd[@]}" "cd '$remote_repo' && WANDB_SILENT=true /opt/l2d-venv/bin/python -c \"import wandb; r=wandb.init(project='learn2design-2026',group='EXP-051-submission-vs-adam',job_type='preflight',name='exp051-preflight',settings=wandb.Settings(silent=True)); r.log({'preflight':1}); print(r.id); r.finish()\""
 
