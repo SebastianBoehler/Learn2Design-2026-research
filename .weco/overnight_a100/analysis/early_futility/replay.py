@@ -243,7 +243,7 @@ def main() -> None:
     report = build_report(args.root)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     (args.output_dir / "early_futility_report.json").write_text(
-        json.dumps(report, sort_keys=True, indent=2) + "\n", encoding="utf-8"
+        json.dumps(report, sort_keys=True, separators=(",", ":")) + "\n", encoding="utf-8"
     )
     (args.output_dir / "early_futility_report.md").write_text(
         render_markdown(report), encoding="utf-8"
