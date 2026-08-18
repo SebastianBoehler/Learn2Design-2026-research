@@ -1,0 +1,41 @@
+# Learn2Design research context
+
+Read these files in order before changing this checkout:
+
+1. `STATUS.md` — current submission, experiment, infrastructure, and evidence state.
+2. `docs/submission.md` and `docs/scoring.md` — competition contracts.
+3. `submissions/current/manifest.json` — exact submitted artifact identity.
+4. `research_artifact/PAPER.md` — current evidence narrative.
+5. `research_artifact/catalog/experiments.json` — normalized experiment decisions.
+
+## Authority
+
+- Frozen raw JSON and its source fingerprints override derived tables, reports,
+  W&B, handoffs, and chat summaries.
+- `STATUS.md` supersedes dated handoffs for current operational state; handoffs
+  remain immutable historical records.
+- `.weco/` contains historical campaign bytes. Do not refactor or rewrite a
+  completed campaign in place.
+- `learn2design/`, `dataset/`, and most of `docs/dfbench/` are upstream challenge
+  scaffold/reference code, not automatically approved templates for future runs.
+- `lab/` is the future-only reusable research harness.
+
+## Safety boundaries
+
+- Never launch, inspect, modify, or stop cloud resources unless the user asks for
+  a specific campaign action in the current task.
+- Scope every infrastructure action to preregistered exact pod IDs and names.
+- Never modify or replace a Codabench submission without explicit approval.
+- W&B is optional post-score telemetry; it never controls persistence or gates.
+- Keep topology and optimizer seeds separate and persist `base_hash` plus source
+  and fork fingerprints.
+- Treat work before `objective.start_logging()` as instance-independent only.
+
+## Development commands
+
+```bash
+make audit
+```
+
+Keep new files focused and below roughly 300 lines. Add behavior through tests in
+`lab/tests/`; do not use historical experiment directories as a shared library.

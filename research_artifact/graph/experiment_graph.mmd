@@ -1,0 +1,29 @@
+flowchart TD
+  EXP_041["EXP-041: Fixed 20 and 60 percent state resets\npassed"]
+  EXP_043["EXP-043: Remove the second reset\nrejected"]
+  EXP_044["EXP-044: Add a third reset\nrejected-probe"]
+  EXP_045["EXP-045: Event-triggered current-point reset\nrejected"]
+  EXP_046["EXP-046: Feasible-archive reanchor mechanism\npassed-screen"]
+  EXP_047["EXP-047: Archive-reanchor breadth confirmation\nfailed-breadth"]
+  EXP_048["EXP-048: Dynamic archive timing\npreliminary-pass"]
+  EXP_049["EXP-049: Fixed 80 versus 60 percent archive timing\nrejected-breadth"]
+  EXP_051["EXP-051: Exact archive20/archive60 candidate versus Adam\npassed"]
+  EXP_052_053["EXP-052-053: Shared-prefix reset mechanism fork\nhypothesis-generating"]
+  EXP_054["EXP-054: Incumbent second-action fork\nrejected-with-evidence-caveat"]
+  POL_ADAM02["POL-ADAM02: Clipped Adam 0.2 control\nretained-control"]
+  SUB_42["SUB-42: Prefix20 current reset60\nsuperseded"]
+  SUB_48["SUB-48: Archive20 archive60\nsubmitting"]
+  EXP_041 -->|motivated| EXP_043
+  EXP_041 -->|motivated| EXP_044
+  EXP_041 -->|motivated| EXP_045
+  EXP_045 -->|redirected_to| EXP_046
+  EXP_046 -->|expanded_to| EXP_047
+  EXP_047 -->|motivated| EXP_048
+  EXP_048 -->|refined_by| EXP_049
+  EXP_049 -->|retained_60_percent_for| EXP_051
+  EXP_051 -->|motivated| EXP_052_053
+  EXP_051 -->|promoted_to| SUB_48
+  EXP_052_053 -->|required_exact_prefix_test| EXP_054
+  EXP_054 -->|retained| SUB_48
+  POL_ADAM02 -->|control_for| EXP_041
+  SUB_42 -->|superseded_by| SUB_48

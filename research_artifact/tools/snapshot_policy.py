@@ -1,6 +1,6 @@
 from pathlib import Path
 
-SNAPSHOT_CUTOFF = "EXP-048"
+SNAPSHOT_CUTOFF = "EXP-054"
 LIVE_EXPERIMENT = "none"
 LIVE_PATH_MARKER = "__no_live_experiment__"
 
@@ -55,6 +55,8 @@ DERIVED_VIEWS = {
         "evidence/reports/campaign_atlas_report.md",
     ".weco/overnight_a100/analysis/2026-08-17-full-campaign-retrospective.md":
         "evidence/reports/full_campaign_retrospective.md",
+    ".weco/overnight_a100/analysis/2026-08-18-exp049-exp053-thread-retrospective.md":
+        "evidence/reports/exp049_exp053_thread_retrospective.md",
     ".weco/overnight_a100/analysis/2026-08-17-final-implementation-review.md":
         "evidence/reports/final_implementation_review.md",
 }
@@ -94,9 +96,14 @@ def raw_paths(repo_root: Path) -> list[Path]:
         root = repo_root / relative
         if not root.exists():
             continue
-        for path in root.rglob("*.json"):
+        for path in root.rglob("*"):
             rel = path.relative_to(repo_root)
-            if _is_live(rel) or "results" not in rel.parts:
+            if (
+                not path.is_file()
+                or path.suffix.lower() not in {".json", ".npy"}
+                or _is_live(rel)
+                or "results" not in rel.parts
+            ):
                 continue
             paths.add(path)
     for relative in TRACE_ROOTS:

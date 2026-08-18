@@ -1,8 +1,11 @@
 import hashlib
 import json
+from io import BytesIO
 import sys
 import zipfile
 from pathlib import Path
+
+import numpy as np
 
 TOOLS = Path(__file__).resolve().parents[1] / "tools"
 sys.path.insert(0, str(TOOLS))
@@ -29,6 +32,14 @@ def _fixture_repo(tmp_path: Path) -> Path:
         repo / ".weco/overnight_a100/exp046_archive_reanchor/results/gate_report.json",
         '{"passed": true}\n',
     )
+    checkpoint = BytesIO()
+    np.save(checkpoint, np.array([1.0, 2.0]))
+    checkpoint_path = (
+        repo
+        / ".weco/overnight_a100/exp046_archive_reanchor/results/topology1/fork_state/params.npy"
+    )
+    checkpoint_path.parent.mkdir(parents=True)
+    checkpoint_path.write_bytes(checkpoint.getvalue())
     _write(
         repo / ".weco/overnight_a100/exp047_archive_reanchor_confirmation/runner.py",
         "VALUE = 47\n",
@@ -72,6 +83,7 @@ def test_snapshot_excludes_live_and_runtime_paths(tmp_path):
     with zipfile.ZipFile(artifact / "evidence/raw_snapshot.zip") as archive:
         names = archive.namelist()
         assert any("exp046_archive_reanchor/results/gate_report.json" in name for name in names)
+        assert any("exp046_archive_reanchor/results/topology1/fork_state/params.npy" in name for name in names)
         assert ".weco/uifo_adam_proxy/.runs/run-1/exec_output.jsonl" in names
         assert any("exp047" in name.lower() for name in names)
         assert any("exp048" in name.lower() for name in names)
@@ -96,5 +108,5 @@ def test_snapshot_is_byte_deterministic(tmp_path):
         assert hashlib.sha256(left).digest() == hashlib.sha256(right).digest()
 
     manifest = json.loads((first / "evidence/manifest.json").read_text())
-    assert manifest["snapshot_cutoff"] == "EXP-048"
+    assert manifest["snapshot_cutoff"] == "EXP-054"
     assert manifest["live_experiment_excluded"] == "none"

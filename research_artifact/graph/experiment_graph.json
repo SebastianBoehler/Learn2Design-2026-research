@@ -1,0 +1,206 @@
+{
+  "edges": [
+    {
+      "relation": "motivated",
+      "source": "EXP-041",
+      "target": "EXP-043"
+    },
+    {
+      "relation": "motivated",
+      "source": "EXP-041",
+      "target": "EXP-044"
+    },
+    {
+      "relation": "motivated",
+      "source": "EXP-041",
+      "target": "EXP-045"
+    },
+    {
+      "relation": "redirected_to",
+      "source": "EXP-045",
+      "target": "EXP-046"
+    },
+    {
+      "relation": "expanded_to",
+      "source": "EXP-046",
+      "target": "EXP-047"
+    },
+    {
+      "relation": "motivated",
+      "source": "EXP-047",
+      "target": "EXP-048"
+    },
+    {
+      "relation": "refined_by",
+      "source": "EXP-048",
+      "target": "EXP-049"
+    },
+    {
+      "relation": "retained_60_percent_for",
+      "source": "EXP-049",
+      "target": "EXP-051"
+    },
+    {
+      "relation": "motivated",
+      "source": "EXP-051",
+      "target": "EXP-052-053"
+    },
+    {
+      "relation": "promoted_to",
+      "source": "EXP-051",
+      "target": "SUB-48"
+    },
+    {
+      "relation": "required_exact_prefix_test",
+      "source": "EXP-052-053",
+      "target": "EXP-054"
+    },
+    {
+      "relation": "retained",
+      "source": "EXP-054",
+      "target": "SUB-48"
+    },
+    {
+      "relation": "control_for",
+      "source": "POL-ADAM02",
+      "target": "EXP-041"
+    },
+    {
+      "relation": "superseded_by",
+      "source": "SUB-42",
+      "target": "SUB-48"
+    }
+  ],
+  "nodes": [
+    {
+      "evidence": [
+        "archive:.weco/overnight_a100/exp041_042_balanced_campaign/results/final/gate_report.json"
+      ],
+      "id": "EXP-041",
+      "status": "passed",
+      "title": "Fixed 20 and 60 percent state resets",
+      "type": "experiment"
+    },
+    {
+      "evidence": [
+        "archive:.weco/overnight_a100/exp043_second_reset_ablation/results/gate_report.json"
+      ],
+      "id": "EXP-043",
+      "status": "rejected",
+      "title": "Remove the second reset",
+      "type": "experiment"
+    },
+    {
+      "evidence": [
+        "archive:.weco/overnight_a100/exp044_three_reset_probe/results/seed106/arm-reset20-reset60-reset80.json"
+      ],
+      "id": "EXP-044",
+      "status": "rejected-probe",
+      "title": "Add a third reset",
+      "type": "experiment"
+    },
+    {
+      "evidence": [
+        "archive:.weco/overnight_a100/exp045_event_scheduler/results/gate_report.json"
+      ],
+      "id": "EXP-045",
+      "status": "rejected",
+      "title": "Event-triggered current-point reset",
+      "type": "experiment"
+    },
+    {
+      "evidence": [
+        "archive:.weco/overnight_a100/exp046_archive_reanchor/results/gate_report.json"
+      ],
+      "id": "EXP-046",
+      "status": "passed-screen",
+      "title": "Feasible-archive reanchor mechanism",
+      "type": "experiment"
+    },
+    {
+      "evidence": [
+        "archive:.weco/overnight_a100/exp047_archive_reanchor_confirmation/results/gate_report.json"
+      ],
+      "id": "EXP-047",
+      "status": "failed-breadth",
+      "title": "Archive-reanchor breadth confirmation",
+      "type": "experiment"
+    },
+    {
+      "evidence": [
+        "archive:.weco/overnight_a100/exp048_dynamic_archive_timing/results/gate_report.json"
+      ],
+      "id": "EXP-048",
+      "status": "preliminary-pass",
+      "title": "Dynamic archive timing",
+      "type": "experiment"
+    },
+    {
+      "evidence": [
+        "archive:.weco/overnight_a100/exp049_fixed_archive_timing/results/gate_report.json"
+      ],
+      "id": "EXP-049",
+      "status": "rejected-breadth",
+      "title": "Fixed 80 versus 60 percent archive timing",
+      "type": "experiment"
+    },
+    {
+      "evidence": [
+        "archive:.weco/overnight_a100/exp051_submission_vs_adam/results/gate_report.json"
+      ],
+      "id": "EXP-051",
+      "status": "passed",
+      "title": "Exact archive20/archive60 candidate versus Adam",
+      "type": "experiment"
+    },
+    {
+      "evidence": [
+        "archive:.weco/overnight_a100/exp052_reset_mechanism_fork/results/gate_report.json",
+        "archive:.weco/overnight_a100/exp053_mechanism_extension/results/gate_report.json"
+      ],
+      "id": "EXP-052-053",
+      "status": "hypothesis-generating",
+      "title": "Shared-prefix reset mechanism fork",
+      "type": "experiment"
+    },
+    {
+      "evidence": [
+        "archive:.weco/overnight_a100/exp054_incumbent_second_action_fork/results/gate_report.json"
+      ],
+      "id": "EXP-054",
+      "status": "rejected-with-evidence-caveat",
+      "title": "Incumbent second-action fork",
+      "type": "experiment"
+    },
+    {
+      "evidence": [
+        "research_artifact/evidence/reports/full_campaign_retrospective.md"
+      ],
+      "id": "POL-ADAM02",
+      "status": "retained-control",
+      "title": "Clipped Adam 0.2 control",
+      "type": "policy"
+    },
+    {
+      "current": false,
+      "evidence": [
+        "research_artifact/evidence/reports/final_implementation_review.md"
+      ],
+      "id": "SUB-42",
+      "status": "superseded",
+      "title": "Prefix20 current reset60",
+      "type": "submission"
+    },
+    {
+      "current": true,
+      "evidence": [
+        "submissions/current/manifest.json"
+      ],
+      "id": "SUB-48",
+      "status": "submitting",
+      "title": "Archive20 archive60",
+      "type": "submission"
+    }
+  ],
+  "schema_version": 1
+}
