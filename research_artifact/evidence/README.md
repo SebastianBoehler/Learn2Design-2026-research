@@ -1,7 +1,7 @@
 # Evidence contract
 
 Raw JSON is authoritative. `raw_snapshot.zip` contains exact repository-relative
-bytes from completed experiments through EXP-048; `manifest.json` records every
+bytes from completed experiments through EXP-054; `manifest.json` records every
 member's byte size and SHA-256. The standalone validator checks the archive without
 accessing `.weco`.
 
@@ -16,14 +16,20 @@ only their final summary.
 - `tables/experiment_summary.csv`: method/budget/evidence-scope aggregates.
 - `tables/paired_gates.csv`: normalized paired gates and exact mean deltas.
 - `tables/official_baselines.csv`: challenge baseline values.
+- `tables/exp051_topology_pairs.csv`: exact ten-topology Adam/candidate endpoints.
+- `tables/exp052_exp053_mechanism_forks.csv`: exact four-topology reset-action fork.
 - `reports/campaign_atlas_report.md`: compiled campaign overview.
 - `reports/full_campaign_retrospective.md`: interpretation and evidence boundaries.
+- `reports/exp049_exp053_thread_retrospective.md`: final reset evidence, execution
+  failures, fixes, efficiency lessons, and submission rule.
 - `reports/final_implementation_review.md`: implementation/clock audit at handoff.
+- `reports/offline_analysis_summary.md`: no-GPU prefix-transfer and checkpoint
+  geometry diagnostics, explicitly without a four-hour prediction.
 
-Derived tables never override raw evidence. EXP-045 through EXP-048 claims point
-directly to their frozen raw gate reports. EXP-048 was crystallized only after all
-six rows passed synchronization, hash, strict-schema, and frozen validation
-barriers and its gate was recomputed from those rows.
+Derived tables never override raw evidence. EXP-045 through EXP-054 claims point
+directly to frozen raw gate reports. EXP-054's numerical failed-promotion decision
+is preserved with an explicit clock/checkpoint caveat. The artifact was rebuilt
+only after every scored EXP-054 row persisted and all scoped pods stopped.
 
 ## Archive URI format
 

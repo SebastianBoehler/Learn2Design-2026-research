@@ -1,5 +1,5 @@
 schema_version: 1
-snapshot_cutoff: EXP-048
+snapshot_cutoff: EXP-054
 tree:
   - id: N001
     type: question
@@ -95,6 +95,34 @@ tree:
                 result: EXP-048 passed two of three with mean delta -0.824254.
                 lesson: The two wins used an 80 percent trigger/fallback and the 55 percent trigger lost, so delay is supported more clearly than selector efficacy; a post-paid refreeze further makes the effect estimate preliminary.
                 evidence: [C09, E048]
+              - id: N037
+                type: experiment
+                title: Does fixed 80 percent timing replace fixed 60 percent?
+                provenance: user
+                result: EXP-049 improved the mean but won only 3 of 5 and failed its breadth gate.
+                lesson: Delay is not a topology-uniform substitute for fixed 60 percent.
+                evidence: [C10, E049]
+              - id: N038
+                type: experiment
+                title: Exact archive20/archive60 candidate versus Adam
+                provenance: user
+                result: EXP-051 passed on ten topologies with mean 1.577190 versus 2.492913 and 6 of 10 wins.
+                lesson: Archive resets are valuable bad-basin insurance but can disturb already-good Adam trajectories.
+                evidence: [C11, E051]
+              - id: N039
+                type: experiment
+                title: Shared-prefix reset mechanism fork
+                provenance: user
+                result: EXP-052/053 current reset improved 4 of 4; archive reset improved 3 of 4 with larger rescue-dominated mean gain.
+                lesson: State reset is the safer bounded action; archive reanchor has selective upside and needs a prospective selector.
+                evidence: [C12, E052, E053]
+              - id: N041
+                type: experiment
+                title: Exact incumbent second-action fork
+                provenance: user
+                result: EXP-054 current reset won 1/5 with mean delta +0.407800 and maximum regression +1.787155; archive reset was retained.
+                lesson: The promising plain-prefix action effect did not transfer to the exact incumbent prefix; clock and checkpoint validation caveats limit the evidence class.
+                evidence: [C13, E054]
       - id: N040
         type: pivot
         title: Separate mechanism evidence from leaderboard evidence

@@ -1,11 +1,17 @@
-# Independent review synthesis after EXP-048
+# Independent review synthesis updated through EXP-054
 
-Date: 2026-08-17
+Date: 2026-08-18
 
 Three independent personas reviewed the completed campaign: a senior statistical
 machine-learning researcher, a photonic inverse-design postdoc, and a
 reproducibility/ML-systems researcher. This record distinguishes consensus from
 interpretation and preserves the issues that the short report cannot fully explain.
+
+The EXP-049--053 closeout was then checked against that review. It confirmed the
+selective-rescue interpretation while changing the submission decision: the exact
+archive20/archive60 candidate now has a passing ten-topology comparison against
+Adam, and a shared-prefix fork isolates optimizer-state reset as a small,
+consistent action on four additional topologies.
 
 ## Consensus findings
 
@@ -54,7 +60,25 @@ evidence, not a prospective effect estimate.
 | Does a current-point event moment reset work? | EXP-045 | No for that timing-action bundle (0/3). |
 | Does archive copy matter at a fixed time? | EXP-046/047 | It can rescue failures, but breadth was only 5/10. |
 | Does the EXP-048 selector identify a good early time? | EXP-048 | Not shown; the sole early trigger lost. |
-| Is 80% better than 60%? | Suggested EXP-049 | Plausible and not yet isolated. |
+| Is fixed 80% broadly better than fixed 60%? | EXP-049 | No promotion; 3/5 wins despite favorable mean. |
+| Does the exact candidate beat Adam at 20 minutes? | EXP-051 | Yes on the frozen mean/bootstrap gate; 6/10 wins. |
+| Does one state reset help after a shared prefix? | EXP-052/053 | Current reset 4/4; archive reset 3/4 with larger rescue. |
+| Should the exact incumbent use current reset at 60%? | EXP-054 | No promotion: 1/5 wins, positive mean delta, excessive regression; evidence caveat applies. |
+
+## New quantitative synthesis
+
+EXP-051 candidate mean was `1.577190` versus `2.492913` for paired Adam, a
+36.7% reduction and paired mean delta `-0.915723`. Its median paired delta was
+`-0.148931`, and the frozen one-sided bootstrap upper 95% bound was `-0.118168`.
+The candidate won 5/6 cases where Adam loss exceeded two but only 1/4 easier
+cases. This is objective-aligned evidence because the competition scores a mean,
+but it also exposes controller risk.
+
+Across the four EXP-052/053 forks, continuation mean was `1.004765`, current-point
+state-reset mean `0.828803`, and archive-reset mean `0.666395`. Current reset
+improved all four with mean delta `-0.175962`; archive reset improved three with
+mean delta `-0.338370` and maximum regression `+0.005544`. The sample is too
+narrow to fit a selector from absolute loss.
 
 ## Process lessons
 
@@ -71,18 +95,18 @@ evidence, not a prospective effect estimate.
   consistency, not full scientific replay. Do not describe it as recomputing every
   gate or table.
 
-## Smallest next sequence
+## Final first-round sequence
 
-1. Compare fixed 80% versus fixed 60% on five fresh 600-second paired topologies,
-   with the identical 20% action and identical archive-copy/full-Adam second action.
-2. If late timing wins, compare the unchanged dynamic selector against fixed 80%
-   on five new pairs. Count selector value only on genuine pre-80% activations.
-3. Before another schedule change, use common-state suffix forks around 55%, 60%,
-   and 80% to distinguish action effect from ordinary wall-clock trajectory noise.
-4. Then perform a strict-clock ten-topology comparison against plain Adam at 1,200
-   seconds. Long-horizon transfer comes only after breadth.
+EXP-054 executed the bounded five-topology contrast and current reset failed all
+three numerical promotion conditions. Archive20/archive60 was retained and the
+audited ZIP was uploaded as Codabench submission 48. The gate carries an evidence
+caveat: parameter generation preceded logging, clock order/full row identity were
+not mechanically checked by the summarizer, and fork arrays were not synchronized
+locally. These defects prevent describing EXP-054 as fully strict-clock evidence;
+they do not reverse its failed numerical promotion or the independent EXP-051
+selection of the submitted archive policy.
 
-The literature supports observable restart signals in accelerated methods,
-basin-sensitive local refinement in photonic inverse design, and global--local
-portfolios. It does not validate this particular Adam/archive selector. That claim
-must come from the controlled experiments above.
+The literature supports observable restart signals in accelerated methods and
+explicit perturb/local-search/acceptance cycles in basin hopping. It does not
+support a universal tail fraction or validate this Adam/archive selector. The
+failed EXP-045 trigger must not be revived by analogy.

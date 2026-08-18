@@ -2,10 +2,10 @@
 title: "Learn2Design 2026 optimizer research campaign"
 status: active
 date_created: "2026-08-17"
-last_updated: "2026-08-17"
+last_updated: "2026-08-18"
 ara_schema: "0.1-inspired"
 src_mode: repo_snapshot
-snapshot_cutoff: "EXP-048"
+snapshot_cutoff: "EXP-054"
 live_experiment_excluded: "none"
 ---
 
@@ -17,9 +17,20 @@ exploration history, negative results, and raw evidence. The operational `.weco`
 directory remains an ignored laboratory; this artifact is the immutable view that
 can be inspected from a clean clone.
 
-The current snapshot ends at completed EXP-048. Its six validated raw rows and
-frozen passing gate are included. A live experiment is never moved, copied,
+The current snapshot ends at completed EXP-054. It includes EXP-049's five-pair
+timing gate, EXP-051's ten-pair candidate-versus-Adam gate, and the EXP-052/053
+shared-prefix mechanism forks. EXP-054 rejected replacing the incumbent's second
+archive action with a current-point reset, but carries an evidence caveat because
+its strict-clock condition was not mechanically validated and its fork arrays were
+not synchronized locally. A live experiment is never moved, copied,
 summarized, or crystallized while it is running; no experiment is currently live.
+
+The strongest submission-facing result is EXP-051: the exact local
+archive20/archive60 candidate reached mean loss `1.577190` versus `2.492913` for
+matched Adam over ten 20-minute topologies and passed its frozen gate. This exact
+candidate was uploaded as Codabench submission 48 and is awaiting organizer
+evaluation; submission 42 is an earlier policy. EXP-052/053 show preliminary
+action-level headroom, while EXP-054 retained the archive20/archive60 policy.
 
 ## Layer index
 

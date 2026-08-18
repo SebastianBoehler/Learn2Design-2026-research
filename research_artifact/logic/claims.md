@@ -119,3 +119,60 @@
   seed-123 fixed row preceded the final freeze and was rerun. Substituting the old
   fixed loss preserves two wins but changes mean delta from `-0.824254` to
   `-0.161665`. This is not a confirmatory or four-hour estimate.
+
+## C10 — fixed 80% timing did not replace fixed 60%
+
+- **Statement:** Moving only the second archive-copy/full-state reset from 60% to
+  80% improved the five-topology mean by `0.141659` but won only three pairs and
+  failed the frozen four-win breadth condition.
+- **Status:** rejected-for-promotion
+- **Provenance:** ai-executed, user-confirmed
+- **Falsification criteria:** raw replay changes validity, win count, or mean
+  delta.
+- **Proof:** E049
+- **Scope:** seeds 126--130, optimizer seed 49101, 600 seconds per arm.
+
+## C11 — the archive20/archive60 candidate beat paired Adam at 20 minutes
+
+- **Statement:** The exact strict-clock candidate reduced mean loss from
+  `2.492913` to `1.577190` on ten fresh paired topologies, won 6/10, and passed
+  its frozen mean/bootstrap gate.
+- **Status:** supported-bounded
+- **Provenance:** ai-executed, user-confirmed
+- **Falsification criteria:** any paired row, source identity, or strict-clock
+  invariant fails, or raw replay changes the frozen gate.
+- **Proof:** E051
+- **Scope:** seeds 137--146, optimizer seed 51101, 1,200 seconds per arm. This is
+  public-topology short-clock evidence, not an organizer four-hour score. The
+  exact ZIP is local and distinct from uploaded submission 42.
+
+## C12 — a mid-run optimizer-state reset has consistent small forked benefit
+
+- **Statement:** After an exact shared ten-minute Adam prefix, resetting Adam at
+  the current point improved all four tested ten-minute tails with mean paired
+  delta `-0.175962`; archive reanchor plus reset improved 3/4 with larger mean
+  delta `-0.338370` driven by one rescue.
+- **Status:** supported-preliminary
+- **Provenance:** ai-executed, user-confirmed
+- **Falsification criteria:** any fork fingerprint differs across arms or raw
+  replay changes the reported losses.
+- **Proof:** E052, E053
+- **Scope:** seeds 147--150, one optimizer seed per experiment, 600-second prefix
+  plus 600-second tail. This is causal action evidence, not an end-to-end policy
+  estimate.
+
+## C13 — EXP-054 retained archive20/archive60 with an evidence caveat
+
+- **Statement:** After the exact incumbent prefix, current-point reset won one of
+  five forks against archive reanchor, with paired mean delta `+0.407800` and
+  maximum regression `+1.787155`; it therefore failed every numerical promotion
+  condition and archive20/archive60 was retained.
+- **Status:** supported-descriptive-qualified
+- **Provenance:** ai-executed, user-confirmed
+- **Falsification criteria:** replay changes the five paired endpoint losses or
+  the frozen numerical gate. Strict-clock confirmation is explicitly excluded.
+- **Proof:** E054
+- **Scope:** seeds 151--155, optimizer seed 54101, 720-second prefix plus
+  480-second tails. Parameter generation preceded logging, the gate did not
+  mechanically validate clock order/full row identity, and local fork arrays are
+  absent. This is failed-promotion evidence, not a fully strict-clock estimate.

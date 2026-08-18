@@ -110,3 +110,66 @@
   the 80% action, seed 124 won through fallback, and the 55% trigger on seed 125
   lost.
 - **Evidence:** `archive:.weco/overnight_a100/exp048_dynamic_archive_timing/results/gate_report.json`
+
+## E049 — fixed 80% versus fixed 60% archive timing
+
+- **Verifies:** C10
+- **Setup:** topology seeds 126--130; optimizer seed 49101; 600 seconds per arm;
+  paired bases and identical first archive-copy/full reset at 20%.
+- **Contrast:** identical second archive-copy/full reset at fixed 60% versus 80%.
+- **Gate:** all validity conditions, at least four candidate wins, negative paired
+  median, and paired mean delta at most `-0.05`.
+- **Outcome:** failed; 3/5 wins, fixed-60 mean `2.039536`, fixed-80 mean
+  `1.897877`, paired mean delta `-0.141659`. Only the four-win condition failed.
+- **Evidence:** `archive:.weco/overnight_a100/exp049_fixed_archive_timing/results/gate_report.json`
+
+## E051 — exact submission candidate versus Adam
+
+- **Verifies:** C11
+- **Setup:** topology seeds 137--146; optimizer seed 51101; strict clock; 1,200
+  seconds per arm; paired bases and counterbalanced arm order.
+- **Contrast:** clipped Adam 0.2 versus the exact archive20/archive60 candidate.
+- **Gate:** complete valid ten-topology pairs, negative paired mean, and one-sided
+  bootstrap upper 95% bound below zero. Win count is descriptive, not a veto.
+- **Outcome:** passed; 6/10 wins, Adam mean `2.492913`, candidate mean `1.577190`,
+  paired mean delta `-0.915723`, paired median `-0.148931`, bootstrap upper bound
+  `-0.118168`.
+- **Evidence:** `archive:.weco/overnight_a100/exp051_submission_vs_adam/results/gate_report.json`
+
+## E052 — three-topology shared-prefix reset mechanism fork
+
+- **Verifies:** C12
+- **Setup:** topology seeds 147--149; optimizer seed 52101; one 600-second plain
+  Adam prefix and three independent 600-second tails from the exact checkpoint.
+- **Contrast:** continue full state, reset state at current point, or reanchor at
+  finite-feasible archive and reset state.
+- **Outcome:** current reset won 3/3 with mean delta `-0.226527`; archive reset won
+  2/3 with mean delta `-0.446797` and was selected by the frozen gate.
+- **Evidence:** `archive:.weco/overnight_a100/exp052_reset_mechanism_fork/results/gate_report.json`
+
+## E053 — fresh extension of the mechanism fork
+
+- **Verifies:** C12
+- **Setup:** untouched topology seed 150; optimizer seed 53101; identical
+  600-second prefix and tail protocol to E052.
+- **Outcome:** continuation `0.470113`, current reset `0.445845`, archive reset
+  `0.457025`; both reset actions improved the continuation, and current reset won.
+- **Evidence:** `archive:.weco/overnight_a100/exp053_mechanism_extension/results/gate_report.json`
+
+## E054 — incumbent second-action fork
+
+- **Verifies:** C13
+- **Setup:** topology seeds 151--155; optimizer seed 54101; 720-second exact
+  incumbent prefix with its 20% archive action, followed by two 480-second tails.
+- **Contrast:** archive reanchor plus full Adam reset versus retaining the current
+  point plus full Adam reset at the same 60% boundary.
+- **Gate:** promote current reset only with at least four wins, negative paired
+  mean delta, maximum regression at most `0.05`, and complete identity/clock/source
+  validation.
+- **Outcome:** numerical promotion failed: 1/5 wins, paired mean delta `+0.407800`,
+  median `+0.002593`, maximum regression `+1.787155`; retain archive reset.
+- **Qualification:** the persisted gate did not mechanically validate the clock
+  condition or full row identity, parameter generation preceded logging, and fork
+  arrays were not synchronized locally. Preserve the numbers as descriptive
+  failed-promotion evidence rather than a fully valid confirmatory gate.
+- **Evidence:** `archive:.weco/overnight_a100/exp054_incumbent_second_action_fork/results/gate_report.json`

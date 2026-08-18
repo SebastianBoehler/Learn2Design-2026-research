@@ -4,26 +4,26 @@ Generated from raw JSON; exact duplicate mirrors, local gates, smokes, debug art
 
 ## Executive read
 
-- **281 unique finite run-like artifacts** were catalogued; **280** are performance evidence across 31 experiment labels. Diagnostic replays remain in the catalog but not in score aggregates. 226 runs include quarter-clock feasible-loss curves.
-- Campaign losses range from **0.345** to **5.410** (median **3.954**). These are heterogeneous topologies, clocks, and evidence classes, not one leaderboard estimate.
+- **315 unique finite run-like artifacts** were catalogued; **314** are performance evidence across 35 experiment labels. Diagnostic replays remain in the catalog but not in score aggregates. 260 runs include quarter-clock feasible-loss curves.
+- Campaign losses range from **0.345** to **5.410** (median **3.831**). These are heterogeneous topologies, clocks, and evidence classes, not one leaderboard estimate.
 - The public optimized-design corpus contains **823 negative-loss designs** out of 29,650 (2.78%), with a best saved loss of **-0.399**.
-- Parsed frozen paired gates with numerical deltas: 27 total, 11 passed, 16 failed, remainder informational/implicit.
+- Parsed frozen paired gates with numerical deltas: 28 total, 11 passed, 17 failed, remainder informational/implicit.
 - The official 4-hour `AdamGD` baseline is 1.1 +/- 0.3. Most of our short clocks are above it; some shared-checkpoint and selected-seed arms approach or beat it, but they are not submission-equivalent 10-topology evidence.
 
 ## Evidence inventory
 
 | Evidence scope | Rows |
 |---|---|
-| development | 97 |
-| fresh paired | 68 |
+| development | 121 |
+| fresh paired | 78 |
 | shared checkpoint | 57 |
 | submission-clock | 45 |
 | validation | 13 |
 
 | Method family | Rows |
 |---|---|
-| Adam-like | 111 |
-| schedule/reset | 89 |
+| Adam-like | 135 |
+| schedule/reset | 99 |
 | population/search | 42 |
 | geometry/constraint | 15 |
 | semantic init | 12 |
@@ -38,9 +38,9 @@ Generated from raw JSON; exact duplicate mirrors, local gates, smokes, debug art
 | 120 | 18 |
 | 180 | 15 |
 | 300 | 92 |
-| 600 | 34 |
+| 600 | 48 |
 | 900 | 15 |
-| 1200 | 47 |
+| 1200 | 67 |
 | 1800 | 13 |
 | 3600 | 6 |
 
@@ -71,17 +71,17 @@ Sorted by raw mean loss. This table deliberately retains evidence scope and budg
 | EXP-036 | semantic-overlay-adam-0.2 | fresh paired | 3600 | 3 | 1.105 | 0.414 | 0.684 |
 | EXP-047 | fixed-reset20-reset60-archive-adam-0.2 | fresh paired | 1200 | 10 | 1.244 | 0.340 | 0.462 |
 | EXP-048 | dynamic-reset20-archive-evidence-adam-0.2 | fresh paired | 600 | 3 | 1.406 | 0.219 | 1.057 |
+| EXP-051 | submission-archive20-archive60-adam-0.2 | development | 1200 | 10 | 1.577 | 0.455 | 0.424 |
 | EXP-028 | midpoint-moment-reset-adam-0.2 | shared checkpoint | 1500 | 3 | 1.729 | 1.142 | 0.408 |
 | EXP-036 | random-base-adam-0.2 | fresh paired | 3600 | 3 | 1.731 | 1.237 | 0.384 |
 | LEGACY | scheduled-adam | development | 600 | 2 | 1.753 | 1.009 | 0.744 |
 | EXP-028 | prewarmed-fixed-adam-0.2 | shared checkpoint | 1500 | 3 | 1.834 | 1.091 | 0.704 |
 | EXP-041 | submission-clock-reset20-reset60-adam-0.2 | submission-clock | 1200 | 3 | 1.836 | 1.072 | 0.545 |
 | EXP-030B | squeezer-angle-gauge-recenter | shared checkpoint | 1200 | 3 | 1.851 | 1.101 | 0.657 |
+| EXP-049 | fixed-reset20-archive80-adam-0.2 | fresh paired | 600 | 5 | 1.898 | 0.624 | 0.631 |
 | EXP-037 | submission-clock-random-base-adam-0.2 | submission-clock | 300 | 3 | 1.986 | 0.172 | 1.810 |
 | EXP-047 | fixed-reset20-reset60-current-adam-0.2 | fresh paired | 1200 | 10 | 2.007 | 0.511 | 0.475 |
 | EXP-043 | submission-clock-reset20-reset60-adam-0.2 | submission-clock | 1800 | 3 | 2.022 | 1.030 | 0.687 |
-| EXP-041 | submission-clock-adam-0.2 | submission-clock | 1200 | 3 | 2.076 | 1.247 | 0.640 |
-| EXP-034 | semantic-overlay-adam-0.2 | fresh paired | 300 | 3 | 2.079 | 0.473 | 1.429 |
 
 ## Convergence and late learning
 
@@ -93,9 +93,9 @@ A `meaningful late gain` is preregistered here as an improvement greater than 0.
 | 120 | 18 | 0.101 | 0.068 | 55.6% |
 | 180 | 11 | 0.304 | 0.175 | 72.7% |
 | 300 | 80 | 0.211 | 0.022 | 45.0% |
-| 600 | 32 | 0.221 | 0.052 | 50.0% |
+| 600 | 46 | 0.330 | 0.103 | 56.5% |
 | 900 | 15 | 0.147 | 0.000 | 26.7% |
-| 1200 | 47 | 0.240 | 0.025 | 42.6% |
+| 1200 | 67 | 0.249 | 0.023 | 38.8% |
 | 1800 | 12 | 0.214 | 0.001 | 25.0% |
 | 3600 | 6 | 0.020 | 0.000 | 16.7% |
 
@@ -130,6 +130,7 @@ A `meaningful late gain` is preregistered here as an improvement greater than 0.
 | EXP-046 | EXP-046-archive-reanchor-screen-candidate | 3 | 2 | -0.179 | 0.135 | True |
 | EXP-047 | EXP-047-archive-reanchor-confirmation-candidate | 10 | 5 | -0.763 | 0.469 | False |
 | EXP-048 | EXP-048-dynamic-archive-timing-candidate | 3 | 2 | -0.824 | 1.065 | True |
+| EXP-049 | EXP-049-fixed-archive-timing-candidate | 5 | 3 | -0.142 | 0.361 | False |
 
 Negative paired delta favors the candidate. A lower final mean is not sufficient when a gate also requires a causal mechanism, feasibility, timing, or submission-clock invariant.
 

@@ -65,3 +65,48 @@
 - **Bound:** Learn2Design's objective is static; our reset benefit must therefore
   be attributed to trajectory/basin effects, not assumed non-stationarity.
 - **URL:** https://papers.nips.cc/paper_files/paper/2023/hash/e4bf5c3245fd92a4554a16af9803b757-Abstract-Conference.html
+
+## R07 — stochastic gradient descent with warm restarts
+
+- **Citation:** Loshchilov and Hutter, *SGDR: Stochastic Gradient Descent with
+  Warm Restarts*, ICLR 2017.
+- **Type:** mechanism contrast.
+- **Import:** restart cycles can reallocate local refinement time, and cycle
+  lengths need not be equal.
+- **Bound:** SGDR raises a learning-rate schedule while retaining parameters; it
+  is not a full Adam-state reset or feasible-archive jump.
+- **URL:** https://arxiv.org/abs/1608.03983
+
+## R08 — classical basin hopping
+
+- **Citation:** Wales and Doye, *Global Optimization by Basin-Hopping and the
+  Lowest Energy Structures of Lennard-Jones Clusters Containing up to 110 Atoms*,
+  Journal of Physical Chemistry A 101, 5111--5116, 1997.
+- **Type:** global/local search mechanism contrast.
+- **Import:** explicit perturbation, local minimization, and acceptance transform
+  search into basin-to-basin moves.
+- **Bound:** resetting Adam or reanchoring at an existing archive does not itself
+  create new proposals and should not be called basin hopping.
+- **DOI:** https://doi.org/10.1021/jp970984n
+
+## R09 — universal independent restart schedules
+
+- **Citation:** Luby, Sinclair, and Zuckerman, *Optimal Speedup of Las Vegas
+  Algorithms*, Information Processing Letters 47, 173--180, 1993.
+- **Type:** restart-allocation analogy.
+- **Import:** bounded restart schedules can hedge against unknown heavy-tailed
+  completion times.
+- **Bound:** the theory assumes independent randomized trials; Learn2Design resets
+  share a clock, trajectory, topology, and persistent archive.
+- **DOI:** https://doi.org/10.1016/0020-0190(93)90029-9
+
+## R10 — Hyperband resource allocation
+
+- **Citation:** Li et al., *Hyperband: A Novel Bandit-Based Approach to
+  Hyperparameter Optimization*, JMLR 18, 2018.
+- **Type:** experiment-efficiency dependency.
+- **Import:** screen more configurations cheaply and allocate larger budgets only
+  to survivors.
+- **Bound:** it supports the campaign funnel but does not prescribe an in-run
+  reset time or prove that a ten-minute ordering transfers.
+- **URL:** https://jmlr.csail.mit.edu/papers/v18/16-558.html
