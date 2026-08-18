@@ -1,6 +1,6 @@
 from pathlib import Path
 
-SNAPSHOT_CUTOFF = "EXP-054"
+SNAPSHOT_CUTOFF = "EXP-055"
 LIVE_EXPERIMENT = "none"
 LIVE_PATH_MARKER = "__no_live_experiment__"
 
@@ -22,6 +22,7 @@ SOURCE_ROOTS = (
     ".weco/uifo_adam_proxy",
     "docs",
     "learn2design",
+    "lab/experiments",
 )
 SOURCE_FILES = ("README.md", "LICENSE", "pyproject.toml")
 SKIP_SOURCE_PARTS = {

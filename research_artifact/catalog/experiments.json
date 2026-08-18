@@ -89,6 +89,13 @@
       "evidence": ["archive:.weco/overnight_a100/exp054_incumbent_second_action_fork/results/gate_report.json"]
     },
     {
+      "id": "EXP-055",
+      "type": "experiment",
+      "title": "Prospective archive-versus-continuation selector fork",
+      "status": "descriptive-selector-rejected",
+      "evidence": ["archive:.weco/overnight_a100/exp055_selector_fork/results/gate_report.json"]
+    },
+    {
       "id": "SUB-42",
       "type": "submission",
       "title": "Prefix20 current reset60",
@@ -117,8 +124,10 @@
     {"source": "EXP-049", "target": "EXP-051", "relation": "retained_60_percent_for"},
     {"source": "EXP-051", "target": "EXP-052-053", "relation": "motivated"},
     {"source": "EXP-052-053", "target": "EXP-054", "relation": "required_exact_prefix_test"},
+    {"source": "EXP-054", "target": "EXP-055", "relation": "motivated_selector_fork"},
     {"source": "EXP-051", "target": "SUB-48", "relation": "promoted_to"},
     {"source": "EXP-054", "target": "SUB-48", "relation": "retained"},
+    {"source": "EXP-055", "target": "SUB-48", "relation": "retained"},
     {"source": "SUB-42", "target": "SUB-48", "relation": "superseded_by"}
   ]
 }

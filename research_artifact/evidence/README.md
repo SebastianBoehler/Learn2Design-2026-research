@@ -1,7 +1,7 @@
 # Evidence contract
 
 Raw JSON is authoritative. `raw_snapshot.zip` contains exact repository-relative
-bytes from completed experiments through EXP-054; `manifest.json` records every
+bytes from completed experiments through EXP-055; `manifest.json` records every
 member's byte size and SHA-256. The standalone validator checks the archive without
 accessing `.weco`.
 
@@ -26,10 +26,12 @@ only their final summary.
 - `reports/offline_analysis_summary.md`: no-GPU prefix-transfer and checkpoint
   geometry diagnostics, explicitly without a four-hour prediction.
 
-Derived tables never override raw evidence. EXP-045 through EXP-054 claims point
+Derived tables never override raw evidence. EXP-045 through EXP-055 claims point
 directly to frozen raw gate reports. EXP-054's numerical failed-promotion decision
 is preserved with an explicit clock/checkpoint caveat. The artifact was rebuilt
-only after every scored EXP-054 row persisted and all scoped pods stopped.
+only after every scored EXP-054 row persisted and all scoped pods stopped. EXP-055
+was crystallized only after all six strict pairs and the gate report persisted and
+every scoped pod was verified stopped.
 
 ## Archive URI format
 

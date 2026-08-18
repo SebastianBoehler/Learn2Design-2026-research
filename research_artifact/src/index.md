@@ -1,7 +1,7 @@
 # Executable source index
 
 `source_snapshot.zip` is a deterministic archive of the ignored research source
-through completed EXP-054. It preserves original repository-relative paths so an
+through completed EXP-055. It preserves original repository-relative paths so an
 agent can extract it at the repository root and inspect the exact implementation.
 Every member is bound by `source_manifest.json`.
 
@@ -26,6 +26,7 @@ caches and virtual environments. No experiment is currently excluded as live.
 | reset mechanism fork | `.weco/overnight_a100/exp052_reset_mechanism_fork/` |
 | fresh mechanism extension | `.weco/overnight_a100/exp053_mechanism_extension/` |
 | incumbent second-action fork | `.weco/overnight_a100/exp054_incumbent_second_action_fork/` |
+| prospective selector fork | `lab/experiments/exp055/` |
 | shared runtime metrics | `.weco/overnight_a100/runtime_metrics.py` |
 | campaign handoffs | `.weco/handoffs/` |
 | literature search record | `.weco/research/` |

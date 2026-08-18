@@ -18,17 +18,18 @@ def test_latest_experiment_handles_combined_historical_ids() -> None:
         "nodes": [
             {"id": "EXP-052-053", "type": "experiment"},
             {"id": "EXP-054", "type": "experiment"},
+            {"id": "EXP-055", "type": "experiment"},
             {"id": "SUB-48", "type": "submission"},
         ]
     }
-    assert latest_experiment_id(catalog) == "EXP-054"
+    assert latest_experiment_id(catalog) == "EXP-055"
 
 
 def test_cutoff_drift_reports_stale_active_document(tmp_path: Path) -> None:
     active = tmp_path / "README.md"
     active.write_text("Current evidence cutoff: EXP-048\n")
-    assert cutoff_drift((active,), "EXP-054") == [
-        f"active document cutoff drift: {active} does not mention EXP-054"
+    assert cutoff_drift((active,), "EXP-055") == [
+        f"active document cutoff drift: {active} does not mention EXP-055"
     ]
 
 
@@ -39,7 +40,9 @@ def test_snapshot_membership_requires_latest_source_and_raw_gate(tmp_path: Path)
         archive.writestr("README.md", "x")
     with zipfile.ZipFile(raw, "w") as archive:
         archive.writestr("old/results/gate_report.json", "{}")
-    issues = snapshot_membership_issues(source, raw, "exp054_incumbent_second_action_fork")
+    issues = snapshot_membership_issues(
+        source, raw, "lab/experiments/exp055/", "exp055_selector_fork/results/"
+    )
     assert len(issues) == 2
 
 

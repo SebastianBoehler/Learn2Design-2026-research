@@ -1,4 +1,4 @@
-# Independent review synthesis updated through EXP-054
+# Independent review synthesis updated through EXP-055
 
 Date: 2026-08-18
 
@@ -64,6 +64,7 @@ evidence, not a prospective effect estimate.
 | Does the exact candidate beat Adam at 20 minutes? | EXP-051 | Yes on the frozen mean/bootstrap gate; 6/10 wins. |
 | Does one state reset help after a shared prefix? | EXP-052/053 | Current reset 4/4; archive reset 3/4 with larger rescue. |
 | Should the exact incumbent use current reset at 60%? | EXP-054 | No promotion: 1/5 wins, positive mean delta, excessive regression; evidence caveat applies. |
+| Can descent alignment select archive versus continuation? | EXP-055 | No promotion: archive won 5/6, but the frozen selector was correct only 3/6 and trailed always archive. |
 
 ## New quantitative synthesis
 
@@ -79,6 +80,13 @@ state-reset mean `0.828803`, and archive-reset mean `0.666395`. Current reset
 improved all four with mean delta `-0.175962`; archive reset improved three with
 mean delta `-0.338370` and maximum regression `+0.005544`. The sample is too
 narrow to fit a selector from absolute loss.
+
+Across the six strict EXP-055 exact-prefix forks, archive reanchor mean was
+`1.257049` versus `1.816131` for continuation. Archive won 5/6, but seed 159
+favored continuation by `0.019244`, confirming that action value is not perfectly
+uniform. The prospective descent-alignment selector was correct only 3/6 and had
+mean regret `0.059818`; a one-feature threshold is therefore rejected for
+promotion even though conditional control remains a valid research question.
 
 ## Process lessons
 
@@ -105,6 +113,11 @@ not mechanically checked by the summarizer, and fork arrays were not synchronize
 locally. These defects prevent describing EXP-054 as fully strict-clock evidence;
 they do not reverse its failed numerical promotion or the independent EXP-051
 selection of the submitted archive policy.
+
+EXP-055 subsequently executed the strict common-state archive-versus-continuation
+fork on six fresh topologies. It preserved submission 48: always archive had the
+best observed policy mean, while the frozen selector failed to improve it. These
+short-tail labels are descriptive and do not estimate organizer four-hour scores.
 
 The literature supports observable restart signals in accelerated methods and
 explicit perturb/local-search/acceptance cycles in basin hopping. It does not

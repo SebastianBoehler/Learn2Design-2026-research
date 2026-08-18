@@ -31,15 +31,21 @@ def cutoff_drift(paths: tuple[Path, ...], expected: str) -> list[str]:
     return issues
 
 
-def snapshot_membership_issues(source_zip: Path, raw_zip: Path, experiment_marker: str) -> list[str]:
+def snapshot_membership_issues(
+    source_zip: Path,
+    raw_zip: Path,
+    source_marker: str,
+    raw_marker: str | None = None,
+) -> list[str]:
+    raw_marker = raw_marker or source_marker
     issues = []
     with zipfile.ZipFile(source_zip) as archive:
-        if not any(experiment_marker in name for name in archive.namelist()):
-            issues.append(f"source snapshot missing {experiment_marker}")
+        if not any(source_marker in name for name in archive.namelist()):
+            issues.append(f"source snapshot missing {source_marker}")
     with zipfile.ZipFile(raw_zip) as archive:
         names = archive.namelist()
-        if not any(experiment_marker in name and name.endswith("gate_report.json") for name in names):
-            issues.append(f"raw snapshot missing {experiment_marker} gate")
+        if not any(raw_marker in name and name.endswith("gate_report.json") for name in names):
+            issues.append(f"raw snapshot missing {raw_marker} gate")
     return issues
 
 
@@ -98,7 +104,8 @@ def run_checks(repo_root: Path) -> list[str]:
         snapshot_membership_issues(
             repo_root / "research_artifact/src/source_snapshot.zip",
             repo_root / "research_artifact/evidence/raw_snapshot.zip",
-            "exp054_incumbent_second_action_fork",
+            "lab/experiments/exp055/",
+            "exp055_selector_fork/results/",
         )
     )
     issues.extend(

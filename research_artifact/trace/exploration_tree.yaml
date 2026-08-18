@@ -1,5 +1,5 @@
 schema_version: 1
-snapshot_cutoff: EXP-054
+snapshot_cutoff: EXP-055
 tree:
   - id: N001
     type: question
@@ -123,6 +123,13 @@ tree:
                 result: EXP-054 current reset won 1/5 with mean delta +0.407800 and maximum regression +1.787155; archive reset was retained.
                 lesson: The promising plain-prefix action effect did not transfer to the exact incumbent prefix; clock and checkpoint validation caveats limit the evidence class.
                 evidence: [C13, E054]
+              - id: N042
+                type: experiment
+                title: Prospective archive-versus-continuation selector fork
+                provenance: user
+                result: EXP-055 archive won 5/6; the frozen descent-alignment selector was correct 3/6 and underperformed always archive.
+                lesson: Action value can differ by topology trajectory, but descent alignment alone is not a sufficient controller signal.
+                evidence: [C14, E055]
       - id: N040
         type: pivot
         title: Separate mechanism evidence from leaderboard evidence

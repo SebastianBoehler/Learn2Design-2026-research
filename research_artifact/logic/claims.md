@@ -176,3 +176,19 @@
   480-second tails. Parameter generation preceded logging, the gate did not
   mechanically validate clock order/full row identity, and local fork arrays are
   absent. This is failed-promotion evidence, not a fully strict-clock estimate.
+
+## C14 — action value varies by trajectory, but descent alignment is insufficient
+
+- **Statement:** In the six fresh exact-prefix forks, archive reanchor beat
+  continuation on five topologies and reduced mean loss by `0.559083`, while one
+  topology favored continuation. The frozen descent-alignment selector chose the
+  lower-loss arm only 3/6 times and underperformed always archive by `0.056610`.
+- **Status:** supported-descriptive-selector-rejected
+- **Provenance:** ai-executed, user-confirmed
+- **Falsification criteria:** any accepted pair loses its shared fork/source
+  identity, or replay changes the six losses, 5/6 archive win count, or policy
+  means.
+- **Proof:** E055
+- **Scope:** seeds 156--161, optimizer seed 55101, 720-second prefix plus
+  480-second tails. This supports conditional action value, not a validated
+  controller, a four-hour effect estimate, or a submission change.

@@ -108,5 +108,5 @@ def test_snapshot_is_byte_deterministic(tmp_path):
         assert hashlib.sha256(left).digest() == hashlib.sha256(right).digest()
 
     manifest = json.loads((first / "evidence/manifest.json").read_text())
-    assert manifest["snapshot_cutoff"] == "EXP-054"
+    assert manifest["snapshot_cutoff"] == "EXP-055"
     assert manifest["live_experiment_excluded"] == "none"

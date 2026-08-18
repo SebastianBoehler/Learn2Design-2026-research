@@ -1,6 +1,6 @@
 # Current Learn2Design status
 
-Last reconciled: 2026-08-18 17:17 CEST
+Last reconciled: 2026-08-18 21:35 CEST
 
 ## Competition
 
@@ -26,23 +26,25 @@ and paired mean delta `-0.915723`. This is not a four-hour hidden-score estimate
 
 ## Latest experiment
 
-EXP-054 tested archive reanchor versus current-point reset at the 60% action after
-the exact incumbent prefix on topology seeds 151–155. Current-point reset won 1/5;
-paired mean delta was `+0.407800` and maximum regression `+1.787155`. The frozen
-decision was therefore `retain-archive-reset`.
+EXP-055R prospectively tested a one-feature archive-versus-continuation selector
+after the exact incumbent prefix on topology seeds 156–161. Archive reanchor won
+5/6 pairs: always-archive mean loss was `1.257049`, always-continue was `1.816131`,
+and the frozen descent-alignment selector reached `1.313659`. The selector was
+correct 3/6 with mean regret `0.059818`; seed 159 was a genuine continuation win.
+This supports topology/trajectory-dependent action value but rejects descent
+alignment alone as a promoted controller. EXP-055R is descriptive and does not
+change submission 48.
 
-Evidence caveat: EXP-054 did not mechanically satisfy every preregistered evidence
-invariant. Parameter generation occurred before `objective.start_logging()`, the
-gate report did not validate clock order/full row identity, and fork checkpoint
-arrays were not synchronized locally. Treat EXP-054 as descriptive failed-promotion
-evidence, not a fully strict-clock confirmatory gate. The caveat does not change
-submission 48 because the submitted policy was already selected by EXP-051 and
-EXP-054 did not promote a replacement.
+The first EXP-055 attempt was invalidated by non-finite diagnostic serialization;
+EXP-055R restarted every scored row from scratch after a finite-or-null fix. One
+main shard and one extension host failed operationally; incomplete paths were
+archived and seeds 158–159 were recomputed fresh. All six accepted pairs share
+their exact fork fingerprints and frozen campaign source fingerprint.
 
 ## Operations
 
 - No Learn2Design experiment is active or queued.
-- All EXP-054 pods were reported stopped after execution.
+- All EXP-055/EXP-055R pods were verified stopped after execution.
 - Do not query or touch latenttrace or unrelated infrastructure.
 - Raw JSON is authoritative; W&B is secondary telemetry.
 

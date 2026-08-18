@@ -10,6 +10,7 @@ flowchart TD
   EXP_051["EXP-051: Exact archive20/archive60 candidate versus Adam\npassed"]
   EXP_052_053["EXP-052-053: Shared-prefix reset mechanism fork\nhypothesis-generating"]
   EXP_054["EXP-054: Incumbent second-action fork\nrejected-with-evidence-caveat"]
+  EXP_055["EXP-055: Prospective archive-versus-continuation selector fork\ndescriptive-selector-rejected"]
   POL_ADAM02["POL-ADAM02: Clipped Adam 0.2 control\nretained-control"]
   SUB_42["SUB-42: Prefix20 current reset60\nsuperseded"]
   SUB_48["SUB-48: Archive20 archive60\nsubmitting"]
@@ -24,6 +25,8 @@ flowchart TD
   EXP_051 -->|motivated| EXP_052_053
   EXP_051 -->|promoted_to| SUB_48
   EXP_052_053 -->|required_exact_prefix_test| EXP_054
+  EXP_054 -->|motivated_selector_fork| EXP_055
   EXP_054 -->|retained| SUB_48
+  EXP_055 -->|retained| SUB_48
   POL_ADAM02 -->|control_for| EXP_041
   SUB_42 -->|superseded_by| SUB_48

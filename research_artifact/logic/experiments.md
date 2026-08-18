@@ -173,3 +173,22 @@
   arrays were not synchronized locally. Preserve the numbers as descriptive
   failed-promotion evidence rather than a fully valid confirmatory gate.
 - **Evidence:** `archive:.weco/overnight_a100/exp054_incumbent_second_action_fork/results/gate_report.json`
+
+## E055 — prospective archive-versus-continuation selector fork
+
+- **Verifies:** C14
+- **Setup:** topology seeds 156--161; optimizer seed 55101; strict 720-second
+  exact-incumbent prefix followed by independent 480-second archive-reanchor and
+  continuation tails from one byte-verified fork checkpoint.
+- **Contrast:** archive reanchor plus full Adam-state reset versus continuing the
+  exact current point and full Adam state. A selector frozen from EXP-047 chose
+  archive when descent alignment was missing or below `0.25`.
+- **Outcome:** archive won 5/6; always-archive mean `1.257049`, always-continue
+  mean `1.816131`, selector mean `1.313659`. The selector was correct 3/6 with
+  mean regret `0.059818` and maximum regret `0.328033`. Seed 159 was a genuine
+  continuation win (`0.562758` versus archive `0.582002`).
+- **Qualification:** descriptive prospective evidence only; no promotion or
+  submission mutation was authorized. The invalid first attempt was excluded and
+  every accepted EXP-055R row was recomputed under fingerprint
+  `6a0ec80214e58a2c929eb399e63e62ca56dbb80f1052c8d8bb33f6e9feb7f04d`.
+- **Evidence:** `archive:.weco/overnight_a100/exp055_selector_fork/results/gate_report.json`
