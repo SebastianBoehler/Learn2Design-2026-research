@@ -1,34 +1,35 @@
 \section{Problem and method}
 
-Learn2Design evaluates an optimization algorithm on ten hidden interferometer
-topologies.  For each four-hour run, the recorded value is the smallest finite
-loss whose independent physical-feasibility flag is true; the competition score
-is the arithmetic mean of these ten topology minima
-\citep{learn2design2026challenge}.  Topology is therefore the outer
-generalization unit.  An optimizer seed changes one trajectory but does not create
-another leaderboard instance.
+Learn2Design scores one four-hour optimization run on each of ten hidden
+interferometer topologies.  A topology contributes its smallest logged finite loss
+whose independent physical-feasibility flag is true, and the competition score is
+the arithmetic mean of the ten minima \citep{learn2design2026challenge}.  Topology,
+not optimizer seed, is therefore the outer generalization unit.
 
-Our control is clipped Adam with learning rate $0.2$ \citep{kingma2015adam}.
-The algorithm maintains a global archive $(x^\star,\loss^\star)$ containing the
-best finite physically feasible point observed anywhere in the run.  This archive
-survives all optimizer interventions and always remains eligible to determine the
-final score.
+Our control is exact-gradient Adam at learning rate $0.2$, preceded by global-norm
+gradient clipping at one \citep{kingma2015adam}.  The candidate maintains a global
+archive $(x^\star,\loss^\star)$ containing the best finite physically feasible
+point seen during the run.  At 20\% and 60\% of the scored clock, it copies
+$x^\star$ when available and reinitializes Adam's first and second moments and
+bias-correction counter.  The archive survives every intervention and remains
+eligible for the final score.  Compilation and instance-independent warmup occur
+before logging; topology access, initialization, optimization, and resets occur
+inside the scored clock.
 
-The current candidate performs two bounded interventions.  At 20\% it copies the
-feasible archive when available and fully reinitializes Adam's first moment,
-second moment, and bias-correction counter.  From 40\% to 80\%, it checks prior
-logged evaluations every five percentage points.  It performs the identical
-archive copy and full reset at the first check combining (i) less than 0.05
-feasible-best improvement over the trailing 10\% with (ii) a currently infeasible
-point or no feasible evaluation over the trailing 5\%; otherwise it acts at 80\%.
-Between interventions, ordinary exact-gradient Adam continues.  A reset does not
-start a new official trial: history, clock, and feasible archive remain shared.
+This intervention combines parameter source and optimizer state.  To separate
+them, EXP-052/053 ran a common 600-second Adam prefix, serialized the exact current
+parameters, optimizer state, gradient, and feasible archive, then forked three
+independent 600-second tails: (i) continue with full state, (ii) retain the current
+point but reset Adam, or (iii) reanchor at the archive and reset Adam.  Because all
+tails start from the same realized prefix, their differences identify the single
+fork action rather than initialization or pre-fork trajectory noise.
 
-The intervention separates two effects.  First, a full reset removes
-trajectory-dependent moments and makes the next bias-corrected update resemble a
-clipped sign-gradient step.  Second, archive reanchoring returns that update to a
-previously verified physical basin rather than applying it at a potentially
-infeasible current point.  Timing is a third mechanism: it decides when the
-remaining refinement budget is more valuable from the incumbent than from the
-current trajectory.  Reset timing, count, and parameter restoration are therefore
-tested separately.
+The candidate source confirmed in EXP-051 is byte-identical to the local
+archive20/archive60 ZIP.  It is distinct from Codabench submission 42, which uses
+an earlier 20\% restore/60\% moment-reset policy.  Thus the ten-topology result is
+a submission-candidate validation rather than an organizer score.  The audited
+ZIP was subsequently uploaded as Codabench submission 48 and remains awaiting
+organizer evaluation.
+The frozen EXP-051 preregistration's reference to ``submission 48'' is a
+provenance typo, and win count was descriptive rather than a veto; the adjacent
+erratum preserves rather than rewrites that record.

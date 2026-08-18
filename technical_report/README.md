@@ -24,4 +24,5 @@ LaTeX build products.
 5. Replace the draft method/status paragraph only after the final submission
    candidate and clock interpretation are frozen.
 
-Current evidence cutoff: **EXP-048**.
+Current evidence cutoff: **EXP-054**. Submission 48 is awaiting organizer
+evaluation; EXP-054 is reported with its strict-clock/checkpoint caveat.

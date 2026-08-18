@@ -8,6 +8,7 @@
 \usepackage{graphicx}
 \usepackage{lmodern}
 \usepackage{microtype}
+\usepackage{multicol}
 \usepackage{natbib}
 \usepackage{xcolor}
 \usepackage{hyperref}
@@ -29,31 +30,32 @@
 \title{Archive-Preserving Optimizer Resets for\\
 Learn2Design 2026}
 \author{Sebastian B\"ohler\\University of T\"ubingen}
-\date{Working draft --- evidence frozen through EXP-048}
+\date{Working draft --- evidence frozen through EXP-054}
 
 \begin{document}
 \maketitle
 \vspace{-1.2em}
 
 \begin{abstract}
-We study bounded interventions to Adam for differentiable optimization of
-quasi-universal interferometer parameters in the Learn2Design 2026 challenge.
-The current candidate retains a global finite, physically feasible incumbent,
-periodically discards Adam's accumulated state, and can reanchor optimization at
-the retained feasible design.  Paired experiments show that optimizer resets can
-materially change basin traversal, but their benefit depends on topology, reset
-count, timing, and whether parameters are restored.  A two-reset schedule earned
-broader testing; removing its second reset was not robust, an additional fixed
-third reset did not help its exploratory topology, and a tested moment-only event
-scheduler lost all three fresh pairs.  A fixed feasible-archive reanchor at 60\%
-passed a three-topology mechanism screen.  In its ten-topology confirmation it
-reduced mean loss from $2.0071$ to $1.2438$, but won only five pairs and therefore
-failed the frozen breadth gate.  We report this mixed result with its exact scope
-rather than presenting selected single-run minima as a score estimate.  A final
-three-topology causal screen then changed only the second archive-reset timing:
-the trigger-plus-80\% fallback policy reduced mean loss from $2.2304$ to
-$1.4062$, won two of three pairs, and passed its frozen screen.  The outcome
-favors delaying the fixed 60\% action more clearly than the early trigger itself.
+We study bounded interventions to clipped Adam for differentiable optimization
+of quasi-universal interferometer parameters in the Learn2Design 2026 challenge.
+The candidate retains the best finite physically feasible design and twice
+reanchors optimization there while fully resetting Adam.  In a strict-clock,
+topology-paired 20-minute confirmation over ten fresh topologies, it reduced mean
+loss from $2.4929$ to $1.5772$ (36.7\%), won six pairs, and achieved paired mean
+delta $-0.9157$ with a one-sided bootstrap upper 95\% bound of $-0.1182$.
+The mean gain was concentrated on difficult Adam topologies: candidate loss was
+slightly worse on average when Adam already reached loss below two.  A subsequent
+shared-state causal fork isolated one mid-run action.  Resetting Adam at the
+current point improved all four tested plain-prefix topologies by mean $0.1760$; resetting
+after archive reanchoring improved three of four by mean $0.3384$, with one large
+rescue and one $0.0055$ regression.  The evidence supports selective trajectory
+rescue, not measured basin transitions, universal late-tail resetting, repeated
+restarts, or a validated online selector.  A final exact-prefix fork rejected
+substituting current-point reset at 60\%: it won one of five with mean delta
+$+0.4078$.  We therefore submitted archive20/archive60 as Codabench ID 48 and
+report short-clock evidence separately from the unpaired organizer four-hour
+baseline.
 \end{abstract}
 
 \input{sections/method}
@@ -61,6 +63,10 @@ favors delaying the fixed 60\% action more clearly than the early trigger itself
 \input{sections/discussion}
 
 \bibliographystyle{plainnat}
+\footnotesize
+\setlength{\bibsep}{1pt}
+\begin{multicols}{2}
 \bibliography{references}
+\end{multicols}
 
 \end{document}

@@ -1,63 +1,57 @@
-\section{Interpretation and reproducibility}
+\section{Interpretation and final-round decision}
 
-The central empirical lesson is not that resets monotonically improve Adam.
-Rather, an optimizer-state intervention can be useful when it preserves sufficient
-post-reset refinement time and starts from a physically meaningful basin.  The
-large topology reversals motivate breadth across independent topologies before
-spending on longer clocks.  EXP-047 sharpens this point: archive reanchoring
-produced a large mean improvement while winning only half the topologies.  The
-mechanism is therefore promising as a selective rescue, not as an unconditional
-replacement.  EXP-048 tested the corresponding causal timing contrast: fixed and
-adaptive arms used exactly two identical archive-copy/full-reset actions and
-differed only in when the second action executed.  The adaptive arm passed the
-small screen, but the outcome alignment favors a late 80\% action over the 60\%
-control and provides no positive evidence for the early 55\% trigger.  A third
-reset should be tested only after broader timing confirmation, not added here.
+The campaign rejects a simple ``more resets are better'' story.  The feasible
+archive is safety memory; an optimizer reset changes local dynamics; archive
+reanchoring additionally relocates the parameter trajectory.  When Adam already
+finds a strong trajectory, either action can disturb refinement.  When Adam
+remains on a weak trajectory, the same action can rescue several loss units.  This
+explains why EXP-051 strongly improves the official mean while winning only six
+topologies, and why EXP-052/053 finds a small robust current-point benefit but a
+larger, less uniform archive benefit.
 
-This ordering is consistent with, but not established by, adjacent optimization
-literature.  Adaptive accelerated-gradient restarts respond to observed harmful
-momentum rather than a universal iteration count \citep{odonoghue2015adaptive},
-and flexible restarts can be analyzed for one non-convex proximal-gradient family
-\citep{zhou2020flexible}, whereas SGDR primarily restarts the learning-rate schedule
-\citep{loshchilov2017sgdr} and SPAM couples moment resets to gradient-spike
-handling \citep{huang2025spam}.  These are distinct interventions and operate
-under assumptions unlike the present static, constrained objective.  Universal
-independent-restart theory \citep{luby1993optimal} and algorithm portfolios
-\citep{gomes2001portfolios} instead motivate unequal resource allocation under
-uncertain or heavy-tailed search, but do not prescribe our reset count.  We use
-them to formulate ablations, not to transfer performance claims.
+Adjacent literature does not prescribe ``always reset in the last 30\%.''
+Adaptive accelerated-gradient restart instead reacts to objective increase or
+harmful momentum geometry \citep{odonoghue2015adaptive}; SGDR raises the learning
+rate while retaining parameters \citep{loshchilov2017sgdr}; and classical basin
+hopping alternates explicit parameter perturbation, local minimization, and an
+acceptance rule \citep{wales1997basinhopping}.  Universal restart schedules assume
+independent randomized trials \citep{luby1993optimal}, unlike our shared clock and
+persistent archive.  These works motivate signals and causal ablations, not a
+transferable reset time.  Our own event trigger lost 0/3, so its plateau rule is
+not revived by analogy.
 
-The supplied design corpus demonstrates that negative feasible loss is attainable,
-and prior large-scale digital discovery work found many non-human interferometer
-topologies through a pool-based local--global search
-\citep{krenn2025digital}.  Those saved designs and compute regimes are useful
-attainability and mechanism references, not matched Learn2Design timed baselines.
-Our short public-topology experiments likewise cannot establish a four-hour hidden
-score.  The final report will therefore include the submitted implementation and
-organizer result only when those artifacts exist.
+The safest evidence-aligned policy is therefore bounded: preserve the incumbent,
+allow ordinary Adam to establish a trajectory, and permit at most one additional
+late full-state reset.  Current-point reset is the lower-variance default; archive
+reanchoring is the higher-upside rescue.  Executing both sequentially would
+confound the actions and consume refinement time.  A conditional branch is
+scientifically attractive, but four forked topologies are insufficient to fit a
+topology-invariant threshold from absolute loss.  Any selector should use
+trajectory-relative evidence---recent best improvement, current-versus-archive
+loss, feasibility persistence, or harmful update geometry---and must be tested
+prospectively.
 
-More broadly, photonic inverse-design reviews emphasize that exact adjoint
-gradients are efficient local refiners in large non-convex design spaces but do
-not certify global optimality \citep{molesky2018inverse}.  Work on strictly
-feasible photonic parameterizations also treats constraint handling as part of
-the search mechanism rather than an afterthought \citep{schubert2022constraints}.
-This supports a later small proposer--refiner portfolio with a persistent feasible
-archive; it does not justify adding a generator, surrogate, and evolutionary lane
-simultaneously.
+Across four causal forks, current-point reset improved mean loss by $0.176$ but
+median loss by only $0.0247$; archive reanchoring improved mean loss by $0.338$
+but median loss by only $0.0122$.  Removing the single large seed-147 rescue leaves
+mean improvements of $0.0179$ and $0.0063$, respectively.  These are preliminary
+action-level effects, not quantities that can be added to the EXP-051 mean.  The
+EXP-051 candidate already contains two archive resets, the fork starts from plain
+Adam, and a four-hour tail changes the cost of interruption.  We therefore do not
+project a four-hour hidden score from the 20-minute mean or from the organizer's
+unpaired $1.1\pm0.3$ AdamGD reference.
 
-We maintain an agent-native research artifact inspired by
-\citet{liu2026agentnative}.  It separates falsifiable claims, executable source,
-a typed exploration graph, and content-addressed raw evidence.  Rejected gates are
-first-class records containing the tested hypothesis, failure mode, scope, and
-lesson.  This prevents the polished report from erasing negative knowledge while
-also avoiding overgeneralization: ``failed on three topologies at five minutes''
-is not rewritten as ``the method never works.''  The present report is generated
-as a concise human-readable view of that larger reproducible record.
+EXP-054 executed the final five-topology exact-prefix fork.  Current-point reset
+won only one pair, increased mean loss by $0.4078$, and incurred a maximum
+regression of $1.7872$; it failed every numerical promotion condition.  We
+therefore retained archive20/archive60 and uploaded it as Codabench submission 48.
+EXP-054's implementation generated parameters before logging, its summarizer did
+not mechanically validate the clock/full row identity, and its fork arrays were
+not synchronized locally.  We retain the failed-promotion result as qualified
+descriptive evidence rather than a fully strict-clock confirmation.
 
-\paragraph{Current limitation.}
-The official four-hour behavior remains unknown.  The smallest next causal test is
-fixed 80\% versus fixed 60\%, followed only then by dynamic timing versus fixed
-80\%.  Broader timing evidence, long-horizon evidence, final method, and submission
-score are therefore \pending.
-These omissions are deliberate rather than filled with projections from selected
-minima or the public-topology aggregate.
+\paragraph{Scope.}
+EXP-051 is a strong public-topology short-clock result: ten pairs, a passing frozen
+gate, and a 36.7\% lower mean than its matched Adam control.  It is not evidence
+that 20 minutes universally equals four hours.  Submission 48 is awaiting the
+organizer-controlled hidden-topology evaluation, so no leaderboard claim is made.

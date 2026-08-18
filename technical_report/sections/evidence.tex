@@ -1,88 +1,94 @@
 \section{Experimental evidence}
 
-We use topology-paired controls, frozen gates, and exact base hashes; EXP-045 onward
-also separates topology and optimizer seeds and follows the stricter post-start
-construction.  EXP-041--044 used the organizer-example pre-clock warmup
-interpretation.  Small three-topology gates are rejection screens, not estimates
-of the hidden ten-topology mean.  Raw JSON is synchronized and hash-validated after
-each arm, and each recent gate is recomputed from those rows.
-
-Table~\ref{tab:gates} summarizes the reset sequence that produced the current
-candidate.  A negative paired delta favors the listed candidate.  Durations are
-scored seconds per arm.
+We use topology-paired controls, frozen gates, exact source fingerprints, and
+strict post-start construction.  Small three-topology gates reject weak branches;
+ten fresh pairs support submission selection.  Raw JSON remains authoritative.
+A negative paired delta favors the candidate.
 
 \begin{table}[h]
 \centering
 \small
-\caption{Completed reset experiments through EXP-048.}
+\caption{Reset evidence leading to the final candidate and mechanism fork.}
 \label{tab:gates}
 \begin{tabular}{@{}llllrrl@{}}
 \toprule
-Exp. & Candidate contrast & Seeds & Seconds & Wins & Mean $\Delta$ & Decision \\
+Exp. & Contrast & Seeds & Minutes & Wins & Mean $\Delta$ & Decision \\
 \midrule
-041 & resets at 20\%, 60\% vs Adam & 101--103 & 1800 & 3/3 & $-0.960$ & retain \\
-043 & 20\%-only vs two resets & 104--106 & 1800 & 1/3 & $+0.938$ & reject \\
-044 & add fixed 80\% reset & 106 reused & 1800 & 0/1 & $+0.051$ & no promote \\
-045 & event moment reset vs fixed & 107--109 & 300 & 0/3 & $+1.217$ & reject \\
-046 & archive vs current at 60\% & 110--112 & 300 & 2/3 & $-0.179$ & broaden \\
-047 & archive vs current at 60\% & 113--122 & 1200 & 5/10 & $-0.763$ & mixed/reject \\
-048 & timing policy vs fixed 60\% & 123--125 & 600 & 2/3 & $-0.824$ & preliminary \\
+041 & resets 20/60 vs Adam & 101--103 & 30 & 3/3 & $-0.960$ & retain \\
+043 & 20-only vs 20/60 & 104--106 & 30 & 1/3 & $+0.938$ & reject \\
+044 & add fixed 80 reset & 106 reused & 30 & 0/1 & $+0.051$ & reject \\
+045 & event moment reset vs fixed & 107--109 & 5 & 0/3 & $+1.217$ & reject \\
+047 & archive vs current at 60 & 113--122 & 20 & 5/10 & $-0.763$ & mixed \\
+048 & dynamic timing vs fixed 60 & 123--125 & 10 & 2/3 & $-0.824$ & preliminary \\
+051 & archive20/60 vs Adam & 137--146 & 20 & 6/10 & $-0.916$ & pass \\
+052--053 & current reset vs continue & 147--150 & 10+10 & 4/4 & $-0.176$ & descriptive \\
+052--053 & archive reset vs continue & 147--150 & 10+10 & 3/4 & $-0.338$ & descriptive \\
+054 & current vs archive reset & 151--155 & 12+8 & 1/5 & $+0.408$ & reject$^\dagger$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-EXP-041 established that the fixed two-reset schedule could outperform matched
-Adam under its tested 30-minute clock.  EXP-043 then removed only the 60\% reset.
-The ablation lost badly on seeds 104 and 105 but won strongly on seed 106.  This
-rejects both a global removal of the second reset and a claim that the intervention
-is uniformly beneficial across topologies.
+The early ablations establish non-monotonicity.  Two resets beat matched Adam in
+EXP-041; removing the second reset lost two of three in EXP-043, while adding a
+third fixed reset did not help the reused EXP-044 topology.  The EXP-045
+plateau/feasibility-triggered moment reset then lost all three fresh pairs.  Fixed
+archive reanchoring showed large rescues but only 5/10 wins in EXP-047.  EXP-048
+favored delaying the second archive action: both wins used an 80\% trigger or
+fallback, whereas the 55\% trigger lost.  A post-paid source refreeze makes its
+effect estimate preliminary.
 
-The reused-seed EXP-044 probe added a third fixed reset at 80\%.  It finished
-$0.050760$ worse than the two-reset comparator and reduced feasible-evaluation
-density.  Because this was one previously observed topology, it rejects immediate
-promotion only; it does not rule out a third reset selected from online evidence.
+EXP-051 tested the exact archive20/archive60 source against strict-clock Adam on
+ten fresh topologies.  Candidate mean loss was $1.577190$ versus $2.492913$ for
+Adam, a 36.7\% reduction.  The paired mean delta was $-0.915723$, median delta
+$-0.148931$, and the frozen one-sided bootstrap upper 95\% bound was $-0.118168$.
+The candidate won 6/10 and passed its preregistered gate.  The effect was
+asymmetric: on six cases where Adam loss exceeded two, the candidate won five and
+improved mean loss from $3.6389$ to $1.9439$; on the four easier Adam cases it won
+one and worsened mean loss from $0.7739$ to $1.0271$.  This is selective trajectory
+rescue, not measured basin evidence or first-order dominance.
 
-EXP-045 replaced the fixed second reset with a plateau/feasibility-triggered
-moment reset at the current point.  It lost all three fresh pairs, with paired mean
-delta $+1.216818$.  The negative result applies to that timing--action bundle: it
-does not test dynamically timed archive restoration.  EXP-046 therefore held the
-60\% timing and full state reset fixed and changed only the parameter source.  The
-archive-reanchored arm won two of three pairs and improved mean loss by $0.178501$,
-passing the frozen mechanism gate.
+The partial-clock diagnostic also defines an efficient screen.  Candidate-control
+sign agreed with the final 20-minute sign on only 5/10 pairs after two minutes and
+7/10 after five, but on all ten after ten and fifteen minutes.  Ten minutes is
+therefore the first credible screening horizon in this sample, not a guaranteed
+early-stopping theorem.
 
-EXP-047 broadened the same fixed-60\% intervention to ten fresh topologies at
-20 minutes per arm.  All 20 rows and all frozen clock, fingerprint, pairing,
-archive, reset, and replay conditions validated.  Archive reanchoring won five
-of ten pairs.  Its mean was $1.243757$ versus $2.007119$ for the control, a paired
-delta of $-0.763362$; the paired bootstrap upper 95\% bound was $-0.053179$.
-However, the preregistered breadth condition required seven wins, so the gate
-failed.  The median paired delta was $+0.000574$, showing that the mean gain was
-driven by a few large rescues rather than a consistent small improvement.  This
-is useful mechanism evidence, not a hidden-leaderboard estimate.
+EXP-052 and the fresh EXP-053 extension isolated one action after a common
+ten-minute Adam prefix.  Continuing produced mean loss $1.004765$.  Resetting Adam
+at the current point produced $0.828803$ and improved all four tails, with mean
+delta $-0.175962$ and worst delta $-0.004191$.  Archive reanchor plus reset produced
+$0.666395$, improved three tails, and had mean delta $-0.338370$; most of this gain
+came from rescuing seed 147, while its only regression was $+0.005544$.  Selecting
+the better reset arm after observing outcomes would yield $0.655941$, but that
+oracle is not an executable policy and must not be reported as candidate
+performance.
 
-EXP-048 isolated timing from action: both arms copied the same global feasible
-archive and fully reset Adam at 20\% and again once later.  The control executed
-the second action at 60\%; the candidate used logged plateau and current/recent
-feasibility evidence, with an 80\% fallback.  All six final rows validated.  The
-policy won seeds 123 and 124 but lost seed 125; its mean was $1.406156$ versus
-$2.230409$, a paired delta of $-0.824254$.  True triggers fired at 80\% on seed
-123 and 55\% on seed 125; seed 124 won using the 80\% fallback.  Seed 123 had
-already reached its final best before the 80\% action.  The screen therefore
-supports delaying or suppressing the fixed 60\% action more strongly than the
-trigger rule itself.
-
-One paid seed-123 fixed arm preceded the final source freeze and was rerun after
-a source correction, violating the intended fully prospective freeze.  The final
-gate is internally valid, but substituting that earlier fixed loss changes the
-mean delta from $-0.824254$ to $-0.161665$ (still two wins).  We therefore treat
-EXP-048 as preliminary mechanism evidence, not a confirmatory effect estimate.
+EXP-054 then used the exact incumbent prefix and compared its two executable 60\%
+actions.  Current-point reset won 1/5, with paired mean delta $+0.407800$ and
+maximum regression $+1.787155$, so archive reanchor was retained.  The dagger
+marks an evidence qualification: parameter generation preceded logging, the gate
+did not mechanically validate clock order/full row identity, and fork arrays were
+not synchronized locally.  The numerical rejection is preserved but is not
+presented as fully strict-clock confirmatory evidence.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/exp048_paper_summary.pdf}
-\caption{EXP-048 reset times and paired outcomes.  Green/red lines denote a
-dynamic win/loss.  The fixed arm acted at 60\%; the dynamic arm triggered at 80\%
-and 55\% on seeds 123 and 125 and used the 80\% fallback on seed 124. Seed 123's
-winning archive already existed before its late action.}
-\label{fig:exp048}
+\includegraphics[width=\linewidth]{figures/submission_decision_dashboard.pdf}
+\caption{Final decision evidence. (a--c) EXP-051 topology-paired effects,
+running mean, and 20-minute endpoints; the shaded organizer four-hour AdamGD
+reference is external and unpaired. (d) Shared-prefix causal reset actions for
+EXP-052/053.  Negative deltas favor the intervention.}
+\label{fig:decision}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/all_runs_normalized_anytime.pdf}
+\caption{Campaign-wide anytime atlas through EXP-053. Panel A overlays all 260
+curve-bearing runs and reports family means with one-standard-error bands; the
+horizontal coordinate is a fraction of each scored arm, not equal wall-clock
+time. Panel B shows the strongest repeated method--budget screens plus the exact
+EXP-051 candidate--Adam pair, with sample sizes and standard errors. Heterogeneous
+topology sets and clocks make Panel B descriptive rather than a leaderboard.}
+\label{fig:anytime}
 \end{figure}
