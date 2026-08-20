@@ -194,7 +194,7 @@ optimizer.optimize(objective)
 
 <br>
 
-You can find most functionality of the Objective API at [`docs/dfbench_overview.md`](docs/dfbench_overview.md). For a simple explanation of the UIFO loss, see [What objective function is optimized for UIFO?](docs/dfbench/FAQ.md#what-objective-function-is-optimized-for-uifo) or open the [interactive sensitivity loss explorer](docs/sensitivity_loss_explorer.html). In particular, be aware that constrained problems let you [change the penalty function](docs/dfbench_overview.md#power-constraints-and-aux-diagnostics) used during optimization.
+You can find most functionality of the Objective API at [`docs/dfbench_overview.md`](docs/dfbench_overview.md). For a guided explanation from detector physics through bounded search, feasibility, Adam state, resets, and measured evidence, open the [Learn2Design concept lab](docs/concept-lab/) or read its [standalone written companion](docs/concept-lab/README.md). For the UIFO objective reference, see [What objective function is optimized for UIFO?](docs/dfbench/FAQ.md#what-objective-function-is-optimized-for-uifo). In particular, be aware that constrained problems let you [change the penalty function](docs/dfbench_overview.md#power-constraints-and-aux-diagnostics) used during optimization.
 
 ## Install
 
@@ -276,7 +276,7 @@ The repository is organized around a small number of entry points:
 |---|---|
 | `learn2design/` | Package code, including example algorithms and runnable scripts. |
 | `dataset/` | Precomputed UIFO design corpus, dataset README, and loading/evaluation examples. |
-| `docs/` | Competition docs plus the bundled `dfbench` reference pages. |
+| `docs/` | Competition docs, the guided concept lab, and bundled `dfbench` reference pages. |
 | `pyproject.toml` | Package metadata and dependency definitions. |
 
 <details>
@@ -434,6 +434,7 @@ Whenever possible, we recommend communicating with the organizers via GitHub iss
 
 > [!TIP]
 > * [docs/dfbench_overview](docs/dfbench_overview.md) gives a brief overview of all the functionality provided by the Objective and the [dfbench](https://github.com/artificial-scientist-lab/Differometor-Benchmark) package in general.
+> * [docs/concept-lab](docs/concept-lab/) teaches the physical task, optimization state, reset mechanisms, and evidence as one guided sequence.
 > * Check out [Submission](docs/submission.md) and [Scoring](docs/scoring.md) for further details on the submission system and scoring criteria we use in this competition, respectively.
 > * Take a look at the [FAQs](docs/FAQ.md) which might help answer any further questions regarding Learn2Design-2026.
 > * [docs/dfbench](docs/dfbench/) includes a comprehensive documentation of the __dfbench__ package.  

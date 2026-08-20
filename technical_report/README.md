@@ -26,3 +26,11 @@ LaTeX build products.
 
 Current evidence cutoff: **EXP-055**. Submission 48 is awaiting organizer
 evaluation; EXP-055 did not promote its prospective one-feature selector.
+
+## Teaching supplement
+
+The [guided concept lab](../docs/concept-lab/) and its
+[standalone narrative](../docs/concept-lab/README.md) explain the physical task,
+bounded search, feasibility, Adam memory, reset fork, and evidence hierarchy. The
+generated `figures/concept-*` SVG/PDF/PNG files are schematic teaching figures,
+not measured UIFO landscape reconstructions.
