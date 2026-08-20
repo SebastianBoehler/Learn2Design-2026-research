@@ -1,8 +1,11 @@
 import { element, evidenceBadge, unavailableEvidence } from "./components.js";
 import { getState, subscribe, updateState, validateEvidenceBundle } from "./state.js";
 import { renderBounds } from "./chapters/bounds.js";
+import { renderAdam } from "./chapters/adam.js";
 import { renderLoss } from "./chapters/loss.js";
 import { renderPurpose } from "./chapters/purpose.js";
+import { renderReset } from "./chapters/reset.js";
+import { renderSearchPlane } from "./chapters/search-plane.js";
 import { renderTopology } from "./chapters/topology.js";
 
 
@@ -13,6 +16,9 @@ const CHAPTERS = [
   { id: "topology", step: "01", label: "Topology + parameters", render: renderTopology },
   { id: "bounds", step: "02", label: "Bounds + coordinates", render: renderBounds },
   { id: "loss", step: "03", label: "Loss + feasibility", render: renderLoss },
+  { id: "search", step: "04", label: "Search plane + archive", render: renderSearchPlane },
+  { id: "adam", step: "05", label: "Adam point + memory", render: renderAdam },
+  { id: "reset", step: "06", label: "The reset fork", render: renderReset },
 ];
 
 function renderStateStrip(state) {
