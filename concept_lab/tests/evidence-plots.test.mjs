@@ -1,0 +1,38 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+import {
+  buildDeltaSeries,
+  buildForkSeries,
+  validateMeasuredDataset,
+} from "../../docs/concept-lab/evidence-plots.js";
+
+
+const bundle = JSON.parse(readFileSync(new URL("../../docs/concept-lab/data/evidence.json", import.meta.url)));
+
+
+test("EXP-051 delta series preserves topology pairing", () => {
+  const dataset = validateMeasuredDataset(bundle.datasets.exp051);
+  const series = buildDeltaSeries(dataset.rows, "delta");
+
+  assert.deepEqual(series.map((row) => row.seed), Array.from({ length: 10 }, (_, index) => 137 + index));
+  assert.equal(series.filter((row) => row.candidateWins).length, 6);
+  assert.ok(Math.abs(series.reduce((sum, row) => sum + row.delta, 0) / 10 - (-0.9157230556146649)) < 1e-12);
+});
+
+
+test("common-prefix fork series keeps all three arms aligned", () => {
+  const dataset = validateMeasuredDataset(bundle.datasets.exp052_053);
+  const series = buildForkSeries(dataset.rows);
+
+  assert.deepEqual(series.map((row) => row.seed), [147, 148, 149, 150]);
+  assert.deepEqual(Object.keys(series[0]), ["seed", "continue", "resetCurrent", "reanchorArchive"]);
+  assert.ok(series.every((row) => Number.isFinite(row.continue + row.resetCurrent + row.reanchorArchive)));
+});
+
+
+test("measured dataset validation fails closed", () => {
+  assert.throws(() => validateMeasuredDataset({ evidence: { kind: "schematic" }, rows: [] }), /measured/);
+  assert.throws(() => validateMeasuredDataset({ evidence: { kind: "measured" } }), /rows/);
+});

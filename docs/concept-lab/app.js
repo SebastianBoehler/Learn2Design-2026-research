@@ -2,8 +2,10 @@ import { element, evidenceBadge, unavailableEvidence } from "./components.js";
 import { getState, subscribe, updateState, validateEvidenceBundle } from "./state.js";
 import { renderBounds } from "./chapters/bounds.js";
 import { renderAdam } from "./chapters/adam.js";
+import { renderEvidence } from "./chapters/evidence.js";
 import { renderLoss } from "./chapters/loss.js";
 import { renderPurpose } from "./chapters/purpose.js";
+import { renderReconstruction } from "./chapters/reconstruct.js";
 import { renderReset } from "./chapters/reset.js";
 import { renderSearchPlane } from "./chapters/search-plane.js";
 import { renderTopology } from "./chapters/topology.js";
@@ -19,6 +21,8 @@ const CHAPTERS = [
   { id: "search", step: "04", label: "Search plane + archive", render: renderSearchPlane },
   { id: "adam", step: "05", label: "Adam point + memory", render: renderAdam },
   { id: "reset", step: "06", label: "The reset fork", render: renderReset },
+  { id: "evidence", step: "07", label: "Evidence + transfer", render: renderEvidence },
+  { id: "reconstruct", step: "08", label: "Reconstruction check", render: renderReconstruction },
 ];
 
 function renderStateStrip(state) {
@@ -132,10 +136,12 @@ async function loadEvidence() {
     evidenceBundle = validateEvidenceBundle(await response.json());
     updateState({ evidenceAvailable: true });
     status.replaceChildren(evidenceBadge("measured", "validated local evidence bundle"));
+    if (getState().chapter === "evidence") renderCurrentChapter();
   } catch (error) {
     evidenceBundle = null;
     updateState({ evidenceAvailable: false });
     status.replaceChildren(unavailableEvidence(error.message));
+    if (getState().chapter === "evidence") renderCurrentChapter();
   }
 }
 
