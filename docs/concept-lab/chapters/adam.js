@@ -60,7 +60,6 @@ export function renderAdam(root, state) {
   });
 
   root.replaceChildren(element("article", { className: "chapter" }, [
-    element("div", { className: "chapter-kicker", text: "Chapter 5 · Adam is point plus memory" }),
     element("h2", { text: "Resetting Adam changes the search—even when θ does not move." }),
     element("p", { className: "lede", text: "Adam does not choose its next step from the current parameters and gradient alone. Its first moment, second moment, and bias-correction counter are part of the causal search state." }),
     evidenceBadge("schematic", "browser optimizer.js", "Normalized two-coordinate Adam demonstration."),

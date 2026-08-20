@@ -31,7 +31,6 @@ export function renderTopology(root, state) {
     ["squeezer", "strength + angle", "bounded pair"],
   ];
   root.replaceChildren(element("article", { className: "chapter" }, [
-    element("div", { className: "chapter-kicker", text: "Chapter 1 · topology and continuous design" }),
     element("h2", { text: "The graph is fixed. Its physical settings are not." }),
     element("p", { className: "lede", text: "A topology says which optical components exist and how light can travel between them. The optimizer does not rewrite that graph; it tunes the aligned continuous properties of its nodes and paths." }),
     evidenceBadge("schematic", "topology teaching diagram", "Not the measured graph for topology seed 147."),

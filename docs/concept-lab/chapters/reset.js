@@ -65,7 +65,6 @@ export function renderReset(root, state) {
   });
 
   root.replaceChildren(element("article", { className: "chapter" }, [
-    element("div", { className: "chapter-kicker", text: "Chapter 6 · the exact reset fork" }),
     element("h2", { text: "A reset is a precise state transition, not a vague restart." }),
     element("p", { className: "lede", text: "Freeze one common state, then change exactly one action. This isolates whether future progress came from retaining optimizer memory, clearing it, or returning to the best feasible point." }),
     evidenceBadge("schematic", "browser optimizer.js", "The trajectories are illustrative; the three state transitions are exact."),

@@ -62,3 +62,29 @@ def test_controls_use_native_keyboard_semantics_and_reduced_motion() -> None:
     assert 'type: "radio"' in browser_source
     assert 'element("details"' in browser_source
     assert "prefers-reduced-motion: reduce" in styles
+
+
+def test_learning_article_has_no_eyebrow_labels() -> None:
+    browser_source = "\n".join(
+        path.read_text() for path in (ROOT / "docs/concept-lab").rglob("*")
+        if path.suffix in {".html", ".js", ".css"}
+    )
+
+    for forbidden in (
+        "eyebrow", "chapter-kicker", "rail-label", "panel-question", "concept-index",
+    ):
+        assert forbidden not in browser_source
+
+
+def test_browser_renders_one_continuous_learning_article() -> None:
+    html = (ROOT / "docs/concept-lab/index.html").read_text()
+    app = (ROOT / "docs/concept-lab/app.js").read_text()
+
+    assert '<article id="article-root"' in html
+    assert "renderAllSections" in app
+    assert "renderCurrentChapter" not in app
+    for section_id in (
+        "orientation", "purpose", "topology", "bounds", "loss", "search",
+        "adam", "reset", "evidence", "reconstruct",
+    ):
+        assert f'id: "{section_id}"' in app

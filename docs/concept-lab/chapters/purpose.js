@@ -55,7 +55,6 @@ function interferometerDemo() {
 
 export function renderPurpose(root) {
   root.replaceChildren(element("article", { className: "chapter" }, [
-    element("div", { className: "chapter-kicker", text: "Chapter 0 · physical and meta purpose" }),
     element("h2", { text: "First: what physical problem are we solving?" }),
     element("p", { className: "lede", text: "A gravitational wave stretches one effective optical path while compressing another. The detector reads the resulting interference change. Better designs can resolve smaller strain across more frequencies." }),
     evidenceBadge("schematic", "physical teaching diagram", "Arm motion is exaggerated and not to scale."),
@@ -70,13 +69,11 @@ export function renderPurpose(root) {
     ),
     element("div", { className: "two-column" }, [
       element("section", { className: "concept-card" }, [
-        element("span", { className: "concept-index", text: "Physical task" }),
-        element("h3", { text: "Design one detector" }),
+        element("h3", { text: "Physical task: design one detector" }),
         element("p", { text: "For a fixed optical graph, tune continuous parameters to lower broadband strain sensitivity without violating physical power thresholds." }),
       ]),
       element("section", { className: "concept-card" }, [
-        element("span", { className: "concept-index", text: "Meta-learning task" }),
-        element("h3", { text: "Design a way of designing" }),
+        element("h3", { text: "Meta-learning task: design a way of designing" }),
         element("p", { text: "Submit one algorithm that repeatedly learns good settings for unseen topologies under a four-hour wall-clock budget." }),
       ]),
     ]),

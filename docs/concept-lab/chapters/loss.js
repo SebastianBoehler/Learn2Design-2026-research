@@ -92,7 +92,6 @@ export function renderLoss(root) {
   [overall.input, violations.input, severity.input, penaltySelect].forEach((input) => input.addEventListener("input", update));
 
   root.replaceChildren(element("article", { className: "chapter" }, [
-    element("div", { className: "chapter-kicker", text: "Chapter 3 · simulator output, loss, and feasibility" }),
     element("h2", { text: "A low number and a valid instrument are two different facts." }),
     element("p", { className: "lede", text: "The simulator returns a strain-sensitivity curve and constrained optical powers. The loss combines broadband sensitivity with a numeric penalty, while physical feasibility remains a separate boolean used by scoring." }),
     evidenceBadge("schematic", "analytic sensitivity explorer", "Curves teach the official decomposition; they are not an evaluated topology."),

@@ -5,7 +5,7 @@ import { forkBarPlot, pairedDeltaPlot, twoArmPlot, validateMeasuredDataset } fro
 function evidencePanel(title, question, dataset, content) {
   return element("section", { className: "evidence-panel" }, [
     element("div", { className: "evidence-panel-header" }, [
-      element("div", {}, [element("span", { className: "panel-question", text: question }), element("h3", { text: title })]),
+      element("div", {}, [element("h3", { text: title }), element("p", { className: "evidence-question", text: question })]),
       evidenceBadge(dataset.evidence.kind, dataset.evidence.source, dataset.evidence.qualification),
     ]),
     ...content,
@@ -16,7 +16,6 @@ function evidencePanel(title, question, dataset, content) {
 
 function renderUnavailable(root, error) {
   root.replaceChildren(element("article", { className: "chapter" }, [
-    element("div", { className: "chapter-kicker", text: "Chapter 7 · evidence and generalization" }),
     element("h2", { text: "Measured claims stay hidden until their sources validate." }),
     unavailableEvidence(error?.message ?? "The validated evidence bundle has not loaded."),
     element("p", { text: "The schematic chapters remain usable. This chapter never substitutes illustrative or cached numbers for missing measured evidence." }),
@@ -45,7 +44,6 @@ export function renderEvidence(root, state, bundle) {
   const s55 = exp055.summary;
 
   root.replaceChildren(element("article", { className: "chapter" }, [
-    element("div", { className: "chapter-kicker", text: "Chapter 7 · evidence and generalization" }),
     element("h2", { text: "What did the paired runs actually teach us?" }),
     element("p", { className: "lede", text: "A mechanism lesson becomes evidence only when the comparison preserves identity: same topology, paired initialization, compatible clock, and—when testing a reset—one common state before the fork." }),
     evidencePanel(
@@ -101,18 +99,18 @@ export function renderEvidence(root, state, bundle) {
     ),
     element("section", { className: "generalization-grid" }, [
       element("div", {}, [
-        element("span", { className: "panel-question", text: "Why topology-dependent?" }),
         element("h3", { text: "Difficulty and useful reset timing vary by graph" }),
+        element("p", { className: "evidence-question", text: "Why is the effect topology-dependent?" }),
         element("p", { text: "Topology changes the optical pathways, parameter count and coupling, feasible region, and loss geometry. The same reset rule can rescue one graph and slightly regress another." }),
       ]),
       element("div", {}, [
-        element("span", { className: "panel-question", text: "What do ten topologies mean?" }),
         element("h3", { text: "A paired development estimate, not the hidden distribution" }),
+        element("p", { className: "evidence-question", text: "What do ten topologies mean?" }),
         element("p", { text: "Ten selected public topologies reveal heterogeneity and paired mean behavior. They do not prove that hidden topologies are equally difficult, cover every edge case, or determine a four-hour organizer score." }),
       ]),
       element("div", {}, [
-        element("span", { className: "panel-question", text: "What transfers to four hours?" }),
         element("h3", { text: "Invariants transfer more safely than percentages" }),
+        element("p", { className: "evidence-question", text: "What transfers to four hours?" }),
         element("p", { text: "A 60% reset means 60% of the scored clock, so it scales from 12 minutes in a 20-minute screen to 144 minutes in four hours. Its measured benefit does not automatically scale; longer trajectories may settle, escape, or change state." }),
       ]),
     ]),

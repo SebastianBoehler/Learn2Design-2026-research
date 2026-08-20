@@ -40,7 +40,6 @@ export function renderReconstruction(root, state) {
   });
 
   root.replaceChildren(element("article", { className: "chapter" }, [
-    element("div", { className: "chapter-kicker", text: "Chapter 8 · reconstruction check" }),
     element("h2", { text: "Can you rebuild the argument without the diagrams?" }),
     element("p", { className: "lede", text: "Recognition is not understanding. Explain each link from memory, then compare—not for a fake score, but to find which distinction still collapses in your mental model." }),
     evidenceBadge("inferred", "your reconstruction", "Self-comparison exercise; no automated semantic grading."),

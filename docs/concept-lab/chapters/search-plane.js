@@ -90,7 +90,6 @@ export function renderSearchPlane(root, state) {
   });
 
   root.replaceChildren(element("article", { className: "chapter" }, [
-    element("div", { className: "chapter-kicker", text: "Chapter 4 · a 2D window into search" }),
     element("h2", { text: "The trajectory may cross danger. The archive must not." }),
     element("p", { className: "lede", text: "This normalized plane is an analytic teaching projection of a much larger search. It lets us separate the optimizer's transient current point from the best physically feasible point preserved for scoring." }),
     evidenceBadge("schematic", "concept_lab/teaching_model.py", "Analytic 2D construction; not measured UIFO geometry."),

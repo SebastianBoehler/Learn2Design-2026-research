@@ -1,6 +1,6 @@
 # Learn2Design: from physical instrument to reset policy
 
-This is the written companion to the [guided concept lab](./index.html). It stands
+This is the written companion to the [interactive article](./index.html). It stands
 alone: if the interactive diagrams disappeared, the argument, equations, evidence,
 and limitations would still be recoverable here.
 

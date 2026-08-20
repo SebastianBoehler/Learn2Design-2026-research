@@ -26,7 +26,6 @@ export function renderBounds(root, state) {
   slider.addEventListener("input", update);
 
   root.replaceChildren(element("article", { className: "chapter" }, [
-    element("div", { className: "chapter-kicker", text: "Chapter 2 · physical bounds and optimizer coordinates" }),
     element("h2", { text: "Adam searches an unbounded space. The instrument never leaves its box." }),
     element("p", { className: "lede", text: "The submitted optimizer stores coordinates z on the whole real line. A sigmoid maps each z into a valid physical interval before the simulator sees it." }),
     evidenceBadge("schematic", "bounded-coordinate teaching model", "The [0, 1] interval is normalized."),

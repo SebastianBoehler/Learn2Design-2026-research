@@ -12,20 +12,47 @@ import { renderTopology } from "./chapters/topology.js";
 
 
 let evidenceBundle = null;
-const CHAPTERS = [
-  { id: "overview", step: "Start", label: "Core-loop overview", render: renderOverview },
-  { id: "purpose", step: "00", label: "Physical + meta purpose", render: renderPurpose },
-  { id: "topology", step: "01", label: "Topology + parameters", render: renderTopology },
-  { id: "bounds", step: "02", label: "Bounds + coordinates", render: renderBounds },
-  { id: "loss", step: "03", label: "Loss + feasibility", render: renderLoss },
-  { id: "search", step: "04", label: "Search plane + archive", render: renderSearchPlane },
-  { id: "adam", step: "05", label: "Adam point + memory", render: renderAdam },
-  { id: "reset", step: "06", label: "The reset fork", render: renderReset },
-  { id: "evidence", step: "07", label: "Evidence + transfer", render: renderEvidence },
-  { id: "reconstruct", step: "08", label: "Reconstruction check", render: renderReconstruction },
+const SECTIONS = [
+  {
+    id: "orientation", step: "1", label: "The complete problem", render: renderOrientation,
+    bridge: "The loop begins with physics. Before discussing an optimizer, we need to know what the instrument measures and why one good parameter vector is not enough.",
+  },
+  {
+    id: "purpose", step: "2", label: "Physical and meta objective", render: renderPurpose,
+    bridge: "Generalization is possible only after we separate the instrument's fixed structure from the physical quantities the algorithm is allowed to tune.",
+  },
+  {
+    id: "topology", step: "3", label: "Topology and parameters", render: renderTopology,
+    bridge: "Those continuous settings live in physical intervals. The optimizer therefore needs coordinates it can update freely without sending invalid component values to the simulator.",
+  },
+  {
+    id: "bounds", step: "4", label: "Bounds and coordinates", render: renderBounds,
+    bridge: "Box-valid parameters are necessary, but they do not yet describe a valid detector. The simulator must evaluate both sensitivity and coupled physical constraints.",
+  },
+  {
+    id: "loss", step: "5", label: "Loss and feasibility", render: renderLoss,
+    bridge: "Once scoreability is separated from the transient numerical objective, the optimizer can explore risky regions while preserving a distinct feasible incumbent.",
+  },
+  {
+    id: "search", step: "6", label: "Current point and archive", render: renderSearchPlane,
+    bridge: "A search state contains more than its current parameters and archive. Adam also carries a history that changes how the next gradient becomes an update.",
+  },
+  {
+    id: "adam", step: "7", label: "Adam as point plus memory", render: renderAdam,
+    bridge: "This expanded notion of state makes a reset precise: we can keep or replace the point independently of keeping or clearing the optimizer's memory.",
+  },
+  {
+    id: "reset", step: "8", label: "The exact reset fork", render: renderReset,
+    bridge: "The schematic fork establishes what each action means. Paired experiments are then needed to determine what those actions actually caused on tested topologies.",
+  },
+  {
+    id: "evidence", step: "9", label: "Evidence and transfer", render: renderEvidence,
+    bridge: "The final test is reconstruction: if the distinctions form one causal argument, the complete chain should be explainable without relying on the figures.",
+  },
+  { id: "reconstruct", step: "10", label: "Reconstruct the argument", render: renderReconstruction },
 ];
 
-function renderStateStrip(state) {
+function renderStateSummary(state) {
   const values = {
     Topology: state.selectedTopology,
     "Clock position": `${Math.round(state.clockFraction * 100)}%`,
@@ -34,6 +61,7 @@ function renderStateStrip(state) {
     "Reset action": state.resetAction,
   };
   const root = document.querySelector("#state-values");
+  if (!root) return;
   root.replaceChildren(
     ...Object.entries(values).map(([label, value]) =>
       element("div", { className: "state-item" }, [
@@ -44,7 +72,7 @@ function renderStateStrip(state) {
   );
 }
 
-function renderOverview(root) {
+function renderOrientation(root) {
   const badge = evidenceBadge(
     "schematic",
     "concept_lab/teaching_model.py",
@@ -52,8 +80,7 @@ function renderOverview(root) {
   );
   root.replaceChildren(
     element("article", { className: "chapter" }, [
-      element("div", { className: "chapter-kicker", text: "Core loop · orientation" }),
-      element("h2", { text: "What must one submitted algorithm learn to do?" }),
+      element("h2", { text: "The complete problem, from physical signal to optimizer decision" }),
       element("p", {
         className: "lede",
         text: "It receives a detector topology it has never seen, tunes roughly 200 bounded physical parameters, and must preserve its best physically feasible design while a four-hour clock keeps moving.",
@@ -72,17 +99,14 @@ function renderOverview(root) {
       ]))),
       element("div", { className: "concept-grid" }, [
         element("section", { className: "concept-card" }, [
-          element("span", { className: "concept-index", text: "01" }),
           element("h3", { text: "Understand the instrument" }),
           element("p", { text: "The graph fixes what optical components exist. Continuous values decide how that instrument behaves." }),
         ]),
         element("section", { className: "concept-card" }, [
-          element("span", { className: "concept-index", text: "02" }),
           element("h3", { text: "Search without losing validity" }),
           element("p", { text: "Optimizer coordinates, physical bounds, numeric penalties, and physical feasibility are related but distinct." }),
         ]),
         element("section", { className: "concept-card" }, [
-          element("span", { className: "concept-index", text: "03" }),
           element("h3", { text: "Decide when to reset" }),
           element("p", { text: "A reset changes the point, the optimizer memory, or both. The feasible archive remains protected." }),
         ]),
@@ -91,41 +115,75 @@ function renderOverview(root) {
   );
 }
 
-function renderNavigation(activeId) {
+function renderNavigation() {
   const root = document.querySelector("#chapter-navigation");
-  root.replaceChildren(...CHAPTERS.map((chapter) => {
-    const active = chapter.id === activeId;
-    return element("a", {
-      className: `chapter-link${active ? " active" : ""}`,
-      attributes: { href: `#${chapter.id}`, ...(active ? { "aria-current": "page" } : {}) },
+  root.replaceChildren(...SECTIONS.map((section) =>
+    element("a", {
+      className: "chapter-link",
+      attributes: { href: `#${section.id}`, "data-section": section.id },
     }, [
-      element("span", { text: chapter.step }),
-      element("strong", { text: chapter.label }),
-    ]);
-  }));
+      element("span", { text: section.step }),
+      element("strong", { text: section.label }),
+    ]),
+  ));
 }
 
-function renderChapterActions(root, index) {
-  const previous = CHAPTERS[index - 1];
-  const next = CHAPTERS[index + 1];
-  const actions = element("nav", { className: "chapter-actions", attributes: { "aria-label": "Chapter controls" } }, [
-    previous ? element("a", { className: "chapter-button secondary", text: `← ${previous.label}`, attributes: { href: `#${previous.id}` } }) : element("span"),
-    next ? element("a", { className: "chapter-button", text: `${next.label} →`, attributes: { href: `#${next.id}` } }) : element("span"),
+function stateSummary() {
+  return element("aside", { className: "state-summary", attributes: { "aria-label": "Shared search state" } }, [
+    element("div", { className: "state-heading" }, [
+      element("h3", { text: "The search state carried into the next section" }),
+      element("p", { text: "Interactions update this same conceptual state throughout the article." }),
+    ]),
+    element("div", { className: "state-values", attributes: { id: "state-values" } }),
   ]);
-  root.querySelector("article")?.append(actions);
 }
 
-function renderCurrentChapter(focus = false) {
-  const requested = window.location.hash.slice(1) || "overview";
-  const index = Math.max(0, CHAPTERS.findIndex((chapter) => chapter.id === requested));
-  const chapter = CHAPTERS[index];
-  const root = document.querySelector("#chapter-root");
-  updateState({ chapter: chapter.id });
-  chapter.render(root, getState(), evidenceBundle);
-  renderChapterActions(root, index);
-  renderNavigation(chapter.id);
-  document.title = `${chapter.label} · Learn2Design Concept Lab`;
-  if (focus) root.focus({ preventScroll: true });
+function renderSection(section) {
+  const root = document.getElementById(section.id);
+  section.render(root, getState(), evidenceBundle);
+  const heading = root.querySelector("h2");
+  if (heading) {
+    heading.id = `${section.id}-title`;
+    heading.textContent = `${section.step}. ${heading.textContent}`;
+  }
+  if (section.bridge) {
+    root.querySelector(".chapter")?.append(
+      element("p", { className: "section-bridge", text: section.bridge }),
+    );
+  }
+}
+
+function renderAllSections() {
+  const article = document.querySelector("#article-root");
+  const children = [];
+  SECTIONS.forEach((section) => {
+    children.push(element("section", {
+      className: `article-section${section.id === "orientation" ? " orientation" : ""}`,
+      attributes: { id: section.id, "aria-labelledby": `${section.id}-title` },
+    }));
+    if (section.id === "search") children.push(stateSummary());
+  });
+  article.replaceChildren(...children);
+  SECTIONS.forEach(renderSection);
+}
+
+function setActiveSection(id) {
+  document.querySelectorAll(".chapter-link").forEach((link) => {
+    const active = link.dataset.section === id;
+    link.classList.toggle("active", active);
+    if (active) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+}
+
+function observeSections() {
+  if (!("IntersectionObserver" in window)) return;
+  const observer = new IntersectionObserver((entries) => {
+    const visible = entries.filter((entry) => entry.isIntersecting)
+      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (visible) setActiveSection(visible.target.id);
+  }, { rootMargin: "-18% 0px -68%", threshold: [0, 0.2, 0.6] });
+  SECTIONS.forEach(({ id }) => observer.observe(document.getElementById(id)));
 }
 
 async function loadEvidence() {
@@ -135,13 +193,16 @@ async function loadEvidence() {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     evidenceBundle = validateEvidenceBundle(await response.json());
     updateState({ evidenceAvailable: true });
-    status.replaceChildren(evidenceBadge("measured", "validated local evidence bundle"));
-    if (getState().chapter === "evidence") renderCurrentChapter();
+    const confirmation = evidenceBadge("measured", "validated local evidence bundle");
+    confirmation.classList.add("evidence-confirmation");
+    confirmation.textContent = "Measured evidence bundle validated.";
+    status.replaceChildren(confirmation);
+    renderSection(SECTIONS.find(({ id }) => id === "evidence"));
   } catch (error) {
     evidenceBundle = null;
     updateState({ evidenceAvailable: false });
     status.replaceChildren(unavailableEvidence(error.message));
-    if (getState().chapter === "evidence") renderCurrentChapter();
+    renderSection(SECTIONS.find(({ id }) => id === "evidence"));
   }
 }
 
@@ -150,11 +211,14 @@ export function getEvidenceBundle() {
 }
 
 function mount() {
-  renderCurrentChapter();
-  renderStateStrip(getState());
-  subscribe(renderStateStrip);
+  renderNavigation();
+  renderAllSections();
+  renderStateSummary(getState());
+  subscribe(renderStateSummary);
+  observeSections();
   loadEvidence();
-  window.addEventListener("hashchange", () => renderCurrentChapter(true));
+  const requested = window.location.hash.slice(1);
+  if (requested) requestAnimationFrame(() => document.getElementById(requested)?.scrollIntoView());
 }
 
 mount();
