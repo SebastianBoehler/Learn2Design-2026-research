@@ -1,4 +1,4 @@
-import { callout, element, evidenceBadge, metric } from "../components.js";
+import { element, evidenceBadge, explanation, metric } from "../components.js";
 import { adamStep, forkReset } from "../optimizer.js";
 
 
@@ -63,8 +63,8 @@ export function renderAdam(root, state) {
     element("h2", { text: "Resetting Adam changes the search—even when θ does not move." }),
     element("p", { className: "lede", text: "Adam does not choose its next step from the current parameters and gradient alone. Its first moment, second moment, and bias-correction counter are part of the causal search state." }),
     evidenceBadge("schematic", "browser optimizer.js", "Normalized two-coordinate Adam demonstration."),
-    callout(
-      "Prediction: two optimizers sit at exactly the same θ and observe the same gradient. Must they step identically?",
+    explanation(
+      "The current point does not determine Adam's next step",
       "Only if their optimizer states also match. Different moment histories and counters transform the same raw gradient into different effective updates.",
     ),
     cards,

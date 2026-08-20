@@ -45,6 +45,13 @@ splitters, mirrors, paths, and detector exist and how they connect. The aligned
 continuous vector controls properties such as power, reflectivity, tuning, phase,
 and path distance.
 
+Topology is therefore part of the experiment configuration, not the whole
+configuration. It is analogous to a circuit schematic: the wiring is fixed before
+component values and supply settings are chosen. `G` is that fixed structure,
+`theta` contains its tunable settings, and `(G, theta)` is one complete candidate
+design. An optimizer seed changes the stochastic search on the same `G`; it does
+not create a new topology.
+
 ```text
 fixed graph G  ->  choose continuous theta in Theta(G)
 ```
@@ -75,6 +82,15 @@ later coupled physical-feasibility test on simulated powers.
 ## 3. Loss, penalty, and feasibility are different objects
 
 The simulator returns a strain-sensitivity curve and constrained optical powers.
+The sensitivity reference is a parameter-optimized LIGO Voyager curve. Voyager is
+a serious human-engineered baseline, not a proof of global optimality. A value of
+zero matches it on the averaged logarithmic scale; a negative value is better in
+simulation. For example, a value of `-1` means the geometric mean sensitivity
+ratio is `0.1`, about ten times lower strain noise on that aggregate measure.
+Alternative graphs and roughly 200 interacting settings can in principle find
+better interference and noise-cancellation regimes than manual tuning. This does
+not establish real-world buildability, robustness, or control stability.
+
 The numerical objective is
 
 ```text
@@ -96,6 +112,14 @@ Even a zero penalty function does not turn an over-threshold design into a
 feasible one. For each topology, scoring selects the minimum finite loss among
 physically feasible designs. The final score is the arithmetic mean of ten
 topology results.
+
+The checker assigns each constrained port one of three limits: `3.5e6 W` for
+coated mirror and beam-splitter ports, `2e3 W` for their uncoated ports, and
+`1e-2 W` for detector ports. After simulation it divides each power by its limit.
+If the ratios are `0.57`, `1.25`, and `0.50`, the middle port fails and the whole
+candidate is infeasible. Its default penalty contribution is still only
+`e/(1+e) = 0.25/1.25 = 0.20`: that value guides search but cannot override the
+physical flag.
 
 ## 4. Current point versus feasible archive
 
@@ -226,17 +250,15 @@ The evidence ladder is:
 
 Each rung answers a different question.
 
-## Reconstruction check
+## Conclusion
 
-Before opening the lab again, explain from memory:
-
-1. the physical and meta-learning objectives;
-2. the difference between topology, `z`, and `theta`;
-3. why box bounds, numeric penalty, and physical feasibility are distinct;
-4. why the transient point can be infeasible while the archive stays scoreable;
-5. why Adam state changes the next update at the same point;
-6. the three exact reset actions;
-7. what EXP-051, EXP-052/053, and EXP-055 do and do not establish.
+Learn2Design asks an algorithm to design valid instruments across unseen discrete
+structures, not merely minimize a number on one known graph. Bounded coordinates
+keep individual settings legal, power checks decide physical feasibility, and a
+separate archive protects the best scoreable design. Adam's memory makes resets
+causally meaningful. The paired experiments support specific reset effects on
+tested topologies; hidden-topology and four-hour transfer remain empirical
+questions rather than assumptions.
 
 ## Run and regenerate
 

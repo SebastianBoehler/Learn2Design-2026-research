@@ -59,9 +59,46 @@ def test_controls_use_native_keyboard_semantics_and_reduced_motion() -> None:
     styles = (ROOT / "docs/concept-lab/styles.css").read_text()
 
     assert 'type: "range"' in browser_source
-    assert 'type: "radio"' in browser_source
-    assert 'element("details"' in browser_source
     assert "prefers-reduced-motion: reduce" in styles
+
+
+def test_article_shell_is_static_reading_not_a_tutor_interface() -> None:
+    html = (ROOT / "docs/concept-lab/index.html").read_text()
+    browser_source = "\n".join(path.read_text() for path in (ROOT / "docs/concept-lab").rglob("*.js"))
+
+    assert '<nav class="article-contents"' in html
+    assert '<aside class="document-toc"' not in html
+    for forbidden in (
+        'element("textarea"',
+        'element("details"',
+        'type: "radio"',
+        "Reveal comparison answers",
+        "state-summary",
+        "IntersectionObserver",
+    ):
+        assert forbidden not in browser_source
+
+
+def test_article_explains_configuration_power_checks_and_human_reference() -> None:
+    browser_source = "\n".join(path.read_text() for path in (ROOT / "docs/concept-lab").rglob("*.js"))
+
+    for required in (
+        "fixed experiment structure",
+        "3.5 × 10⁶ W",
+        "2 × 10³ W",
+        "1 × 10⁻² W",
+        "LIGO Voyager",
+        "not a proof of global optimality",
+    ):
+        assert required in browser_source
+
+
+def test_swiss_visual_system_avoids_serifs_and_decorative_left_rules() -> None:
+    styles = "\n".join(path.read_text() for path in (ROOT / "docs/concept-lab").glob("*.css"))
+
+    assert "--serif" not in styles
+    assert "border-left" not in styles
+    assert "font-family: var(--font)" in styles
 
 
 def test_learning_article_has_no_eyebrow_labels() -> None:

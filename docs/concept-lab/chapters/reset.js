@@ -1,7 +1,6 @@
 import { element, evidenceBadge } from "../components.js";
 import { adamStep, forkReset } from "../optimizer.js";
 import { svgElement } from "../plots.js";
-import { updateState } from "../state.js";
 
 
 const ACTIONS = [
@@ -46,22 +45,17 @@ function outcomeCard(action, snapshot) {
 
 export function renderReset(root, state) {
   const snapshot = snapshotFromState(state);
-  const choices = element("fieldset", { className: "reset-choices" }, [
-    element("legend", { text: "Before revealing the fork, which action would you choose?" }),
-    ...ACTIONS.map((action, index) => element("label", { className: "reset-choice" }, [
-      element("input", { attributes: { type: "radio", name: "reset-prediction", value: action.id, ...(index === 0 ? { checked: "" } : {}) } }),
-      element("span", {}, [element("strong", { text: action.title }), element("small", { text: action.detail })]),
+  const choices = element("div", { className: "reset-choices", attributes: { "aria-label": "Three reset transitions" } },
+    ACTIONS.map((action) => element("div", { className: "reset-choice" }, [
+      element("strong", { text: action.title }), element("small", { text: action.detail }),
     ])),
-  ]);
-  const reveal = element("button", { className: "action-button", text: "Commit prediction and reveal all three" });
+  );
+  const reveal = element("button", { className: "action-button", text: "Compare the next step from all three states" });
   const outcomes = element("div", { className: "reset-outcomes", attributes: { "aria-live": "polite" } });
   reveal.addEventListener("click", () => {
-    const selected = choices.querySelector("input:checked").value;
-    updateState({ resetAction: selected });
     outcomes.replaceChildren(...ACTIONS.map((action) => outcomeCard(action, snapshot)));
-    reveal.textContent = `Prediction recorded: ${ACTIONS.find((action) => action.id === selected).title}`;
+    reveal.textContent = "All three next steps shown";
     reveal.disabled = true;
-    choices.disabled = true;
   });
 
   root.replaceChildren(element("article", { className: "chapter" }, [

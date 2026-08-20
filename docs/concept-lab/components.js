@@ -13,7 +13,7 @@ export function element(tag, options = {}, children = []) {
 export function evidenceBadge(kind, source, qualification = null) {
   const badge = element("span", {
     className: `evidence-badge evidence-${kind}`,
-    text: kind,
+    text: `Evidence class: ${kind}.`,
     attributes: { title: qualification ? `${source} — ${qualification}` : source },
   });
   badge.setAttribute("aria-label", `${kind} evidence from ${source}`);
@@ -35,10 +35,9 @@ export function metric(label, value, detail = "") {
   ]);
 }
 
-export function callout(question, answer) {
-  const details = element("details", { className: "prediction" }, [
-    element("summary", { text: question }),
-    element("div", { className: "prediction-answer", text: answer }),
+export function explanation(title, body) {
+  return element("section", { className: "explanation" }, [
+    element("h3", { text: title }),
+    element("p", { text: body }),
   ]);
-  return details;
 }

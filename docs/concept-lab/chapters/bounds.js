@@ -1,4 +1,4 @@
-import { callout, element, evidenceBadge, metric } from "../components.js";
+import { element, evidenceBadge, explanation, metric } from "../components.js";
 import { sigmoidMap } from "../plots.js";
 import { updateState } from "../state.js";
 
@@ -40,8 +40,8 @@ export function renderBounds(root, state) {
       element("div", { className: "metric-grid" }, [zMetric, thetaMetric, movementMetric]),
       status,
     ]),
-    callout(
-      "Prediction: does a valid box-mapped θ guarantee a physically feasible detector?",
+    explanation(
+      "Box-valid does not mean physically feasible",
       "No. Box bounds make each parameter individually valid. Physical feasibility is a later coupled test on simulated optical powers.",
     ),
     element("section", { className: "equation-block" }, [

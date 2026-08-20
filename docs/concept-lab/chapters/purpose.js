@@ -1,4 +1,4 @@
-import { callout, element, evidenceBadge } from "../components.js";
+import { element, evidenceBadge, explanation } from "../components.js";
 import { svgElement } from "../plots.js";
 
 
@@ -63,8 +63,8 @@ export function renderPurpose(root) {
       element("p", { className: "equation", text: "h = ΔL / L" }),
       element("p", { text: "Learn2Design tunes an interferometer so its strain sensitivity is lower across 20–5000 Hz while constrained optical powers remain physically acceptable." }),
     ]),
-    callout(
-      "Prediction: why not submit the single best parameter vector we found?",
+    explanation(
+      "Why the submission is an algorithm, not one parameter vector",
       "Because the evaluation topology is unseen. A parameter vector belongs to one graph; the submitted algorithm must produce a strong feasible vector for every new graph.",
     ),
     element("div", { className: "two-column" }, [

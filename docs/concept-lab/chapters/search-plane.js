@@ -1,4 +1,4 @@
-import { callout, element, evidenceBadge, metric } from "../components.js";
+import { element, evidenceBadge, explanation, metric } from "../components.js";
 import { analyticSurface, feasiblePoint } from "../optimizer.js";
 import { svgElement } from "../plots.js";
 import { updateState } from "../state.js";
@@ -107,8 +107,8 @@ export function renderSearchPlane(root, state) {
         status,
       ]),
     ]),
-    callout(
-      "Prediction: should every infeasible proposal terminate the optimizer?",
+    explanation(
+      "Why the search may cross an infeasible region",
       "Not necessarily. A useful trajectory can pass through infeasible regions. The invariant is that an infeasible point never replaces the separate feasible archive.",
     ),
     element("section", { className: "equation-block" }, [

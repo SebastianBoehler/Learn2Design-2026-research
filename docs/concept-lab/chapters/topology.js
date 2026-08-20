@@ -1,4 +1,4 @@
-import { callout, element, evidenceBadge } from "../components.js";
+import { element, evidenceBadge, explanation } from "../components.js";
 import { svgElement } from "../plots.js";
 
 
@@ -24,6 +24,12 @@ function topologyDiagram() {
 
 
 export function renderTopology(root, state) {
+  const definitions = [
+    ["Topology G", "The fixed experiment structure: which optical components exist and how their ports are connected."],
+    ["Parameters θ", "The tunable physical settings on that structure, including powers, reflectivities, phases, lengths, masses, and squeezing."],
+    ["Candidate (G, θ)", "One complete detector design: a discrete structure together with one assignment of continuous settings."],
+    ["Optimizer seed", "Randomness inside the search on the same topology; changing it creates another attempt, not another instrument structure."],
+  ];
   const parameterRows = [
     ["laser", "input power", "bounded scalar"],
     ["splitter", "reflectivity", "0 … 1"],
@@ -34,6 +40,13 @@ export function renderTopology(root, state) {
     element("h2", { text: "The graph is fixed. Its physical settings are not." }),
     element("p", { className: "lede", text: "A topology says which optical components exist and how light can travel between them. The optimizer does not rewrite that graph; it tunes the aligned continuous properties of its nodes and paths." }),
     evidenceBadge("schematic", "topology teaching diagram", "Not the measured graph for topology seed 147."),
+    element("section", { className: "concept-section" }, [
+      element("h3", { text: "Topology is part of the experiment configuration, but not the whole configuration" }),
+      element("p", { text: "It is useful to think of topology as the experimental apparatus before its knobs are set. In an electrical circuit, the schematic fixes which components are wired together; resistor values and supply voltages then determine how that circuit behaves. Here, G plays the role of the schematic and θ plays the role of the settings." }),
+      element("dl", { className: "definition-table" }, definitions.flatMap(([term, description]) => [
+        element("dt", { text: term }), element("dd", { text: description }),
+      ])),
+    ]),
     element("div", { className: "topology-layout" }, [
       element("section", { className: "interactive-panel" }, [
         element("h3", { text: "Fixed discrete structure" }),
@@ -52,8 +65,8 @@ export function renderTopology(root, state) {
         element("p", { className: "vector-note", text: `Topology evidence unit ${state.selectedTopology} → roughly 200 aligned coordinates in the actual benchmark.` }),
       ]),
     ]),
-    callout(
-      "Prediction: if Adam seed changes but the topology stays fixed, is that a new generalization example?",
+    explanation(
+      "Topology seeds and optimizer seeds test different things",
       "No. It is another stochastic attempt on the same outer problem. Generalization is tested across topology graphs, not optimizer seeds.",
     ),
     element("section", { className: "equation-block" }, [

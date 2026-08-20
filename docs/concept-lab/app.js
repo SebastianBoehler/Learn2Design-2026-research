@@ -1,5 +1,5 @@
 import { element, evidenceBadge, unavailableEvidence } from "./components.js";
-import { getState, subscribe, updateState, validateEvidenceBundle } from "./state.js";
+import { getState, updateState, validateEvidenceBundle } from "./state.js";
 import { renderBounds } from "./chapters/bounds.js";
 import { renderAdam } from "./chapters/adam.js";
 import { renderEvidence } from "./chapters/evidence.js";
@@ -47,30 +47,10 @@ const SECTIONS = [
   },
   {
     id: "evidence", step: "9", label: "Evidence and transfer", render: renderEvidence,
-    bridge: "The final test is reconstruction: if the distinctions form one causal argument, the complete chain should be explainable without relying on the figures.",
+    bridge: "The evidence supports a specific, bounded claim. The conclusion now assembles the physical model, search state, and empirical limits into one argument.",
   },
-  { id: "reconstruct", step: "10", label: "Reconstruct the argument", render: renderReconstruction },
+  { id: "reconstruct", step: "10", label: "Conclusion", render: renderReconstruction },
 ];
-
-function renderStateSummary(state) {
-  const values = {
-    Topology: state.selectedTopology,
-    "Clock position": `${Math.round(state.clockFraction * 100)}%`,
-    "Current feasible": state.currentFeasible ? "yes" : "no",
-    "Archive loss": state.archiveLoss.toFixed(2),
-    "Reset action": state.resetAction,
-  };
-  const root = document.querySelector("#state-values");
-  if (!root) return;
-  root.replaceChildren(
-    ...Object.entries(values).map(([label, value]) =>
-      element("div", { className: "state-item" }, [
-        element("span", { text: label }),
-        element("strong", { text: String(value) }),
-      ]),
-    ),
-  );
-}
 
 function renderOrientation(root) {
   const badge = evidenceBadge(
@@ -128,16 +108,6 @@ function renderNavigation() {
   ));
 }
 
-function stateSummary() {
-  return element("aside", { className: "state-summary", attributes: { "aria-label": "Shared search state" } }, [
-    element("div", { className: "state-heading" }, [
-      element("h3", { text: "The search state carried into the next section" }),
-      element("p", { text: "Interactions update this same conceptual state throughout the article." }),
-    ]),
-    element("div", { className: "state-values", attributes: { id: "state-values" } }),
-  ]);
-}
-
 function renderSection(section) {
   const root = document.getElementById(section.id);
   section.render(root, getState(), evidenceBundle);
@@ -161,29 +131,9 @@ function renderAllSections() {
       className: `article-section${section.id === "orientation" ? " orientation" : ""}`,
       attributes: { id: section.id, "aria-labelledby": `${section.id}-title` },
     }));
-    if (section.id === "search") children.push(stateSummary());
   });
   article.replaceChildren(...children);
   SECTIONS.forEach(renderSection);
-}
-
-function setActiveSection(id) {
-  document.querySelectorAll(".chapter-link").forEach((link) => {
-    const active = link.dataset.section === id;
-    link.classList.toggle("active", active);
-    if (active) link.setAttribute("aria-current", "location");
-    else link.removeAttribute("aria-current");
-  });
-}
-
-function observeSections() {
-  if (!("IntersectionObserver" in window)) return;
-  const observer = new IntersectionObserver((entries) => {
-    const visible = entries.filter((entry) => entry.isIntersecting)
-      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-    if (visible) setActiveSection(visible.target.id);
-  }, { rootMargin: "-18% 0px -68%", threshold: [0, 0.2, 0.6] });
-  SECTIONS.forEach(({ id }) => observer.observe(document.getElementById(id)));
 }
 
 async function loadEvidence() {
@@ -213,9 +163,6 @@ export function getEvidenceBundle() {
 function mount() {
   renderNavigation();
   renderAllSections();
-  renderStateSummary(getState());
-  subscribe(renderStateSummary);
-  observeSections();
   loadEvidence();
   const requested = window.location.hash.slice(1);
   if (requested) requestAnimationFrame(() => document.getElementById(requested)?.scrollIntoView());
