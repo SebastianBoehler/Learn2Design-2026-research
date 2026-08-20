@@ -145,6 +145,12 @@ class MyAlgorithm(OptimizationAlgorithm):
             loss = objective.value(params)  # automatically logged
 ```
 
+With `dfbench 0.3.3`, result-producing evaluation methods, raw callable getters,
+and `log_evaluation()` require `start_logging()` first. Documented problem
+context such as bounds, dimension, `problem_spec`, and `optimization_pairs`, as
+well as random sampling, pre-run setters, and Objective-provided `warmup_*()`
+methods, remain available before logging.
+
 That is the entire algorithm contract. The `Objective` handles seeding, history,
 checkpointing, and budget enforcement. You write the loop, place the class in
 `submission.py`, and package it as described in [Submitting](#submitting).
@@ -216,7 +222,7 @@ Via uv:
 uv sync --extra cuda13
 ```
 
-This pulls in [`dfbench`](https://github.com/artificial-scientist-lab/Differometor-Benchmark) (v0.3.2, the benchmark
+This pulls in [`dfbench`](https://github.com/artificial-scientist-lab/Differometor-Benchmark) (v0.3.3, the benchmark
 framework). `dfbench` in turn uses
 [`differometor`](https://github.com/artificial-scientist-lab/Differometor), the JAX-based
 interferometer simulator.
@@ -309,7 +315,7 @@ docs/
 ├── submission.md        # Submission rules
 ├── scoring.md           # Scoring and leaderboard details
 ├── FAQ.md               # Competition FAQ
-└── dfbench/             # dfbench 0.3.1 reference pages
+└── dfbench/             # dfbench 0.3.3 reference pages
     ├── Architecture-Overview.md
     ├── Objective-API-Reference.md
     ├── Problems.md
@@ -409,15 +415,20 @@ policy, time budget, and evaluation procedure.
 |---|---|
 | 09.07.2026 | Start of competition |
 | 10.08.2026, 12:00 UTC | [Submission platform](https://submit.learn2design2026.com/) opens |
-| 26.08.2026, 23:59 UTC | First submission deadline |
-| 12.09.2026, 23:59 UTC | Second submission deadline |
-| 29.09.2026, 23:59 UTC | Third submission deadline |
-| 15.10.2026, 23:59 UTC | Final submission deadline |
+| 26.08.2026, AoE | First submission deadline |
+| 12.09.2026, AoE | Second submission deadline |
+| 29.09.2026, AoE | Third submission deadline |
+| 15.10.2026, AoE | Final submission deadline |
 | Before workshop | Private leaderboard announced |
+
+The first three submission deadlines (**26 August 2026**, **12 September 2026**, and **29 September 2026**) are used only for the **public leaderboard**. These evaluations allow you to see how well your solution performs before the final submission deadline. Participation in these intermediate evaluations is **optional**. You do not need to submit a solution by any of these three deadlines to remain eligible for a prize.
+
+The competition winners will be determined **only based on submissions received by the final deadline: 15 October 2026, Anywhere on Earth (AoE)**. In other words, even if you register on 15 October 2026 and make your first and only submission that same day, you are still fully eligible to win the competition and receive a prize.
+
 
 ## Contact
 
-Whenever possible, we recommend communicating with the organizers via GitHub issues so that other participants with similar questions can also see the solutions. If your question cannot be discussed publicly, please contact [Jonathan](mailto:jonathan@feyer.ai), [Laurin](laurin.sefa@student.uni-tuebingen.de), [Priya](mailto:shanmugapriya.kanagasabapathi@uni-tuebingen.de), [Soham](mailto:soham.basu@uni-tuebingen.de), or [Mario](mailto:mario.krenn@uni-tuebingen.de).
+Whenever possible, we recommend communicating with the organizers via GitHub issues so that other participants with similar questions can also see the solutions. If your question cannot be discussed publicly, please contact [Jonathan](mailto:jonathan@feyer.ai), [Laurin](mailto:laurin.sefa@student.uni-tuebingen.de), [Priya](mailto:shanmugapriya.kanagasabapathi@uni-tuebingen.de), [Soham](mailto:soham.basu@uni-tuebingen.de), or [Mario](mailto:mario.krenn@uni-tuebingen.de).
 
 ## Resources
 
