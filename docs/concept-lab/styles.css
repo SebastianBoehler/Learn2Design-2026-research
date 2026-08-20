@@ -271,8 +271,8 @@ footer {
 @media (max-width: 900px) {
   .site-header { grid-template-columns: 1fr; }
   .app-layout { grid-template-columns: 1fr; }
-  .lesson-rail { position: static; }
-  #chapter-navigation { display: flex; overflow-x: auto; }
+  .lesson-rail { position: static; min-width: 0; overflow: hidden; }
+  #chapter-navigation { display: flex; width: 100%; max-width: calc(100vw - 2.5rem); overflow-x: auto; }
   .chapter-link { min-width: 190px; }
   .concept-grid { grid-template-columns: 1fr; }
   .state-strip { position: static; grid-template-columns: 1fr; margin: 1rem; }

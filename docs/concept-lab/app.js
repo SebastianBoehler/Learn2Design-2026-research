@@ -1,8 +1,19 @@
 import { element, evidenceBadge, unavailableEvidence } from "./components.js";
 import { getState, subscribe, updateState, validateEvidenceBundle } from "./state.js";
+import { renderBounds } from "./chapters/bounds.js";
+import { renderLoss } from "./chapters/loss.js";
+import { renderPurpose } from "./chapters/purpose.js";
+import { renderTopology } from "./chapters/topology.js";
 
 
 let evidenceBundle = null;
+const CHAPTERS = [
+  { id: "overview", step: "Start", label: "Core-loop overview", render: renderOverview },
+  { id: "purpose", step: "00", label: "Physical + meta purpose", render: renderPurpose },
+  { id: "topology", step: "01", label: "Topology + parameters", render: renderTopology },
+  { id: "bounds", step: "02", label: "Bounds + coordinates", render: renderBounds },
+  { id: "loss", step: "03", label: "Loss + feasibility", render: renderLoss },
+];
 
 function renderStateStrip(state) {
   const values = {
@@ -23,8 +34,7 @@ function renderStateStrip(state) {
   );
 }
 
-function renderOverview() {
-  const root = document.querySelector("#chapter-root");
+function renderOverview(root) {
   const badge = evidenceBadge(
     "schematic",
     "concept_lab/teaching_model.py",
@@ -71,6 +81,43 @@ function renderOverview() {
   );
 }
 
+function renderNavigation(activeId) {
+  const root = document.querySelector("#chapter-navigation");
+  root.replaceChildren(...CHAPTERS.map((chapter) => {
+    const active = chapter.id === activeId;
+    return element("a", {
+      className: `chapter-link${active ? " active" : ""}`,
+      attributes: { href: `#${chapter.id}`, ...(active ? { "aria-current": "page" } : {}) },
+    }, [
+      element("span", { text: chapter.step }),
+      element("strong", { text: chapter.label }),
+    ]);
+  }));
+}
+
+function renderChapterActions(root, index) {
+  const previous = CHAPTERS[index - 1];
+  const next = CHAPTERS[index + 1];
+  const actions = element("nav", { className: "chapter-actions", attributes: { "aria-label": "Chapter controls" } }, [
+    previous ? element("a", { className: "chapter-button secondary", text: `← ${previous.label}`, attributes: { href: `#${previous.id}` } }) : element("span"),
+    next ? element("a", { className: "chapter-button", text: `${next.label} →`, attributes: { href: `#${next.id}` } }) : element("span"),
+  ]);
+  root.querySelector("article")?.append(actions);
+}
+
+function renderCurrentChapter(focus = false) {
+  const requested = window.location.hash.slice(1) || "overview";
+  const index = Math.max(0, CHAPTERS.findIndex((chapter) => chapter.id === requested));
+  const chapter = CHAPTERS[index];
+  const root = document.querySelector("#chapter-root");
+  updateState({ chapter: chapter.id });
+  chapter.render(root, getState(), evidenceBundle);
+  renderChapterActions(root, index);
+  renderNavigation(chapter.id);
+  document.title = `${chapter.label} · Learn2Design Concept Lab`;
+  if (focus) root.focus({ preventScroll: true });
+}
+
 async function loadEvidence() {
   const status = document.querySelector("#evidence-status");
   try {
@@ -91,10 +138,11 @@ export function getEvidenceBundle() {
 }
 
 function mount() {
-  renderOverview();
+  renderCurrentChapter();
   renderStateStrip(getState());
   subscribe(renderStateStrip);
   loadEvidence();
+  window.addEventListener("hashchange", () => renderCurrentChapter(true));
 }
 
 mount();
