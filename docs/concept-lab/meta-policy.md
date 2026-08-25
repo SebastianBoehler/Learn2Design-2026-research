@@ -1,0 +1,52 @@
+# The outer learning loop: a policy hypothesis across topologies
+
+The inner loop is ordinary optimization. For one fixed optical topology, an
+optimizer changes continuous settings, evaluates loss and feasibility, and keeps
+the best feasible design it has seen. A reset decision sits *inside* that run: at
+one shared checkpoint, should the optimizer continue, rescue a state, or return
+to its feasible archive?
+
+The outer loop asks a different question: can one rule make that decision on a
+new topology? Think of each topology as a different landscape. A route that
+escapes a valley on one landscape can be unnecessary or harmful on another. A
+shared policy would not memorize a route; it would read a state feature at the
+fork and choose an action before either future tail is known.
+
+## Direction before action
+
+EXP-065 records **descent alignment**, the negative of the raw
+gradient/update cosine. A cosine is an angle comparison: positive means two
+directions point broadly together, zero means they are perpendicular, and
+negative means they oppose. Negating the raw cosine puts the diagnostic in the
+descent-alignment convention used by the lab: it describes how the effective
+update relates to current local descent. It is a direction signal, not a proof
+that one action must win.
+
+For each of five development topologies (seeds 173--177), the same checkpoint
+was paired into rescue and archive-reset tails. The reported value is
+
+```text
+delta = rescue best feasible loss − archive best feasible loss.
+```
+
+Lower loss is better, so a negative delta favors rescue; a positive delta favors
+archive reset. The observed labels were two rescue-favoring pairs (174 and 176),
+two archive-reset pairs (173 and 175), and one numerical tie (177). The zero
+descent-alignment separator shown in the concept lab is **posthoc**: it summarizes
+these known development labels and was not used to choose an action during them.
+
+## What this does not establish
+
+Five rows are not a trained controller, a validation set, or a hidden-topology
+estimate. The tie on topology 177 needs special care: rescue found no feasible
+design while archive retained the only feasible result, so equal reported loss
+does not show the actions were equally useful. A threshold that neatly separates
+the other labels may simply be a pattern selected from this small development
+set.
+
+The next falsifier is simple and prospective: freeze the feature definition,
+sign convention, threshold, tie handling, and action mapping; then apply that
+rule once to fresh topologies before running either tail. Compare it with
+always-rescue and always-archive under the same paired fork. If it does not
+improve the prespecified topology-level measure, the shared-policy hypothesis
+fails rather than being tuned again on its own labels.

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 import {
+  buildMetaPolicySeries,
   buildDeltaSeries,
   buildForkSeries,
   validateMeasuredDataset,
@@ -35,4 +36,14 @@ test("common-prefix fork series keeps all three arms aligned", () => {
 test("measured dataset validation fails closed", () => {
   assert.throws(() => validateMeasuredDataset({ evidence: { kind: "schematic" }, rows: [] }), /measured/);
   assert.throws(() => validateMeasuredDataset({ evidence: { kind: "measured" } }), /rows/);
+});
+
+
+test("EXP-065 plot preserves sign and topology labels", () => {
+  const source = bundle.datasets.exp065.rows;
+  const series = buildMetaPolicySeries(source);
+
+  assert.deepEqual(series.map(({ seed }) => seed), [173, 174, 175, 176, 177]);
+  assert.ok(series.every((row, index) => row.descentAlignment === -source[index].raw_gradient_update_cosine));
+  assert.deepEqual(series.filter(({ delta }) => delta < 0).map(({ seed }) => seed), [174, 176]);
 });

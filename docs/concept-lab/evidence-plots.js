@@ -24,6 +24,15 @@ export function buildForkSeries(rows) {
   }));
 }
 
+export function buildMetaPolicySeries(rows) {
+  return rows.map((row) => ({
+    seed: row.topology_seed,
+    descentAlignment: -row.raw_gradient_update_cosine,
+    delta: row.delta,
+    label: row.development_label,
+  }));
+}
+
 function text(svg, x, y, value, attributes = {}) {
   const node = svgElement("text", { x, y, fill: "#5f6876", "font-size": 13, ...attributes });
   node.textContent = value;
@@ -87,5 +96,42 @@ export function twoArmPlot(rows) {
     svg.append(svgElement("rect", { x, y: 15, width: 18, height: 12, fill: colorValue }));
     text(svg, x + 25, 26, label);
   });
+  return svg;
+}
+
+export function metaPolicyPlot(rows) {
+  const data = buildMetaPolicySeries(rows);
+  const svg = svgElement("svg", {
+    viewBox: "0 0 720 370",
+    role: "img",
+    "aria-label": "EXP-065 paired rescue-minus-archive loss delta by descent alignment. Lower delta favors rescue; the zero-alignment separator is posthoc.",
+  });
+  const plot = { left: 92, top: 38, width: 570, height: 254 };
+  const maxAlignment = Math.max(...data.map(({ descentAlignment }) => Math.abs(descentAlignment)), 0.1);
+  const maxDelta = Math.max(...data.map(({ delta }) => Math.abs(delta)), 0.1);
+  const zeroX = plot.left + plot.width / 2;
+  const zeroY = plot.top + plot.height / 2;
+  const x = (value) => zeroX + (value / maxAlignment) * (plot.width / 2);
+  const y = (value) => zeroY - (value / maxDelta) * (plot.height / 2);
+
+  svg.append(svgElement("line", { x1: plot.left, y1: zeroY, x2: plot.left + plot.width, y2: zeroY, stroke: "#15213a", "stroke-width": 2 }));
+  svg.append(svgElement("line", { x1: zeroX, y1: plot.top, x2: zeroX, y2: plot.top + plot.height, stroke: "#15213a", "stroke-width": 2, "stroke-dasharray": "5 4" }));
+  text(svg, zeroX + 8, plot.top + 14, "0 = posthoc separator", { fill: "#5f6876", "font-size": 12 });
+  text(svg, plot.left - 10, zeroY + 4, "0", { "text-anchor": "end" });
+  text(svg, zeroX + 6, plot.top + plot.height + 18, "0");
+
+  data.forEach(({ seed, descentAlignment, delta, label }) => {
+    const attributes = {
+      fill: label === "role-prior-rescue" ? "#0f766e" : label === "archive-reset" ? "#a7352b" : "#5f6876",
+      "aria-label": `Topology ${seed}: ${label}; descent alignment ${descentAlignment.toFixed(3)}; rescue minus archive delta ${delta.toFixed(3)}`,
+    };
+    if (label === "role-prior-rescue") svg.append(svgElement("circle", { cx: x(descentAlignment), cy: y(delta), r: 7, ...attributes }));
+    else if (label === "archive-reset") svg.append(svgElement("rect", { x: x(descentAlignment) - 6, y: y(delta) - 6, width: 12, height: 12, rx: 2, ...attributes }));
+    else svg.append(svgElement("path", { d: `M ${x(descentAlignment)} ${y(delta) - 8} L ${x(descentAlignment) + 8} ${y(delta)} L ${x(descentAlignment)} ${y(delta) + 8} L ${x(descentAlignment) - 8} ${y(delta)} Z`, ...attributes }));
+    text(svg, x(descentAlignment) + 10, y(delta) - 9, String(seed), { fill: attributes.fill, "font-weight": 700 });
+  });
+
+  text(svg, plot.left + plot.width / 2, 350, "descent alignment (−raw gradient/update cosine)", { "text-anchor": "middle", fill: "#15213a", "font-weight": 700 });
+  text(svg, 23, plot.top + plot.height / 2, "rescue − archive loss Δ (lower favors rescue)", { transform: `rotate(-90 23 ${plot.top + plot.height / 2})`, "text-anchor": "middle", fill: "#15213a", "font-weight": 700 });
   return svg;
 }

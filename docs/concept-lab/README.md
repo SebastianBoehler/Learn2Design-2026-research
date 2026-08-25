@@ -228,6 +228,9 @@ that retrospectively picks the better arm. EXP-055 is prospective descriptive
 evidence only. Its gate explicitly records `submission_change_authorized: false`;
 it did not authorize a promotion or submission mutation.
 
+For a compact explanation of the next, topology-level policy question, see
+[the outer learning loop](./meta-policy.md).
+
 ## 8. Topology dependence and four-hour transfer
 
 Different topology graphs change optical coupling, parameterization, feasible

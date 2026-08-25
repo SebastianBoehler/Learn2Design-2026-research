@@ -1,5 +1,5 @@
 import { element, evidenceBadge, metric, unavailableEvidence } from "../components.js";
-import { forkBarPlot, pairedDeltaPlot, twoArmPlot, validateMeasuredDataset } from "../evidence-plots.js";
+import { forkBarPlot, metaPolicyPlot, pairedDeltaPlot, twoArmPlot, validateMeasuredDataset } from "../evidence-plots.js";
 
 
 function evidencePanel(title, question, dataset, content) {
@@ -31,10 +31,12 @@ export function renderEvidence(root, state, bundle) {
   let exp051;
   let exp052;
   let exp055;
+  let exp065;
   try {
     exp051 = validateMeasuredDataset(bundle.datasets.exp051);
     exp052 = validateMeasuredDataset(bundle.datasets.exp052_053);
     exp055 = validateMeasuredDataset(bundle.datasets.exp055);
+    exp065 = validateMeasuredDataset(bundle.datasets.exp065);
   } catch (error) {
     renderUnavailable(root, error);
     return;
@@ -94,6 +96,30 @@ export function renderEvidence(root, state, bundle) {
         element("div", { className: "no-promotion" }, [
           element("strong", { text: "Prospective descriptive—no promotion" }),
           element("p", { text: `The frozen selector was correct ${s55.selector_correct_count}/6 with maximum regret ${s55.selector_max_regret.toFixed(3)}. The persisted gate explicitly says submission_change_authorized = false.` }),
+        ]),
+      ],
+    ),
+    evidencePanel(
+      "Outer learning loop: label a decision without training one",
+      "EXP-065 · Could one shared policy choose rescue or archive reset across topologies?",
+      exp065,
+      [
+        element("div", { className: "metric-grid three" }, [
+          metric("Observed topologies", String(exp065.rows.length)),
+          metric("Rescue-favoring pairs", `${exp065.rows.filter((row) => row.delta < 0).length}/${exp065.rows.length}`, "lower delta favors rescue"),
+          metric("Trained controller", "No"),
+        ]),
+        element("div", { className: "evidence-chart" }, [metaPolicyPlot(exp065.rows)]),
+        element("div", { className: "meta-policy-legend", attributes: { "aria-label": "EXP-065 development labels" } }, [
+          element("span", { className: "legend-rescue", text: "● rescue label" }),
+          element("span", { className: "legend-archive", text: "■ archive label" }),
+          element("span", { className: "legend-tie", text: "◆ tie" }),
+        ]),
+        element("p", { text: "The inner loop optimizes one fixed topology, then makes a paired common-state fork between rescue and archive reset. Pairing keeps the topology and checkpoint fixed, so the delta compares the two next actions rather than unrelated finished runs." }),
+        element("p", { text: "The outer-learning idea is to use those topology-level labels to ask whether one rule could choose an action on a fresh graph. Here the zero-alignment separator is posthoc: it was drawn after these five development outcomes were known, so it is an explanatory hypothesis rather than an online decision rule." }),
+        element("div", { className: "no-promotion" }, [
+          element("strong", { text: "No trained controller" }),
+          element("p", { text: "Topology 177 is a tie because rescue found no feasible design while archive retained the only feasible one. A zero delta there does not establish equal action quality or validate the separator." }),
         ]),
       ],
     ),
