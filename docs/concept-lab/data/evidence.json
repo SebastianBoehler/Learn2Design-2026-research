@@ -302,7 +302,105 @@
         "selector_mean_regret": 0.0598176143040318
       },
       "tail_seconds": 480
+    },
+    "exp065": {
+      "completed_stage_count": 15,
+      "evidence": {
+        "kind": "measured",
+        "qualification": "Five development topologies; rule is posthoc and unvalidated.",
+        "source": "run_data/exp065_role_prior_action_labels/wave_a_summary.json"
+      },
+      "generalization_unit": "topology",
+      "optimizer_seed": 65101,
+      "posthoc_policy_hypothesis": true,
+      "rows": [
+        {
+          "archive_best_feasible_loss": 4.446260958260324,
+          "archive_feasible_fraction": 0.9606481481481481,
+          "base_hash": "41c196e9c2400086b5618bc7f89961480e00856d57ad9ef7acfdedf4b571bf31",
+          "delta": 0.0002679569479484556,
+          "descent_alignment": 0.3001337513397361,
+          "development_label": "archive-reset",
+          "fork_state_fingerprint": "ce05e97622d8ece66c6254efac091d7db5f499e803a1b88114e385eb52e63e9c",
+          "optimizer_seed": 65101,
+          "prefix_best_feasible_loss": 4.4471611632100165,
+          "raw_gradient_update_cosine": -0.3001337513397361,
+          "rescue_best_feasible_loss": 4.4465289152082725,
+          "rescue_feasible_fraction": 0.9569266589057043,
+          "topology_seed": 173
+        },
+        {
+          "archive_best_feasible_loss": 4.444365563971278,
+          "archive_feasible_fraction": 0.9832810867293625,
+          "base_hash": "b5ace79732e6f2b904d7c8e092ca9f654ea2c095140ca0db7745bbaf90e8d6c1",
+          "delta": -3.286965618456499,
+          "descent_alignment": -0.171286299994539,
+          "development_label": "role-prior-rescue",
+          "fork_state_fingerprint": "9dafada453df1bf59459296e3d2eff4d47197d47377259fb65d761118947d057",
+          "optimizer_seed": 65101,
+          "prefix_best_feasible_loss": 4.453578712447474,
+          "raw_gradient_update_cosine": 0.171286299994539,
+          "rescue_best_feasible_loss": 1.157399945514779,
+          "rescue_feasible_fraction": 0.938090241343127,
+          "topology_seed": 174
+        },
+        {
+          "archive_best_feasible_loss": 1.9463002471681983,
+          "archive_feasible_fraction": 0.577124868835257,
+          "base_hash": "5de117f8800af70d2aafeb8f448b6f8e7ef2053563908a734af8e4e6c36f67ca",
+          "delta": 2.166647999309736,
+          "descent_alignment": 0.4269641835780172,
+          "development_label": "archive-reset",
+          "fork_state_fingerprint": "d637de7f32ab901bfacc437a276ce70cc264fcfe94694e0b135cb8168b453261",
+          "optimizer_seed": 65101,
+          "prefix_best_feasible_loss": 4.112948246477934,
+          "raw_gradient_update_cosine": -0.4269641835780172,
+          "rescue_best_feasible_loss": 4.112948246477934,
+          "rescue_feasible_fraction": 0.5026014568158168,
+          "topology_seed": 175
+        },
+        {
+          "archive_best_feasible_loss": 2.9310859629217885,
+          "archive_feasible_fraction": 0.3081201334816463,
+          "base_hash": "432e59cfc5fbe2730416595cc1afa54e2b13640d008ac377fbce722cf831a419",
+          "delta": -0.2584538476388496,
+          "descent_alignment": -0.06907730677154746,
+          "development_label": "role-prior-rescue",
+          "fork_state_fingerprint": "a295519719d4a10549b1fff3f5d4eddda6bfbf39f636b6f804a1cda7033b754b",
+          "optimizer_seed": 65101,
+          "prefix_best_feasible_loss": 3.481854730474318,
+          "raw_gradient_update_cosine": 0.06907730677154746,
+          "rescue_best_feasible_loss": 2.672632115282939,
+          "rescue_feasible_fraction": 0.5133037694013304,
+          "topology_seed": 176
+        },
+        {
+          "archive_best_feasible_loss": 3.8737066143940933,
+          "archive_feasible_fraction": 0.0010471204188481676,
+          "base_hash": "b9c444d26ef673f92c6b06c2613c244ca644c98deb0ca78b23aacc8a994a1d5a",
+          "delta": 0.0,
+          "descent_alignment": 0.09318390895225617,
+          "development_label": "tie",
+          "fork_state_fingerprint": "e75540c5b3f6c9f6f39958ef01c92507d9eb8f648f127a5d87b5489cb29ca4d8",
+          "optimizer_seed": 65101,
+          "prefix_best_feasible_loss": 3.8737066143940933,
+          "raw_gradient_update_cosine": -0.09318390895225617,
+          "rescue_best_feasible_loss": 3.8737066143940933,
+          "rescue_feasible_fraction": 0.0,
+          "topology_seed": 177
+        }
+      ],
+      "source_experiment": "EXP-065-role-prior-action-labels",
+      "source_fingerprint": "32e139a817076c28667f7b741682ff6d32b0b785b27581ef7b4acc3947c64405",
+      "topology_seeds": [
+        173,
+        174,
+        175,
+        176,
+        177
+      ],
+      "trained_controller": false
     }
   },
-  "schema_version": 1
+  "schema_version": 2
 }

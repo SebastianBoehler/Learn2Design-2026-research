@@ -48,8 +48,8 @@ export function updateState(patch) {
 }
 
 export function validateEvidenceBundle(bundle) {
-  if (!bundle || bundle.schema_version !== 1) throw new Error("unsupported evidence schema version");
-  for (const name of ["exp051", "exp052_053", "exp055"]) {
+  if (!bundle || bundle.schema_version !== 2) throw new Error("unsupported evidence schema version");
+  for (const name of ["exp051", "exp052_053", "exp055", "exp065"]) {
     if (!bundle.datasets || !(name in bundle.datasets)) throw new Error(`missing dataset: ${name}`);
   }
   return bundle;

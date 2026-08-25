@@ -10,6 +10,8 @@ import math
 from pathlib import Path
 from typing import Any, Iterable
 
+from lab.experiments.exp067.evidence import load_exp065_evidence
+
 from .schema import EvidenceError, EvidenceLabel
 
 
@@ -17,6 +19,7 @@ EXP051 = Path("research_artifact/evidence/tables/exp051_topology_pairs.csv")
 EXP052 = Path("research_artifact/evidence/tables/exp052_exp053_mechanism_forks.csv")
 EXP055 = Path(".weco/overnight_a100/exp055_selector_fork/results/gate_report.json")
 EXP055_FINGERPRINT = "6a0ec80214e58a2c929eb399e63e62ca56dbb80f1052c8d8bb33f6e9feb7f04d"
+EXP065_SUMMARY = Path("run_data/exp065_role_prior_action_labels/wave_a_summary.json")
 
 
 def _fail(source: Path, message: str) -> EvidenceError:
@@ -188,9 +191,31 @@ def _build_exp055(root: Path) -> dict[str, Any]:
     }
 
 
+def _build_exp065(root: Path) -> dict[str, Any]:
+    return {
+        **load_exp065_evidence(root),
+        "generalization_unit": "topology",
+        "posthoc_policy_hypothesis": True,
+        "trained_controller": False,
+        "evidence": EvidenceLabel(
+            "measured",
+            EXP065_SUMMARY.as_posix(),
+            "Five development topologies; rule is posthoc and unvalidated.",
+        ).as_dict(),
+    }
+
+
 def build_bundle(repo_root: Path) -> dict[str, object]:
     root = Path(repo_root).resolve()
-    return {"schema_version": 1, "datasets": {"exp051": _build_exp051(root), "exp052_053": _build_exp052(root), "exp055": _build_exp055(root)}}
+    return {
+        "schema_version": 2,
+        "datasets": {
+            "exp051": _build_exp051(root),
+            "exp052_053": _build_exp052(root),
+            "exp055": _build_exp055(root),
+            "exp065": _build_exp065(root),
+        },
+    }
 
 
 def write_bundle(repo_root: Path, output: Path) -> None:

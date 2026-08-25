@@ -78,6 +78,15 @@ def test_preserves_exp055_identity_and_no_promotion() -> None:
     assert dataset["evidence"]["qualification"].startswith("Prospective descriptive")
 
 
+def test_builds_exp065_meta_policy_rows() -> None:
+    data = build_bundle(ROOT)["datasets"]["exp065"]
+
+    assert data["generalization_unit"] == "topology"
+    assert data["posthoc_policy_hypothesis"] is True
+    assert data["trained_controller"] is False
+    assert data["rows"][-1]["rescue_feasible_fraction"] == 0.0
+
+
 def test_missing_source_fails_closed(tmp_path: Path) -> None:
     with pytest.raises(EvidenceError, match="exp051_topology_pairs.csv"):
         build_bundle(tmp_path)
@@ -101,4 +110,4 @@ def test_generated_bundle_is_byte_deterministic(tmp_path: Path) -> None:
     write_bundle(ROOT, second)
 
     assert first.read_bytes() == second.read_bytes()
-    assert json.loads(first.read_text())["schema_version"] == 1
+    assert json.loads(first.read_text())["schema_version"] == 2

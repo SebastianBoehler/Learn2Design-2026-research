@@ -44,8 +44,14 @@ test("rejects unknown state fields", () => {
 
 
 test("validates the measured evidence schema", () => {
-  const bundle = { schema_version: 1, datasets: { exp051: {}, exp052_053: {}, exp055: {} } };
+  const bundle = {
+    schema_version: 2,
+    datasets: { exp051: {}, exp052_053: {}, exp055: {}, exp065: {} },
+  };
   assert.equal(validateEvidenceBundle(bundle), bundle);
-  assert.throws(() => validateEvidenceBundle({ schema_version: 2, datasets: {} }), /schema version/);
-  assert.throws(() => validateEvidenceBundle({ schema_version: 1, datasets: {} }), /missing dataset/);
+  assert.throws(() => validateEvidenceBundle({ schema_version: 1, datasets: bundle.datasets }), /schema version/);
+  assert.throws(() => validateEvidenceBundle({
+    schema_version: 2,
+    datasets: { exp051: {}, exp052_053: {}, exp055: {} },
+  }), /missing dataset: exp065/);
 });
