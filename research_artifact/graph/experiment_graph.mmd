@@ -11,6 +11,18 @@ flowchart TD
   EXP_052_053["EXP-052-053: Shared-prefix reset mechanism fork\nhypothesis-generating"]
   EXP_054["EXP-054: Incumbent second-action fork\nrejected-with-evidence-caveat"]
   EXP_055["EXP-055: Prospective archive-versus-continuation selector fork\ndescriptive-selector-rejected"]
+  EXP_056["EXP-056: Typed-donor initialization downstream screen\nrejected"]
+  EXP_057["EXP-057: Graph-role endpoint representation\nrejected-representation"]
+  EXP_058["EXP-058: Topology residual over role prior\nrejected-representation"]
+  EXP_059["EXP-059: Robust role-prior endpoint screen\npassed-endpoint-only"]
+  EXP_060["EXP-060: Confidence-gated role-prior endpoint screen\npassed-endpoint-only"]
+  EXP_061["EXP-061: Selector-label sufficiency audit\nrejected-data-sufficiency"]
+  EXP_062["EXP-062: Confidence-gated role-prior downstream screen\nrejected"]
+  EXP_063["EXP-063: Action-label preregistration audit\ncompleted-zero-evaluation-audit"]
+  EXP_064["EXP-064: H100 compatibility preflight\ncompleted-compatibility-preflight"]
+  EXP_065["EXP-065: Paired role-prior action labels\ncompleted-mixed-action-labels"]
+  EXP_066["EXP-066: Conditional action-label extension\nunrun"]
+  EXP_067["EXP-067: Posthoc action-policy hypothesis freeze\ncompleted-zero-evaluation"]
   POL_ADAM02["POL-ADAM02: Clipped Adam 0.2 control\nretained-control"]
   SUB_42["SUB-42: Prefix20 current reset60\nsuperseded"]
   SUB_48["SUB-48: Archive20 archive60\nsubmitting"]
@@ -23,10 +35,25 @@ flowchart TD
   EXP_048 -->|refined_by| EXP_049
   EXP_049 -->|retained_60_percent_for| EXP_051
   EXP_051 -->|motivated| EXP_052_053
+  EXP_051 -->|motivated_initialization_screen| EXP_056
   EXP_051 -->|promoted_to| SUB_48
   EXP_052_053 -->|required_exact_prefix_test| EXP_054
   EXP_054 -->|motivated_selector_fork| EXP_055
   EXP_054 -->|retained| SUB_48
+  EXP_055 -->|audited_by| EXP_061
   EXP_055 -->|retained| SUB_48
+  EXP_056 -->|redirected_to_representation_test| EXP_057
+  EXP_057 -->|refined_by| EXP_058
+  EXP_058 -->|simplified_to| EXP_059
+  EXP_059 -->|confidence_gated_by| EXP_060
+  EXP_060 -->|evaluated_downstream_by| EXP_062
+  EXP_062 -->|motivated_action_label_audit| EXP_063
+  EXP_062 -->|retained| SUB_48
+  EXP_063 -->|authorized_compatibility_preflight| EXP_064
+  EXP_064 -->|cleared_paired_execution| EXP_065
+  EXP_065 -->|conditional_extension_unrun| EXP_066
+  EXP_065 -->|froze_posthoc_hypothesis| EXP_067
+  EXP_065 -->|retained| SUB_48
+  EXP_067 -->|left_unchanged| SUB_48
   POL_ADAM02 -->|control_for| EXP_041
   SUB_42 -->|superseded_by| SUB_48

@@ -24,6 +24,10 @@ Exp. & Contrast & Seeds & Minutes & Wins & Mean $\Delta$ & Decision \\
 052--053 & current reset vs continue & 147--150 & 10+10 & 4/4 & $-0.176$ & descriptive \\
 052--053 & archive reset vs continue & 147--150 & 10+10 & 3/4 & $-0.338$ & descriptive \\
 054 & current vs archive reset & 151--155 & 12+8 & 1/5 & $+0.408$ & reject$^\dagger$ \\
+055 & archive vs continuation & 156--161 & 12+8 & 5/6 & $-0.559$ & descriptive \\
+056 & typed donor vs safe base & 162--166 & 10 & 1/5 & $+0.341$ & reject \\
+062 & role prior vs safe base & 167--171 & 10 & 2/5 & $-0.237$ & reject \\
+065 & role rescue vs archive & 173--177 & 6+4 & 2/5 & $-0.276$ & mixed \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -70,6 +74,32 @@ marks an evidence qualification: parameter generation preceded logging, the gate
 did not mechanically validate clock order/full row identity, and fork arrays were
 not synchronized locally.  The numerical rejection is preserved but is not
 presented as fully strict-clock confirmatory evidence.
+
+EXP-055 acquired six strict common-state labels.  Archive reanchoring won 5/6,
+but the frozen descent-alignment selector chose the better action only 3/6 and
+did not beat always archive.  EXP-061 later confirmed that six labels, including
+only one continuation win, could not support a learned controller.
+
+The initialization branch separated endpoint proxy quality from downstream
+optimization.  Typed donor transfer lost 4/5 downstream pairs in EXP-056.
+Topology-disjoint CPU screens then found that role medians reconstructed corpus
+endpoints well, but richer graph and topology-residual models did not beat the
+simpler role-only predictor.  EXP-062 materialized the confidence-gated role
+prior under otherwise identical archive20/archive60 optimization.  Its mean was
+favorable because of two large rescues, but it won only 2/5 and its $+3.3616$
+maximum regression violated the frozen harm bound.  Endpoint reconstruction did
+not establish initializer utility.
+
+EXP-063 completed the action-label audit and EXP-064 completed compatibility
+preflight before EXP-065 evaluated five independent shared forks.  Rescue won
+twice, archive won twice, and one endpoint tied.  Rescue-minus-archive mean delta
+was $-0.275701$, while worst rescue regression was $+2.166648$; the uniform lane
+closed and the selector-data lane opened.  Raw positive cosine is ascent-like,
+and \texttt{descent\_alignment = -raw\_cosine}; this is the last evaluated
+gradient/update leading into the fork.  Its apparent zero separator is posthoc.
+EXP-066 was not run, and EXP-067 froze that hypothesis with zero evaluations for
+unchanged testing on fresh topologies.  No controller was trained and submission
+48 was unchanged.
 
 \begin{figure}[t]
 \centering

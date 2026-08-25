@@ -94,7 +94,7 @@ def test_preserves_topology_177_feasibility_caveat() -> None:
             10**1000,
             "raw cosine",
         ),
-        ("prefix.json", ("eval_count",), 10**1000, "feasible evaluation count"),
+        ("prefix.json", ("eval_count",), 1, "feasible evaluation count"),
     ],
 )
 def test_semantically_invalid_numbers_fail_closed(
@@ -127,6 +127,55 @@ def test_eval_count_must_match_an_integer_feasible_count(tmp_path: Path) -> None
 
     with pytest.raises(EvidenceError, match="feasible evaluation count"):
         load_exp065_evidence(tmp_path)
+
+
+def test_full_feasibility_preserves_large_integer_eval_count(tmp_path: Path) -> None:
+    _copy_sources(tmp_path)
+    prefix = (
+        tmp_path
+        / "run_data/exp065_role_prior_action_labels/results/topology173/optimizer65101/prefix.json"
+    )
+    _replace_json_value(prefix, ("eval_count",), 2**63 - 1)
+    _replace_json_value(prefix, ("feasible_fraction",), 1.0)
+
+    evidence = load_exp065_evidence(tmp_path)
+    row = evidence["rows"][0]
+
+    assert row["prefix_eval_count"] == 2**63 - 1
+    assert row["prefix_feasible_eval_count"] == 2**63 - 1
+
+
+def test_zero_feasibility_preserves_arbitrary_size_eval_count(tmp_path: Path) -> None:
+    _copy_sources(tmp_path)
+    prefix = (
+        tmp_path
+        / "run_data/exp065_role_prior_action_labels/results/topology173/optimizer65101/prefix.json"
+    )
+    eval_count = 10**1000
+    _replace_json_value(prefix, ("eval_count",), eval_count)
+    _replace_json_value(prefix, ("feasible_fraction",), 0.0)
+
+    evidence = load_exp065_evidence(tmp_path)
+    row = evidence["rows"][0]
+
+    assert row["prefix_eval_count"] == eval_count
+    assert row["prefix_feasible_eval_count"] == 0
+
+
+def test_recovers_count_from_asymmetric_float_rounding_bin(tmp_path: Path) -> None:
+    _copy_sources(tmp_path)
+    prefix = (
+        tmp_path
+        / "run_data/exp065_role_prior_action_labels/results/topology173/optimizer65101/prefix.json"
+    )
+    eval_count = 2**53 + 1
+    _replace_json_value(prefix, ("eval_count",), eval_count)
+    _replace_json_value(prefix, ("feasible_fraction",), 0.5)
+
+    evidence = load_exp065_evidence(tmp_path)
+    row = evidence["rows"][0]
+
+    assert row["prefix_feasible_eval_count"] == eval_count // 2 + 1
 
 
 def test_identity_drift_fails_closed(tmp_path: Path) -> None:

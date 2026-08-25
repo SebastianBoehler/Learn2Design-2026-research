@@ -7,6 +7,7 @@ import math
 from pathlib import Path
 from typing import Any, Mapping
 
+from .integer_counts import recover_count
 from .protocol import (
     ARCHIVE_RESET,
     ARMS,
@@ -277,12 +278,9 @@ def _feasibility_counts(row: Mapping[str, Any], stage: str) -> tuple[int, int, f
         raise EvidenceError(f"{stage} eval_count must be a positive integer")
     fraction = _bounded(row.get("feasible_fraction"), f"{stage} feasible fraction", 0.0, 1.0)
     try:
-        feasible_estimate = fraction * float(eval_count)
-    except OverflowError as error:
-        raise EvidenceError(f"{stage} feasible evaluation count is not representable") from error
-    feasible_count = round(feasible_estimate)
-    if fraction != feasible_count / eval_count:
-        raise EvidenceError(f"{stage} feasible evaluation count must be an integer")
+        feasible_count = recover_count(fraction, eval_count)
+    except (ArithmeticError, TypeError, ValueError) as error:
+        raise EvidenceError(f"{stage} feasible evaluation count must be an integer") from error
     return eval_count, feasible_count, fraction
 
 

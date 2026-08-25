@@ -1,6 +1,6 @@
-# Independent review synthesis updated through EXP-055
+# Independent review synthesis updated through EXP-067
 
-Date: 2026-08-18
+Date: 2026-08-26
 
 Three independent personas reviewed the completed campaign: a senior statistical
 machine-learning researcher, a photonic inverse-design postdoc, and a
@@ -12,6 +12,11 @@ selective-rescue interpretation while changing the submission decision: the exac
 archive20/archive60 candidate now has a passing ten-topology comparison against
 Adam, and a shared-prefix fork isolates optimizer-state reset as a small,
 consistent action on four additional topologies.
+
+A second retrospective added four explicit lenses: physics/inverse design,
+statistical ML and meta-learning, scientific reproducibility, and low-level
+systems engineering. It reviewed the completed initialization branch through
+EXP-062 and the evidence architecture used for EXP-063--067.
 
 ## Consensus findings
 
@@ -36,6 +41,23 @@ consistent action on four additional topologies.
    rule is useful for pruning but cannot support conventional significance claims,
    and repeated adaptive gates do not gain familywise error control from
    preregistration alone.
+6. **Endpoint imitation is not the downstream objective.** EXP-059/060 showed
+   reproducible topology-disjoint endpoint signal, while EXP-062 failed breadth
+   and harm gates under Adam. Static endpoint MAE cannot promote an initializer.
+7. **Meta-learning should target a decision at shared optimizer state.** The
+   reusable unit is a topology/trajectory/action/outcome label, not another
+   coordinate prior. EXP-061 proved the old six labels insufficient.
+8. **Lifecycle and provenance are part of scientific validity.** Compatibility,
+   source identity, strict clocks, raw persistence, and exact cleanup are evidence
+   gates rather than operational decoration.
+9. **EXP-065 closes the uniform-action lane but opens a data lane.** Two rescue
+   wins, two archive wins, and one tie show heterogeneous action value. Five valid
+   labels are new information, not permission to fit a controller.
+10. **The sign convention is load-bearing.** Raw positive cosine is ascent-like;
+    `descent_alignment = -raw_cosine`; the geometry is the last evaluated
+    gradient/update leading into the fork.
+11. **EXP-067 is a hypothesis artifact.** The zero threshold separates the five
+    development rows only posthoc and requires frozen testing on fresh topologies.
 
 ## Verified provenance qualification
 
@@ -65,6 +87,12 @@ evidence, not a prospective effect estimate.
 | Does one state reset help after a shared prefix? | EXP-052/053 | Current reset 4/4; archive reset 3/4 with larger rescue. |
 | Should the exact incumbent use current reset at 60%? | EXP-054 | No promotion: 1/5 wins, positive mean delta, excessive regression; evidence caveat applies. |
 | Can descent alignment select archive versus continuation? | EXP-055 | No promotion: archive won 5/6, but the frozen selector was correct only 3/6 and trailed always archive. |
+| Does typed donor transfer improve the retained optimizer? | EXP-056 | No: 1/5 wins and worse paired mean. |
+| Does richer topology context beat role-only endpoint prediction? | EXP-057/058 | No under the frozen topology-disjoint screens. |
+| Is a robust endpoint prior sufficient as initialization? | EXP-059/060/062 | No: CPU proxy gates passed, but downstream breadth and harm gates failed. |
+| Can the old action labels train a selector? | EXP-061 | No: six pairs and one minority-action win were insufficient. |
+| Does either EXP-065 action work uniformly? | EXP-065 | No: rescue and archive each won twice and one topology tied; worst rescue harm was `+2.166648`. |
+| Is the zero-cosine separator validated? | EXP-067 | No: it is a zero-evaluation posthoc freeze for fresh-topology falsification. |
 
 ## New quantitative synthesis
 
@@ -88,6 +116,19 @@ uniform. The prospective descent-alignment selector was correct only 3/6 and had
 mean regret `0.059818`; a one-feature threshold is therefore rejected for
 promotion even though conditional control remains a valid research question.
 
+EXP-062 candidate-control deltas were `+3.361586`, `+1.271628`, `+1.128900`,
+`-3.697294`, and `-3.248384`. The favorable mean `-0.236713` came from two
+large rescues while three topologies regressed. This rejected the exact static
+confidence-gated role prior, not all topology information or meta-learning.
+
+EXP-065 rescue-minus-archive deltas were `+0.000268`, `-3.286966`,
+`+2.166648`, `-0.258454`, and `0.000000`. Rescue and archive each won two of
+five independent topology pairs and one tied. Mean delta was `-0.275701`, but
+the `+2.166648` worst rescue regression closed the uniform lane. The selector-data
+lane opened because each action won twice; this remains only five topology labels,
+with zero trained controllers. Raw positive cosine happened to separate these
+development labels at zero, but that threshold was chosen posthoc.
+
 ## Process lessons
 
 - Preserve every paid row, source fingerprint, and reason for invalidation in the
@@ -102,6 +143,9 @@ promotion even though conditional control remains a valid research question.
 - The artifact validator currently proves package/hash integrity and pointer
   consistency, not full scientific replay. Do not describe it as recomputing every
   gate or table.
+- Keep measured EXP-065 outcomes distinct from the EXP-067 hypothesis. A
+  deterministic preregistration with zero evaluations prevents threshold drift;
+  it does not convert development separation into validation.
 
 ## Final first-round sequence
 
@@ -118,6 +162,14 @@ EXP-055 subsequently executed the strict common-state archive-versus-continuatio
 fork on six fresh topologies. It preserved submission 48: always archive had the
 best observed policy mean, while the frozen selector failed to improve it. These
 short-tail labels are descriptive and do not estimate organizer four-hour scores.
+
+EXP-056--062 then closed unconditional static endpoint-imitation initialization.
+EXP-063 audited a new paired-action protocol, EXP-064 completed compatibility
+preflight, and EXP-065 acquired five source- and fork-fingerprinted labels.
+EXP-066 remained unrun. EXP-067 froze the simplest zero-threshold rule with zero
+Objective evaluations, archive fallback, and no promotion authority. Frozen fresh-
+topology testing is the next scientific falsifier; resource choice, seeds, and
+launch authorization remain separate human decisions. Submission 48 is unchanged.
 
 The literature supports observable restart signals in accelerated methods and
 explicit perturb/local-search/acceptance cycles in basin hopping. It does not

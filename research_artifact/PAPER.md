@@ -2,10 +2,10 @@
 title: "Learn2Design 2026 optimizer research campaign"
 status: active
 date_created: "2026-08-17"
-last_updated: "2026-08-18"
+last_updated: "2026-08-26"
 ara_schema: "0.1-inspired"
 src_mode: repo_snapshot
-snapshot_cutoff: "EXP-055"
+snapshot_cutoff: "EXP-067"
 live_experiment_excluded: "none"
 ---
 
@@ -17,24 +17,31 @@ exploration history, negative results, and raw evidence. The operational `.weco`
 directory remains an ignored laboratory; this artifact is the immutable view that
 can be inspected from a clean clone.
 
-The current snapshot ends at completed EXP-055. It includes EXP-049's five-pair
-timing gate, EXP-051's ten-pair candidate-versus-Adam gate, and the EXP-052/053
-shared-prefix mechanism forks. EXP-054 rejected replacing the incumbent's second
-archive action with a current-point reset, but carries an evidence caveat because
-its strict-clock condition was not mechanically validated and its fork arrays were
-not synchronized locally. EXP-055 then tested a prospective archive-versus-
-continuation selector over six fresh exact-prefix forks: archive won 5/6, while
-the one-feature selector was correct 3/6 and did not replace the fixed policy.
-A live experiment is never moved, copied,
-summarized, or crystallized while it is running; no experiment is currently live.
+The current snapshot ends at completed-zero-evaluation EXP-067. EXP-056 rejected
+typed-donor initialization; EXP-057/058 rejected richer endpoint representations;
+EXP-059/060 established a topology-disjoint role prior; and EXP-062 rejected its
+static downstream use after failing breadth and worst-regression gates. EXP-061
+found the six older common-state labels insufficient for a selector. EXP-063 then
+completed the action-label audit, EXP-064 completed the compatibility preflight,
+and measured EXP-065 added five paired topology labels. EXP-066 was the conditional
+extension and remains unrun. No experiment is currently live.
+
+EXP-065 observed two rescue wins, two archive wins, and one tie. Mean
+rescue-minus-archive delta was `-0.275701`, with worst rescue regression
+`+2.166648`: the uniform-action lane closed and the selector-data lane opened.
+Those are five topology samples, not ten independent tails or fifteen stages, and
+they authorize zero trained controllers. EXP-067 used zero Objective evaluations
+to freeze a posthoc zero-threshold hypothesis. Raw positive cosine is ascent-like;
+`descent_alignment = -raw_cosine`; the geometry is the last evaluated
+gradient/update leading into the fork. The threshold requires frozen testing on
+fresh topologies before any generalization claim.
 
 The strongest submission-facing result is EXP-051: the exact local
 archive20/archive60 candidate reached mean loss `1.577190` versus `2.492913` for
 matched Adam over ten 20-minute topologies and passed its frozen gate. This exact
 candidate was uploaded as Codabench submission 48 and is awaiting organizer
-evaluation; submission 42 is an earlier policy. EXP-052/053 show preliminary
-action-level headroom, while EXP-054 and EXP-055 retained the archive20/archive60
-policy.
+evaluation; submission 42 is an earlier policy. EXP-054/055, EXP-062, and
+EXP-065/067 all leave submission 48 unchanged.
 
 ## Layer index
 

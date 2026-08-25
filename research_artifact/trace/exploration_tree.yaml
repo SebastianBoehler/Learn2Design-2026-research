@@ -1,5 +1,5 @@
 schema_version: 1
-snapshot_cutoff: EXP-055
+snapshot_cutoff: EXP-067
 tree:
   - id: N001
     type: question
@@ -137,3 +137,72 @@ tree:
         trigger: Shared checkpoints and selected seeds produced strong minima that did not transfer uniformly.
         rationale: Label evidence scope and reserve hidden-score language for organizer evaluation.
         evidence: [C01, EATLAS]
+      - id: N050
+        type: pivot
+        title: Test topology knowledge without replacing the retained optimizer
+        provenance: user
+        trigger: Archive actions were useful but heterogeneous, and the public corpus offered cross-topology endpoint data.
+        rationale: Separate static initialization, representation quality, and optimizer-action learning instead of calling all three meta-learning.
+        children:
+          - id: N051
+            type: dead_end
+            title: Typed-donor initialization
+            provenance: ai-executed
+            failure_mode: EXP-056 won 1/5 and worsened paired mean loss.
+            lesson: Endpoint proximity under a typed graph distance did not transfer through Adam.
+            evidence: [C15, E056]
+          - id: N052
+            type: dead_end
+            title: Graph-role and topology-residual endpoint models
+            provenance: ai-executed
+            failure_mode: EXP-057 and EXP-058 failed to beat simpler role-only models.
+            lesson: Richer topology encoding added no validated endpoint signal under these splits and regularizers.
+            evidence: [C16, E057, E058]
+          - id: N053
+            type: experiment
+            title: Robust confidence-gated role prior
+            provenance: ai-executed
+            result: EXP-059 and EXP-060 passed topology-disjoint CPU endpoint gates.
+            lesson: Static endpoint reconstruction is measurable, but remains only proxy evidence.
+            evidence: [C17, E059, E060]
+          - id: N054
+            type: dead_end
+            title: Static role prior as optimizer initialization
+            provenance: ai-executed
+            failure_mode: EXP-062 improved only 2/5 and exceeded the worst-regression bound by more than three loss units.
+            lesson: Close unconditional static endpoint imitation and move meta-learning to shared-state action labels.
+            evidence: [C17, E062]
+          - id: N055
+            type: experiment
+            title: Existing action-label sufficiency
+            provenance: ai-executed
+            result: EXP-061 found six pairs and only one continuation win; no selector was authorized.
+            lesson: Acquire independent common-state labels before fitting classical or learned controllers.
+            evidence: [C18, E061]
+          - id: N056
+            type: experiment
+            title: Audit and preflight the paired action-label protocol
+            provenance: ai-executed
+            result: EXP-063 completed its zero-evaluation audit and EXP-064 completed source-matched compatibility preflight.
+            lesson: Evidence identity and runtime compatibility must close before paired scientific execution.
+            evidence: [E063, E064]
+          - id: N057
+            type: experiment
+            title: Acquire five EXP-065 paired action labels
+            provenance: ai-executed
+            result: Rescue won twice, archive won twice, and one pair tied; mean rescue-minus-archive delta was -0.275701 and worst rescue regression was +2.166648.
+            lesson: Close the uniform-action lane, open the selector-data lane, and count five topology samples rather than ten tails or fifteen stages.
+            evidence: [C19, E065]
+          - id: N058
+            type: decision
+            title: Do not run the conditional EXP-066 extension
+            provenance: user
+            result: EXP-066 remained unrun and contributed no evaluation or claim.
+            evidence: [E066]
+          - id: N059
+            type: hypothesis
+            title: Freeze the EXP-067 zero-threshold action rule
+            provenance: ai-derived
+            result: A deterministic posthoc hypothesis was frozen with zero Objective evaluations and no trained controller.
+            lesson: Raw positive cosine is ascent-like; descent_alignment = -raw_cosine; the geometry is the last evaluated gradient/update leading into the fork. Test the zero threshold unchanged on fresh topologies; submission 48 is unchanged.
+            evidence: [C20, C21, E067]

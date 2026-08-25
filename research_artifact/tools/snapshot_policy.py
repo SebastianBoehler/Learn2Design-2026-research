@@ -1,6 +1,6 @@
 from pathlib import Path
 
-SNAPSHOT_CUTOFF = "EXP-055"
+SNAPSHOT_CUTOFF = "EXP-067"
 LIVE_EXPERIMENT = "none"
 LIVE_PATH_MARKER = "__no_live_experiment__"
 
@@ -22,7 +22,7 @@ SOURCE_ROOTS = (
     ".weco/uifo_adam_proxy",
     "docs",
     "learn2design",
-    "lab/experiments",
+    "lab",
 )
 SOURCE_FILES = ("README.md", "LICENSE", "pyproject.toml")
 SKIP_SOURCE_PARTS = {
@@ -38,10 +38,17 @@ SKIP_SOURCE_PARTS = {
 RAW_ROOTS = (
     ".weco/overnight_a100",
     ".weco/a100_first_experiments",
+    "run_data",
 )
 TRACE_ROOTS = (".weco/uifo_adam_proxy/.runs",)
 TRACE_SUFFIXES = {".json", ".jsonl", ".py", ".txt"}
-RAW_FILES = (".weco/uifo_adam_proxy/last_result.json",)
+RAW_FILES = (
+    ".weco/uifo_adam_proxy/last_result.json",
+    ".weco/overnight_a100/exp060_confident_role_prior/final/local_model.json",
+    ".weco/overnight_a100/exp060_confident_role_prior/final/local_probe_report.json",
+    ".weco/overnight_a100/exp061_selector_label_audit/final/local_probe_report.json",
+    "run_data/exp067_policy_hypothesis/preregistration.json",
+)
 
 DERIVED_VIEWS = {
     ".weco/overnight_a100/analysis/campaign_atlas/artifacts/run_catalog.csv":

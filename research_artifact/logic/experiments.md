@@ -192,3 +192,137 @@
   every accepted EXP-055R row was recomputed under fingerprint
   `6a0ec80214e58a2c929eb399e63e62ca56dbb80f1052c8d8bb33f6e9feb7f04d`.
 - **Evidence:** `archive:.weco/overnight_a100/exp055_selector_fork/results/gate_report.json`
+
+## E056 — typed-donor initialization downstream screen
+
+- **Verifies:** C15
+- **Setup:** seeds 162--166; optimizer seed 56101; paired safe-random bases; 600
+  scored seconds per arm with archive resets at 20% and 60%.
+- **Contrast:** unchanged safe base versus frozen typed donor transport.
+- **Outcome:** rejected; 1/5 wins, paired mean delta `+0.341469`, maximum
+  regression `+0.853868`.
+- **Evidence:** `archive:.weco/overnight_a100/exp056_topology_initialization/results/gate_report.json`
+
+## E057 — graph-role endpoint representation screen
+
+- **Verifies:** C16
+- **Setup:** 256 topology-disjoint training and 64 validation topologies; CPU only.
+- **Contrast:** graph-role ridge versus role-only, typed donor, and midpoint.
+- **Outcome:** rejected; graph mean MAE `0.319665` versus role-only `0.267573`,
+  with only 2/64 graph wins.
+- **Evidence:** `archive:.weco/overnight_a100/exp057_graph_initializer/results/local_probe_report.json`
+
+## E058 — topology residual over role prior
+
+- **Verifies:** C16
+- **Setup:** 1,024 outer-training and 128 untouched validation topologies; CPU only.
+- **Contrast:** regularized topology residual versus its role-only parent.
+- **Outcome:** rejected; residual mean MAE `0.271146` versus role-only `0.271131`
+  and 59/128 wins, below the required 65.
+- **Evidence:** `archive:.weco/overnight_a100/exp058_topology_residual/results/local_probe_report.json`
+
+## E059 — robust role-prior endpoint screen
+
+- **Verifies:** C17
+- **Setup:** five inner topology folds, 2,048 training topologies, and 256 untouched
+  outer-validation topologies; CPU only.
+- **Outcome:** passed endpoint gate; selected role-median MAE `0.217946` versus
+  midpoint `0.397864` and nearest donor `0.364151`.
+- **Evidence:** `archive:.weco/overnight_a100/exp059_role_prior_robustness/results/local_probe_report.json`
+
+## E060 — confidence-gated role-prior endpoint screen
+
+- **Verifies:** C17
+- **Setup:** frozen EXP-059 model and the next disjoint 256 validation topologies;
+  CPU only, no model selection on these rows.
+- **Outcome:** passed endpoint gate; changed `42.41%` of coordinates and reached
+  MAE `0.268288` versus midpoint `0.395929` and nearest donor `0.365214`.
+- **Evidence:** `archive:.weco/overnight_a100/exp060_confident_role_prior/final/local_probe_report.json`
+
+## E061 — selector-label sufficiency audit
+
+- **Verifies:** C18
+- **Setup:** six exact EXP-055 common-state pairs; nested leave-one-topology-out
+  model selection with constant policies eligible.
+- **Outcome:** rejected; 6 pairs rather than 20, only one continuation win, and
+  nested selection exactly matched always archive rather than beating it.
+- **Evidence:** `archive:.weco/overnight_a100/exp061_selector_label_audit/final/local_probe_report.json`
+
+## E062 — confidence-gated role-prior downstream screen
+
+- **Verifies:** C17
+- **Setup:** seeds 167--171; optimizer seed 62101; shared safe-random base; 600
+  strict scored seconds per arm with identical archive20/archive60 optimization.
+- **Contrast:** safe base versus the frozen EXP-060 confidence-gated role prior.
+- **Outcome:** rejected; 2/5 wins and paired mean delta `-0.236713`, but maximum
+  regression `+3.361586` exceeded the frozen `+1.0` bound.
+- **Evidence:** `archive:run_data/exp062_confident_role_prior/results/gate_report.json`
+
+## E063 — action-label preregistration audit
+
+- **Verifies:** C19 evidence readiness only
+- **Setup:** offline audit of the action contrast, exact primary topology set,
+  optimizer seed, fork-available features, identity bans, and promotion gates.
+- **Outcome:** completed with zero Objective evaluations; selector training stayed
+  unauthorized and EXP-065 remained the primary independent-label pool.
+- **Evidence:** `artifact:logic/experiments.md`
+
+## E064 — source-matched H100 compatibility preflight
+
+- **Verifies:** C19 execution compatibility only
+- **Setup:** topology 172, optimizer seed 64101, exact EXP-065 source fingerprint,
+  public warmup followed by a 30-second scored Adam probe on the H100 runtime.
+- **Outcome:** completed; zero pre-clock evaluations, strict clock valid, 102
+  scored evaluations, finite execution, and matching H100/JAX environment. This
+  is compatibility evidence, not action-value evidence.
+- **Evidence:** `artifact:logic/experiments.md`
+
+## E065 — paired role-prior action labels
+
+- **Verifies:** C19, C20
+- **Setup:** topology seeds 173--177; optimizer seed 65101; strict 360-second
+  prefix followed by matched 240-second `archive-reset` and
+  `role-prior-rescue` tails from one source- and fork-fingerprinted state.
+- **Contrast:** fresh Adam from the inherited finite-feasible archive versus
+  fresh Adam from current parameters with EXP-060-authorized role coordinates.
+- **Outcome:** two rescue wins, two archive wins, one tie; rescue-minus-archive
+  mean delta `-0.275701`; maximum rescue regression `+2.166648`. The uniform lane
+  closed, the selector-data lane opened, and no controller was trained.
+- **Evidence:** `archive:run_data/exp065_role_prior_action_labels/results/topology173/optimizer65101/prefix.json`
+- **Evidence:** `archive:run_data/exp065_role_prior_action_labels/results/topology173/optimizer65101/tail-archive-reset.json`
+- **Evidence:** `archive:run_data/exp065_role_prior_action_labels/results/topology173/optimizer65101/tail-role-prior-rescue.json`
+- **Evidence:** `archive:run_data/exp065_role_prior_action_labels/results/topology174/optimizer65101/prefix.json`
+- **Evidence:** `archive:run_data/exp065_role_prior_action_labels/results/topology174/optimizer65101/tail-archive-reset.json`
+- **Evidence:** `archive:run_data/exp065_role_prior_action_labels/results/topology174/optimizer65101/tail-role-prior-rescue.json`
+- **Evidence:** `archive:run_data/exp065_role_prior_action_labels/results/topology175/optimizer65101/prefix.json`
+- **Evidence:** `archive:run_data/exp065_role_prior_action_labels/results/topology175/optimizer65101/tail-archive-reset.json`
+- **Evidence:** `archive:run_data/exp065_role_prior_action_labels/results/topology175/optimizer65101/tail-role-prior-rescue.json`
+- **Evidence:** `archive:run_data/exp065_role_prior_action_labels/results/topology176/optimizer65101/prefix.json`
+- **Evidence:** `archive:run_data/exp065_role_prior_action_labels/results/topology176/optimizer65101/tail-archive-reset.json`
+- **Evidence:** `archive:run_data/exp065_role_prior_action_labels/results/topology176/optimizer65101/tail-role-prior-rescue.json`
+- **Evidence:** `archive:run_data/exp065_role_prior_action_labels/results/topology177/optimizer65101/prefix.json`
+- **Evidence:** `archive:run_data/exp065_role_prior_action_labels/results/topology177/optimizer65101/tail-archive-reset.json`
+- **Evidence:** `archive:run_data/exp065_role_prior_action_labels/results/topology177/optimizer65101/tail-role-prior-rescue.json`
+
+## E066 — conditional action-label extension
+
+- **Verifies:** C21 scope boundary
+- **Setup:** two additional topologies were conditionally eligible only after an
+  EXP-065 lane opened and a separate resource decision authorized execution.
+- **Outcome:** unrun; the frozen campaign records `ran_extension: false`, so no
+  EXP-066 row, evaluation, or scientific claim exists.
+- **Evidence:** `artifact:logic/experiments.md`
+
+## E067 — posthoc action-policy hypothesis freeze
+
+- **Verifies:** C20, C21
+- **Setup:** pure deterministic replay of validated EXP-065 rows; topology remains
+  the generalization unit and only historical raw cosine is an allowed feature.
+- **Rule:** choose rescue only when raw cosine is finite and strictly positive;
+  otherwise fall back to archive. Raw positive cosine is ascent-like;
+  `descent_alignment = -raw_cosine`; geometry is the last evaluated
+  gradient/update leading into the fork.
+- **Outcome:** completed with zero Objective evaluations. The zero threshold is
+  posthoc, unvalidated on fresh topologies, and carries no promotion authority;
+  submission 48 is unchanged.
+- **Evidence:** `archive:run_data/exp067_policy_hypothesis/preregistration.json`

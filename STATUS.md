@@ -1,6 +1,6 @@
 # Current Learn2Design status
 
-Last reconciled: 2026-08-18 21:35 CEST
+Last reconciled: 2026-08-26
 
 ## Competition
 
@@ -24,32 +24,42 @@ EXP-051 is the strongest submission-facing public-topology evidence: candidate
 mean `1.577190` versus Adam `2.492913` over ten 20-minute topology pairs, six wins,
 and paired mean delta `-0.915723`. This is not a four-hour hidden-score estimate.
 
-## Latest experiment
+## Latest experiments
 
-EXP-055R prospectively tested a one-feature archive-versus-continuation selector
-after the exact incumbent prefix on topology seeds 156–161. Archive reanchor won
-5/6 pairs: always-archive mean loss was `1.257049`, always-continue was `1.816131`,
-and the frozen descent-alignment selector reached `1.313659`. The selector was
-correct 3/6 with mean regret `0.059818`; seed 159 was a genuine continuation win.
-This supports topology/trajectory-dependent action value but rejects descent
-alignment alone as a promoted controller. EXP-055R is descriptive and does not
-change submission 48.
+EXP-056--062 tested the topology-initialization branch. Typed-donor transfer and
+richer graph/topology-residual endpoint models were rejected. EXP-059/060 found a
+topology-disjoint endpoint signal, but EXP-062 rejected its static downstream use:
+the confidence-gated role prior won 2/5, had paired mean delta `-0.236713`, and
+incurred `+3.361586` worst harm. EXP-061 also found the six older common-state
+labels insufficient for a learned selector.
 
-The first EXP-055 attempt was invalidated by non-finite diagnostic serialization;
-EXP-055R restarted every scored row from scratch after a finite-or-null fix. One
-main shard and one extension host failed operationally; incomplete paths were
-archived and seeds 158–159 were recomputed fresh. All six accepted pairs share
-their exact fork fingerprints and frozen campaign source fingerprint.
+EXP-063 completed the zero-evaluation action-label audit, and EXP-064 completed a
+source-matched H100 compatibility preflight with zero pre-clock evaluations.
+EXP-065 then produced five independent paired topology labels at a shared fork:
+two `role-prior-rescue` wins, two `archive-reset` wins, and one best-feasible-loss
+tie. Mean rescue-minus-archive delta was `-0.275701`, but the worst rescue
+regression was `+2.166648`. The uniform-action lane is closed; the selector-data
+lane is open. EXP-066 was the conditional two-topology extension and was not run.
+
+EXP-067 used zero Objective evaluations to freeze a posthoc candidate rule from
+those five development topologies. Raw positive cosine is ascent-like;
+`descent_alignment = -raw_cosine`; the geometry is the last evaluated
+gradient/update leading into the fork. The zero threshold is posthoc and needs
+frozen testing on fresh topologies. There is no trained controller, and submission
+48 is unchanged.
 
 ## Operations
 
-- No Learn2Design experiment is active or queued.
-- All EXP-055/EXP-055R pods were verified stopped after execution.
+- No Learn2Design experiment or cloud resource is active or queued in the frozen
+  campaign state; this crystallization task performed no live infrastructure query.
+- EXP-065 is complete and records `ran_extension: false`; EXP-067 is a local,
+  zero-evaluation hypothesis freeze.
 - Do not query or touch latenttrace or unrelated infrastructure.
 - Raw JSON is authoritative; W&B is secondary telemetry.
 
 ## Working tree
 
-The checkout contains substantial uncommitted report, figure, and research-artifact
-work from the first-round finalization. Preserve it and form a deliberate checkpoint
-before any broad cleanup or movement of historical evidence.
+The exact executed EXP-056/062 source remains preserved as historical evidence;
+its old launch manifests must not be regenerated or reused to relaunch those runs.
+The cutoff-67 snapshot adds the audited EXP-063--067 source and raw policy
+preregistration without modifying completed campaign bytes.

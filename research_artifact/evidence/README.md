@@ -1,7 +1,7 @@
 # Evidence contract
 
 Raw JSON is authoritative. `raw_snapshot.zip` contains exact repository-relative
-bytes from completed experiments through EXP-055; `manifest.json` records every
+bytes from completed evidence through EXP-067; `manifest.json` records every
 member's byte size and SHA-256. The standalone validator checks the archive without
 accessing `.weco`.
 
@@ -26,12 +26,26 @@ only their final summary.
 - `reports/offline_analysis_summary.md`: no-GPU prefix-transfer and checkpoint
   geometry diagnostics, explicitly without a four-hour prediction.
 
-Derived tables never override raw evidence. EXP-045 through EXP-055 claims point
-directly to frozen raw gate reports. EXP-054's numerical failed-promotion decision
+Derived tables never override raw evidence. Measured gate claims point directly to
+frozen raw rows or reports; procedural audit and preflight nodes remain explicitly
+separate from action-value evidence. EXP-054's numerical failed-promotion decision
 is preserved with an explicit clock/checkpoint caveat. The artifact was rebuilt
 only after every scored EXP-054 row persisted and all scoped pods stopped. EXP-055
-was crystallized only after all six strict pairs and the gate report persisted and
-every scoped pod was verified stopped.
+was crystallized only after all six strict pairs and the gate report persisted.
+EXP-056--061 were frozen after their complete local or paired gates, and EXP-062
+only after ten strict rows and its rejected gate persisted.
+
+EXP-063 is a completed zero-evaluation audit, and EXP-064 is a completed
+compatibility preflight. EXP-065 is the latest measured policy evidence: five
+independent topology pairs, two rescue wins, two archive wins, and one tie; mean
+rescue-minus-archive delta `-0.275701`; worst rescue regression `+2.166648`.
+The uniform-action lane is closed and the selector-data lane is open, but no
+controller was trained. EXP-066 was not run and contributes no measured rows.
+EXP-067 is an explicit zero-evaluation, posthoc hypothesis freeze included via
+`run_data/exp067_policy_hypothesis/preregistration.json`. Raw positive cosine is
+ascent-like, `descent_alignment = -raw_cosine`, and the geometry is the last
+evaluated gradient/update leading into the fork. The zero threshold still needs
+frozen testing on fresh topologies; submission 48 is unchanged.
 
 ## Archive URI format
 

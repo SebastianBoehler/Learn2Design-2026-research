@@ -24,8 +24,12 @@ LaTeX build products.
 5. Replace the draft method/status paragraph only after the final submission
    candidate and clock interpretation are frozen.
 
-Current evidence cutoff: **EXP-055**. Submission 48 is awaiting organizer
-evaluation; EXP-055 did not promote its prospective one-feature selector.
+Current evidence cutoff: **EXP-067**. Measured EXP-065 evidence contains two
+rescue wins, two archive wins, and one tie across five topologies, with mean
+rescue-minus-archive delta `-0.275701` and worst rescue regression `+2.166648`.
+The uniform-action lane is closed and the selector-data lane is open, but no
+controller was trained. EXP-067 is a zero-evaluation posthoc hypothesis freeze;
+its zero threshold needs frozen fresh-topology testing. Submission 48 is unchanged.
 
 ## Teaching supplement
 

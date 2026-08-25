@@ -45,6 +45,18 @@ Beyond gravitational-wave detection, Learn2Design-2026 asks a broader scientific
 
 More Infos in the accepted proposal for [Learn2Design-2026](Learn2Design_details.pdf).
 
+## Current optimizer evidence
+
+The local research artifact is frozen through EXP-067. Measured EXP-065 evidence
+contains five independent topology samples: two `role-prior-rescue` wins, two
+`archive-reset` wins, and one tie. Rescue-minus-archive mean delta is `-0.275701`,
+while the worst rescue regression is `+2.166648`; this closes the uniform-action
+lane but opens the selector-data lane. No controller was trained. EXP-067 used
+zero Objective evaluations to freeze only a posthoc hypothesis: raw positive
+cosine is ascent-like, `descent_alignment = -raw_cosine`, and the geometry is the
+last evaluated gradient/update leading into the fork. Its zero threshold requires
+frozen testing on fresh topologies. Codabench submission 48 is unchanged.
+
 ## Prize money
 
 - **1st prize: EUR 10,000**

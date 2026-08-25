@@ -96,6 +96,106 @@
       "evidence": ["archive:.weco/overnight_a100/exp055_selector_fork/results/gate_report.json"]
     },
     {
+      "id": "EXP-056",
+      "type": "experiment",
+      "title": "Typed-donor initialization downstream screen",
+      "status": "rejected",
+      "evidence": ["archive:.weco/overnight_a100/exp056_topology_initialization/results/gate_report.json"]
+    },
+    {
+      "id": "EXP-057",
+      "type": "experiment",
+      "title": "Graph-role endpoint representation",
+      "status": "rejected-representation",
+      "evidence": ["archive:.weco/overnight_a100/exp057_graph_initializer/results/local_probe_report.json"]
+    },
+    {
+      "id": "EXP-058",
+      "type": "experiment",
+      "title": "Topology residual over role prior",
+      "status": "rejected-representation",
+      "evidence": ["archive:.weco/overnight_a100/exp058_topology_residual/results/local_probe_report.json"]
+    },
+    {
+      "id": "EXP-059",
+      "type": "experiment",
+      "title": "Robust role-prior endpoint screen",
+      "status": "passed-endpoint-only",
+      "evidence": ["archive:.weco/overnight_a100/exp059_role_prior_robustness/results/local_probe_report.json"]
+    },
+    {
+      "id": "EXP-060",
+      "type": "experiment",
+      "title": "Confidence-gated role-prior endpoint screen",
+      "status": "passed-endpoint-only",
+      "evidence": ["archive:.weco/overnight_a100/exp060_confident_role_prior/final/local_probe_report.json"]
+    },
+    {
+      "id": "EXP-061",
+      "type": "experiment",
+      "title": "Selector-label sufficiency audit",
+      "status": "rejected-data-sufficiency",
+      "evidence": ["archive:.weco/overnight_a100/exp061_selector_label_audit/final/local_probe_report.json"]
+    },
+    {
+      "id": "EXP-062",
+      "type": "experiment",
+      "title": "Confidence-gated role-prior downstream screen",
+      "status": "rejected",
+      "evidence": ["archive:run_data/exp062_confident_role_prior/results/gate_report.json"]
+    },
+    {
+      "id": "EXP-063",
+      "type": "experiment",
+      "title": "Action-label preregistration audit",
+      "status": "completed-zero-evaluation-audit",
+      "evidence": ["research_artifact/logic/experiments.md"]
+    },
+    {
+      "id": "EXP-064",
+      "type": "experiment",
+      "title": "H100 compatibility preflight",
+      "status": "completed-compatibility-preflight",
+      "evidence": ["research_artifact/logic/experiments.md"]
+    },
+    {
+      "id": "EXP-065",
+      "type": "experiment",
+      "title": "Paired role-prior action labels",
+      "status": "completed-mixed-action-labels",
+      "evidence": [
+        "archive:run_data/exp065_role_prior_action_labels/results/topology173/optimizer65101/prefix.json",
+        "archive:run_data/exp065_role_prior_action_labels/results/topology173/optimizer65101/tail-archive-reset.json",
+        "archive:run_data/exp065_role_prior_action_labels/results/topology173/optimizer65101/tail-role-prior-rescue.json",
+        "archive:run_data/exp065_role_prior_action_labels/results/topology174/optimizer65101/prefix.json",
+        "archive:run_data/exp065_role_prior_action_labels/results/topology174/optimizer65101/tail-archive-reset.json",
+        "archive:run_data/exp065_role_prior_action_labels/results/topology174/optimizer65101/tail-role-prior-rescue.json",
+        "archive:run_data/exp065_role_prior_action_labels/results/topology175/optimizer65101/prefix.json",
+        "archive:run_data/exp065_role_prior_action_labels/results/topology175/optimizer65101/tail-archive-reset.json",
+        "archive:run_data/exp065_role_prior_action_labels/results/topology175/optimizer65101/tail-role-prior-rescue.json",
+        "archive:run_data/exp065_role_prior_action_labels/results/topology176/optimizer65101/prefix.json",
+        "archive:run_data/exp065_role_prior_action_labels/results/topology176/optimizer65101/tail-archive-reset.json",
+        "archive:run_data/exp065_role_prior_action_labels/results/topology176/optimizer65101/tail-role-prior-rescue.json",
+        "archive:run_data/exp065_role_prior_action_labels/results/topology177/optimizer65101/prefix.json",
+        "archive:run_data/exp065_role_prior_action_labels/results/topology177/optimizer65101/tail-archive-reset.json",
+        "archive:run_data/exp065_role_prior_action_labels/results/topology177/optimizer65101/tail-role-prior-rescue.json"
+      ]
+    },
+    {
+      "id": "EXP-066",
+      "type": "experiment",
+      "title": "Conditional action-label extension",
+      "status": "unrun",
+      "evidence": ["research_artifact/logic/experiments.md"]
+    },
+    {
+      "id": "EXP-067",
+      "type": "experiment",
+      "title": "Posthoc action-policy hypothesis freeze",
+      "status": "completed-zero-evaluation",
+      "evidence": ["archive:run_data/exp067_policy_hypothesis/preregistration.json"]
+    },
+    {
       "id": "SUB-42",
       "type": "submission",
       "title": "Prefix20 current reset60",
@@ -125,9 +225,24 @@
     {"source": "EXP-051", "target": "EXP-052-053", "relation": "motivated"},
     {"source": "EXP-052-053", "target": "EXP-054", "relation": "required_exact_prefix_test"},
     {"source": "EXP-054", "target": "EXP-055", "relation": "motivated_selector_fork"},
+    {"source": "EXP-051", "target": "EXP-056", "relation": "motivated_initialization_screen"},
+    {"source": "EXP-056", "target": "EXP-057", "relation": "redirected_to_representation_test"},
+    {"source": "EXP-057", "target": "EXP-058", "relation": "refined_by"},
+    {"source": "EXP-058", "target": "EXP-059", "relation": "simplified_to"},
+    {"source": "EXP-059", "target": "EXP-060", "relation": "confidence_gated_by"},
+    {"source": "EXP-055", "target": "EXP-061", "relation": "audited_by"},
+    {"source": "EXP-060", "target": "EXP-062", "relation": "evaluated_downstream_by"},
+    {"source": "EXP-062", "target": "EXP-063", "relation": "motivated_action_label_audit"},
+    {"source": "EXP-063", "target": "EXP-064", "relation": "authorized_compatibility_preflight"},
+    {"source": "EXP-064", "target": "EXP-065", "relation": "cleared_paired_execution"},
+    {"source": "EXP-065", "target": "EXP-066", "relation": "conditional_extension_unrun"},
+    {"source": "EXP-065", "target": "EXP-067", "relation": "froze_posthoc_hypothesis"},
     {"source": "EXP-051", "target": "SUB-48", "relation": "promoted_to"},
     {"source": "EXP-054", "target": "SUB-48", "relation": "retained"},
     {"source": "EXP-055", "target": "SUB-48", "relation": "retained"},
+    {"source": "EXP-062", "target": "SUB-48", "relation": "retained"},
+    {"source": "EXP-065", "target": "SUB-48", "relation": "retained"},
+    {"source": "EXP-067", "target": "SUB-48", "relation": "left_unchanged"},
     {"source": "SUB-42", "target": "SUB-48", "relation": "superseded_by"}
   ]
 }

@@ -192,3 +192,91 @@
 - **Scope:** seeds 156--161, optimizer seed 55101, 720-second prefix plus
   480-second tails. This supports conditional action value, not a validated
   controller, a four-hour effect estimate, or a submission change.
+
+## C15 — typed endpoint transfer did not improve downstream optimization
+
+- **Statement:** EXP-056's frozen typed-donor initialization won only one of five
+  paired ten-minute topologies and worsened paired mean loss by `0.341469`.
+- **Status:** rejected
+- **Provenance:** ai-executed, user-confirmed
+- **Falsification criteria:** row replay changes identity validity, base pairing,
+  win count, mean delta, or maximum regression.
+- **Proof:** E056
+- **Scope:** seeds 162--166; this rejects the exact transport rule, not all
+  topology-conditioned initialization.
+
+## C16 — tested graph context did not beat the simpler role prior
+
+- **Statement:** The EXP-057 graph-role head and EXP-058 topology-residual head
+  both failed their topology-disjoint endpoint gates against role-only models.
+- **Status:** rejected-representation
+- **Provenance:** ai-executed, user-confirmed
+- **Falsification criteria:** frozen CPU reports reconstruct passing breadth and
+  mean conditions against role-only controls.
+- **Proof:** E057, E058
+- **Scope:** Differometor-30k size-3 endpoint reconstruction; no Objective calls.
+
+## C17 — endpoint predictability did not imply optimizer improvement
+
+- **Statement:** EXP-059/060 produced robust topology-disjoint endpoint priors,
+  but EXP-062's confidence-gated materialization failed downstream breadth and
+  worst-regression gates under the retained optimizer.
+- **Status:** supported-negative-transfer
+- **Provenance:** ai-executed, user-confirmed
+- **Falsification criteria:** the CPU gates or the ten EXP-062 rows fail identity
+  replay, or EXP-062 passes its frozen downstream gate.
+- **Proof:** E059, E060, E062
+- **Scope:** the exact static coordinate-wise role median and five ten-minute
+  downstream pairs; no universal claim about initialization or meta-learning.
+
+## C18 — existing action labels were insufficient for a learned selector
+
+- **Statement:** Only six independent EXP-055 common-state pairs were available,
+  with one continuation win; nested selection could not beat always archive.
+- **Status:** rejected-data-sufficiency
+- **Provenance:** ai-executed, user-confirmed
+- **Falsification criteria:** the frozen EXP-055 source report or nested
+  leave-one-topology-out replay changes the counts and policy means.
+- **Proof:** E061
+- **Scope:** EXP-055 labels only; this motivated new shared-state labels and did
+  not establish that a selector cannot exist.
+
+## C19 — EXP-065 rejects either action as a uniform policy
+
+- **Statement:** Across five paired topologies, role-prior rescue won twice,
+  archive reset won twice, and one best-feasible endpoint tied. Rescue-minus-
+  archive mean delta was `-0.275701`, but worst rescue regression was `+2.166648`;
+  the uniform-action lane closed and the selector-data lane opened.
+- **Status:** supported-bounded-mixed
+- **Provenance:** ai-executed, user-confirmed
+- **Falsification criteria:** any of the 15 source-fingerprinted stages fails
+  identity validation, or replay changes a label, the mean, or maximum harm.
+- **Proof:** E065
+- **Scope:** topology seeds 173--177, optimizer seed 65101, 360-second prefixes
+  and paired 240-second tails. The independent sample size is five topologies.
+
+## C20 — the observed cosine separator is posthoc development evidence
+
+- **Statement:** The five EXP-065 labels are compatible with a zero threshold in
+  the historical raw cosine, but this separation was observed posthoc. Raw positive
+  cosine is ascent-like, `descent_alignment = -raw_cosine`, and the geometry is the
+  last evaluated gradient/update leading into the fork.
+- **Status:** supported-development-only
+- **Provenance:** ai-derived, user-confirmed
+- **Falsification criteria:** raw replay changes the recorded cosine sign, fork
+  timing, or development labels.
+- **Proof:** E065
+- **Scope:** five development topologies only; frozen testing on fresh topologies
+  is required before any generalization claim.
+
+## C21 — EXP-067 freezes a hypothesis, not a controller
+
+- **Statement:** EXP-067 deterministically froze the zero-threshold action rule
+  with zero Objective evaluations, archive fallback, and no promotion authority.
+- **Status:** completed-zero-evaluation-hypothesis
+- **Provenance:** ai-derived, user-confirmed
+- **Falsification criteria:** the preregistration is nondeterministic, uses an
+  unauthorized feature, changes source hashes, or records an Objective evaluation.
+- **Proof:** E067
+- **Scope:** no selector was trained, EXP-066 was not run, and submission 48 was
+  unchanged. Future resource choice and fresh-topology execution remain human decisions.

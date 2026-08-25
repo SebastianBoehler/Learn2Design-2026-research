@@ -61,6 +61,14 @@ def _fixture_repo(tmp_path: Path) -> Path:
         repo / ".weco/uifo_adam_proxy/.runs/run-1/exec_output.jsonl",
         '{"step": 1, "status": "failed"}\n',
     )
+    _write(
+        repo / "run_data/exp062_confident_role_prior/results/gate_report.json",
+        '{"passed": false}\n',
+    )
+    _write(
+        repo / "run_data/exp067_policy_hypothesis/preregistration.json",
+        '{"objective_evaluations": 0}\n',
+    )
     return repo
 
 
@@ -87,6 +95,8 @@ def test_snapshot_excludes_live_and_runtime_paths(tmp_path):
         assert ".weco/uifo_adam_proxy/.runs/run-1/exec_output.jsonl" in names
         assert any("exp047" in name.lower() for name in names)
         assert any("exp048" in name.lower() for name in names)
+        assert "run_data/exp062_confident_role_prior/results/gate_report.json" in names
+        assert "run_data/exp067_policy_hypothesis/preregistration.json" in names
 
 
 def test_snapshot_is_byte_deterministic(tmp_path):
@@ -108,5 +118,5 @@ def test_snapshot_is_byte_deterministic(tmp_path):
         assert hashlib.sha256(left).digest() == hashlib.sha256(right).digest()
 
     manifest = json.loads((first / "evidence/manifest.json").read_text())
-    assert manifest["snapshot_cutoff"] == "EXP-055"
+    assert manifest["snapshot_cutoff"] == "EXP-067"
     assert manifest["live_experiment_excluded"] == "none"
