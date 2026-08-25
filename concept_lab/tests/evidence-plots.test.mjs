@@ -6,6 +6,7 @@ import {
   buildMetaPolicySeries,
   buildDeltaSeries,
   buildForkSeries,
+  describeMetaPolicySeries,
   validateMeasuredDataset,
 } from "../../docs/concept-lab/evidence-plots.js";
 
@@ -46,4 +47,18 @@ test("EXP-065 plot preserves sign and topology labels", () => {
   assert.deepEqual(series.map(({ seed }) => seed), [173, 174, 175, 176, 177]);
   assert.ok(series.every((row, index) => row.descentAlignment === -source[index].raw_gradient_update_cosine));
   assert.deepEqual(series.filter(({ delta }) => delta < 0).map(({ seed }) => seed), [174, 176]);
+});
+
+
+test("EXP-065 plot description exposes every measured row", () => {
+  const description = describeMetaPolicySeries(bundle.datasets.exp065.rows);
+
+  assert.equal(description, [
+    "EXP-065 paired rescue-versus-archive outcomes. Lower rescue-minus-archive delta favors rescue; the zero-alignment separator is posthoc.",
+    "Topology 173: descent alignment 0.300134; rescue-minus-archive delta 0.000268; development label archive-reset.",
+    "Topology 174: descent alignment -0.171286; rescue-minus-archive delta -3.286966; development label role-prior-rescue.",
+    "Topology 175: descent alignment 0.426964; rescue-minus-archive delta 2.166648; development label archive-reset.",
+    "Topology 176: descent alignment -0.069077; rescue-minus-archive delta -0.258454; development label role-prior-rescue.",
+    "Topology 177: descent alignment 0.093184; rescue-minus-archive delta 0.000000; development label tie.",
+  ].join(" "));
 });

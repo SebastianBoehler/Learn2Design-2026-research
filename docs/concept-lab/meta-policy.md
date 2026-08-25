@@ -22,6 +22,11 @@ descent-alignment convention used by the lab: it describes how the effective
 update relates to current local descent. It is a direction signal, not a proof
 that one action must win.
 
+The cosine uses the last evaluated raw gradient and optimizer update that led
+into the saved fork. It is **not** a new gradient evaluated at the saved,
+post-update fork parameters; treating it as one would change the measurement's
+timing and meaning.
+
 For each of five development topologies (seeds 173--177), the same checkpoint
 was paired into rescue and archive-reset tails. The reported value is
 
@@ -34,6 +39,14 @@ archive reset. The observed labels were two rescue-favoring pairs (174 and 176),
 two archive-reset pairs (173 and 175), and one numerical tie (177). The zero
 descent-alignment separator shown in the concept lab is **posthoc**: it summarizes
 these known development labels and was not used to choose an action during them.
+
+| Topology seed | Raw gradient/update cosine | Descent alignment | Rescue − archive delta | Development label |
+|---:|---:|---:|---:|---|
+| 173 | -0.3001337513397361 | 0.3001337513397361 | 0.0002679569479484556 | archive-reset |
+| 174 | 0.171286299994539 | -0.171286299994539 | -3.286965618456499 | role-prior-rescue |
+| 175 | -0.4269641835780172 | 0.4269641835780172 | 2.166647999309736 | archive-reset |
+| 176 | 0.06907730677154746 | -0.06907730677154746 | -0.2584538476388496 | role-prior-rescue |
+| 177 | -0.09318390895225617 | 0.09318390895225617 | 0 | tie |
 
 ## What this does not establish
 

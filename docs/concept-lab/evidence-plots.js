@@ -33,6 +33,15 @@ export function buildMetaPolicySeries(rows) {
   }));
 }
 
+export function describeMetaPolicySeries(rows) {
+  return [
+    "EXP-065 paired rescue-versus-archive outcomes. Lower rescue-minus-archive delta favors rescue; the zero-alignment separator is posthoc.",
+    ...buildMetaPolicySeries(rows).map(({ seed, descentAlignment, delta, label }) => (
+      `Topology ${seed}: descent alignment ${descentAlignment.toFixed(6)}; rescue-minus-archive delta ${delta.toFixed(6)}; development label ${label}.`
+    )),
+  ].join(" ");
+}
+
 function text(svg, x, y, value, attributes = {}) {
   const node = svgElement("text", { x, y, fill: "#5f6876", "font-size": 13, ...attributes });
   node.textContent = value;
@@ -104,8 +113,13 @@ export function metaPolicyPlot(rows) {
   const svg = svgElement("svg", {
     viewBox: "0 0 720 370",
     role: "img",
-    "aria-label": "EXP-065 paired rescue-minus-archive loss delta by descent alignment. Lower delta favors rescue; the zero-alignment separator is posthoc.",
+    "aria-labelledby": "exp065-meta-policy-title exp065-meta-policy-description",
   });
+  const title = svgElement("title", { id: "exp065-meta-policy-title" });
+  title.textContent = "EXP-065 paired rescue-minus-archive loss delta by descent alignment";
+  const description = svgElement("desc", { id: "exp065-meta-policy-description" });
+  description.textContent = describeMetaPolicySeries(rows);
+  svg.append(title, description);
   const plot = { left: 92, top: 38, width: 570, height: 254 };
   const maxAlignment = Math.max(...data.map(({ descentAlignment }) => Math.abs(descentAlignment)), 0.1);
   const maxDelta = Math.max(...data.map(({ delta }) => Math.abs(delta)), 0.1);
