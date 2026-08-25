@@ -98,3 +98,57 @@ def test_campaign_gate_drift_fails_closed(tmp_path: Path) -> None:
 
     with pytest.raises(EvidenceError, match="campaign gate"):
         load_exp065_evidence(tmp_path)
+
+
+def test_numeric_strict_clock_marker_fails_closed(tmp_path: Path) -> None:
+    _copy_sources(tmp_path)
+    prefix = (
+        tmp_path
+        / "run_data/exp065_role_prior_action_labels/results/topology173/optimizer65101/prefix.json"
+    )
+    payload = json.loads(prefix.read_text())
+    payload["strict_clock_ok"] = 1
+    prefix.write_text(json.dumps(payload))
+
+    with pytest.raises(EvidenceError, match="strict_clock_ok"):
+        load_exp065_evidence(tmp_path)
+
+
+def test_unhashable_stage_arm_fails_closed(tmp_path: Path) -> None:
+    _copy_sources(tmp_path)
+    progress = tmp_path / "run_data/exp065_role_prior_action_labels/campaign-progress.json"
+    payload = json.loads(progress.read_text())
+    payload["stages"][0]["arm"] = []
+    progress.write_text(json.dumps(payload))
+
+    with pytest.raises(EvidenceError, match="campaign stage identity"):
+        load_exp065_evidence(tmp_path)
+
+
+def test_unhashable_fork_hash_fails_closed(tmp_path: Path) -> None:
+    _copy_sources(tmp_path)
+    prefix = (
+        tmp_path
+        / "run_data/exp065_role_prior_action_labels/results/topology173/optimizer65101/prefix.json"
+    )
+    payload = json.loads(prefix.read_text())
+    payload["base_hash"] = []
+    prefix.write_text(json.dumps(payload))
+
+    with pytest.raises(EvidenceError, match="base_hash"):
+        load_exp065_evidence(tmp_path)
+
+
+def test_unhashable_summary_seed_fails_closed(tmp_path: Path) -> None:
+    _copy_sources(tmp_path)
+    summary = tmp_path / "run_data/exp065_role_prior_action_labels/wave_a_summary.json"
+    payload = json.loads(summary.read_text())
+    payload["pairs"][0]["topology_seed"] = []
+    summary.write_text(json.dumps(payload))
+    campaign = tmp_path / "run_data/exp065_role_prior_action_labels/campaign.json"
+    campaign_payload = json.loads(campaign.read_text())
+    campaign_payload["wave_a_gate"] = payload
+    campaign.write_text(json.dumps(campaign_payload))
+
+    with pytest.raises(EvidenceError, match="summary topology"):
+        load_exp065_evidence(tmp_path)

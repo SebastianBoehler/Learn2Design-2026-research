@@ -94,7 +94,12 @@ def _require_campaign_identity(
             raise EvidenceError("campaign stages must be synced")
         _require_source_fingerprint(stage.get("source_fingerprint"), "campaign stage")
         seed, kind, arm = stage.get("topology_seed"), stage.get("stage"), stage.get("arm")
-        if isinstance(seed, bool) or not isinstance(seed, int) or not isinstance(kind, str):
+        if (
+            isinstance(seed, bool)
+            or not isinstance(seed, int)
+            or not isinstance(kind, str)
+            or (arm is not None and not isinstance(arm, str))
+        ):
             raise EvidenceError("campaign stage identity is malformed")
         actual.add((seed, kind, arm))
     if actual != expected or len(actual) != COMPLETED_STAGE_COUNT:
@@ -158,12 +163,13 @@ def _require_row_identity(row: Mapping[str, Any], seed: int, stage: str, arm: st
     expected = {
         "experiment": SOURCE_EXPERIMENT,
         "status": "success",
-        "strict_clock_ok": True,
         "topology_seed": seed,
         "optimizer_seed": OPTIMIZER_SEED,
         "stage": stage,
         "arm": arm,
     }
+    if row.get("strict_clock_ok") is not True:
+        raise EvidenceError("row strict_clock_ok identity mismatch")
     for field, value in expected.items():
         if row.get(field) != value:
             raise EvidenceError(f"row {field} identity mismatch")
@@ -175,8 +181,8 @@ def _require_shared_fork(
     prefix: Mapping[str, Any], archive: Mapping[str, Any], rescue: Mapping[str, Any], seed: int
 ) -> None:
     for field in ("base_hash", "fork_state_fingerprint"):
-        values = {row.get(field) for row in (prefix, archive, rescue)}
-        if len(values) != 1 or not _is_sha256(next(iter(values))):
+        values = [row.get(field) for row in (prefix, archive, rescue)]
+        if not all(_is_sha256(value) for value in values) or len(set(values)) != 1:
             raise EvidenceError(f"topology {seed} {field} must match across the paired fork")
     prefix_loss = prefix.get("best_feasible_loss")
     for row in (archive, rescue):
@@ -188,7 +194,14 @@ def _require_summary_matches_rows(summary: Mapping[str, Any], rows: tuple[dict[s
     pairs = summary.get("pairs")
     if not isinstance(pairs, list):
         raise EvidenceError("summary pairs are malformed")
-    by_seed = {pair.get("topology_seed"): pair for pair in pairs if isinstance(pair, dict)}
+    by_seed: dict[int, dict[str, Any]] = {}
+    for pair in pairs:
+        if not isinstance(pair, dict):
+            raise EvidenceError("summary pairs are malformed")
+        seed = pair.get("topology_seed")
+        if isinstance(seed, bool) or not isinstance(seed, int) or seed in by_seed:
+            raise EvidenceError("summary topology identities do not match the campaign")
+        by_seed[seed] = pair
     if set(by_seed) != set(TOPOLOGY_SEEDS) or len(by_seed) != len(pairs):
         raise EvidenceError("summary topology identities do not match the campaign")
     for row in rows:
