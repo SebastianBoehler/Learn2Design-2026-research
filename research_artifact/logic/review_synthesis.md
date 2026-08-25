@@ -164,8 +164,9 @@ best observed policy mean, while the frozen selector failed to improve it. These
 short-tail labels are descriptive and do not estimate organizer four-hour scores.
 
 EXP-056--062 then closed unconditional static endpoint-imitation initialization.
-EXP-063 audited a new paired-action protocol, EXP-064 completed compatibility
-preflight, and EXP-065 acquired five source- and fork-fingerprinted labels.
+EXP-063 audited an earlier-fingerprint version of the paired-action protocol;
+EXP-064 completed compatibility preflight under the final EXP-065 fingerprint,
+and EXP-065 acquired five source- and fork-fingerprinted labels.
 EXP-066 remained unrun. EXP-067 froze the simplest zero-threshold rule with zero
 Objective evaluations, archive fallback, and no promotion authority. Frozen fresh-
 topology testing is the next scientific falsifier; resource choice, seeds, and

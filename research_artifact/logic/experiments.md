@@ -258,14 +258,16 @@
   regression `+3.361586` exceeded the frozen `+1.0` bound.
 - **Evidence:** `archive:run_data/exp062_confident_role_prior/results/gate_report.json`
 
-## E063 — action-label preregistration audit
+## E063 — earlier-fingerprint action-label protocol audit
 
 - **Verifies:** C19 evidence readiness only
-- **Setup:** offline audit of the action contrast, exact primary topology set,
-  optimizer seed, fork-available features, identity bans, and promotion gates.
-- **Outcome:** completed with zero Objective evaluations; selector training stayed
-  unauthorized and EXP-065 remained the primary independent-label pool.
-- **Evidence:** `artifact:logic/experiments.md`
+- **Setup:** offline audit of the action contrast, primary topology set, optimizer
+  seed, fork-available features, identity bans, and promotion gates under source
+  fingerprint `1e7020f1a785f2383b285073869833df89612e87190d75d335a341a1c66cd641`.
+- **Outcome:** completed with zero Objective evaluations. This is an earlier-
+  fingerprint protocol audit, not validation of the executed EXP-065 source
+  fingerprint `32e139a817076c28667f7b741682ff6d32b0b785b27581ef7b4acc3947c64405`.
+- **Evidence:** `archive:run_data/exp063_action_label_audit/preregistration.json`
 
 ## E064 — source-matched H100 compatibility preflight
 
@@ -275,7 +277,7 @@
 - **Outcome:** completed; zero pre-clock evaluations, strict clock valid, 102
   scored evaluations, finite execution, and matching H100/JAX environment. This
   is compatibility evidence, not action-value evidence.
-- **Evidence:** `artifact:logic/experiments.md`
+- **Evidence:** `archive:run_data/exp064_h100_probe/attempts/jqqucgqowxxbbj/probe.json`
 
 ## E065 — paired role-prior action labels
 
@@ -288,6 +290,9 @@
 - **Outcome:** two rescue wins, two archive wins, one tie; rescue-minus-archive
   mean delta `-0.275701`; maximum rescue regression `+2.166648`. The uniform lane
   closed, the selector-data lane opened, and no controller was trained.
+- **Evidence:** `archive:run_data/exp065_role_prior_action_labels/campaign.json`
+- **Evidence:** `archive:run_data/exp065_role_prior_action_labels/campaign-progress.json`
+- **Evidence:** `archive:run_data/exp065_role_prior_action_labels/wave_a_summary.json`
 - **Evidence:** `archive:run_data/exp065_role_prior_action_labels/results/topology173/optimizer65101/prefix.json`
 - **Evidence:** `archive:run_data/exp065_role_prior_action_labels/results/topology173/optimizer65101/tail-archive-reset.json`
 - **Evidence:** `archive:run_data/exp065_role_prior_action_labels/results/topology173/optimizer65101/tail-role-prior-rescue.json`
@@ -311,7 +316,7 @@
   EXP-065 lane opened and a separate resource decision authorized execution.
 - **Outcome:** unrun; the frozen campaign records `ran_extension: false`, so no
   EXP-066 row, evaluation, or scientific claim exists.
-- **Evidence:** `artifact:logic/experiments.md`
+- **Evidence:** `archive:run_data/exp065_role_prior_action_labels/campaign.json`
 
 ## E067 — posthoc action-policy hypothesis freeze
 

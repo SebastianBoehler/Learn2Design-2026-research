@@ -50,22 +50,15 @@ not mechanically validate the clock/full row identity, and its fork arrays were
 not synchronized locally.  We retain the failed-promotion result as qualified
 descriptive evidence rather than a fully strict-clock confirmation.
 
-The later topology-initialization sequence does not change that submission
-decision.  EXP-059/060 found a stable role-level endpoint prior on disjoint public
-corpus topologies, but EXP-062 rejected its static use under the retained
-optimizer: three of five topologies regressed and the worst harm exceeded three
-loss units.  We therefore close unconditional endpoint-imitation initialization.
-
-EXP-065 tests the narrower meta-learning unit: a choice between two safe actions
-at a shared optimizer state.  Rescue won two pairs, archive won two, and one tied;
-mean rescue-minus-archive delta was $-0.275701$, but worst rescue harm was
-$+2.166648$.  Thus neither action is uniform.  The selector-data lane is open,
-but five topology labels authorize zero trained controllers.  Raw positive cosine
-is ascent-like, \texttt{descent\_alignment = -raw\_cosine}, and the measured
-geometry is the last evaluated gradient/update leading into the fork.  EXP-067's
-zero threshold separates these five rows only posthoc.  It was frozen with zero
-Objective evaluations and must be tested unchanged on fresh topology pairs.
-EXP-066 remained unrun; submission 48 was not modified.
+EXP-059/060 found a topology-disjoint endpoint prior, but EXP-062 rejected its
+static downstream use: three of five topologies regressed and worst harm exceeded
+three loss units.  EXP-065 instead tested action choice at shared optimizer state.
+Its two rescue wins, two archive wins, and one tie close the uniform lane but open
+only a five-topology data lane, not a trained controller.  Raw positive cosine is
+ascent-like, \texttt{descent\_alignment = -raw\_cosine}, and the geometry leads
+into the fork.  EXP-067 froze the apparent zero separator posthoc with zero
+evaluations; fresh topology pairs must test it unchanged.  EXP-066 remained
+unrun, and submission 48 was not modified.
 
 \paragraph{Scope.}
 EXP-051 is a strong public-topology short-clock result: ten pairs, a passing frozen

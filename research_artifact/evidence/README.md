@@ -35,9 +35,13 @@ was crystallized only after all six strict pairs and the gate report persisted.
 EXP-056--061 were frozen after their complete local or paired gates, and EXP-062
 only after ten strict rows and its rejected gate persisted.
 
-EXP-063 is a completed zero-evaluation audit, and EXP-064 is a completed
-compatibility preflight. EXP-065 is the latest measured policy evidence: five
-independent topology pairs, two rescue wins, two archive wins, and one tie; mean
+EXP-063 is a completed zero-evaluation protocol audit under source fingerprint
+`1e7020f1a785f2383b285073869833df89612e87190d75d335a341a1c66cd641`,
+not the final executed EXP-065 fingerprint. EXP-064 is the completed compatibility
+preflight under final fingerprint
+`32e139a817076c28667f7b741682ff6d32b0b785b27581ef7b4acc3947c64405`.
+EXP-065 is the latest measured policy evidence: five independent topology pairs,
+two rescue wins, two archive wins, and one tie; mean
 rescue-minus-archive delta `-0.275701`; worst rescue regression `+2.166648`.
 The uniform-action lane is closed and the selector-data lane is open, but no
 controller was trained. EXP-066 was not run and contributes no measured rows.

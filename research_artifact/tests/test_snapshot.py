@@ -1,6 +1,7 @@
 import hashlib
 import json
 from io import BytesIO
+import re
 import sys
 import zipfile
 from pathlib import Path
@@ -11,6 +12,16 @@ TOOLS = Path(__file__).resolve().parents[1] / "tools"
 sys.path.insert(0, str(TOOLS))
 
 from build_snapshot import build_snapshot  # noqa: E402
+
+
+ROOT = Path(__file__).resolve().parents[2]
+PROCEDURAL_RAW_FILES = (
+    "run_data/exp063_action_label_audit/preregistration.json",
+    "run_data/exp064_h100_probe/attempts/jqqucgqowxxbbj/probe.json",
+    "run_data/exp065_role_prior_action_labels/campaign.json",
+    "run_data/exp065_role_prior_action_labels/campaign-progress.json",
+    "run_data/exp065_role_prior_action_labels/wave_a_summary.json",
+)
 
 
 def _write(path: Path, text: str) -> None:
@@ -69,6 +80,8 @@ def _fixture_repo(tmp_path: Path) -> Path:
         repo / "run_data/exp067_policy_hypothesis/preregistration.json",
         '{"objective_evaluations": 0}\n',
     )
+    for relative in PROCEDURAL_RAW_FILES:
+        _write(repo / relative, "{}\n")
     return repo
 
 
@@ -97,6 +110,8 @@ def test_snapshot_excludes_live_and_runtime_paths(tmp_path):
         assert any("exp048" in name.lower() for name in names)
         assert "run_data/exp062_confident_role_prior/results/gate_report.json" in names
         assert "run_data/exp067_policy_hypothesis/preregistration.json" in names
+        for relative in PROCEDURAL_RAW_FILES:
+            assert relative in names
 
 
 def test_snapshot_is_byte_deterministic(tmp_path):
@@ -120,3 +135,18 @@ def test_snapshot_is_byte_deterministic(tmp_path):
     manifest = json.loads((first / "evidence/manifest.json").read_text())
     assert manifest["snapshot_cutoff"] == "EXP-067"
     assert manifest["live_experiment_excluded"] == "none"
+
+
+def test_current_source_claims_do_not_exceed_snapshot_membership() -> None:
+    source_index = (ROOT / "research_artifact/src/index.md").read_text()
+    with zipfile.ZipFile(ROOT / "research_artifact/src/source_snapshot.zip") as archive:
+        members = set(archive.namelist())
+
+    mappings = re.findall(r"^\|[^|]+\|\s*`([^`]+)`\s*\|$", source_index, re.MULTILINE)
+    assert mappings
+    for target in mappings:
+        assert target in members or any(member.startswith(target) for member in members), target
+
+    assert "Source coverage: **partial**" in source_index
+    status = (ROOT / "STATUS.md").read_text()
+    assert "does not preserve exact executed source for EXP-056--062" in status

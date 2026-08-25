@@ -85,3 +85,15 @@ def test_rejects_missing_required_layer(tmp_path):
 
     with pytest.raises(ArtifactError, match="missing required"):
         validate_artifact(artifact)
+
+
+def test_rejects_source_index_mapping_outside_snapshot(tmp_path):
+    artifact = _artifact(tmp_path)
+    _write(
+        artifact / "src/index.md",
+        "# Source\n\n| Component | Snapshot path |\n"
+        "|---|---|\n| missing | `lab/experiments/missing/` |\n",
+    )
+
+    with pytest.raises(ArtifactError, match="missing source index mapping"):
+        validate_artifact(artifact)

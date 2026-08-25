@@ -1,11 +1,15 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 import zipfile
 
 import pytest
 
 from lab.analysis.graph import build_graph, render_mermaid, validate_catalog
+
+
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def _catalog() -> dict:
@@ -85,3 +89,46 @@ def test_graph_and_mermaid_are_deterministic(tmp_path: Path) -> None:
     assert first == second
     assert 'EXP_001["EXP-001: Control\\npassed"]' in first
     assert 'EXP_001 -->|promoted_to| SUB_2' in first
+
+
+def test_current_procedural_nodes_use_frozen_raw_evidence() -> None:
+    catalog = json.loads(
+        (ROOT / "research_artifact/catalog/experiments.json").read_text()
+    )
+    nodes = {node["id"]: node for node in catalog["nodes"]}
+    audited_fingerprint = "1e7020f1a785f2383b285073869833df89612e87190d75d335a341a1c66cd641"
+    executed_fingerprint = "32e139a817076c28667f7b741682ff6d32b0b785b27581ef7b4acc3947c64405"
+
+    assert nodes["EXP-063"]["status"] == (
+        "completed-zero-evaluation-protocol-audit-earlier-fingerprint"
+    )
+    assert nodes["EXP-063"]["audited_source_fingerprint"] == audited_fingerprint
+    assert nodes["EXP-063"]["executed_source_fingerprint"] == executed_fingerprint
+
+    expected = {
+        "EXP-063": "run_data/exp063_action_label_audit/preregistration.json",
+        "EXP-064": "run_data/exp064_h100_probe/attempts/jqqucgqowxxbbj/probe.json",
+        "EXP-066": "run_data/exp065_role_prior_action_labels/campaign.json",
+    }
+    with zipfile.ZipFile(
+        ROOT / "research_artifact/evidence/raw_snapshot.zip"
+    ) as archive:
+        members = set(archive.namelist())
+    for experiment, relative in expected.items():
+        assert nodes[experiment]["evidence"] == [f"archive:{relative}"]
+        assert relative in members
+
+    exp065_evidence = set(nodes["EXP-065"]["evidence"])
+    for relative in (
+        "run_data/exp065_role_prior_action_labels/campaign.json",
+        "run_data/exp065_role_prior_action_labels/campaign-progress.json",
+        "run_data/exp065_role_prior_action_labels/wave_a_summary.json",
+    ):
+        assert f"archive:{relative}" in exp065_evidence
+        assert relative in members
+
+    validate_catalog(catalog, ROOT)
+    generated_graph = json.loads(
+        (ROOT / "research_artifact/graph/experiment_graph.json").read_text()
+    )
+    assert generated_graph == build_graph(catalog)

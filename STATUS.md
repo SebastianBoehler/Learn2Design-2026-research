@@ -33,9 +33,14 @@ the confidence-gated role prior won 2/5, had paired mean delta `-0.236713`, and
 incurred `+3.361586` worst harm. EXP-061 also found the six older common-state
 labels insufficient for a learned selector.
 
-EXP-063 completed the zero-evaluation action-label audit, and EXP-064 completed a
-source-matched H100 compatibility preflight with zero pre-clock evaluations.
-EXP-065 then produced five independent paired topology labels at a shared fork:
+EXP-063 completed a zero-evaluation protocol audit under earlier source
+fingerprint
+`1e7020f1a785f2383b285073869833df89612e87190d75d335a341a1c66cd641`;
+it did not audit the final executed EXP-065 source fingerprint
+`32e139a817076c28667f7b741682ff6d32b0b785b27581ef7b4acc3947c64405`.
+EXP-064 then completed a source-matched H100 compatibility preflight with zero
+pre-clock evaluations for the final fingerprint. EXP-065 produced five
+independent paired topology labels at a shared fork:
 two `role-prior-rescue` wins, two `archive-reset` wins, and one best-feasible-loss
 tie. Mean rescue-minus-archive delta was `-0.275701`, but the worst rescue
 regression was `+2.166648`. The uniform-action lane is closed; the selector-data
@@ -59,7 +64,9 @@ frozen testing on fresh topologies. There is no trained controller, and submissi
 
 ## Working tree
 
-The exact executed EXP-056/062 source remains preserved as historical evidence;
-its old launch manifests must not be regenerated or reused to relaunch those runs.
-The cutoff-67 snapshot adds the audited EXP-063--067 source and raw policy
+The cutoff-67 source snapshot does not preserve exact executed source for EXP-056--062;
+the similarly named untracked main-checkout paths are not imported
+or presented as fingerprint-verified execution source. Frozen raw outcomes remain
+authoritative. The raw snapshot includes the EXP-063 audit, final-fingerprint
+EXP-064 preflight, EXP-065 campaign/progress/summary inputs, and EXP-067
 preregistration without modifying completed campaign bytes.

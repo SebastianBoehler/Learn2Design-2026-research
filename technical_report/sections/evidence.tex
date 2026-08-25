@@ -75,31 +75,20 @@ did not mechanically validate clock order/full row identity, and fork arrays wer
 not synchronized locally.  The numerical rejection is preserved but is not
 presented as fully strict-clock confirmatory evidence.
 
-EXP-055 acquired six strict common-state labels.  Archive reanchoring won 5/6,
-but the frozen descent-alignment selector chose the better action only 3/6 and
-did not beat always archive.  EXP-061 later confirmed that six labels, including
-only one continuation win, could not support a learned controller.
+EXP-055's archive action won 5/6 strict common-state pairs, while its frozen
+one-feature selector was correct only 3/6; EXP-061 found those labels insufficient
+for a learned controller.  EXP-056 then rejected typed-donor transfer, EXP-057/058
+rejected richer endpoint models, and EXP-062 rejected static use of the otherwise
+predictive EXP-059/060 role prior (2/5 wins; $+3.3616$ worst harm).
 
-The initialization branch separated endpoint proxy quality from downstream
-optimization.  Typed donor transfer lost 4/5 downstream pairs in EXP-056.
-Topology-disjoint CPU screens then found that role medians reconstructed corpus
-endpoints well, but richer graph and topology-residual models did not beat the
-simpler role-only predictor.  EXP-062 materialized the confidence-gated role
-prior under otherwise identical archive20/archive60 optimization.  Its mean was
-favorable because of two large rescues, but it won only 2/5 and its $+3.3616$
-maximum regression violated the frozen harm bound.  Endpoint reconstruction did
-not establish initializer utility.
-
-EXP-063 completed the action-label audit and EXP-064 completed compatibility
-preflight before EXP-065 evaluated five independent shared forks.  Rescue won
-twice, archive won twice, and one endpoint tied.  Rescue-minus-archive mean delta
-was $-0.275701$, while worst rescue regression was $+2.166648$; the uniform lane
-closed and the selector-data lane opened.  Raw positive cosine is ascent-like,
-and \texttt{descent\_alignment = -raw\_cosine}; this is the last evaluated
-gradient/update leading into the fork.  Its apparent zero separator is posthoc.
-EXP-066 was not run, and EXP-067 froze that hypothesis with zero evaluations for
-unchanged testing on fresh topologies.  No controller was trained and submission
-48 was unchanged.
+An earlier-fingerprint EXP-063 protocol audit preceded the final-fingerprint
+EXP-064 preflight.  EXP-065 evaluated five shared forks: two rescue wins, two
+archive wins, one tie, mean rescue-minus-archive delta $-0.275701$, and worst
+rescue regression $+2.166648$.  Raw positive cosine is ascent-like;
+\texttt{descent\_alignment = -raw\_cosine}; the geometry is the last evaluated
+gradient/update leading into the fork.  The apparent zero separator is posthoc.
+EXP-066 was unrun; EXP-067 froze it with zero evaluations for fresh-topology
+testing.  No controller was trained and submission 48 was unchanged.
 
 \begin{figure}[t]
 \centering

@@ -1,9 +1,10 @@
 # Executable source index
 
-`source_snapshot.zip` is a deterministic archive of the research source through
-completed-zero-evaluation EXP-067. It preserves original repository-relative paths so an
-agent can extract it at the repository root and inspect the exact implementation.
-Every member is bound by `source_manifest.json`.
+Source coverage: **partial**. The evidence cutoff is EXP-067, while
+`source_snapshot.zip` is a deterministic archive only of the source members that
+are actually available and verified at that cutoff. It preserves repository-
+relative paths, and every included member is bound by `source_manifest.json`.
+The cutoff is not a claim that exact executed source exists for every experiment.
 
 The snapshot includes experiment code, preregistrations, validators, analysis
 scripts, handoffs, and literature logs. It excludes result payloads, runtime logs,
@@ -27,14 +28,7 @@ caches and virtual environments. No experiment is currently excluded as live.
 | fresh mechanism extension | `.weco/overnight_a100/exp053_mechanism_extension/` |
 | incumbent second-action fork | `.weco/overnight_a100/exp054_incumbent_second_action_fork/` |
 | prospective selector fork | `lab/experiments/exp055/` |
-| typed-donor initialization screen | `lab/experiments/exp056/` |
-| graph-role endpoint model | `lab/experiments/exp057/` |
-| topology-residual endpoint model | `lab/experiments/exp058/` |
-| robust role prior | `lab/experiments/exp059/` |
-| confidence-gated role prior | `lab/experiments/exp060/` |
-| selector-label sufficiency audit | `lab/experiments/exp061/` |
-| downstream role-prior screen | `lab/experiments/exp062/` |
-| EXP-065 evidence audit and EXP-067 policy freeze | `lab/experiments/exp067/` |
+| current EXP-065 validator and EXP-067 policy freeze | `lab/experiments/exp067/` |
 | shared runtime metrics | `.weco/overnight_a100/runtime_metrics.py` |
 | campaign handoffs | `.weco/handoffs/` |
 | literature search record | `.weco/research/` |
@@ -43,13 +37,14 @@ The source archive is a historical snapshot, not a package imported by the activ
 runner. Future completed gates produce a new archive rather than editing old
 experiment source in place.
 
-EXP-063--066 campaign execution source is not a relaunch surface in this source
-snapshot. Procedural audit/preflight status is kept distinct from measured
-action-value evidence; the source-fingerprinted EXP-065 rows remain authoritative.
-The reusable cutoff-67 code validates those rows and freezes EXP-067 without
-changing historical campaign bytes.
+No exact executed-source mapping is asserted for EXP-056--062 or procedural
+EXP-063--066. The similarly named paths in the main checkout are untracked and
+are not treated as executed source without fingerprint proof. Frozen raw rows and
+fingerprints establish the outcome and identity boundaries; they do not supply
+missing source bytes. The tracked cutoff-67 code validates EXP-065 evidence and
+freezes EXP-067 without being relabeled as EXP-065 campaign execution source.
 
-The validated EXP-065 source records five topology samples: two rescue wins, two
+The frozen EXP-065 raw records contain five topology samples: two rescue wins, two
 archive wins, and one tie; mean rescue-minus-archive delta `-0.275701`; worst
 rescue regression `+2.166648`. The uniform-action lane is closed and the
 selector-data lane is open, but no controller was trained. EXP-067 adds only a

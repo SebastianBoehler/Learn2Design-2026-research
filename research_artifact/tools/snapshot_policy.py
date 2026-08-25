@@ -47,6 +47,11 @@ RAW_FILES = (
     ".weco/overnight_a100/exp060_confident_role_prior/final/local_model.json",
     ".weco/overnight_a100/exp060_confident_role_prior/final/local_probe_report.json",
     ".weco/overnight_a100/exp061_selector_label_audit/final/local_probe_report.json",
+    "run_data/exp063_action_label_audit/preregistration.json",
+    "run_data/exp064_h100_probe/attempts/jqqucgqowxxbbj/probe.json",
+    "run_data/exp065_role_prior_action_labels/campaign.json",
+    "run_data/exp065_role_prior_action_labels/campaign-progress.json",
+    "run_data/exp065_role_prior_action_labels/wave_a_summary.json",
     "run_data/exp067_policy_hypothesis/preregistration.json",
 )
 

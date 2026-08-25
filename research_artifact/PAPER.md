@@ -22,8 +22,9 @@ typed-donor initialization; EXP-057/058 rejected richer endpoint representations
 EXP-059/060 established a topology-disjoint role prior; and EXP-062 rejected its
 static downstream use after failing breadth and worst-regression gates. EXP-061
 found the six older common-state labels insufficient for a selector. EXP-063 then
-completed the action-label audit, EXP-064 completed the compatibility preflight,
-and measured EXP-065 added five paired topology labels. EXP-066 was the conditional
+completed an earlier-fingerprint protocol audit, not an audit of the final EXP-065
+source. EXP-064 completed the final-fingerprint compatibility preflight, and
+measured EXP-065 added five paired topology labels. EXP-066 was the conditional
 extension and remains unrun. No experiment is currently live.
 
 EXP-065 observed two rescue wins, two archive wins, and one tie. Mean
