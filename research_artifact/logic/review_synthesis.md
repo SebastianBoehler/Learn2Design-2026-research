@@ -13,7 +13,7 @@ archive20/archive60 candidate now has a passing ten-topology comparison against
 Adam, and a shared-prefix fork isolates optimizer-state reset as a small,
 consistent action on four additional topologies.
 
-A second retrospective added four explicit lenses: physics/inverse design,
+An author synthesis then added four explicit lenses: physics/inverse design,
 statistical ML and meta-learning, scientific reproducibility, and low-level
 systems engineering. It reviewed the completed initialization branch through
 EXP-062 and the evidence architecture used for EXP-063--067.
