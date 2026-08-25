@@ -28,7 +28,9 @@ post-update fork parameters; treating it as one would change the measurement's
 timing and meaning.
 
 For each of five development topologies (seeds 173--177), the same checkpoint
-was paired into rescue and archive-reset tails. The reported value is
+was paired into rescue and archive-reset tails. Each run used a frozen
+360-second prefix followed by an independent 240-second tail. All five used the
+single optimizer seed 65101. The reported value is
 
 ```text
 delta = rescue best feasible loss − archive best feasible loss.
@@ -48,14 +50,31 @@ these known development labels and was not used to choose an action during them.
 | 176 | 0.06907730677154746 | -0.06907730677154746 | -0.2584538476388496 | role-prior-rescue |
 | 177 | -0.09318390895225617 | 0.09318390895225617 | 0 | tie |
 
+## Frozen candidate rule
+
+EXP-067 freezes one zero-evaluation rule in the historical raw sign convention:
+
+```text
+if c_raw is finite and c_raw > 0 and role-prior-rescue is available:
+    choose role-prior-rescue
+else:
+    choose archive-reset
+```
+
+Archive reset is therefore the fallback for zero, negative, missing, non-finite,
+or otherwise invalid raw cosine, and whenever rescue is not explicitly
+available. This is a posthoc candidate to falsify, not a trained controller.
+
 ## What this does not establish
 
-Five rows are not a trained controller, a validation set, or a hidden-topology
-estimate. The tie on topology 177 needs special care: rescue found no feasible
-design while archive retained the only feasible result, so equal reported loss
-does not show the actions were equally useful. A threshold that neatly separates
-the other labels may simply be a pattern selected from this small development
-set.
+Five rows from one optimizer seed are not a trained controller, a validation
+set, a test of optimizer-seed robustness, or a hidden-topology estimate. The tie
+on topology 177 needs special care: the prefix contained 374 feasible
+evaluations. Both tails retained that inherited prefix archive; the archive tail
+produced 1 feasible evaluation out of 955, while rescue produced 0 out of 952.
+Their equal reported best loss therefore does not show that the actions were
+equally useful. A threshold that neatly separates the other labels may simply
+be a pattern selected from this small development set.
 
 The next falsifier is simple and prospective: freeze the feature definition,
 sign convention, threshold, tie handling, and action mapping; then apply that

@@ -24,9 +24,12 @@ ROOT = Path(__file__).resolve().parents[2]
         (float("inf"), True, ARCHIVE_RESET),
         (True, True, ARCHIVE_RESET),
         (0.1, False, ARCHIVE_RESET),
+        (0.1, "invalid", ARCHIVE_RESET),
+        (0.1, 1, ARCHIVE_RESET),
+        (10**1000, True, ARCHIVE_RESET),
     ],
 )
-def test_policy_is_positive_only_and_fail_safe(value: object, available: bool, expected: str) -> None:
+def test_policy_is_positive_only_and_fail_safe(value: object, available: object, expected: str) -> None:
     assert choose_action(value, rescue_available=available) == expected
 
 
@@ -56,6 +59,7 @@ def test_preregistration_preserves_the_frozen_contract(tmp_path: Path) -> None:
     assert all(len(row["input_row_sha256"]) == 64 for row in payload["development_rows"])
     assert payload["posthoc_status"] == "posthoc-unvalidated-hypothesis"
     assert payload["promotion_authorized"] is False
+    assert "archive tail produced 1/955" in payload["tie_and_feasibility_caveat"]["topology_177"]
     gates = payload["data_volume_gates"]
     assert gates["do_not_fit_selector"]["if_primary_topology_labels_below"] == 20
     assert gates["do_not_fit_selector"]["or_wins_for_either_action_below"] == 5

@@ -34,12 +34,18 @@ export function buildMetaPolicySeries(rows) {
 }
 
 export function describeMetaPolicySeries(rows) {
+  const topology177 = rows.find((row) => row.topology_seed === 177);
   return [
     "EXP-065 paired rescue-versus-archive outcomes. Lower rescue-minus-archive delta favors rescue; the zero-alignment separator is posthoc.",
     ...buildMetaPolicySeries(rows).map(({ seed, descentAlignment, delta, label }) => (
       `Topology ${seed}: descent alignment ${descentAlignment.toFixed(6)}; rescue-minus-archive delta ${delta.toFixed(6)}; development label ${label}.`
     )),
-  ].join(" ");
+    topology177 && (
+      `Topology 177 retained ${topology177.prefix_feasible_eval_count} feasible prefix evaluations; `
+      + `both tails retained that inherited prefix archive; the archive tail produced ${topology177.archive_feasible_eval_count}/${topology177.archive_eval_count} feasible evaluations, `
+      + `and rescue produced ${topology177.rescue_feasible_eval_count}/${topology177.rescue_eval_count}.`
+    ),
+  ].filter(Boolean).join(" ");
 }
 
 function text(svg, x, y, value, attributes = {}) {

@@ -119,7 +119,7 @@ export function renderEvidence(root, state, bundle) {
         element("p", { text: "The outer-learning idea is to use those topology-level labels to ask whether one rule could choose an action on a fresh graph. Here the zero-alignment separator is posthoc: it was drawn after these five development outcomes were known, so it is an explanatory hypothesis rather than an online decision rule." }),
         element("div", { className: "no-promotion" }, [
           element("strong", { text: "No trained controller" }),
-          element("p", { text: "Topology 177 is a tie because rescue found no feasible design while archive retained the only feasible one. A zero delta there does not establish equal action quality or validate the separator." }),
+          element("p", { text: "Topology 177 began with 374 feasible prefix evaluations, and both tails retained that inherited prefix archive. The archive tail produced 1/955 feasible evaluations; rescue produced 0/952. Their equal best loss does not establish equal action quality or validate the separator." }),
         ]),
       ],
     ),

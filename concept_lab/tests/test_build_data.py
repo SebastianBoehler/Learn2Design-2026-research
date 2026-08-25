@@ -84,7 +84,18 @@ def test_builds_exp065_meta_policy_rows() -> None:
     assert data["generalization_unit"] == "topology"
     assert data["posthoc_policy_hypothesis"] is True
     assert data["trained_controller"] is False
-    assert data["rows"][-1]["rescue_feasible_fraction"] == 0.0
+    assert data["prefix_seconds"] == 360
+    assert data["tail_seconds"] == 240
+    row = data["rows"][-1]
+    assert (
+        row["prefix_eval_count"],
+        row["prefix_feasible_eval_count"],
+        row["archive_eval_count"],
+        row["archive_feasible_eval_count"],
+        row["rescue_eval_count"],
+        row["rescue_feasible_eval_count"],
+        row["rescue_feasible_fraction"],
+    ) == (1423, 374, 955, 1, 952, 0, 0.0)
 
 
 def test_missing_source_fails_closed(tmp_path: Path) -> None:

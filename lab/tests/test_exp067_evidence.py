@@ -24,11 +24,22 @@ def _copy_sources(target_root: Path) -> None:
         shutil.copy2(source, target)
 
 
+def _replace_json_value(path: Path, fields: tuple[str, ...], value: object) -> None:
+    payload = json.loads(path.read_text())
+    target = payload
+    for field in fields[:-1]:
+        target = target[field]
+    target[fields[-1]] = value
+    path.write_text(json.dumps(payload))
+
+
 def test_loads_five_independent_action_labels() -> None:
     evidence = load_exp065_evidence(ROOT)
 
     assert evidence["source_fingerprint"] == SOURCE_FINGERPRINT
     assert evidence["completed_stage_count"] == 15
+    assert evidence["prefix_seconds"] == 360
+    assert evidence["tail_seconds"] == 240
     assert [row["topology_seed"] for row in evidence["rows"]] == [173, 174, 175, 176, 177]
     assert [row["development_label"] for row in evidence["rows"]] == [
         ARCHIVE_RESET,
@@ -57,8 +68,65 @@ def test_preserves_topology_177_feasibility_caveat() -> None:
     row = evidence["rows"][-1]
 
     assert row["topology_seed"] == 177
+    assert row["prefix_eval_count"] == 1423
+    assert row["prefix_feasible_eval_count"] == 374
+    assert row["archive_eval_count"] == 955
+    assert row["archive_feasible_eval_count"] == 1
+    assert row["rescue_eval_count"] == 952
+    assert row["rescue_feasible_eval_count"] == 0
     assert row["archive_feasible_fraction"] == 0.0010471204188481676
     assert row["rescue_feasible_fraction"] == 0.0
+
+
+@pytest.mark.parametrize(
+    ("filename", "fields", "value", "message"),
+    [
+        ("prefix.json", ("fork_features", "fork_gradient_update_cosine"), 2.0, "raw cosine"),
+        ("tail-archive-reset.json", ("feasible_fraction",), -0.25, "feasible fraction"),
+        ("tail-archive-reset.json", ("feasible_fraction",), 2.0, "feasible fraction"),
+        ("prefix.json", ("scored_seconds",), -1.0, "scored seconds"),
+        ("prefix.json", ("scored_seconds",), 359.0, "scored seconds"),
+        ("prefix.json", ("prefix_seconds",), 360.0, "prefix clock"),
+        ("tail-archive-reset.json", ("tail_seconds",), 241, "tail clock"),
+        (
+            "prefix.json",
+            ("fork_features", "fork_gradient_update_cosine"),
+            10**1000,
+            "raw cosine",
+        ),
+        ("prefix.json", ("eval_count",), 10**1000, "feasible evaluation count"),
+    ],
+)
+def test_semantically_invalid_numbers_fail_closed(
+    tmp_path: Path,
+    filename: str,
+    fields: tuple[str, ...],
+    value: object,
+    message: str,
+) -> None:
+    _copy_sources(tmp_path)
+    path = (
+        tmp_path
+        / "run_data/exp065_role_prior_action_labels/results/topology173/optimizer65101"
+        / filename
+    )
+    _replace_json_value(path, fields, value)
+
+    with pytest.raises(EvidenceError, match=message):
+        load_exp065_evidence(tmp_path)
+
+
+def test_eval_count_must_match_an_integer_feasible_count(tmp_path: Path) -> None:
+    _copy_sources(tmp_path)
+    archive = (
+        tmp_path
+        / "run_data/exp065_role_prior_action_labels/results/topology177/optimizer65101"
+        / "tail-archive-reset.json"
+    )
+    _replace_json_value(archive, ("eval_count",), 954)
+
+    with pytest.raises(EvidenceError, match="feasible evaluation count"):
+        load_exp065_evidence(tmp_path)
 
 
 def test_identity_drift_fails_closed(tmp_path: Path) -> None:

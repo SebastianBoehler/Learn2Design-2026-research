@@ -7,11 +7,25 @@ import {
   buildDeltaSeries,
   buildForkSeries,
   describeMetaPolicySeries,
+  metaPolicyPlot,
   validateMeasuredDataset,
 } from "../../docs/concept-lab/evidence-plots.js";
 
 
 const bundle = JSON.parse(readFileSync(new URL("../../docs/concept-lab/data/evidence.json", import.meta.url)));
+
+
+class SvgNode {
+  constructor(tagName) {
+    this.tagName = tagName;
+    this.attributes = {};
+    this.children = [];
+    this.textContent = "";
+  }
+
+  setAttribute(name, value) { this.attributes[name] = value; }
+  append(...children) { this.children.push(...children); }
+}
 
 
 test("EXP-051 delta series preserves topology pairing", () => {
@@ -60,5 +74,28 @@ test("EXP-065 plot description exposes every measured row", () => {
     "Topology 175: descent alignment 0.426964; rescue-minus-archive delta 2.166648; development label archive-reset.",
     "Topology 176: descent alignment -0.069077; rescue-minus-archive delta -0.258454; development label role-prior-rescue.",
     "Topology 177: descent alignment 0.093184; rescue-minus-archive delta 0.000000; development label tie.",
+    "Topology 177 retained 374 feasible prefix evaluations; both tails retained that inherited prefix archive; the archive tail produced 1/955 feasible evaluations, and rescue produced 0/952.",
   ].join(" "));
+});
+
+
+test("EXP-065 plot renders coordinates and accessible evidence wiring", () => {
+  globalThis.document = { createElementNS: (_namespace, tagName) => new SvgNode(tagName) };
+  try {
+    const svg = metaPolicyPlot(bundle.datasets.exp065.rows);
+    const [titleId, descriptionId] = svg.attributes["aria-labelledby"].split(" ");
+    const title = svg.children.find((node) => node.attributes.id === titleId);
+    const description = svg.children.find((node) => node.attributes.id === descriptionId);
+    const points = svg.children.filter((node) => node.attributes["aria-label"]);
+    const separator = svg.children.find((node) => node.attributes["stroke-dasharray"]);
+
+    assert.equal(svg.attributes.role, "img");
+    assert.match(title.textContent, /rescue-minus-archive/);
+    assert.match(description.textContent, /374 feasible prefix evaluations/);
+    assert.equal(points.length, 5);
+    assert.ok(points.every((node) => !Object.values(node.attributes).join(" ").includes("NaN")));
+    assert.equal(separator.attributes.x1, separator.attributes.x2);
+  } finally {
+    delete globalThis.document;
+  }
 });

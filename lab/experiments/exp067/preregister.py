@@ -56,7 +56,10 @@ def build_preregistration(repo_root: Path) -> dict[str, object]:
         "development_score": _development_score(rows),
         "tie_and_feasibility_caveat": {
             "scoring": "development ties are attributed to archive-reset for conservative accounting",
-            "topology_177": "best-feasible-loss tie; role-prior-rescue feasible fraction is 0.0",
+            "topology_177": (
+                "374 feasible prefix evaluations; both tails retained the inherited prefix archive; "
+                "archive tail produced 1/955 feasible evaluations; rescue produced 0/952"
+            ),
         },
         "generalization_unit": "topology",
         "posthoc_status": "posthoc-unvalidated-hypothesis",

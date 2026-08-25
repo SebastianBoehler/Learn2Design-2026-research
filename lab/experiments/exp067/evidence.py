@@ -116,14 +116,15 @@ def _load_pair(root: Path, seed: int) -> dict[str, object]:
     prefix = _read_json(result_root / "prefix.json")
     archive = _read_json(result_root / f"tail-{ARCHIVE_RESET}.json")
     rescue = _read_json(result_root / f"tail-{ROLE_PRIOR_RESCUE}.json")
-    _require_prefix(prefix, seed)
-    _require_tail(archive, seed, ARCHIVE_RESET)
-    _require_tail(rescue, seed, ROLE_PRIOR_RESCUE)
+    prefix_counts = _require_prefix(prefix, seed)
+    archive_counts = _require_tail(archive, seed, ARCHIVE_RESET)
+    rescue_counts = _require_tail(rescue, seed, ROLE_PRIOR_RESCUE)
     _require_shared_fork(prefix, archive, rescue, seed)
     fork_features = prefix.get("fork_features")
     if not isinstance(fork_features, Mapping):
         raise EvidenceError("raw cosine is missing from the fork features")
-    raw_cosine = _finite(fork_features.get("fork_gradient_update_cosine"), "raw cosine")
+    cosine = fork_features.get("fork_gradient_update_cosine")
+    raw_cosine = _bounded(cosine, "raw cosine", -1.0, 1.0)
     archive_loss = _finite(archive.get("best_feasible_loss"), "archive best feasible loss")
     rescue_loss = _finite(rescue.get("best_feasible_loss"), "rescue best feasible loss")
     return {
@@ -134,32 +135,43 @@ def _load_pair(root: Path, seed: int) -> dict[str, object]:
         "raw_gradient_update_cosine": raw_cosine,
         "descent_alignment": -raw_cosine,
         "prefix_best_feasible_loss": _finite(prefix.get("best_feasible_loss"), "prefix best feasible loss"),
+        "prefix_eval_count": prefix_counts[0],
+        "prefix_feasible_eval_count": prefix_counts[1],
+        "prefix_feasible_fraction": prefix_counts[2],
         "archive_best_feasible_loss": archive_loss,
         "rescue_best_feasible_loss": rescue_loss,
-        "archive_feasible_fraction": _finite(archive.get("feasible_fraction"), "archive feasible fraction"),
-        "rescue_feasible_fraction": _finite(rescue.get("feasible_fraction"), "rescue feasible fraction"),
+        "archive_eval_count": archive_counts[0],
+        "archive_feasible_eval_count": archive_counts[1],
+        "archive_feasible_fraction": archive_counts[2],
+        "rescue_eval_count": rescue_counts[0],
+        "rescue_feasible_eval_count": rescue_counts[1],
+        "rescue_feasible_fraction": rescue_counts[2],
         "delta": rescue_loss - archive_loss,
         "development_label": _label(archive_loss, rescue_loss),
     }
 
 
-def _require_prefix(row: Mapping[str, Any], seed: int) -> None:
-    _require_row_identity(row, seed, "prefix", None)
-    if row.get("prefix_seconds") != PREFIX_SECONDS or row.get("tail_seconds") is not None:
+def _require_prefix(row: Mapping[str, Any], seed: int) -> tuple[int, int, float]:
+    _require_row_identity(row, seed, "prefix", None, PREFIX_SECONDS)
+    if not _is_exact_int(row.get("prefix_seconds"), PREFIX_SECONDS) or row.get("tail_seconds") is not None:
         raise EvidenceError("prefix clock identity mismatch")
     _finite(row.get("best_feasible_loss"), "prefix best feasible loss")
-    _finite(row.get("feasible_fraction"), "prefix feasible fraction")
+    return _feasibility_counts(row, "prefix")
 
 
-def _require_tail(row: Mapping[str, Any], seed: int, arm: str) -> None:
-    _require_row_identity(row, seed, "tail", arm)
-    if row.get("prefix_seconds") != PREFIX_SECONDS or row.get("tail_seconds") != TAIL_SECONDS:
+def _require_tail(row: Mapping[str, Any], seed: int, arm: str) -> tuple[int, int, float]:
+    _require_row_identity(row, seed, "tail", arm, TAIL_SECONDS)
+    if not _is_exact_int(row.get("prefix_seconds"), PREFIX_SECONDS) or not _is_exact_int(
+        row.get("tail_seconds"), TAIL_SECONDS
+    ):
         raise EvidenceError("tail clock identity mismatch")
     _finite(row.get("best_feasible_loss"), "tail best feasible loss")
-    _finite(row.get("feasible_fraction"), "tail feasible fraction")
+    return _feasibility_counts(row, f"{arm} tail")
 
 
-def _require_row_identity(row: Mapping[str, Any], seed: int, stage: str, arm: str | None) -> None:
+def _require_row_identity(
+    row: Mapping[str, Any], seed: int, stage: str, arm: str | None, expected_seconds: int
+) -> None:
     expected = {
         "experiment": SOURCE_EXPERIMENT,
         "status": "success",
@@ -174,7 +186,10 @@ def _require_row_identity(row: Mapping[str, Any], seed: int, stage: str, arm: st
         if row.get(field) != value:
             raise EvidenceError(f"row {field} identity mismatch")
     _require_source_fingerprint(row.get("campaign_source_fingerprint"), "row")
-    _finite(row.get("scored_seconds"), "scored seconds")
+    scored_seconds = _finite(row.get("scored_seconds"), "scored seconds")
+    if scored_seconds < expected_seconds:
+        message = f"scored seconds must cover the frozen {expected_seconds}-second {stage}"
+        raise EvidenceError(message)
 
 
 def _require_shared_fork(
@@ -226,6 +241,8 @@ def _canonical_evidence(rows: tuple[dict[str, object], ...], *, completed_stage_
         "completed_stage_count": completed_stage_count,
         "topology_seeds": list(TOPOLOGY_SEEDS),
         "optimizer_seed": OPTIMIZER_SEED,
+        "prefix_seconds": PREFIX_SECONDS,
+        "tail_seconds": TAIL_SECONDS,
         "rows": list(rows),
     }
 
@@ -236,9 +253,41 @@ def _require_source_fingerprint(value: object, location: str) -> None:
 
 
 def _finite(value: object, field: str) -> float:
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise EvidenceError(f"{field} must be finite")
-    return float(value)
+    try:
+        number = float(value)
+    except (OverflowError, TypeError, ValueError) as error:
+        raise EvidenceError(f"{field} must be finite") from error
+    if not math.isfinite(number):
+        raise EvidenceError(f"{field} must be finite")
+    return number
+
+
+def _bounded(value: object, field: str, lower: float, upper: float) -> float:
+    number = _finite(value, field)
+    if not lower <= number <= upper:
+        raise EvidenceError(f"{field} must be in [{lower:g}, {upper:g}]")
+    return number
+
+
+def _feasibility_counts(row: Mapping[str, Any], stage: str) -> tuple[int, int, float]:
+    eval_count = row.get("eval_count")
+    if isinstance(eval_count, bool) or not isinstance(eval_count, int) or eval_count <= 0:
+        raise EvidenceError(f"{stage} eval_count must be a positive integer")
+    fraction = _bounded(row.get("feasible_fraction"), f"{stage} feasible fraction", 0.0, 1.0)
+    try:
+        feasible_estimate = fraction * float(eval_count)
+    except OverflowError as error:
+        raise EvidenceError(f"{stage} feasible evaluation count is not representable") from error
+    feasible_count = round(feasible_estimate)
+    if fraction != feasible_count / eval_count:
+        raise EvidenceError(f"{stage} feasible evaluation count must be an integer")
+    return eval_count, feasible_count, fraction
+
+
+def _is_exact_int(value: object, expected: int) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) and value == expected
 
 
 def _is_sha256(value: object) -> bool:
