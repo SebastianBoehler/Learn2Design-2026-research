@@ -30,14 +30,19 @@ def require_summary_matches_rows(
     for row in rows:
         pair = by_seed[row["topology_seed"]]
         delta = float(row["delta"])
-        expected = {
+        expected_numbers = {
             "archive_reset_loss": row["archive_best_feasible_loss"],
             "role_prior_rescue_loss": row["rescue_best_feasible_loss"],
             "delta": row["delta"],
-            "winning_action": row["development_label"],
             "prefix_loss_floor": row["prefix_best_feasible_loss"],
         }
-        if any(pair.get(field) != value for field, value in expected.items()):
+        if (
+            any(
+                not _exact_number(pair.get(field), float(value))
+                for field, value in expected_numbers.items()
+            )
+            or pair.get("winning_action") != row["development_label"]
+        ):
             raise EvidenceError(f"summary does not match topology {row['topology_seed']} pair")
         expected_regret = {
             ARCHIVE_RESET: max(-delta, 0.0),

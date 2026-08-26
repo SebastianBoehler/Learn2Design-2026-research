@@ -44,6 +44,25 @@ def test_summary_action_regret_rejects_boolean_zero(tmp_path: Path) -> None:
 
 
 @pytest.mark.parametrize(
+    "field",
+    [
+        "archive_reset_loss",
+        "role_prior_rescue_loss",
+        "delta",
+        "prefix_loss_floor",
+    ],
+)
+def test_summary_pair_numeric_fields_reject_booleans(
+    tmp_path: Path, field: str
+) -> None:
+    copy_exp065_sources(tmp_path)
+    _replace_summary_value(tmp_path, ("pairs", 4, field), False)
+
+    with pytest.raises(EvidenceError, match="summary does not match topology 177 pair"):
+        load_exp065_evidence(tmp_path)
+
+
+@pytest.mark.parametrize(
     ("fields", "value", "message"),
     [
         (("deltas_role_prior_minus_archive_reset", 0), 0.5, "deltas"),
