@@ -236,7 +236,7 @@ Expected: PASS and canonical JSON is stable across two builds.
 - [ ] **Step 5: Commit the preflight checkpoint**
 
 ```bash
-git add lab/experiments/exp068 lab/tests/test_exp068.py run_data/exp068_active_trajectory_preflight/preregistration.json
+git add lab/experiments/exp068 lab/tests/test_exp068.py
 git commit -m "feat(meta): freeze EXP-068 trajectory preflight"
 ```
 

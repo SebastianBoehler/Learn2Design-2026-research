@@ -71,7 +71,7 @@ Expected: PASS; campaign JSON contains computed source SHA-256 and an explicit u
 - [ ] **Step 5: Commit the launch-ready checkpoint**
 
 ```bash
-git add lab/experiments/exp069 lab/tests/test_exp069.py run_data/exp069_action_viability/campaign.json
+git add lab/experiments/exp069 lab/tests/test_exp069.py
 git commit -m "feat(meta): prepare EXP-069 action viability campaign"
 ```
 
