@@ -7,10 +7,12 @@ import csv
 import hashlib
 import json
 import math
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any, Iterable
 
 from lab.experiments.exp067.evidence import load_exp065_snapshot_evidence
+from lab.experiments.exp067.errors import EvidenceError as RawEvidenceError
+from lab.experiments.exp067.source import SnapshotEvidenceSource
 
 from .schema import EvidenceError, EvidenceLabel
 
@@ -67,6 +69,13 @@ def _csv_rows(root: Path, source: Path, columns: list[str]) -> list[dict[str, st
 def _source_record(root: Path, source: Path) -> dict[str, str]:
     payload = (root / source).read_bytes()
     return {"path": source.as_posix(), "sha256": hashlib.sha256(payload).hexdigest()}
+
+
+def _snapshot_raw(root: Path, source: Path) -> bytes:
+    try:
+        return SnapshotEvidenceSource(root).read_bytes(PurePosixPath(source.as_posix()))
+    except RawEvidenceError as exc:
+        raise _fail(source, str(exc)) from exc
 
 
 def _build_exp051(root: Path) -> dict[str, Any]:
@@ -143,8 +152,9 @@ def _build_exp052(root: Path) -> dict[str, Any]:
 
 
 def _build_exp055(root: Path) -> dict[str, Any]:
+    payload = _snapshot_raw(root, EXP055)
     try:
-        report = json.loads(_read_text(root, EXP055))
+        report = json.loads(payload)
     except json.JSONDecodeError as exc:
         raise _fail(EXP055, f"invalid JSON: {exc}") from exc
     expected = {
@@ -187,7 +197,10 @@ def _build_exp055(root: Path) -> dict[str, Any]:
         "rows": pairs,
         "summary": summary,
         "evidence": EvidenceLabel("measured", EXP055.as_posix(), "Prospective descriptive evidence only; no promotion or submission mutation was authorized.").as_dict(),
-        "source": _source_record(root, EXP055),
+        "source": {
+            "path": EXP055.as_posix(),
+            "sha256": hashlib.sha256(payload).hexdigest(),
+        },
     }
 
 

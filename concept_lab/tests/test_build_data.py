@@ -15,7 +15,7 @@ RAW_SNAPSHOT = Path("research_artifact/evidence/raw_snapshot.zip")
 
 
 def _copy_sources(destination: Path) -> None:
-    for relative in (EXP051, EXP052, EXP055, RAW_SNAPSHOT):
+    for relative in (EXP051, EXP052, RAW_SNAPSHOT):
         target = destination / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / relative, target)
