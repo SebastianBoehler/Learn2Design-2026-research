@@ -2,78 +2,73 @@
 
 from __future__ import annotations
 
-import json
-import math
 from pathlib import Path
 from typing import Any, Mapping
 
+from .action_replay import require_paired_action_replay
+from .errors import EvidenceError
 from .integer_counts import recover_count
 from .protocol import (
     ARCHIVE_RESET,
     ARMS,
     COMPLETED_STAGE_COUNT,
     OPTIMIZER_SEED,
+    PREFIX_CLOCK_EVENTS,
     PREFIX_SECONDS,
     ROLE_PRIOR_RESCUE,
     SOURCE_EXPERIMENT,
     SOURCE_FINGERPRINT,
     TAIL_SECONDS,
+    TAIL_CLOCK_EVENTS,
     TOPOLOGY_SEEDS,
 )
-
-
-class EvidenceError(ValueError):
-    """Raised when a frozen EXP-065 input no longer proves the required identity."""
+from .summary import require_summary_matches_rows
+from .source import (
+    CAMPAIGN_ROOT,
+    EvidenceSource,
+    FilesystemEvidenceSource,
+    SnapshotEvidenceSource,
+    required_source_relpaths,
+)
+from .validation import bounded as _bounded
+from .validation import finite as _finite
+from .validation import is_exact_int as _is_exact_int
+from .validation import is_sha256 as _is_sha256
 
 
 def required_source_paths(repo_root: Path) -> tuple[Path, ...]:
     """Return every JSON input needed for the canonical evidence view."""
     root = Path(repo_root).resolve()
-    campaign_root = root / "run_data" / "exp065_role_prior_action_labels"
-    paths = [
-        campaign_root / "campaign.json",
-        campaign_root / "campaign-progress.json",
-        campaign_root / "wave_a_summary.json",
-    ]
-    for seed in TOPOLOGY_SEEDS:
-        result_root = campaign_root / "results" / f"topology{seed}" / f"optimizer{OPTIMIZER_SEED}"
-        paths.extend(
-            (
-                result_root / "prefix.json",
-                result_root / f"tail-{ARCHIVE_RESET}.json",
-                result_root / f"tail-{ROLE_PRIOR_RESCUE}.json",
-            )
-        )
-    return tuple(paths)
+    return tuple(root / relative for relative in required_source_relpaths())
 
 
 def load_exp065_evidence(repo_root: Path) -> dict[str, object]:
-    """Load only the exact paired EXP-065 rows, rejecting any identity drift."""
-    root = Path(repo_root).resolve()
-    campaign, progress, summary = _read_campaign_files(root)
+    """Load an explicit local raw campaign for validation or regeneration."""
+    return load_exp065_evidence_from_source(FilesystemEvidenceSource(repo_root))
+
+
+def load_exp065_snapshot_evidence(repo_root: Path) -> dict[str, object]:
+    """Load the immutable tracked raw snapshot without filesystem fallback."""
+    return load_exp065_evidence_from_source(SnapshotEvidenceSource(repo_root))
+
+
+def load_exp065_evidence_from_source(source: EvidenceSource) -> dict[str, object]:
+    """Build the canonical paired rows from one explicitly selected source."""
+    campaign, progress, summary = _read_campaign_files(source)
     _require_campaign_identity(campaign, progress, summary)
-    rows = tuple(_load_pair(root, seed) for seed in TOPOLOGY_SEEDS)
-    _require_summary_matches_rows(summary, rows)
+    rows = tuple(_load_pair(source, seed) for seed in TOPOLOGY_SEEDS)
+    require_summary_matches_rows(summary, rows)
     return _canonical_evidence(rows, completed_stage_count=COMPLETED_STAGE_COUNT)
 
 
-def _read_campaign_files(root: Path) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
-    campaign_root = root / "run_data" / "exp065_role_prior_action_labels"
+def _read_campaign_files(
+    source: EvidenceSource,
+) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
     return (
-        _read_json(campaign_root / "campaign.json"),
-        _read_json(campaign_root / "campaign-progress.json"),
-        _read_json(campaign_root / "wave_a_summary.json"),
+        source.read_json(CAMPAIGN_ROOT / "campaign.json"),
+        source.read_json(CAMPAIGN_ROOT / "campaign-progress.json"),
+        source.read_json(CAMPAIGN_ROOT / "wave_a_summary.json"),
     )
-
-
-def _read_json(path: Path) -> dict[str, Any]:
-    try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as error:
-        raise EvidenceError(f"required evidence file is unreadable: {path}") from error
-    if not isinstance(payload, dict):
-        raise EvidenceError(f"evidence payload must be an object: {path}")
-    return payload
 
 
 def _require_campaign_identity(
@@ -110,13 +105,13 @@ def _require_campaign_identity(
         raise EvidenceError("summary must contain exactly five topology pairs")
 
 
-def _load_pair(root: Path, seed: int) -> dict[str, object]:
+def _load_pair(source: EvidenceSource, seed: int) -> dict[str, object]:
     result_root = (
-        root / "run_data" / "exp065_role_prior_action_labels" / "results" / f"topology{seed}" / f"optimizer{OPTIMIZER_SEED}"
+        CAMPAIGN_ROOT / "results" / f"topology{seed}" / f"optimizer{OPTIMIZER_SEED}"
     )
-    prefix = _read_json(result_root / "prefix.json")
-    archive = _read_json(result_root / f"tail-{ARCHIVE_RESET}.json")
-    rescue = _read_json(result_root / f"tail-{ROLE_PRIOR_RESCUE}.json")
+    prefix = source.read_json(result_root / "prefix.json")
+    archive = source.read_json(result_root / f"tail-{ARCHIVE_RESET}.json")
+    rescue = source.read_json(result_root / f"tail-{ROLE_PRIOR_RESCUE}.json")
     prefix_counts = _require_prefix(prefix, seed)
     archive_counts = _require_tail(archive, seed, ARCHIVE_RESET)
     rescue_counts = _require_tail(rescue, seed, ROLE_PRIOR_RESCUE)
@@ -126,6 +121,7 @@ def _load_pair(root: Path, seed: int) -> dict[str, object]:
         raise EvidenceError("raw cosine is missing from the fork features")
     cosine = fork_features.get("fork_gradient_update_cosine")
     raw_cosine = _bounded(cosine, "raw cosine", -1.0, 1.0)
+    require_paired_action_replay(prefix, archive, rescue, seed)
     archive_loss = _finite(archive.get("best_feasible_loss"), "archive best feasible loss")
     rescue_loss = _finite(rescue.get("best_feasible_loss"), "rescue best feasible loss")
     return {
@@ -183,6 +179,11 @@ def _require_row_identity(
     }
     if row.get("strict_clock_ok") is not True:
         raise EvidenceError("row strict_clock_ok identity mismatch")
+    if not _is_exact_int(row.get("preclock_eval_count"), 0):
+        raise EvidenceError("row preclock_eval_count must be exact integer zero")
+    expected_events = PREFIX_CLOCK_EVENTS if stage == "prefix" else TAIL_CLOCK_EVENTS
+    if row.get("clock_events") != list(expected_events):
+        raise EvidenceError(f"row clock_events identity mismatch for {stage}")
     for field, value in expected.items():
         if row.get(field) != value:
             raise EvidenceError(f"row {field} identity mismatch")
@@ -206,35 +207,6 @@ def _require_shared_fork(
             raise EvidenceError(f"topology {seed} tail does not retain the prefix loss")
 
 
-def _require_summary_matches_rows(summary: Mapping[str, Any], rows: tuple[dict[str, object], ...]) -> None:
-    pairs = summary.get("pairs")
-    if not isinstance(pairs, list):
-        raise EvidenceError("summary pairs are malformed")
-    by_seed: dict[int, dict[str, Any]] = {}
-    for pair in pairs:
-        if not isinstance(pair, dict):
-            raise EvidenceError("summary pairs are malformed")
-        seed = pair.get("topology_seed")
-        if isinstance(seed, bool) or not isinstance(seed, int) or seed in by_seed:
-            raise EvidenceError("summary topology identities do not match the campaign")
-        by_seed[seed] = pair
-    if set(by_seed) != set(TOPOLOGY_SEEDS) or len(by_seed) != len(pairs):
-        raise EvidenceError("summary topology identities do not match the campaign")
-    for row in rows:
-        pair = by_seed[row["topology_seed"]]
-        expected = {
-            "archive_reset_loss": row["archive_best_feasible_loss"],
-            "role_prior_rescue_loss": row["rescue_best_feasible_loss"],
-            "delta": row["delta"],
-            "winning_action": row["development_label"],
-            "prefix_loss_floor": row["prefix_best_feasible_loss"],
-        }
-        if any(pair.get(field) != value for field, value in expected.items()):
-            raise EvidenceError(f"summary does not match topology {row['topology_seed']} pair")
-    if summary.get("deltas_role_prior_minus_archive_reset") != [row["delta"] for row in rows]:
-        raise EvidenceError("summary deltas do not match paired rows")
-
-
 def _canonical_evidence(rows: tuple[dict[str, object], ...], *, completed_stage_count: int) -> dict[str, object]:
     return {
         "source_experiment": SOURCE_EXPERIMENT,
@@ -253,25 +225,6 @@ def _require_source_fingerprint(value: object, location: str) -> None:
         raise EvidenceError(f"source fingerprint mismatch in {location}")
 
 
-def _finite(value: object, field: str) -> float:
-    if isinstance(value, bool) or not isinstance(value, (int, float)):
-        raise EvidenceError(f"{field} must be finite")
-    try:
-        number = float(value)
-    except (OverflowError, TypeError, ValueError) as error:
-        raise EvidenceError(f"{field} must be finite") from error
-    if not math.isfinite(number):
-        raise EvidenceError(f"{field} must be finite")
-    return number
-
-
-def _bounded(value: object, field: str, lower: float, upper: float) -> float:
-    number = _finite(value, field)
-    if not lower <= number <= upper:
-        raise EvidenceError(f"{field} must be in [{lower:g}, {upper:g}]")
-    return number
-
-
 def _feasibility_counts(row: Mapping[str, Any], stage: str) -> tuple[int, int, float]:
     eval_count = row.get("eval_count")
     if isinstance(eval_count, bool) or not isinstance(eval_count, int) or eval_count <= 0:
@@ -282,14 +235,6 @@ def _feasibility_counts(row: Mapping[str, Any], stage: str) -> tuple[int, int, f
     except (ArithmeticError, TypeError, ValueError) as error:
         raise EvidenceError(f"{stage} feasible evaluation count must be an integer") from error
     return eval_count, feasible_count, fraction
-
-
-def _is_exact_int(value: object, expected: int) -> bool:
-    return isinstance(value, int) and not isinstance(value, bool) and value == expected
-
-
-def _is_sha256(value: object) -> bool:
-    return isinstance(value, str) and len(value) == 64 and all(char in "0123456789abcdef" for char in value)
 
 
 def _label(archive_loss: float, rescue_loss: float) -> str:

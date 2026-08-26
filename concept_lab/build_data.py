@@ -10,7 +10,7 @@ import math
 from pathlib import Path
 from typing import Any, Iterable
 
-from lab.experiments.exp067.evidence import load_exp065_evidence
+from lab.experiments.exp067.evidence import load_exp065_snapshot_evidence
 
 from .schema import EvidenceError, EvidenceLabel
 
@@ -193,7 +193,7 @@ def _build_exp055(root: Path) -> dict[str, Any]:
 
 def _build_exp065(root: Path) -> dict[str, Any]:
     return {
-        **load_exp065_evidence(root),
+        **load_exp065_snapshot_evidence(root),
         "generalization_unit": "topology",
         "posthoc_policy_hypothesis": True,
         "trained_controller": False,

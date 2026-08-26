@@ -13,3 +13,16 @@ ARMS = (ARCHIVE_RESET, ROLE_PRIOR_RESCUE)
 PREFIX_SECONDS = 360
 TAIL_SECONDS = 240
 COMPLETED_STAGE_COUNT = len(TOPOLOGY_SEEDS) * (1 + len(ARMS))
+PREFIX_CLOCK_EVENTS = (
+    "objective_warmup",
+    "start_logging",
+    "scored_prefix",
+    "fork_serialized",
+)
+TAIL_CLOCK_EVENTS = (
+    "objective_warmup",
+    "start_logging",
+    "fork_state_loaded",
+    "action_replay",
+    "scored_tail",
+)

@@ -11,10 +11,11 @@ ROOT = Path(__file__).resolve().parents[2]
 EXP051 = Path("research_artifact/evidence/tables/exp051_topology_pairs.csv")
 EXP052 = Path("research_artifact/evidence/tables/exp052_exp053_mechanism_forks.csv")
 EXP055 = Path(".weco/overnight_a100/exp055_selector_fork/results/gate_report.json")
+RAW_SNAPSHOT = Path("research_artifact/evidence/raw_snapshot.zip")
 
 
 def _copy_sources(destination: Path) -> None:
-    for relative in (EXP051, EXP052, EXP055):
+    for relative in (EXP051, EXP052, EXP055, RAW_SNAPSHOT):
         target = destination / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / relative, target)
@@ -98,6 +99,16 @@ def test_builds_exp065_meta_policy_rows() -> None:
     ) == (1423, 374, 955, 1, 952, 0, 0.0)
 
 
+def test_builds_exp065_from_tracked_snapshot_without_ambient_run_data(
+    tmp_path: Path,
+) -> None:
+    _copy_sources(tmp_path)
+
+    data = build_bundle(tmp_path)["datasets"]["exp065"]
+
+    assert data["topology_seeds"] == [173, 174, 175, 176, 177]
+
+
 def test_missing_source_fails_closed(tmp_path: Path) -> None:
     with pytest.raises(EvidenceError, match="exp051_topology_pairs.csv"):
         build_bundle(tmp_path)
@@ -122,3 +133,13 @@ def test_generated_bundle_is_byte_deterministic(tmp_path: Path) -> None:
 
     assert first.read_bytes() == second.read_bytes()
     assert json.loads(first.read_text())["schema_version"] == 2
+
+
+def test_tracked_bundle_matches_the_snapshot_backed_builder(tmp_path: Path) -> None:
+    generated = tmp_path / "evidence.json"
+
+    write_bundle(ROOT, generated)
+
+    assert generated.read_bytes() == (
+        ROOT / "docs/concept-lab/data/evidence.json"
+    ).read_bytes()

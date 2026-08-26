@@ -8,15 +8,29 @@ import json
 import os
 from pathlib import Path
 
-from .evidence import load_exp065_evidence, required_source_paths
+from .evidence import load_exp065_evidence_from_source
 from .policy import choose_action
 from .protocol import ARCHIVE_RESET, EXPERIMENT, ROLE_PRIOR_RESCUE
+from .source import (
+    EvidenceSource,
+    FilesystemEvidenceSource,
+    SnapshotEvidenceSource,
+    required_source_relpaths,
+)
 
 
 def build_preregistration(repo_root: Path) -> dict[str, object]:
-    """Return the frozen policy hypothesis derived from validated EXP-065 rows."""
-    root = Path(repo_root).resolve()
-    evidence = load_exp065_evidence(root)
+    """Build from an explicit local raw campaign for artifact regeneration."""
+    return _build_preregistration(FilesystemEvidenceSource(repo_root))
+
+
+def build_snapshot_preregistration(repo_root: Path) -> dict[str, object]:
+    """Build from the tracked raw snapshot without filesystem fallback."""
+    return _build_preregistration(SnapshotEvidenceSource(repo_root))
+
+
+def _build_preregistration(source: EvidenceSource) -> dict[str, object]:
+    evidence = load_exp065_evidence_from_source(source)
     rows = [_scored_row(row) for row in evidence["rows"]]
     return {
         "schema_version": 1,
@@ -26,7 +40,7 @@ def build_preregistration(repo_root: Path) -> dict[str, object]:
         "source_evidence": {
             "source_experiment": evidence["source_experiment"],
             "source_fingerprint": evidence["source_fingerprint"],
-            "input_file_sha256": _source_file_hashes(root),
+            "input_file_sha256": _source_file_hashes(source),
         },
         "allowed_input_features": ["raw_gradient_update_cosine"],
         "prohibited_inputs": [
@@ -99,15 +113,10 @@ def write_preregistration(repo_root: Path, output: Path) -> None:
     """Write the canonical preregistration JSON atomically."""
     destination = Path(output)
     destination.parent.mkdir(parents=True, exist_ok=True)
-    payload = json.dumps(
-        build_preregistration(repo_root),
-        allow_nan=False,
-        indent=2,
-        sort_keys=True,
-    ) + "\n"
+    payload = preregistration_bytes(build_preregistration(repo_root))
     temporary = destination.with_name(f".{destination.name}.{os.getpid()}.tmp")
     try:
-        temporary.write_text(payload, encoding="utf-8")
+        temporary.write_bytes(payload)
         os.replace(temporary, destination)
     finally:
         temporary.unlink(missing_ok=True)
@@ -126,13 +135,19 @@ def _scored_row(row: dict[str, object]) -> dict[str, object]:
     }
 
 
-def _source_file_hashes(root: Path) -> list[dict[str, str]]:
+def preregistration_bytes(payload: dict[str, object]) -> bytes:
+    """Encode the single canonical JSON representation used by builders/tests."""
+    text = json.dumps(payload, allow_nan=False, indent=2, sort_keys=True) + "\n"
+    return text.encode("utf-8")
+
+
+def _source_file_hashes(source: EvidenceSource) -> list[dict[str, str]]:
     return [
         {
-            "path": path.relative_to(root).as_posix(),
-            "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+            "path": path.as_posix(),
+            "sha256": hashlib.sha256(source.read_bytes(path)).hexdigest(),
         }
-        for path in required_source_paths(root)
+        for path in required_source_relpaths()
     ]
 
 
