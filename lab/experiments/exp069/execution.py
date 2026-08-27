@@ -15,7 +15,8 @@ from .stages import run_topology_stages
 
 KEY = Path("/Users/sebastianboehler/.runpod/ssh/runpodctl-ssh-key")
 REMOTE_ROOT = Path("/workspace/Learn2Design-2026")
-REMOTE_PYTHON = Path("/opt/l2d-exp069/bin/python")
+REMOTE_VENV = Path("/opt/l2d-exp069")
+REMOTE_PYTHON = REMOTE_VENV / "bin/python"
 PROGRESS = ROOT / "run_data/exp069_action_viability/campaign-progress.jsonl"
 
 
@@ -28,6 +29,18 @@ def _rsync(info: dict, source: Path, destination: Path) -> None:
     command(
         ["rsync", "-rtz", "--exclude", "__pycache__", "-e", rsync_ssh(info, KEY), src, dst],
         timeout=300,
+    )
+
+
+def setup_command(source: str) -> str:
+    return (
+        "set -e; test \"$(df -Pk / | awk 'NR==2 {print $4}')\" -ge 10485760; "
+        f"if ! test -x {REMOTE_PYTHON}; then python3 -m venv {REMOTE_VENV}; fi; "
+        f"{REMOTE_PYTHON} -m pip install --quiet "
+        "'jax[cuda12]==0.9.0.1' 'optax==0.2.8' 'dfbench==0.3.3' "
+        "'h5py==3.16.0' 'numpy==2.4.6' >/dev/null; "
+        f"cd {REMOTE_ROOT}; PYTHONPATH={REMOTE_ROOT} {REMOTE_PYTHON} -c "
+        f"\"from lab.experiments.exp069.identity import require_source; print(require_source('{source}'))\""
     )
 
 
@@ -49,16 +62,7 @@ def prepare_remote(info: dict, source: str) -> None:
     if RESULTS.exists():
         ssh(info, KEY, f"mkdir -p {remote_results}")
         _rsync(info, RESULTS, remote_results)
-    setup = (
-        "set -e; test \"$(df -Pk / | awk 'NR==2 {print $4}')\" -ge 10485760; "
-        f"if ! test -x {REMOTE_PYTHON}; then python3 -m venv {REMOTE_PYTHON.parent}; fi; "
-        f"{REMOTE_PYTHON} -m pip install --quiet "
-        "'jax[cuda12]==0.9.0.1' 'optax==0.2.8' 'dfbench==0.3.3' "
-        "'h5py==3.16.0' 'numpy==2.4.6' >/dev/null; "
-        f"cd {REMOTE_ROOT}; PYTHONPATH={REMOTE_ROOT} {REMOTE_PYTHON} -c "
-        f"\"from lab.experiments.exp069.identity import require_source; print(require_source('{source}'))\""
-    )
-    ssh(info, KEY, setup, timeout=1200)
+    ssh(info, KEY, setup_command(source), timeout=1200)
 
 
 def run_gpu_preflight(info: dict) -> dict:

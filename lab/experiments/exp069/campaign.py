@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 
+from .io import read_json, write_json
 from .protocol import ACTIONS, PREFIX_SECONDS, TAIL_SECONDS, TOPOLOGY_SEEDS
 
 
@@ -93,3 +95,23 @@ def create_arguments(deadline: str) -> list[str]:
         "--terminate-after",
         deadline,
     ]
+
+
+def archive_stopped_attempt(run_root: Path, campaign: dict, lookup) -> None:
+    resource = campaign.get("resource", {})
+    pod_id, pod_name = resource.get("pod_id"), resource.get("pod_name")
+    if pod_id is None and pod_name is None:
+        return
+    if not pod_id or not pod_name:
+        raise ValueError("prior attempt has an incomplete resource identity")
+    info = lookup(pod_id)
+    if info.get("id") != pod_id or info.get("name") != pod_name:
+        raise RuntimeError("prior attempt lookup differs from its exact resource")
+    if info.get("runtimeStatus") not in {"stopped", "terminated"}:
+        raise RuntimeError("prior attempt still owns a live resource")
+    destination = Path(run_root) / "attempts" / pod_id / "campaign.json"
+    if destination.is_file():
+        if read_json(destination) != campaign:
+            raise RuntimeError("archived prior attempt differs from the campaign ledger")
+        return
+    write_json(destination, campaign)

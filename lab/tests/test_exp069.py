@@ -15,6 +15,7 @@ from lab.experiments.exp069.campaign import (
     POD_WINDOW_SECONDS,
     SCORED_SECONDS,
     USER_COST_CEILING,
+    archive_stopped_attempt,
     create_arguments,
     projected_cost,
     validate_live_gate,
@@ -32,6 +33,7 @@ from lab.experiments.exp069.validation import validate_campaign_rows
 from lab.experiments.exp069 import runner
 from lab.experiments.exp069.resumable import validate as validate_resumable
 from lab.experiments.exp069.stages import run_topology_stages
+from lab.experiments.exp069.execution import setup_command
 
 
 SOURCE = "a" * 64
@@ -281,4 +283,29 @@ def test_stage_salvage_rejects_a_missing_remote_result(tmp_path: Path) -> None:
             run=fail_run,
             sync=lambda: None,
             validate=lambda stage, arm: (_ for _ in ()).throw(RuntimeError("missing row")),
+        )
+
+
+def test_remote_setup_creates_the_venv_root_not_its_bin_directory() -> None:
+    command = setup_command(SOURCE)
+    assert "python3 -m venv /opt/l2d-exp069;" in command
+    assert "python3 -m venv /opt/l2d-exp069/bin" not in command
+
+
+def test_retry_archives_only_an_exact_stopped_attempt(tmp_path: Path) -> None:
+    prior = build_campaign(SOURCE, pod_id="pod123", pod_name="exact-name") | {
+        "status": "failed"
+    }
+    archive_stopped_attempt(
+        tmp_path,
+        prior,
+        lambda pod_id: {"id": pod_id, "name": "exact-name", "runtimeStatus": "stopped"},
+    )
+    archived = tmp_path / "attempts/pod123/campaign.json"
+    assert json.loads(archived.read_text()) == prior
+    with pytest.raises(RuntimeError, match="live resource"):
+        archive_stopped_attempt(
+            tmp_path,
+            prior,
+            lambda pod_id: {"id": pod_id, "name": "exact-name", "runtimeStatus": "running"},
         )

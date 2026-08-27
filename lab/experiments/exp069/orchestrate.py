@@ -20,6 +20,7 @@ from .campaign import (
     POD_NAME,
     POD_WINDOW_SECONDS,
     TOPOLOGY_GUARD_SECONDS,
+    archive_stopped_attempt,
     create_arguments,
     hard_deadline,
     validate_live_gate,
@@ -112,8 +113,8 @@ def preflight(path: Path) -> dict:
     _freeze_artifact()
     source = source_fingerprint()
     existing = read_json(path) if path.is_file() else None
-    if existing and existing.get("resource", {}).get("pod_id"):
-        raise RuntimeError("cannot replace a campaign that already owns an exact pod")
+    if existing:
+        archive_stopped_attempt(RUN_ROOT, existing, pod_get)
     local_probe = run_preflight(
         ROOT / "run_data/exp068_active_trajectory_preflight/preregistration.json"
     )
