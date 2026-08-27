@@ -94,7 +94,7 @@ def sync_tree(info: dict, key: Path, remote: Path, local: Path) -> None:
         remote_manifest = ssh(
             info,
             key,
-            f"cd {remote}; find . -type f -print0 | sort -z | xargs -0 sha256sum",
+            f"cd {remote}; find . -type f -print0 | sort -z | xargs -0 -r sha256sum",
         )
         if _tree_manifest(temporary).strip() != remote_manifest.strip():
             raise RuntimeError(f"remote/local tree hash mismatch: {remote}")

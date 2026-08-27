@@ -34,6 +34,7 @@ from lab.experiments.exp069 import runner
 from lab.experiments.exp069.resumable import validate as validate_resumable
 from lab.experiments.exp069.stages import run_topology_stages
 from lab.experiments.exp069.execution import setup_command
+from lab.experiments.exp069 import remote
 
 
 SOURCE = "a" * 64
@@ -309,3 +310,23 @@ def test_retry_archives_only_an_exact_stopped_attempt(tmp_path: Path) -> None:
             prior,
             lambda pod_id: {"id": pod_id, "name": "exact-name", "runtimeStatus": "running"},
         )
+
+
+def test_empty_remote_result_tree_does_not_hash_phantom_stdin(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    commands: list[str] = []
+    monkeypatch.setattr(remote, "command", lambda argv, timeout=None: "")
+
+    def fake_ssh(info, key, command, timeout=60):
+        commands.append(command)
+        return ""
+
+    monkeypatch.setattr(remote, "ssh", fake_ssh)
+    remote.sync_tree(
+        {"ssh": {"ip": "example", "port": 22}},
+        tmp_path / "key",
+        Path("/remote/empty"),
+        tmp_path / "local",
+    )
+    assert any("xargs -0 -r sha256sum" in command for command in commands)
