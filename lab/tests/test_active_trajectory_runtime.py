@@ -147,6 +147,8 @@ def test_action_window_is_bounded_and_refinement_reanchors_archive() -> None:
     )
     assert result.fallback_reason is None
     assert result.exploration_fraction <= 0.4
+    assert [row["action"] for row in result.decisions] == [CONTINUE, RESET_CURRENT]
+    assert all("after_features" in row for row in result.decisions)
     refined = run_archive_refinement(objective, result.checkpoint)
     assert objective.budget_exceeded
     assert refined.archive_loss <= _fork().archive_loss

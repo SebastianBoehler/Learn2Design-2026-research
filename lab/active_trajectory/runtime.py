@@ -30,6 +30,7 @@ class ActionWindowResult:
     trace: tuple[dict[str, object], ...]
     fallback_reason: str | None
     exploration_fraction: float
+    decisions: tuple[dict[str, object], ...] = ()
 
 
 def make_transform() -> optax.GradientTransformation:
@@ -214,16 +215,19 @@ def run_action_window(
         return ActionWindowResult(checkpoint, (), str(error), 0.0)
     current = checkpoint
     trace: list[dict[str, object]] = []
+    decisions: list[dict[str, object]] = []
     futile = 0
+    elapsed_micro_windows = 0
     for token in trajectory.tokens:
         before = current.archive_loss
         try:
             current = apply_action(current, token.action, rescue_params=rescue_params)
         except ValueError as error:
             return ActionWindowResult(current, tuple(trace), str(error), 0.0)
+        elapsed_micro_windows += token.micro_windows
         target = min(
             float(objective.max_time),
-            float(objective.time_elapsed) + token.micro_windows * micro_window_seconds,
+            started + elapsed_micro_windows * micro_window_seconds,
         )
         current, token_trace = _run_until(
             objective,
@@ -233,6 +237,16 @@ def run_action_window(
             global_offset_seconds=global_offset_seconds,
         )
         trace.extend(token_trace)
+        decisions.append(
+            {
+                "action": token.action,
+                "micro_windows": token.micro_windows,
+                "before_best_feasible_loss": before,
+                "after_best_feasible_loss": current.archive_loss,
+                "improvement": current.archive_loss - before,
+                "after_features": current.features,
+            }
+        )
         futile = futile + 1 if current.archive_loss - before > -0.01 else 0
         if futile >= 3:
             return ActionWindowResult(
@@ -240,12 +254,14 @@ def run_action_window(
                 tuple(trace),
                 "three-strike futility",
                 (float(objective.time_elapsed) - started) / total_scored_seconds,
+                tuple(decisions),
             )
     return ActionWindowResult(
         current,
         tuple(trace),
         None,
         (float(objective.time_elapsed) - started) / total_scored_seconds,
+        tuple(decisions),
     )
 
 

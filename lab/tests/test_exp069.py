@@ -1,0 +1,227 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from lab.active_trajectory.protocol import ACTIONS, ARCHIVE_RESET, CONTINUE
+from lab.active_trajectory.role_prior import apply_confident_role_prior_rescue
+from lab.experiments.exp069.orchestrate import build_campaign, validate_launch_target
+from lab.experiments.exp069.protocol import (
+    OPTIMIZER_SEED,
+    PREFIX_SECONDS,
+    TAIL_SECONDS,
+    TOPOLOGY_SEEDS,
+    arm_order,
+    trajectory_for_arm,
+)
+from lab.experiments.exp069.summary import summarize_campaign
+from lab.experiments.exp069.validation import validate_campaign_rows
+from lab.experiments.exp069 import runner
+
+
+SOURCE = "a" * 64
+ARTIFACT = "c70390314829ec52095b29225038f9e3e193575d3325582b6e8f38ebb29679dc"
+DATASET = "149f6aac17aff2e33750b4e1b6cebd3cef1c39d47ae49a3a7ed77315cb7838a7"
+
+
+class _PublicObjective:
+    bounds = np.asarray([[0.0, 0.0], [1.0, 1.0]])
+    optimization_pairs = (("m1", "x"), ("m2", "x"))
+
+
+class _FastObjective(_PublicObjective):
+    def __init__(self, seed: int, seconds: int) -> None:
+        self.max_time = seconds
+        self.time_elapsed = 0.0
+        self.eval_count = 0
+        self.loss_history: list[float] = []
+        self.is_feasible_history: list[bool] = []
+        self.problem_spec = {"type": "UIFOProblem", "topology_seed": seed}
+
+    @property
+    def budget_exceeded(self) -> bool:
+        return self.time_elapsed >= self.max_time
+
+    def random_params_unbounded(self, *, rng_key):
+        del rng_key
+        return np.asarray([1.0, -1.0])
+
+    def warmup_value_and_grad_aux(self) -> None:
+        pass
+
+    def start_logging(self) -> None:
+        pass
+
+    def value_and_grad(self, params):
+        loss = np.sum(np.square(params))
+        grad = 2.0 * params
+        self.time_elapsed += 30.0
+        self.eval_count += 1
+        self.loss_history.append(float(loss))
+        self.is_feasible_history.append(True)
+        return loss, grad
+
+
+def _artifact() -> dict:
+    return {
+        "local_gate_passed": True,
+        "config": {"alpha": 1.0},
+        "minimum_role_support": 1,
+        "maximum_role_q75_error": 0.5,
+        "role_values": {"m#:x": 0.75},
+        "role_support": {"m#:x": 10},
+        "role_q75_error": {"m#:x": 0.1},
+    }
+
+
+def _identity(seed: int) -> dict[str, object]:
+    return {
+        "experiment": "EXP-069-action-viability",
+        "topology_seed": seed,
+        "optimizer_seed": OPTIMIZER_SEED,
+        "campaign_source_fingerprint": SOURCE,
+        "artifact_sha256": ARTIFACT,
+        "dataset_sha256": DATASET,
+        "base_hash": f"{seed:064x}",
+        "fork_state_fingerprint": f"{seed + 1000:064x}",
+    }
+
+
+def _rows(wins: int) -> tuple[list[dict], list[dict]]:
+    prefixes, tails = [], []
+    for index, seed in enumerate(TOPOLOGY_SEEDS):
+        identity = _identity(seed)
+        prefixes.append(
+            identity
+            | {
+                "stage": "prefix",
+                "arm": None,
+                "status": "success",
+                "strict_clock_ok": True,
+                "preclock_eval_count": 0,
+                "prefix_seconds": PREFIX_SECONDS,
+                "tail_seconds": None,
+                "scored_seconds": 120.0,
+                "best_feasible_loss": 2.0,
+            }
+        )
+        for arm in ACTIONS:
+            loss = 2.0
+            if arm != ARCHIVE_RESET and index < wins:
+                loss = 1.5
+            replay = {
+                "source_current_params_hash": "1" * 64,
+                "inherited_archive_params_hash": "2" * 64,
+                "start_params_hash": (
+                    "2" * 64
+                    if arm == ARCHIVE_RESET
+                    else "3" * 64
+                    if arm == "role-prior-rescue"
+                    else "1" * 64
+                ),
+                "updated_count": 0 if arm != "role-prior-rescue" else 2,
+            }
+            tails.append(
+                identity
+                | {
+                    "stage": "tail",
+                    "arm": arm,
+                    "status": "success",
+                    "strict_clock_ok": True,
+                    "preclock_eval_count": 0,
+                    "prefix_seconds": PREFIX_SECONDS,
+                    "tail_seconds": TAIL_SECONDS,
+                    "scored_seconds": 480.0,
+                    "best_feasible_loss": loss,
+                    "exploration_fraction": 0.4,
+                    "terminal_refinement_fraction": 0.4,
+                    "retained_feasible_archive": True,
+                    "action_replay": replay,
+                    "decision_records": [],
+                }
+            )
+    return prefixes, tails
+
+
+def test_protocol_freezes_matrix_and_counterbalances_all_actions() -> None:
+    assert TOPOLOGY_SEEDS == tuple(range(178, 198))
+    assert OPTIMIZER_SEED == 69101
+    assert PREFIX_SECONDS == 120 and TAIL_SECONDS == 480
+    first_positions = [arm_order(seed)[0] for seed in TOPOLOGY_SEEDS]
+    assert {action: first_positions.count(action) for action in ACTIONS} == {
+        action: 5 for action in ACTIONS
+    }
+    for action in ACTIONS:
+        trajectory = trajectory_for_arm(action)
+        assert trajectory.tokens[0].action == action
+        assert trajectory.tokens[1].action == CONTINUE
+        assert sum(token.micro_windows for token in trajectory.tokens) == 8
+
+
+def test_role_prior_rescue_uses_only_public_contract() -> None:
+    candidate, replay = apply_confident_role_prior_rescue(
+        _PublicObjective(), np.zeros(2), _artifact()
+    )
+    assert candidate.tolist() == pytest.approx([np.log(3.0), np.log(3.0)])
+    assert replay["authorized_count"] == 2
+    assert replay["updated_count"] == 2
+
+
+def test_gate_requires_five_wins_for_each_retained_action() -> None:
+    prefixes, tails = _rows(4)
+    report = summarize_campaign(prefixes, tails)
+    assert report["fit_generator_authorized"] is False
+    assert report["retained_learned_actions"] == []
+    prefixes, tails = _rows(5)
+    report = summarize_campaign(prefixes, tails)
+    assert report["fit_generator_authorized"] is True
+    assert set(report["retained_learned_actions"]) == set(ACTIONS) - {ARCHIVE_RESET}
+
+
+def test_campaign_rows_fail_on_identity_and_boolean_metric() -> None:
+    prefixes, tails = _rows(5)
+    validate_campaign_rows(prefixes, tails)
+    tails[0]["best_feasible_loss"] = True
+    with pytest.raises(ValueError, match="best_feasible_loss"):
+        validate_campaign_rows(prefixes, tails)
+
+
+def test_orchestrator_requires_exact_approved_pod() -> None:
+    campaign = build_campaign(
+        SOURCE,
+        ARTIFACT,
+        DATASET,
+        pod_id="pod123",
+        pod_name="learn2design-exp069-h100-20260827",
+    )
+    validate_launch_target("pod123", "learn2design-exp069-h100-20260827", campaign)
+    with pytest.raises(ValueError, match="approved pod"):
+        validate_launch_target("wrong-id", "wrong-name", campaign)
+    assert json.loads(json.dumps(campaign, allow_nan=False))["status"] == "prepared"
+
+
+def test_runner_replays_one_prefix_into_all_four_strict_clock_tails(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source = "a" * 64
+    monkeypatch.setattr(runner, "RESULTS", tmp_path / "results")
+    monkeypatch.setattr(runner, "require_source", lambda expected: expected)
+    monkeypatch.setattr(runner, "_artifact", _artifact)
+    monkeypatch.setattr(
+        runner,
+        "_objective",
+        lambda seed, seconds, algorithm: _FastObjective(seed, seconds),
+    )
+    result = runner.run_topology(TOPOLOGY_SEEDS[0], source)
+    assert result["prefix"]["scored_seconds"] == PREFIX_SECONDS
+    assert set(result["tails"]) == set(ACTIONS)
+    for arm, row in result["tails"].items():
+        assert row["scored_seconds"] == TAIL_SECONDS
+        assert row["strict_clock_ok"] is True
+        assert row["fork_state_fingerprint"] == result["prefix"]["fork_state_fingerprint"]
+        assert row["terminal_refinement_fraction"] >= 0.4
+        if arm == "role-prior-rescue":
+            assert row["action_replay"]["updated_count"] == 2
