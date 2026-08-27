@@ -9,6 +9,16 @@ import pytest
 from lab.active_trajectory.protocol import ACTIONS, ARCHIVE_RESET, CONTINUE
 from lab.active_trajectory.role_prior import apply_confident_role_prior_rescue
 from lab.experiments.exp069.orchestrate import build_campaign, validate_launch_target
+from lab.experiments.exp069.campaign import (
+    GPU_ID,
+    GPU_RATE,
+    POD_WINDOW_SECONDS,
+    SCORED_SECONDS,
+    USER_COST_CEILING,
+    create_arguments,
+    projected_cost,
+    validate_live_gate,
+)
 from lab.experiments.exp069.protocol import (
     OPTIMIZER_SEED,
     PREFIX_SECONDS,
@@ -20,6 +30,8 @@ from lab.experiments.exp069.protocol import (
 from lab.experiments.exp069.summary import summarize_campaign
 from lab.experiments.exp069.validation import validate_campaign_rows
 from lab.experiments.exp069 import runner
+from lab.experiments.exp069.resumable import validate as validate_resumable
+from lab.experiments.exp069.stages import run_topology_stages
 
 
 SOURCE = "a" * 64
@@ -49,7 +61,7 @@ class _FastObjective(_PublicObjective):
         del rng_key
         return np.asarray([1.0, -1.0])
 
-    def warmup_value_and_grad_aux(self) -> None:
+    def warmup_value_and_grad(self) -> None:
         pass
 
     def start_logging(self) -> None:
@@ -203,11 +215,36 @@ def test_orchestrator_requires_exact_approved_pod() -> None:
     assert json.loads(json.dumps(campaign, allow_nan=False))["status"] == "prepared"
 
 
+def test_a40_resource_gate_covers_full_matrix_with_hard_termination() -> None:
+    assert SCORED_SECONDS == 40_800
+    maximum = projected_cost(GPU_RATE, 0.03, POD_WINDOW_SECONDS)
+    assert maximum < USER_COST_CEILING
+    gate = validate_live_gate(
+        {"clientBalance": 8.88, "currentSpendPerHr": 0.03},
+        [
+            {
+                "gpuId": GPU_ID,
+                "displayName": "A40",
+                "available": True,
+                "secureCloud": True,
+                "securePricePerHr": GPU_RATE,
+                "dataCenterAvailability": [
+                    {"dataCenterId": "EU-SE-1", "stockStatus": "Low"}
+                ],
+            }
+        ],
+    )
+    assert gate["maximum_cost"] == pytest.approx(maximum)
+    arguments = create_arguments("2026-08-28T12:00:00Z")
+    assert arguments[arguments.index("--terminate-after") + 1] == "2026-08-28T12:00:00Z"
+
+
 def test_runner_replays_one_prefix_into_all_four_strict_clock_tails(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     source = "a" * 64
     monkeypatch.setattr(runner, "RESULTS", tmp_path / "results")
+    monkeypatch.setattr(runner, "CACHE", tmp_path / "cache")
     monkeypatch.setattr(runner, "require_source", lambda expected: expected)
     monkeypatch.setattr(runner, "_artifact", _artifact)
     monkeypatch.setattr(
@@ -225,3 +262,23 @@ def test_runner_replays_one_prefix_into_all_four_strict_clock_tails(
         assert row["terminal_refinement_fraction"] >= 0.4
         if arm == "role-prior-rescue":
             assert row["action_replay"]["updated_count"] == 2
+    resumable = validate_resumable(source, tmp_path / "results")
+    assert resumable["completed_stages"] == 5
+    assert resumable["complete_topology_seeds"] == [TOPOLOGY_SEEDS[0]]
+
+
+def test_stage_salvage_rejects_a_missing_remote_result(tmp_path: Path) -> None:
+    def fail_run(stage, arm, remaining):
+        raise RuntimeError("ssh disconnected")
+
+    with pytest.raises(RuntimeError, match="salvage failed"):
+        run_topology_stages(
+            TOPOLOGY_SEEDS[0],
+            pod_id="pod123",
+            source=SOURCE,
+            timeout_seconds=10,
+            progress_path=tmp_path / "progress.jsonl",
+            run=fail_run,
+            sync=lambda: None,
+            validate=lambda stage, arm: (_ for _ in ()).throw(RuntimeError("missing row")),
+        )

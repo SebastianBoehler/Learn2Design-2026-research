@@ -33,6 +33,7 @@ from lab.active_trajectory.runtime import (
 )
 from lab.campaigns.clock import start_strict_clock
 
+from .cache import configure as configure_cache
 from .evidence import load_artifact, load_prefix, require_duration, require_existing_tail
 from .identity import problem_hash, public_contract_hash, require_source, sha256_file
 from .io import read_json, write_json
@@ -49,12 +50,14 @@ from .protocol import (
     trajectory_for_arm,
     validate_task,
 )
+from .validation import validate_tail_replay
 
 
 ROOT = Path(__file__).resolve().parents[3]
 RUN_ROOT = ROOT / "run_data/exp069_action_viability"
 ARTIFACT = RUN_ROOT / "frozen_exp060_role_prior.json"
 RESULTS = RUN_ROOT / "results"
+CACHE = RUN_ROOT / "jax_compilation_cache"
 
 
 def _artifact() -> dict:
@@ -96,6 +99,7 @@ def _identity(seed: int, source: str, manifest: dict, objective: object) -> dict
 
 def run_prefix_stage(seed: int, source: str) -> dict:
     validate_task(seed, OPTIMIZER_SEED)
+    cache = configure_cache(CACHE)
     source = require_source(source)
     _artifact()
     directory = _directory(seed)
@@ -144,6 +148,7 @@ def run_prefix_stage(seed: int, source: str) -> dict:
             "eval_count": int(objective.eval_count),
             "clock_events": [*clock.events, "scored_prefix", "fork_serialized"],
             "fork_features": checkpoint.features,
+            "jax_compilation_cache": cache,
             "trace_points": len(trace),
             "dfbench_version": importlib.metadata.version("dfbench"),
         }
@@ -173,6 +178,7 @@ def _tail_identity(seed: int, source: str, objective: object) -> tuple[dict, dic
 
 def run_tail_stage(seed: int, arm: str, source: str) -> dict:
     validate_task(seed, OPTIMIZER_SEED, arm)
+    configure_cache(CACHE)
     source = require_source(source)
     artifact = _artifact()
     output = _directory(seed) / f"tail-{arm}.json"
@@ -182,6 +188,7 @@ def run_tail_stage(seed: int, arm: str, source: str) -> dict:
         row = read_json(output)
         expected = _identity(seed, source, manifest, objective) | {"stage": "tail", "arm": arm}
         require_existing_tail(row, expected, TAIL_SECONDS)
+        validate_tail_replay(row, arm)
         return row
     source_current = replay_hash(checkpoint.params)
     inherited_archive = replay_hash(checkpoint.archive_params)

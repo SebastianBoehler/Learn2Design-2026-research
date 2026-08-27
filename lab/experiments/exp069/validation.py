@@ -62,7 +62,7 @@ def _common(row: dict, *, seed: int, stage: str, arm: str | None) -> None:
         raise ValueError("scored_seconds is below the frozen minimum")
 
 
-def _tail_replay(row: dict, arm: str) -> None:
+def validate_tail_replay(row: dict, arm: str) -> None:
     if row.get("retained_feasible_archive") is not True:
         raise ValueError("tail did not retain the feasible archive")
     exploration = _finite(row.get("exploration_fraction"), "exploration_fraction")
@@ -109,10 +109,9 @@ def validate_campaign_rows(prefixes: list[dict], tails: list[dict]) -> None:
         for arm in ACTIONS:
             tail = tail_by_key[(seed, arm)]
             _common(tail, seed=seed, stage="tail", arm=arm)
-            _tail_replay(tail, arm)
+            validate_tail_replay(tail, arm)
             for field in ("campaign_source_fingerprint", "base_hash", "fork_state_fingerprint"):
                 if tail[field] != prefix[field]:
                     raise ValueError(f"paired {field} mismatch")
     if len(sources) != 1:
         raise ValueError("campaign contains multiple source fingerprints")
-

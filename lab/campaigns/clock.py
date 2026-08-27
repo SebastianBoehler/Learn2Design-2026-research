@@ -22,9 +22,9 @@ def start_strict_clock(objective: object) -> ClockStartEvidence:
     """Warm up through the public API, prove zero evaluations, then log."""
     if _eval_count(objective) != 0:
         raise RuntimeError("pre-clock evaluation count must start at zero")
-    warmup = getattr(objective, "warmup_value_and_grad_aux", None)
+    warmup = getattr(objective, "warmup_value_and_grad", None)
     if not callable(warmup):
-        raise AttributeError("Objective has no public warmup_value_and_grad_aux method")
+        raise AttributeError("Objective has no public warmup_value_and_grad method")
     warmup()
     count = _eval_count(objective)
     if count != 0:
