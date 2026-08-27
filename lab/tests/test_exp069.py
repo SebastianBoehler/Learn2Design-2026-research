@@ -153,6 +153,8 @@ def _rows(wins: int) -> tuple[list[dict], list[dict]]:
                     "scored_seconds": 480.0,
                     "best_feasible_loss": loss,
                     "exploration_fraction": 0.4,
+                    "scheduled_exploration_fraction": 0.4,
+                    "scheduled_terminal_refinement_fraction": 0.4,
                     "terminal_refinement_fraction": 0.4,
                     "retained_feasible_archive": True,
                     "action_replay": replay,
@@ -163,8 +165,8 @@ def _rows(wins: int) -> tuple[list[dict], list[dict]]:
 
 
 def test_protocol_freezes_matrix_and_counterbalances_all_actions() -> None:
-    assert EXPERIMENT == "EXP-069R-action-viability-clock-corrected"
-    assert TOPOLOGY_SEEDS == tuple(range(288, 308))
+    assert EXPERIMENT == "EXP-069S-action-viability-scheduled-clock"
+    assert TOPOLOGY_SEEDS == tuple(range(308, 328))
     assert OPTIMIZER_SEED == 69101
     assert PREFIX_SECONDS == 120 and TAIL_SECONDS == 480
     first_positions = [arm_order(seed)[0] for seed in TOPOLOGY_SEEDS]
@@ -209,6 +211,7 @@ def test_campaign_rows_fail_on_identity_and_boolean_metric() -> None:
 def test_atomic_boundary_overshoot_does_not_raise_the_frozen_forty_percent_schedule() -> None:
     prefixes, tails = _rows(5)
     row = tails[0]
+    row["scored_seconds"] = 480.3225255012512
     row["exploration_fraction"] = 0.40015466610590616
     row["terminal_refinement_fraction"] = 0.4003827655315399
     row["exploration_boundary"] = {
@@ -221,9 +224,40 @@ def test_atomic_boundary_overshoot_does_not_raise_the_frozen_forty_percent_sched
     validate_campaign_rows(prefixes, tails)
 
 
+def test_scheduled_start_accounting_accepts_atomic_refinement_shortfall() -> None:
+    prefixes, tails = _rows(5)
+    row = tails[0]
+    row["scored_seconds"] = 480.1614305973053
+    row["exploration_fraction"] = 0.40088418165842693
+    row["terminal_refinement_fraction"] = 0.39938480854034425
+    row["exploration_boundary"] = {
+        "target_seconds": 240.0,
+        "actual_seconds": 240.52986073493958,
+        "overshoot_seconds": 0.5298607349395752,
+        "evaluation_started_seconds": 239.60294246673584,
+        "evaluation_finished_seconds": 240.52986073493958,
+    }
+    validate_campaign_rows(prefixes, tails)
+
+
+def test_scheduled_shares_cannot_raise_the_frozen_action_allocation() -> None:
+    prefixes, tails = _rows(5)
+    tails[0]["scheduled_exploration_fraction"] = 0.401
+    with pytest.raises(ValueError, match="scheduled 40/60 shares"):
+        validate_campaign_rows(prefixes, tails)
+
+
+def test_measured_phases_must_conserve_the_scored_tail_clock() -> None:
+    prefixes, tails = _rows(5)
+    tails[0]["scored_seconds"] = 479.0
+    with pytest.raises(ValueError, match="conserve the scored tail clock"):
+        validate_campaign_rows(prefixes, tails)
+
+
 def test_action_allocation_after_the_boundary_is_not_atomic_overshoot() -> None:
     prefixes, tails = _rows(5)
     row = tails[0]
+    row["scored_seconds"] = 480.0927996635437
     row["exploration_fraction"] = 0.40015466610590616
     row["exploration_boundary"] = {
         "target_seconds": 240.0,
@@ -233,6 +267,22 @@ def test_action_allocation_after_the_boundary_is_not_atomic_overshoot() -> None:
         "evaluation_finished_seconds": 240.0927996635437,
     }
     with pytest.raises(ValueError, match="invalid atomic action-boundary evidence"):
+        validate_campaign_rows(prefixes, tails)
+
+
+def test_action_transition_overhead_is_negligibly_bounded() -> None:
+    prefixes, tails = _rows(5)
+    row = tails[0]
+    row["scored_seconds"] = 480.2
+    row["exploration_fraction"] = 240.2 / 600
+    row["exploration_boundary"] = {
+        "target_seconds": 240.0,
+        "actual_seconds": 240.05,
+        "overshoot_seconds": 0.05,
+        "evaluation_started_seconds": 239.0,
+        "evaluation_finished_seconds": 240.05,
+    }
+    with pytest.raises(ValueError, match="transition overhead"):
         validate_campaign_rows(prefixes, tails)
 
 
@@ -321,8 +371,8 @@ def test_stage_salvage_rejects_a_missing_remote_result(tmp_path: Path) -> None:
 
 def test_remote_setup_creates_the_venv_root_not_its_bin_directory() -> None:
     command = setup_command(SOURCE)
-    assert "python3 -m venv /opt/l2d-exp069r;" in command
-    assert "python3 -m venv /opt/l2d-exp069r/bin" not in command
+    assert "python3 -m venv /opt/l2d-exp069s;" in command
+    assert "python3 -m venv /opt/l2d-exp069s/bin" not in command
 
 
 def test_retry_archives_only_an_exact_stopped_attempt(tmp_path: Path) -> None:

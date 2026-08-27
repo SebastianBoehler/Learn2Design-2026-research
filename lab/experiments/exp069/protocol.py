@@ -1,10 +1,10 @@
-"""Frozen scientific constants for the prospective EXP-069R redo."""
+"""Frozen scientific constants for the prospective EXP-069S redo."""
 
 from lab.active_trajectory.protocol import ACTIONS, CONTINUE, ActionToken, Trajectory
 
 
-EXPERIMENT = "EXP-069R-action-viability-clock-corrected"
-TOPOLOGY_SEEDS = tuple(range(288, 308))
+EXPERIMENT = "EXP-069S-action-viability-scheduled-clock"
+TOPOLOGY_SEEDS = tuple(range(308, 328))
 OPTIMIZER_SEED = 69101
 PREFIX_SECONDS = 120
 TAIL_SECONDS = 480

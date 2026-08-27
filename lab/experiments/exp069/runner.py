@@ -54,7 +54,7 @@ from .validation import validate_tail_replay
 
 
 ROOT = Path(__file__).resolve().parents[3]
-RUN_ROOT = ROOT / "run_data/exp069r_action_viability"
+RUN_ROOT = ROOT / "run_data/exp069s_action_viability"
 ARTIFACT = RUN_ROOT / "frozen_exp060_role_prior.json"
 RESULTS = RUN_ROOT / "results"
 CACHE = RUN_ROOT / "jax_compilation_cache"
@@ -236,6 +236,7 @@ def run_tail_stage(seed: int, arm: str, source: str) -> dict:
         "clock_events": [*clock.events, "action_replay", "scored_tail"],
         "exploration_fraction": action.exploration_fraction,
         "scheduled_exploration_fraction": 0.4,
+        "scheduled_terminal_refinement_fraction": 0.4,
         "exploration_boundary": action.exploration_boundary,
         "terminal_refinement_fraction": (
             float(objective.time_elapsed) - action_finished

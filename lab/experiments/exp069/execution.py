@@ -15,9 +15,9 @@ from .stages import run_topology_stages
 
 KEY = Path("/Users/sebastianboehler/.runpod/ssh/runpodctl-ssh-key")
 REMOTE_ROOT = Path("/workspace/Learn2Design-2026")
-REMOTE_VENV = Path("/opt/l2d-exp069r")
+REMOTE_VENV = Path("/opt/l2d-exp069s")
 REMOTE_PYTHON = REMOTE_VENV / "bin/python"
-PROGRESS = ROOT / "run_data/exp069r_action_viability/campaign-progress.jsonl"
+PROGRESS = ROOT / "run_data/exp069s_action_viability/campaign-progress.jsonl"
 EXP068_WEIGHTS = ROOT / "run_data/exp068_active_trajectory_preflight/initial_weights.npz"
 
 

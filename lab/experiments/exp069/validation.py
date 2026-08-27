@@ -21,6 +21,8 @@ from .protocol import (
 
 ACTION_TARGET_SECONDS = 240.0
 BOUNDARY_TOLERANCE = 1e-6
+CLOCK_CONSERVATION_TOLERANCE_SECONDS = 1e-3
+ACTION_TRANSITION_OVERHEAD_LIMIT_SECONDS = 0.1
 
 
 def _finite(value: object, field: str) -> float:
@@ -72,8 +74,24 @@ def validate_tail_replay(row: dict, arm: str) -> None:
         raise ValueError("tail did not retain the feasible archive")
     exploration = _finite(row.get("exploration_fraction"), "exploration_fraction")
     refinement = _finite(row.get("terminal_refinement_fraction"), "terminal_refinement_fraction")
-    if not 0 <= exploration or refinement < 0.4:
+    scheduled_exploration = _finite(
+        row.get("scheduled_exploration_fraction"), "scheduled_exploration_fraction"
+    )
+    scheduled_refinement = _finite(
+        row.get("scheduled_terminal_refinement_fraction"),
+        "scheduled_terminal_refinement_fraction",
+    )
+    if (
+        abs(scheduled_exploration - 0.4) > BOUNDARY_TOLERANCE
+        or abs(scheduled_refinement - 0.4) > BOUNDARY_TOLERANCE
+    ):
+        raise ValueError("tail violated the frozen scheduled 40/60 shares")
+    if exploration < 0 or refinement < 0:
         raise ValueError("tail violated the frozen 40/60 schedule")
+    scored = _finite(row.get("scored_seconds"), "scored_seconds")
+    measured = (exploration + refinement) * TOTAL_SECONDS
+    if abs(measured - scored) > CLOCK_CONSERVATION_TOLERANCE_SECONDS:
+        raise ValueError("measured phases do not conserve the scored tail clock")
     actual = exploration * TOTAL_SECONDS
     if actual > ACTION_TARGET_SECONDS + BOUNDARY_TOLERANCE:
         boundary = row.get("exploration_boundary")
@@ -94,11 +112,17 @@ def validate_tail_replay(row: dict, arm: str) -> None:
             boundary.get("evaluation_finished_seconds"),
             "exploration_boundary.evaluation_finished_seconds",
         )
+        transition_overhead = actual - finished
+        if not (
+            -BOUNDARY_TOLERANCE
+            <= transition_overhead
+            <= ACTION_TRANSITION_OVERHEAD_LIMIT_SECONDS
+        ):
+            raise ValueError("action transition overhead exceeded its frozen limit")
         if not (
             abs(target - ACTION_TARGET_SECONDS) <= BOUNDARY_TOLERANCE
-            and abs(recorded_actual - actual) <= BOUNDARY_TOLERANCE
-            and abs(finished - actual) <= BOUNDARY_TOLERANCE
-            and abs(overshoot - (actual - target)) <= BOUNDARY_TOLERANCE
+            and abs(recorded_actual - finished) <= BOUNDARY_TOLERANCE
+            and abs(overshoot - (finished - target)) <= BOUNDARY_TOLERANCE
             and 0 <= started < target < finished
             and overshoot <= finished - started + BOUNDARY_TOLERANCE
         ):

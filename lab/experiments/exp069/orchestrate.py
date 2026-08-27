@@ -1,4 +1,4 @@
-"""One-pod exact-ID lifecycle for the approved EXP-068/069R GPU campaign."""
+"""One-pod exact-ID lifecycle for the approved EXP-068/069S GPU campaign."""
 
 from __future__ import annotations
 
@@ -35,7 +35,7 @@ from .summary import summarize_campaign
 
 
 ARTIFACT_SOURCE = ROOT / "run_data/exp065_role_prior_action_labels/frozen_exp060_role_prior.json"
-RUN_ROOT = ROOT / "run_data/exp069r_action_viability"
+RUN_ROOT = ROOT / "run_data/exp069s_action_viability"
 DEFAULT_CAMPAIGN = RUN_ROOT / "campaign.json"
 ATTEMPT = RUN_ROOT / "active_attempt.json"
 WATCHDOG_LOG = RUN_ROOT / "watchdog.log"
