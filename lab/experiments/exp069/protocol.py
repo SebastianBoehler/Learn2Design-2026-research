@@ -1,10 +1,10 @@
-"""Frozen scientific constants for EXP-069."""
+"""Frozen scientific constants for the prospective EXP-069R redo."""
 
 from lab.active_trajectory.protocol import ACTIONS, CONTINUE, ActionToken, Trajectory
 
 
-EXPERIMENT = "EXP-069-action-viability"
-TOPOLOGY_SEEDS = tuple(range(178, 198))
+EXPERIMENT = "EXP-069R-action-viability-clock-corrected"
+TOPOLOGY_SEEDS = tuple(range(288, 308))
 OPTIMIZER_SEED = 69101
 PREFIX_SECONDS = 120
 TAIL_SECONDS = 480
@@ -35,4 +35,3 @@ def validate_task(seed: int, optimizer_seed: int, arm: str | None = None) -> Non
         raise ValueError("optimizer seed is outside EXP-069")
     if arm is not None and arm not in ACTIONS:
         raise ValueError("action arm is outside EXP-069")
-

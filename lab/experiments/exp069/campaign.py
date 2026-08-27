@@ -1,4 +1,4 @@
-"""Frozen resource and cost contract for the EXP-069 live campaign."""
+"""Frozen resource and cost contract for the EXP-069R live campaign."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from .protocol import ACTIONS, PREFIX_SECONDS, TAIL_SECONDS, TOPOLOGY_SEEDS
 GPU_ID = "NVIDIA A40"
 GPU_DISPLAY = "A40"
 GPU_RATE = 0.44
-POD_NAME = "learn2design-exp068-exp069-a40-20260827-secure"
+POD_NAME = "learn2design-exp068-exp069r-a40-20260827-secure"
 IMAGE = "runpod/pytorch:2.4.0-py3.11-cuda12.4.1-devel-ubuntu22.04"
 ALLOWED_DATA_CENTERS = frozenset({"CA-MTL-1", "EU-SE-1"})
 CONTAINER_DISK_GB = 40

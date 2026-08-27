@@ -25,9 +25,12 @@ from lab.active_trajectory.runtime import (
 
 
 class FakeObjective:
-    def __init__(self, max_time: int = 8, feasible_after: int = 0) -> None:
+    def __init__(
+        self, max_time: int = 8, feasible_after: int = 0, step_seconds: float = 1.0
+    ) -> None:
         self.max_time = max_time
         self.feasible_after = feasible_after
+        self.step_seconds = step_seconds
         self.time_elapsed = 0.0
         self.eval_count = 0
         self.loss_history: list[float] = []
@@ -40,7 +43,7 @@ class FakeObjective:
     def value_and_grad(self, params):
         loss = jnp.sum(jnp.square(params))
         grad = 2.0 * params
-        self.time_elapsed += 1.0
+        self.time_elapsed += self.step_seconds
         self.eval_count += 1
         self.loss_history.append(float(loss))
         self.is_feasible_history.append(self.eval_count > self.feasible_after)
@@ -168,3 +171,22 @@ def test_action_window_is_bounded_and_refinement_reanchors_archive() -> None:
     refined = run_archive_refinement(objective, result.checkpoint)
     assert objective.budget_exceeded
     assert refined.archive_loss <= _fork().archive_loss
+
+
+def test_action_window_records_atomic_evaluation_crossing_the_forty_percent_target() -> None:
+    objective = FakeObjective(max_time=8, step_seconds=1.1)
+    result = run_action_window(
+        objective,
+        _fork(),
+        trajectory=Trajectory((ActionToken(CONTINUE, 4),)),
+        micro_window_seconds=1,
+        total_scored_seconds=10,
+    )
+    assert result.exploration_fraction == pytest.approx(0.44)
+    assert result.exploration_boundary == {
+        "target_seconds": pytest.approx(4.0),
+        "actual_seconds": pytest.approx(4.4),
+        "overshoot_seconds": pytest.approx(0.4),
+        "evaluation_started_seconds": pytest.approx(3.3),
+        "evaluation_finished_seconds": pytest.approx(4.4),
+    }

@@ -13,9 +13,14 @@ from .protocol import (
     MINIMUM_SCORED_FRACTION,
     OPTIMIZER_SEED,
     PREFIX_SECONDS,
+    TOTAL_SECONDS,
     TAIL_SECONDS,
     TOPOLOGY_SEEDS,
 )
+
+
+ACTION_TARGET_SECONDS = 240.0
+BOUNDARY_TOLERANCE = 1e-6
 
 
 def _finite(value: object, field: str) -> float:
@@ -67,8 +72,37 @@ def validate_tail_replay(row: dict, arm: str) -> None:
         raise ValueError("tail did not retain the feasible archive")
     exploration = _finite(row.get("exploration_fraction"), "exploration_fraction")
     refinement = _finite(row.get("terminal_refinement_fraction"), "terminal_refinement_fraction")
-    if not 0 <= exploration <= 0.4 or refinement < 0.4:
+    if not 0 <= exploration or refinement < 0.4:
         raise ValueError("tail violated the frozen 40/60 schedule")
+    actual = exploration * TOTAL_SECONDS
+    if actual > ACTION_TARGET_SECONDS + BOUNDARY_TOLERANCE:
+        boundary = row.get("exploration_boundary")
+        if not isinstance(boundary, dict):
+            raise ValueError("atomic action-boundary evidence is required")
+        target = _finite(boundary.get("target_seconds"), "exploration_boundary.target_seconds")
+        recorded_actual = _finite(
+            boundary.get("actual_seconds"), "exploration_boundary.actual_seconds"
+        )
+        overshoot = _finite(
+            boundary.get("overshoot_seconds"), "exploration_boundary.overshoot_seconds"
+        )
+        started = _finite(
+            boundary.get("evaluation_started_seconds"),
+            "exploration_boundary.evaluation_started_seconds",
+        )
+        finished = _finite(
+            boundary.get("evaluation_finished_seconds"),
+            "exploration_boundary.evaluation_finished_seconds",
+        )
+        if not (
+            abs(target - ACTION_TARGET_SECONDS) <= BOUNDARY_TOLERANCE
+            and abs(recorded_actual - actual) <= BOUNDARY_TOLERANCE
+            and abs(finished - actual) <= BOUNDARY_TOLERANCE
+            and abs(overshoot - (actual - target)) <= BOUNDARY_TOLERANCE
+            and 0 <= started < target < finished
+            and overshoot <= finished - started + BOUNDARY_TOLERANCE
+        ):
+            raise ValueError("invalid atomic action-boundary evidence")
     if not isinstance(row.get("decision_records"), list):
         raise ValueError("decision_records must be a list")
     replay = row.get("action_replay")

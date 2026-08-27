@@ -19,10 +19,10 @@ from .protocol import (
     Trajectory,
     validate_trajectory,
 )
+from .timing import atomic_boundary_evidence
 
 
 LEARNING_RATE = 0.2
-
 
 @dataclass(frozen=True)
 class ActionWindowResult:
@@ -31,6 +31,7 @@ class ActionWindowResult:
     fallback_reason: str | None
     exploration_fraction: float
     decisions: tuple[dict[str, object], ...] = ()
+    exploration_boundary: dict[str, float] | None = None
 
 
 def make_transform() -> optax.GradientTransformation:
@@ -69,6 +70,7 @@ def _run_until(
     last = checkpoint
     initial_objective_eval_count = int(objective.eval_count)
     while not objective.budget_exceeded and float(objective.time_elapsed) < target_seconds:
+        evaluation_started = float(objective.time_elapsed)
         evaluated = _evaluate(objective, params)
         if evaluated is None:
             break
@@ -117,6 +119,7 @@ def _run_until(
         )
         trace.append(
             {
+                "started_elapsed": evaluation_started,
                 "elapsed": float(objective.time_elapsed),
                 "loss": loss,
                 "feasible": finite_feasible,
@@ -249,19 +252,31 @@ def run_action_window(
         )
         futile = futile + 1 if current.archive_loss - before > -0.01 else 0
         if futile >= 3:
+            boundary = atomic_boundary_evidence(
+                trace,
+                window_started_seconds=started,
+                target_seconds=elapsed_micro_windows * micro_window_seconds,
+            )
             return ActionWindowResult(
                 current,
                 tuple(trace),
                 "three-strike futility",
                 (float(objective.time_elapsed) - started) / total_scored_seconds,
                 tuple(decisions),
+                boundary,
             )
+    boundary = atomic_boundary_evidence(
+        trace,
+        window_started_seconds=started,
+        target_seconds=elapsed_micro_windows * micro_window_seconds,
+    )
     return ActionWindowResult(
         current,
         tuple(trace),
         None,
         (float(objective.time_elapsed) - started) / total_scored_seconds,
         tuple(decisions),
+        boundary,
     )
 
 

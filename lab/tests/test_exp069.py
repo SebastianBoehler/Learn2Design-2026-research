@@ -21,6 +21,7 @@ from lab.experiments.exp069.campaign import (
     validate_live_gate,
 )
 from lab.experiments.exp069.protocol import (
+    EXPERIMENT,
     OPTIMIZER_SEED,
     PREFIX_SECONDS,
     TAIL_SECONDS,
@@ -94,7 +95,7 @@ def _artifact() -> dict:
 
 def _identity(seed: int) -> dict[str, object]:
     return {
-        "experiment": "EXP-069-action-viability",
+        "experiment": EXPERIMENT,
         "topology_seed": seed,
         "optimizer_seed": OPTIMIZER_SEED,
         "campaign_source_fingerprint": SOURCE,
@@ -162,7 +163,8 @@ def _rows(wins: int) -> tuple[list[dict], list[dict]]:
 
 
 def test_protocol_freezes_matrix_and_counterbalances_all_actions() -> None:
-    assert TOPOLOGY_SEEDS == tuple(range(178, 198))
+    assert EXPERIMENT == "EXP-069R-action-viability-clock-corrected"
+    assert TOPOLOGY_SEEDS == tuple(range(288, 308))
     assert OPTIMIZER_SEED == 69101
     assert PREFIX_SECONDS == 120 and TAIL_SECONDS == 480
     first_positions = [arm_order(seed)[0] for seed in TOPOLOGY_SEEDS]
@@ -201,6 +203,36 @@ def test_campaign_rows_fail_on_identity_and_boolean_metric() -> None:
     validate_campaign_rows(prefixes, tails)
     tails[0]["best_feasible_loss"] = True
     with pytest.raises(ValueError, match="best_feasible_loss"):
+        validate_campaign_rows(prefixes, tails)
+
+
+def test_atomic_boundary_overshoot_does_not_raise_the_frozen_forty_percent_schedule() -> None:
+    prefixes, tails = _rows(5)
+    row = tails[0]
+    row["exploration_fraction"] = 0.40015466610590616
+    row["terminal_refinement_fraction"] = 0.4003827655315399
+    row["exploration_boundary"] = {
+        "target_seconds": 240.0,
+        "actual_seconds": 240.0927996635437,
+        "overshoot_seconds": 0.0927996635437,
+        "evaluation_started_seconds": 239.98,
+        "evaluation_finished_seconds": 240.0927996635437,
+    }
+    validate_campaign_rows(prefixes, tails)
+
+
+def test_action_allocation_after_the_boundary_is_not_atomic_overshoot() -> None:
+    prefixes, tails = _rows(5)
+    row = tails[0]
+    row["exploration_fraction"] = 0.40015466610590616
+    row["exploration_boundary"] = {
+        "target_seconds": 240.0,
+        "actual_seconds": 240.0927996635437,
+        "overshoot_seconds": 0.0927996635437,
+        "evaluation_started_seconds": 240.01,
+        "evaluation_finished_seconds": 240.0927996635437,
+    }
+    with pytest.raises(ValueError, match="invalid atomic action-boundary evidence"):
         validate_campaign_rows(prefixes, tails)
 
 
@@ -289,8 +321,8 @@ def test_stage_salvage_rejects_a_missing_remote_result(tmp_path: Path) -> None:
 
 def test_remote_setup_creates_the_venv_root_not_its_bin_directory() -> None:
     command = setup_command(SOURCE)
-    assert "python3 -m venv /opt/l2d-exp069;" in command
-    assert "python3 -m venv /opt/l2d-exp069/bin" not in command
+    assert "python3 -m venv /opt/l2d-exp069r;" in command
+    assert "python3 -m venv /opt/l2d-exp069r/bin" not in command
 
 
 def test_retry_archives_only_an_exact_stopped_attempt(tmp_path: Path) -> None:
