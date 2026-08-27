@@ -25,8 +25,9 @@ from lab.active_trajectory.runtime import (
 
 
 class FakeObjective:
-    def __init__(self, max_time: int = 8) -> None:
+    def __init__(self, max_time: int = 8, feasible_after: int = 0) -> None:
         self.max_time = max_time
+        self.feasible_after = feasible_after
         self.time_elapsed = 0.0
         self.eval_count = 0
         self.loss_history: list[float] = []
@@ -42,7 +43,7 @@ class FakeObjective:
         self.time_elapsed += 1.0
         self.eval_count += 1
         self.loss_history.append(float(loss))
-        self.is_feasible_history.append(True)
+        self.is_feasible_history.append(self.eval_count > self.feasible_after)
         return loss, grad
 
 
@@ -133,6 +134,21 @@ def test_prefix_builds_finite_causal_checkpoint() -> None:
     assert checkpoint.features["clock_fraction"] == pytest.approx(0.2)
     assert checkpoint.eval_count == objective.eval_count
     assert trace
+
+
+def test_prefix_features_ignore_infinite_pre_feasibility_archive_placeholders() -> None:
+    objective = FakeObjective(max_time=8, feasible_after=2)
+    checkpoint, _ = run_prefix(
+        objective,
+        jnp.asarray([2.0, -1.0]),
+        source="a" * 64,
+        topology_seed=178,
+        optimizer_seed=69101,
+        base_hash="b" * 64,
+        total_scored_seconds=40,
+    )
+    assert np.isfinite(checkpoint.features["short_improvement"])
+    assert np.isfinite(checkpoint.features["long_improvement"])
 
 
 def test_action_window_is_bounded_and_refinement_reanchors_archive() -> None:

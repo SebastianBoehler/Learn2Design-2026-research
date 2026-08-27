@@ -31,7 +31,8 @@ def _moment_norms(state: object) -> tuple[float, float]:
 
 
 def _rolling_improvement(history: list[float], width: int, current: float) -> float:
-    baseline = history[-width] if len(history) >= width else history[0] if history else current
+    finite = [value for value in history[-width:] if math.isfinite(value)]
+    baseline = finite[0] if finite else current
     return current - baseline
 
 
@@ -87,4 +88,3 @@ def build_runtime_features(
     }
     build_causal_features(snapshot)
     return snapshot
-
