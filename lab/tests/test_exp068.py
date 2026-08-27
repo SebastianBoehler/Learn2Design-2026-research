@@ -6,6 +6,7 @@ from pathlib import Path
 
 from lab.active_trajectory.weights import load_weights
 from lab.experiments.exp068.preflight import build_preregistration, run_preflight
+from lab.experiments.exp068.gpu_preflight import run_loaded_preflight
 from lab.experiments.exp068.protocol import OPTIMIZER_SEED, TOPOLOGY_SEEDS
 
 
@@ -42,6 +43,19 @@ def test_protocol_separates_topology_and_optimizer_seeds() -> None:
     assert TOPOLOGY_SEEDS == tuple(range(178, 198))
     assert OPTIMIZER_SEED == 69101
     assert OPTIMIZER_SEED not in TOPOLOGY_SEEDS
+
+
+def test_device_preflight_loads_frozen_bytes_instead_of_regenerating(tmp_path: Path) -> None:
+    local = run_preflight(tmp_path / "preregistration.json")
+    device = run_loaded_preflight(
+        tmp_path / "initial_weights.npz",
+        local["weight_sha256"],
+        local["source_sha256"],
+    )
+    assert device["objective_evaluations"] == 0
+    assert device["weight_sha256"] == local["weight_sha256"]
+    assert device["source_sha256"] == local["source_sha256"]
+    assert device["synthetic_probe"]["online_update_finite"] is True
 
 
 def test_preregistration_json_is_strict_and_canonical(tmp_path: Path) -> None:

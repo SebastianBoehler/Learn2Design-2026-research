@@ -220,8 +220,10 @@ def _run(path: Path, campaign: dict, info: dict) -> dict:
     )
     try:
         prepare_remote(info, source)
-        gpu_probe = run_gpu_preflight(info)
         local_probe = campaign["local_exp068_preflight"]
+        gpu_probe = run_gpu_preflight(
+            info, local_probe["source_sha256"], local_probe["weight_sha256"]
+        )
         for field in ("source_sha256", "weight_sha256"):
             if gpu_probe.get(field) != local_probe.get(field):
                 raise RuntimeError(f"GPU EXP-068 preflight {field} differs from local bytes")

@@ -18,6 +18,7 @@ REMOTE_ROOT = Path("/workspace/Learn2Design-2026")
 REMOTE_VENV = Path("/opt/l2d-exp069")
 REMOTE_PYTHON = REMOTE_VENV / "bin/python"
 PROGRESS = ROOT / "run_data/exp069_action_viability/campaign-progress.jsonl"
+EXP068_WEIGHTS = ROOT / "run_data/exp068_active_trajectory_preflight/initial_weights.npz"
 
 
 def _rsync(info: dict, source: Path, destination: Path) -> None:
@@ -46,6 +47,7 @@ def setup_command(source: str) -> str:
 
 def prepare_remote(info: dict, source: str) -> None:
     remote_artifact = REMOTE_ROOT / ARTIFACT.relative_to(ROOT)
+    remote_weights = REMOTE_ROOT / EXP068_WEIGHTS.relative_to(ROOT)
     remote_results = REMOTE_ROOT / RESULTS.relative_to(ROOT)
     ssh(
         info,
@@ -59,16 +61,19 @@ def prepare_remote(info: dict, source: str) -> None:
     ssh(info, KEY, f"mkdir -p {REMOTE_ROOT / 'lab'} {remote_artifact.parent}")
     _rsync(info, ROOT / "lab", REMOTE_ROOT / "lab")
     _rsync(info, ARTIFACT, remote_artifact)
+    _rsync(info, EXP068_WEIGHTS, remote_weights)
     if RESULTS.exists():
         ssh(info, KEY, f"mkdir -p {remote_results}")
         _rsync(info, RESULTS, remote_results)
     ssh(info, KEY, setup_command(source), timeout=1200)
 
 
-def run_gpu_preflight(info: dict) -> dict:
+def run_gpu_preflight(info: dict, expected_source: str, expected_weight: str) -> dict:
+    remote_weights = REMOTE_ROOT / EXP068_WEIGHTS.relative_to(ROOT)
     command_line = (
         f"cd {REMOTE_ROOT}; PYTHONPATH={REMOTE_ROOT} timeout 300s {REMOTE_PYTHON} "
-        "-m lab.experiments.exp068.preflight"
+        f"-m lab.experiments.exp068.gpu_preflight --weights {remote_weights} "
+        f"--expected-source {expected_source} --expected-weight {expected_weight}"
     )
     payload = json.loads(ssh(info, KEY, command_line, timeout=330))
     if payload.get("objective_evaluations") != 0 or payload.get("runtime", {}).get("jax_backend") != "gpu":
