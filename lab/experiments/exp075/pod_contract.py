@@ -1,0 +1,66 @@
+"""Shared exact operational pod contract for EXP-075."""
+
+from __future__ import annotations
+
+from .resource import CONTAINER_DISK_GB, GPU_ID, GPU_RATE, IMAGE, POD_NAME
+
+
+class PodContractIncomplete(RuntimeError):
+    """The provider response cannot prove the complete operational contract."""
+
+
+class PodContractMismatch(RuntimeError):
+    """The provider response proves that the resource is not the bound pod."""
+
+
+def _required(value: dict, field: str) -> object:
+    if field not in value:
+        raise PodContractIncomplete(f"pod response lacks {field}")
+    return value[field]
+
+
+def require_exact_running_pod(info: dict, pod_id: str) -> None:
+    """Require every provider field used to authorize remote operations."""
+    if not isinstance(info, dict):
+        raise PodContractIncomplete("pod response is not an object")
+    expected = {
+        "id": pod_id,
+        "name": POD_NAME,
+        "gpuCount": 1,
+        "imageName": IMAGE,
+        "costPerHr": GPU_RATE,
+        "containerDiskInGb": CONTAINER_DISK_GB,
+        "volumeInGb": 0,
+        "volumeMountPath": "/workspace",
+        "runtimeStatus": "running",
+        "desiredStatus": "RUNNING",
+    }
+    mismatches = {
+        field: (_required(info, field), expected_value)
+        for field, expected_value in expected.items()
+        if _required(info, field) != expected_value
+    }
+    machine = _required(info, "machine")
+    if not isinstance(machine, dict):
+        raise PodContractIncomplete("pod response lacks machine identity")
+    machine_expected = {"gpuId": GPU_ID, "secureCloud": True}
+    for field, expected_value in machine_expected.items():
+        actual = _required(machine, field)
+        if actual != expected_value:
+            mismatches[f"machine.{field}"] = (actual, expected_value)
+    ports = _required(info, "ports")
+    if not isinstance(ports, list):
+        raise PodContractIncomplete("pod response lacks port identity")
+    if "22/tcp" not in ports:
+        mismatches["ports"] = (ports, ["22/tcp"])
+    ssh = _required(info, "ssh")
+    if not isinstance(ssh, dict):
+        raise PodContractIncomplete("pod response lacks SSH identity")
+    for field, expected_value in (("id", pod_id), ("name", POD_NAME)):
+        actual = _required(ssh, field)
+        if actual != expected_value:
+            mismatches[f"ssh.{field}"] = (actual, expected_value)
+    if not isinstance(_required(ssh, "ip"), str) or not isinstance(_required(ssh, "port"), int):
+        raise PodContractIncomplete("pod response has incomplete SSH endpoint")
+    if mismatches:
+        raise PodContractMismatch(f"exact EXP-075 pod contract mismatch: {mismatches}")
