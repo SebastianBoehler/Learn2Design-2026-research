@@ -91,6 +91,15 @@ evidence, not fresh-topology or four-hour confirmation.
 
 ## Operations
 
+- EXP-074 is preregistered and user-approved under source fingerprint
+  `a78f8fa4dc4786c6d06b0627f520638070572004da2593131e5bd741ab93d4c8`.
+  It uses one detached, resumable A100-SXM control plane to run the missing
+  topology-319 parallel-8 row first. A matched control is allowed only for an
+  ambiguous inherited comparison; the reused-seed 8/16/32 diagnostic screen
+  runs only after a frozen recovery pass. Its provider window is three hours,
+  maximum exposure is below $5 within the approved $12 cap, and no fresh
+  topology, four-hour run, relaunch, submission, W&B, or latenttrace mutation is
+  authorized.
 - Future GPU campaigns must use the shared detached remote-task control plane in
   `lab/campaigns/remote_tasks.py`, `remote_worker.py`, and
   `ssh_remote_tasks.py`. Scientific commands now run under an idempotent
