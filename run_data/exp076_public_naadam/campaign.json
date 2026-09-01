@@ -1,0 +1,220 @@
+{
+  "authority_audit_sha256": "91a241a845dc97381393a3de6c6546ecbfaf5483d3a791cc5e3bce6f7cfc6b02",
+  "campaign_source_fingerprint": "5930d8c63519a44190a04c6dcff25fca13985ceb451681784bce04f7d4c92a23",
+  "codabench_mutation_authorized": false,
+  "conditional_stage_b_templates": {
+    "official-naadam": [
+      {
+        "arm": "official-naadam",
+        "budget_seconds": 270,
+        "optimizer_seed": 76101,
+        "population_size": 2,
+        "replicate": 0,
+        "task_id": "exp076-t328-o76101-r0-official-naadam-p2",
+        "topology_seed": 328
+      },
+      {
+        "arm": "official-naadam",
+        "budget_seconds": 270,
+        "optimizer_seed": 76101,
+        "population_size": 4,
+        "replicate": 0,
+        "task_id": "exp076-t328-o76101-r0-official-naadam-p4",
+        "topology_seed": 328
+      },
+      {
+        "arm": "official-naadam",
+        "budget_seconds": 270,
+        "optimizer_seed": 76101,
+        "population_size": 8,
+        "replicate": 0,
+        "task_id": "exp076-t328-o76101-r0-official-naadam-p8",
+        "topology_seed": 328
+      }
+    ],
+    "reset-naadam": [
+      {
+        "arm": "reset-naadam",
+        "budget_seconds": 270,
+        "optimizer_seed": 76101,
+        "population_size": 2,
+        "replicate": 0,
+        "task_id": "exp076-t328-o76101-r0-reset-naadam-p2",
+        "topology_seed": 328
+      },
+      {
+        "arm": "reset-naadam",
+        "budget_seconds": 270,
+        "optimizer_seed": 76101,
+        "population_size": 4,
+        "replicate": 0,
+        "task_id": "exp076-t328-o76101-r0-reset-naadam-p4",
+        "topology_seed": 328
+      },
+      {
+        "arm": "reset-naadam",
+        "budget_seconds": 270,
+        "optimizer_seed": 76101,
+        "population_size": 8,
+        "replicate": 0,
+        "task_id": "exp076-t328-o76101-r0-reset-naadam-p8",
+        "topology_seed": 328
+      }
+    ]
+  },
+  "experiment": "EXP-076-naadam-baseline",
+  "failure_artifact_manifest": {},
+  "four_hour_launch_authorized": false,
+  "latenttrace_mutation_authorized": false,
+  "live_gate": {
+    "active_pod_count": 0,
+    "ambient_rate": 0.03,
+    "ambient_window_cost": 0.0475,
+    "approved_cost_cap": 5.5,
+    "available_data_centers": [
+      "CA-MTL-1",
+      "EU-NL-1"
+    ],
+    "balance": 16.7379524996,
+    "balance_floor": 4.0,
+    "gpu_rate": 3.29,
+    "maximum_campaign_cost": 5.217842465753424,
+    "projected_balance": 11.472610033846575,
+    "storage_rate": 0.005479452054794521,
+    "total_exposure": 5.265342465753425
+  },
+  "local_evaluator": {
+    "evaluator_fingerprint": "96c2d637800937dd82cd91e18e55a60cabdafbd15f90fe66b9d556091dd82e68",
+    "objective_evaluations": 0,
+    "packages": {
+      "dfbench": {
+        "metadata_sha256": "17f4a96496cdb00be0509024b01cfa7f594d41146eac327610ac055bde32cb0f",
+        "normalized_record_sha256": "232e265d2f54c23e04994f29b240c2b8482ce1dd3021e79591cf00e21dd201a2",
+        "version": "0.3.3"
+      },
+      "differometor": {
+        "metadata_sha256": "f15c7a89818741f7c09c0c21c07546003cc337b4e5a0f008bba1cee3a1aa4126",
+        "normalized_record_sha256": "e3ce9842b13a74772e6d79b2fea690eb0e36d2d8f31162a9ba789de1f99d13bc",
+        "version": "0.0.5"
+      }
+    },
+    "sources": {
+      "dfbench": "e23605e0339c556ad836bc9c286e4619c236cf0dceb5a3f6d003a4851f4ea258",
+      "differometor": "ce6b54f02575d4e2d377f71cae02ff300c7754ce0fce753168c5bdafed5d4ec3"
+    }
+  },
+  "local_packages": {
+    "dfbench": "0.3.3",
+    "differometor": "0.0.5",
+    "jax": "0.9.0.1",
+    "jaxlib": "0.9.0.1",
+    "numpy": "2.5.2",
+    "optax": "0.2.8"
+  },
+  "maximum_scored_seconds": 3240,
+  "p16_p32_authorized": false,
+  "planned_resource": {
+    "approved_cost_cap": 5.5,
+    "gpu_id": "NVIDIA H100 80GB HBM3",
+    "gpu_rate": 3.29,
+    "image": "runpod/base@sha256:994db8991ce40574f9ca83d24bb88c5b1fabb0581fd6fea62254e3762306e980",
+    "maximum_campaign_cost": 5.217842465753424,
+    "pod_name": "learn2design-exp076-naadam-h100sxm-20260901",
+    "provider_termination_required": true,
+    "provider_window_seconds": 5700
+  },
+  "preflight_at": "2026-09-01T19:02:17.405632+00:00",
+  "preregistration_sha256": "5d6d3b19ca2705acc38eeba551c46a1ff132528ad0bc29e793e15a57c750fd66",
+  "resource": {
+    "pod_id": null,
+    "pod_name": null
+  },
+  "result_manifest": {},
+  "schema_version": 1,
+  "stage_a_tasks": [
+    {
+      "arm": "submission48",
+      "budget_seconds": 270,
+      "optimizer_seed": 76101,
+      "population_size": 1,
+      "replicate": 0,
+      "task_id": "exp076-t328-o76101-r0-submission48-p1",
+      "topology_seed": 328
+    },
+    {
+      "arm": "official-naadam",
+      "budget_seconds": 270,
+      "optimizer_seed": 76101,
+      "population_size": 1,
+      "replicate": 0,
+      "task_id": "exp076-t328-o76101-r0-official-naadam-p1",
+      "topology_seed": 328
+    },
+    {
+      "arm": "reset-naadam",
+      "budget_seconds": 270,
+      "optimizer_seed": 76101,
+      "population_size": 1,
+      "replicate": 0,
+      "task_id": "exp076-t328-o76101-r0-reset-naadam-p1",
+      "topology_seed": 328
+    },
+    {
+      "arm": "reset-naadam",
+      "budget_seconds": 270,
+      "optimizer_seed": 76102,
+      "population_size": 1,
+      "replicate": 0,
+      "task_id": "exp076-t329-o76102-r0-reset-naadam-p1",
+      "topology_seed": 329
+    },
+    {
+      "arm": "submission48",
+      "budget_seconds": 270,
+      "optimizer_seed": 76102,
+      "population_size": 1,
+      "replicate": 0,
+      "task_id": "exp076-t329-o76102-r0-submission48-p1",
+      "topology_seed": 329
+    },
+    {
+      "arm": "official-naadam",
+      "budget_seconds": 270,
+      "optimizer_seed": 76102,
+      "population_size": 1,
+      "replicate": 0,
+      "task_id": "exp076-t329-o76102-r0-official-naadam-p1",
+      "topology_seed": 329
+    },
+    {
+      "arm": "official-naadam",
+      "budget_seconds": 270,
+      "optimizer_seed": 76101,
+      "population_size": 1,
+      "replicate": 1,
+      "task_id": "exp076-t328-o76101-r1-official-naadam-p1",
+      "topology_seed": 328
+    },
+    {
+      "arm": "reset-naadam",
+      "budget_seconds": 270,
+      "optimizer_seed": 76101,
+      "population_size": 1,
+      "replicate": 1,
+      "task_id": "exp076-t328-o76101-r1-reset-naadam-p1",
+      "topology_seed": 328
+    },
+    {
+      "arm": "submission48",
+      "budget_seconds": 270,
+      "optimizer_seed": 76101,
+      "population_size": 1,
+      "replicate": 1,
+      "task_id": "exp076-t328-o76101-r1-submission48-p1",
+      "topology_seed": 328
+    }
+  ],
+  "status": "local_preflight_passed",
+  "submission_mutation_authorized": false,
+  "wandb_mutation_authorized": false
+}
