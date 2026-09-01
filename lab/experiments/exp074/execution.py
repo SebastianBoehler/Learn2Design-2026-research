@@ -117,7 +117,7 @@ def seed_remote_control_plane(info: dict) -> None:
 
 
 def run_setup(info: dict, pod_name: str, source: str) -> dict:
-    local = RUN_ROOT / "infrastructure/setup.json"
+    local = RUN_ROOT / "infrastructure/retry_setup.json"
     remote = _remote(local)
     script = (
         "set -e; "
@@ -134,7 +134,7 @@ def run_setup(info: dict, pod_name: str, source: str) -> dict:
         )
     )
     spec = RemoteTaskSpec(
-        task_id="exp074-setup",
+        task_id="exp074r-setup",
         command=("/bin/bash", "-lc", script),
         cwd=str(REMOTE_ROOT),
         env={"PYTHONPATH": str(REMOTE_ROOT)},
@@ -149,10 +149,10 @@ def run_setup(info: dict, pod_name: str, source: str) -> dict:
 
 
 def run_probe(info: dict, pod_name: str, source: str) -> dict:
-    local = RUN_ROOT / "infrastructure/probe.json"
+    local = RUN_ROOT / "infrastructure/retry_probe.json"
     remote = _remote(local)
     spec = RemoteTaskSpec(
-        task_id="exp074-gpu-probe",
+        task_id="exp074r-gpu-probe",
         command=(str(REMOTE_PYTHON), "-m", "lab.experiments.exp074.probe", "--output", str(remote)),
         cwd=str(REMOTE_ROOT),
         env={"PYTHONPATH": str(REMOTE_ROOT)},
@@ -183,7 +183,7 @@ def run_scientific_task(
 ) -> dict:
     local = output_path(topology_seed, optimizer_seed, arm)
     remote = _remote(local)
-    task_id = f"exp074-t{topology_seed}-o{optimizer_seed}-{arm}"
+    task_id = f"exp074r-t{topology_seed}-o{optimizer_seed}-{arm}"
     spec = RemoteTaskSpec(
         task_id=task_id,
         command=(

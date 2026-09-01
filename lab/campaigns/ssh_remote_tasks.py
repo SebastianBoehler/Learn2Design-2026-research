@@ -133,7 +133,8 @@ class SshRemoteTaskClient:
         return self._resource_status()
 
     def _rsync_shell(self) -> str:
-        return " ".join(shlex.quote(part) for part in ["ssh", *self._ssh_options()])
+        options = [part for part in self._ssh_options() if part != "-n"]
+        return " ".join(shlex.quote(part) for part in ["ssh", *options])
 
     def fetch_result(self, spec: RemoteTaskSpec) -> dict:
         self.local_result.parent.mkdir(parents=True, exist_ok=True)

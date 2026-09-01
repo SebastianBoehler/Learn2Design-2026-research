@@ -91,8 +91,14 @@ evidence, not fresh-topology or four-hour confirmation.
 
 ## Operations
 
-- EXP-074 is preregistered and user-approved under source fingerprint
-  `a78f8fa4dc4786c6d06b0627f520638070572004da2593131e5bd741ab93d4c8`.
+- EXP-074R is the source-repaired, user-approved continuation of EXP-074. The
+  first source `a78f8fa4...` failed before GPU probe or Objective construction
+  because rsync incorrectly inherited SSH's stdin-closing `-n` option; its
+  ledger remains preserved and records zero evaluations. EXP-074R removes that
+  option only for rsync and must adopt the same exact pod and deadline without
+  provisioning or relaunching.
+  Its final source fingerprint is frozen in
+  `lab/experiments/exp074/expected_source.sha256`.
   It uses one detached, resumable A100-SXM control plane to run the missing
   topology-319 parallel-8 row first. A matched control is allowed only for an
   ambiguous inherited comparison; the reused-seed 8/16/32 diagnostic screen

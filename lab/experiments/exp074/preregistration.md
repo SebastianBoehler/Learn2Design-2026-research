@@ -1,6 +1,21 @@
-# EXP-074: detached topology-319 recovery and diagnostic population scaling
+# EXP-074R: detached topology-319 recovery and diagnostic population scaling
 
 Status: preregistered; launch approved by the user on 2026-09-01.
+
+## Zero-evaluation transport amendment
+
+The first EXP-074 control-plane attempt completed only remote dependency setup.
+Before the GPU probe or any Objective construction/evaluation, exact result
+fetches deterministically failed because the SSH adapter passed `-n` to rsync,
+closing rsync's protocol stdin. The failed attempt remains immutable in
+`campaign.json` under source `a78f8fa4...` and git commit `2c2020c`.
+
+EXP-074R removes `-n` only from rsync's transport while retaining it for normal
+bounded SSH commands. It adopts the already-approved exact pod and original
+provider deadline; it cannot provision, relaunch, or extend a resource. Remote
+task IDs use an `exp074r` prefix so the changed setup specification cannot
+collide with the failed attempt. Scientific algorithms, seeds, budgets, gates,
+and the maximum provider exposure are unchanged.
 
 ## Bound evidence and question
 

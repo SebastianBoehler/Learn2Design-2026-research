@@ -5,6 +5,7 @@ from datetime import UTC, datetime
 import pytest
 
 from lab.campaigns.remote_tasks import ResourceStatus
+from lab.campaigns.ssh_remote_tasks import SshRemoteTaskClient
 from lab.experiments.exp074 import execution, gate, identity, orchestrate, protocol, provider, resource, runner
 
 SOURCE = "e" * 64
@@ -191,9 +192,9 @@ def test_three_hour_resource_contract_is_well_below_approved_cap() -> None:
 
 def test_running_campaign_reacquires_exact_pod_without_provisioning(monkeypatch) -> None:
     observed = []
-    monkeypatch.setattr(orchestrate, "wait_exact", lambda pod_id: observed.append(pod_id) or {"id": pod_id})
+    monkeypatch.setattr(provider, "wait_exact", lambda pod_id: observed.append(pod_id) or {"id": pod_id})
     monkeypatch.setattr(
-        orchestrate,
+        provider,
         "provision",
         lambda path, campaign: (_ for _ in ()).throw(AssertionError("must not provision")),
     )
@@ -201,7 +202,7 @@ def test_running_campaign_reacquires_exact_pod_without_provisioning(monkeypatch)
         "status": "recovery_candidate_running",
         "resource": {"pod_id": "pod074", "pod_name": resource.POD_NAME},
     }
-    info, unchanged = orchestrate._acquire(campaign)
+    info, unchanged = provider.acquire(orchestrate.CAMPAIGN, campaign)
     assert info == {"id": "pod074"}
     assert unchanged is campaign
     assert observed == ["pod074"]
@@ -269,3 +270,16 @@ def test_task_start_fails_closed_when_provider_deadline_cannot_cover_recovery_bu
     orchestrate._require_provider_time("2026-09-01T10:25:00+00:00", 600, now)
     with pytest.raises(TimeoutError, match="provider deadline"):
         orchestrate._require_provider_time("2026-09-01T10:24:59+00:00", 600, now)
+
+
+def test_rsync_transport_keeps_protocol_stdin_open(tmp_path) -> None:
+    client = SshRemoteTaskClient(
+        info={"ssh": {"ip": "example", "port": 22}},
+        key=tmp_path / "key",
+        remote_python="python3",
+        remote_root="/workspace/repo",
+        task_root="/workspace/tasks",
+        local_result=tmp_path / "row.json",
+        resource_status=lambda: ResourceStatus.RUNNING,
+    )
+    assert " -n " not in f" {client._rsync_shell()} "

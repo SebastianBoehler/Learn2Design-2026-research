@@ -19,11 +19,12 @@ from . import protocol
 from .execution import RUN_ROOT, run_probe, run_scientific_task, run_setup, seed_remote_control_plane
 from .gate import _validate_inherited_control, recovery_gate, scaling_gate
 from .identity import ROOT, require_source
-from .provider import delete_exact, live_gate, provision, wait_exact
+from .provider import acquire, delete_exact, live_gate, wait_exact
 from .resource import GPU_ID, GPU_RATE, IMAGE, POD_NAME
 from .runner import output_path
 
-CAMPAIGN = RUN_ROOT / "campaign.json"
+ATTEMPT1_CAMPAIGN = RUN_ROOT / "campaign.json"
+CAMPAIGN = RUN_ROOT / "campaign_retry.json"
 INHERITED_CONTROL = (
     ROOT
     / "run_data/exp072_parallel_adam/results/topology319/optimizer72101/"
@@ -32,13 +33,7 @@ INHERITED_CONTROL = (
 STAGE_A = ROOT / "run_data/exp072_parallel_adam/stage_a_summary.json"
 CONTROL_SHA256 = "a798c717109f2a6cc3e9ca450b56432acbaeb0af2353ad1c4d686d49080a06ef"
 STAGE_A_SHA256 = "82a0bd85f6f1793c0d8d36224f71dc4a9f033779ae128cef497b0b0eb5603000"
-RESUMABLE_STATUSES = {
-    "provisioned",
-    "remote_setup_running",
-    "recovery_candidate_running",
-    "matched_control_running",
-    "population_scaling_running",
-}
+ATTEMPT1_SOURCE = "a78f8fa4dc4786c6d06b0627f520638070572004da2593131e5bd741ab93d4c8"
 TASK_RECOVERY_BUFFER_SECONDS = 900
 
 
@@ -120,6 +115,36 @@ def preflight(path: Path = CAMPAIGN) -> dict:
     return campaign
 
 
+def adopt_exact_resource(path: Path = CAMPAIGN) -> dict:
+    if path.exists():
+        raise RuntimeError("EXP-074R campaign ledger already exists")
+    previous = _read(ATTEMPT1_CAMPAIGN)
+    if (
+        previous.get("status") != "failed_zero_evaluation_transport"
+        or previous.get("source_sha256") != ATTEMPT1_SOURCE
+        or previous.get("resource", {}).get("pod_name") != POD_NAME
+    ):
+        raise RuntimeError("failed zero-evaluation attempt is not adoptable")
+    pod_id = previous["resource"].get("pod_id")
+    if not isinstance(pod_id, str):
+        raise RuntimeError("failed attempt lacks an exact pod ID")
+    validate_prior_evidence()
+    source = require_source()
+    wait_exact(pod_id)
+    campaign = build_campaign(source) | {
+        "status": "provisioned",
+        "resource": {"pod_id": pod_id, "pod_name": POD_NAME},
+        "provider_created_at": previous["provider_created_at"],
+        "provider_terminate_after": previous["provider_terminate_after"],
+        "adopted_from_source_sha256": ATTEMPT1_SOURCE,
+        "adopted_from_campaign": str(ATTEMPT1_CAMPAIGN.relative_to(ROOT)),
+        "live_gate_at_adoption": live_gate(),
+        "planned_resource": previous["planned_resource"],
+    }
+    _write(path, campaign)
+    return campaign
+
+
 def _task(info: dict, source: str, *, seed: int, optimizer_seed: int, seconds: int, arm: str) -> dict:
     return run_scientific_task(
         info,
@@ -148,27 +173,13 @@ def _require_provider_time(deadline: str, task_seconds: int, now: datetime | Non
         )
 
 
-def _acquire(campaign: dict) -> tuple[dict, dict]:
-    if campaign.get("status") == "local_preflight_passed":
-        return provision(CAMPAIGN, campaign)
-    if campaign.get("status") not in RESUMABLE_STATUSES:
-        raise PermissionError("EXP-074 campaign is not launchable or resumable")
-    resource = campaign.get("resource")
-    if not isinstance(resource, dict):
-        raise PermissionError("EXP-074 resumable campaign lacks exact resource identity")
-    pod_id = resource.get("pod_id")
-    if not isinstance(pod_id, str) or resource.get("pod_name") != POD_NAME:
-        raise PermissionError("EXP-074 resumable campaign resource identity mismatch")
-    return wait_exact(pod_id), campaign
-
-
 def launch(path: Path = CAMPAIGN) -> dict:
     campaign = _read(path)
     source = require_source(campaign["source_sha256"])
     inherited = validate_prior_evidence()
     if path != CAMPAIGN:
         raise PermissionError("EXP-074 launch requires the canonical campaign ledger")
-    info, campaign = _acquire(campaign)
+    info, campaign = acquire(path, campaign)
     pod_id, cleanup_permitted = info["id"], True
     provider_created_at = datetime.fromisoformat(campaign["provider_created_at"])
     try:
@@ -264,10 +275,15 @@ def launch(path: Path = CAMPAIGN) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=("preflight", "launch"))
+    parser.add_argument("command", choices=("preflight", "adopt", "launch"))
     parser.add_argument("--campaign", type=Path, default=CAMPAIGN)
     args = parser.parse_args()
-    result = preflight(args.campaign) if args.command == "preflight" else launch(args.campaign)
+    if args.command == "preflight":
+        result = preflight(args.campaign)
+    elif args.command == "adopt":
+        result = adopt_exact_resource(args.campaign)
+    else:
+        result = launch(args.campaign)
     print(json.dumps(result, allow_nan=False, sort_keys=True), flush=True)
 
 

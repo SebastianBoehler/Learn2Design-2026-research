@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-EXPERIMENT = "EXP-074-detached-parallel-recovery"
+EXPERIMENT = "EXP-074R-detached-parallel-recovery"
 EXP072_SOURCE = "301ae7a9fd15f9b8fdd81655ec08a5467bce7a5794403120cc83b501b19eda70"
 EXP073_SOURCE = "037d6481efd9368169157dea23aebd85bf54a369c6b218dad53880d2661b5e42"
 

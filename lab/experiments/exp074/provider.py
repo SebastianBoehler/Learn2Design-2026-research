@@ -13,6 +13,14 @@ from lab.experiments.exp069.remote import command, pod_get, ssh
 from .execution import KEY
 from .resource import GPU_ID, GPU_RATE, IMAGE, POD_NAME, create_arguments, hard_deadline, validate_live_gate
 
+RESUMABLE_STATUSES = {
+    "provisioned",
+    "remote_setup_running",
+    "recovery_candidate_running",
+    "matched_control_running",
+    "population_scaling_running",
+}
+
 
 def live_gate() -> dict[str, object]:
     if "--terminate-after" not in command(["runpodctl", "pod", "create", "--help"]):
@@ -102,3 +110,17 @@ def provision(path: Path, campaign: dict) -> tuple[dict, dict]:
         except BaseException:
             pass
         raise
+
+
+def acquire(path: Path, campaign: dict) -> tuple[dict, dict]:
+    if campaign.get("status") == "local_preflight_passed":
+        return provision(path, campaign)
+    if campaign.get("status") not in RESUMABLE_STATUSES:
+        raise PermissionError("campaign is not launchable or resumable")
+    identity = campaign.get("resource")
+    if not isinstance(identity, dict):
+        raise PermissionError("resumable campaign lacks exact resource identity")
+    pod_id = identity.get("pod_id")
+    if not isinstance(pod_id, str) or identity.get("pod_name") != POD_NAME:
+        raise PermissionError("resumable campaign resource identity mismatch")
+    return wait_exact(pod_id), campaign
