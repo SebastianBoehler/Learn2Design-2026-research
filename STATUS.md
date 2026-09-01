@@ -115,8 +115,28 @@ loss spreads were `2.963545` and `1.186710`. The frozen decision is
 authorized. See
 `research_artifact/evidence/reports/exp075_terminal_result_2026-09-01.md`.
 
+EXP-076 froze a source-pinned comparison of submission 48, the public NAAdam
+recipe, and NAAdam plus archive20/archive60 resets, with conditional p2/p4/p8
+profiling. Its local zero-evaluation source/evaluator audit and live cost gate
+passed, but the first remote setup task failed during the pinned package install.
+The durable failure was fetched and hashed before cleanup; no runtime probe,
+Objective evaluation, scientific row, or gate result exists. Python 3.10 versus
+JAX 0.9.0.1's Python 3.11 minimum is the leading explanation, but missing pip
+resolver output and target-venv identity prevent a unique root-cause claim. See
+`research_artifact/evidence/reports/exp076_terminal_setup_failure_2026-09-01.md`.
+
 ## Operations
 
+- EXP-076 is terminal with `stop_without_scientific_gate` under source
+  fingerprint
+  `5930d8c63519a44190a04c6dcff25fca13985ceb451681784bce04f7d4c92a23`.
+  The terminal ledger records exact pod `rxlvjubymkvjsy` cleanup as confirmed;
+  its launch-gate balance was `$16.737952`, above the `$4` floor. The ledger has
+  an empty scientific result manifest and preserves setup failure SHA-256
+  `cbae88122b6b8af0135067f729c74fdc858c7c470dd12752b7cb7394aba9de1c`.
+  There is no automatic relaunch; a new source-frozen retry requires explicit
+  authorization, Python 3.11+, and durable installer diagnostics. Codabench,
+  submissions, W&B, and latenttrace were untouched.
 - EXP-075 is terminal under campaign source fingerprint
   `7f2b16db01b15b54b392892736a09cbc822e837588ea6de8fa376661fda5494e`,
   runtime fingerprint
@@ -181,10 +201,11 @@ authorized. See
 
 ## Working tree
 
-The cutoff-75 source snapshot does not preserve exact executed source for EXP-056--062;
+The cutoff-76 source snapshot does not preserve exact executed source for EXP-056--062;
 similarly named checkout paths are not presented as
 fingerprint-verified execution source. Frozen raw outcomes remain authoritative.
 The expanded snapshot preserves the earlier cutoff-67 bytes byte-identically and
 adds terminal post-cutoff source and evidence, including the EXP-075 audit,
-runtime probe, ledger, gate, and 14 result rows. No completed campaign bytes were
-rewritten.
+runtime probe, ledger, gate, and 14 result rows, plus the terminal EXP-076
+authority audit, campaign ledger, and durable setup failure. No completed
+campaign bytes were rewritten.

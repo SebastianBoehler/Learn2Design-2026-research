@@ -1,9 +1,9 @@
 import hashlib
 import json
-from io import BytesIO
 import re
 import sys
 import zipfile
+from io import BytesIO
 from pathlib import Path
 
 import numpy as np
@@ -12,9 +12,8 @@ import pytest
 TOOLS = Path(__file__).resolve().parents[1] / "tools"
 sys.path.insert(0, str(TOOLS))
 
-from build_snapshot import build_snapshot  # noqa: E402
-from snapshot_policy import DERIVED_VIEWS, LIVE_PATH_MARKER  # noqa: E402
-
+from build_snapshot import build_snapshot
+from snapshot_policy import DERIVED_VIEWS, LIVE_PATH_MARKER
 
 ROOT = Path(__file__).resolve().parents[2]
 HISTORICAL_RAW = ".weco/overnight_a100/exp046_archive_reanchor/results/gate_report.json"
@@ -30,6 +29,9 @@ PROCEDURAL_RAW_FILES = (
     "run_data/exp065_role_prior_action_labels/campaign.json",
     "run_data/exp065_role_prior_action_labels/campaign-progress.json",
     "run_data/exp065_role_prior_action_labels/wave_a_summary.json",
+    "run_data/exp076_public_naadam/authority_audit.json",
+    "run_data/exp076_public_naadam/campaign.json",
+    "run_data/exp076_public_naadam/infrastructure/setup.json",
 )
 
 
@@ -54,10 +56,7 @@ def _fixture_repo(tmp_path: Path) -> Path:
     )
     checkpoint = BytesIO()
     np.save(checkpoint, np.array([1.0, 2.0]))
-    checkpoint_path = (
-        repo
-        / ".weco/overnight_a100/exp046_archive_reanchor/results/topology1/fork_state/params.npy"
-    )
+    checkpoint_path = repo / ".weco/overnight_a100/exp046_archive_reanchor/results/topology1/fork_state/params.npy"
     checkpoint_path.parent.mkdir(parents=True)
     checkpoint_path.write_bytes(checkpoint.getvalue())
     _write(
@@ -105,9 +104,7 @@ def _rewrite_prior_policy(artifact: Path, metadata: dict, extra_path: str | None
         with zipfile.ZipFile(archive_path, "w") as archive:
             for name, payload in payloads.items():
                 archive.writestr(name, payload)
-        manifest["members"].append(
-            {"path": extra_path, "bytes": 3, "sha256": hashlib.sha256(b"{}\n").hexdigest()}
-        )
+        manifest["members"].append({"path": extra_path, "bytes": 3, "sha256": hashlib.sha256(b"{}\n").hexdigest()})
         archive_bytes = archive_path.read_bytes()
         manifest |= {
             "archive_bytes": len(archive_bytes),
@@ -159,8 +156,24 @@ def test_snapshot_is_byte_deterministic(tmp_path):
         assert hashlib.sha256(left).digest() == hashlib.sha256(right).digest()
 
     manifest = json.loads((first / "evidence/manifest.json").read_text())
-    assert manifest["snapshot_cutoff"] == "EXP-075"
+    assert manifest["snapshot_cutoff"] == "EXP-076"
     assert manifest["live_experiment_excluded"] == "none"
+
+
+def test_exp076_archives_only_a_zero_evaluation_setup_failure():
+    with zipfile.ZipFile(ROOT / "research_artifact/evidence/raw_snapshot.zip") as archive:
+        campaign = json.loads(archive.read("run_data/exp076_public_naadam/campaign.json"))
+        setup_bytes = archive.read("run_data/exp076_public_naadam/infrastructure/setup.json")
+        setup = json.loads(setup_bytes)
+
+    failure = campaign["failure_artifact_manifest"]["exp076-setup"]
+    assert campaign["status"] == "failed"
+    assert campaign["result_manifest"] == {}
+    assert campaign["local_evaluator"]["objective_evaluations"] == 0
+    assert setup["status"] == "failed"
+    assert failure["scientific_success_evidence"] is False
+    assert failure["bytes"] == len(setup_bytes)
+    assert failure["sha256"] == hashlib.sha256(setup_bytes).hexdigest()
 
 
 def test_rebuild_preserves_missing_historical_raw_member(tmp_path):
@@ -175,9 +188,7 @@ def test_rebuild_preserves_missing_historical_raw_member(tmp_path):
     with zipfile.ZipFile(artifact / "evidence/raw_snapshot.zip") as archive:
         assert archive.read(HISTORICAL_RAW) == expected
     manifest = json.loads((artifact / "evidence/manifest.json").read_text())
-    entry = next(
-        member for member in manifest["members"] if member["path"] == HISTORICAL_RAW
-    )
+    entry = next(member for member in manifest["members"] if member["path"] == HISTORICAL_RAW)
     assert entry == {
         "path": HISTORICAL_RAW,
         "bytes": len(expected),
@@ -245,9 +256,7 @@ def test_failed_staging_preserves_authoritative_outputs(tmp_path):
     assert not (artifact / destination).exists()
 
 
-@pytest.mark.parametrize(
-    "corruption", ("manifest_hash", "manifest_bytes", "archive_membership")
-)
+@pytest.mark.parametrize("corruption", ("manifest_hash", "manifest_bytes", "archive_membership"))
 def test_rebuild_rejects_corrupt_prior_raw_snapshot(tmp_path, corruption):
     repo = _fixture_repo(tmp_path)
     artifact = repo / "research_artifact"
@@ -258,9 +267,7 @@ def test_rebuild_rejects_corrupt_prior_raw_snapshot(tmp_path, corruption):
     if corruption in {"manifest_hash", "manifest_bytes"}:
         manifest = json.loads(manifest_path.read_text())
         field, value = (
-            ("sha256", "0" * 64)
-            if corruption == "manifest_hash"
-            else ("bytes", manifest["members"][0]["bytes"] + 1)
+            ("sha256", "0" * 64) if corruption == "manifest_hash" else ("bytes", manifest["members"][0]["bytes"] + 1)
         )
         manifest["members"][0][field] = value
         manifest_path.write_text(json.dumps(manifest))

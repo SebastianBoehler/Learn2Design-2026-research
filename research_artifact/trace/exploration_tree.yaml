@@ -1,5 +1,5 @@
 schema_version: 1
-snapshot_cutoff: EXP-075
+snapshot_cutoff: EXP-076
 tree:
   - id: N001
     type: question
@@ -215,3 +215,12 @@ tree:
         failure_mode: One primary pair regressed by +1.539675; the exact repeat reversed delta from -2.346304 to +1.803951 with excessive within-arm spreads.
         lesson: Stop the parallel-8 family; runtime identity and throughput do not make a single paired effect stable.
         evidence: [C22, E075]
+      - id: N061
+        type: experiment
+        title: Source-pinned public NAAdam and reset screen
+        provenance: user-authorized
+        hypothesis: Public-recipe NAAdam or its isolated archive-reset addition can outperform submission 48 before population sizing.
+        result: EXP-076 stopped during the first pinned-package setup task with zero Objective evaluations.
+        failure_mode: The durable setup row lacks pip resolver output and target-venv identity; Python-version incompatibility is leading but not uniquely proven.
+        lesson: Persist interpreter and resolver diagnostics before installation, then clear the runtime/evaluator probe before scientific work.
+        evidence: [C23, E076]

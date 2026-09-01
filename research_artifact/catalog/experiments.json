@@ -217,6 +217,21 @@
       ]
     },
     {
+      "id": "EXP-076",
+      "type": "experiment",
+      "title": "Source-pinned public NAAdam and reset screen",
+      "status": "failed-setup-zero-evaluation",
+      "decision": "no_scientific_result",
+      "campaign_source_fingerprint": "5930d8c63519a44190a04c6dcff25fca13985ceb451681784bce04f7d4c92a23",
+      "local_evaluator_fingerprint": "96c2d637800937dd82cd91e18e55a60cabdafbd15f90fe66b9d556091dd82e68",
+      "evidence": [
+        "archive:run_data/exp076_public_naadam/authority_audit.json",
+        "archive:run_data/exp076_public_naadam/campaign.json",
+        "archive:run_data/exp076_public_naadam/infrastructure/setup.json",
+        "research_artifact/evidence/reports/exp076_terminal_setup_failure_2026-09-01.md"
+      ]
+    },
+    {
       "id": "SUB-42",
       "type": "submission",
       "title": "Prefix20 current reset60",
@@ -262,6 +277,8 @@
     {"source": "EXP-065", "target": "EXP-066", "relation": "conditional_extension_unrun"},
     {"source": "EXP-065", "target": "EXP-067", "relation": "froze_posthoc_hypothesis"},
     {"source": "EXP-051", "target": "EXP-075", "relation": "provided_submission_control_for"},
+    {"source": "EXP-051", "target": "EXP-076", "relation": "provided_submission_control_for"},
+    {"source": "EXP-075", "target": "EXP-076", "relation": "motivated_baseline_decomposition"},
     {"source": "EXP-051", "target": "SUB-48", "relation": "promoted_to"},
     {"source": "EXP-054", "target": "SUB-48", "relation": "retained"},
     {"source": "EXP-055", "target": "SUB-48", "relation": "retained"},
@@ -269,6 +286,7 @@
     {"source": "EXP-065", "target": "SUB-48", "relation": "retained"},
     {"source": "EXP-067", "target": "SUB-48", "relation": "left_unchanged"},
     {"source": "EXP-075", "target": "SUB-48", "relation": "left_unchanged"},
+    {"source": "EXP-076", "target": "SUB-48", "relation": "left_unchanged"},
     {"source": "SUB-42", "target": "SUB-48", "relation": "superseded_by"}
   ]
 }

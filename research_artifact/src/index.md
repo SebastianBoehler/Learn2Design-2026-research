@@ -1,6 +1,6 @@
 # Executable source index
 
-Source coverage: **partial**. The evidence cutoff is EXP-075, while
+Source coverage: **partial**. The evidence cutoff is EXP-076, while
 `source_snapshot.zip` is a deterministic archive only of the source members that
 are actually available and verified at that cutoff. It preserves repository-
 relative paths, and every included member is bound by `source_manifest.json`.
@@ -30,6 +30,7 @@ caches and virtual environments. No experiment is currently excluded as live.
 | prospective selector fork | `lab/experiments/exp055/` |
 | current EXP-065 validator and EXP-067 policy freeze | `lab/experiments/exp067/` |
 | replicated fresh-topology parallel gate | `lab/experiments/exp075/` |
+| source-pinned public NAAdam/reset screen | `lab/experiments/exp076/` |
 | resilient detached task transport | `lab/campaigns/` |
 | shared runtime metrics | `.weco/overnight_a100/runtime_metrics.py` |
 | campaign handoffs | `.weco/handoffs/` |
@@ -52,8 +53,13 @@ rescue regression `+2.166648`. The uniform-action lane is closed and the
 selector-data lane is open, but no controller was trained. EXP-067 adds only a
 zero-evaluation posthoc freeze, and submission 48 is unchanged.
 
-The through-075 source archive adds the completed EXP-068--075 harnesses and
+The through-076 source archive adds the completed EXP-068--076 harnesses and
 future-only resilient remote-task wrapper without relabeling failed campaigns as
 performance evidence. EXP-075 is exact-fingerprint bound and terminal: its
 robustness and throughput checks passed, while bounded harm and same-state repeat
 consistency failed. No experiment is live and submission 48 remains unchanged.
+
+EXP-076 source is frozen under fingerprint
+`5930d8c63519a44190a04c6dcff25fca13985ceb451681784bce04f7d4c92a23`.
+Its setup failed before a remote runtime probe or Objective evaluation; source
+availability must not be mistaken for scientific execution.

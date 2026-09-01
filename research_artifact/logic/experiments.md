@@ -347,3 +347,13 @@
 - **Evidence:** `archive:run_data/exp075_replicated_parallel8/campaign.json`
 - **Evidence:** `archive:run_data/exp075_replicated_parallel8/gate_summary.json`
 - **Evidence:** `artifact:evidence/reports/exp075_terminal_result_2026-09-01.md`
+
+## E076 — source-pinned public NAAdam and reset screen
+
+- **Verifies:** C23
+- **Setup:** submission 48, public-recipe NAAdam, and NAAdam plus archive20/archive60; conditional p2/p4/p8 only after a Stage-A pass.
+- **Outcome:** terminal setup failure with zero Objective evaluations and no scientific rows; Python-version incompatibility is leading but not uniquely proven.
+- **Evidence:** `archive:run_data/exp076_public_naadam/authority_audit.json`
+- **Evidence:** `archive:run_data/exp076_public_naadam/campaign.json`
+- **Evidence:** `archive:run_data/exp076_public_naadam/infrastructure/setup.json`
+- **Evidence:** `artifact:evidence/reports/exp076_terminal_setup_failure_2026-09-01.md`

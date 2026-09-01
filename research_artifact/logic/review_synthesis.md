@@ -1,4 +1,4 @@
-# Independent review synthesis updated through EXP-075
+# Independent review synthesis updated through EXP-076
 
 Date: 2026-09-01
 
@@ -101,6 +101,7 @@ evidence, not a prospective effect estimate.
 | Is the zero-cosine separator validated? | EXP-067 | No: it is a zero-evaluation posthoc freeze for fresh-topology falsification. |
 | Does parallel-8 survive a replicated fresh-topology gate? | EXP-075 | No: robustness and throughput passed, but worst harm and exact-repeat consistency failed. |
 | Is same-state same-pod execution numerically stable enough for a single-row effect? | EXP-075 | No: pair delta reversed and within-arm loss spreads were 2.963545 and 1.186710. |
+| Did EXP-076 reproduce public NAAdam or test smaller populations? | EXP-076 | No: dependency setup failed before runtime binding or any Objective evaluation. |
 
 ## New quantitative synthesis
 
@@ -191,6 +192,12 @@ and mean deltas, and `2.185915x` minimum throughput passed the robust/throughput
 checks. Worst harm `+1.539675`, repeat sign reversal, and excessive within-arm
 spreads failed the remaining checks. The frozen decision stops the parallel-8
 family without a long run, scaling experiment, or submission change.
+
+EXP-076 then froze the official public-recipe comparison before population
+sizing, but stopped in the first remote setup task. Its durable failure proves
+zero scientific output, not optimizer failure. Any retry must first preserve
+interpreter/resolver diagnostics and clear the unchanged zero-evaluation
+runtime/evaluator identity gate.
 
 The literature supports observable restart signals in accelerated methods and
 explicit perturb/local-search/acceptance cycles in basin hopping. It does not

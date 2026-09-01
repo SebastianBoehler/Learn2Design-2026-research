@@ -24,7 +24,9 @@ LaTeX build products.
 5. Replace the draft method/status paragraph only after the final submission
    candidate and clock interpretation are frozen.
 
-Current evidence cutoff: **EXP-075**. EXP-075 completed six fresh submission-48
+Current scientific-performance cutoff: **EXP-075**; the research artifact's
+terminal infrastructure cutoff is **EXP-076**, which ended before any Objective
+evaluation. EXP-075 completed six fresh submission-48
 versus parallel-8 pairs plus one same-state repeat. Robust primary improvement
 and at least `2.185915x` throughput passed, but `+1.539675` worst harm and a
 repeat sign reversal failed the frozen gate. The parallel-8 family is stopped;

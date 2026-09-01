@@ -5,7 +5,7 @@ date_created: "2026-08-17"
 last_updated: "2026-09-01"
 ara_schema: "0.1-inspired"
 src_mode: repo_snapshot
-snapshot_cutoff: "EXP-075"
+snapshot_cutoff: "EXP-076"
 live_experiment_excluded: "none"
 ---
 
@@ -17,7 +17,7 @@ exploration history, negative results, and raw evidence. The operational `.weco`
 directory remains an ignored laboratory; this artifact is the immutable view that
 can be inspected from a clean clone.
 
-The current snapshot ends at terminal EXP-075. EXP-056--062 closed the static
+The current snapshot ends at terminal EXP-076. EXP-056--062 closed the static
 topology-initialization branch; EXP-063/064 separated earlier-fingerprint audit
 from final-fingerprint compatibility; EXP-065 added five paired topology labels;
 EXP-066 remained unrun; and EXP-067 froze a zero-evaluation posthoc hypothesis.
@@ -62,6 +62,14 @@ parallel within-arm loss spreads were `2.963545` and `1.186710`. Robustness and
 throughput checks passed, bounded harm and exact-repeat checks failed, and the
 frozen decision stopped the parallel-8 family. No long gate, population scaling,
 four-hour confirmation, or submission change is authorized.
+
+EXP-076 froze a source-pinned public-NAAdam/reset screen, but its first remote
+setup task failed during dependency installation. The resilient task wrapper
+preserved the exact failure before cleanup; no runtime probe or Objective
+evaluation ran. Python 3.10 versus JAX 0.9.0.1's Python 3.11 minimum is the
+leading explanation, not a uniquely proven cause because pip diagnostics and
+the target-venv identity are missing. Public NAAdam, reset-NAAdam, and p2/p4/p8
+therefore remain unevaluated.
 
 ## Layer index
 

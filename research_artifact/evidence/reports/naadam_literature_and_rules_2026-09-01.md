@@ -4,6 +4,11 @@ Date: 2026-09-01
 Scope: read-only scientific and rules audit; no participant code reuse, provider
 action, or submission action
 
+Terminal note: the later EXP-076 launch stopped during dependency setup with
+zero Objective evaluations. Its frozen comparisons and conditional p2/p4/p8
+stage therefore remain unevaluated; see
+[`exp076_terminal_setup_failure_2026-09-01.md`](exp076_terminal_setup_failure_2026-09-01.md).
+
 ## Executive finding
 
 The official public `NAAdamGD` is clipped Adam with decaying Gaussian noise.

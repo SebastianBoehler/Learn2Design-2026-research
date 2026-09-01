@@ -37,3 +37,13 @@ JAX/CUDA platform, resolved distributions and normalized RECORD/METADATA hashes,
 evaluator sources, determinism-sensitive environment, and all task base/fork
 identities. The same-state repeat still varied materially; the fingerprints bind
 the observed scope but do not promise bitwise GPU determinism.
+
+## EXP-076 unbound remote runtime
+
+EXP-076's local evaluator fingerprint was
+`96c2d637800937dd82cd91e18e55a60cabdafbd15f90fe66b9d556091dd82e68`,
+but dependency installation failed before the remote probe. The setup traceback
+shows Python 3.10 while the pinned JAX 0.9.0.1 requires Python 3.11 or newer.
+Because target-venv identity and pip resolver output are missing, this is the
+leading setup explanation rather than a uniquely proven cause. No remote GPU,
+driver, CUDA, JAX/XLA, package, or evaluator identity may be inferred.

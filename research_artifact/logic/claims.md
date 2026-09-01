@@ -293,3 +293,13 @@
 - **Proof:** E075
 - **Scope:** topologies 320--322, two optimizer seeds each, 600 seconds per arm,
   plus one same-pod repeat; not a four-hour hidden-score estimate.
+
+## C23 — EXP-076 has no scientific outcome
+
+- **Statement:** EXP-076 stopped in dependency setup with zero Objective
+  evaluations; all NAAdam, reset, and population comparisons remain unevaluated.
+- **Status:** supported-terminal-infrastructure-failure
+- **Provenance:** exact-hash durable failure, user-authorized
+- **Falsification criteria:** a valid scientific row exists or the setup
+  failure/hash does not match E076.
+- **Proof:** E076

@@ -1,6 +1,6 @@
 from pathlib import Path
 
-SNAPSHOT_CUTOFF = "EXP-075"
+SNAPSHOT_CUTOFF = "EXP-076"
 LIVE_EXPERIMENT = "none"
 LIVE_PATH_MARKER = "__no_live_experiment__"
 
@@ -70,6 +70,9 @@ RAW_FILES = (
     "run_data/exp075_replicated_parallel8/gate_summary.json",
     "run_data/exp075_replicated_parallel8/infrastructure/runtime_probe.json",
     "run_data/exp075_replicated_parallel8/infrastructure/setup.json",
+    "run_data/exp076_public_naadam/authority_audit.json",
+    "run_data/exp076_public_naadam/campaign.json",
+    "run_data/exp076_public_naadam/infrastructure/setup.json",
 )
 
 DERIVED_VIEWS = {

@@ -1,7 +1,7 @@
 # Evidence contract
 
 Raw JSON is authoritative. `raw_snapshot.zip` contains exact repository-relative
-bytes from completed evidence through EXP-075; `manifest.json` records every
+bytes from completed evidence through EXP-076; `manifest.json` records every
 member's byte size and SHA-256. The standalone validator checks the archive without
 accessing `.weco`.
 
@@ -59,6 +59,11 @@ audit and runtime probe, 14 exact-hash-manifested rows, and its rejected frozen
 gate. Robust primary improvement and throughput passed; worst harm and exact
 same-state repeat consistency failed. Exact pod cleanup was confirmed before the
 snapshot advanced, and submission 48 remained unchanged.
+
+EXP-076 adds a zero-evaluation authority audit, terminal campaign ledger, and
+exact-hash durable setup failure. It contains no scientific result row. The
+failure occurred before remote runtime/evaluator binding, so public NAAdam,
+reset-NAAdam, and p2/p4/p8 remain unevaluated.
 
 ## Archive URI format
 
