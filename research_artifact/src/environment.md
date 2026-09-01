@@ -25,3 +25,15 @@
    is not promised across GPU executions; frozen gates use declared numeric and
    mechanism tolerances.
 
+## EXP-075 bound runtime
+
+EXP-075 prospectively recorded one exact secure A100-SXM4-80GB runtime rather
+than inferring it from package pins. Its runtime fingerprint is
+`6cd4654201384559bad6f5d22366cd0dcb8cb4ca6d540b94a0bf97d5bb95fa95` and
+evaluator fingerprint is
+`96c2d637800937dd82cd91e18e55a60cabdafbd15f90fe66b9d556091dd82e68`.
+The zero-evaluation probe records CPython 3.11.10, driver 580.126.16, GPU UUID,
+JAX/CUDA platform, resolved distributions and normalized RECORD/METADATA hashes,
+evaluator sources, determinism-sensitive environment, and all task base/fork
+identities. The same-state repeat still varied materially; the fingerprints bind
+the observed scope but do not promise bitwise GPU determinism.

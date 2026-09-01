@@ -60,8 +60,15 @@ into the fork.  EXP-067 froze the apparent zero separator posthoc with zero
 evaluations; fresh topology pairs must test it unchanged.  EXP-066 remained
 unrun, and submission 48 was not modified.
 
+EXP-075 tested a separate Round 2 parallel-search direction.  Its throughput and
+robust primary checks passed, but one pair exceeded the harm bound and the exact
+same-state repeat reversed sign with large within-arm spreads.  The family is
+therefore stopped rather than promoted to a long or larger-population gate.
+
 \paragraph{Scope.}
 EXP-051 is a strong public-topology short-clock result: ten pairs, a passing frozen
 gate, and a 36.7\% lower mean than its matched Adam control.  It is not evidence
-that 20 minutes universally equals four hours.  Submission 48 is awaiting the
-organizer-controlled hidden-topology evaluation, so no leaderboard claim is made.
+that 20 minutes universally equals four hours.  The organizer and public
+leaderboard report submission 48 at $0.885837$, rank 31/43; no hidden
+per-topology values are available.  EXP-075 is a 10-minute public-topology gate
+and does not revise that organizer score.

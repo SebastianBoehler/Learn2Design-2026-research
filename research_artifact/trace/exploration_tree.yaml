@@ -1,5 +1,5 @@
 schema_version: 1
-snapshot_cutoff: EXP-067
+snapshot_cutoff: EXP-075
 tree:
   - id: N001
     type: question
@@ -206,3 +206,12 @@ tree:
             result: A deterministic posthoc hypothesis was frozen with zero Objective evaluations and no trained controller.
             lesson: Raw positive cosine is ascent-like; descent_alignment = -raw_cosine; the geometry is the last evaluated gradient/update leading into the fork. Test the zero threshold unchanged on fresh topologies; submission 48 is unchanged.
             evidence: [C20, C21, E067]
+      - id: N060
+        type: dead_end
+        title: Replicated fresh-topology parallel-8 family
+        provenance: user-authorized
+        hypothesis: Eight parallel archive-reset chains can convert diagnostic throughput into robust fresh-topology loss improvement.
+        result: EXP-075 passed robust primary improvement and throughput but failed worst harm and exact-repeat consistency.
+        failure_mode: One primary pair regressed by +1.539675; the exact repeat reversed delta from -2.346304 to +1.803951 with excessive within-arm spreads.
+        lesson: Stop the parallel-8 family; runtime identity and throughput do not make a single paired effect stable.
+        evidence: [C22, E075]

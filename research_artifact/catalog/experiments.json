@@ -201,6 +201,22 @@
       "evidence": ["archive:run_data/exp067_policy_hypothesis/preregistration.json"]
     },
     {
+      "id": "EXP-075",
+      "type": "experiment",
+      "title": "Replicated fresh-topology parallel-8 gate",
+      "status": "rejected-frozen-gate",
+      "decision": "stop_parallel8_family",
+      "campaign_source_fingerprint": "7f2b16db01b15b54b392892736a09cbc822e837588ea6de8fa376661fda5494e",
+      "scientific_source_fingerprint": "301ae7a9fd15f9b8fdd81655ec08a5467bce7a5794403120cc83b501b19eda70",
+      "runtime_fingerprint": "6cd4654201384559bad6f5d22366cd0dcb8cb4ca6d540b94a0bf97d5bb95fa95",
+      "evaluator_fingerprint": "96c2d637800937dd82cd91e18e55a60cabdafbd15f90fe66b9d556091dd82e68",
+      "evidence": [
+        "archive:run_data/exp075_replicated_parallel8/campaign.json",
+        "archive:run_data/exp075_replicated_parallel8/gate_summary.json",
+        "research_artifact/evidence/reports/exp075_terminal_result_2026-09-01.md"
+      ]
+    },
+    {
       "id": "SUB-42",
       "type": "submission",
       "title": "Prefix20 current reset60",
@@ -245,12 +261,14 @@
     {"source": "EXP-064", "target": "EXP-065", "relation": "cleared_paired_execution"},
     {"source": "EXP-065", "target": "EXP-066", "relation": "conditional_extension_unrun"},
     {"source": "EXP-065", "target": "EXP-067", "relation": "froze_posthoc_hypothesis"},
+    {"source": "EXP-051", "target": "EXP-075", "relation": "provided_submission_control_for"},
     {"source": "EXP-051", "target": "SUB-48", "relation": "promoted_to"},
     {"source": "EXP-054", "target": "SUB-48", "relation": "retained"},
     {"source": "EXP-055", "target": "SUB-48", "relation": "retained"},
     {"source": "EXP-062", "target": "SUB-48", "relation": "retained"},
     {"source": "EXP-065", "target": "SUB-48", "relation": "retained"},
     {"source": "EXP-067", "target": "SUB-48", "relation": "left_unchanged"},
+    {"source": "EXP-075", "target": "SUB-48", "relation": "left_unchanged"},
     {"source": "SUB-42", "target": "SUB-48", "relation": "superseded_by"}
   ]
 }

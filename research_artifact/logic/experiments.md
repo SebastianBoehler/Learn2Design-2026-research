@@ -331,3 +331,19 @@
   posthoc, unvalidated on fresh topologies, and carries no promotion authority;
   submission 48 is unchanged.
 - **Evidence:** `archive:run_data/exp067_policy_hypothesis/preregistration.json`
+
+## E075 — replicated fresh-topology parallel-8 gate
+
+- **Verifies:** C22
+- **Setup:** untouched topologies 320--322; optimizer seeds 75101/75102;
+  600 scored seconds per arm; six counterbalanced submission-48/parallel-8
+  primary pairs plus one reversed exact same-state repeat.
+- **Gate:** at least 4/6 primary wins, median delta at most `-0.20`, at least 2/3
+  negative topology means, maximum harm at most `+0.75`, every throughput ratio
+  at least `1.8x`, and consistent repeat sign/effect/within-arm spreads.
+- **Outcome:** robustness and throughput passed; worst harm was `+1.539675` and
+  the repeat delta reversed from `-2.346304` to `+1.803951`. Bounded harm and
+  repeat consistency failed; stop the parallel-8 family.
+- **Evidence:** `archive:run_data/exp075_replicated_parallel8/campaign.json`
+- **Evidence:** `archive:run_data/exp075_replicated_parallel8/gate_summary.json`
+- **Evidence:** `artifact:evidence/reports/exp075_terminal_result_2026-09-01.md`

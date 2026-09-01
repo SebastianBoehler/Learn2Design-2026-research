@@ -280,3 +280,16 @@
 - **Proof:** E067
 - **Scope:** no selector was trained, EXP-066 was not run, and submission 48 was
   unchanged. Future resource choice and fresh-topology execution remain human decisions.
+
+## C22 — replicated fresh-topology evidence rejects parallel-8
+
+- **Statement:** Parallel-8 passed robust primary-improvement and throughput
+  checks but failed the `+0.75` worst-harm bound and exact-repeat consistency;
+  the family is stopped without a long gate or submission change.
+- **Status:** supported-rejected-frozen-gate
+- **Provenance:** ai-executed, independently recomputed, user-authorized
+- **Falsification criteria:** any of the 14 manifested rows fails identity/hash
+  validation or exact gate replay changes a frozen check.
+- **Proof:** E075
+- **Scope:** topologies 320--322, two optimizer seeds each, 600 seconds per arm,
+  plus one same-pod repeat; not a four-hour hidden-score estimate.

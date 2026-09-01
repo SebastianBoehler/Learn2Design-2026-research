@@ -1,6 +1,6 @@
 # Executable source index
 
-Source coverage: **partial**. The evidence cutoff is EXP-067, while
+Source coverage: **partial**. The evidence cutoff is EXP-075, while
 `source_snapshot.zip` is a deterministic archive only of the source members that
 are actually available and verified at that cutoff. It preserves repository-
 relative paths, and every included member is bound by `source_manifest.json`.
@@ -29,6 +29,8 @@ caches and virtual environments. No experiment is currently excluded as live.
 | incumbent second-action fork | `.weco/overnight_a100/exp054_incumbent_second_action_fork/` |
 | prospective selector fork | `lab/experiments/exp055/` |
 | current EXP-065 validator and EXP-067 policy freeze | `lab/experiments/exp067/` |
+| replicated fresh-topology parallel gate | `lab/experiments/exp075/` |
+| resilient detached task transport | `lab/campaigns/` |
 | shared runtime metrics | `.weco/overnight_a100/runtime_metrics.py` |
 | campaign handoffs | `.weco/handoffs/` |
 | literature search record | `.weco/research/` |
@@ -49,3 +51,9 @@ archive wins, and one tie; mean rescue-minus-archive delta `-0.275701`; worst
 rescue regression `+2.166648`. The uniform-action lane is closed and the
 selector-data lane is open, but no controller was trained. EXP-067 adds only a
 zero-evaluation posthoc freeze, and submission 48 is unchanged.
+
+The through-075 source archive adds the completed EXP-068--075 harnesses and
+future-only resilient remote-task wrapper without relabeling failed campaigns as
+performance evidence. EXP-075 is exact-fingerprint bound and terminal: its
+robustness and throughput checks passed, while bounded harm and same-state repeat
+consistency failed. No experiment is live and submission 48 remains unchanged.

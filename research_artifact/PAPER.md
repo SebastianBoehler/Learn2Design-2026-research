@@ -2,10 +2,10 @@
 title: "Learn2Design 2026 optimizer research campaign"
 status: active
 date_created: "2026-08-17"
-last_updated: "2026-08-31"
+last_updated: "2026-09-01"
 ara_schema: "0.1-inspired"
 src_mode: repo_snapshot
-snapshot_cutoff: "EXP-067"
+snapshot_cutoff: "EXP-075"
 live_experiment_excluded: "none"
 ---
 
@@ -17,15 +17,13 @@ exploration history, negative results, and raw evidence. The operational `.weco`
 directory remains an ignored laboratory; this artifact is the immutable view that
 can be inspected from a clean clone.
 
-The current snapshot ends at completed-zero-evaluation EXP-067. EXP-056 rejected
-typed-donor initialization; EXP-057/058 rejected richer endpoint representations;
-EXP-059/060 established a topology-disjoint role prior; and EXP-062 rejected its
-static downstream use after failing breadth and worst-regression gates. EXP-061
-found the six older common-state labels insufficient for a selector. EXP-063 then
-completed an earlier-fingerprint protocol audit, not an audit of the final EXP-065
-source. EXP-064 completed the final-fingerprint compatibility preflight, and
-measured EXP-065 added five paired topology labels. EXP-066 was the conditional
-extension and remains unrun. No experiment is currently live.
+The current snapshot ends at terminal EXP-075. EXP-056--062 closed the static
+topology-initialization branch; EXP-063/064 separated earlier-fingerprint audit
+from final-fingerprint compatibility; EXP-065 added five paired topology labels;
+EXP-066 remained unrun; and EXP-067 froze a zero-evaluation posthoc hypothesis.
+EXP-068--074R record zero-evaluation checks, failed schedule/transport attempts,
+the positive two-topology parallel-8 diagnostic, and an incomplete population
+screen. No experiment is currently live.
 
 EXP-065 observed two rescue wins, two archive wins, and one tie. Mean
 rescue-minus-archive delta was `-0.275701`, with worst rescue regression
@@ -37,30 +35,33 @@ to freeze a posthoc zero-threshold hypothesis. Raw positive cosine is ascent-lik
 gradient/update leading into the fork. The threshold requires frozen testing on
 fresh topologies before any generalization claim.
 
-The strongest submission-facing result is EXP-051: the exact local
+The strongest submission-facing development result remains EXP-051: the exact local
 archive20/archive60 candidate reached mean loss `1.577190` versus `2.492913` for
 matched Adam over ten 20-minute topologies and passed its frozen gate. This exact
 candidate was uploaded as Codabench submission 48. The organizer reported by
-email on 2026-08-31 that it scored `0.885837`, rank 31/43, with reported best
-`0.019674`; no public leaderboard row or hidden per-topology data had been
-retrieved. Submission 42 is an earlier policy. EXP-054/055, EXP-062, and
-EXP-065/067 all left submission 48 unchanged.
+email and the public leaderboard corroborated that it scored `0.885837`, rank
+31/43, against a reported best of `0.019674`. Submission 42 is an earlier policy.
+All later experiments left submission 48 unchanged.
 
-Post-snapshot EXP-068/069/069R/069S records are not folded into the frozen
-cutoff-67 archives. EXP-068 was zero-evaluation preflight work; all three EXP-069
-campaign variants failed schedule/accounting validation and are not performance
-conclusions. The complete evidence boundary, public-algorithm audit, GPU transfer
-matrix, and gated Round 2 plan are maintained in
-`evidence/reports/round1_frontier_gap_retrospective_2026-08-31.md`.
-
-Post-snapshot EXP-072 screened true-parallel Adam under source fingerprint
+EXP-072 screened true-parallel Adam under source fingerprint
 `301ae7a9fd15f9b8fdd81655ec08a5467bce7a5794403120cc83b501b19eda70`.
 On diagnostic seeds 140 and 144, both eight-chain arms won both pairs and delivered
 at least 2.20x the control evaluation count. The frozen Stage A gate selected the
 simpler parallel archive arm at paired mean delta `-0.854054`. Stage B then ended
 in an infrastructure timeout after only its topology-319 control row completed;
 without the paired candidate it supplies no fresh-topology performance estimate.
-No Stage C, four-hour confirmation, or submission change was authorized.
+EXP-074R recovered the missing comparison but exposed a `+2.094342` difference
+between identity-matched controls and rejected parallel-16 on worst harm.
+
+EXP-075 bound one exact evaluator/runtime and tested parallel-8 against submission
+48 on six primary pairs across untouched topologies 320--322, plus one exact
+same-state repeat. Parallel-8 won 4/6, had mean delta `-0.636427`, median delta
+`-1.027345`, and at least `2.185915x` throughput, but worst harm was `+1.539675`.
+The exact repeat reversed from delta `-2.346304` to `+1.803951`; control and
+parallel within-arm loss spreads were `2.963545` and `1.186710`. Robustness and
+throughput checks passed, bounded harm and exact-repeat checks failed, and the
+frozen decision stopped the parallel-8 family. No long gate, population scaling,
+four-hour confirmation, or submission change is authorized.
 
 ## Layer index
 

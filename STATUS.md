@@ -101,8 +101,32 @@ so the scaling gate is incomplete and no larger population is selected. The
 terminal evidence report is
 `research_artifact/evidence/reports/exp074r_terminal_result_2026-09-01.md`.
 
+The topology-319 audit found no recorded scientific-source, task, base, initial
+state, or explicit RNG-path mismatch between the EXP-072 and EXP-074R controls.
+It could not recover a unique numerical cause because the historical rows lack
+evaluator-binary, installed-runtime, GPU/driver/XLA, cache, and equal-evaluation
+provenance. EXP-075 therefore bound one exact A100 runtime/evaluator and tested
+six fresh pairs plus an exact same-state repeat. Parallel-8 won 4/6 primary pairs,
+had median delta `-1.027345`, mean delta `-0.636427`, and minimum throughput
+`2.185915x`, but incurred `+1.539675` worst harm. The repeated topology-320 pair
+reversed from delta `-2.346304` to `+1.803951`; control and parallel within-arm
+loss spreads were `2.963545` and `1.186710`. The frozen decision is
+`stop_parallel8_family`: no long gate, scaling run, or submission action is
+authorized. See
+`research_artifact/evidence/reports/exp075_terminal_result_2026-09-01.md`.
+
 ## Operations
 
+- EXP-075 is terminal under campaign source fingerprint
+  `7f2b16db01b15b54b392892736a09cbc822e837588ea6de8fa376661fda5494e`,
+  runtime fingerprint
+  `6cd4654201384559bad6f5d22366cd0dcb8cb4ca6d540b94a0bf97d5bb95fa95`,
+  and evaluator fingerprint
+  `96c2d637800937dd82cd91e18e55a60cabdafbd15f90fe66b9d556091dd82e68`.
+  All 14 rows are exact-hash manifested, independent recomputation matches the
+  terminal gate, and exact pod `kirjzz9xpc8yo0` is absent. GPU-only estimated
+  cost was `$4.695658`; the post-cleanup balance snapshot was `$16.946461`, above
+  the `$4` floor. Codabench, submissions, W&B, and latenttrace were untouched.
 - EXP-074R is terminal under source fingerprint
   `620953ff35f77fb2c973a048b1c7df03c636d5694ecaa2cc450bed44819a47e1`.
   Its recovery gate advanced, but its population-scaling lane failed with
@@ -157,9 +181,10 @@ terminal evidence report is
 
 ## Working tree
 
-The cutoff-67 source snapshot does not preserve exact executed source for EXP-056--062;
-the similarly named untracked main-checkout paths are not imported
-or presented as fingerprint-verified execution source. Frozen raw outcomes remain
-authoritative. The raw snapshot includes the EXP-063 audit, final-fingerprint
-EXP-064 preflight, EXP-065 campaign/progress/summary inputs, and EXP-067
-preregistration without modifying completed campaign bytes.
+The cutoff-75 source snapshot does not preserve exact executed source for EXP-056--062;
+similarly named checkout paths are not presented as
+fingerprint-verified execution source. Frozen raw outcomes remain authoritative.
+The expanded snapshot preserves the earlier cutoff-67 bytes byte-identically and
+adds terminal post-cutoff source and evidence, including the EXP-075 audit,
+runtime probe, ledger, gate, and 14 result rows. No completed campaign bytes were
+rewritten.

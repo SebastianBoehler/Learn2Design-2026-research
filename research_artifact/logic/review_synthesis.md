@@ -1,6 +1,6 @@
-# Independent review synthesis updated through EXP-067
+# Independent review synthesis updated through EXP-075
 
-Date: 2026-08-26
+Date: 2026-09-01
 
 Three independent personas reviewed the completed campaign: a senior statistical
 machine-learning researcher, a photonic inverse-design postdoc, and a
@@ -58,6 +58,12 @@ EXP-062 and the evidence architecture used for EXP-063--067.
     gradient/update leading into the fork.
 11. **EXP-067 is a hypothesis artifact.** The zero threshold separates the five
     development rows only posthoc and requires frozen testing on fresh topologies.
+12. **Parallel throughput is real but insufficient.** EXP-075 delivered at least
+    `2.185915x` evaluations across all seven paired comparisons, yet one primary
+    pair regressed by `+1.539675`; throughput cannot override bounded harm.
+13. **Recorded identity does not imply repeat determinism.** The exact same-pod
+    repeat reversed its pair sign and exceeded both within-arm spread bounds.
+    This proves material run variability without identifying a specific kernel.
 
 ## Verified provenance qualification
 
@@ -93,6 +99,8 @@ evidence, not a prospective effect estimate.
 | Can the old action labels train a selector? | EXP-061 | No: six pairs and one minority-action win were insufficient. |
 | Does either EXP-065 action work uniformly? | EXP-065 | No: rescue and archive each won twice and one topology tied; worst rescue harm was `+2.166648`. |
 | Is the zero-cosine separator validated? | EXP-067 | No: it is a zero-evaluation posthoc freeze for fresh-topology falsification. |
+| Does parallel-8 survive a replicated fresh-topology gate? | EXP-075 | No: robustness and throughput passed, but worst harm and exact-repeat consistency failed. |
+| Is same-state same-pod execution numerically stable enough for a single-row effect? | EXP-075 | No: pair delta reversed and within-arm loss spreads were 2.963545 and 1.186710. |
 
 ## New quantitative synthesis
 
@@ -146,6 +154,9 @@ development labels at zero, but that threshold was chosen posthoc.
 - Keep measured EXP-065 outcomes distinct from the EXP-067 hypothesis. A
   deterministic preregistration with zero evaluations prevents threshold drift;
   it does not convert development separation into validation.
+- Bind evaluator/runtime/package/GPU identity prospectively, but also measure
+  same-state repeats. Fingerprints localize the execution boundary; they do not
+  establish exact accelerator numerics.
 
 ## Final first-round sequence
 
@@ -171,6 +182,15 @@ EXP-066 remained unrun. EXP-067 froze the simplest zero-threshold rule with zero
 Objective evaluations, archive fallback, and no promotion authority. Frozen fresh-
 topology testing is the next scientific falsifier; resource choice, seeds, and
 launch authorization remain separate human decisions. Submission 48 is unchanged.
+
+Round 2 then screened parallel Adam. EXP-072 was positive on two diagnostic
+topologies, while EXP-074R exposed identity-matched control divergence and rejected
+parallel-16 on harm. EXP-075 bound one exact runtime/evaluator and completed six
+fresh primary pairs plus a same-state repeat. Four primary wins, favorable median
+and mean deltas, and `2.185915x` minimum throughput passed the robust/throughput
+checks. Worst harm `+1.539675`, repeat sign reversal, and excessive within-arm
+spreads failed the remaining checks. The frozen decision stops the parallel-8
+family without a long run, scaling experiment, or submission change.
 
 The literature supports observable restart signals in accelerated methods and
 explicit perturb/local-search/acceptance cycles in basin hopping. It does not

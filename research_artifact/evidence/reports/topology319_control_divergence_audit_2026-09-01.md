@@ -181,3 +181,24 @@ PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q -o addopts='' \
 ```
 
 Result: `2 passed`.
+
+## Prospective EXP-075 follow-up
+
+The exact repeat added by this audit produced decisive new evidence after the
+historical review was frozen. On topology 320 / optimizer 75101, under the same
+pod, campaign source, evaluator/runtime fingerprints, base/fork identities, and
+fresh task-local compilation-cache policy, the primary pair delta was
+`-2.3463037187` while the repeated pair delta was `+1.8039512983`.
+
+The control loss changed from `4.7718230193` to `1.8082776946` and the parallel
+loss from `2.4255193006` to `3.6122289929`. Their within-arm spreads were
+`2.9635453248` and `1.1867096922`, with only seven and eight evaluations of count
+difference, respectively. This proves substantial same-state, same-pod run
+variability at the prospectively recorded identity boundary and falsifies the
+assumption that one repeated row is an exact deterministic effect estimate.
+
+It does not identify a particular nondeterministic kernel, prove that the same
+mechanism caused the historical topology-319 divergence, or recover missing
+historical runtime/evaluator provenance. The historical unique root cause remains
+unresolved. The terminal result is recorded in
+`exp075_terminal_result_2026-09-01.md`.

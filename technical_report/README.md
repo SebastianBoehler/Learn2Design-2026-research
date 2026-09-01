@@ -24,12 +24,11 @@ LaTeX build products.
 5. Replace the draft method/status paragraph only after the final submission
    candidate and clock interpretation are frozen.
 
-Current evidence cutoff: **EXP-067**. Measured EXP-065 evidence contains two
-rescue wins, two archive wins, and one tie across five topologies, with mean
-rescue-minus-archive delta `-0.275701` and worst rescue regression `+2.166648`.
-The uniform-action lane is closed and the selector-data lane is open, but no
-controller was trained. EXP-067 is a zero-evaluation posthoc hypothesis freeze;
-its zero threshold needs frozen fresh-topology testing. Submission 48 is unchanged.
+Current evidence cutoff: **EXP-075**. EXP-075 completed six fresh submission-48
+versus parallel-8 pairs plus one same-state repeat. Robust primary improvement
+and at least `2.185915x` throughput passed, but `+1.539675` worst harm and a
+repeat sign reversal failed the frozen gate. The parallel-8 family is stopped;
+no long run, scaling experiment, controller, or submission change is authorized.
 
 ## Teaching supplement
 

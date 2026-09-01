@@ -28,6 +28,7 @@ Exp. & Contrast & Seeds & Minutes & Wins & Mean $\Delta$ & Decision \\
 056 & typed donor vs safe base & 162--166 & 10 & 1/5 & $+0.341$ & reject \\
 062 & role prior vs safe base & 167--171 & 10 & 2/5 & $-0.237$ & reject \\
 065 & role rescue vs archive & 173--177 & 6+4 & 2/5 & $-0.276$ & mixed \\
+075 & parallel-8 vs submission 48 & 320--322 & 10 & 4/6 & $-0.636$ & reject \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -89,6 +90,14 @@ rescue regression $+2.166648$.  Raw positive cosine is ascent-like;
 gradient/update leading into the fork.  The apparent zero separator is posthoc.
 EXP-066 was unrun; EXP-067 froze it with zero evaluations for fresh-topology
 testing.  No controller was trained and submission 48 was unchanged.
+
+EXP-075 subsequently tested six primary submission-48/parallel-8 pairs on
+untouched topologies 320--322 and repeated one exact same-state pair.  Parallel-8
+won 4/6, had median delta $-1.027345$, mean delta $-0.636427$, and minimum
+throughput $2.185915\times$.  It nevertheless incurred $+1.539675$ worst harm.
+The repeated pair reversed from $-2.346304$ to $+1.803951$, with control and
+parallel within-arm spreads $2.963545$ and $1.186710$.  Bounded harm and repeat
+consistency failed, so the parallel-8 family was stopped.
 
 \begin{figure}[t]
 \centering

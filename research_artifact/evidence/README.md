@@ -1,7 +1,7 @@
 # Evidence contract
 
 Raw JSON is authoritative. `raw_snapshot.zip` contains exact repository-relative
-bytes from completed evidence through EXP-067; `manifest.json` records every
+bytes from completed evidence through EXP-075; `manifest.json` records every
 member's byte size and SHA-256. The standalone validator checks the archive without
 accessing `.weco`.
 
@@ -50,6 +50,15 @@ EXP-067 is an explicit zero-evaluation, posthoc hypothesis freeze included via
 ascent-like, `descent_alignment = -raw_cosine`, and the geometry is the last
 evaluated gradient/update leading into the fork. The zero threshold still needs
 frozen testing on fresh topologies; submission 48 is unchanged.
+
+The through-075 rebuild retains every prior cutoff-67 archive member
+byte-identically and fails closed if a frozen overlapping path changes. It adds
+terminal EXP-068--075 source/results and selected procedural ledgers without
+rewriting historical bytes. EXP-075 contributes a zero-evaluation identity
+audit and runtime probe, 14 exact-hash-manifested rows, and its rejected frozen
+gate. Robust primary improvement and throughput passed; worst harm and exact
+same-state repeat consistency failed. Exact pod cleanup was confirmed before the
+snapshot advanced, and submission 48 remained unchanged.
 
 ## Archive URI format
 
