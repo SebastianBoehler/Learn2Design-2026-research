@@ -91,6 +91,14 @@ evidence, not fresh-topology or four-hour confirmation.
 
 ## Operations
 
+- Future GPU campaigns must use the shared detached remote-task control plane in
+  `lab/campaigns/remote_tasks.py`, `remote_worker.py`, and
+  `ssh_remote_tasks.py`. Scientific commands now run under an idempotent
+  remote supervisor; SSH is limited to bounded submit, inspect, and exact-hash
+  result-fetch calls. A reset after launch therefore reconnects to the same
+  task ID without relaunching, while exact resource-identity mismatch fails
+  closed. This does not alter or retroactively repair frozen EXP-070--073
+  source or evidence.
 - EXP-072 is terminal under source fingerprint
   `301ae7a9fd15f9b8fdd81655ec08a5467bce7a5794403120cc83b501b19eda70`.
   Stage A passed and selected `parallel8-archive20-archive60`; Stage B then
