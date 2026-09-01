@@ -1,6 +1,8 @@
 {
   "authority_audit_sha256": "91a241a845dc97381393a3de6c6546ecbfaf5483d3a791cc5e3bce6f7cfc6b02",
   "campaign_source_fingerprint": "5930d8c63519a44190a04c6dcff25fca13985ceb451681784bce04f7d4c92a23",
+  "cleanup_confirmed_at": "2026-09-01T19:06:21.952255+00:00",
+  "cleanup_permitted": true,
   "codabench_mutation_authorized": false,
   "conditional_stage_b_templates": {
     "official-naadam": [
@@ -62,8 +64,17 @@
       }
     ]
   },
+  "error": "CalledProcessError: Command '['/opt/l2d-exp076/bin/python', '-m', 'pip', 'install', '--disable-pip-version-check', '--quiet', 'jax[cuda13]==0.9.0.1', 'dfbench[cuda13]==0.3.3', 'optax==0.2.8', 'differometor==0.0.5', 'h5py==3.16.0', 'numpy==2.4.6']' returned non-zero exit status 1.",
+  "error_type": "DurableRemoteWorkerFailed",
   "experiment": "EXP-076-naadam-baseline",
-  "failure_artifact_manifest": {},
+  "failure_artifact_manifest": {
+    "exp076-setup": {
+      "bytes": 1088,
+      "path": "run_data/exp076_public_naadam/infrastructure/setup.json",
+      "scientific_success_evidence": false,
+      "sha256": "cbae88122b6b8af0135067f729c74fdc858c7c470dd12752b7cb7394aba9de1c"
+    }
+  },
   "four_hour_launch_authorized": false,
   "latenttrace_mutation_authorized": false,
   "live_gate": {
@@ -74,6 +85,23 @@
     "available_data_centers": [
       "CA-MTL-1",
       "EU-NL-1"
+    ],
+    "balance": 16.7379524996,
+    "balance_floor": 4.0,
+    "gpu_rate": 3.29,
+    "maximum_campaign_cost": 5.217842465753424,
+    "projected_balance": 11.472610033846575,
+    "storage_rate": 0.005479452054794521,
+    "total_exposure": 5.265342465753425
+  },
+  "live_gate_at_launch": {
+    "active_pod_count": 0,
+    "ambient_rate": 0.03,
+    "ambient_window_cost": 0.0475,
+    "approved_cost_cap": 5.5,
+    "available_data_centers": [
+      "EU-NL-1",
+      "US-MO-1"
     ],
     "balance": 16.7379524996,
     "balance_floor": 4.0,
@@ -123,12 +151,17 @@
     "provider_termination_required": true,
     "provider_window_seconds": 5700
   },
+  "pod_id": "rxlvjubymkvjsy",
+  "pod_name": "learn2design-exp076-naadam-h100sxm-20260901",
   "preflight_at": "2026-09-01T19:02:17.405632+00:00",
   "preregistration_sha256": "5d6d3b19ca2705acc38eeba551c46a1ff132528ad0bc29e793e15a57c750fd66",
+  "provider_created_at": "2026-09-01T19:03:20.072534+00:00",
+  "provider_terminate_after": "2026-09-01T20:38:20.072534+00:00",
   "resource": {
-    "pod_id": null,
-    "pod_name": null
+    "pod_id": "rxlvjubymkvjsy",
+    "pod_name": "learn2design-exp076-naadam-h100sxm-20260901"
   },
+  "resource_cleanup_confirmed": true,
   "result_manifest": {},
   "schema_version": 1,
   "stage_a_tasks": [
@@ -214,7 +247,8 @@
       "topology_seed": 328
     }
   ],
-  "status": "local_preflight_passed",
+  "status": "failed",
   "submission_mutation_authorized": false,
+  "terminal_status_before_cleanup": "failed",
   "wandb_mutation_authorized": false
 }
