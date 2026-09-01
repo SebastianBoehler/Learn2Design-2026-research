@@ -38,7 +38,8 @@ unreleased methods private until the organizers evaluate them, which reduces
 copying between participants.
 
 You may submit as often as you want. For each monthly evaluation, the organizers
-evaluate the last submission received before that month's deadline.
+evaluate only the last submission received before that month's deadline. Earlier
+submissions are not evaluated or scored.
 
 ---
 
@@ -50,6 +51,21 @@ any other purpose. There is no penalty for spending the entire budget on
 surrogate inference while only calling `objective.value()` once. Just keep in
 mind that at least one (feasible) logging entry needs to be provided for a run
 to be valid.
+
+---
+
+## Evaluation hardware
+
+Each participant run is allocated:
+
+- 1× NVIDIA H100 SXM5 GPU (Hopper, 80 GB HBM3)
+- 16 vCPUs on an Intel Xeon Platinum 8468 host
+- 128 GiB RAM
+- 40 GiB SSD
+- Ubuntu 22.04 LTS with CUDA 13
+
+This specification was synchronized from upstream commit
+`39c337214a5e8452578e4945296d40e3cf9a1fb9` on 2026-09-01.
 
 ---
 

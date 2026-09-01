@@ -179,6 +179,27 @@ def test_failure_artifact_recovery_exhaustion_denies_cleanup() -> None:
     assert client.submit_calls == 1
 
 
+def test_worker_reported_missing_failure_artifact_denies_cleanup() -> None:
+    class NoArtifactClient(_Client):
+        def inspect(self, task_id: str) -> RemoteState:
+            self.inspect_calls += 1
+            return RemoteState(
+                task_id,
+                "failed",
+                pid=7,
+                exit_code=137,
+                error="exit=137 result_exists=False",
+            )
+
+    clock = _Clock()
+    client = NoArtifactClient(fetches=(TransportError("artifact absent"),))
+
+    with pytest.raises(RemoteWorkerFailed, match="no durable failure artifact") as captured:
+        _run_timed(client, clock)
+
+    assert captured.value.cleanup_permitted is False
+
+
 def test_deadline_reconciles_and_refetches_a_terminal_success_without_relaunching() -> None:
     clock = _Clock()
     client = _Client(

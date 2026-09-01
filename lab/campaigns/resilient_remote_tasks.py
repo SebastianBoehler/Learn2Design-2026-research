@@ -134,7 +134,9 @@ def _recover_failure_result(
         except TransportError as error:
             _check_resource(client, error)
             if reported_result is False:
-                raise worker_error from error
+                missing = RemoteWorkerFailed(f"{worker_error}; worker reported no durable failure artifact")
+                missing.cleanup_permitted = False
+                raise missing from error
             _sleep_within(
                 deadline,
                 monotonic=monotonic,
