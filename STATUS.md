@@ -1,19 +1,28 @@
 # Current Learn2Design status
 
-Last reconciled: 2026-08-26
+Last reconciled: 2026-08-31
 
 ## Competition
 
-- Current phase: Public round 1 — August; ends 2026-08-27 01:59 CEST.
-- Current submission: Codabench **48**,
+- Public round 1 is complete. The organizer reported by email on 2026-08-31
+  that submission **48** scored **0.885837** and ranked **31st of 43**
+  evaluated participants; the best reported score was **0.019674**.
+- The public leaderboard was not yet published when the email was received.
+- The evaluated artifact was Codabench **48**,
   `submission_candidate_archive20_archive60.zip`.
-- Last observed status: `Submitting` — organizer-controlled evaluation is pending.
+- Codabench's last locally recorded UI status remains the stale `Submitting`
+  observation from 2026-08-18; the organizer email is the newer evaluation
+  evidence.
 - Submission 42 is the older `submission_candidate_prefix20_reset60.zip` and was
   not replaced or deleted.
-- The Results tab contained no published leaderboard rows at the last check.
+- Round 2 dates and portal state must be reverified before any submission action.
 
 The exact submitted artifact identity is frozen in
 `submissions/current/manifest.json`.
+
+The Round 1 result, retrospective questions, and next-task evidence contract are
+recorded in
+`research_artifact/evidence/reports/round1_frontier_gap_handoff_2026-08-31.md`.
 
 ## Selected policy
 
