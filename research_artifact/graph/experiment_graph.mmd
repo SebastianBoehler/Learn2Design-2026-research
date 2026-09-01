@@ -25,6 +25,7 @@ flowchart TD
   EXP_067["EXP-067: Posthoc action-policy hypothesis freeze\ncompleted-zero-evaluation"]
   EXP_075["EXP-075: Replicated fresh-topology parallel-8 gate\nrejected-frozen-gate"]
   EXP_076["EXP-076: Source-pinned public NAAdam and reset screen\nfailed-setup-zero-evaluation"]
+  EXP_076R["EXP-076R: Public NAAdam infrastructure retry and Stage-A screen\nrejected-frozen-gate"]
   POL_ADAM02["POL-ADAM02: Clipped Adam 0.2 control\nretained-control"]
   SUB_42["SUB-42: Prefix20 current reset60\nsuperseded"]
   SUB_48["SUB-48: Archive20 archive60\nevaluated-organizer-email-0.885837-rank-31-of-43"]
@@ -62,5 +63,7 @@ flowchart TD
   EXP_075 -->|left_unchanged| SUB_48
   EXP_075 -->|motivated_baseline_decomposition| EXP_076
   EXP_076 -->|left_unchanged| SUB_48
+  EXP_076 -->|retried_infrastructure_for| EXP_076R
+  EXP_076R -->|left_unchanged| SUB_48
   POL_ADAM02 -->|control_for| EXP_041
   SUB_42 -->|superseded_by| SUB_48

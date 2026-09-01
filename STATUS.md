@@ -125,8 +125,32 @@ JAX 0.9.0.1's Python 3.11 minimum is the leading explanation, but missing pip
 resolver output and target-venv identity prevent a unique root-cause claim. See
 `research_artifact/evidence/reports/exp076_terminal_setup_failure_2026-09-01.md`.
 
+EXP-076R retried only the infrastructure boundary while preserving EXP-076's
+scientific source fingerprint. Python 3.11 setup and the zero-evaluation H100
+runtime/evaluator probe passed, and all nine Stage-A rows were durably hashed.
+Official NAAdam versus submission 48 had primary deltas `-0.737467` and
+`+0.553260`, mean `-0.092104`, then reversed to `+3.247406` on the exact repeat.
+Adding archive20/archive60 resets harmed both primary states by `+0.464935` and
+`+0.998713` versus official NAAdam. Both frozen gates failed, so p2/p4/p8,
+long-run, and submission stages were not authorized. The terminal decision is
+`stop_naadam_family`; see
+`research_artifact/evidence/reports/exp076r_terminal_result_2026-09-01.md`.
+
 ## Operations
 
+- EXP-076R is terminal under the preserved scientific source fingerprint
+  `5930d8c63519a44190a04c6dcff25fca13985ceb451681784bce04f7d4c92a23`,
+  retry-controller fingerprint
+  `0932ab24d1379ea7851063a95a8b0527b11b34d245a7ce20a56441a5a1913053`,
+  runtime fingerprint
+  `46646984a21c8c12142fec60de4ccc5de515d038a2c61618c4f868d1306cc05a`,
+  and evaluator fingerprint
+  `96c2d637800937dd82cd91e18e55a60cabdafbd15f90fe66b9d556091dd82e68`.
+  All nine Stage-A rows are exact-hash manifested. Exact pod
+  `hyrfkuk3j2sywq` is absent and cleanup is confirmed. Estimated provider cost
+  was `$3.542072`; the post-cleanup balance snapshot was `$13.977821`, above the
+  `$4` floor. No Stage B, p2/p4/p8, long run, submission, W&B, or latenttrace
+  action occurred.
 - EXP-076 is terminal with `stop_without_scientific_gate` under source
   fingerprint
   `5930d8c63519a44190a04c6dcff25fca13985ceb451681784bce04f7d4c92a23`.
@@ -207,5 +231,6 @@ fingerprint-verified execution source. Frozen raw outcomes remain authoritative.
 The expanded snapshot preserves the earlier cutoff-67 bytes byte-identically and
 adds terminal post-cutoff source and evidence, including the EXP-075 audit,
 runtime probe, ledger, gate, and 14 result rows, plus the terminal EXP-076
-authority audit, campaign ledger, and durable setup failure. No completed
-campaign bytes were rewritten.
+authority audit, campaign ledger, and durable setup failure, and the EXP-076R
+setup, runtime probe, terminal ledger, rejected gate, and nine result rows. No
+completed campaign bytes were rewritten.

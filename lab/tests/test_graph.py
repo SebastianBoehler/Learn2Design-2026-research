@@ -118,6 +118,19 @@ def test_current_procedural_nodes_use_frozen_raw_evidence() -> None:
         assert f"archive:{relative}" in exp076_evidence
         assert relative in members
 
+    assert nodes["EXP-076R"]["status"] == "rejected-frozen-gate"
+    assert nodes["EXP-076R"]["decision"] == "stop_naadam_family"
+    exp076r_evidence = set(nodes["EXP-076R"]["evidence"])
+    for relative in (
+        "run_data/exp076r_public_naadam/authority_audit.json",
+        "run_data/exp076r_public_naadam/campaign.json",
+        "run_data/exp076r_public_naadam/stage_a_gate.json",
+        "run_data/exp076r_public_naadam/infrastructure/setup.json",
+        "run_data/exp076r_public_naadam/infrastructure/runtime_probe.json",
+    ):
+        assert f"archive:{relative}" in exp076r_evidence
+        assert relative in members
+
     exp065_evidence = set(nodes["EXP-065"]["evidence"])
     for relative in (
         "run_data/exp065_role_prior_action_labels/campaign.json",

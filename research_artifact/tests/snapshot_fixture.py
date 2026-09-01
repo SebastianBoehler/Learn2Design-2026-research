@@ -1,0 +1,15 @@
+PROCEDURAL_RAW_FILES = (
+    "run_data/exp063_action_label_audit/preregistration.json",
+    "run_data/exp064_h100_probe/attempts/jqqucgqowxxbbj/probe.json",
+    "run_data/exp065_role_prior_action_labels/campaign.json",
+    "run_data/exp065_role_prior_action_labels/campaign-progress.json",
+    "run_data/exp065_role_prior_action_labels/wave_a_summary.json",
+    "run_data/exp076_public_naadam/authority_audit.json",
+    "run_data/exp076_public_naadam/campaign.json",
+    "run_data/exp076_public_naadam/infrastructure/setup.json",
+    "run_data/exp076r_public_naadam/authority_audit.json",
+    "run_data/exp076r_public_naadam/campaign.json",
+    "run_data/exp076r_public_naadam/stage_a_gate.json",
+    "run_data/exp076r_public_naadam/infrastructure/setup.json",
+    "run_data/exp076r_public_naadam/infrastructure/runtime_probe.json",
+)

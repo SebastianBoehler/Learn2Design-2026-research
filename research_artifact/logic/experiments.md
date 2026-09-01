@@ -357,3 +357,22 @@
 - **Evidence:** `archive:run_data/exp076_public_naadam/campaign.json`
 - **Evidence:** `archive:run_data/exp076_public_naadam/infrastructure/setup.json`
 - **Evidence:** `artifact:evidence/reports/exp076_terminal_setup_failure_2026-09-01.md`
+
+## E076R — infrastructure retry and replicated Stage-A screen
+
+- **Verifies:** C24
+- **Setup:** unchanged EXP-076 scientific source; Python 3.11 target environment;
+  exact H100/runtime/evaluator binding; submission 48, official NAAdam, and
+  reset-NAAdam over topologies 328/329 plus one exact topology-328 repeat.
+- **Gate:** official NAAdam requires robust improvement and repeat consistency;
+  reset-NAAdam independently requires incremental improvement and consistency.
+  Population p2/p4/p8 is conditional on a Stage-A pass.
+- **Outcome:** official NAAdam primary mean delta was `-0.092104` with a
+  contradictory `+3.247406` exact-repeat delta. Reset-NAAdam harmed both primary
+  states. Both gates failed; stop the family without Stage B or submission action.
+- **Evidence:** `archive:run_data/exp076r_public_naadam/authority_audit.json`
+- **Evidence:** `archive:run_data/exp076r_public_naadam/campaign.json`
+- **Evidence:** `archive:run_data/exp076r_public_naadam/stage_a_gate.json`
+- **Evidence:** `archive:run_data/exp076r_public_naadam/infrastructure/setup.json`
+- **Evidence:** `archive:run_data/exp076r_public_naadam/infrastructure/runtime_probe.json`
+- **Evidence:** `artifact:evidence/reports/exp076r_terminal_result_2026-09-01.md`

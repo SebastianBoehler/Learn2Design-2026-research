@@ -63,3 +63,11 @@ EXP-076 source is frozen under fingerprint
 `5930d8c63519a44190a04c6dcff25fca13985ceb451681784bce04f7d4c92a23`.
 Its setup failed before a remote runtime probe or Objective evaluation; source
 availability must not be mistaken for scientific execution.
+
+EXP-076R reuses that exact scientific source and isolates its future-only retry
+controller under
+`0932ab24d1379ea7851063a95a8b0527b11b34d245a7ce20a56441a5a1913053`.
+The controller source is `lab/experiments/exp076r/`; the successful runtime is
+bound by `run_data/exp076r_public_naadam/infrastructure/runtime_probe.json`.
+Nine Stage-A rows executed, while conditional p2/p4/p8 remained unrun after the
+frozen gate rejected both candidate families.

@@ -232,6 +232,25 @@
       ]
     },
     {
+      "id": "EXP-076R",
+      "type": "experiment",
+      "title": "Public NAAdam infrastructure retry and Stage-A screen",
+      "status": "rejected-frozen-gate",
+      "decision": "stop_naadam_family",
+      "campaign_source_fingerprint": "5930d8c63519a44190a04c6dcff25fca13985ceb451681784bce04f7d4c92a23",
+      "retry_source_fingerprint": "0932ab24d1379ea7851063a95a8b0527b11b34d245a7ce20a56441a5a1913053",
+      "runtime_fingerprint": "46646984a21c8c12142fec60de4ccc5de515d038a2c61618c4f868d1306cc05a",
+      "evaluator_fingerprint": "96c2d637800937dd82cd91e18e55a60cabdafbd15f90fe66b9d556091dd82e68",
+      "evidence": [
+        "archive:run_data/exp076r_public_naadam/authority_audit.json",
+        "archive:run_data/exp076r_public_naadam/campaign.json",
+        "archive:run_data/exp076r_public_naadam/stage_a_gate.json",
+        "archive:run_data/exp076r_public_naadam/infrastructure/setup.json",
+        "archive:run_data/exp076r_public_naadam/infrastructure/runtime_probe.json",
+        "research_artifact/evidence/reports/exp076r_terminal_result_2026-09-01.md"
+      ]
+    },
+    {
       "id": "SUB-42",
       "type": "submission",
       "title": "Prefix20 current reset60",
@@ -279,6 +298,7 @@
     {"source": "EXP-051", "target": "EXP-075", "relation": "provided_submission_control_for"},
     {"source": "EXP-051", "target": "EXP-076", "relation": "provided_submission_control_for"},
     {"source": "EXP-075", "target": "EXP-076", "relation": "motivated_baseline_decomposition"},
+    {"source": "EXP-076", "target": "EXP-076R", "relation": "retried_infrastructure_for"},
     {"source": "EXP-051", "target": "SUB-48", "relation": "promoted_to"},
     {"source": "EXP-054", "target": "SUB-48", "relation": "retained"},
     {"source": "EXP-055", "target": "SUB-48", "relation": "retained"},
@@ -287,6 +307,7 @@
     {"source": "EXP-067", "target": "SUB-48", "relation": "left_unchanged"},
     {"source": "EXP-075", "target": "SUB-48", "relation": "left_unchanged"},
     {"source": "EXP-076", "target": "SUB-48", "relation": "left_unchanged"},
+    {"source": "EXP-076R", "target": "SUB-48", "relation": "left_unchanged"},
     {"source": "SUB-42", "target": "SUB-48", "relation": "superseded_by"}
   ]
 }

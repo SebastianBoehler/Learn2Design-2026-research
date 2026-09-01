@@ -3,12 +3,12 @@ from __future__ import annotations
 import hashlib
 import json
 from pathlib import Path
+import zipfile
 
 import pytest
 
 from lab.experiments.exp076 import authority, protocol, runner, setup_runner
 from lab.experiments.exp076 import audit as exp076_audit
-from lab.experiments.exp076.audit import run_audit
 from lab.experiments.exp076.benchmark import task_identity
 from lab.experiments.exp076.identity import EXPECTED, require_source, source_fingerprint
 from lab.experiments.exp076.runner import write_json_durable
@@ -47,8 +47,12 @@ def test_official_and_submission_authorities_are_exact_and_explicit() -> None:
     }
 
 
-def test_zero_evaluation_audit_binds_current_h100_spec_and_fresh_topologies() -> None:
-    result = run_audit()
+def test_frozen_zero_evaluation_audit_bound_h100_spec_and_fresh_topologies() -> None:
+    snapshot = ROOT / "research_artifact/evidence/raw_snapshot.zip"
+    with zipfile.ZipFile(snapshot) as archive:
+        result = json.loads(
+            archive.read("run_data/exp076r_public_naadam/authority_audit.json")
+        )
 
     assert result["objective_evaluations"] == 0
     assert result["prior_result_rows"] == []

@@ -303,3 +303,16 @@
 - **Falsification criteria:** a valid scientific row exists or the setup
   failure/hash does not match E076.
 - **Proof:** E076
+
+## C24 — EXP-076R rejects public NAAdam and its reset increment
+
+- **Statement:** Under the bound H100/runtime/evaluator, official NAAdam failed
+  the replicated Stage-A promotion gate and archive20/archive60 resets harmed
+  both primary states; conditional p2/p4/p8 remains unrun.
+- **Status:** supported-rejected-frozen-gate
+- **Provenance:** ai-executed, independently recomputed, user-authorized
+- **Falsification criteria:** any of the nine manifested rows fails identity or
+  hash validation, or exact gate replay changes the terminal decision.
+- **Proof:** E076R
+- **Scope:** two 270-second primary topology/optimizer states plus one exact
+  repeated three-arm state; not a hidden-UIFO or organizer-baseline estimate.

@@ -17,13 +17,14 @@ exploration history, negative results, and raw evidence. The operational `.weco`
 directory remains an ignored laboratory; this artifact is the immutable view that
 can be inspected from a clean clone.
 
-The current snapshot ends at terminal EXP-076. EXP-056--062 closed the static
+The current numeric cutoff ends with terminal EXP-076R. EXP-056--062 closed the static
 topology-initialization branch; EXP-063/064 separated earlier-fingerprint audit
 from final-fingerprint compatibility; EXP-065 added five paired topology labels;
 EXP-066 remained unrun; and EXP-067 froze a zero-evaluation posthoc hypothesis.
 EXP-068--074R record zero-evaluation checks, failed schedule/transport attempts,
 the positive two-topology parallel-8 diagnostic, and an incomplete population
-screen. No experiment is currently live.
+screen. EXP-075 and EXP-076R rejected the parallel-8 and public-NAAdam families
+under replicated gates. No experiment is currently live.
 
 EXP-065 observed two rescue wins, two archive wins, and one tie. Mean
 rescue-minus-archive delta was `-0.275701`, with worst rescue regression
@@ -68,8 +69,13 @@ setup task failed during dependency installation. The resilient task wrapper
 preserved the exact failure before cleanup; no runtime probe or Objective
 evaluation ran. Python 3.10 versus JAX 0.9.0.1's Python 3.11 minimum is the
 leading explanation, not a uniquely proven cause because pip diagnostics and
-the target-venv identity are missing. Public NAAdam, reset-NAAdam, and p2/p4/p8
-therefore remain unevaluated.
+the target-venv identity are missing. EXP-076R repaired only that boundary while
+preserving the scientific source. The Python 3.11 H100 runtime/evaluator probe
+passed and nine Stage-A rows completed. Official NAAdam's two primary deltas
+versus submission 48 were `-0.737467` and `+0.553260`, with mean `-0.092104`;
+the exact repeat reversed to `+3.247406`. Reset-NAAdam harmed both primary states
+relative to official NAAdam. Both frozen gates failed, so conditional p2/p4/p8
+was not run and the family stopped without a submission change.
 
 ## Layer index
 

@@ -65,6 +65,13 @@ exact-hash durable setup failure. It contains no scientific result row. The
 failure occurred before remote runtime/evaluator binding, so public NAAdam,
 reset-NAAdam, and p2/p4/p8 remain unevaluated.
 
+EXP-076R preserves that scientific source and adds a successful Python 3.11
+setup, zero-evaluation H100 runtime/evaluator probe, terminal campaign ledger,
+rejected Stage-A gate, and nine exact-hash-manifested rows. Official NAAdam and
+its reset increment both failed their frozen replicated gates; conditional
+p2/p4/p8 was not authorized. Exact pod cleanup was confirmed before snapshot
+advance, and submission 48 remained unchanged.
+
 ## Archive URI format
 
 `archive:.weco/path/to/file.json` means the exact member named

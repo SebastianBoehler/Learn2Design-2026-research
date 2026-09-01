@@ -73,6 +73,11 @@ RAW_FILES = (
     "run_data/exp076_public_naadam/authority_audit.json",
     "run_data/exp076_public_naadam/campaign.json",
     "run_data/exp076_public_naadam/infrastructure/setup.json",
+    "run_data/exp076r_public_naadam/authority_audit.json",
+    "run_data/exp076r_public_naadam/campaign.json",
+    "run_data/exp076r_public_naadam/stage_a_gate.json",
+    "run_data/exp076r_public_naadam/infrastructure/setup.json",
+    "run_data/exp076r_public_naadam/infrastructure/runtime_probe.json",
 )
 
 DERIVED_VIEWS = {
