@@ -1,6 +1,6 @@
 from pathlib import Path
 
-SNAPSHOT_CUTOFF = "EXP-067"
+SNAPSHOT_CUTOFF = "EXP-075"
 LIVE_EXPERIMENT = "none"
 LIVE_PATH_MARKER = "__no_live_experiment__"
 
@@ -53,6 +53,23 @@ RAW_FILES = (
     "run_data/exp065_role_prior_action_labels/campaign-progress.json",
     "run_data/exp065_role_prior_action_labels/wave_a_summary.json",
     "run_data/exp067_policy_hypothesis/preregistration.json",
+    "run_data/exp068_active_trajectory_preflight/preregistration.json",
+    "run_data/exp069_action_viability/campaign.json",
+    "run_data/exp069r_action_viability/campaign.json",
+    "run_data/exp069s_action_viability/campaign.json",
+    "run_data/exp072_parallel_adam/campaign.json",
+    "run_data/exp072_parallel_adam/stage_a_summary.json",
+    "run_data/exp073_parallel_scale/campaign.json",
+    "run_data/exp074_detached_recovery/campaign.json",
+    "run_data/exp074_detached_recovery/campaign_retry.json",
+    "run_data/exp074_detached_recovery/infrastructure/retry_probe.json",
+    "run_data/exp074_detached_recovery/infrastructure/retry_setup.json",
+    "run_data/exp074_detached_recovery/recovery_summary.json",
+    "run_data/exp075_replicated_parallel8/campaign.json",
+    "run_data/exp075_replicated_parallel8/control_divergence_audit.json",
+    "run_data/exp075_replicated_parallel8/gate_summary.json",
+    "run_data/exp075_replicated_parallel8/infrastructure/runtime_probe.json",
+    "run_data/exp075_replicated_parallel8/infrastructure/setup.json",
 )
 
 DERIVED_VIEWS = {
