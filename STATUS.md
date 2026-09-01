@@ -98,15 +98,15 @@ evidence, not fresh-topology or four-hour confirmation.
   completed. Because its paired parallel row was never run, topology 319 is not
   comparative performance evidence and the Stage B gate is incomplete. Exact
   pod `uyzpw9t0uoynt7` is absent, and no Stage C or four-hour run was authorized.
-- EXP-073 is preregistered and user-approved under source fingerprint
+- EXP-073 is terminal under source fingerprint
   `037d6481efd9368169157dea23aebd85bf54a369c6b218dad53880d2661b5e42`.
-  Its infrastructure-only lane retains the valid EXP-072 topology-319 control,
-  runs only the seven missing Stage B tasks, and runs the frozen Stage C pair
-  only if the original Stage B gate passes. Its independent diagnostic lane
-  compares 8, 16, and 32 parallel chains for 600 seconds on reused topology
-  seeds 140 and 144. The exact one-pod plan is capped at $12 with a $4 balance
-  floor; no fresh-topology scaling run, four-hour run, or submission change is
-  authorized by its gates.
+  The zero-evaluation A100 preflight passed, but the exact pod's SSH connection
+  reset during the first missing EXP-072 Stage B task. No new result row was
+  durably synchronized, so Stage B remains incomplete and neither Stage C nor
+  the independent 8/16/32 population screen began. Exact pod
+  `9x4u422bn2ze4d` is absent and cleanup is confirmed. EXP-073 provides no new
+  performance evidence and authorized no fresh-topology scaling run, four-hour
+  run, or submission change.
 - EXP-070 is also terminal with `TimeoutExpired` before a valid Wave-A pair on
   exact pod `326pp3hwpcmen2`; that pod is absent. Earlier failed attempts remain
   preserved under `run_data/exp070_restart_cma/attempts/`.
