@@ -1,13 +1,18 @@
 # Current Learn2Design status
 
-Last reconciled: 2026-08-31
+Last reconciled: 2026-09-01
 
 ## Competition
 
-- Public round 1 is complete. The organizer reported by email on 2026-08-31
-  that submission **48** scored **0.885837** and ranked **31st of 43**
-  evaluated participants; the best reported score was **0.019674**.
-- The public leaderboard was not yet published when the email was received.
+- Public round 1 is complete. The published leaderboard corroborates the
+  organizer's 2026-08-31 email: submission **48** scored **0.885837** and
+  ranked **31st of 43** evaluated participants; the best score was
+  **0.019674**.
+- The leaderboard reports for submission 48 a mean time to best of
+  **9,886.05 seconds**, **56,433.1** mean evaluations, and **0.0** failed runs.
+  The leader reports **4,762.53 seconds**, **140,135.2** mean evaluations, and
+  **0.0** failed runs. The organizer's Round 1 plot places ranks 1--23 ahead of
+  the strongest displayed `NAAdamGD` baseline at **0.590 +/- 0.057**.
 - The evaluated artifact was Codabench **48**,
   `submission_candidate_archive20_archive60.zip`.
 - Codabench's last locally recorded UI status remains the stale `Submitting`
@@ -20,9 +25,12 @@ Last reconciled: 2026-08-31
 The exact submitted artifact identity is frozen in
 `submissions/current/manifest.json`.
 
-The Round 1 result, retrospective questions, and next-task evidence contract are
-recorded in
-`research_artifact/evidence/reports/round1_frontier_gap_handoff_2026-08-31.md`.
+The Round 1 evidence contract and completed retrospective are recorded in
+`research_artifact/evidence/reports/round1_frontier_gap_handoff_2026-08-31.md`
+and
+`research_artifact/evidence/reports/round1_frontier_gap_retrospective_2026-08-31.md`.
+The later public-leaderboard metric and identity audit is recorded in
+`research_artifact/evidence/reports/round1_public_leaderboard_forensics_2026-08-31.md`.
 
 ## Selected policy
 
@@ -62,10 +70,43 @@ gradient/update leading into the fork. The zero threshold is posthoc and needs
 frozen testing on fresh topologies. There is no trained controller, and submission
 48 is unchanged.
 
+EXP-068 completed CPU and GPU action-grammar preflights with zero Objective
+evaluations. EXP-069 and EXP-069R failed their frozen schedule/accounting
+contracts after incomplete single-topology work. EXP-069S preserved accepted
+topology-308 rows but the campaign failed with `measured phases do not conserve
+the scored tail clock`. None of EXP-069/069R/069S is performance evidence for an
+action, controller, or submission change.
+
+The Round 1 frontier-gap retrospective concludes that the `0.885837` result was
+compatible with the campaign's coarse four-hour forecast, while rank 31/43 and
+the reported `0.019674` best score falsified the project's frontier calibration.
+Round 2 should stop tuning reset timing and first validate a public
+restart-population family plus matched A40/A100/H100 transfer. EXP-072 provided
+the first positive true-parallel short-horizon screen: on diagnostic topology
+seeds 140 and 144, both eight-chain variants beat the exact control twice and
+exceeded 2.20x control evaluations. The frozen gate selected the simpler
+`parallel8-archive20-archive60` arm with paired mean delta `-0.854054` versus
+`-0.848260` for the stagnation-restart variant. This is two-topology diagnostic
+evidence, not fresh-topology or four-hour confirmation.
+
 ## Operations
 
-- No Learn2Design experiment or cloud resource is active or queued in the frozen
-  campaign state; this crystallization task performed no live infrastructure query.
+- EXP-072 is terminal under source fingerprint
+  `301ae7a9fd15f9b8fdd81655ec08a5467bce7a5794403120cc83b501b19eda70`.
+  Stage A passed and selected `parallel8-archive20-archive60`; Stage B then
+  failed on a local SSH timeout after the topology-319 control had durably
+  completed. Because its paired parallel row was never run, topology 319 is not
+  comparative performance evidence and the Stage B gate is incomplete. Exact
+  pod `uyzpw9t0uoynt7` is absent, and no Stage C or four-hour run was authorized.
+- EXP-070 is also terminal with `TimeoutExpired` before a valid Wave-A pair on
+  exact pod `326pp3hwpcmen2`; that pod is absent. Earlier failed attempts remain
+  preserved under `run_data/exp070_restart_cma/attempts/`.
+- EXP-071 is preregistered but not launched under source
+  `4be263624c3e3d66837dff746852a9cfa81d38b5bdb8900d3f39f38ecc47d0c7`:
+  one 14,400-second topology-317 pair compares exact 20/60 archive reset with
+  20/40/60/80 reset, and spends a counterbalanced 3,600-second topology-318
+  replication only after a long-pair delta at most `-0.10`. It remains unrun and
+  has no inherited authority from EXP-072.
 - EXP-065 is complete and records `ran_extension: false`; EXP-067 is a local,
   zero-evaluation hypothesis freeze.
 - Do not query or touch latenttrace or unrelated infrastructure.
