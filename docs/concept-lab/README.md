@@ -61,6 +61,17 @@ seed creates another attempt on the same outer example. Changing `G` creates a n
 generalization example. This is why results must be paired and interpreted at the
 topology level.
 
+### One rule, many landscapes
+
+The nested objective is `s(pi, G) = min feasible loss found within four hours`,
+then `mean_G s(pi, G)` over ten hidden topologies. EXP-072's parallel-8 arm was
+**parallel multistart**: chain 0 preserved the control initialization, while
+chains 1--7 used independent random starts on the same topology. They did not
+all depart from one identical point. Across topologies, the neighboring terms are
+**per-instance algorithm selection/configuration** and **learning to optimize**.
+The target is strong expected performance, not proof that every global minimum
+was found.
+
 ## 2. Adam coordinates are not physical coordinates
 
 The optimizer works with unbounded coordinates `z`. Before simulation, each

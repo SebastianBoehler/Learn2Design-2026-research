@@ -81,6 +81,7 @@ therefore remain unevaluated.
 | Logic | `logic/constraints.md` | Competition and evidence boundaries |
 | Logic | `logic/related_work.md` | Typed literature dependencies |
 | Logic | `logic/review_synthesis.md` | Independent review, provenance qualification, and next tests |
+| Logic | `logic/next_research_steps.md` | Evidence-gated geometry and parallel-search sequence |
 | Source | `src/index.md` | Executable-source snapshot map |
 | Source | `src/environment.md` | Runtime, hardware, seed, and clock assumptions |
 | Trace | `trace/exploration_tree.yaml` | Questions, decisions, experiments, dead ends, pivots |

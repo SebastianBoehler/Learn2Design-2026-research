@@ -89,6 +89,14 @@ def test_article_explains_configuration_power_checks_and_human_reference() -> No
         "1 × 10⁻² W",
         "LIGO Voyager",
         "not a proof of global optimality",
+        "It did not launch eight copies from one identical point.",
+        "Parallel multistart",
+        "Per-instance selection",
+        "Learning to optimize",
+        "It does not prove that the topology has a deep basin there.",
+        "Sigmoid compression was useful",
+        "thin feasible corridor",
+        "Parallelize complementary search roles",
     ):
         assert required in browser_source
 
@@ -121,7 +129,7 @@ def test_browser_renders_one_continuous_learning_article() -> None:
     assert "renderAllSections" in app
     assert "renderCurrentChapter" not in app
     for section_id in (
-        "orientation", "purpose", "topology", "bounds", "loss", "search",
-        "adam", "reset", "evidence", "reconstruct",
+        "orientation", "purpose", "topology", "meta-search", "bounds", "loss",
+        "search", "adam", "reset", "evidence", "reconstruct",
     ):
         assert f'id: "{section_id}"' in app

@@ -4,6 +4,7 @@ import { renderBounds } from "./chapters/bounds.js";
 import { renderAdam } from "./chapters/adam.js";
 import { renderEvidence } from "./chapters/evidence.js";
 import { renderLoss } from "./chapters/loss.js";
+import { renderMetaSearch } from "./chapters/meta-search.js";
 import { renderPurpose } from "./chapters/purpose.js";
 import { renderReconstruction } from "./chapters/reconstruct.js";
 import { renderReset } from "./chapters/reset.js";
@@ -23,33 +24,37 @@ const SECTIONS = [
   },
   {
     id: "topology", step: "3", label: "Topology and parameters", render: renderTopology,
-    bridge: "Those continuous settings live in physical intervals. The optimizer therefore needs coordinates it can update freely without sending invalid component values to the simulator.",
+    bridge: "One fixed topology defines one inner search landscape. The competition then asks whether the same search rule works across a family of unseen landscapes.",
   },
   {
-    id: "bounds", step: "4", label: "Bounds and coordinates", render: renderBounds,
+    id: "meta-search", step: "4", label: "One rule, many landscapes", render: renderMetaSearch,
+    bridge: "Inside each landscape, every continuous setting still lives in a physical interval. The optimizer therefore needs coordinates it can update freely without sending invalid component values to the simulator.",
+  },
+  {
+    id: "bounds", step: "5", label: "Bounds and coordinates", render: renderBounds,
     bridge: "Box-valid parameters are necessary, but they do not yet describe a valid detector. The simulator must evaluate both sensitivity and coupled physical constraints.",
   },
   {
-    id: "loss", step: "5", label: "Loss and feasibility", render: renderLoss,
+    id: "loss", step: "6", label: "Loss and feasibility", render: renderLoss,
     bridge: "Once scoreability is separated from the transient numerical objective, the optimizer can explore risky regions while preserving a distinct feasible incumbent.",
   },
   {
-    id: "search", step: "6", label: "Current point and archive", render: renderSearchPlane,
+    id: "search", step: "7", label: "Current point and archive", render: renderSearchPlane,
     bridge: "A search state contains more than its current parameters and archive. Adam also carries a history that changes how the next gradient becomes an update.",
   },
   {
-    id: "adam", step: "7", label: "Adam as point plus memory", render: renderAdam,
+    id: "adam", step: "8", label: "Adam as point plus memory", render: renderAdam,
     bridge: "This expanded notion of state makes a reset precise: we can keep or replace the point independently of keeping or clearing the optimizer's memory.",
   },
   {
-    id: "reset", step: "8", label: "The exact reset fork", render: renderReset,
+    id: "reset", step: "9", label: "The exact reset fork", render: renderReset,
     bridge: "The schematic fork establishes what each action means. Paired experiments are then needed to determine what those actions actually caused on tested topologies.",
   },
   {
-    id: "evidence", step: "9", label: "Evidence and transfer", render: renderEvidence,
+    id: "evidence", step: "10", label: "Evidence and transfer", render: renderEvidence,
     bridge: "The evidence supports a specific, bounded claim. The conclusion now assembles the physical model, search state, and empirical limits into one argument.",
   },
-  { id: "reconstruct", step: "10", label: "Conclusion", render: renderReconstruction },
+  { id: "reconstruct", step: "11", label: "Conclusion", render: renderReconstruction },
 ];
 
 function renderOrientation(root) {
