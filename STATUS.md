@@ -115,13 +115,16 @@ terminal evidence report is
   The first EXP-074 source `a78f8fa4...` remains an immutable zero-evaluation
   transport failure.
 - Future GPU campaigns must use the shared detached remote-task control plane in
-  `lab/campaigns/remote_tasks.py`, `remote_worker.py`, and
-  `ssh_remote_tasks.py`. Scientific commands now run under an idempotent
-  remote supervisor; SSH is limited to bounded submit, inspect, and exact-hash
-  result-fetch calls. A reset after launch therefore reconnects to the same
-  task ID without relaunching, while exact resource-identity mismatch fails
-  closed. This does not alter or retroactively repair frozen EXP-070--073
-  source or evidence.
+  `lab/campaigns/resilient_remote_tasks.py`, backed by the frozen v1
+  `remote_tasks.py`, `remote_worker.py`, and `ssh_remote_tasks.py`. Scientific
+  commands run under an idempotent remote supervisor; SSH is limited to bounded
+  submit, inspect, and exact-hash result-fetch calls. A reset after launch
+  therefore reconnects to the same task ID without relaunching, while exact
+  resource-identity mismatch fails closed. A nonzero worker exit with a durable
+  result now fetches and hashes that failure row before cleanup, preserving the
+  underlying exception locally instead of collapsing it to
+  `exit=1 result_exists=True`. This future-only wrapper does not alter or
+  retroactively repair frozen EXP-070--074R source or evidence.
 - EXP-072 is terminal under source fingerprint
   `301ae7a9fd15f9b8fdd81655ec08a5467bce7a5794403120cc83b501b19eda70`.
   Stage A passed and selected `parallel8-archive20-archive60`; Stage B then
