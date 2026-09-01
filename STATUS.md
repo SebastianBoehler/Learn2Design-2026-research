@@ -89,23 +89,31 @@ exceeded 2.20x control evaluations. The frozen gate selected the simpler
 `-0.848260` for the stagnation-restart variant. This is two-topology diagnostic
 evidence, not fresh-topology or four-hour confirmation.
 
+EXP-074R recovered the missing topology-319 parallel-8 row. It was `+0.205732`
+worse than the inherited control but `-1.888610` better than a newly matched
+control while delivering 2.26x the control evaluations. The discrepancy between
+the two identity-matched control outcomes prevents treating either delta as a
+stable effect estimate. The frozen gate advanced to diagnostic population
+scaling. On topology 140, parallel-16 delivered 1.106x the parallel-8 evaluations
+but regressed loss by `+1.069244`, exceeding the frozen `+0.75` harm limit.
+The campaign failed before a parallel-32 or topology-144 row was synchronized,
+so the scaling gate is incomplete and no larger population is selected. The
+terminal evidence report is
+`research_artifact/evidence/reports/exp074r_terminal_result_2026-09-01.md`.
+
 ## Operations
 
-- EXP-074R is the source-repaired, user-approved continuation of EXP-074. The
-  first source `a78f8fa4...` failed before GPU probe or Objective construction
-  because rsync incorrectly inherited SSH's stdin-closing `-n` option; its
-  ledger remains preserved and records zero evaluations. EXP-074R removes that
-  option only for rsync and must adopt the same exact pod and deadline without
-  provisioning or relaunching.
-  Its final source fingerprint is frozen in
-  `lab/experiments/exp074/expected_source.sha256`.
-  It uses one detached, resumable A100-SXM control plane to run the missing
-  topology-319 parallel-8 row first. A matched control is allowed only for an
-  ambiguous inherited comparison; the reused-seed 8/16/32 diagnostic screen
-  runs only after a frozen recovery pass. Its provider window is three hours,
-  maximum exposure is below $5 within the approved $12 cap, and no fresh
-  topology, four-hour run, relaunch, submission, W&B, or latenttrace mutation is
-  authorized.
+- EXP-074R is terminal under source fingerprint
+  `620953ff35f77fb2c973a048b1c7df03c636d5694ecaa2cc450bed44819a47e1`.
+  Its recovery gate advanced, but its population-scaling lane failed with
+  `RemoteWorkerFailed: exit=1 result_exists=True` after durable topology-140
+  parallel-8 and parallel-16 rows. The remote failure row was not synchronized
+  and is not evidence. The scaling gate is incomplete; parallel-16 is already
+  ineligible on worst harm, and parallel-32 remains unevaluated. Exact pod
+  `dr3ybs7656huvp` is absent and cleanup is confirmed. No fresh topology,
+  four-hour run, relaunch, submission, W&B, or latenttrace mutation occurred.
+  The first EXP-074 source `a78f8fa4...` remains an immutable zero-evaluation
+  transport failure.
 - Future GPU campaigns must use the shared detached remote-task control plane in
   `lab/campaigns/remote_tasks.py`, `remote_worker.py`, and
   `ssh_remote_tasks.py`. Scientific commands now run under an idempotent
