@@ -2,8 +2,8 @@
 
 from pathlib import Path
 
-from lab.experiments.exp076.identity import ROOT
-from lab.experiments.exp076.runner import output_path as frozen_output_path
+from .authority import ROOT
+from . import protocol
 
 RUN_ROOT = ROOT / "run_data/exp076r_public_naadam"
 REMOTE_ROOT = Path("/workspace/Learn2Design-2026")
@@ -14,9 +14,18 @@ REMOTE_CACHE_ROOT = Path("/workspace/.jax-cache/exp076r")
 
 def local_output_path(*task: object) -> Path:
     """Map a frozen runner result into the disjoint retry evidence tree."""
-    frozen = frozen_output_path(*task)
-    suffix = frozen.relative_to(ROOT / "run_data/exp076_public_naadam/results")
-    return RUN_ROOT / "results" / suffix
+    topology, optimizer, replicate, arm, population = task
+    protocol.task_id(topology, optimizer, replicate, arm, population)
+    return (RUN_ROOT / "results" / f"topology{topology}" / f"optimizer{optimizer}"
+            / f"replicate{replicate}" / f"arm-{arm}-p{population}.json")
+
+
+def frozen_remote_output_path(*task: object) -> Path:
+    topology, optimizer, replicate, arm, population = task
+    protocol.task_id(topology, optimizer, replicate, arm, population)
+    return (REMOTE_ROOT / "run_data/exp076_public_naadam/results" / f"topology{topology}"
+            / f"optimizer{optimizer}" / f"replicate{replicate}"
+            / f"arm-{arm}-p{population}.json")
 
 
 def remote_path(local: Path) -> Path:

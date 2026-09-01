@@ -3,11 +3,18 @@
 from datetime import UTC, datetime
 from importlib.metadata import version
 
-from lab.experiments.exp076 import audit as frozen_audit
-from lab.experiments.exp076 import protocol, provider
-from lab.experiments.exp076.identity import require_source
-from lab.experiments.exp076.preflight import require_local_evaluator
-from lab.experiments.exp076.resource import (
+from lab.campaigns.runtime_provenance import collect_runtime_provenance, validate_runtime_provenance
+
+from . import audit, protocol, provider
+from .authority import (
+    EXPECTED_EVALUATOR_FINGERPRINT,
+    EXPECTED_EVALUATOR_PACKAGES,
+    EXPECTED_EVALUATOR_SOURCES,
+)
+from .identity import require_frozen_source, require_retry_source
+from .ledger import sha256, write_json
+from .paths import RUN_ROOT
+from .resource import (
     GPU_ID,
     GPU_RATE,
     IMAGE,
@@ -17,15 +24,23 @@ from lab.experiments.exp076.resource import (
     maximum_campaign_cost,
 )
 
-from .identity import require_retry_source
-from .ledger import sha256, write_json
-from .paths import RUN_ROOT
-
 CAMPAIGN = RUN_ROOT / "campaign.json"
 AUDIT = RUN_ROOT / "authority_audit.json"
 STAGE_A_GATE = RUN_ROOT / "stage_a_gate.json"
 STAGE_B_GATE = RUN_ROOT / "stage_b_gate.json"
 PREREGISTRATION = RUN_ROOT.parents[1] / "lab/experiments/exp076r/preregistration.md"
+
+
+def require_local_evaluator() -> dict[str, object]:
+    provenance = collect_runtime_provenance()
+    validate_runtime_provenance(provenance, expected_evaluator=EXPECTED_EVALUATOR_FINGERPRINT)
+    packages = {name: provenance["packages"].get(name) for name in EXPECTED_EVALUATOR_PACKAGES}
+    if packages != EXPECTED_EVALUATOR_PACKAGES:
+        raise RuntimeError("local evaluator package identity differs from preregistration")
+    if provenance["evaluator_sources"] != EXPECTED_EVALUATOR_SOURCES:
+        raise RuntimeError("local evaluator source identity differs from preregistration")
+    return {"objective_evaluations": 0, "evaluator_fingerprint": provenance["evaluator_fingerprint"],
+            "packages": packages, "sources": provenance["evaluator_sources"]}
 
 
 def _task(task: tuple[int, int, int, str, int]) -> dict[str, object]:
@@ -95,13 +110,13 @@ def build_campaign(scientific_source: str, retry_source: str, audit: dict,
 def preflight() -> dict:
     if CAMPAIGN.exists() or AUDIT.exists():
         raise RuntimeError("EXP-076R preflight outputs already exist")
-    scientific_source = require_source()
+    scientific_source = require_frozen_source()
     retry_source = require_retry_source()
     evaluator = require_local_evaluator()
-    audit = frozen_audit.run_audit()
+    authority_audit = audit.run_audit()
     gate = provider.live_gate()
-    write_json(AUDIT, audit)
-    campaign = build_campaign(scientific_source, retry_source, audit, gate, evaluator)
+    write_json(AUDIT, authority_audit)
+    campaign = build_campaign(scientific_source, retry_source, authority_audit, gate, evaluator)
     campaign["preflight_at"] = datetime.now(UTC).isoformat()
     write_json(CAMPAIGN, campaign)
     return campaign

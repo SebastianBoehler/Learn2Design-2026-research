@@ -6,19 +6,17 @@ import argparse
 from datetime import UTC, datetime
 from pathlib import Path
 
-from lab.experiments.exp076 import protocol, provider
-from lab.experiments.exp076.gate import summarize_stage_a, summarize_stage_b
-from lab.experiments.exp076.identity import require_source
-from lab.experiments.exp076.lifecycle import cleanup_bound, record_failure, recover_cleanup
-from lab.experiments.exp076.resource import GPU_RATE, POD_NAME, storage_rate
-from lab.experiments.exp076.safety import (
+from . import protocol, provider
+from .gate import summarize_stage_a, summarize_stage_b
+from .identity import require_frozen_source, require_retry_source
+from .lifecycle import cleanup_bound, record_failure, recover_cleanup
+from .resource import GPU_RATE, POD_NAME, storage_rate
+from .safety import (
     probe_identities,
     require_operation_time,
     require_scientific_time,
     require_stage_b_time,
 )
-
-from .identity import require_retry_source
 from .ledger import (
     add_manifest_entry,
     local_manifested_success,
@@ -96,7 +94,7 @@ def launch(path: Path = CAMPAIGN) -> dict:
     if path != CAMPAIGN:
         raise PermissionError("EXP-076R launch requires the canonical campaign ledger")
     campaign = read_json(path)
-    source = require_source(campaign["campaign_source_fingerprint"])
+    source = require_frozen_source(campaign["campaign_source_fingerprint"])
     retry_source = require_retry_source(campaign["retry_source_fingerprint"])
     if campaign.get("authority_audit_sha256") != sha256(AUDIT):
         raise RuntimeError("authority audit bytes differ from campaign ledger")

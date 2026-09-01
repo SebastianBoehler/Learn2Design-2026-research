@@ -6,11 +6,11 @@ import os
 from pathlib import Path
 
 from lab.campaigns.durable_json import write_json_durable
-from lab.experiments.exp076 import protocol
-from lab.experiments.exp076.identity import ROOT
-from lab.experiments.exp076.validation import validate_row
 
+from . import protocol
+from .authority import ROOT
 from .paths import local_output_path
+from .validation import validate_row
 
 
 class EvidenceConflict(RuntimeError):
