@@ -57,7 +57,7 @@ def test_four_screens_share_one_clock_and_only_selected_chain_continues():
             return super().value_and_grad_aux(params)
 
     objective = ScreenClock()
-    with jax.experimental.enable_x64():
+    with jax.enable_x64(True):
         result = run_four_chains(objective, [[1.], [2.], [3.], [4.]])
     assert objective.eval_count == 30
     assert result['scored_seconds'] == 3600
