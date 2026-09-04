@@ -7,6 +7,7 @@ import pytest
 from lab.campaigns.runtime_provenance import canonical_fingerprint
 from lab.experiments.exp075 import preflight as exp_preflight
 from lab.experiments.exp075 import protocol
+from lab.experiments.exp075 import audit as exp_audit
 from lab.experiments.exp075.audit import audit_control_divergence
 
 
@@ -35,7 +36,12 @@ def test_task_ids_bind_every_scientific_coordinate() -> None:
     assert all(task_id.startswith("exp075-t") for task_id in ids)
 
 
-def test_historical_divergence_audit_passes_only_recorded_identity_gate() -> None:
+def test_historical_divergence_audit_passes_only_recorded_identity_gate(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Isolate the prelaunch evidence horizon from later calibration campaigns.
+    # The two exact historical rows retain their real paths and checksum checks.
+    monkeypatch.setattr(exp_audit, "ROOT", tmp_path)
     result = audit_control_divergence()
 
     assert result["objective_evaluations"] == 0
@@ -83,3 +89,14 @@ def test_preflight_rejects_local_evaluator_drift_before_live_provider_inspection
 
     assert provider_inspected is False
     assert audit_path.exists() is False
+
+
+def test_prelaunch_audit_rejects_prior_use_inside_its_evidence_horizon(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    prior = tmp_path / "run_data/prior/results/row.json"
+    prior.parent.mkdir(parents=True)
+    prior.write_text('{"topology_seed": 320}')
+    monkeypatch.setattr(exp_audit, "ROOT", tmp_path)
+    with pytest.raises(RuntimeError, match="not untouched"):
+        audit_control_divergence()
