@@ -50,6 +50,13 @@ and paired mean delta `-0.915723`. This is not a four-hour hidden-score estimate
 
 ## Latest experiments
 
+- EXP-082 interim update, September 5 at 00:00 CEST: third short pair
+  (topology 325 / optimizer 82101) is independently validated: relay `1.457982`
+  versus control `1.235311`, delta `+0.222671`, no new BFGS feasible best.
+  First three paired deltas average `-0.007491` with two wins and one harm;
+  the campaign remains incomplete and no promotion is supported. Raw pair SHA256
+  `a365d9254a209eaa8283cebd7e0afbd0fbf21aa9142a4d971fa884277784d6b9`.
+
 - EXP-082 interim update, September 4 at 23:18 CEST: two short pairs are
   independently validated. Topology 324 / optimizer 82101: relay `1.397073`
   versus control `1.541300`, delta `-0.144227`; topology 323 delta `-0.100919`.
