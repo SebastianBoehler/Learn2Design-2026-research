@@ -101,6 +101,17 @@ completed with zero Objective evaluations and exit `0:0`; science job `2847257`
 is running on Galvani under source fingerprint
 `66be56aec36fc147cc37e58849a2bab13d21888adc9c654da0fabc8def7dfc1b`.
 
+At 21:23 CEST September 4, the same science job remained RUNNING with no
+restarts after MFA reconnection. The first short pair was fetched, hash-checked,
+and independently recomputed from its feasible traces: control `0.918833`,
+relay `0.817914`, delta `-0.100919`. This is one pair, not a campaign average.
+The live Round 1 leaderboard was rechecked and unchanged; Round 2 has no
+published results. See
+`research_artifact/evidence/reports/exp082_first_pair_and_continuation_2026-09-04.md`
+for evidence, the offline validator, and the bounded design envelope for the
+user-authorized future four-hour reset and meta-policy work. No new campaign
+has launched from that design envelope.
+
 EXP-068 completed CPU and GPU action-grammar preflights with zero Objective
 evaluations. EXP-069 and EXP-069R failed their frozen schedule/accounting
 contracts after incomplete single-topology work. EXP-069S preserved accepted
