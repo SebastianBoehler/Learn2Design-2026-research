@@ -125,8 +125,11 @@ implemented and tested in its window, defer it rather than steal the final check
   The completed dimension check matches all 823 entries; 807 have strict bound
   violations. In the largest group (509 entries), maximum excess is only
   `1.083e-12` of parameter range. Do not reject these as gross incompatibility.
-  Full-group magnitudes are pending in `corpus_contract_magnitudes.json`;
-  any boundary projection must be explicit in the future protocol.
+  The full 37-topology check is complete: every violation is at most
+  `1.116e-12` of its parameter range. Evidence: `corpus_contract_magnitudes.json`.
+  Future protocol: allow only explicit projection within `2e-12` of normalized
+  bounds, reject larger violations, record corrections, and evaluate feasibility
+  under the current evaluator. This is input compatibility, not a loss replay.
 - **Meta lane:** six-minute common prefix plus two twelve-minute action tails
   uses thirty minutes per topology, fourteen hours for twenty-eight groups.
   This differs from the older guide horizon and requires its own protocol.
