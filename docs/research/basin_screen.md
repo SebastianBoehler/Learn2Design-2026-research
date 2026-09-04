@@ -76,3 +76,8 @@ coverage first, then max-min RMS separation on shared mapped coordinates, then
 stored loss and hash as tie-breaks. Fewer than four compatible roots is an
 explicit failure. Selection has three focused tests and a real-artifact smoke
 check; target screening and continuation are still to be implemented.
+
+`lab/basin_optimizer.py` implements the fixed 4 x 8-minute screen plus
+28-minute continuation with full Adam state. Split continuation matches an
+uninterrupted reference in its focused test. A launch adapter, exact seeds,
+source freeze, raw-row persistence and prospective runtime checks remain.
