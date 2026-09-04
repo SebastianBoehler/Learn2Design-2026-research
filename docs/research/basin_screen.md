@@ -60,3 +60,11 @@ failure rows. A benefit over random screening without a benefit over submission
 This short screen is for mechanism selection. Any candidate still needs the
 reserved untouched four-hour confirmation. Do not combine with EXP-082 curvature
 until a separate tested composition fits the deadline and existing budget.
+
+## Local implementation checkpoint
+
+`lab/corpus_bounds.py` and `lab/corpus_transfer.py` implement audited boundary
+correction and exact-role mapping; ten focused tests pass. The full real-donor
+identity-transfer check is running via `run_data/round2/build_donor_artifact.py`.
+Require a completed `donor_artifact.json` and its log before selecting donors;
+this artifact records ancestry and evaluator source hashes, not current feasibility.
