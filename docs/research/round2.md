@@ -107,9 +107,10 @@ implemented and tested in its window, defer it rather than steal the final check
 - **Reset diagnostic:** one pair answers whether the mechanism merits further
   attention, not whether a mean improves. More reset ablations are lower priority
   than the final paired test. This reduces the previous 48-hour reset allocation.
-- **Basin screen:** allocate six one-hour pairs: submission-48 anchor,
-  random-diverse shortlist and retrieved-diverse shortlist comparisons must be
-  arranged explicitly before launch within twelve hours. Start with corpus
+- **Basin screen:** four topology groups with three one-hour arms each:
+  submission 48, random-diverse shortlist and corpus-diverse shortlist.
+  Implementation specification: `docs/research/basin_screen.md`; exact protocol
+  and seeds remain to be frozen before launch within twelve hours. Start with corpus
   coverage/lineage/role compatibility without Objective evaluations. Preserve
   diversity in parameter space; mere topology distance is not basin diversity.
   Offline metadata audit September 4: 29,650 entries / 12,437 topology strings;
