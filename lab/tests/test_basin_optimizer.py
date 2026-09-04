@@ -26,3 +26,42 @@ def test_split_continuation_matches_uninterrupted_optimizer_state():
     np.testing.assert_array_equal(split.params, uninterrupted.params)
     assert split.steps == uninterrupted.steps == 8
     assert split.best_feasible_loss == uninterrupted.best_feasible_loss
+
+
+def test_four_screens_share_one_clock_and_only_selected_chain_continues():
+    import jax
+    from lab.basin_optimizer import run_four_chains
+
+    class ScreenClock(QuadraticClock):
+        max_time = 3600
+        bounds = np.array([[0.], [10.]])
+        eval_count = 0
+        logging = False
+        warmups = 0
+
+        def set_space_mode(self, unbounded):
+            assert unbounded is True
+
+        def warmup_value_and_grad_aux(self):
+            assert not self.logging and self.eval_count == 0
+            self.warmups += 1
+
+        def start_logging(self):
+            assert self.warmups == 1
+            self.logging = True
+
+        def value_and_grad_aux(self, params):
+            assert self.logging
+            self.eval_count += 1
+            self.time_elapsed += 119
+            return super().value_and_grad_aux(params)
+
+    objective = ScreenClock()
+    with jax.experimental.enable_x64():
+        result = run_four_chains(objective, [[1.], [2.], [3.], [4.]])
+    assert objective.eval_count == 30
+    assert result['scored_seconds'] == 3600
+    assert [row['steps'] for row in result['screening']] == [4, 4, 4, 4]
+    selected = result['selection']['selected_chain']
+    assert result['final_chains'][selected]['steps'] == 18
+    assert all(row['steps'] == 4 for i, row in enumerate(result['final_chains']) if i != selected)
