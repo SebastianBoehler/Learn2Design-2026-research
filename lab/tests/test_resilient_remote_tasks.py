@@ -21,7 +21,7 @@ from lab.campaigns.remote_tasks import (
     TransportError,
 )
 from lab.campaigns.mlcloud_resilient_tasks import run_resilient_task as run_mlcloud_resilient_task
-from lab.campaigns.resilient_remote_tasks import run_resilient_task
+from lab.campaigns.resilient_remote_tasks import DurableRemoteWorkerFailed, run_resilient_task
 from lab.campaigns.ssh_remote_tasks import SshRemoteTaskClient
 
 
@@ -323,6 +323,17 @@ def test_worker_exit_ambiguity_accepts_a_valid_durable_success_artifact() -> Non
     assert row["status"] == "success"
     assert client.submit_calls == 1
     assert client.fetch_calls == 1
+
+
+def test_mlcloud_failed_controller_outcome_denies_cleanup_until_evidence_is_bound() -> None:
+    failure = {"status": "failed", "error_type": "RuntimeError", "error": "controller failed"}
+    client = _Client(states=("failed",), fetches=(failure,))
+
+    with pytest.raises(DurableRemoteWorkerFailed) as captured:
+        run_mlcloud_resilient_task(client, _spec(), validate=lambda value: value["status"] == "success")
+
+    assert captured.value.failure_result == failure
+    assert captured.value.cleanup_permitted is False
 
 
 def test_failure_fetch_identity_mismatch_still_fails_closed() -> None:

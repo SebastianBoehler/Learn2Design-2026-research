@@ -171,6 +171,37 @@ def test_smoke_remote_task_runs_the_frozen_controller_and_outcome(tmp_path: Path
     )
 
 
+def test_smoke_remote_task_can_route_an_explicit_recovery_observer(tmp_path: Path) -> None:
+    output = tmp_path / "package"
+    remote_campaign = Path("/work/mlcloud-smoke-001")
+    spec = prepare_smoke_plan(
+        output,
+        task_id="mlcloud-smoke-001",
+        submission_nonce="nonce-001",
+        cluster="galvani",
+        user="test-user",
+        account="test-account",
+        partition="a100-galvani",
+        qos="normal",
+        remote_campaign=remote_campaign,
+        remote_root=remote_campaign / "repo",
+        remote_python="/usr/bin/python3",
+        source_sha256="a" * 64,
+    )
+
+    task = build_remote_task(
+        spec,
+        remote_python="/usr/bin/python3",
+        remote_repo=remote_campaign / "repo",
+        action="recover",
+        observer_task_id="mlcloud-smoke-001-recover-01",
+    )
+
+    assert task.task_id == "mlcloud-smoke-001-recover-01"
+    assert task.command[3] == "recover"
+    assert task.result_path == str(remote_campaign / "outcome.mlcloud-smoke-001-recover-01.json")
+
+
 def test_smoke_outcome_requires_exact_identity_and_terminal_success(tmp_path: Path) -> None:
     batch = b"#!/bin/bash\n"
     campaign = tmp_path / "campaign"

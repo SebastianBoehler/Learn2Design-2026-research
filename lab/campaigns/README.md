@@ -33,11 +33,23 @@ controlled independently.
 
 The reusable ML Cloud path is:
 
-1. freeze `SlurmJobSpec` and exact batch bytes;
+1. freeze `SlurmJobSpec` and exact batch bytes, using the canonical private
+   `$WORK/.learn2design/slurm-controller` nonce registry;
 2. run `SlurmController` through `slurm_cli` inside the detached worker;
 3. observe it with `MlcloudRemoteTaskClient` and `run_resilient_task`;
 4. accept only a validated no-clobber controller outcome;
-5. fetch and hash the campaign evidence before exact-path cleanup.
+5. fetch and validate the experiment's required result files before exact-path
+   cleanup.
+
+If the controller observer exits after submission, rerun the thin launcher with
+`--action recover` and a fresh `--observer-task-id`. It reuses the same frozen
+spec/script and writes a separate outcome; it does not submit another Slurm job.
+
+The controller outcome is an observer acknowledgement, not the complete
+experiment evidence bundle. Failed ML Cloud outcomes keep cleanup denied until
+the concrete experiment adapter has fetched and validated its required result
+files and bound the exact cleanup paths. The core does not require a generic
+tree hash or a uniform evidence bundle across experiments.
 
 `mlcloud_smoke_plan`, `mlcloud_smoke_run`, and `mlcloud_smoke_payload` implement
 the zero-Objective A100 infrastructure gate. They prove scheduler/transport/GPU

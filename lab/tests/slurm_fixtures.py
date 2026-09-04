@@ -5,7 +5,8 @@ from __future__ import annotations
 import hashlib
 from pathlib import Path
 
-from lab.campaigns.slurm_spec import SlurmJob, SlurmJobSpec, SlurmTerminal
+from lab.campaigns.slurm_controller import Scheduler, SlurmController
+from lab.campaigns.slurm_spec import SlurmAccounting, SlurmJob, SlurmJobSpec, SlurmTerminal
 
 
 class FakeScheduler:
@@ -39,11 +40,17 @@ class FakeScheduler:
     def live_cluster(self) -> str:
         return "test-cluster"
 
+    def live_user(self) -> str:
+        return "test-user"
+
     def find_by_nonce(self, user: str, nonce: str) -> tuple[SlurmJob, ...]:
         return ()
 
     def nonce_exists(self, user: str, nonce: str) -> bool:
         return False
+
+    def accounting(self, job_id: str) -> SlurmAccounting | None:
+        return None
 
     def submit_held(self, spec: SlurmJobSpec, batch: bytes) -> str:
         self.submissions += 1
@@ -90,3 +97,8 @@ def slurm_spec(tmp_path: Path, batch: bytes) -> SlurmJobSpec:
         time_limit="00:05:00",
         controller_timeout_seconds=600,
     )
+
+
+def slurm_controller(tmp_path: Path, scheduler: Scheduler) -> SlurmController:
+    """Build a controller with a test-local deployment control root."""
+    return SlurmController(scheduler, control_root=tmp_path / "slurm-control")

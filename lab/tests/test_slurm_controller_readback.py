@@ -5,10 +5,9 @@ from pathlib import Path
 
 import pytest
 
-from lab.campaigns import slurm_controller
-from lab.campaigns.slurm_controller import SlurmController
+from lab.campaigns import slurm_records
 from lab.campaigns.slurm_spec import SlurmJob, SlurmJobSpec
-from lab.tests.slurm_fixtures import FakeScheduler, slurm_spec
+from lab.tests.slurm_fixtures import FakeScheduler, slurm_controller as _controller, slurm_spec
 
 
 def test_identity_ledger_is_read_back_before_release(
@@ -24,10 +23,10 @@ def test_identity_ledger_is_read_back_before_release(
             return {"schema": "corrupt"}
         return json.loads(path.read_text(encoding="utf-8"))
 
-    monkeypatch.setattr(slurm_controller, "_read_json", corrupt_identity)
+    monkeypatch.setattr(slurm_records, "read_json", corrupt_identity)
 
     with pytest.raises(RuntimeError, match="identity readback mismatch"):
-        SlurmController(scheduler).run(spec, batch)
+        _controller(tmp_path, scheduler).run(spec, batch)
 
     assert scheduler.cancelled == ["417"]
     assert scheduler.released == []
@@ -47,7 +46,7 @@ def test_recovered_identity_is_read_back_before_release(
             raise SystemExit("controller process exited after scheduler acceptance")
 
     with pytest.raises(SystemExit):
-        SlurmController(CrashAfterAcceptance(spec.result_path)).run(spec, batch)
+        _controller(tmp_path, CrashAfterAcceptance(spec.result_path)).run(spec, batch)
 
     class RecoveryScheduler(FakeScheduler):
         def find_by_nonce(self, user: str, nonce: str) -> tuple[SlurmJob, ...]:
@@ -60,10 +59,10 @@ def test_recovered_identity_is_read_back_before_release(
             return {"schema": "corrupt"}
         return json.loads(path.read_text(encoding="utf-8"))
 
-    monkeypatch.setattr(slurm_controller, "_read_json", corrupt_identity)
+    monkeypatch.setattr(slurm_records, "read_json", corrupt_identity)
 
     with pytest.raises(RuntimeError, match="identity readback mismatch"):
-        SlurmController(scheduler).recover(spec, batch)
+        _controller(tmp_path, scheduler).recover(spec, batch)
 
     assert scheduler.cancelled == ["417"]
     assert scheduler.released == []

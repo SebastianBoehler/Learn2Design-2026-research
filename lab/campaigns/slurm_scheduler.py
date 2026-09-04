@@ -7,11 +7,12 @@ import re
 import subprocess
 import time
 
-from .slurm_controller import SubmissionAcknowledgementLost
-from .slurm_spec import SlurmJob, SlurmJobSpec, SlurmTerminal
-
+from .slurm_errors import SlurmJobNotFound, SubmissionAcknowledgementLost
+from .slurm_job_validation import state_is_terminal
+from .slurm_spec import SlurmAccounting, SlurmJob, SlurmJobSpec, SlurmTerminal
 
 Command = Callable[[list[str], bytes | None], str]
+_SAFE_IDENTIFIER = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}")
 
 
 def _fixed_count(value: str, field: str) -> int:
@@ -71,10 +72,21 @@ class SubprocessSlurmScheduler:
             raise RuntimeError("scontrol did not report ClusterName")
         return match.group(1)
 
+    def live_user(self) -> str:
+        user = self._command(["id", "-un"], None)
+        if _SAFE_IDENTIFIER.fullmatch(user) is None:
+            raise RuntimeError("id did not report a safe user identity")
+        return user
+
     def inspect(self, job_id: str) -> SlurmJob:
         if not job_id.isdigit():
             raise ValueError("job_id must be numeric")
-        output = self._command(["scontrol", "show", "job", "--oneliner", job_id], None)
+        try:
+            output = self._command(["scontrol", "show", "job", "--oneliner", job_id], None)
+        except RuntimeError as error:
+            if "invalid job id specified" in str(error).lower():
+                raise SlurmJobNotFound(f"Slurm job is no longer visible to scontrol: {job_id}") from error
+            raise
         fields = dict(re.findall(r"(?:^|\s)([A-Za-z][A-Za-z0-9]*)=([^\s]*)", output))
         required = (
             "JobId",
@@ -177,6 +189,46 @@ class SubprocessSlurmScheduler:
                 return True
         return False
 
+    def accounting(self, job_id: str) -> SlurmAccounting | None:
+        """Read one exact base-job accounting row without polling."""
+        if not job_id.isdigit():
+            raise ValueError("job_id must be numeric")
+        output = self._command(
+            [
+                "sacct",
+                "-X",
+                "--noheader",
+                "--parsable2",
+                f"--jobs={job_id}",
+                "--format=JobIDRaw,Cluster,User,Account,Partition,QOS,JobName%128,State,ExitCode,Elapsed",
+            ],
+            None,
+        )
+        matches: list[SlurmAccounting] = []
+        for line in output.splitlines():
+            fields = line.split("|")
+            if len(fields) != 10:
+                raise RuntimeError("sacct emitted an invalid exact accounting row")
+            if fields[0] != job_id:
+                continue
+            matches.append(
+                SlurmAccounting(
+                    job_id=fields[0],
+                    cluster=fields[1],
+                    user=fields[2],
+                    account=fields[3],
+                    partition=fields[4],
+                    qos=fields[5],
+                    job_name=fields[6],
+                    state=fields[7].rstrip("+"),
+                    exit_code=fields[8],
+                    elapsed=fields[9],
+                )
+            )
+        if len(matches) > 1:
+            raise RuntimeError("sacct returned multiple exact base-job rows")
+        return matches[0] if matches else None
+
     def terminal(self, job_id: str) -> SlurmTerminal:
         if not job_id.isdigit():
             raise ValueError("job_id must be numeric")
@@ -198,17 +250,7 @@ class SubprocessSlurmScheduler:
                 if len(fields) != 4 or fields[0] != job_id:
                     continue
                 state = fields[1].rstrip("+")
-                if state not in {
-                    "PENDING",
-                    "RUNNING",
-                    "CONFIGURING",
-                    "COMPLETING",
-                    "SUSPENDED",
-                    "RESIZING",
-                    "REQUEUED",
-                    "SIGNALING",
-                    "STAGE_OUT",
-                }:
+                if state_is_terminal(state):
                     return SlurmTerminal(job_id=job_id, state=state, exit_code=fields[2], elapsed=fields[3])
             self._sleep(self._poll_seconds)
         raise TimeoutError(f"Slurm terminal accounting deadline exceeded: {job_id}")

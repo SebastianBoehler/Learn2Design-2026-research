@@ -107,7 +107,9 @@ Submission must run through a versioned, focused-tested on-cluster Slurm
 controller under `set -euo pipefail` and `umask 077`. A pasted interactive
 `sbatch` command is not an approved campaign control plane. The controller must:
 
-1. acquire an experiment/task-specific no-wait lock;
+1. acquire an experiment/task-specific no-wait lock and atomically reserve the
+   cluster/user/nonce below the deployment-fixed
+   `$WORK/.learn2design/slurm-controller` root;
 2. freeze a unique submission nonce and validate every required cluster, Slurm
    user, account, partition, QOS, experiment/task, source hash, absolute log
    path, and identity-ledger field;
@@ -128,8 +130,15 @@ controller under `set -euo pipefail` and `umask 077`. A pasted interactive
    including `UserId` and `Comment`, while the exact job remains held;
 9. release only that exact cluster/job ID after all durable identity checks pass;
    and
-10. on any failure before release, cancel only the controller-created held job,
-    preserve a durable failure row, and never submit a replacement automatically.
+10. on a failure before release, cancel only when the controller-created job is
+    durably identified and verified held; otherwise quarantine it, preserve a
+    durable failure row, and never submit a replacement automatically.
+
+The shared nonce reservation uses private owner-controlled directories (`0700`)
+and an owner-only immutable row (`0600`). It is a permanent tombstone: `run`
+never treats an existing reservation as permission to submit, even when its
+contents match. `recover` requires the exact reservation, full v2 attempt, and
+same frozen specification. Do not delete or reuse a reservation automatically.
 
 Once an `sbatch` attempt begins, a retry must never call `sbatch` for that nonce.
 If acknowledgement or the controller is lost before ledger creation, reconcile
@@ -138,6 +147,19 @@ held job and finish persistence/verification; quarantine zero or multiple matche
 without release or resubmission and require explicit operator resolution. This
 rule must tolerate scheduler-visibility delay rather than treating an immediate
 zero-match response as proof that submission failed.
+
+After a numeric `sbatch` response or one-match nonce reconciliation, persist and
+read back `submission.json` before `scontrol`. Before any fail-closed pre-release
+cancel, persist and read back `rollback.json`, verify the exact job is still the
+frozen held allocation, cancel only that ID, and preserve exact terminal
+accounting in `rollback-confirmed.json`. A cancellation or accounting error must
+not replace the original controller error.
+
+Recovery checks an exact one-shot `sacct` identity row before `scontrol`. A job
+that has aged out of `scontrol` can be finalized from accounting only when the
+full identity ledger was already durably verified before release. Terminal
+accounting beside only `submission.json` is quarantined; it cannot synthesize a
+verified identity after the fact.
 
 The cluster, Slurm user, and job ID—not its human-readable name—are the lifecycle
 authority. The identity ledger is immutable; duplicate invocation must fail
@@ -158,9 +180,10 @@ The implemented boundary is split by responsibility:
 
 - `durable_artifacts.py` provides future-only no-clobber persistence without
   changing historical experiment fingerprint inputs;
-- `slurm_spec.py`, `slurm_scheduler.py`, and `slurm_controller.py` freeze and
-  enforce scheduler identity, held submission, durable readback, release,
-  terminal accounting, and exact-job rollback;
+- `slurm_spec.py`, `slurm_scheduler.py`, `slurm_controller.py`, and the focused
+  `slurm_*` ledger/validation modules freeze and enforce scheduler identity,
+  deployment-wide nonce reservation, held submission, durable readback,
+  release, terminal accounting, and exact-job rollback;
 - `slurm_cli.py` records an immutable success/failure outcome for a detached
   observer;
 - `mlcloud_remote_tasks.py` binds the existing reconnectable worker to one SSH
@@ -174,8 +197,12 @@ Before a scientific launch, run the focused control-plane tests:
 
 ```bash
 .venv/bin/python -m pytest -q \
+  lab/tests/test_slurm_control_store.py \
+  lab/tests/test_slurm_spec.py \
   lab/tests/test_slurm_controller.py \
   lab/tests/test_slurm_controller_readback.py \
+  lab/tests/test_slurm_controller_hardening.py \
+  lab/tests/test_slurm_cli.py \
   lab/tests/test_slurm_scheduler.py \
   lab/tests/test_mlcloud_remote_tasks.py \
   lab/tests/test_mlcloud_smoke.py \
@@ -187,6 +214,8 @@ Then freeze a new task/nonce and use `mlcloud_smoke_plan` plus
 `mlcloud_smoke_run` as the infrastructure gate. Never reuse a completed or
 failed task directory. Recovery uses `slurm_cli recover` with the same frozen
 specification and script, a new no-clobber outcome path, and no `sbatch` call.
+The thin `mlcloud_smoke_run` entry point exposes this as `--action recover` plus
+a fresh `--observer-task-id`; normal launches remain the default `run` action.
 
 The ML Cloud SSH adapter sets `BatchMode=yes`, a 15-second connection timeout,
 one connection attempt, and 15-second server-alive probes with a three-miss
@@ -214,6 +243,11 @@ No ML Cloud scientific job may launch unless these tests pass and its own
 scientific preregistration, runtime probe, result validation, and cleanup gates
 extend this infrastructure-only contract.
 
+A failed ML Cloud controller outcome denies cleanup by default. A concrete
+experiment adapter decides which result files are actually required, validates
+those files, and binds exact cleanup paths before cleanup can become permissible.
+There is no generic campaign-tree or evidence-bundle hashing requirement.
+
 ## Runtime and terminal provenance
 
 Before the first Objective evaluation, persist an immutable runtime/identity
@@ -234,6 +268,13 @@ During execution, write the evaluation curve and warmup/compilation boundaries
 durably. At terminal state, append a separate terminal record with end time,
 Slurm state/exit code, wall-clock stopping state, output/result hashes, and the
 exact runtime/result manifest. Never rewrite the pre-evaluation probe.
+
+Record a full runtime fingerprint for each allocation, but do not require two
+distinct allocations to have the same full fingerprint. Node names, GPU UUIDs,
+PCI addresses, and start times are descriptive provenance. Scientific campaigns
+should gate only their preregistered compatibility fields, such as evaluator
+identity, accelerator class, dependency versions, and deterministic settings.
+Persist other differences for analysis instead of aborting useful work.
 
 Use atomic durable rows and exact SHA-256 manifests. Transport logs, W&B, and
 derived summaries never replace the raw row. Shared-node occupancy is a possible

@@ -33,6 +33,7 @@ def run_resilient_task(
     except DurableRemoteWorkerFailed as error:
         row = error.failure_result
         if row.get("status") != "success":
+            error.cleanup_permitted = False
             raise
         try:
             valid = validate(row)

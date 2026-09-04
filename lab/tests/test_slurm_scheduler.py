@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from lab.campaigns.slurm_controller import SubmissionAcknowledgementLost
-from lab.campaigns.slurm_scheduler import SubprocessSlurmScheduler
+from lab.campaigns.slurm_scheduler import SlurmJobNotFound, SubprocessSlurmScheduler
 from lab.tests.slurm_fixtures import slurm_spec as _spec
 
 
@@ -78,8 +78,8 @@ def test_inspect_parses_scheduler_owned_identity_and_hold_state() -> None:
         return (
             "JobId=417 JobName=smoke-nonce UserId=test-user(1234) "
             "Account=test-account QOS=normal JobState=PENDING Reason=JobHeldUser "
-            "Partition=test-a100 Comment=smoke-nonce NumNodes=1-1 NumTasks=1 NumCPUs=2 "
-            "ReqTRES=cpu=2,mem=8G,node=1,billing=2,gres/gpu=1 TimeLimit=00:05:00 "
+            "Partition=test-a100 Comment=smoke-nonce NumNodes=1-1 NumTasks=4 NumCPUs=8 "
+            "ReqTRES=cpu=8,mem=8G,node=1,billing=8,gres/gpu=1 TimeLimit=00:05:00 "
             "WorkDir=/work/campaign StdOut=/work/campaign/logs/417.out "
             "StdErr=/work/campaign/logs/417.err"
         )
@@ -96,11 +96,36 @@ def test_inspect_parses_scheduler_owned_identity_and_hold_state() -> None:
     assert job.comment == "smoke-nonce"
     assert job.state == "PENDING"
     assert job.held is True
-    assert (job.nodes, job.tasks, job.cpus, job.gpus, job.memory) == (1, 1, 2, 1, "8G")
+    assert (job.nodes, job.tasks, job.cpus, job.gpus, job.memory) == (1, 4, 8, 1, "8G")
     assert job.time_limit == "00:05:00"
     assert job.work_dir == "/work/campaign"
     assert job.stdout_path == "/work/campaign/logs/417.out"
     assert job.stderr_path == "/work/campaign/logs/417.err"
+
+
+def test_inspect_signals_a_job_that_aged_out_of_scontrol() -> None:
+    def command(argv: list[str], stdin: bytes | None = None) -> str:
+        raise RuntimeError("slurm_load_jobs error: Invalid job id specified")
+
+    with pytest.raises(SlurmJobNotFound, match="417"):
+        SubprocessSlurmScheduler(command=command).inspect("417")
+
+
+def test_live_user_reads_the_effective_cluster_identity() -> None:
+    def command(argv: list[str], stdin: bytes | None = None) -> str:
+        assert argv == ["id", "-un"]
+        return "test-user"
+
+    assert SubprocessSlurmScheduler(command=command).live_user() == "test-user"
+
+
+@pytest.mark.parametrize("output", ["", "two users", "-option"])
+def test_live_user_rejects_an_unsafe_identity(output: str) -> None:
+    def command(argv: list[str], stdin: bytes | None = None) -> str:
+        return output
+
+    with pytest.raises(RuntimeError, match="user identity"):
+        SubprocessSlurmScheduler(command=command).live_user()
 
 
 def test_find_by_nonce_returns_only_exact_user_and_comment() -> None:
@@ -179,6 +204,28 @@ def test_nonce_collision_checks_terminal_accounting_as_well_as_queue() -> None:
     assert scheduler.nonce_exists("test-user", "smoke-nonce") is True
     assert calls[0][0] == "squeue"
     assert calls[1][0] == "sacct"
+
+
+def test_accounting_reads_one_exact_base_job_identity() -> None:
+    def command(argv: list[str], stdin: bytes | None = None) -> str:
+        assert argv[-1] == (
+            "--format=JobIDRaw,Cluster,User,Account,Partition,QOS," "JobName%128,State,ExitCode,Elapsed"
+        )
+        return (
+            "417|test-cluster|test-user|test-account|test-a100|normal|"
+            "smoke-nonce|COMPLETED|0:0|00:00:03\n"
+            "417.batch|test-cluster|test-user|test-account|test-a100|normal|"
+            "batch|COMPLETED|0:0|00:00:03"
+        )
+
+    row = SubprocessSlurmScheduler(command=command).accounting("417")
+
+    assert row is not None
+    assert row.job_id == "417"
+    assert row.cluster == "test-cluster"
+    assert row.user == "test-user"
+    assert row.job_name == "smoke-nonce"
+    assert row.state == "COMPLETED"
 
 
 def test_terminal_polls_exact_base_job_until_accounting_is_final() -> None:

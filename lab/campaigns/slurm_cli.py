@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import os
 from pathlib import Path
 from typing import Protocol
 
@@ -18,6 +20,43 @@ class Controller(Protocol):
     def recover(self, spec: SlurmJobSpec, batch: bytes) -> SlurmTerminal: ...
 
 
+def _read_inputs(spec_path: Path, batch_path: Path) -> tuple[SlurmJobSpec, bytes]:
+    value = json.loads(spec_path.read_text(encoding="utf-8"))
+    if not isinstance(value, dict):
+        raise TypeError("Slurm specification must be a JSON object")
+    return SlurmJobSpec.from_dict(value), batch_path.read_bytes()
+
+
+def _run_controller(
+    spec: SlurmJobSpec,
+    batch: bytes,
+    scheduler: Scheduler | None = None,
+    *,
+    recover: bool = False,
+) -> SlurmTerminal:
+    control_root = Path(os.environ["WORK"]) / ".learn2design" / "slurm-controller"
+    if scheduler is None:
+        scheduler = SubprocessSlurmScheduler(terminal_timeout_seconds=spec.controller_timeout_seconds)
+    controller = SlurmController(scheduler, control_root=control_root)
+    return controller.recover(spec, batch) if recover else controller.run(spec, batch)
+
+
+def _read_terminal_result_hash(spec: SlurmJobSpec, terminal: SlurmTerminal) -> str:
+    result_hash = hashlib.sha256(spec.result_path.read_bytes()).hexdigest()
+    expected = {
+        **spec.identity(terminal.job_id),
+        "schema": "learn2design.slurm-terminal.v1",
+        "state": terminal.state,
+        "exit_code": terminal.exit_code,
+        "elapsed": terminal.elapsed,
+        "result_sha256": result_hash,
+    }
+    value = json.loads((spec.campaign_dir / "terminal.json").read_text(encoding="utf-8"))
+    if value != expected:
+        raise RuntimeError("durable Slurm terminal identity mismatch")
+    return result_hash
+
+
 def run_from_files(
     spec_path: Path,
     batch_path: Path,
@@ -25,15 +64,8 @@ def run_from_files(
     *,
     recover: bool = False,
 ) -> SlurmTerminal:
-    value = json.loads(spec_path.read_text(encoding="utf-8"))
-    if not isinstance(value, dict):
-        raise TypeError("Slurm specification must be a JSON object")
-    spec = SlurmJobSpec.from_dict(value)
-    batch = batch_path.read_bytes()
-    if scheduler is None:
-        scheduler = SubprocessSlurmScheduler(terminal_timeout_seconds=spec.controller_timeout_seconds)
-    controller = SlurmController(scheduler)
-    return controller.recover(spec, batch) if recover else controller.run(spec, batch)
+    spec, batch = _read_inputs(spec_path, batch_path)
+    return _run_controller(spec, batch, scheduler, recover=recover)
 
 
 def run_and_record_outcome(
@@ -47,10 +79,7 @@ def run_and_record_outcome(
     """Persist one terminal controller acknowledgement for detached observers."""
     identity: dict[str, object] = {}
     try:
-        value = json.loads(spec_path.read_text(encoding="utf-8"))
-        if not isinstance(value, dict):
-            raise TypeError("Slurm specification must be a JSON object")
-        spec = SlurmJobSpec.from_dict(value)
+        spec, batch = _read_inputs(spec_path, batch_path)
         identity = {
             "task_id": spec.task_id,
             "experiment": spec.experiment,
@@ -60,8 +89,8 @@ def run_and_record_outcome(
             "source_sha256": spec.source_sha256,
             "script_sha256": spec.script_sha256,
         }
-        terminal = run_from_files(spec_path, batch_path, scheduler, recover=recover)
-        terminal_row = json.loads((spec.campaign_dir / "terminal.json").read_text(encoding="utf-8"))
+        terminal = _run_controller(spec, batch, scheduler, recover=recover)
+        result_hash = _read_terminal_result_hash(spec, terminal)
         row: dict[str, object] = {
             "schema": "learn2design.slurm-controller-outcome.v1",
             **identity,
@@ -70,7 +99,7 @@ def run_and_record_outcome(
             "state": terminal.state,
             "exit_code": terminal.exit_code,
             "elapsed": terminal.elapsed,
-            "result_sha256": terminal_row["result_sha256"],
+            "result_sha256": result_hash,
         }
     except Exception as error:
         row = {

@@ -9,9 +9,8 @@ import re
 
 from .mlcloud_remote_tasks import MlcloudRemoteTaskClient
 from .mlcloud_resilient_tasks import run_resilient_task
-from .remote_tasks import RemoteTaskClient, RemoteTaskSpec
+from .remote_tasks import RemoteTaskClient, RemoteTaskSpec, validate_task_id
 from .slurm_spec import SlurmJobSpec
-
 
 _SHA256 = re.compile(r"[0-9a-f]{64}")
 
@@ -21,25 +20,33 @@ def build_remote_task(
     *,
     remote_python: str,
     remote_repo: Path,
+    action: str = "run",
+    observer_task_id: str | None = None,
 ) -> RemoteTaskSpec:
+    if action not in {"run", "recover"}:
+        raise ValueError("Slurm observer action must be run or recover")
+    if action == "recover" and observer_task_id is None:
+        raise ValueError("Slurm recovery requires a fresh observer_task_id")
+    task_id = validate_task_id(observer_task_id or spec.task_id)
     campaign = spec.campaign_dir
+    outcome = campaign / ("outcome.json" if observer_task_id is None else f"outcome.{task_id}.json")
     return RemoteTaskSpec(
-        task_id=spec.task_id,
+        task_id=task_id,
         command=(
             remote_python,
             "-m",
             "lab.campaigns.slurm_cli",
-            "run",
+            action,
             "--spec",
             str(campaign / "control/spec.json"),
             "--script",
             str(campaign / "control/job.sbatch"),
             "--outcome",
-            str(campaign / "outcome.json"),
+            str(outcome),
         ),
         cwd=str(campaign),
         env={"PYTHONPATH": str(remote_repo)},
-        result_path=str(campaign / "outcome.json"),
+        result_path=str(outcome),
         deadline_seconds=spec.controller_timeout_seconds + 60,
     )
 
@@ -74,8 +81,16 @@ def run_staged_smoke(
     *,
     remote_python: str,
     remote_repo: Path,
+    action: str = "run",
+    observer_task_id: str | None = None,
 ) -> dict:
-    task = build_remote_task(spec, remote_python=remote_python, remote_repo=remote_repo)
+    task = build_remote_task(
+        spec,
+        remote_python=remote_python,
+        remote_repo=remote_repo,
+        action=action,
+        observer_task_id=observer_task_id,
+    )
     return run_resilient_task(
         client,
         task,
@@ -100,6 +115,8 @@ def main() -> None:
     parser.add_argument("--remote-repo", type=Path, required=True)
     parser.add_argument("--task-root", required=True)
     parser.add_argument("--local-outcome", type=Path, required=True)
+    parser.add_argument("--action", choices=("run", "recover"), default="run")
+    parser.add_argument("--observer-task-id")
     args = parser.parse_args()
     spec = _read_spec(args.spec)
     client = MlcloudRemoteTaskClient(
@@ -116,6 +133,8 @@ def main() -> None:
         spec,
         remote_python=args.remote_python,
         remote_repo=args.remote_repo,
+        action=args.action,
+        observer_task_id=args.observer_task_id,
     )
     print(json.dumps(row, sort_keys=True), flush=True)
 
