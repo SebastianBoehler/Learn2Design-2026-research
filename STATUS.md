@@ -20,7 +20,14 @@ Last reconciled: 2026-09-04
   evidence.
 - Submission 42 is the older `submission_candidate_prefix20_reset60.zip` and was
   not replaced or deleted.
-- Round 2 dates and portal state must be reverified before any submission action.
+- Round 2 ends **September 13, 2026 at 13:59 CEST**, verified on the live
+  phase page September 4 at 21:32 CEST. Recheck portal state before submission.
+- Current top-ten research plan: `docs/research/round2.md`; resume with
+  `make context`. The user confirmed **104 additional allocated GPU-hours**
+  and at most **two concurrent GPUs including EXP-082**. The plan reserves
+  40 science hours for untouched four-hour confirmation and 20 for overhead.
+  Candidate freeze: September 9 at 18:00; review-ready artifact: September 12
+  at noon. These are planning windows, not launched jobs or upload approval.
 
 The exact submitted artifact identity is frozen in
 `submissions/current/manifest.json`.

@@ -24,7 +24,9 @@ EXP-066 remained unrun; and EXP-067 froze a zero-evaluation posthoc hypothesis.
 EXP-068--074R record zero-evaluation checks, failed schedule/transport attempts,
 the positive two-topology parallel-8 diagnostic, and an incomplete population
 screen. EXP-075 and EXP-076R rejected the parallel-8 and public-NAAdam families
-under replicated gates. No experiment is currently live.
+under replicated gates. This is the snapshot cutoff, not live operational state.
+For current campaigns and Round 2 priorities, read `../STATUS.md` and
+`../docs/research/round2.md`; EXP-082 is running as of September 4.
 
 EXP-065 observed two rescue wins, two archive wins, and one tie. Mean
 rescue-minus-archive delta was `-0.275701`, with worst rescue regression

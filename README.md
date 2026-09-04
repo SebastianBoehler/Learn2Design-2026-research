@@ -47,15 +47,16 @@ More Infos in the accepted proposal for [Learn2Design-2026](Learn2Design_details
 
 ## Current optimizer evidence
 
-The local research artifact is frozen through EXP-067. Measured EXP-065 evidence
-contains five independent topology samples: two `role-prior-rescue` wins, two
-`archive-reset` wins, and one tie. Rescue-minus-archive mean delta is `-0.275701`,
-while the worst rescue regression is `+2.166648`; this closes the uniform-action
-lane but opens the selector-data lane. No controller was trained. EXP-067 used
-zero Objective evaluations to freeze only a posthoc hypothesis: raw positive
-cosine is ascent-like, `descent_alignment = -raw_cosine`, and the geometry is the
-last evaluated gradient/update leading into the fork. Its zero threshold requires
-frozen testing on fresh topologies. Codabench submission 48 is unchanged.
+Start with [STATUS.md](STATUS.md) for current runs and verified outcomes, and
+[the Round 2 research plan](docs/research/round2.md) for the deadline, budget,
+experiment priorities and continuation workflow. Run `make context` for a compact
+restart briefing. The historical research snapshot and the live catalog have
+separate cutoffs; neither overrides frozen raw results.
+
+Submission 48 remains the evaluated control (`0.885837`, Round 1 rank 31/43).
+EXP-082 is testing a guarded curvature relay; its first short pair is favorable,
+but the campaign is incomplete. No learned controller or replacement submission
+has been validated.
 
 ## Prize money
 
@@ -105,7 +106,7 @@ as the starting point for describing each team's method in this joint analysis.
 - You submit a ZIP archive containing your optimization algorithm, dependency
   requirements, and any supporting files through the [submission portal](https://submit.learn2design2026.com/).
 - You can submit as often as you want; for each monthly evaluation we use the last submission before that month's deadline.
-- Each evaluation runs it on 10 new held-out hidden topologies on a single A100 GPU with an AMD EPYC 7302 CPU.
+- Each evaluation runs it on 10 new held-out hidden topologies; see the current [evaluation hardware contract](docs/submission.md#evaluation-hardware).
 - Time budget per topology: exactly 4 hours of wall-clock time after `objective.start_logging()`.
 - The best loss among setups [satisfying all constraints](docs/dfbench_overview.md#power-constraints-and-aux-diagnostics) will be recorded for each of the 10 runs.
 - If a run has no constraint-satisfying setup, we use the best constraint-satisfying loss from random search on that topology instead.

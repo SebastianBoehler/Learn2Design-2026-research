@@ -12,22 +12,16 @@ import zipfile
 from lab.analysis.graph import validate_catalog
 
 
-def latest_experiment_id(catalog: dict) -> str:
-    numbers = []
-    for node in catalog.get("nodes", []):
-        if node.get("type") != "experiment":
-            continue
-        numbers.extend(int(value) for value in re.findall(r"\d+", str(node.get("id", ""))))
-    if not numbers:
-        raise ValueError("catalog has no experiment identifiers")
-    return f"EXP-{max(numbers):03d}"
-
-
-def cutoff_drift(paths: tuple[Path, ...], expected: str) -> list[str]:
+def snapshot_cutoff_issues(source: dict, raw: dict, policy: str) -> list[str]:
+    """A historical snapshot must agree with itself, not the newest live run."""
+    cutoff = source.get("snapshot_cutoff")
+    if not isinstance(cutoff, str) or re.fullmatch(r"EXP-\d+", cutoff) is None:
+        return ["source snapshot cutoff is missing or invalid"]
     issues = []
-    for path in paths:
-        if not path.is_file() or expected not in path.read_text(encoding="utf-8"):
-            issues.append(f"active document cutoff drift: {path} does not mention {expected}")
+    if raw.get("snapshot_cutoff") != cutoff:
+        issues.append("source and raw snapshot cutoffs differ")
+    if f'SNAPSHOT_CUTOFF = "{cutoff}"' not in policy:
+        issues.append(f"snapshot policy cutoff does not equal {cutoff}")
     return issues
 
 
@@ -85,21 +79,10 @@ def run_checks(repo_root: Path) -> list[str]:
         validate_catalog(catalog, repo_root)
     except ValueError as error:
         issues.append(str(error))
-    expected = latest_experiment_id(catalog)
     policy = (repo_root / "research_artifact/tools/snapshot_policy.py").read_text(encoding="utf-8")
-    if f'SNAPSHOT_CUTOFF = "{expected}"' not in policy:
-        issues.append(f"snapshot policy cutoff does not equal {expected}")
-    active_docs = tuple(
-        repo_root / relative
-        for relative in (
-            "STATUS.md",
-            "research_artifact/PAPER.md",
-            "research_artifact/src/index.md",
-            "technical_report/README.md",
-            "technical_report/main.tex",
-        )
-    )
-    issues.extend(cutoff_drift(active_docs, expected))
+    source = json.loads((repo_root / "research_artifact/src/source_manifest.json").read_text())
+    raw = json.loads((repo_root / "research_artifact/evidence/manifest.json").read_text())
+    issues.extend(snapshot_cutoff_issues(source, raw, policy))
     issues.extend(
         snapshot_membership_issues(
             repo_root / "research_artifact/src/source_snapshot.zip",

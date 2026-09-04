@@ -6,31 +6,23 @@ from pathlib import Path
 import zipfile
 
 from lab.doctor import (
-    cutoff_drift,
-    latest_experiment_id,
+    snapshot_cutoff_issues,
     snapshot_membership_issues,
     submission_manifest_issues,
 )
 
 
-def test_latest_experiment_handles_combined_historical_ids() -> None:
-    catalog = {
-        "nodes": [
-            {"id": "EXP-052-053", "type": "experiment"},
-            {"id": "EXP-054", "type": "experiment"},
-            {"id": "EXP-055", "type": "experiment"},
-            {"id": "SUB-48", "type": "submission"},
-        ]
-    }
-    assert latest_experiment_id(catalog) == "EXP-055"
+def test_historical_snapshot_does_not_require_the_latest_live_experiment() -> None:
+    source = {"snapshot_cutoff": "EXP-076"}
+    assert snapshot_cutoff_issues(source, source, 'SNAPSHOT_CUTOFF = "EXP-076"') == []
 
 
-def test_cutoff_drift_reports_stale_active_document(tmp_path: Path) -> None:
-    active = tmp_path / "README.md"
-    active.write_text("Current evidence cutoff: EXP-048\n")
-    assert cutoff_drift((active,), "EXP-055") == [
-        f"active document cutoff drift: {active} does not mention EXP-055"
-    ]
+def test_snapshot_cutoff_still_rejects_inconsistent_provenance() -> None:
+    assert snapshot_cutoff_issues(
+        {"snapshot_cutoff": "EXP-076"}, {"snapshot_cutoff": "EXP-075"},
+        'SNAPSHOT_CUTOFF = "EXP-074"',
+    ) == ["source and raw snapshot cutoffs differ", "snapshot policy cutoff does not equal EXP-076"]
+    assert snapshot_cutoff_issues({}, {}, "") == ["source snapshot cutoff is missing or invalid"]
 
 
 def test_snapshot_membership_requires_latest_source_and_raw_gate(tmp_path: Path) -> None:

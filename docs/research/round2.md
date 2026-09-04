@@ -1,0 +1,187 @@
+# Round 2: evidence, priorities, and execution
+
+Updated September 4, 2026. This is the current research plan. It supersedes the
+unlaunched budget envelope in `exp082_first_pair_and_continuation_2026-09-04.md`
+and older next-step recommendations, not their measured evidence or frozen runs.
+
+## Target and deadline
+
+The live [phase page](https://submit.learn2design2026.com/competitions/4/#/phases-tab)
+was verified September 4 at 21:32 CEST: **Round 2 ends September 13 at 13:59 CEST**.
+The target is top ten, with near-zero feasible mean as the stretch objective.
+Round 1's tenth-place score was `0.365211`, our score `0.885837`, and the leader
+`0.019674`. Those imply reference gaps of `0.520626` and `0.866163`, respectively.
+Round 2 has different hidden topologies and competitors may improve; neither
+number predicts its cutoff. Zero is a sensitivity reference, not an error floor.
+
+The user confirmed **104 additional allocated GPU-hours**, with at most **two
+GPUs concurrently including EXP-082**. This ceiling includes new probes,
+warmup, setup, science, failures and transfer tests. EXP-082's already-launched
+allocation is separate. Do not treat 104 as a fresh allowance each session.
+The machine-readable allocation plan is `lab/round2.json`; it is not an actual
+usage ledger. Record and reconcile exact jobs before spending against it.
+
+## What the campaign taught us
+
+Read the raw evidence for a numerical claim. The catalog and these conclusions
+route that read; they do not replace it.
+
+| Stage | Finding | Consequence now |
+|---|---|---|
+| Initial search and EXP-018–024 | Restarts, projected/boundary methods and perturbed walkers did not reliably beat the gradient path; throughput work alone did not solve basin quality. | Preserve gradient refinement and score feasibility independently. Infeasible intermediate points need not terminate a trajectory. |
+| EXP-025–040 | Restoration, noise, semantic initialization, pools and curvature produced isolated successes with weak transfer or causal attribution. Short outcomes changed at longer horizons. | A branch earns more compute by answering a new causal question, not by getting another attractive minimum. |
+| EXP-041–051 | Reset timing was nonmonotonic. Archive restoration mattered. EXP-051's ten paired 20-minute topologies favored archive20/60: mean delta `-0.915723`, median `-0.148931`, six wins. | Retain the exact submission as a control. Its improvement was partly large rescues, not uniform superiority. |
+| EXP-052–055 | Shared-state tests exposed dependence on prefix and action; a selector was not established. | Separate parameter reanchor, optimizer reset, timing, and fresh restart. Preserve shared-fork evidence. |
+| EXP-056–062 | Endpoint prediction did not establish downstream performance. EXP-062 won two of five with mean delta `-0.236713` but worst harm `+3.361586`. | Do not deploy the static prior uniformly. Test a diverse shortlist against an equally funded random shortlist if offline compatibility works. |
+| EXP-063–067 | Five topology labels gave two rescue wins, two archive wins, one tie. The cosine separator is posthoc. | Freeze and prospectively test it. Five labels cannot support the guide's learned controller claim. |
+| EXP-068–069S | Action grammar/model code exists, but schedule/accounting failures prevented a valid campaign. | Do not import the complete trajectory model into the deadline path. Establish one reliable action and one decision first. |
+| EXP-070–074R | Transport failures lost comparisons; parallel evaluation increased throughput, but partial pairs cannot establish effects. | Detached execution and durable failure retrieval stay. Reconnect to exact jobs rather than relaunch. |
+| EXP-075–076R | Parallel-8 and public NAAdam both had repeat sign reversals; reset-NAAdam harmed both primary states. | Keep these exact implementations stopped. Diagnose equal-evaluation divergence; do not blame GPU UUIDs or randomness without evidence. |
+| EXP-080 | Two reused rescue-winning topologies reproduced the short-horizon ordering without needing retained Adam state. | Horizon matters; this is a mechanism replay, not fresh-topology validation. |
+| EXP-081–082 | ML Cloud execution/retrieval works. Repeat variation remains large. EXP-082 has one verified favorable short pair and is still running. | Finish its frozen stages, then judge the four-hour rows. Do not promote its first pair. |
+
+Evidence reviewed includes the full retrospective and paired-gate tables,
+frozen raw gates for EXP-051/062/065/075/076R, EXP-080/081 terminal records,
+the current EXP-082 raw pair, and representative current optimizer, feature,
+trajectory-model, analysis, snapshot and Slurm modules. This is a campaign-wide
+review, not a claim that every one of the repository's source lines was audited.
+
+The earlier August 17 retrospective's restrictions on pre-clock public-context
+access were superseded by the current official contract: documented context,
+sampling and Objective warmup are allowed before logging; result-producing
+evaluation is not. Likewise, its leaderboard forecasts predate the actual Round 1
+result. Historical recommendations must carry their date when reused.
+
+## What stronger public entries do differently
+
+The public [rank-4-associated implementation](https://github.com/Imbernoulli/Learn2Design-2026/blob/main/submission/parallel_adam_submission.py)
+uses corpus-transplanted starts, screening and multi-chain selection. The
+[rank-14-associated implementation](https://github.com/YesterdaysLemon/learn2design/blob/main/submission/submission.py)
+uses different learning rates and per-member stagnation restarts. Their public
+source was checked again; it is not a checksum-verified copy of the evaluated ZIP.
+Do not infer the leader's algorithm from evaluation counts.
+
+We tested homogeneous chains and static priors, not the complete first strategy.
+Our EXP-072 restart screen also used different learning rates/timing semantics
+from the published per-member recipe and was not four-hour confirmation.
+This leaves a concrete gap: **quality and diversity of basin proposals, followed
+by enough refinement time and selective budget allocation**. It does not justify
+copying every feature, using private evaluator internals, or assuming a win.
+
+The best near-term portfolio is conditional: a retained exploit trajectory plus
+one independently useful proposer/refiner mechanism. EXP-082 tests refinement;
+the corpus lane tests proposal quality. Combine them only if their contributions
+justify the clock they consume. Two individually positive deltas do not prove
+their combination is additive.
+
+## Deadline allocation
+
+| Window, CEST | Work | New science GPU-hours |
+|---|---|---:|
+| Sep 4–6 | Finish existing EXP-082; local review, protocol and source work | Existing allocation |
+| Sep 5–6 | Conditional first-divergence numerical diagnostic | 2 |
+| Sep 5–7 | One four-hour archive20/60 versus archive20/40/60/80 pair | 8 |
+| Sep 5–8 | Offline corpus compatibility first, then matched basin screen | 12 |
+| Sep 6–8 | Twenty training plus eight held-out action-label topology groups | 14 |
+| Sep 9, 18:00 | Freeze one candidate and its submission requirements | 0 |
+| Sep 9–11 | Five untouched topology pairs, four hours per arm | 40 |
+| Sep 10–11 | One four-hour hardware-transfer pair if official-class access is available | 8 |
+| Sep 12, 12:00 | Review-ready ZIP, exact identity, evidence and recommendation | 0 |
+| All stages | Setup, warmup, failed allocations and contingency reserve | 20 |
+| **Total** | **84 science + 20 overhead; maximum 104 allocated** | **104** |
+
+Dates are target windows, not scheduler reservations. At most one new GPU may run
+while EXP-082 occupies the other slot. Freeze each exact matrix, source, resource
+request and stop rule before launch. Unused hours remain unused or move to the
+confirmation reserve with an explicit local plan revision; no silent overrun.
+Do not spend the confirmation reserve on another screen. If a lane cannot be
+implemented and tested in its window, defer it rather than steal the final check.
+
+- **Repeat diagnostic:** EXP-081 already diverges at evaluations 4 and 7
+  against repeat 0, before its first 60-second reset. Differences exceed `1e-6`
+  at evaluations 14 and 16. Equal-count endpoint variation is already established;
+  do not spend compute reproducing that conclusion. Conditionally instrument the
+  first 32 evaluations with parameter and gradient fingerprints to locate the
+  numerical origin. The cause is not yet established. A repeat is not a new topology.
+  Hash-verified trace excerpts: `docs/research/exp081_first_divergence.json`.
+- **Reset diagnostic:** one pair answers whether the mechanism merits further
+  attention, not whether a mean improves. More reset ablations are lower priority
+  than the final paired test. This reduces the previous 48-hour reset allocation.
+- **Basin screen:** allocate six one-hour pairs: submission-48 anchor,
+  random-diverse shortlist and retrieved-diverse shortlist comparisons must be
+  arranged explicitly before launch within twelve hours. Start with corpus
+  coverage/lineage/role compatibility without Objective evaluations. Preserve
+  diversity in parameter space; mere topology distance is not basin diversity.
+- **Meta lane:** six-minute common prefix plus two twelve-minute action tails
+  uses thirty minutes per topology, fourteen hours for twenty-eight groups.
+  This differs from the older guide horizon and requires its own protocol.
+  First test the unchanged EXP-067 rule. Train a one-feature threshold only if
+  twenty training groups and at least five wins per action exist. Keep the eight
+  test groups sealed until model selection and freeze; nested topology-grouped
+  validation stays inside training. No neural trajectory generator for Round 2.
+
+## Decision rules for this research loop
+
+The inner loop optimizes parameters on a single topology. Meta-learning learns
+an action rule across topologies. The agent's autoresearch loop changes code or
+protocols between completed experiments. These are three different loops; a
+more elaborate agent prompt is not itself a learned optimizer.
+
+For each new experiment, store one hypothesis, the exact changed mechanism,
+control, independent topology groups, optimizer seeds, scored budget, compatible
+runtime fields, expected files and decision rule. Keep full scientific provenance
+for that input set, not a hash of unrelated docs or the entire checkout.
+
+For short screens, use paired mean/median, topology-level signs, worst harm and
+mechanism contribution. A sign reversal prompts uncertainty analysis; it is not
+proof that all variants in the wider family fail. Frozen historical decisions
+stay unchanged. Any new test must identify what it changes and why.
+
+At the September 9 selection point, prefer a candidate with an actual four-hour
+advantage. Short-screen winners alone remain high-risk candidates. Do not combine
+untested mechanisms to manufacture a stronger-looking submission.
+
+The five-pair final confirmation uses one frozen candidate and new topology seeds.
+Predeclare: all rows valid; negative paired mean and median; at least three of
+five topology wins; no harm above `+0.75`; report every pair and leave-one-topology-
+out mean. A leave-one-out sign change makes the result inconclusive rather than
+permission to drop that topology. These are practical selection criteria, not a
+statistical guarantee of top ten. If it fails, retain submission 48 or another
+already validated artifact; do not tune on the same confirmation set.
+
+A100 results are development evidence. Use the hardware reserve for official
+H100-class transfer only after verifying available access and freezing that
+campaign's identity. If unavailable, explicitly report the remaining transfer
+uncertainty. Top-ten or near-zero claims require the official hidden evaluation.
+
+## Lean repository and context discipline
+
+Start a resumed session with `make context`, then `STATUS.md` and this plan.
+Read the exact raw evidence and implementation relevant to the next decision.
+The frozen submission manifest is the control identity; the experiment catalog
+routes completed decisions; snapshot manifests describe their historical cutoff.
+Do not force all of them to pretend they share the newest cutoff.
+
+`make audit` validates tests and frozen artifacts. `make refresh` explicitly
+regenerates graphs, offline reports and the technical PDF. Run focused tests
+while changing a module; use the full audit at coherent checkpoints. A routine
+change does not need a new report, model abstraction or parameter knob.
+
+Keep the existing Slurm controller and detached observer. New experiments should
+reuse their launch/recover/fetch interface. Do not refactor 18,000 lines of frozen
+experiment code for cosmetic uniformity; remove duplication where a new caller
+actually needs a shared implementation. Retain historical failures as evidence.
+
+After each result, update only: raw validation, the experiment decision, current
+status, and the next workstream in `lab/round2.json`. Preserve rejected ideas and
+their falsifier. On a context reset, use those files and the exact job ledger;
+never restart a job because the agent forgot it.
+
+Keep: feasible archive, official clock, exact input/source identity, separate
+seeds, topology-disjoint evaluation, bounded resource ownership and durable
+results. Remove as research blockers: dirty unrelated files, descriptive runtime
+fingerprint differences, historical snapshot lag, rebuilding PDFs on every check,
+stale per-stage approval language when current authorization already covers it.
+Final Codabench upload still needs explicit authorization after the ZIP and
+evidence are ready. The present request authorizes preparation and bounded
+research, not changing the current competition submission.

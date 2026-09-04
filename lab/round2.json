@@ -1,0 +1,51 @@
+{
+  "round": "Public round 2 \u2014 September",
+  "deadline": "2026-09-13T13:59:00+02:00",
+  "deadline_source": "https://submit.learn2design2026.com/competitions/4/#/phases-tab",
+  "deadline_verified_at": "2026-09-04T21:32:00+02:00",
+  "candidate_freeze": "2026-09-09T18:00:00+02:00",
+  "review_ready": "2026-09-12T12:00:00+02:00",
+  "additional_allocated_gpu_hours_ceiling": 104,
+  "max_concurrent_gpus_including_exp082": 2,
+  "overhead_and_contingency_gpu_hours": 20,
+  "plan": "docs/research/round2.md",
+  "submission_mutation_authorized": false,
+  "workstreams": [
+    {
+      "id": "measurement",
+      "science_gpu_hours": 2,
+      "status": "planned",
+      "next": "Existing EXP-081 traces diverge before reset; conditionally instrument first 32 evaluations with parameter and gradient fingerprints to identify origin, not repeat the equal-count finding."
+    },
+    {
+      "id": "reset",
+      "science_gpu_hours": 8,
+      "status": "planned",
+      "next": "One four-hour exact-control versus 20/40/60/80 archive-reset pair; diagnostic only."
+    },
+    {
+      "id": "basin",
+      "science_gpu_hours": 12,
+      "status": "planned",
+      "next": "Audit corpus retrieval coverage offline, then freeze a retrieved-diverse versus random-diverse matched screen with a submission-48 anchor."
+    },
+    {
+      "id": "meta",
+      "science_gpu_hours": 14,
+      "status": "planned",
+      "next": "Audit rescue implementation; collect 20 training and 8 held-out topology pairs, 6-minute prefix plus two 12-minute tails."
+    },
+    {
+      "id": "confirmation",
+      "science_gpu_hours": 40,
+      "status": "reserved",
+      "next": "Freeze one candidate before five untouched topology pairs, four hours per arm; no tuning on these results."
+    },
+    {
+      "id": "hardware_transfer",
+      "science_gpu_hours": 8,
+      "status": "reserved",
+      "next": "One four-hour pair on the official hardware class if available under the same total ceiling; otherwise report the transfer gap."
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 PYTHON ?= .venv/bin/python
 PYTEST = PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 $(PYTHON) -m pytest -q -o addopts=''
 
-.PHONY: audit test graph offline artifact report
+.PHONY: audit test graph offline artifact report refresh context
 
 test:
 	$(PYTEST) lab/tests research_artifact/tests
@@ -19,5 +19,10 @@ artifact:
 report:
 	$(MAKE) -C technical_report main.pdf
 
-audit: graph offline test artifact report
+refresh: graph offline report
+
+context:
+	$(PYTHON) -m lab.research_context
+
+audit: test artifact
 	$(PYTHON) -m compileall -q lab research_artifact/tools technical_report/scripts
