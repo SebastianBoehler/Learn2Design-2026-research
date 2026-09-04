@@ -92,6 +92,15 @@ device class, topology, seeds, base, and fork identities remained hard checks.
 This is measurement calibration and end-to-end execution evidence, not E1 or a
 performance promotion.
 
+EXP-082 is the authorized guarded archive-to-curvature follow-up. Its frozen
+short campaign uses four fresh topologies, two optimizer seeds, one exact
+repeat, a shared 20-minute submission-48 prefix, and paired 40-minute Adam/BFGS
+relay tails. If at least one valid short relay creates a new finite feasible
+incumbent, three fresh paired four-hour transfer runs follow. Probe job `2847254`
+completed with zero Objective evaluations and exit `0:0`; science job `2847257`
+is running on Galvani under source fingerprint
+`66be56aec36fc147cc37e58849a2bab13d21888adc9c654da0fabc8def7dfc1b`.
+
 EXP-068 completed CPU and GPU action-grammar preflights with zero Objective
 evaluations. EXP-069 and EXP-069R failed their frozen schedule/accounting
 contracts after incomplete single-topology work. EXP-069S preserved accepted
@@ -160,6 +169,17 @@ long-run, and submission stages were not authorized. The terminal decision is
 
 ## Operations
 
+- EXP-082 science job `2847257` is running on `galvani-cn214` under exact
+  campaign root
+  `/mnt/lustre/work/gehler/gfh527/learn2design/exp082-e1-20260904-183437-66be56ae`.
+  Probe job `2847254` completed in `00:04:29` on `galvani-cn229`; its fetched
+  result matched remote SHA-256
+  `f434bbecbfa5bdfc7d7566304ef7c4f228e62127ba2fee2fab79ec556900b503`
+  and validated one A100-PCIE-40GB, the frozen evaluator, 11 task identities,
+  and zero Objective evaluations. The science job was submitted once with a
+  two-day Slurm limit. A detached exact-job observer and quiet heartbeat are
+  active; neither may resubmit or cancel automatically. Cleanup remains denied
+  until terminal evidence is fetched and independently validated locally.
 - EXP-081 is terminal under campaign source fingerprint
   `bf01c029a5ca3cc873a99c0c864b678139e87b1353f1b110c8356b554f600da8`
   and git commit `eb0a05383467cdfab3273cda322885018a98d190`. Probe job
