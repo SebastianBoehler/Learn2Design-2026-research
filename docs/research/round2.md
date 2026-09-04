@@ -113,8 +113,10 @@ implemented and tested in its window, defer it rather than steal the final check
   coverage/lineage/role compatibility without Objective evaluations. Preserve
   diversity in parameter space; mere topology distance is not basin diversity.
   Offline metadata audit September 4: 29,650 entries / 12,437 topology strings;
-  823 stored negative-loss entries span 37 topology strings and four distinct
-  direct parent hashes. These are not four proven independent lineages.
+  823 stored negative-loss entries span 37 topology strings. Three recorded
+  parent families contain 746 entries (509/133/104); 77 are other roots.
+  The fourth distinct direct-parent value is blank, not another family.
+  All referenced parents exist, and the recorded ancestry has no cycles.
   Use lineage-aware grouping; revalidate feasibility with the current evaluator.
   Metadata fingerprint and counts: `run_data/round2/corpus_coverage.json`.
 - **Meta lane:** six-minute common prefix plus two twelve-minute action tails
