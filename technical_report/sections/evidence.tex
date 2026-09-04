@@ -44,7 +44,7 @@ effect estimate preliminary.
 
 EXP-051 tested the exact archive20/archive60 source against strict-clock Adam on
 ten fresh topologies.  Candidate mean loss was $1.577190$ versus $2.492913$ for
-Adam, a 36.7\% reduction.  The paired mean delta was $-0.915723$, median delta
+Adam.  The paired mean delta was $-0.915723$, median delta
 $-0.148931$, and the frozen one-sided bootstrap upper 95\% bound was $-0.118168$.
 The candidate won 6/10 and passed its preregistered gate.  The effect was
 asymmetric: on six cases where Adam loss exceeded two, the candidate won five and
@@ -107,16 +107,4 @@ running mean, and 20-minute endpoints; the shaded organizer four-hour AdamGD
 reference is external and unpaired. (d) Shared-prefix causal reset actions for
 EXP-052/053.  Negative deltas favor the intervention.}
 \label{fig:decision}
-\end{figure}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/all_runs_normalized_anytime.pdf}
-\caption{Campaign-wide anytime atlas through EXP-053. Panel A overlays all 260
-curve-bearing runs and reports family means with one-standard-error bands; the
-horizontal coordinate is a fraction of each scored arm, not equal wall-clock
-time. Panel B shows the strongest repeated method--budget screens plus the exact
-EXP-051 candidate--Adam pair, with sample sizes and standard errors. Heterogeneous
-topology sets and clocks make Panel B descriptive rather than a leaderboard.}
-\label{fig:anytime}
 \end{figure}

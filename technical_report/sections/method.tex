@@ -12,9 +12,9 @@ archive $(x^\star,\loss^\star)$ containing the best finite physically feasible
 point seen during the run.  At 20\% and 60\% of the scored clock, it copies
 $x^\star$ when available and reinitializes Adam's first and second moments and
 bias-correction counter.  The archive survives every intervention and remains
-eligible for the final score.  Compilation and instance-independent warmup occur
-before logging; topology access, initialization, optimization, and resets occur
-inside the scored clock.
+eligible for the final score.  Objective-provided warmup occurs before logging. The current contract permits
+documented public-context access and sampling before logging; all result-producing
+evaluations, optimization and resets use the scored clock.
 
 This intervention combines parameter source and optimizer state.  To separate
 them, EXP-052/053 ran a common 600-second Adam prefix, serialized the exact current

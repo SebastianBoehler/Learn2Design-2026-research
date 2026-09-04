@@ -1,76 +1,41 @@
-\section{Interpretation and final-round decision}
+\section{Interpretation and next evaluation}
 
-The campaign rejects a simple ``more resets are better'' story.  The feasible
-archive is safety memory; an optimizer reset changes local dynamics; archive
-reanchoring additionally relocates the parameter trajectory.  When Adam already
-finds a strong trajectory, either action can disturb refinement.  When Adam
-remains on a weak trajectory, the same action can rescue several loss units.  This
-explains why EXP-051 strongly improves the official mean while winning only six
-topologies, and why EXP-052/053 finds a small robust current-point benefit but a
-larger, less uniform archive benefit.
+The campaign rejects a monotonic ``more resets are better'' rule. A feasible
+archive preserves achieved quality; resetting Adam changes subsequent dynamics;
+reanchoring also changes the parameter trajectory. EXP-051's mean improvement
+was larger than its median and benefited from several large rescues. The same
+intervention can disturb a good trajectory. Effects from a plain-Adam shared
+fork cannot simply be added to the performance of a policy that already resets.
 
-Adjacent literature does not prescribe ``always reset in the last 30\%.''
-Adaptive accelerated-gradient restart instead reacts to objective increase or
-harmful momentum geometry \citep{odonoghue2015adaptive}; SGDR raises the learning
-rate while retaining parameters \citep{loshchilov2017sgdr}; and classical basin
-hopping alternates explicit parameter perturbation, local minimization, and an
-acceptance rule \citep{wales1997basinhopping}.  Universal restart schedules assume
-independent randomized trials \citep{luby1993optimal}, unlike our shared clock and
-persistent archive.  These works motivate signals and causal ablations, not a
-transferable reset time.  Our own event trigger lost 0/3, so its plateau rule is
-not revived by analogy.
+Adaptive gradient restart reacts to objective increase or harmful momentum
+\citep{odonoghue2015adaptive}; SGDR changes learning rate while retaining
+parameters \citep{loshchilov2017sgdr}; basin hopping combines perturbation and
+local minimization \citep{wales1997basinhopping}. Independent-trial restart
+schedules \citep{luby1993optimal} make different assumptions from a shared clock
+and persistent archive. These mechanisms motivate tests, not a universal timing
+rule. Our tested event-triggered moment reset won zero of three pairs.
 
-The safest evidence-aligned policy is therefore bounded: preserve the incumbent,
-allow ordinary Adam to establish a trajectory, and permit at most one additional
-late full-state reset.  Current-point reset is the lower-variance default; archive
-reanchoring is the higher-upside rescue.  Executing both sequentially would
-confound the actions and consume refinement time.  A conditional branch is
-scientifically attractive, but four forked topologies are insufficient to fit a
-topology-invariant threshold from absolute loss.  Any selector should use
-trajectory-relative evidence---recent best improvement, current-versus-archive
-loss, feasibility persistence, or harmful update geometry---and must be tested
-prospectively.
+EXP-054's exact-prefix comparison rejected replacing the archive action with a
+current-point reset. Its numerical result is qualified by incomplete historical
+clock and fork provenance. EXP-062 rejected uniform role-prior use despite a
+small favorable mean. EXP-065 supplies only five action labels: its posthoc
+cosine separator must be tested on fresh topology groups before use. A trained
+controller is not established by these results.
 
-Across four causal forks, current-point reset improved mean loss by $0.176$ but
-median loss by only $0.0247$; archive reanchoring improved mean loss by $0.338$
-but median loss by only $0.0122$.  Removing the single large seed-147 rescue leaves
-mean improvements of $0.0179$ and $0.0063$, respectively.  These are preliminary
-action-level effects, not quantities that can be added to the EXP-051 mean.  The
-EXP-051 candidate already contains two archive resets, the fork starts from plain
-Adam, and a four-hour tail changes the cost of interruption.  We therefore do not
-project a four-hour hidden score from the 20-minute mean or from the organizer's
-unpaired $1.1\pm0.3$ AdamGD reference.
+EXP-075 increased throughput but failed harm and repeat-consistency gates.
+The subsequent EXP-076 setup failed before evaluation. Its infrastructure-only
+retry EXP-076R completed: official NAAdam's primary mean delta was $-0.092104$
+but its repeated pair reversed to $+3.247406$; adding archive resets harmed both
+primary states relative to NAAdam. Neither family was promoted. A throughput
+improvement or attractive average is insufficient when the paired effect is
+unstable and harmful on individual topologies.
 
-EXP-054 executed the final five-topology exact-prefix fork.  Current-point reset
-won only one pair, increased mean loss by $0.4078$, and incurred a maximum
-regression of $1.7872$; it failed every numerical promotion condition.  We
-therefore retained archive20/archive60 and uploaded it as Codabench submission 48.
-EXP-054's implementation generated parameters before logging, its summarizer did
-not mechanically validate the clock/full row identity, and its fork arrays were
-not synchronized locally.  We retain the failed-promotion result as qualified
-descriptive evidence rather than a fully strict-clock confirmation.
-
-EXP-059/060 found a topology-disjoint endpoint prior, but EXP-062 rejected its
-static downstream use: three of five topologies regressed and worst harm exceeded
-three loss units.  EXP-065 instead tested action choice at shared optimizer state.
-Its two rescue wins, two archive wins, and one tie close the uniform lane but open
-only a five-topology data lane, not a trained controller.  Raw positive cosine is
-ascent-like, \texttt{descent\_alignment = -raw\_cosine}, and the geometry leads
-into the fork.  EXP-067 froze the apparent zero separator posthoc with zero
-evaluations; fresh topology pairs must test it unchanged.  EXP-066 remained
-unrun, and submission 48 was not modified.
-
-EXP-075 tested a separate Round 2 parallel-search direction.  Its throughput and
-robust primary checks passed, but one pair exceeded the harm bound and the exact
-same-state repeat reversed sign with large within-arm spreads.  The family is
-therefore stopped rather than promoted to a long or larger-population gate.
-EXP-076's source-pinned NAAdam screen then failed during dependency setup before
-any evaluation, so it contributes no optimizer or population-size evidence.
-
-\paragraph{Scope.}
-EXP-051 is a strong public-topology short-clock result: ten pairs, a passing frozen
-gate, and a 36.7\% lower mean than its matched Adam control.  It is not evidence
-that 20 minutes universally equals four hours.  The organizer and public
-leaderboard report submission 48 at $0.885837$, rank 31/43; no hidden
-per-topology values are available.  EXP-075 is a 10-minute public-topology gate
-and does not revise that organizer score.
+\paragraph{Scope and Round 2.}
+Submission 48 scored $0.885837$, rank 31/43, while the Round 1 leader scored
+$0.019674$. Our ten-pair, 20-minute EXP-051 result supports the submitted policy
+relative to its matched control; it does not estimate the four-hour hidden mean.
+No hidden per-topology results are available. The next evaluation must prioritize
+basin proposal quality, reliable local refinement and topology-disjoint action
+selection, then confirm one frozen candidate at four hours. Ongoing experiments
+are excluded from this completed-evidence report until their raw results have
+been validated. The submitted artifact remains unchanged.
