@@ -65,6 +65,7 @@ until a separate tested composition fits the deadline and existing budget.
 
 `lab/corpus_bounds.py` and `lab/corpus_transfer.py` implement audited boundary
 correction and exact-role mapping; ten focused tests pass. The full real-donor
-identity-transfer check is running via `run_data/round2/build_donor_artifact.py`.
-Require a completed `donor_artifact.json` and its log before selecting donors;
+identity-transfer check passed for all 823 donors via `run_data/round2/build_donor_artifact.py`.
+The completed `donor_artifact.json` SHA256 is
+`fb23ff0c9d8de63aa4b8be4e32d2f02072673d4102e4a1956e236509887555e5`;
 this artifact records ancestry and evaluator source hashes, not current feasibility.

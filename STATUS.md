@@ -50,6 +50,13 @@ and paired mean delta `-0.915723`. This is not a four-hour hidden-score estimate
 
 ## Latest experiments
 
+- EXP-082 interim update, September 4 at 23:18 CEST: two short pairs are
+  independently validated. Topology 324 / optimizer 82101: relay `1.397073`
+  versus control `1.541300`, delta `-0.144227`; topology 323 delta `-0.100919`.
+  BFGS contributes a new feasible best in both. Campaign remains running;
+  these two pairs do not authorize promotion. Second pair raw SHA256:
+  `37d080dba0650d9ab027d0f1a24da307777b938f0f2a62473e7555671e2f932b`.
+
 - EXP-083: user authorized spending remaining RunPod credit on experiments.
   Exact pod `mvig8wiq9mdgzq` / `learn2design-exp083-divergence-20260904`,
   one A100 SXM4 80GB at $1.59/hour, was created September 4 at 21:50 CEST.
