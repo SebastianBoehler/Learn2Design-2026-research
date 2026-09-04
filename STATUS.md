@@ -50,6 +50,16 @@ and paired mean delta `-0.915723`. This is not a four-hour hidden-score estimate
 
 ## Latest experiments
 
+- EXP-083: user authorized spending remaining RunPod credit on experiments.
+  Exact pod `mvig8wiq9mdgzq` / `learn2design-exp083-divergence-20260904`,
+  one A100 SXM4 80GB at $1.59/hour, was created September 4 at 21:50 CEST.
+  Provider cutoff September 5 at 00:34:21 CEST. Local ledger `run_data/exp083/`.
+  First-divergence plain/traced diagnostic; no promotion. Maximum 2 science
+  hours plus 0.75 overhead debited from the 104-hour plan, not additional to it.
+  EXP-082 and EXP-083 occupy both GPU slots. Existing volumes remain untouched.
+  Source/protocol: `lab/experiments/exp083/preregistration.md`.
+
+
 EXP-056--062 tested the topology-initialization branch. Typed-donor transfer and
 richer graph/topology-residual endpoint models were rejected. EXP-059/060 found a
 topology-disjoint endpoint signal, but EXP-062 rejected its static downstream use:
