@@ -69,3 +69,9 @@ identity-transfer check passed for all 823 donors via `run_data/round2/build_don
 The completed `donor_artifact.json` SHA256 is
 `fb23ff0c9d8de63aa4b8be4e32d2f02072673d4102e4a1956e236509887555e5`;
 this artifact records ancestry and evaluator source hashes, not current feasibility.
+
+`lab/corpus_selection.py` now chooses four distinct roots deterministically:
+coverage first, then max-min RMS separation on shared mapped coordinates, then
+stored loss and hash as tie-breaks. Fewer than four compatible roots is an
+explicit failure. Selection has three focused tests and a real-artifact smoke
+check; target screening and continuation are still to be implemented.
