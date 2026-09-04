@@ -119,6 +119,9 @@ implemented and tested in its window, defer it rather than steal the final check
   All referenced parents exist, and the recorded ancestry has no cycles.
   Use lineage-aware grouping; revalidate feasibility with the current evaluator.
   Metadata fingerprint and counts: `run_data/round2/corpus_coverage.json`.
+  The zero-evaluation donor-contract check runs locally via
+  `run_data/round2/check_corpus_contract.py`; inspect `corpus_contract.log`
+  and require completed `corpus_contract.json` before choosing donor examples.
 - **Meta lane:** six-minute common prefix plus two twelve-minute action tails
   uses thirty minutes per topology, fourteen hours for twenty-eight groups.
   This differs from the older guide horizon and requires its own protocol.
