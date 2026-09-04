@@ -60,3 +60,12 @@ one GPU, 4 CPUs, 32 GB RAM, a100-galvani partition, normal QoS. No specific job 
 campaign nonce exists yet. Complete docs/operations/mlcloud.md before launch.
 Preserve local raw evidence and terminal accounting before exact-root cleanup.
 Do not use or change EXP-082 source/runtime/root or the closed RunPod.
+
+## Worker persistence
+
+All three arms use the same scalar-trace checkpoint wrapper every 256 evaluations,
+inside the scored clock. It records no additional objective evaluations and does
+not copy gradients. Partial traces remain distinct from successful full-budget
+rows. SIGTERM raises a recorded failure where Python signal handling can run.
+The CPU zero-evaluation preparation smoke is under `run_data/round2/exp084_zero_eval_smoke.*`;
+this does not replace the required Galvani runtime probe.
