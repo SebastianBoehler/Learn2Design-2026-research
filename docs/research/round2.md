@@ -122,6 +122,11 @@ implemented and tested in its window, defer it rather than steal the final check
   The zero-evaluation donor-contract check runs locally via
   `run_data/round2/check_corpus_contract.py`; inspect `corpus_contract.log`
   and require completed `corpus_contract.json` before choosing donor examples.
+  The completed dimension check matches all 823 entries; 807 have strict bound
+  violations. In the largest group (509 entries), maximum excess is only
+  `1.083e-12` of parameter range. Do not reject these as gross incompatibility.
+  Full-group magnitudes are pending in `corpus_contract_magnitudes.json`;
+  any boundary projection must be explicit in the future protocol.
 - **Meta lane:** six-minute common prefix plus two twelve-minute action tails
   uses thirty minutes per topology, fourteen hours for twenty-eight groups.
   This differs from the older guide horizon and requires its own protocol.
