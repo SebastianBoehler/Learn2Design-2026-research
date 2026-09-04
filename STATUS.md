@@ -1,6 +1,6 @@
 # Current Learn2Design status
 
-Last reconciled: 2026-09-01
+Last reconciled: 2026-09-04
 
 ## Competition
 
@@ -70,6 +70,28 @@ gradient/update leading into the fork. The zero threshold is posthoc and needs
 frozen testing on fresh topologies. There is no trained controller, and submission
 48 is unchanged.
 
+EXP-080 replayed the two EXP-065 rescue-winning development topologies at the
+historical 240-second horizon, crossing the exact archive/rescue parameter
+actions with reset/retained fork Adam state. Both reset controls reproduced the
+rescue ordering, and retaining state flipped neither winner. State retention
+changed the rescue-minus-archive regret from `-2.372886` to `-2.179050` on
+topology 174 and from `-0.155200` to `-1.472481` on topology 176. Under the
+preregistered rule, horizon is sufficient to explain the reused-topology
+mismatch and retained state is not required for the rescue ordering. This is a
+two-topology, one-optimizer-seed mechanism result, not a generalization or
+submission result.
+
+EXP-081 completed the first full scientific ML Cloud workflow on Galvani after
+an initial zero-evaluation infrastructure failure. Probe job `2847075` and
+science job `2847087` both completed with exit `0:0`; the science allocation ran
+three valid 300-second submission-48 repeats. Equal-clock best feasible losses
+were `0.944503`, `4.723350`, and `1.283736` (mean `2.317196`, spread
+`3.778847`). Allocation-specific runtime fingerprints were recorded rather than
+used as a cross-allocation equality gate, while scientific source, evaluator,
+device class, topology, seeds, base, and fork identities remained hard checks.
+This is measurement calibration and end-to-end execution evidence, not E1 or a
+performance promotion.
+
 EXP-068 completed CPU and GPU action-grammar preflights with zero Objective
 evaluations. EXP-069 and EXP-069R failed their frozen schedule/accounting
 contracts after incomplete single-topology work. EXP-069S preserved accepted
@@ -138,6 +160,29 @@ long-run, and submission stages were not authorized. The terminal decision is
 
 ## Operations
 
+- EXP-081 is terminal under campaign source fingerprint
+  `bf01c029a5ca3cc873a99c0c864b678139e87b1353f1b110c8356b554f600da8`
+  and git commit `eb0a05383467cdfab3273cda322885018a98d190`. Probe job
+  `2847075` completed in `00:02:33` on `galvani-cn207`; science job `2847087`
+  completed in `00:21:07` on `galvani-cn232`. Three raw repeat rows and their
+  summary were fetched with matching remote/local hashes and independently
+  validated before cleanup. The exact remote campaign root is absent, both jobs
+  are absent from `squeue`, terminal `sacct` rows remain `COMPLETED|0:0`, and
+  immutable nonce tombstones are preserved. This verifies scheduling,
+  execution, result retrieval, validation, and post-retrieval cleanup for the
+  Galvani A100 lane. No E1, submission, Codabench, W&B, or performance action is
+  authorized.
+- EXP-080 is terminal under campaign source fingerprint
+  `a639893fcdbd3863fadb746c13ff4d52b98aa6b92a4392846adc0a654aec7f94`,
+  runtime fingerprint
+  `ec160314b8fec9f0c4d3b6dbc7e33da765445c636825716e8ab2218913c4cf30`,
+  and evaluator fingerprint
+  `96c2d637800937dd82cd91e18e55a60cabdafbd15f90fe66b9d556091dd82e68`.
+  All eight A100 rows passed identity, state-mode, trace-count, and >=240-second
+  checks. Exact pod `r8dbdxvaidb7zg` returns 404, the pod list is empty, and
+  account spend settled to the `$0.03/hour` ambient rate. Observed balance
+  delta was `$1.294807`; ending balance was `$5.419572`, above the `$4` floor.
+  No selector, submission, Codabench, or W&B action occurred.
 - EXP-076R is terminal under the preserved scientific source fingerprint
   `5930d8c63519a44190a04c6dcff25fca13985ceb451681784bce04f7d4c92a23`,
   retry-controller fingerprint

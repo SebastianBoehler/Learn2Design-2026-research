@@ -251,6 +251,35 @@
       ]
     },
     {
+      "id": "EXP-080",
+      "type": "experiment",
+      "title": "Optimizer-state and rescue-action interaction replay",
+      "status": "completed-no-action-ranking-flip",
+      "decision": "horizon_sufficient_state_not_required_on_reused_topologies",
+      "campaign_source_fingerprint": "a639893fcdbd3863fadb746c13ff4d52b98aa6b92a4392846adc0a654aec7f94",
+      "runtime_fingerprint": "ec160314b8fec9f0c4d3b6dbc7e33da765445c636825716e8ab2218913c4cf30",
+      "evaluator_fingerprint": "96c2d637800937dd82cd91e18e55a60cabdafbd15f90fe66b9d556091dd82e68",
+      "evidence": [
+        "research_artifact/evidence/reports/exp080_state_retention_interaction_2026-09-03.md"
+      ]
+    },
+    {
+      "id": "EXP-081",
+      "type": "experiment",
+      "title": "Submission-48 ML Cloud repeat calibration",
+      "status": "completed-measurement-calibration",
+      "decision": "measurement_calibration_only",
+      "campaign_source_fingerprint": "bf01c029a5ca3cc873a99c0c864b678139e87b1353f1b110c8356b554f600da8",
+      "probe_runtime_fingerprint": "d8c01948966f82147006d4412bbe3d7a1a24f99a8b5899e3908ed6742e4e9d24",
+      "science_runtime_fingerprint": "c5df87d8d726653f33b8de8ee93ef9937a20991063ed7bdfd3c6b63e40ecb794",
+      "evaluator_fingerprint": "96c2d637800937dd82cd91e18e55a60cabdafbd15f90fe66b9d556091dd82e68",
+      "probe_job_id": "2847075",
+      "science_job_id": "2847087",
+      "evidence": [
+        "research_artifact/evidence/reports/exp081_mlcloud_repeat_calibration_2026-09-04.md"
+      ]
+    },
+    {
       "id": "SUB-42",
       "type": "submission",
       "title": "Prefix20 current reset60",
@@ -299,6 +328,8 @@
     {"source": "EXP-051", "target": "EXP-076", "relation": "provided_submission_control_for"},
     {"source": "EXP-075", "target": "EXP-076", "relation": "motivated_baseline_decomposition"},
     {"source": "EXP-076", "target": "EXP-076R", "relation": "retried_infrastructure_for"},
+    {"source": "EXP-065", "target": "EXP-080", "relation": "motivated_optimizer_state_interaction_replay"},
+    {"source": "EXP-051", "target": "EXP-081", "relation": "provided_submission_control_for"},
     {"source": "EXP-051", "target": "SUB-48", "relation": "promoted_to"},
     {"source": "EXP-054", "target": "SUB-48", "relation": "retained"},
     {"source": "EXP-055", "target": "SUB-48", "relation": "retained"},
@@ -308,6 +339,7 @@
     {"source": "EXP-075", "target": "SUB-48", "relation": "left_unchanged"},
     {"source": "EXP-076", "target": "SUB-48", "relation": "left_unchanged"},
     {"source": "EXP-076R", "target": "SUB-48", "relation": "left_unchanged"},
+    {"source": "EXP-081", "target": "SUB-48", "relation": "left_unchanged"},
     {"source": "SUB-42", "target": "SUB-48", "relation": "superseded_by"}
   ]
 }
