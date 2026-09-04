@@ -58,6 +58,9 @@ and paired mean delta `-0.915723`. This is not a four-hour hidden-score estimate
   hours plus 0.75 overhead debited from the 104-hour plan, not additional to it.
   EXP-082 and EXP-083 occupy both GPU slots. Existing volumes remain untouched.
   Source/protocol: `lab/experiments/exp083/preregistration.md`.
+  Interim: two traced repeats first differ in gradients at evaluation 1 despite
+  identical input parameters/loss; parameters diverge at 2, loss at 3.
+  See `research_artifact/evidence/reports/exp083_first_gradient_divergence_2026-09-04.md`.
 
 
 EXP-056--062 tested the topology-initialization branch. Typed-donor transfer and
