@@ -1,0 +1,62 @@
+# EXP-084 matched basin screen
+
+Prepared September 5, 2026. Scientific matrix fixed; **not launch-ready** until
+source freeze, worker, offline validation and Slurm operational checks are complete.
+This uses the authorized 12 science hours in the basin lane, not new allowance.
+Only EXP-082 is live; one additional GPU may run. Never exceed two concurrently.
+
+## Matrix and hypotheses
+
+Four topology groups 340/341/342/343; optimizer seeds 84101–84104 and distinct
+proposal seeds 84201–84204, mapped in order. No prior scored rows for these seeds
+were found in local run_data/.weco JSON or experiment protocols at preparation.
+The recorded scan is `run_data/round2/proposed_seed_340_343_prior_rows.txt`.
+Recheck against new work before launch; these are not the final confirmation set.
+Three 3600-second arms per group, rotating order by group: control/random/corpus.
+Exact task IDs and ordering are defined in protocol.py. Twelve hours of science.
+
+- Control: byte-identical submission48 with initial parameters equal to the
+  first paired random proposal; optimizer seed still passed separately.
+- Random: four eight-minute clipped-Adam screens, then 28-minute continuation.
+- Corpus: same screen/continuation, with exact-role donor-transferred starts.
+
+Each group uses the same four proposal draws across arms. Match starting state
+for the control to the first random chain. Corpus changes only mapped coordinates;
+unmatched unbounded coordinates remain bit-identical. All sampling/public-context
+preparation is zero-evaluation; result-producing work is inside logging. No
+private evaluator properties. Exact donor artifact SHA is frozen in protocol.py.
+
+Selection: four distinct recorded roots, exact-role coverage first, then max-min
+RMS parameter separation on shared mapped coordinates, then stored loss/hash.
+The corpus artifact contains corrected bounded values; correction provenance is
+retained. Full audit: all 823 donor identity transfers pass, maximum normalized
+bound violation 1.116e-12, correction limit 2e-12. Current feasibility is unproven.
+
+Screen selection is feasible-first, finite-loss second, stable chain-index tie.
+All nonfinite losses are a recorded failure. Continue the chosen current params
+and full Adam state, without resetting or restoring incompatible archive params.
+All evaluated feasible minima remain eligible for objective scoring.
+
+## Gates and decisions
+
+Runtime: one Galvani A100-PCIE-40GB, float64 JAX 0.9.0.1, dfbench 0.3.3,
+differometor 0.0.5, optax 0.2.8. Freeze exact source and artifact hashes. Persist a
+zero-evaluation probe, base/fork/proposal identities, full feasible/loss/time trace,
+selection and chain summaries, runtime and failures. No reuse of completed rows
+without identity verification; no automatic resubmission or source change mid-run.
+
+For each topology report all pairwise deltas, feasibility, worst harm, proposal
+coverage/root IDs, selected chain and stage contribution. Four groups are the
+independent units. No sign or effect inferred from aggregate chains. No gate
+eliminates an unfavorable topology. A candidate merits consideration only with
+negative paired mean and median versus control, at least 3/4 wins, and worst harm
+at most 0.75. These short-screen criteria do not authorize promotion or upload.
+Report corpus-minus-random separately to isolate the proposal contribution.
+
+Reserve a probe allocation up to 30minutes and science allocation up to 14hours:
+maximum 14.5 allocated GPU-hours, including 2.5 hours setup/overhead from the
+existing reserve. Use exact Galvani cluster/user gfh527/account gehler with
+one GPU, 4 CPUs, 32 GB RAM, a100-galvani partition, normal QoS. No specific job ID or
+campaign nonce exists yet. Complete docs/operations/mlcloud.md before launch.
+Preserve local raw evidence and terminal accounting before exact-root cleanup.
+Do not use or change EXP-082 source/runtime/root or the closed RunPod.

@@ -81,3 +81,7 @@ check; target screening and continuation are still to be implemented.
 28-minute continuation with full Adam state. Split continuation matches an
 uninterrupted reference in its focused test. A launch adapter, exact seeds,
 source freeze, raw-row persistence and prospective runtime checks remain.
+
+The scientific matrix is now specified in `lab/experiments/exp084/`: four
+groups (340–343), three arms, distinct optimizer/proposal seeds. No job has
+launched. Worker, validation, source freeze and operational gates remain.
