@@ -64,17 +64,15 @@ and paired mean delta `-0.915723`. This is not a four-hour hidden-score estimate
   these two pairs do not authorize promotion. Second pair raw SHA256:
   `37d080dba0650d9ab027d0f1a24da307777b938f0f2a62473e7555671e2f932b`.
 
-- EXP-083: user authorized spending remaining RunPod credit on experiments.
-  Exact pod `mvig8wiq9mdgzq` / `learn2design-exp083-divergence-20260904`,
-  one A100 SXM4 80GB at $1.59/hour, was created September 4 at 21:50 CEST.
-  Provider cutoff September 5 at 00:34:21 CEST. Local ledger `run_data/exp083/`.
-  First-divergence plain/traced diagnostic; no promotion. Maximum 2 science
-  hours plus 0.75 overhead debited from the 104-hour plan, not additional to it.
-  EXP-082 and EXP-083 occupy both GPU slots. Existing volumes remain untouched.
-  Source/protocol: `lab/experiments/exp083/preregistration.md`.
-  Interim: two traced repeats first differ in gradients at evaluation 1 despite
-  identical input parameters/loss; parameters diverge at 2, loss at 3.
-  See `research_artifact/evidence/reports/exp083_first_gradient_divergence_2026-09-04.md`.
+- EXP-083 is closed, September 5 at 00:29 CEST: 23/24 valid rows (11 plain,
+  12 traced); wrapper exit124, missing `11-plain.json`. Last worker finished
+  before final fetch. Exact RunPod `mvig8wiq9mdgzq` deleted after all raw/probe
+  JSON and logs were hash-verified locally. No replacement or top-up.
+  All eleven traced comparisons first diverge in gradients at identical inputs.
+  Conservative usage debit: **2.64 GPU-hours**, leaving **101.36** of the
+  104-hour ceiling. `lab/round2_usage.json` is the cumulative usage ledger.
+  Existing volumes still cost $0.03/hour; observed balance $0.524339.
+  Terminal report: `research_artifact/evidence/reports/exp083_terminal_2026-09-05.md`.
 
 
 EXP-056--062 tested the topology-initialization branch. Typed-donor transfer and

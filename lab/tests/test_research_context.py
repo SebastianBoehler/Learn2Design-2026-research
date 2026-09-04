@@ -36,3 +36,16 @@ def test_plan_cannot_grant_submission_authority():
     plan["submission_mutation_authorized"] = True
     with pytest.raises(ValueError, match="authorize"):
         validate_plan(plan)
+
+
+def test_context_rejects_duplicate_usage_debits(tmp_path):
+    from datetime import datetime, timezone
+    from lab.research_context import render_context
+
+    folder = tmp_path / 'lab'
+    folder.mkdir()
+    (folder / 'round2.json').write_text(json.dumps(_plan()))
+    debit = {'resource_id': 'same-pod', 'allocated_gpu_hours_accounted': 2.64}
+    (folder / 'round2_usage.json').write_text(json.dumps({'entries': [debit, debit]}))
+    with pytest.raises(ValueError, match='duplicated'):
+        render_context(tmp_path, datetime.now(timezone.utc))

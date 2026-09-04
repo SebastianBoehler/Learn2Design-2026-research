@@ -36,6 +36,15 @@ def validate_plan(plan: dict) -> float:
 def render_context(root: Path, now: datetime) -> str:
     plan = json.loads((root / "lab/round2.json").read_text())
     total = validate_plan(plan)
+    usage = json.loads((root / "lab/round2_usage.json").read_text())
+    entries = usage["entries"]
+    ids = [row["resource_id"] for row in entries]
+    hours = [row["allocated_gpu_hours_accounted"] for row in entries]
+    if len(ids) != len(set(ids)) or any(not 0 <= value <= 104 for value in hours):
+        raise ValueError("invalid or duplicated resource usage")
+    accounted = sum(hours)
+    if accounted > 104:
+        raise ValueError("recorded usage exceeds the ceiling")
     manifest = json.loads((root / "submissions/current/manifest.json").read_text())
     catalog = json.loads((root / "research_artifact/catalog/experiments.json").read_text())
     deadline = datetime.fromisoformat(plan["deadline"])
@@ -46,7 +55,7 @@ def render_context(root: Path, now: datetime) -> str:
         f"Deadline observed: {plan['deadline_verified_at']}; recheck before submission.",
         f"Freeze: {plan['candidate_freeze']}; review-ready: {plan['review_ready']}.",
         f"Plan ceiling: {total:g}/104 additional allocated GPU-hours; two GPUs total at once.",
-        "This is a budget plan, not measured usage. Reconcile exact allocation ledgers before launch.",
+        f"Recorded allocation debit: {accounted:g} GPUh; at most {104-accounted:g} GPUh remain. Reconcile active ledgers before launch.",
         f"Submitted control: {manifest['codabench_submission_id']}, SHA256 {manifest['source_sha256']}.",
         "Read STATUS.md for current operations; dates below are not live scheduler observations.",
         f"Current plan: {plan['plan']}",
