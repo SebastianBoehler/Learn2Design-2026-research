@@ -7,6 +7,8 @@ import json
 import math
 from pathlib import Path
 
+from .exp083_validation import validate_row
+
 
 def first_difference(left, right, key):
     for a, b in zip(left, right):
@@ -25,6 +27,7 @@ def summarize(root: Path):
         row = json.loads(path.read_text())
         if row.get('experiment') != 'EXP-083' or row.get('status') != 'success':
             continue
+        validate_row(row)
         trace = row['trace']
         if not trace or [r['eval_count'] for r in trace] != list(range(1, len(trace) + 1)):
             raise ValueError(f'invalid trace: {path}')
