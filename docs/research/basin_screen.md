@@ -18,11 +18,12 @@ are four independent groups, not twelve independent observations.
 - Corpus proposals: same four-chain screen/continuation schedule, but starts
   derived from four lineage-diverse corpus donors using exact documented roles.
 
-A screen without any feasible chain cannot select by an invented feasible score.
-Its preregistered continuation must be defined before execution; do not add a
-fallback after seeing results. An explicit least-loss continuation is a possible
-research choice, requiring separate feasibility reporting. This remains an open
-implementation decision, not permission to launch an incomplete protocol.
+Chain selection is fixed in `lab/basin_selection.py`: prefer the smallest
+feasible archive loss; if all four have none, select the smallest finite loss
+and explicitly record that the entire screen was infeasible. Ties use chain
+index. No finite evaluation is an error. Continue the selected chain's current
+parameters and full optimizer state; do not restore archive parameters into a
+state belonging to another point. Its archive remains eligible for final score.
 
 ## Proposal contract to implement and test
 
