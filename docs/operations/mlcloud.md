@@ -153,9 +153,66 @@ explicit authorization for its exact cluster, Slurm user, and job ID.
 boundary for future GPU campaigns. For ML Cloud it must run the versioned Slurm
 controller and recover the same immutable remote task after an observer reset;
 it does not replace the held-submit/persist/verify/release Slurm lifecycle above.
-No ML Cloud scientific job may launch until this controller and focused tests for
-duplicate invocation, acknowledgement loss, ledger-write failure, identity
-mismatch, held-job cancellation, and exact-ID release exist.
+
+The implemented boundary is split by responsibility:
+
+- `durable_artifacts.py` provides future-only no-clobber persistence without
+  changing historical experiment fingerprint inputs;
+- `slurm_spec.py`, `slurm_scheduler.py`, and `slurm_controller.py` freeze and
+  enforce scheduler identity, held submission, durable readback, release,
+  terminal accounting, and exact-job rollback;
+- `slurm_cli.py` records an immutable success/failure outcome for a detached
+  observer;
+- `mlcloud_remote_tasks.py` binds the existing reconnectable worker to one SSH
+  alias, live cluster, and user;
+- `mlcloud_resilient_tasks.py` reconciles a valid durable controller outcome
+  when only the detached wrapper exit is ambiguous;
+- `mlcloud_smoke_plan.py`, `mlcloud_smoke_run.py`, and
+  `mlcloud_smoke_payload.py` provide the zero-Objective infrastructure probe.
+
+Before a scientific launch, run the focused control-plane tests:
+
+```bash
+.venv/bin/python -m pytest -q \
+  lab/tests/test_slurm_controller.py \
+  lab/tests/test_slurm_controller_readback.py \
+  lab/tests/test_slurm_scheduler.py \
+  lab/tests/test_mlcloud_remote_tasks.py \
+  lab/tests/test_mlcloud_smoke.py \
+  lab/tests/test_resilient_remote_tasks.py \
+  lab/tests/test_resilient_remote_tasks_unknown_failure.py
+```
+
+Then freeze a new task/nonce and use `mlcloud_smoke_plan` plus
+`mlcloud_smoke_run` as the infrastructure gate. Never reuse a completed or
+failed task directory. Recovery uses `slurm_cli recover` with the same frozen
+specification and script, a new no-clobber outcome path, and no `sbatch` call.
+
+The ML Cloud SSH adapter sets `BatchMode=yes`, a 15-second connection timeout,
+one connection attempt, and 15-second server-alive probes with a three-miss
+limit. Result transfer additionally has a 60-second rsync I/O timeout. Thus an
+expired or stale multiplexed connection fails as a bounded `TransportError`;
+the observer reconnects to the same immutable remote task and never submits a
+replacement Slurm job. If the one-hour MFA-backed SSH master has expired,
+refresh it interactively with `ssh mlcloud-galvani` or
+`ssh mlcloud-ferranti` before starting the noninteractive controller.
+
+The first live Galvani gate on 2026-09-04 exposed Slurm's fixed-node encoding
+`NumNodes=1-1`; job `2846357` remained held and was cancelled exactly. The
+regression fixture now covers that scheduler form and pre-release parser errors
+roll back the exact returned job ID. Intermediate job `2846358` completed and
+exposed additional review gaps. After those fixes, the final current-source,
+zero-evaluation smoke job `2846428` completed on one A100-PCIE-40GB with exit
+`0:0`. Its source
+(`ff8c072b9fc54e9bb345ed3d01d78debf00bf07e0916b66c124ebfec23dfa6c0`),
+script, result, terminal, and observer hashes plus the failed-gate evidence and
+cleanup row are retained under ignored `run_data/mlcloud_smoke/`. Hash-verified
+local evidence was fetched before the exact remote campaign and empty temporary
+project root were removed; a fresh queue/path probe confirmed cleanup.
+
+No ML Cloud scientific job may launch unless these tests pass and its own
+scientific preregistration, runtime probe, result validation, and cleanup gates
+extend this infrastructure-only contract.
 
 ## Runtime and terminal provenance
 

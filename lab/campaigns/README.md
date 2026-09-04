@@ -30,3 +30,18 @@ For ML Cloud/Galvani/Ferranti execution, follow
 `docs/operations/mlcloud.md`. A detached SSH task is not a Slurm job lifecycle:
 the exact cluster, Slurm user, and numeric job ID must be durably recorded and
 controlled independently.
+
+The reusable ML Cloud path is:
+
+1. freeze `SlurmJobSpec` and exact batch bytes;
+2. run `SlurmController` through `slurm_cli` inside the detached worker;
+3. observe it with `MlcloudRemoteTaskClient` and `run_resilient_task`;
+4. accept only a validated no-clobber controller outcome;
+5. fetch and hash the campaign evidence before exact-path cleanup.
+
+`mlcloud_smoke_plan`, `mlcloud_smoke_run`, and `mlcloud_smoke_payload` implement
+the zero-Objective A100 infrastructure gate. They prove scheduler/transport/GPU
+wiring only and must not be interpreted as optimizer or competition evidence.
+ML Cloud SSH and rsync calls are noninteractive and bounded by explicit
+connection, liveness, and transfer timeouts. Transport loss is reconciled
+against the same detached task; it never authorizes a replacement submission.

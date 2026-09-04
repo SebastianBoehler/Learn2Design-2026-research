@@ -20,6 +20,7 @@ from lab.campaigns.remote_tasks import (
     ResourceStatus,
     TransportError,
 )
+from lab.campaigns.mlcloud_resilient_tasks import run_resilient_task as run_mlcloud_resilient_task
 from lab.campaigns.resilient_remote_tasks import run_resilient_task
 from lab.campaigns.ssh_remote_tasks import SshRemoteTaskClient
 
@@ -309,6 +310,19 @@ def test_failure_artifact_fetch_reconnects_without_relaunching() -> None:
         _run_timed(client, clock)
     assert captured.value.failure_result == failure
     assert client.fetch_calls == 2
+
+
+def test_worker_exit_ambiguity_accepts_a_valid_durable_success_artifact() -> None:
+    client = _Client(
+        states=("failed",),
+        fetches=({"status": "success", "result_sha256": "a" * 64},),
+    )
+
+    row = run_mlcloud_resilient_task(client, _spec(), validate=lambda value: value["status"] == "success")
+
+    assert row["status"] == "success"
+    assert client.submit_calls == 1
+    assert client.fetch_calls == 1
 
 
 def test_failure_fetch_identity_mismatch_still_fails_closed() -> None:
