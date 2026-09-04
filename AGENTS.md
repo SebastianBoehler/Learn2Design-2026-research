@@ -24,7 +24,10 @@ Read these files in order before changing this checkout:
 
 - Never launch, inspect, modify, or stop cloud resources unless the user asks for
   a specific campaign action in the current task.
-- Scope every infrastructure action to preregistered exact pod IDs and names.
+- Scope RunPod actions to preregistered exact pod IDs/names and ML Cloud actions
+  to exact cluster, Slurm user/account, and job IDs.
+- Before any Galvani/Ferranti setup, submission, monitoring, cancellation, or
+  storage cleanup, read and complete `docs/operations/mlcloud.md`.
 - Never modify or replace a Codabench submission without explicit approval.
 - W&B is optional post-score telemetry; it never controls persistence or gates.
 - Keep topology and optimizer seeds separate and persist `base_hash` plus source

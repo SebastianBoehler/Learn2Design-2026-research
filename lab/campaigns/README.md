@@ -25,3 +25,8 @@ protocol explicitly defines that failure as an outcome for an independent arm.
 Otherwise it must stop, preserve completed and failed rows, and clean up only the
 exact preregistered resource. Infrastructure must never convert a failed row into
 scientific evidence or reconstruct a row after resource deletion.
+
+For ML Cloud/Galvani/Ferranti execution, follow
+`docs/operations/mlcloud.md`. A detached SSH task is not a Slurm job lifecycle:
+the exact cluster, Slurm user, and numeric job ID must be durably recorded and
+controlled independently.

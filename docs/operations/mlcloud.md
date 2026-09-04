@@ -1,0 +1,244 @@
+# ML Cloud operating contract
+
+Read this file before any Galvani or Ferranti setup, job submission, monitoring,
+cancellation, or storage cleanup. It governs future campaigns only and never
+authorizes a GPU run by itself.
+
+## Local and scheduler identity
+
+The operator workstation has local SSH aliases `mlcloud-galvani` and
+`mlcloud-ferranti`. Their key, username, MFA material, and recovery codes stay
+outside this repository. Never copy credentials, SSH configuration, or secret
+environment files into the checkout or a job log.
+
+Live state verified on 2026-09-04:
+
+- Galvani Slurm account: `gehler`
+- QOS associations: `normal,vs`
+- `$HOME` mode: `0700`
+- `$WORK` mode: `0755`, below a `0750 root:gehler` group-only parent
+- default umask: `0022`
+- normal A100 partition: `a100-galvani`
+- preemptable A100 partition: `a100-preemptable-galvani`
+
+Treat this list as a dated observation. Re-query the scheduler before every
+campaign; current Slurm output overrides this document.
+
+`docs/submission.md` is the sole authority for official evaluator hardware.
+Galvani, Ferranti, and official-evaluation rows are separate hardware lanes and
+must not be pooled without an explicit transfer gate.
+
+## Resource and isolation model
+
+Slurm assigns consumable GPU, CPU, and memory resources and enforces jobs with
+cgroups. A requested GPU is job-scoped, but the physical node is not exclusive
+by default: other users may occupy other GPUs and CPU/memory allocations on the
+same node. Shared-node load may affect wall-clock throughput, compilation, I/O,
+or thermals even when scientific state and seeds match.
+
+Do not inspect, signal, or clean up another user's processes. Keep work inside
+the Slurm allocation. Slurm cgroups terminate job processes at job end; any
+surviving process is an infrastructure failure to report, not a reason for a
+broad `pkill`, `killall`, or process sweep.
+
+Login nodes are only for lightweight file preparation, compilation checks,
+submission, and monitoring. Run JAX, Python optimization, evaluator calls,
+package builds, and intensive I/O on a scheduled compute node.
+
+## Preflight gate
+
+Before `sbatch`, complete every item:
+
+1. Obtain current user authorization for the exact campaign action. Earlier
+   access approval is not approval for a new experiment.
+2. Read the root authority chain and freeze the experiment source, seeds, arms,
+   wall-clock budget, promotion/stop gates, expected outputs, and cleanup scope.
+3. Run the required zero-evaluation and local validators.
+4. Freeze the target SSH alias, cluster, account, partition, and QOS in the
+   campaign before connecting. On that exact cluster, capture the live identity,
+   partition policy, capacity, fair-share, and job state. The placeholders below
+   must resolve from the frozen campaign rather than defaulting to Galvani:
+
+   ```bash
+   ssh <frozen-ssh-alias>
+   SLURM_CLUSTER=<frozen-cluster>
+   SLURM_ACCOUNT=<frozen-account>
+   SLURM_PARTITION=<frozen-partition>
+   SLURM_QOS=<frozen-qos>
+   LIVE_CLUSTER=$(scontrol show config | awk -F= '/^ClusterName/{gsub(/ /,"",$2); print $2}')
+   test "$LIVE_CLUSTER" = "$SLURM_CLUSTER"
+   sacctmgr show associations user="$USER" format=Cluster,Account,User,Partition,QOS
+   scontrol show partition "$SLURM_PARTITION"
+   sinfo -S+P -o "%18P %8a %20F"
+   sshare -A "$SLURM_ACCOUNT" -u "$USER" -l
+   squeue -u "$USER"
+   ```
+
+5. Resolve every existing relevant job by exact job ID. Other tasks may belong
+   to another thread; never cancel or adopt them by name, list position, or user.
+6. Select the smallest adequate CPU, memory, GPU, node, and wall-time request.
+   Use a normal partition unless the frozen protocol explicitly tolerates
+   preemption and restart from a durable checkpoint.
+7. Put a versioned batch script with the experiment source. Logs and result rows
+   must use an experiment/job-specific path below `$WORK`, never `$HOME`.
+8. Create private campaign directories with mode `0700` and run with `umask 077`.
+   The observed default `$WORK` permissions and `0022` umask allow other members
+   of the sponsoring group to read ordinary files.
+
+Stop before submission if any identity, source, evaluator, dependency, hardware,
+storage, or resource gate differs from the preregistration.
+
+## Submission contract
+
+Use `sbatch` for durable work and `srun --pty bash` only for bounded debugging.
+Keep scheduler arguments in the versioned script rather than an unrecorded shell
+command. A normal one-GPU script must state at least:
+
+- exact job name and Slurm account;
+- partition and QOS;
+- one node and one task;
+- exact GPU count, CPUs, memory, and wall time;
+- absolute output and error paths below `$WORK` containing `%j`; `$WORK` and
+  other shell variables are not expanded inside `#SBATCH` directives;
+- strict shell mode and private umask;
+- the single versioned experiment entry point.
+
+Submission must run through a versioned, focused-tested on-cluster Slurm
+controller under `set -euo pipefail` and `umask 077`. A pasted interactive
+`sbatch` command is not an approved campaign control plane. The controller must:
+
+1. acquire an experiment/task-specific no-wait lock;
+2. freeze a unique submission nonce and validate every required cluster, Slurm
+   user, account, partition, QOS, experiment/task, source hash, absolute log
+   path, and identity-ledger field;
+3. fail before submission if the final ledger, temporary ledger, or completed
+   task identity already exists, or if `squeue`/`sacct` already contains the
+   nonce;
+4. read the exact batch-script bytes once, hash those bytes, and submit those
+   same buffered bytes to `sbatch` on standard input so validation and submission
+   cannot observe different script versions;
+5. call `sbatch --hold --parsable` with explicit `--account`, `--partition`,
+   `--qos`, and `--comment=<submission-nonce>` arguments;
+6. parse `jobid[;cluster]`, require a numeric job ID, and require the submitted
+   cluster to match the live frozen cluster;
+7. atomically create a no-clobber ledger containing the job ID, cluster, Slurm
+   user, account, partition, QOS, submission nonce, experiment/task ID, source
+   hash, and exact submitted batch-bytes hash;
+8. read the ledger back and verify `scontrol show job` matches every frozen field,
+   including `UserId` and `Comment`, while the exact job remains held;
+9. release only that exact cluster/job ID after all durable identity checks pass;
+   and
+10. on any failure before release, cancel only the controller-created held job,
+    preserve a durable failure row, and never submit a replacement automatically.
+
+Once an `sbatch` attempt begins, a retry must never call `sbatch` for that nonce.
+If acknowledgement or the controller is lost before ledger creation, reconcile
+the frozen nonce against the exact cluster and Slurm user. Recover one matching
+held job and finish persistence/verification; quarantine zero or multiple matches
+without release or resubmission and require explicit operator resolution. This
+rule must tolerate scheduler-visibility delay rather than treating an immediate
+zero-match response as proof that submission failed.
+
+The cluster, Slurm user, and job ID—not its human-readable name—are the lifecycle
+authority. The identity ledger is immutable; duplicate invocation must fail
+rather than overwrite it. Do not daemonize work outside `srun` or create an
+untracked second scheduler job.
+
+Authorization to launch through this controller includes fail-closed rollback of
+the exact unreleased held job created by that attempt. It does not authorize
+cancelling a released, pending, or running job; that still requires current
+explicit authorization for its exact cluster, Slurm user, and job ID.
+
+`lab/campaigns/resilient_remote_tasks.py` remains the transport-resilient task
+boundary for future GPU campaigns. For ML Cloud it must run the versioned Slurm
+controller and recover the same immutable remote task after an observer reset;
+it does not replace the held-submit/persist/verify/release Slurm lifecycle above.
+No ML Cloud scientific job may launch until this controller and focused tests for
+duplicate invocation, acknowledgement loss, ledger-write failure, identity
+mismatch, held-job cancellation, and exact-ID release exist.
+
+## Runtime and terminal provenance
+
+Before the first Objective evaluation, persist an immutable runtime/identity
+probe alongside the raw results. At minimum record:
+
+- experiment/task ID, Slurm job ID, cluster, account, partition, QOS, node, and
+  start time;
+- requested and allocated GPU/CPU/memory resources;
+- GPU name, UUID, driver, CUDA, and `CUDA_VISIBLE_DEVICES`;
+- OS, kernel, CPU, Python, JAX/JAXLIB/XLA, and installed-package fingerprints;
+- evaluator/scaffold identity and hashes;
+- scientific source, base, fork, and input fingerprints;
+- topology and optimizer seeds as separate fields;
+- deterministic/nondeterministic runtime settings and initial compilation/cache
+  state.
+
+During execution, write the evaluation curve and warmup/compilation boundaries
+durably. At terminal state, append a separate terminal record with end time,
+Slurm state/exit code, wall-clock stopping state, output/result hashes, and the
+exact runtime/result manifest. Never rewrite the pre-evaluation probe.
+
+Use atomic durable rows and exact SHA-256 manifests. Transport logs, W&B, and
+derived summaries never replace the raw row. Shared-node occupancy is a possible
+runtime confounder; do not claim bitwise or wall-clock equivalence across nodes,
+GPU models, driver stacks, or unrecorded co-tenancy.
+
+## Monitoring
+
+Monitor one recorded job ID at a time:
+
+```bash
+squeue -j "$JOB_ID"
+scontrol show job "$JOB_ID"
+sacct -j "$JOB_ID" --format=JobID,JobName,Partition,State,ExitCode,Elapsed,NodeList
+```
+
+A disconnected SSH session does not end an `sbatch` job. Reconnect to the
+recorded cluster and inspect the same ID only after its recorded `UserId` matches
+the live Slurm user. Do not resubmit merely because observation failed. A nonzero
+exit, timeout, preemption, node failure, or missing row is an outcome to preserve;
+it does not authorize an automatic replacement run.
+
+Use `scancel "$JOB_ID"` only when the current task explicitly authorizes stopping
+that exact released job and cluster/user ownership was reverified. The sole
+exception is the controller's authorized rollback of its exact unreleased held
+job. `scancel -u`, name-wide cancellation, and broad process signals are outside
+the cleanup contract.
+
+## Terminal cleanup gate
+
+Cleanup is complete only when every item is evidenced:
+
+1. Fetch or retain every durable success/failure row and exact-hash it before
+   deleting temporary data.
+2. Capture final `sacct` state, exit code, elapsed time, node, allocation, stdout,
+   stderr, and runtime/result manifests for every exact cluster/user/job ID.
+3. Confirm each job is terminal. If an authorized cancellation is required,
+   cancel only that exact ID and wait for its terminal accounting row.
+4. Confirm no preregistered campaign job remains in `squeue`. A user-wide listing
+   may verify state but never authorizes changes to other jobs.
+5. Let Slurm cgroups terminate descendants. Exit interactive allocations and
+   verify their exact job IDs are terminal.
+6. Remove only preregistered job-specific `$SCRATCH` paths and exact disposable
+   staging, cache, unpacked-environment, container-image, or duplicate-data paths
+   below `$WORK`. Validate the concrete path and job ID before deletion. Preserve
+   frozen raw rows, logs, manifests, environment definitions and hashes needed
+   for reproduction, and all historical bytes.
+7. Measure remaining campaign storage. ML Cloud performs no backups; copy
+   important results off-cluster before deleting their only remote copy.
+8. Record a cleanup row containing exact job IDs, terminal states, retained
+   artifacts and hashes, removed paths, remaining storage, and timestamp.
+
+On Lustre, prefer `lfs find` and `lfs df`; avoid recursive `find`, `ls -R`, `du`,
+or directories with thousands of tiny files. `$SCRATCH` is temporary and may be
+purged. `$WORK` is durable working storage, not a backup.
+
+## Official references
+
+- Account access: <https://portal.mlcloud.uni-tuebingen.de/user-guide/accounts/account_access/>
+- Galvani jobs: <https://portal.mlcloud.uni-tuebingen.de/user-guide/galvani/galvani_slurm/>
+- Ferranti jobs: <https://portal.mlcloud.uni-tuebingen.de/user-guide/ferranti/ferranti_slurm/>
+- Accounting: <https://portal.mlcloud.uni-tuebingen.de/user-guide/accounts/accounting/>
+- Storage: <https://portal.mlcloud.uni-tuebingen.de/user-guide/galvani/galvani_storage/>
+- Community rules: <https://portal.mlcloud.uni-tuebingen.de/user-guide/good_conduct/>
+- Reproducibility: <https://portal.mlcloud.uni-tuebingen.de/user-guide/research_data_management/reproducibility/>
