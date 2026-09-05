@@ -55,3 +55,11 @@ not a universal n8 limitation. Both n4 and n8 now complete without the original
 memory failure. All parallel losses remain worse than n1 on this topology at
 eight minutes. The second topology is running in reverse arm order, starting
 with n8. Await it before freezing the future runtime comparison.
+
+At12:50, topology351/n8 passed the same independent validation and remote/local
+hash check:2968 evaluations,371 per chain,6.18236 evaluations/s, best feasible
+loss4.0706258938, warmup121.5150 seconds, worker634.1611 seconds. Evidence:
+`fifth-row-validation.json`; raw SHA256
+`0a5c2fa19c2b9994841ec9061d9e3f5c16b5f21fbb97dffe8b4760c00bd6bd07`.
+Five of eight cells are valid; topology351/n4 is running. The two n8 throughputs
+are similar, but topology351 still lacks its scalar and n4 comparisons.

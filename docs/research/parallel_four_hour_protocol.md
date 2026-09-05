@@ -81,3 +81,14 @@ boundaries, future/infeasible loss exclusion, missing feasible points, incomplet
 workers and invalid clocks/counts. It is a numerical readout helper; the future
 campaign validator must separately bind source/runtime/base identity and final
 incumbents before accepting a row. No active campaign imports this helper.
+
+Exact-control interface reviewed September5: its source hash still matches the
+submitted hash above. `MyAlgorithm.optimize` accepts `init_params` and
+`random_seed`, calls its own `prepare`, warms the scalar evaluator and starts
+logging itself. The future worker must pass population member0 explicitly and
+must not start logging before invoking this method. Capture accepted evaluations
+through the Objective boundary without changing the submitted optimizer bytes;
+verify that instrumentation preserves evaluation results and admission counts.
+The local environment does not currently expose dfbench source, so checking the
+installed `OptimizationAlgorithm.prepare` behavior remains a runtime preflight
+requirement before freezing this adapter.
