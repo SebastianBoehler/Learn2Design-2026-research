@@ -55,6 +55,13 @@ and paired mean delta `-0.915723`. This is not a four-hour hidden-score estimate
 
 ## Latest experiments
 
+- EXP085R first two rows independently validated September5 at12:19CEST.
+  Topology350 n1/n2:1320/2102 total evaluations,1320/1051 per chain,
+  losses0.923848/3.895571. Parent GPU isolation and raw remote/local hashes pass.
+  Two of eight cells complete; n4 underway at12:24. No configuration selection
+  from these eight-minute losses. See
+  `research_artifact/evidence/reports/exp085r_profile_interim_2026-09-05.md`.
+
 - EXP085R launched with renewed user authorization September5 around11:54CEST,
   exact Galvani job2847791 (gfh527/gehler), one A100, hard2h including setup.
   Separate probe child exits before workers; mandatory parent/probe GPU-context
