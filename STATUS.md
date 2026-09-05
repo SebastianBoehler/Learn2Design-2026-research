@@ -55,6 +55,16 @@ and paired mean delta `-0.915723`. This is not a four-hour hidden-score estimate
 
 ## Latest experiments
 
+- EXP-085 profile launched September5 around11:05 CEST as exact Galvani job
+  **2847777**, usergfh527/accountgehler, one A100,4CPU/32G, hard two-hour
+  allocation including setup. Ten eight-minute cells: populations1/2/4/8/16
+  across topologies350/351,80science minutes. Nested starts and existing20/60
+  archive resets; profiling only, no promotion. EXP082 continues independently.
+  Source `93aba146db6e11a0a6563d489d6177096841fa6111430a1e92e73cc258319f81`.
+  Exact root `/mnt/lustre/work/gehler/gfh527/learn2design/exp085-profile-20260905-110413-93aba146`.
+  Local evidence: `run_data/exp085/exp085-profile-20260905-110413-93aba146`.
+  No extension, retry or sustained second-GPU follow-up authorized.
+
 - September5 robustness fix (future source only): basin steps now count accepted
   evaluations; identity-verified arm failures are recorded and independent arms
   continue, with no promotion from incomplete matrices. Shared identity/runtime
