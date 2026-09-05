@@ -125,3 +125,9 @@ checks parent GPU isolation, persists progress and failures, and reconstructs
 checks pass. This adds an executable worker, not a deployed campaign: the
 GPU-free sequential runner, pinned bootstrap and Slurm package remain to prepare.
 No four-hour allocation has been submitted.
+
+`lab/parallel_run.py` now sequences the six fixed workers in fresh processes,
+uses an exiting probe, reconstructs each row and preserves independent failures.
+Its parent import path is verified JAX-free. The existing11 worker/readout/capture
+checks still pass; runner failure-isolation tests and the pinned bootstrap/Slurm
+package remain outstanding. No allocation is authorized or submitted by this CLI.

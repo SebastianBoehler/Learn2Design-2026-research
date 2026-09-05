@@ -22,7 +22,7 @@ ARMS = {'control': 1, 'parallel4': 4, 'parallel8': 8}
 
 def source_paths():
     return ([ROOT/'lab'/name for name in ('parallel_worker.py', 'parallel_context.py',
-            'parallel_control.py', 'parallel_optimizer.py', 'scalar_trace.py')]
+            'parallel_control.py', 'parallel_optimizer.py', 'scalar_trace.py', 'parallel_run.py')]
             + [ROOT/'lab/analysis/parallel_depth.py']
             + sorted((ROOT/'lab/campaigns').glob('*.py')))
 
