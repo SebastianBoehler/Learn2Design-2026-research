@@ -55,6 +55,13 @@ and paired mean delta `-0.915723`. This is not a four-hour hidden-score estimate
 
 ## Latest experiments
 
+- EXP086 completed September5 at15:29:28CEST, job2847876 exit0:0,5596seconds
+  (1.554444GPUh). Both pairs independently validated;30 science/control files
+  plus source/observer hashes verified. Topology371 reverses the early signal:
+  plain0.893609 versus annealed3.885705, delta+2.992096. Overall1win1harm,
+  mean+1.459562. No promotion of this frozen noise schedule. EXP082 continues.
+  See `research_artifact/evidence/reports/exp086_terminal_2026-09-05.md`.
+
 - EXP086 first pair independently validated at14:49CEST: topology370 prefix
   2.086999, plain1.259999, annealed1.187027, delta-0.072972 (about5.8% lower).
   Matched counts1412/1414 per chain. One topology only; second prefix underway.
