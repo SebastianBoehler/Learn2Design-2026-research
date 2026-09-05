@@ -55,6 +55,18 @@ and paired mean delta `-0.915723`. This is not a four-hour hidden-score estimate
 
 ## Latest experiments
 
+- EXP086 launched with explicit renewed short-overlap authorization September5
+  at13:56:12CEST, exact Galvani gfh527/gehler job2847876, one A1004CPU32G,
+  hard end15:56:12 including setup. EXP082 continues unchanged.
+  Two fresh topologies370/371:8min shared prefix, then matched16min four-chain
+  plain versus annealed-noise tails.80science minutes; no promotion from this
+  diagnostic.110 focused checks and local zero-evaluation preparation passed.
+  Source `653b8dc0672018f1a5e54376205b62fc52c356b0d0d2252327167526e8446d4c`.
+  Remote `/mnt/lustre/work/gehler/gfh527/learn2design/exp086-branch-20260905-135541-653b8dc0`.
+  Local `run_data/exp086/exp086-branch-20260905-135541-653b8dc0`.
+  GPU runtime/probe validation occurs inside the allocation before science.
+  No further second-GPU run, extension or retry automatically authorized.
+
 - EXP085R completed September5 at13:18:17CEST, job2847791 exit0:0,5085seconds
   (1.4125GPUh). All eight rows independently validated;36 profile files plus
   source/observer hashes verified locally. Exact disposable remote root removed;
