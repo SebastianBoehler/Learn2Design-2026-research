@@ -25,7 +25,9 @@ Last reconciled: 2026-09-05
 - Current top-ten research plan: `docs/research/round2.md`; resume with
   `make context`. On September 5 the user replaced the former 104 additional
   GPU-hour ceiling with **time remaining until Round 2 submission**. ML Cloud
-  research is deadline-limited, with at most **two concurrent GPUs**. Keep the
+  research is deadline-limited, with **one GPU by default**. A second GPU may
+  overlap only for short jobs capped at two hours including setup, never as a
+  sustained second lane. Longer experiments run sequentially. Keep the
   five-pair four-hour confirmation window and final review buffer protected.
   Existing per-job limits remain frozen; the usage ledger is accounting, not
   an active cumulative cap. Older allowance figures below are dated history.

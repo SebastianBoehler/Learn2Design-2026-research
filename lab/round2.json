@@ -32,7 +32,7 @@
       "id": "parallel_long",
       "science_gpu_hours": 25.6666666667,
       "status": "planned-user-requested-revisit",
-      "next": "Prepare docs/research/parallel_long_revisit.md: n1/2/4/8/16 runtime profile then control/parallel4/parallel8 four-hour diagnostic on two fresh topologies. No launch until a GPU slot opens and exact gates pass."
+      "next": "Prepare population profiling with a maximum two-hour second-GPU allocation including setup; reduce/split scope sequentially if needed, never chain overlapping jobs into a sustained second lane. Run the four-hour comparisons after EXP082, on the default single GPU."
     },
     {
       "id": "meta",
@@ -54,5 +54,6 @@
     }
   ],
   "budget_basis": "round2-deadline",
-  "budget_updated_by_user": "2026-09-05"
+  "budget_updated_by_user": "2026-09-05",
+  "gpu_scheduling_policy": "One GPU by default. A second GPU may overlap only for a bounded short job of at most two hours including setup. Longer experiments run sequentially; no sustained second lane or chained short jobs to evade this limit."
 }

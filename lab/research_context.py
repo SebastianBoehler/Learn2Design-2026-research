@@ -53,7 +53,7 @@ def render_context(root: Path, now: datetime) -> str:
         f"Deadline: {plan['deadline']} ({remaining:.1f} hours remaining).",
         f"Deadline observed: {plan['deadline_verified_at']}; recheck before submission.",
         f"Freeze: {plan['candidate_freeze']}; review-ready: {plan['review_ready']}.",
-        f"Budget: time until Round 2 deadline; no cumulative GPU-hour ceiling. Two GPUs total at once.",
+        f"Budget: deadline-limited. One GPU by default; second GPU only for short jobs capped at two hours including setup.",
         f"Tracked usage plus reservations: {accounted:g} GPUh (accounting only). Current work estimates: {total:g} GPUh, not a spending cap.",
         f"Submitted control: {manifest['codabench_submission_id']}, SHA256 {manifest['source_sha256']}.",
         "Read STATUS.md for current operations; dates below are not live scheduler observations.",

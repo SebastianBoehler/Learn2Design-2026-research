@@ -53,7 +53,13 @@ requiring separate comparisons; neither is assumed beneficial here.
    are a diagnostic, not confirmation. Do not promote from them; freeze a single
    candidate before the untouched five-pair confirmation campaign.
 
-Run only after a GPU slot opens, exact protocol/source/seed/runtime checks pass,
+The user subsequently clarified one GPU by default, with second-GPU overlap
+limited to short jobs capped at two hours including setup. The100-minute profile
+must fit that complete allocation; otherwise reduce its scope or run sequentially.
+The24-hour diagnostic must use the default single GPU after EXP082 finishes.
+Do not chain short overlaps into a sustained second lane.
+
+Run only after a permitted GPU slot opens, exact protocol/source/seed/runtime checks pass,
 and queue plus execution plus analysis fit before candidate freeze. Individual
 job caps and two-GPU concurrency remain. Selective member recycling is a separate
 future mechanism; do not confound it with population size in this first revisit.

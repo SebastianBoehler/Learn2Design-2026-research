@@ -16,9 +16,13 @@ number predicts its cutoff. Zero is a sensitivity reference, not an error floor.
 
 On September 5 the user superseded the 104 additional GPU-hour ceiling:
 **the governing budget is the time remaining until Round 2 submission**.
-ML Cloud experiments may exceed that former cumulative allowance. Keep at most
-**two GPUs concurrently including EXP-082** and preserve the final confirmation
-and submission-preparation windows. Individual deployed job limits stay frozen.
+ML Cloud experiments may exceed that former cumulative allowance. The user's
+later September5 clarification sets **one GPU as the default**. A second GPU
+may overlap only for short jobs capped at **two hours including setup**, with a
+known end time. Do not chain short jobs into sustained second-GPU usage. Longer
+experiments run sequentially; no week-long or multi-GPU reservations. Preserve
+the final confirmation and submission-preparation windows. Existing deployed
+job limits stay frozen.
 Choose additional experiments by expected information and completion time,
 including queue, setup, analysis and validation; do not spend time merely because
 compute is available. `lab/round2.json` records work estimates, not a spending cap.
