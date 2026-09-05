@@ -1,0 +1,38 @@
+import json
+from pathlib import Path
+import subprocess
+import pytest
+from lab import parallel_run as runner
+
+
+@pytest.mark.parametrize('failure', ['row', 'identity', 'missing'])
+def test_failure_scope_and_durable_summary(monkeypatch, tmp_path, failure):
+    calls = []
+    monkeypatch.setattr(runner, 'require_gpu_free_processes', lambda p: {'gpu_context_absent':True})
+
+    def execute(command, **kwargs):
+        output = Path(command[command.index('--output')+1])
+        if '--topology' not in command:
+            output.write_text(json.dumps({'probe_pid':12,'source':'frozen','runtime':{},
+                                         'identities':{'360':{},'361':{}}}))
+            return subprocess.CompletedProcess(command, 0)
+        topology = int(command[command.index('--topology')+1])
+        arm = command[command.index('--arm')+1]
+        calls.append((topology,arm))
+        if len(calls)==1 and failure=='missing':
+            return subprocess.CompletedProcess(command,1)
+        output.write_text(json.dumps({'source':'wrong' if len(calls)==1 and failure=='identity' else 'frozen',
+                                     'runtime':{},'identity':{},'topology':topology,'arm':arm}))
+        return subprocess.CompletedProcess(command,1 if len(calls)==1 and failure=='row' else 0)
+
+    monkeypatch.setattr(runner.subprocess, 'run', execute)
+    monkeypatch.setattr(runner, 'validate', lambda row,*args: {'topology':row['topology'],'arm':row['arm']})
+    output=tmp_path/'summary.json'
+    with pytest.raises((RuntimeError,ValueError,FileNotFoundError)):
+        runner.run(output,'frozen',tmp_path/'control.py')
+    summary=json.loads(output.read_text())
+    assert summary['status']=='failed' and summary['promotion_authorized'] is False
+    assert len(calls)==(6 if failure=='row' else 1)
+    if failure=='row':
+        assert len(summary['rows'])==5 and len(summary['failures'])==1
+        assert (tmp_path/'raw/360-control.validation.json').exists()

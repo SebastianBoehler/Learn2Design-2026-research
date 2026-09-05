@@ -131,3 +131,8 @@ uses an exiting probe, reconstructs each row and preserves independent failures.
 Its parent import path is verified JAX-free. The existing11 worker/readout/capture
 checks still pass; runner failure-isolation tests and the pinned bootstrap/Slurm
 package remain outstanding. No allocation is authorized or submitted by this CLI.
+
+Three runner failure-scope checks now pass: an identity-bound worker failure
+continues the other five rows but fails the overall matrix; shared identity drift
+or missing worker output stops immediately. Each case leaves a durable failed
+summary. The existing allocation remains unchanged.
