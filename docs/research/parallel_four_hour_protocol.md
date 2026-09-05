@@ -65,3 +65,12 @@ incumbent output against the frozen profile on a controlled clock, and propagate
 storage failure rather than concealing it. The future worker must attach source,
 base and runtime identity to each persisted checkpoint. This does not yet provide
 an executable four-hour campaign or authorize launching one.
+
+
+The future public-context helper `lab/parallel_context.py` has passed actual
+CPU zero-evaluation preparation on topology360 (186parameters) and361
+(193parameters), producing16 nested starts per topology with separate optimizer
+and proposal seeds. Evidence: `run_data/round2/parallel_four_hour_zero_eval.json`.
+CPU hashes are provenance, not a replacement for a fresh GPU identity probe.
+All GPU preparation must run in an exiting probe child; the controller must stay
+GPU-free, as now verified by EXP085R's live parent/probe gates.
