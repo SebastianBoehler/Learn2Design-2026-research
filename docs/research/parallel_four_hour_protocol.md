@@ -109,3 +109,11 @@ parameter updates match exactly, including the20/60 reset boundaries; capture
 adds no evaluations and writes two progress callbacks. Evidence:
 `run_data/round2/exact_control_trace_replay.json`. This verifies adapter arithmetic
 and call semantics, not physical-evaluator behavior or GPU instrumentation cost.
+
+`lab/parallel_control.py` now executes a supplied, hash-verified control artifact
+and returns the same trace/count/incumbent schema as the parallel helper. It reads
+and executes the same buffered bytes, supplies the frozen start/seed and captures
+progress without rewriting the optimizer. Its deterministic quadratic-clock replay
+matches all12 events from the earlier exact-control replay. Evidence:
+`run_data/round2/parallel_control_adapter_replay.json`. No active campaign imports
+this adapter. Physical-evaluator and GPU overhead verification remain outstanding.
