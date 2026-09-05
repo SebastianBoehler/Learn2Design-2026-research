@@ -18,7 +18,7 @@ def require_inputs():
 
 
 def source_paths():
-    helpers = ['basin_optimizer.py', 'basin_selection.py', 'basin_proposals.py',
+    helpers = ['analysis/exp084.py', 'basin_optimizer.py', 'basin_selection.py', 'basin_proposals.py',
                'corpus_bounds.py', 'corpus_transfer.py', 'corpus_selection.py',
                'active_trajectory/role_prior.py', 'campaigns/durable_json.py',
                'campaigns/runtime_provenance.py']
