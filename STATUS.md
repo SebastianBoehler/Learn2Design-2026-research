@@ -55,6 +55,11 @@ and paired mean delta `-0.915723`. This is not a four-hour hidden-score estimate
 
 ## Latest experiments
 
+- EXP086 first pair independently validated at14:49CEST: topology370 prefix
+  2.086999, plain1.259999, annealed1.187027, delta-0.072972 (about5.8% lower).
+  Matched counts1412/1414 per chain. One topology only; second prefix underway.
+  See `research_artifact/evidence/reports/exp086_interim_2026-09-05.md`.
+
 - EXP086 live probe verified at14:04CEST: A10040GB/x64, zero probe evaluations,
   expected source, parent714810 and exited probe714811 absent from GPU contexts.
   Runtime/probe-gate remote/local hashes match. Topology370 prefix is scoring
