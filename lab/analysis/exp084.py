@@ -19,9 +19,8 @@ def finite(value):
     return type(value) in (int, float) and math.isfinite(value)
 
 
-def validate_row(row, probe, source):
+def validate_identity(row, probe, source):
     for record in (row, probe):
-        require(record.get('status') == 'success', 'unsuccessful row or probe')
         require(record.get('experiment') == protocol.EXPERIMENT, 'experiment mismatch')
         require(record.get('source') == source, 'source mismatch')
     for record in (row, probe):
@@ -31,6 +30,7 @@ def validate_row(row, probe, source):
         require(jax['default_backend'] == 'gpu' and jax['enable_x64'] is True and
                 len(jax['devices']) == 1 and jax['devices'][0]['device_kind'] == protocol.GPU_KIND,
                 'incompatible accelerator runtime')
+    require(probe.get('status') == 'success', 'unsuccessful probe')
     require(probe.get('objective_evaluations') == 0, 'probe performed evaluations')
     topology, optimizer, proposal, arm = (row[k] for k in
         ('topology_seed', 'optimizer_seed', 'proposal_seed', 'arm'))
@@ -38,6 +38,12 @@ def validate_row(row, probe, source):
     require(row.get('identity') == probe['identities'][str(topology)], 'base/proposal identity mismatch')
     require(row.get('control_sha256') == protocol.CONTROL_SHA256, 'control mismatch')
     require(row.get('donor_sha256') == protocol.DONOR_SHA256, 'donor mismatch')
+
+
+def validate_row(row, probe, source):
+    validate_identity(row, probe, source)
+    require(row.get('status') == 'success', 'unsuccessful row')
+    arm = row['arm']
     require(row.get('budget_seconds') == 3600, 'budget mismatch')
     require(finite(row.get('scored_seconds')) and row['scored_seconds'] >= 3600, 'incomplete clock')
     events = row.get('trace')
@@ -72,7 +78,7 @@ def validate_row(row, probe, source):
         require(sum(c['steps'] for c in finals) == len(events), 'chain evaluation count mismatch')
         feasible = [c['best_feasible_loss'] for c in finals if c['best_feasible_loss'] is not None]
         require((min(feasible) if feasible else None) == best, 'chain incumbent mismatch')
-    return {'task_id': row['task_id'], 'topology_seed': topology, 'arm': arm,
+    return {'task_id': row['task_id'], 'topology_seed': row['topology_seed'], 'arm': arm,
             'best_feasible_loss': best, 'eval_count': len(events), 'time_to_best_seconds': best_time}
 
 

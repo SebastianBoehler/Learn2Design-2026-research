@@ -5,10 +5,12 @@ from lab.basin_optimizer import Chain, advance_chain
 
 
 class QuadraticClock:
+    eval_count = 0
     time_elapsed = 0
     budget_exceeded = False
 
     def value_and_grad_aux(self, params):
+        self.eval_count += 1
         self.time_elapsed += 1
         return np.sum(np.asarray(params) ** 2), 2 * params, {'is_feasible': True}
 
@@ -52,7 +54,6 @@ def test_four_screens_share_one_clock_and_only_selected_chain_continues():
 
         def value_and_grad_aux(self, params):
             assert self.logging
-            self.eval_count += 1
             self.time_elapsed += 119
             return super().value_and_grad_aux(params)
 
@@ -65,3 +66,19 @@ def test_four_screens_share_one_clock_and_only_selected_chain_continues():
     selected = result['selection']['selected_chain']
     assert result['final_chains'][selected]['steps'] == 18
     assert all(row['steps'] == 4 for i, row in enumerate(result['final_chains']) if i != selected)
+
+
+def test_expiry_between_check_and_call_does_not_update_chain():
+    class ExpiringClock(QuadraticClock):
+        def value_and_grad_aux(self, params):
+            self.budget_exceeded = True
+            return float('nan'), np.full_like(params, np.nan), {'is_feasible': False}
+
+    transform = optax.adam(.2)
+    initial = np.array([2.])
+    chain = Chain(initial.copy(), transform.init(initial))
+    state = chain.optimizer_state
+    advance_chain(ExpiringClock(), transform, chain, 10)
+    assert chain.steps == 0 and chain.optimizer_state is state
+    assert chain.best_feasible_loss is None
+    np.testing.assert_array_equal(chain.params, initial)

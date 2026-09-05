@@ -26,7 +26,13 @@ class Chain:
 def advance_chain(objective, transform, chain, deadline):
     """Continue the same parameter/state pair up to an absolute scored deadline."""
     while not objective.budget_exceeded and objective.time_elapsed < deadline:
+        before = objective.eval_count
         loss, grads, aux = objective.value_and_grad_aux(chain.params)
+        accepted = objective.eval_count - before
+        if accepted == 0 and objective.budget_exceeded:
+            break
+        if accepted != 1:
+            raise ValueError('scalar evaluation did not advance exactly once')
         value = float(np.asarray(loss))
         if math.isfinite(value):
             chain.best_finite_loss = min(value, chain.best_finite_loss if chain.best_finite_loss is not None else math.inf)

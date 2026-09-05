@@ -87,3 +87,27 @@ and no EXP-084 job has been submitted. Next: inspect that CPU record, freeze
 source and exact deployment scope, capture live Slurm policy/identity/capacity,
 reserve the allocation ceiling in the ledger, then submit the bounded probe
 through the existing resilient controller. Science follows only a verified probe.
+
+
+## Future source revision — September 5, after job2847606
+
+The user authorized a lean robustness fix after the terminal failure. The
+original deployment remains frozen in `source.tar` under the local EXP084
+campaign root, in the retained remote deployment, and in git commit90f079d.
+Current checkout bytes are a future revision and require a new fingerprint,
+probe and campaign identity before execution. They do not revise historical
+results or authorize retrying job2847606.
+
+The optimizer counts only accepted Objective evaluations. An expired call with
+no count advance ends the chain without changing parameters, moments or archive;
+an unexplained count change remains an error. The runner rechecks shared source
+and worker/probe identities, records individual worker/result failures durably,
+and proceeds through independent arms exactly once. Missing/unverifiable output,
+source drift, incompatible runtime and controller errors still stop execution.
+Any failed arm denies full-matrix scoring and promotion; it is never silently
+omitted from a successful campaign summary. No automatic retries are introduced.
+
+Validation: 20 focused optimizer, runner, analysis, protocol, ML Cloud plan and
+warmup tests pass. Existing heartbeat interval reduced from30 to5minutes;
+notifications remain limited to meaningful changes. This is polling, not an
+instantaneous event notification or a ready successor deployment.

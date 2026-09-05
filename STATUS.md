@@ -53,6 +53,14 @@ and paired mean delta `-0.915723`. This is not a four-hour hidden-score estimate
 
 ## Latest experiments
 
+- September5 robustness fix (future source only): basin steps now count accepted
+  evaluations; identity-verified arm failures are recorded and independent arms
+  continue, with no promotion from incomplete matrices. Shared identity/runtime
+  failures remain fatal. Twenty focused checks pass. Historical EXP084 source
+  archive and remote deployment retained unchanged; no retry launched.
+  Existing research heartbeat now checks every five minutes. Parallel-long
+  preparation remains the next priority for the free GPU slot.
+
 - EXP-084 stopped September 5 at 09:37:57 CEST: exact science2847606
   `FAILED|1:0`, 18,544 seconds. The topology341 corpus worker completed, but
   frozen validation rejected 10,596 chain steps versus 10,595 logged evaluations.
