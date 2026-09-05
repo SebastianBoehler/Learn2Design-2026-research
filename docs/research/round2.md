@@ -77,6 +77,15 @@ the corpus lane tests proposal quality. Combine them only if their contributions
 justify the clock they consume. Two individually positive deltas do not prove
 their combination is additive.
 
+## User-requested parallel revisit — September 5
+
+The deadline budget now includes a prospective longer parallel test; see
+`parallel_long_revisit.md` for the public-code refresh and exact proposed scope.
+The old EXP-075 result remains rejected under its historical gate. New work asks
+whether4/8 chains improve at the true four-hour horizon, after a bounded runtime
+profile. Estimated additional science25.67 GPU-hours; freeze sources/seeds and
+fit queue/execution/analysis before candidate freeze. Current jobs are unchanged.
+
 ## Deadline allocation
 
 | Window, CEST | Work | New science GPU-hours |
