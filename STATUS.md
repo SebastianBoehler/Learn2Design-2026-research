@@ -50,6 +50,14 @@ and paired mean delta `-0.915723`. This is not a four-hour hidden-score estimate
 
 ## Latest experiments
 
+- EXP-084 first complete topology group validated September 5 at 07:39 CEST:
+  topology340 control `0.786791`, random `0.442918`, corpus `0.456490`.
+  Corpus-minus-control `-0.330301`; corpus-minus-random `+0.013572`.
+  Both multi-start arms win this one group, with no corpus-specific advantage.
+  Corpus selected its third chain; its best was already reached during screening
+  and did not improve during continuation. Three topology groups remain.
+  Corpus row SHA256 `1a149a39e45b9dbe0370977cec4baab1d8bba583da3d667460c64f57a97f38b7`.
+
 - EXP-084 first random/control pair validated September 5 at 06:36 CEST:
   topology340 random `0.442918` versus control `0.786791`, delta `-0.343873`.
   Evaluation counts 10,514 versus 10,599. The fourth screened chain was selected
