@@ -102,3 +102,10 @@ original result unchanged, makes no extra evaluations, excludes unlogged expired
 calls and restores the method even on storage failure. Two focused boundary
 checks pass (nine with the depth readout suite). Actual evaluator/control replay
 and instrumentation overhead still need verification before campaign freeze.
+
+The exact hash-verified submitted optimizer has now run with and without scalar
+capture on a deterministic quadratic clock using actual JAX/Optax. All12
+parameter updates match exactly, including the20/60 reset boundaries; capture
+adds no evaluations and writes two progress callbacks. Evidence:
+`run_data/round2/exact_control_trace_replay.json`. This verifies adapter arithmetic
+and call semantics, not physical-evaluator behavior or GPU instrumentation cost.
