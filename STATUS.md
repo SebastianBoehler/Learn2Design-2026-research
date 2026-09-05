@@ -55,6 +55,17 @@ and paired mean delta `-0.915723`. This is not a four-hour hidden-score estimate
 
 ## Latest experiments
 
+- EXP085R launched with renewed user authorization September5 around11:54CEST,
+  exact Galvani job2847791 (gfh527/gehler), one A100, hard2h including setup.
+  Separate probe child exits before workers; mandatory parent/probe GPU-context
+  absence gate. Eight eight-minute cells n1/2/4/8 x topologies350/351,64science
+  minutes.112 focused science/controller checks passed before launch.
+  Source `93441757c26defd4375226751c7c17be276f2f6a52aeca1b448c473514e9e41b`.
+  Root `/mnt/lustre/work/gehler/gfh527/learn2design/exp085-profile-20260905-115302-93441757`.
+  Local root `run_data/exp085/exp085-profile-20260905-115302-93441757`.
+  Original job2847777 remains cancelled and preserved.
+  EXP082 continues; no third GPU, extension or automatic retry.
+
 - EXP085 job2847777 cancelled with explicit user authorization September5 at
   11:44:48CEST. Terminal `CANCELLED by 5394`,2389seconds (0.663611GPUh),
   absent from queue. All35 raw/probe/log/control/terminal files hash-verified
