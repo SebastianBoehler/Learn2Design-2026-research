@@ -22,6 +22,21 @@ No valid parallel32 result exists. Do not infer population scaling is monotonic.
 
 ## Proposed next campaign, not launched
 
+The user's follow-up hypothesis is that longer refinement will improve parallel
+search, followed by combining it with the archive reset method. The historical
+parallel implementation already contains that combination: at 20% and 60% of
+the shared scored clock, each chain with a finite feasible archive returns to
+its own best parameters and clears both Adam moments and its step counter.
+Chains without an archive remain unchanged. It does not collapse all chains
+onto the global winner. At four hours these events occur at 48 and 144 minutes.
+
+Keep those semantics fixed in the first long comparison. This tests whether
+parallel search with our existing resets benefits from the full runtime.
+If promising, a subsequent matched ablation can isolate reset benefit by
+comparing the selected population with and without resets. Per-chain adaptive
+reset timing or transfer from another chain's winner would be new mechanisms,
+requiring separate comparisons; neither is assumed beneficial here.
+
 1. Profile n=1/2/4/8/16 on the target A100 using two development topologies,
    ten minutes per configuration (100 science minutes total). Record total and
    per-chain evaluations, setup/compilation, memory and valid clock behavior.

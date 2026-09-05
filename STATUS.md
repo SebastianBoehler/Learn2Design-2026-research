@@ -53,6 +53,16 @@ and paired mean delta `-0.915723`. This is not a four-hour hidden-score estimate
 
 ## Latest experiments
 
+- EXP-082 eight primary short pairs validated September 5 at 09:33 CEST:
+  topology326/optimizer82102 relay `0.483684` versus control `0.444787`,
+  delta `+0.038897`. Across four topologies and two optimizer seeds: three
+  wins, five harms, mean delta `+0.042264`. Exact repeat and conditional
+  four-hour comparisons remain outstanding; no promotion.
+  Pair SHA256 `5fdc81b3094b3b9ebe4e054d8413bb675f555520725da8bb6cab8593675c0e98`.
+  EXP-084 topology341 random arm also validated (`0.628027`, 10,722 evaluations);
+  its paired control and corpus results are not yet available locally.
+
+
 - EXP-082 seventh short pair validated September 5 at 07:44 CEST: topology325,
   optimizer82102, relay `0.472467` versus control `0.466653`, delta `+0.005814`.
   Seven pairs: three wins, four harms; descriptive mean `+0.042745`, across four
