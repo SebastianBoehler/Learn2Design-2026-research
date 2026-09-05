@@ -50,6 +50,12 @@ and paired mean delta `-0.915723`. This is not a four-hour hidden-score estimate
 
 ## Latest experiments
 
+- EXP-084 first random/control pair validated September 5 at 06:36 CEST:
+  topology340 random `0.442918` versus control `0.786791`, delta `-0.343873`.
+  Evaluation counts 10,514 versus 10,599. The fourth screened chain was selected
+  and improved further during continuation. One topology only; corpus arm and
+  three other groups pending. Report: `research_artifact/evidence/reports/exp084_interim_2026-09-05.md`.
+
 - EXP-082 sixth short pair validated September 5 at 06:04 CEST: topology324,
   optimizer82102, relay `0.483948` versus control `0.506204`, delta `-0.022256`.
   First six pairs have three wins and three harms; descriptive mean delta
