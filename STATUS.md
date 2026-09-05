@@ -55,6 +55,15 @@ and paired mean delta `-0.915723`. This is not a four-hour hidden-score estimate
 
 ## Latest experiments
 
+- EXP085 memory confound identified September5 around11:39CEST, job2847777
+  still running. Exact-job process inspection: parent runner PID3770608 holds
+  30,792MiB GPU memory while topology351/n8 worker PID749121 holds9,028MiB.
+  The in-process GPU probe leaves JAX allocation alive in the orchestrator.
+  Topology350 n1/n2 complete, n4/n8 OOM, n16 autotuning failure. These are not
+  clean GPU capacity measurements. Preserve raw evidence; no auto-cancel/retry.
+  Future fix: execute zero-evaluation GPU probe in a child that exits before
+  workers; keep orchestration free of GPU initialization.
+
 - EXP082 exact repeat validated September5 at11:12CEST: topology323/seed82101
   relay0.755247 versus control0.680366, delta+0.074881; original delta-0.100919.
   All nine short rows complete; the eight-primary-pair aggregate stays unchanged.
