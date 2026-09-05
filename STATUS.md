@@ -55,6 +55,14 @@ and paired mean delta `-0.915723`. This is not a four-hour hidden-score estimate
 
 ## Latest experiments
 
+- EXP085R completed September5 at13:18:17CEST, job2847791 exit0:0,5085seconds
+  (1.4125GPUh). All eight rows independently validated;36 profile files plus
+  source/observer hashes verified locally. Exact disposable remote root removed;
+  controller nonce tombstones retained. EXP082 is now the sole active campaign.
+  Both topologies show n8 adds less than1% throughput over n4, halving chain depth.
+  No promotion from eight-minute losses. Terminal evidence:
+  `research_artifact/evidence/reports/exp085r_terminal_2026-09-05.md`.
+
 - EXP085R six of eight rows independently validated at13:03CEST. Topology351
   n4/n8:2956/2968 evaluations,739/371 per chain. The second topology reproduces
   throughput saturation (n8 adds0.4% over n4). n2 underway, then n1; exact job
