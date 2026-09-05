@@ -1,6 +1,6 @@
 # Current Learn2Design status
 
-Last reconciled: 2026-09-04
+Last reconciled: 2026-09-05
 
 ## Competition
 
@@ -49,6 +49,19 @@ mean `1.577190` versus Adam `2.492913` over ten 20-minute topology pairs, six wi
 and paired mean delta `-0.915723`. This is not a four-hour hidden-score estimate.
 
 ## Latest experiments
+
+- EXP-082 interim update, September 5 at 02:08 CEST: fourth short pair
+  (topology 326 / optimizer 82101) independently validated: relay `4.464954`
+  versus control `4.146198`, delta `+0.318756`. BFGS created a new feasible
+  best, but the control improved further. First four pairs: two wins, two harms,
+  mean delta `+0.074070`; no aggregate advantage or promotion. Pair SHA256
+  `24f969b9c8b6a1c7952a976d70afd10584ec2e14e1e17fec803b2387551d505a`.
+  Exact science job 2847257 remained RUNNING at 02:43 CEST, elapsed 8:00:23.
+
+- EXP-084 preparation: fixed four-topology, three-arm one-hour basin screen;
+  source/worker/probe/runner and offline evidence validation are local work.
+  No allocation or launch yet. Cluster preflight and scientific source freeze
+  remain required; see `lab/experiments/exp084/preregistration.md`.
 
 - EXP-082 interim update, September 5 at 00:00 CEST: third short pair
   (topology 325 / optimizer 82101) is independently validated: relay `1.457982`

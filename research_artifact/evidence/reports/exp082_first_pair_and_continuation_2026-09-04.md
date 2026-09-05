@@ -108,3 +108,19 @@ Remaining implementation work includes the reset runner/protocol, the original
 rescue-action/data audit, topology split and learner, full-phase trace validation,
 and concrete source-frozen ML Cloud adapters. The current checkpoint implements
 only the EXP-082 offline checker; it does not claim those experiments launched.
+
+## Four-pair interim checkpoint — September 5, 02:08 CEST
+
+The first four completed short pairs (topologies 323–326, optimizer 82101,
+replicate 0) have relay-minus-control deltas -0.10091872066288565,
+-0.14422652119947132, +0.22267092800784827, and +0.31875621469605253.
+Their mean is +0.07407047521038596: two wins and two harms. This is an
+incomplete campaign, with no aggregate advantage and no promotion decision.
+
+For topology 326, control reached 4.14619779165 and relay 4.464954006346052.
+The relay improved the shared prefix incumbent, but control improved further.
+The raw pair SHA256 is
+`24f969b9c8b6a1c7952a976d70afd10584ec2e14e1e17fec803b2387551d505a`.
+Remote and local hashes matched before independent `lab.analysis.exp082`
+validation. Retained validation is `science-evidence/fourth_pair_validation.json`
+below the exact EXP-082 local campaign root documented in STATUS.md.
