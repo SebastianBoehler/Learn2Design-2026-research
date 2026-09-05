@@ -36,3 +36,12 @@ def test_failure_scope_and_durable_summary(monkeypatch, tmp_path, failure):
     if failure=='row':
         assert len(summary['rows'])==5 and len(summary['failures'])==1
         assert (tmp_path/'raw/360-control.validation.json').exists()
+
+
+def test_initial_state_drift_is_rejected_before_readout():
+    row={'source':'frozen','identity':{'arm_initial_sha256':{'parallel4':'expected'}},
+         'runtime':{},'topology':360,'arm':'parallel4','parent_gate':{'gpu_context_absent':True},
+         'status':'success','budget_seconds':14400,'size':4,'initial_sha256':'wrong'}
+    probe={'identities':{'360':row['identity']},'runtime':{}}
+    with pytest.raises(ValueError,match='initial parameter'):
+        runner.validate(row,probe,'frozen',360,'parallel4')

@@ -136,3 +136,8 @@ Three runner failure-scope checks now pass: an identity-bound worker failure
 continues the other five rows but fails the overall matrix; shared identity drift
 or missing worker output stops immediately. Each case leaves a durable failed
 summary. The existing allocation remains unchanged.
+
+The future GPU probe now binds each arm's exact initial parameter bytes, including
+nested4/8 populations. Worker and independent runner checks reject a different
+start; the control row must also carry the submitted artifact hash. Six focused
+worker/runner checks pass, including explicit initial-state corruption rejection.

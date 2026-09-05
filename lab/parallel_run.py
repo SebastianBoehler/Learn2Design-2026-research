@@ -25,6 +25,10 @@ def validate(row, probe, source, topology, arm):
     expected_size = {'control': 1, 'parallel4': 4, 'parallel8': 8}[arm]
     if row['size'] != expected_size:
         raise ValueError('wrong worker size')
+    if row['initial_sha256'] != probe['identities'][str(topology)]['arm_initial_sha256'][arm]:
+        raise ValueError('initial parameter mismatch')
+    if arm == 'control' and row.get('control_sha256') != '97e45c58c4a5137b04920aaa53e6db0f80ec70ba886aa5d68b871ddc7c8a44c8':
+        raise ValueError('submitted control mismatch')
     points = readouts(row['trace'], expected_size, row['eval_count'], row['scored_seconds'])
     if points != row['readouts'] or points[-1]['chain_best'] != row['chain_best']:
         raise ValueError('readout mismatch')

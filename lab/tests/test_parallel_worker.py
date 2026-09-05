@@ -8,10 +8,11 @@ def setup(monkeypatch, tmp_path):
     monkeypatch.setattr(worker, 'fingerprint', lambda: 'frozen')
     monkeypatch.setattr(worker, 'runtime', lambda: {'gpu': 'expected'})
     monkeypatch.setattr(worker, 'require_gpu_free_processes', lambda p: {'gpu_context_absent': True})
-    monkeypatch.setattr(worker, 'context', lambda t: (object(), np.zeros((16, 2)), {'optimizer_seed':86101}))
+    identity = {'optimizer_seed':86101,'arm_initial_sha256':{'parallel4':'initial'}}
+    monkeypatch.setattr(worker, 'context', lambda t: (object(), np.zeros((16, 2)), identity))
     probe = tmp_path/'probe.json'
     probe.write_text(json.dumps({'source':'frozen','runtime':{'gpu':'expected'},'probe_pid':12,
-                                'identities':{'360':{'optimizer_seed':86101}}}))
+                                'identities':{'360':identity}}))
     return probe
 
 

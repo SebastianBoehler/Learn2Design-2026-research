@@ -36,7 +36,10 @@ def fingerprint():
 
 def context(t):
     i = TOPOLOGIES.index(t)
-    return prepare(t, 86101+i, 86201+i, SECONDS)
+    obj, population, identity = prepare(t, 86101+i, 86201+i, SECONDS)
+    identity['arm_initial_sha256'] = {
+        arm: hashlib.sha256(population[:n].tobytes()).hexdigest() for arm,n in ARMS.items()}
+    return obj, population, identity
 
 
 def runtime():
@@ -67,7 +70,8 @@ def run(output, source, topology=None, arm=None, probe=None, control_path=None):
     if expected['source'] != source or expected['runtime'] != r or expected['identities'][str(topology)] != identity:
         raise ValueError('runtime/proposal probe mismatch')
     row = {'source': source, 'runtime': r, 'identity': identity, 'parent_gate': gate,
-           'topology': topology, 'arm': arm, 'size': ARMS[arm], 'budget_seconds': SECONDS}
+           'topology': topology, 'arm': arm, 'size': ARMS[arm], 'budget_seconds': SECONDS,
+           'initial_sha256': identity['arm_initial_sha256'][arm]}
     save(output.with_suffix('.probe.json'), row)
     started = time.monotonic()
 
@@ -80,6 +84,8 @@ def run(output, source, topology=None, arm=None, probe=None, control_path=None):
         else:
             result = parallel(obj, population[:ARMS[arm]], persist)
         row.update(result)
+        if row['initial_sha256'] != identity['arm_initial_sha256'][arm]:
+            raise ValueError('initial parameter mismatch')
         row['readouts'] = readouts(row['trace'], ARMS[arm], row['eval_count'], row['scored_seconds'])
         if row['readouts'][-1]['chain_best'] != row['chain_best']:
             raise ValueError('final incumbent mismatch')
