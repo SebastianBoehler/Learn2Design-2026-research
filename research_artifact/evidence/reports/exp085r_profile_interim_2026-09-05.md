@@ -63,3 +63,13 @@ loss4.0706258938, warmup121.5150 seconds, worker634.1611 seconds. Evidence:
 `0a5c2fa19c2b9994841ec9061d9e3f5c16b5f21fbb97dffe8b4760c00bd6bd07`.
 Five of eight cells are valid; topology351/n4 is running. The two n8 throughputs
 are similar, but topology351 still lacks its scalar and n4 comparisons.
+
+At13:03, topology351/n4 passed independent reconstruction and remote/local hash
+verification:2956 evaluations,739 per chain,6.15691 evaluations/s, best feasible
+loss4.1272845051, warmup102.5740 seconds, worker615.0080 seconds. Evidence:
+`sixth-row-validation.json`; raw SHA256
+`ed0c49aee1c665d8cbf90c8cf78787deb50e499ced9b2e700db2d4a959ac2c6e`.
+The reverse-order second topology reproduces throughput saturation: n8 adds
+only0.4% evaluations over n4, with371 versus739 steps per chain. Its n8 loss
+is slightly lower at eight minutes, which does not resolve full-runtime quality.
+Six of eight cells are valid; n2 is underway, followed by n1.

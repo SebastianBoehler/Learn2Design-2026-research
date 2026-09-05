@@ -55,6 +55,11 @@ and paired mean delta `-0.915723`. This is not a four-hour hidden-score estimate
 
 ## Latest experiments
 
+- EXP085R six of eight rows independently validated at13:03CEST. Topology351
+  n4/n8:2956/2968 evaluations,739/371 per chain. The second topology reproduces
+  throughput saturation (n8 adds0.4% over n4). n2 underway, then n1; exact job
+  2847791 remains running. See interim report for raw hashes and scoped results.
+
 - EXP085R first topology complete and independently validated at12:44CEST.
   n8:2992 evaluations,374 per chain,loss4.081799; n4:2964 evaluations,741 per
   chain. Doubling chains adds only0.9% total evaluations on this topology.
