@@ -1,0 +1,56 @@
+# Four-hour parallel comparison — prospective protocol
+
+Prepared September5 while EXP082/085 run. This specifies the next diagnostic,
+not a deployed campaign. Runtime/source packaging and tests remain required.
+
+## Question and matrix
+
+Does parallel archive Adam benefit from the full four-hour refinement window,
+relative to exact submission48, with the existing20%/60% reset schedule fixed?
+
+Use fresh development topologies360/361, optimizer seeds86101/86102 and separate
+proposal seeds86201/86202. These topology seeds do not appear as prior protocol
+topology constants in the checkout. Draw a16-member population per topology using
+the same proposal procedure as EXP085. Control receives member0; parallel4/8 get
+the first4/8 members. Freeze GPU-derived proposal hashes before scored evaluation.
+
+| Topology | Arm order | Scored seconds per arm |
+|---|---|---:|
+| 360 | control, parallel4, parallel8 | 14,400 |
+| 361 | parallel8, parallel4, control | 14,400 |
+
+This is six independent fresh-process workers,24science GPU-hours, on one GPU
+after EXP082 completes. No overlapping long allocation. Final wall limit must
+cover measured setup/warmup overhead from EXP085, without reserving a week.
+Source/dependency/GPU compatibility and nested starts are shared gates.
+
+## Implementation boundaries
+
+Control is byte-identical submission48, SHA256
+`97e45c58c4a5137b04920aaa53e6db0f80ec70ba886aa5d68b871ddc7c8a44c8`.
+The new reusable parallel implementation must preserve EXP085's arithmetic and
+own-chain feasible-archive resets, while accepting the four-hour Objective budget.
+Do not modify running EXP085 or import its historical runner as a shared library.
+Freeze the new implementation and demonstrate matched arithmetic/admission tests.
+No corpus, cross-chain cloning, new reset timing or curvature in these arms.
+
+Persist complete loss/feasibility/time traces and per-chain minima, plus the exact
+initial/base/source/runtime fingerprints. Keep durable checkpoints during four-hour
+workers, not only at exit. Resume/retry is not automatic. Expired calls cannot
+alter parameters, archives or counts; incomplete batches are errors. Validate
+individual rows immediately; isolate result failures while shared identity failures
+stop the campaign. An incomplete matrix cannot pass as a successful comparison.
+
+## Readout and decision
+
+Extract best feasible loss at1h/2h/4h from each completed trace, with no extra
+evaluations. Report parallel-minus-control by topology, mean/median, win count,
+worst harm and evaluations/member. Report missing feasible values explicitly.
+Do not treat checkpoints or optimizer chains as independent topology samples.
+
+The short EXP085 profile determines runtime feasibility, not which arm has the
+best final loss. If n4 or n8 fails runtime gates, revise this protocol before
+launch rather than silently dropping its rows. Do not add n16 solely because its
+eight-minute loss happens to look good. Full-runtime evidence may nominate one
+candidate for untouched five-pair confirmation; two topologies cannot establish
+generalization or authorize submission. Preserve40GPUh and final review time.

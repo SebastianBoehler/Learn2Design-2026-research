@@ -20,7 +20,7 @@ more time does not guarantee success. EXP-074R's lone parallel16 comparison
 added only1.106x total evaluations over8 while worsening loss by1.069244.
 No valid parallel32 result exists. Do not infer population scaling is monotonic.
 
-## Proposed next campaign, not launched
+## Current profile and prospective four-hour campaign
 
 The user's follow-up hypothesis is that longer refinement will improve parallel
 search, followed by combining it with the archive reset method. The historical
@@ -38,8 +38,9 @@ reset timing or transfer from another chain's winner would be new mechanisms,
 requiring separate comparisons; neither is assumed beneficial here.
 
 1. Profile n=1/2/4/8/16 on the target A100 using two development topologies,
-   ten minutes per configuration (100 science minutes total). Record total and
-   per-chain evaluations, setup/compilation, memory and valid clock behavior.
+   EXP085 is running eight minutes per configuration (80 science minutes total),
+   within a two-hour allocation including setup. Record total and per-chain
+   evaluations, setup/compilation and valid clock behavior; no peak-memory claim.
    This is a hardware/depth check, not a loss-selection tournament. No n32 yet.
 2. Subject to runtime feasibility, compare exact control, parallel4 and parallel8
    on two fresh development topologies for four hours each:24 science GPU-hours.
@@ -54,9 +55,10 @@ requiring separate comparisons; neither is assumed beneficial here.
    candidate before the untouched five-pair confirmation campaign.
 
 The user subsequently clarified one GPU by default, with second-GPU overlap
-limited to short jobs capped at two hours including setup. The100-minute profile
-must fit that complete allocation; otherwise reduce its scope or run sequentially.
+limited to short jobs capped at two hours including setup. EXP085 uses80science minutes to
+leave setup/compilation room inside that complete allocation.
 The24-hour diagnostic must use the default single GPU after EXP082 finishes.
+Its concrete prospective matrix is in `parallel_four_hour_protocol.md`.
 Do not chain short overlaps into a sustained second lane.
 
 Run only after a permitted GPU slot opens, exact protocol/source/seed/runtime checks pass,
