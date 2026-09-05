@@ -117,3 +117,11 @@ progress without rewriting the optimizer. Its deterministic quadratic-clock repl
 matches all12 events from the earlier exact-control replay. Evidence:
 `run_data/round2/parallel_control_adapter_replay.json`. No active campaign imports
 this adapter. Physical-evaluator and GPU overhead verification remain outstanding.
+
+`lab/parallel_worker.py` now supplies the future probe/worker CLI for the fixed
+360/361 control/n4/n8 matrix. It binds source/runtime/public-context identity,
+checks parent GPU isolation, persists progress and failures, and reconstructs
+1h/2h/4h readouts before accepting a worker. Eleven focused worker/readout/capture
+checks pass. This adds an executable worker, not a deployed campaign: the
+GPU-free sequential runner, pinned bootstrap and Slurm package remain to prepare.
+No four-hour allocation has been submitted.
