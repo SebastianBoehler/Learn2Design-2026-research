@@ -54,3 +54,14 @@ launch rather than silently dropping its rows. Do not add n16 solely because its
 eight-minute loss happens to look good. Full-runtime evidence may nominate one
 candidate for untouched five-pair confirmation; two topologies cannot establish
 generalization or authorize submission. Preserve40GPUh and final review time.
+
+
+## Local implementation checkpoint
+
+`lab/parallel_optimizer.py` preserves the frozen EXP085 arithmetic and adds
+required durable progress callbacks every60 scored seconds. The active EXP085
+source remains unchanged. Two focused checks establish identical trace/reset/
+incumbent output against the frozen profile on a controlled clock, and propagate
+storage failure rather than concealing it. The future worker must attach source,
+base and runtime identity to each persisted checkpoint. This does not yet provide
+an executable four-hour campaign or authorize launching one.
