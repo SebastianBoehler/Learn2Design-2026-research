@@ -70,6 +70,10 @@ and paired mean delta `-0.915723`. This is not a four-hour hidden-score estimate
   The existing **14.5 GPU-hour** reservation covers probe and science; **86.86**
   hours remain unreserved, including the protected 40-hour confirmation lane.
   No source changes, automatic retries or cleanup on failure.
+  First control row (topology340, optimizer84101) hash-verified and independently
+  validated at 05:33 CEST: best feasible `0.786791`, 10,599 evaluations. No paired
+  basin result yet. Raw SHA256
+  `d6ec7a02f24c30f0970e9d855e3c9ccee5a017de05757ecd1edd04fe2666d097`.
 
 - EXP-082 fifth short pair validated September 5 at 04:30 CEST: topology 323,
   optimizer 82102, relay `0.579862` versus control `0.560483`, delta `+0.019378`.

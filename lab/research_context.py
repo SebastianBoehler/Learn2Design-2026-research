@@ -55,7 +55,7 @@ def render_context(root: Path, now: datetime) -> str:
         f"Deadline observed: {plan['deadline_verified_at']}; recheck before submission.",
         f"Freeze: {plan['candidate_freeze']}; review-ready: {plan['review_ready']}.",
         f"Plan ceiling: {total:g}/104 additional allocated GPU-hours; two GPUs total at once.",
-        f"Recorded allocation debit: {accounted:g} GPUh; at most {104-accounted:g} GPUh remain. Reconcile active ledgers before launch.",
+        f"Accounted usage plus reservations: {accounted:g} GPUh; at most {104-accounted:g} GPUh remain unreserved. Reconcile active ledgers before launch.",
         f"Submitted control: {manifest['codabench_submission_id']}, SHA256 {manifest['source_sha256']}.",
         "Read STATUS.md for current operations; dates below are not live scheduler observations.",
         f"Current plan: {plan['plan']}",
