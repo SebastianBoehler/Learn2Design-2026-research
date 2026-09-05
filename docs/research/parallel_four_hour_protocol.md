@@ -74,3 +74,10 @@ and proposal seeds. Evidence: `run_data/round2/parallel_four_hour_zero_eval.json
 CPU hashes are provenance, not a replacement for a fresh GPU identity probe.
 All GPU preparation must run in an exiting probe child; the controller must stay
 GPU-free, as now verified by EXP085R's live parent/probe gates.
+
+`lab/analysis/parallel_depth.py` reconstructs1h/2h/4h feasible incumbents and
+evaluations per chain from completed traces. Seven focused checks cover cutoff
+boundaries, future/infeasible loss exclusion, missing feasible points, incomplete
+workers and invalid clocks/counts. It is a numerical readout helper; the future
+campaign validator must separately bind source/runtime/base identity and final
+incumbents before accepting a row. No active campaign imports this helper.
