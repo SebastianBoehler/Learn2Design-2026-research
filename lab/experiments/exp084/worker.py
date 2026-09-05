@@ -10,16 +10,18 @@ from lab.basin_optimizer import run_four_chains
 from lab.campaigns.durable_json import write_json_durable
 from . import protocol
 from .identity import CONTROL, require_inputs, require_source
-from .shared import prepare, runtime, trace
+from .shared import observe_warmup, prepare, runtime, trace
 
 
 def run(topology, optimizer, proposal, arm, output, source, probe):
     task = protocol.task_id(topology, optimizer, proposal, arm)
     require_source(source)
-    if output.exists():
+    if any(p.exists() for p in (output, output.with_suffix('.probe.json'), output.with_suffix('.partial.json'), output.with_suffix('.warmup.json'))):
         raise ValueError('refusing to overwrite a completed arm')
     expected_probe = json.loads(probe.read_text())
-    if expected_probe['source'] != source or expected_probe['status'] != 'success':
+    if (expected_probe['source'] != source or expected_probe['status'] != 'success'
+            or expected_probe.get('experiment') != protocol.EXPERIMENT
+            or expected_probe.get('objective_evaluations') != 0):
         raise ValueError('probe does not authorize this source')
     provenance = runtime()
     objective, random, corpus, identity = prepare(topology, optimizer, proposal, require_inputs())
@@ -32,6 +34,8 @@ def run(topology, optimizer, proposal, arm, output, source, probe):
         'runtime': provenance, 'control_sha256': protocol.CONTROL_SHA256,
         'donor_sha256': protocol.DONOR_SHA256, 'promotion_authorized': False}
     write_json_durable(output.with_suffix('.probe.json'), metadata | {'objective_evaluations': 0})
+    observe_warmup(objective, lambda row: write_json_durable(
+        output.with_suffix('.warmup.json'), metadata | row))
     original = objective.value_and_grad_aux
 
     def observed(params):

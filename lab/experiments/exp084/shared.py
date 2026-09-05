@@ -51,3 +51,22 @@ def trace(objective):
     if len(result) != objective.eval_count:
         raise ValueError('evaluation trace count mismatch')
     return result
+
+
+def observe_warmup(objective, persist):
+    """Persist the public warmup boundary before the scored clock starts."""
+    from time import perf_counter
+    original = objective.warmup_value_and_grad_aux
+
+    def observed(*args, **kwargs):
+        if objective.eval_count != 0:
+            raise ValueError('warmup started after evaluation')
+        started = perf_counter()
+        result = original(*args, **kwargs)
+        if objective.eval_count != 0:
+            raise ValueError('warmup produced evaluations')
+        persist({'method': 'warmup_value_and_grad_aux',
+                 'wall_seconds': perf_counter() - started, 'objective_evaluations': 0})
+        return result
+
+    objective.warmup_value_and_grad_aux = observed

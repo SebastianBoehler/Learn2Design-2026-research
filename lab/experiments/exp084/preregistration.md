@@ -69,3 +69,21 @@ not copy gradients. Partial traces remain distinct from successful full-budget
 rows. SIGTERM raises a recorded failure where Python signal handling can run.
 The CPU zero-evaluation preparation smoke is under `run_data/round2/exp084_zero_eval_smoke.*`;
 this does not replace the required Galvani runtime probe.
+
+## Local operational readiness — September 5
+
+The versioned `mlcloud_plan.py` produces one-GPU probe/science packages capped
+at 30 minutes and 14 hours, rejects other campaign roots, and binds exact script
+hashes. The worker refuses existing result/probe/partial/warmup paths. Public
+warmup duration and its zero-evaluation boundary are persisted separately.
+The runner independently validates each row and the complete matrix before
+reporting success; missing/duplicate rows and altered raw hashes fail closed.
+
+Local checks: 104 required Slurm/transport tests passed; `make audit` passed
+568 tests plus artifact validation and compilation. The all-topology CPU
+preparation record is `run_data/round2/exp084_all_zero_eval.json`; it is not the
+required on-cluster runtime probe. No source hash or nonce has been frozen yet,
+and no EXP-084 job has been submitted. Next: inspect that CPU record, freeze
+source and exact deployment scope, capture live Slurm policy/identity/capacity,
+reserve the allocation ceiling in the ledger, then submit the bounded probe
+through the existing resilient controller. Science follows only a verified probe.

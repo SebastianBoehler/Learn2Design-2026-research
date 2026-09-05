@@ -60,6 +60,8 @@ and paired mean delta `-0.915723`. This is not a four-hour hidden-score estimate
 
 - EXP-084 preparation: fixed four-topology, three-arm one-hour basin screen;
   source/worker/probe/runner and offline evidence validation are local work.
+  All four CPU proposal preparations used zero evaluations; full audit passed
+  568 tests. Bounded Slurm packages and warmup records are implemented.
   No allocation or launch yet. Cluster preflight and scientific source freeze
   remain required; see `lab/experiments/exp084/preregistration.md`.
 
