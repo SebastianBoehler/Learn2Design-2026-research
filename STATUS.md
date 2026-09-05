@@ -55,6 +55,12 @@ and paired mean delta `-0.915723`. This is not a four-hour hidden-score estimate
 
 ## Latest experiments
 
+- EXP082 first four-hour pair validated September5 at18:29CEST: topology327,
+  optimizer82103, control0.674741 versus relay1.532333, delta+0.857592.
+  Both full14400second clocks and all three remote/local hashes verified.
+  One substantial harm; two pairs remain. Job2847257 continues unchanged.
+  See `research_artifact/evidence/reports/exp082_full_interim_2026-09-05.md`.
+
 - EXP087 four-hour comparison is packaged locally, not submitted or launch-
   authorized. `run_data/round2/exp087-prepared-20260905-fb411dce/manifest.json`
   binds source/control/archive/script bytes; isolated extraction reproduces the
