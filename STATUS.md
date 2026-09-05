@@ -55,6 +55,14 @@ and paired mean delta `-0.915723`. This is not a four-hour hidden-score estimate
 
 ## Latest experiments
 
+- EXP087 four-hour comparison is packaged locally, not submitted or launch-
+  authorized. `run_data/round2/exp087-prepared-20260905-fb411dce/manifest.json`
+  binds source/control/archive/script bytes; isolated extraction reproduces the
+  fingerprint and JAX-free parent imports.19 focused checks and real CPU control
+  lifecycle check passed. One GPU26h includes24science hours; run only after082
+  and explicit launch authorization/fresh cluster and GPU runtime gates.
+  Protocol: `docs/research/parallel_four_hour_protocol.md`.
+
 - EXP086 completed September5 at15:29:28CEST, job2847876 exit0:0,5596seconds
   (1.554444GPUh). Both pairs independently validated;30 science/control files
   plus source/observer hashes verified. Topology371 reverses the early signal:
