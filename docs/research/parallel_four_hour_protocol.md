@@ -95,3 +95,10 @@ Python/NumPy RNG seeds and returns a JAX key; it does not start logging or evalu
 Pass the frozen optimizer seed explicitly to avoid its system-random default.
 The separately seeded, already generated proposal member remains the explicit
 initial parameter. The deployed evaluator fingerprint must still match preflight.
+
+`lab/scalar_trace.py` now captures accepted scalar evaluations and60-second
+progress callbacks around the exact optimizer's Objective method. It returns the
+original result unchanged, makes no extra evaluations, excludes unlogged expired
+calls and restores the method even on storage failure. Two focused boundary
+checks pass (nine with the depth readout suite). Actual evaluator/control replay
+and instrumentation overhead still need verification before campaign freeze.
