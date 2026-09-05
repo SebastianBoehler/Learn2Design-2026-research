@@ -53,6 +53,15 @@ and paired mean delta `-0.915723`. This is not a four-hour hidden-score estimate
 
 ## Latest experiments
 
+- EXP-084 stopped September 5 at 09:37:57 CEST: exact science2847606
+  `FAILED|1:0`, 18,544 seconds. The topology341 corpus worker completed, but
+  frozen validation rejected 10,596 chain steps versus 10,595 logged evaluations.
+  Four earlier rows independently revalidate; the fifth is not accepted.
+  All 28 science raw/log/ledger files match remote SHA256; remote root retained.
+  No retry or cleanup. Probe plus science used 5.201389 GPU-hours.
+  See `research_artifact/evidence/reports/exp084_failure_2026-09-05.md`.
+  EXP-082 remains running; only one GPU slot is occupied by these campaigns.
+
 - EXP-082 eight primary short pairs validated September 5 at 09:33 CEST:
   topology326/optimizer82102 relay `0.483684` versus control `0.444787`,
   delta `+0.038897`. Across four topologies and two optimizer seeds: three
