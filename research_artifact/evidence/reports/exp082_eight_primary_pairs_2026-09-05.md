@@ -35,3 +35,16 @@ at3549.7842712402344 seconds. Remote/local raw SHA256 is
 `ad0a1ea51b7807c8f842c0764ae73739ee967717f20541218be916835333b501`.
 Without the matching control and corpus rows, this does not establish a paired
 result. No deployed source, submission or cloud resource was changed.
+
+
+## Exact repeat, validated at11:12CEST
+
+The ninth short pair, topology323/optimizer82101/replicate1, independently
+validates at control0.6803658959640242 and relay0.7552469673006533,
+delta+0.07488107133662913. The original delta was-0.10091872066288565:
+the outcome reverses. Keep this repeat separate from the eight primary pairs.
+All four raw JSON hashes match remote bytes; pair SHA256 is
+`d9b3d3c771ab1ab77b207a3a762fb7079bed907e37c0d5aecaf89def48c7a680`.
+Independent output is `science-evidence/repeat_validation.json`. The first full
+pair directory and completed short summary are timestamped around10:24CEST.
+Job2847257 continues its frozen three-pair four-hour stage. No gate is changed.

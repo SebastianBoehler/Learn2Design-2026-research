@@ -55,6 +55,15 @@ and paired mean delta `-0.915723`. This is not a four-hour hidden-score estimate
 
 ## Latest experiments
 
+- EXP082 exact repeat validated September5 at11:12CEST: topology323/seed82101
+  relay0.755247 versus control0.680366, delta+0.074881; original delta-0.100919.
+  All nine short rows complete; the eight-primary-pair aggregate stays unchanged.
+  Repeat SHA256 `d9b3d3c771ab1ab77b207a3a762fb7079bed907e37c0d5aecaf89def48c7a680`.
+  Three full four-hour pairs began around10:24; estimated terminal tomorrow
+  September6 at11:00–12:00CEST, hard allocation end18:43. No promotion.
+  EXP085 zero-evaluation GPU probe fetched and hash-verified; runtime is the
+  expected A100/x64/evaluator, both topology identities bound. Both jobs running.
+
 - EXP-085 profile launched September5 around11:05 CEST as exact Galvani job
   **2847777**, usergfh527/accountgehler, one A100,4CPU/32G, hard two-hour
   allocation including setup. Ten eight-minute cells: populations1/2/4/8/16
