@@ -28,6 +28,15 @@ Raw SHA256:
 - `exp085-t350-n1.json`: `bbfe2a1924c10ec61c0dc7cc8130c4d1d266d5d66c753b954f788cecaf8bd598`
 - `exp085-t350-n2.json`: `6111e0c982b355f4f6db5206806c8fdebe348e16e222c364ed8eba03736fe5ad`
 
-The n4 worker is underway. Wait for n4/n8 and the second topology before
-assessing runtime feasibility. The allocation ends no later than13:53:32 CEST.
+At12:31, n4 also passed independent trace reconstruction, runtime/parent gates
+and remote/local hash verification. It completed2964 evaluations,741 per chain,
+6.17494 evaluations/s, best feasible loss4.3036249825; warmup103.2262 seconds
+and total worker615.5473 seconds. Evidence: `third-row-validation.json`.
+Raw `exp085-t350-n4.json` SHA256:
+`4e49450519743be99384a3f5c8f3e91a52e38866fc15a30605225c42186caac5`.
+This establishes that n4 can complete this cell after probe isolation, where
+the original allocation ran out of memory. It does not establish n8 capacity
+or a performance advantage. Relative to n1, throughput is2.25x while per-chain
+depth is56%. The n8 worker is underway. Wait for the remaining five cells.
+The allocation ends no later than13:53:32 CEST.
 The cancelled original EXP085 remains a separate memory-confounded campaign.

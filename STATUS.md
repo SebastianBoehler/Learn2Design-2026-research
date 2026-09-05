@@ -55,6 +55,11 @@ and paired mean delta `-0.915723`. This is not a four-hour hidden-score estimate
 
 ## Latest experiments
 
+- EXP085R n4/topology350 independently validated September5 at12:31CEST:
+  2964 evaluations,741 per chain,loss4.303625. It completes after probe isolation,
+  unlike the memory-confounded original allocation. Three of eight cells valid;
+  n8 underway. Raw SHA and reconstruction are in the interim profile report.
+
 - EXP085R first two rows independently validated September5 at12:19CEST.
   Topology350 n1/n2:1320/2102 total evaluations,1320/1051 per chain,
   losses0.923848/3.895571. Parent GPU isolation and raw remote/local hashes pass.
