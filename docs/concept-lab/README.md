@@ -69,8 +69,25 @@ then `mean_G s(pi, G)` over ten hidden topologies. EXP-072's parallel-8 arm was
 chains 1--7 used independent random starts on the same topology. They did not
 all depart from one identical point. Across topologies, the neighboring terms are
 **per-instance algorithm selection/configuration** and **learning to optimize**.
-The target is strong expected performance, not proof that every global minimum
-was found.
+The interactive terrain is an analytic teaching surface over abstract coordinates
+`u, v`. Its height and brightness encode loss; hatching marks an independent
+feasibility constraint. The 3D surface and contour map show the same function.
+Playback starts paused; use the scrubber, Play/Pause, and rotation controls to
+inspect it. Topology switches retain the selected progress for comparison.
+
+The paths are scripted, not measured optimizer trajectories. A feasible seed
+design initializes the archive; fixed evaluation samples update it, so scrubbing
+cannot rewrite history. At 58% of the illustration one path jumps to the best
+feasible observation recorded before the jump. That illustrative timing is not
+the submission's 20%/60% schedule. Paths are overlaid on the surface for
+legibility; the contour view removes perspective occlusion.
+
+An optical graph describes component connections; its drawing coordinates are
+not optical path lengths. A landscape describes possible settings, not locations
+inside that instrument. A real two-coordinate slice would require fixing all
+remaining coordinates and evaluating the objective throughout the slice. These
+analytic surfaces are not such measurements. Changing topology reshapes that
+schematic landscape. The target is strong expected performance, not one shared minimum or proof that every global minimum was found.
 
 ## 2. Adam coordinates are not physical coordinates
 
@@ -82,7 +99,14 @@ theta = lower + (upper - lower) * sigmoid(z)
 sigmoid(z) = 1 / (1 + exp(-z))
 ```
 
-The derivative is `sigmoid(z) * (1 - sigmoid(z))`. Near the middle of an
+Here “latent” means internal optimizer coordinates, not a learned embedding.
+`z` and `theta` have the same dimensionality. Plotting `L(G, map(z))` instead of
+`L(G, theta)` changes coordinate geometry without changing the designs being
+represented. The linked sigmoid plot shows the current setting and the setting
+after `delta_z = +1`; the same coordinate step produces less physical movement
+near either bound.
+
+The derivative of sigmoid is `sigmoid(z) * (1 - sigmoid(z))`. Near the middle of an
 interval, an update in `z` produces relatively large physical movement. Near
 either bound, the same update is compressed. Hence an Adam learning rate is not a
 constant physical step length.
@@ -146,7 +170,8 @@ The current point is transient search state. The archive is protected scoreable
 state. An infeasible current proposal can influence the future trajectory but can
 never replace the feasible archive.
 
-The lab's 2D surface is an explicit analytic teaching construction. It is not a
+The archive example uses a separate 2D analytic teaching construction, with its
+own labeled loss range and hatched feasibility mask. It is not a
 measured UIFO landscape. Sparse checkpoints cannot reconstruct the real roughly
 200-dimensional geometry, so no interpolated empirical surface is presented.
 

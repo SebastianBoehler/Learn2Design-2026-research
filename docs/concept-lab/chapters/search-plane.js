@@ -14,12 +14,17 @@ function project([x, y]) {
 
 function color(value, min, max) {
   const t = (value - min) / (max - min);
-  return `hsl(${62 + t * 168} 48% ${73 - t * 35}%)`;
+  return `hsl(173 ${44 - t * 24}% ${78 - t * 56}%)`;
 }
 
-function searchPlane(current, archive, showTransit) {
-  const svg = svgElement("svg", { viewBox: "0 0 520 530", role: "img", "aria-label": "Schematic analytic loss plane with feasibility mask, current point, and feasible archive" });
-  const cells = 24;
+function searchPlane(current, archive, showTransit, origin) {
+  const svg = svgElement("svg", { viewBox: "0 0 540 558", role: "img", "aria-label": "Schematic analytic loss plane with feasibility mask, current point, and feasible archive" });
+  const pattern = svgElement("pattern", { id: "plane-infeasible", width: 10, height: 10, patternUnits: "userSpaceOnUse" });
+  pattern.append(svgElement("path", { d: "M -2 2 L 2 -2 M 0 10 L 10 0 M 8 12 L 12 8", stroke: "#a02c25", "stroke-width": 1.2 }));
+  const defs = svgElement("defs");
+  defs.append(pattern);
+  svg.append(defs);
+  const cells = 32;
   const values = [];
   for (let row = 0; row < cells; row += 1) {
     for (let column = 0; column < cells; column += 1) {
@@ -39,15 +44,17 @@ function searchPlane(current, archive, showTransit) {
       width: cellSize + 0.3,
       height: cellSize + 0.3,
       fill: color(loss, minimum, maximum),
-      opacity: feasible ? 1 : 0.34,
     }));
+    if (!feasible) svg.append(svgElement("rect", { x: OFFSET + column * cellSize, y: OFFSET + row * cellSize,
+      width: cellSize, height: cellSize, fill: "url(#plane-infeasible)" }));
   });
   svg.append(svgElement("rect", { x: OFFSET, y: OFFSET, width: SIZE, height: SIZE, fill: "none", stroke: "#15213a", "stroke-width": 3 }));
   const [cx, cy] = project(current);
   const [ax, ay] = project(archive);
   if (showTransit) {
     const proposal = project([1.65, 1.15]);
-    svg.append(svgElement("path", { d: `M ${cx} ${cy} Q 420 170 ${proposal[0]} ${proposal[1]}`, fill: "none", stroke: "#fff", "stroke-width": 5, "stroke-dasharray": "8 6" }));
+    const [ox, oy] = project(origin);
+    svg.append(svgElement("path", { d: `M ${ox} ${oy} L ${proposal[0]} ${proposal[1]}`, fill: "none", stroke: "#fff", "stroke-width": 5, "stroke-dasharray": "8 6" }));
   }
   svg.append(
     svgElement("circle", { cx, cy, r: 10, fill: "#fff", stroke: "#15213a", "stroke-width": 4 }),
@@ -58,21 +65,27 @@ function searchPlane(current, archive, showTransit) {
     label.textContent = text;
     svg.append(label);
   });
+  [["u →", 265, 535], ["v ↑", 16, 270], [`Teaching loss: ${minimum.toFixed(1)} light → ${maximum.toFixed(1)} dark`, 265, 556]].forEach(([value, x, y]) => {
+    const label = svgElement("text", { x, y, fill: "#5f625c", "font-size": 14, "text-anchor": "middle" });
+    label.textContent = value;
+    svg.append(label);
+  });
   return svg;
 }
 
 
 export function renderSearchPlane(root, state) {
-  let current = [...state.currentPoint];
+  const origin = [...state.currentPoint];
+  let current = [...origin];
   let transited = false;
   const planeRoot = element("div", { className: "search-plane" });
   const pointMetric = metric("Current point", `(${current.map((v) => v.toFixed(2)).join(", ")})`);
-  const archiveMetric = metric("Feasible archive", `(${state.archivePoint.map((v) => v.toFixed(2)).join(", ")})`, `loss ${state.archiveLoss.toFixed(2)}`);
+  const archiveMetric = metric("Feasible archive", `(${state.archivePoint.map((v) => v.toFixed(2)).join(", ")})`, `teaching loss ${analyticSurface(...state.archivePoint).toFixed(2)}`);
   const feasibilityMetric = metric("Current feasibility", feasiblePoint(...current) ? "feasible" : "not feasible");
   const status = element("p", { className: "transit-status", text: "The white circle is the transient optimizer point; the star is protected memory." });
   const button = element("button", { className: "action-button", text: "Send a proposal through infeasible space" });
   const redraw = () => {
-    planeRoot.replaceChildren(searchPlane(current, state.archivePoint, transited));
+    planeRoot.replaceChildren(searchPlane(current, state.archivePoint, transited, origin));
     pointMetric.querySelector(".metric-value").textContent = `(${current.map((v) => v.toFixed(2)).join(", ")})`;
     const feasible = feasiblePoint(...current);
     feasibilityMetric.querySelector(".metric-value").textContent = feasible ? "feasible" : "not feasible";
@@ -81,7 +94,7 @@ export function renderSearchPlane(root, state) {
   };
   button.addEventListener("click", () => {
     transited = !transited;
-    current = transited ? [1.65, 1.15] : [...state.currentPoint];
+    current = transited ? [1.65, 1.15] : [...origin];
     button.textContent = transited ? "Return to the fork state" : "Send a proposal through infeasible space";
     status.textContent = transited
       ? "The current point is infeasible, but the best-feasible archive is unchanged and remains scoreable."
@@ -91,7 +104,7 @@ export function renderSearchPlane(root, state) {
 
   root.replaceChildren(element("article", { className: "chapter" }, [
     element("h2", { text: "The trajectory may cross danger. The archive must not." }),
-    element("p", { className: "lede", text: "This normalized plane is an analytic teaching projection of a much larger search. It lets us separate the optimizer's transient current point from the best physically feasible point preserved for scoring." }),
+    element("p", { className: "lede", text: "This separate analytic example uses abstract coordinates u and v, rather than positions in the instrument. It is not a slice of measured UIFO data. It lets us separate the optimizer's transient current point from the best physically feasible point preserved for scoring." }),
     evidenceBadge("schematic", "concept_lab/teaching_model.py", "Analytic 2D construction; not measured UIFO geometry."),
     element("div", { className: "plane-layout" }, [
       element("section", { className: "interactive-panel" }, [planeRoot]),
@@ -99,7 +112,7 @@ export function renderSearchPlane(root, state) {
         element("div", { className: "metric-grid one" }, [pointMetric, feasibilityMetric, archiveMetric]),
         element("div", { className: "legend-list" }, [
           element("p", { text: "Color = analytic teaching loss" }),
-          element("p", { text: "Faded cells = physically infeasible" }),
+          element("p", { text: "Hatched cells = physically infeasible" }),
           element("p", { text: "○ = transient current point" }),
           element("p", { text: "★ = best feasible archive" }),
         ]),
@@ -109,7 +122,7 @@ export function renderSearchPlane(root, state) {
     ]),
     explanation(
       "Why the search may cross an infeasible region",
-      "Not necessarily. A useful trajectory can pass through infeasible regions. The invariant is that an infeasible point never replaces the separate feasible archive.",
+      "A useful trajectory can pass through infeasible regions. The invariant is that an infeasible point never replaces the separate feasible archive.",
     ),
     element("section", { className: "equation-block" }, [
       element("p", { className: "equation", text: "archiveₜ₊₁ = better feasible(currentₜ₊₁, archiveₜ)" }),

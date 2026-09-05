@@ -7,18 +7,22 @@ function interferometerDemo() {
   const heading = element("h3", { text: "A gravitational wave changes relative path length" });
   const explanation = element("p", {
     className: "muted",
-    text: "The motion below is deliberately exaggerated. Real strain is tiny; interference lets the detector convert relative arm-length change into light at the output.",
+    text: "The motion below is deliberately exaggerated. Real strain is tiny; the mirrors and beam endpoints move together here to show the changing paths. The output bar illustrates contrast, not calibrated optical power.",
   });
   const svg = svgElement("svg", { viewBox: "0 0 760 270", role: "img", "aria-label": "Schematic Michelson interferometer with two perpendicular arms" });
   const beam = svgElement("g", { stroke: "#c76700", "stroke-width": 8, fill: "none", "stroke-linecap": "round" });
   const horizontal = svgElement("line", { x1: 80, y1: 155, x2: 650, y2: 155 });
   const vertical = svgElement("line", { x1: 360, y1: 155, x2: 360, y2: 45 });
   beam.append(horizontal, vertical);
+  const outputBeam = svgElement("line", { x1: 360, y1: 155, x2: 360, y2: 222, stroke: "#c76700", "stroke-width": 6, opacity: 0 });
+  beam.append(outputBeam);
+  const horizontalMirror = svgElement("rect", { x: 642, y: 119, width: 12, height: 72, rx: 4 });
+  const verticalMirror = svgElement("rect", { x: 324, y: 38, width: 72, height: 12, rx: 4 });
   const optics = svgElement("g", { fill: "#fff", stroke: "#15213a", "stroke-width": 4 });
   optics.append(
     svgElement("circle", { cx: 360, cy: 155, r: 18 }),
-    svgElement("rect", { x: 642, y: 119, width: 12, height: 72, rx: 4 }),
-    svgElement("rect", { x: 324, y: 38, width: 72, height: 12, rx: 4 }),
+    horizontalMirror,
+    verticalMirror,
     svgElement("circle", { cx: 80, cy: 155, r: 24 }),
     svgElement("rect", { x: 349, y: 222, width: 22, height: 36, rx: 4 }),
   );
@@ -44,6 +48,9 @@ function interferometerDemo() {
     const amount = Number(slider.value);
     horizontal.setAttribute("x2", 650 + amount * 0.18);
     vertical.setAttribute("y2", 45 + amount * 0.12);
+    horizontalMirror.setAttribute("x", 642 + amount * 0.18);
+    verticalMirror.setAttribute("y", 38 + amount * 0.12);
+    outputBeam.setAttribute("opacity", Math.abs(amount) / 100);
     readout.value = `h = ΔL/L = ${amount >= 0 ? "+" : ""}${(amount / 100).toFixed(2)} (illustrative)`;
     interference.querySelector(".interference-fill").style.width = `${Math.abs(amount)}%`;
     interference.querySelector("span").textContent = Math.abs(amount) < 4 ? "dark output" : "light reaches detector";

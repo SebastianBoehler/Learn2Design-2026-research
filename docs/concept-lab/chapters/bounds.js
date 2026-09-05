@@ -1,5 +1,6 @@
 import { element, evidenceBadge, explanation, metric } from "../components.js";
 import { sigmoidMap } from "../plots.js";
+import { coordinateGeometry, coordinateStep } from "../coordinate-geometry.js";
 import { updateState } from "../state.js";
 
 
@@ -10,13 +11,17 @@ export function renderBounds(root, state) {
   const movementMetric = metric("Local movement", "dθ/dz = 0.250", "compression factor");
   const marker = element("span", { className: "bound-marker", attributes: { "aria-hidden": "true" } });
   const status = element("p", { className: "bound-status" });
+  const geometry = element("div", { className: "coordinate-geometry" });
+  const stepCopy = element("p", { className: "muted" });
   const update = () => {
     const z = Number(slider.value);
     const theta = sigmoidMap(z);
     const derivative = theta * (1 - theta);
     zMetric.querySelector(".metric-value").textContent = `z = ${z.toFixed(2)}`;
-    thetaMetric.querySelector(".metric-value").textContent = `θ = ${theta.toFixed(3)}`;
-    movementMetric.querySelector(".metric-value").textContent = `dθ/dz = ${derivative.toFixed(3)}`;
+    thetaMetric.querySelector(".metric-value").textContent = `θ = ${theta.toFixed(4)}`;
+    movementMetric.querySelector(".metric-value").textContent = `dθ/dz = ${derivative.toFixed(4)}`;
+    geometry.replaceChildren(coordinateGeometry(z));
+    stepCopy.textContent = `Filled dot: current setting. Open dot: after Δz = +1. The same optimizer step changes θ by ${(coordinateStep(z).next - theta).toFixed(4)} here. The amber horizontal segment is Δz; its vertical segment is the physical change Δθ.`;
     marker.style.left = `${theta * 100}%`;
     status.textContent = derivative < 0.02
       ? "Near a bound, a large optimizer-coordinate move becomes a tiny physical move."
@@ -28,10 +33,13 @@ export function renderBounds(root, state) {
   root.replaceChildren(element("article", { className: "chapter" }, [
     element("h2", { text: "Adam searches an unbounded space. The instrument never leaves its box." }),
     element("p", { className: "lede", text: "The submitted optimizer stores coordinates z on the whole real line. A sigmoid maps each z into a valid physical interval before the simulator sees it." }),
+    element("p", { text: "Here, latent coordinates means the optimizer’s internal z values. There is no learned encoder or lower-dimensional embedding. z and θ have the same number of coordinates; the map changes their scale. A loss plotted over z is L(G, map(z)), so its slopes can look different from a plot over physical θ even though both describe the same designs." }),
     evidenceBadge("schematic", "bounded-coordinate teaching model", "The [0, 1] interval is normalized."),
     element("section", { className: "interactive-panel" }, [
       element("label", { className: "control-label", text: "Move the unbounded coordinate z" }),
       slider,
+      geometry,
+      stepCopy,
       element("div", { className: "bound-track" }, [
         element("span", { text: "lower = 0" }),
         element("span", { text: "upper = 1" }),
@@ -42,7 +50,7 @@ export function renderBounds(root, state) {
     ]),
     explanation(
       "Box-valid does not mean physically feasible",
-      "No. Box bounds make each parameter individually valid. Physical feasibility is a later coupled test on simulated optical powers.",
+      "Box bounds make each parameter individually valid. Physical feasibility is a later coupled test on simulated optical powers.",
     ),
     element("section", { className: "equation-block" }, [
       element("p", { className: "equation", text: "θ = lower + (upper − lower) · σ(z)" }),

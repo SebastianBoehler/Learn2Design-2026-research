@@ -3,25 +3,25 @@ import { svgElement } from "../plots.js";
 
 
 function topologyDiagram() {
-  const svg = svgElement("svg", { viewBox: "0 0 760 310", role: "img", "aria-label": "Schematic optical topology graph" });
-  const edges = [[95, 150, 250, 150], [250, 150, 430, 70], [250, 150, 430, 230], [430, 70, 620, 150], [430, 230, 620, 150], [620, 150, 700, 150]];
-  const edgeGroup = svgElement("g", { stroke: "#8b94a4", "stroke-width": 5, fill: "none" });
-  edges.forEach(([x1, y1, x2, y2]) => edgeGroup.append(svgElement("line", { x1, y1, x2, y2 })));
+  const svg = svgElement("svg", { viewBox: "0 0 540 300", role: "img", "aria-label": "Optical connection graph with parameter indices: laser theta 1, splitter theta 2, mirror theta 3, squeezer theta 4 and 5" });
   const nodes = [
-    [95, 150, "laser", "#fff2d8"], [250, 150, "splitter", "#e1f3ef"],
-    [430, 70, "mirror", "#fff"], [430, 230, "squeezer", "#ebf1fb"],
-    [620, 150, "combiner", "#e1f3ef"], [700, 150, "detector", "#fff0ed"],
+    [45, 150, "laser", "θ₁"], [150, 150, "splitter", "θ₂"],
+    [290, 60, "mirror", "θ₃"], [290, 230, "squeezer", "θ₄, θ₅"],
+    [415, 150, "combiner", ""], [500, 150, "detector", ""],
   ];
-  svg.append(edgeGroup);
-  nodes.forEach(([x, y, label, color]) => {
-    svg.append(svgElement("circle", { cx: x, cy: y, r: 48, fill: color, stroke: "#15213a", "stroke-width": 3 }));
-    const text = svgElement("text", { x, y: y + 5, fill: "#15213a", "font-size": 15, "font-weight": 700, "text-anchor": "middle" });
-    text.textContent = label;
-    svg.append(text);
+  [[0, 1], [1, 2], [1, 3], [2, 4], [3, 4], [4, 5]].forEach(([a, b]) => {
+    svg.append(svgElement("line", { x1: nodes[a][0], y1: nodes[a][1], x2: nodes[b][0], y2: nodes[b][1], stroke: "#8b9c95", "stroke-width": 2 }));
+  });
+  nodes.forEach(([x, y, name, coordinate]) => {
+    svg.append(svgElement("circle", { cx: x, cy: y, r: 29, fill: coordinate ? "#e7f1ef" : "#fff", stroke: "#006f68", "stroke-width": 2 }));
+    [[coordinate, y + 5, "#006f68"], [name, y + 51, "#151714"]].forEach(([value, ty, fill]) => {
+      const label = svgElement("text", { x, y: ty, fill, "font-size": 15, "text-anchor": "middle" });
+      label.textContent = value;
+      svg.append(label);
+    });
   });
   return svg;
 }
-
 
 export function renderTopology(root, state) {
   const definitions = [
@@ -51,13 +51,13 @@ export function renderTopology(root, state) {
       element("section", { className: "interactive-panel" }, [
         element("h3", { text: "Fixed discrete structure" }),
         topologyDiagram(),
-        element("p", { className: "muted", text: "The real UIFO graph is larger. This diagram teaches the distinction between structure and settings." }),
+        element("p", { className: "muted", text: "Lines show optical connections. Node positions are for readability, not physical distances. Matching θ indices connect each component to its tunable settings." }),
       ]),
       element("section", { className: "interactive-panel" }, [
         element("h3", { text: "Aligned continuous vector θ" }),
         element("div", { className: "parameter-table" }, parameterRows.map(([node, property, range], index) =>
           element("div", { className: "parameter-row" }, [
-            element("code", { text: `θ${index + 1}` }),
+            element("code", { text: index === 3 ? "θ₄, θ₅" : `θ${index + 1}` }),
             element("strong", { text: `${node} · ${property}` }),
             element("span", { text: range }),
           ]),
@@ -67,7 +67,7 @@ export function renderTopology(root, state) {
     ]),
     explanation(
       "Topology seeds and optimizer seeds test different things",
-      "No. It is another stochastic attempt on the same outer problem. Generalization is tested across topology graphs, not optimizer seeds.",
+      "Changing the optimizer seed creates another stochastic attempt on the same outer problem. Generalization is tested across topology graphs, not optimizer seeds.",
     ),
     element("section", { className: "equation-block" }, [
       element("p", { className: "equation", text: "topology G fixed  →  choose θ ∈ Θ(G)" }),
