@@ -55,6 +55,11 @@ and paired mean delta `-0.915723`. This is not a four-hour hidden-score estimate
 
 ## Latest experiments
 
+- EXP086 live probe verified at14:04CEST: A10040GB/x64, zero probe evaluations,
+  expected source, parent714810 and exited probe714811 absent from GPU contexts.
+  Runtime/probe-gate remote/local hashes match. Topology370 prefix is scoring
+  and writing progress; both exact jobs2847876/2847257 remain running.
+
 - EXP086 launched with explicit renewed short-overlap authorization September5
   at13:56:12CEST, exact Galvani gfh527/gehler job2847876, one A1004CPU32G,
   hard end15:56:12 including setup. EXP082 continues unchanged.
