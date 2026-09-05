@@ -79,10 +79,15 @@ submission-facing decision; no tuning on confirmation results.
   source binding, pinned runtime and one26h Slurm package through the established
   held-submit/readback/release controller. No pasted sbatch submission.
 
-Focused tests cover cutoff leakage, initial-state drift, malformed evidence,
-worker failure isolation, missing output, source identity and exact script hashes.
-Physical-evaluator replay and GPU overhead preflight remain outstanding. Do not
-mistake deterministic quadratic tests for real scientific performance evidence.
+Nineteen focused tests pass across worker, runner, plan, optimizer and trace
+boundaries. They cover cutoff leakage, initial-state drift, malformed evidence,
+failure isolation, missing output, source identity and exact script hashes.
+The exact-control adapter also passes a real CPU UIFO lifecycle check on already
+used topology370: one accepted evaluation from its saved feasible archive, with
+trace/count agreement. Its2-second requested clock ended at5.96seconds after an
+in-flight call; this is CPU lifecycle evidence, not GPU throughput or performance.
+Evidence: `run_data/round2/control_real_evaluator_smoke.json`. GPU compatibility
+and instrumentation overhead preflight remain outstanding.
 
 Freeze a fresh exact exp087- deployment below
 `/mnt/lustre/work/gehler/gfh527/learn2design` only at launch preparation. After
