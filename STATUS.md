@@ -58,18 +58,24 @@ and paired mean delta `-0.915723`. This is not a four-hour hidden-score estimate
   `24f969b9c8b6a1c7952a976d70afd10584ec2e14e1e17fec803b2387551d505a`.
   Exact science job 2847257 remained RUNNING at 02:43 CEST, elapsed 8:00:23.
 
-- EXP-084 probe launched September 5, about 03:54 CEST: exact Galvani job
-  **2847596**, user gfh527/account gehler, one A100 slot, 30-minute cap.
-  Science has not been submitted. Source is frozen at
-  `9a374869edaf496b0c89cdba996cec280b0ebfbccbc63cb4a73cd8fa4835839c`;
-  remote root `/mnt/lustre/work/gehler/gfh527/learn2design/exp084-basin-20260905-0154-9a374869`.
-  Local deployment and controller evidence live under the same basename in
-  `run_data/exp084/`. All four CPU preparations used zero evaluations; full
-  audit passed 568 tests and required controller tests passed 104 tests.
-  Probe + science reserve **14.5 allocated GPU-hours**, leaving **86.86**
-  unreserved after EXP-083. The 40-hour confirmation reserve remains protected.
-  Verify probe success, source/runtime/identities and terminal accounting before
-  the single science submission; do not retry the probe or edit deployed source.
+- EXP-084 science launched September 5 at about 04:29 CEST as exact Galvani
+  job **2847606**, user gfh527/account gehler, one GPU, 14-hour cap. First worker
+  passed exact GPU-probe identity before evaluation. Probe **2847596** completed
+  `0:0` in 181 seconds; logs, controller records and runtime hashes verified.
+  Source remains `9a374869edaf496b0c89cdba996cec280b0ebfbccbc63cb4a73cd8fa4835839c`.
+  Remote root `/mnt/lustre/work/gehler/gfh527/learn2design/exp084-basin-20260905-0154-9a374869`;
+  local evidence under the same basename in `run_data/exp084/`.
+  CPU/GPU parameter hashes differ; topology bases, donor choices and mappings
+  agree. The frozen worker enforces full equality with the GPU probe, not CPU.
+  The existing **14.5 GPU-hour** reservation covers probe and science; **86.86**
+  hours remain unreserved, including the protected 40-hour confirmation lane.
+  No source changes, automatic retries or cleanup on failure.
+
+- EXP-082 fifth short pair validated September 5 at 04:30 CEST: topology 323,
+  optimizer 82102, relay `0.579862` versus control `0.560483`, delta `+0.019378`.
+  First five pairs: two wins and three harms, descriptive mean `+0.063132`.
+  These reuse four topologies across seeds, not five independent topologies.
+  Fifth pair SHA256 `191991cc27ecc0feebb16d8f5472b252bc2223cc76adbc4741faca236d180c39`.
 
 - EXP-082 interim update, September 5 at 00:00 CEST: third short pair
   (topology 325 / optimizer 82101) is independently validated: relay `1.457982`

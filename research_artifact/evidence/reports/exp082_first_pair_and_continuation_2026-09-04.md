@@ -124,3 +124,14 @@ The raw pair SHA256 is
 Remote and local hashes matched before independent `lab.analysis.exp082`
 validation. Retained validation is `science-evidence/fourth_pair_validation.json`
 below the exact EXP-082 local campaign root documented in STATUS.md.
+
+## Fifth-pair checkpoint — September 5, 04:30 CEST
+
+Topology 323 / optimizer 82102 completed with control 0.5604834862918053,
+relay 0.5798618431859152, paired delta +0.019378356894109827. BFGS improved
+the prefix archive but did not outperform the control tail. All remote/local
+raw hashes matched; independent trace validation passed. Raw pair SHA256:
+`191991cc27ecc0feebb16d8f5472b252bc2223cc76adbc4741faca236d180c39`.
+The first five pairs have two relay wins and three harms, descriptive mean
++0.06313165198713073. They span four topologies with repeated seeds, not five
+independent topology samples. The frozen campaign continues; no promotion.
