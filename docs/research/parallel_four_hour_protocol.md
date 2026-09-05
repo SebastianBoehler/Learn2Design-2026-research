@@ -89,6 +89,9 @@ logging itself. The future worker must pass population member0 explicitly and
 must not start logging before invoking this method. Capture accepted evaluations
 through the Objective boundary without changing the submitted optimizer bytes;
 verify that instrumentation preserves evaluation results and admission counts.
-The local environment does not currently expose dfbench source, so checking the
-installed `OptimizationAlgorithm.prepare` behavior remains a runtime preflight
-requirement before freezing this adapter.
+Installed dfbench source was located with an ignore-aware search on September5.
+`OptimizationAlgorithm.prepare` sets space mode, algorithm label, Objective seed,
+Python/NumPy RNG seeds and returns a JAX key; it does not start logging or evaluate.
+Pass the frozen optimizer seed explicitly to avoid its system-random default.
+The separately seeded, already generated proposal member remains the explicit
+initial parameter. The deployed evaluator fingerprint must still match preflight.
