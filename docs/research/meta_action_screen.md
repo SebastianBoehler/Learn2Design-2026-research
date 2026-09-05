@@ -77,3 +77,9 @@ Test-group outcomes cannot tune the threshold, rescue blend, artifact, or tail
 budget. A positive short-horizon selector result still requires the untouched
 four-hour confirmation lane. Neither current experiment has supplied evidence
 for combining this selector with BFGS or corpus proposals.
+
+September 5 local checks: `lab/tests/test_meta_action_contract.py` passes three
+zero-evaluation cases against the unchanged rescue helper: eligible fixed point
+with zero changed coordinates, bit-preserved ineligible saturated coordinate,
+and insufficient-support no-op. The input array remains unchanged. These checks
+validate rescue semantics; they do not constitute a new action-label campaign.
