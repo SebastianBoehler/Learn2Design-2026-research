@@ -10,17 +10,24 @@ def _plan():
     return json.loads((Path(__file__).resolve().parents[2] / "lab/round2.json").read_text())
 
 
-def test_current_plan_preserves_confirmation_and_total_budget():
+def test_current_plan_preserves_confirmation_and_work_estimates():
     plan = _plan()
     assert validate_plan(plan) == 104
     confirmation = next(row for row in plan["workstreams"] if row["id"] == "confirmation")
     assert confirmation["science_gpu_hours"] == 40
 
 
-def test_cannot_overbook_or_spend_confirmation_reserve_twice():
+def test_deadline_budget_allows_more_than_old_gpu_ceiling():
     plan = _plan()
-    plan["workstreams"][0]["science_gpu_hours"] += 1
-    with pytest.raises(ValueError, match="ceiling"):
+    plan["workstreams"][0]["science_gpu_hours"] += 200
+    assert validate_plan(plan) == 304
+
+
+@pytest.mark.parametrize('value', [-1, float('inf'), float('nan')])
+def test_work_estimates_must_be_finite_nonnegative(value):
+    plan = _plan()
+    plan["workstreams"][0]["science_gpu_hours"] = value
+    with pytest.raises(ValueError, match="finite"):
         validate_plan(plan)
 
 

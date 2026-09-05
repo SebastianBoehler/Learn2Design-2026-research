@@ -23,9 +23,12 @@ Last reconciled: 2026-09-05
 - Round 2 ends **September 13, 2026 at 13:59 CEST**, verified on the live
   phase page September 4 at 21:32 CEST. Recheck portal state before submission.
 - Current top-ten research plan: `docs/research/round2.md`; resume with
-  `make context`. The user confirmed **104 additional allocated GPU-hours**
-  and at most **two concurrent GPUs including EXP-082**. The plan reserves
-  40 science hours for untouched four-hour confirmation and 20 for overhead.
+  `make context`. On September 5 the user replaced the former 104 additional
+  GPU-hour ceiling with **time remaining until Round 2 submission**. ML Cloud
+  research is deadline-limited, with at most **two concurrent GPUs**. Keep the
+  five-pair four-hour confirmation window and final review buffer protected.
+  Existing per-job limits remain frozen; the usage ledger is accounting, not
+  an active cumulative cap. Older allowance figures below are dated history.
   Candidate freeze: September 9 at 18:00; review-ready artifact: September 12
   at noon. These are planning windows, not launched jobs or upload approval.
 
@@ -49,6 +52,12 @@ mean `1.577190` versus Adam `2.492913` over ten 20-minute topology pairs, six wi
 and paired mean delta `-0.915723`. This is not a four-hour hidden-score estimate.
 
 ## Latest experiments
+
+- EXP-082 seventh short pair validated September 5 at 07:44 CEST: topology325,
+  optimizer82102, relay `0.472467` versus control `0.466653`, delta `+0.005814`.
+  Seven pairs: three wins, four harms; descriptive mean `+0.042745`, across four
+  topologies with uneven seed coverage. No overall advantage or promotion.
+  Raw pair SHA256 `6b1d418dce677112c5a7b960c712f2044ee8a117e083cf420f967a832bb2c3a9`.
 
 - EXP-084 first complete topology group validated September 5 at 07:39 CEST:
   topology340 control `0.786791`, random `0.442918`, corpus `0.456490`.

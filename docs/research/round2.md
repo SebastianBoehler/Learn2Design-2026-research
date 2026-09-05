@@ -1,6 +1,6 @@
 # Round 2: evidence, priorities, and execution
 
-Updated September 4, 2026. This is the current research plan. It supersedes the
+Updated September 5, 2026. This is the current research plan. It supersedes the
 unlaunched budget envelope in `exp082_first_pair_and_continuation_2026-09-04.md`
 and older next-step recommendations, not their measured evidence or frozen runs.
 
@@ -14,12 +14,15 @@ Round 1's tenth-place score was `0.365211`, our score `0.885837`, and the leader
 Round 2 has different hidden topologies and competitors may improve; neither
 number predicts its cutoff. Zero is a sensitivity reference, not an error floor.
 
-The user confirmed **104 additional allocated GPU-hours**, with at most **two
-GPUs concurrently including EXP-082**. This ceiling includes new probes,
-warmup, setup, science, failures and transfer tests. EXP-082's already-launched
-allocation is separate. Do not treat 104 as a fresh allowance each session.
-The machine-readable allocation plan is `lab/round2.json`; it is not an actual
-usage ledger. Record and reconcile exact jobs before spending against it.
+On September 5 the user superseded the 104 additional GPU-hour ceiling:
+**the governing budget is the time remaining until Round 2 submission**.
+ML Cloud experiments may exceed that former cumulative allowance. Keep at most
+**two GPUs concurrently including EXP-082** and preserve the final confirmation
+and submission-preparation windows. Individual deployed job limits stay frozen.
+Choose additional experiments by expected information and completion time,
+including queue, setup, analysis and validation; do not spend time merely because
+compute is available. `lab/round2.json` records work estimates, not a spending cap.
+`lab/round2_usage.json` retains resource accounting and historical reservations.
 
 ## What the campaign taught us
 
@@ -88,7 +91,7 @@ their combination is additive.
 | Sep 10–11 | One four-hour hardware-transfer pair if official-class access is available | 8 |
 | Sep 12, 12:00 | Review-ready ZIP, exact identity, evidence and recommendation | 0 |
 | All stages | Setup, warmup, failed allocations and contingency reserve | 20 |
-| **Total** | **84 science + 20 overhead; maximum 104 allocated** | **104** |
+| **Initial work estimate** | **84 science + 20 overhead; expandable within deadline** | **104** |
 
 Dates are target windows, not scheduler reservations. At most one new GPU may run
 while EXP-082 occupies the other slot. Freeze each exact matrix, source, resource
@@ -110,7 +113,7 @@ implemented and tested in its window, defer it rather than steal the final check
 - **Basin screen:** four topology groups with three one-hour arms each:
   submission 48, random-diverse shortlist and corpus-diverse shortlist.
   Implementation specification: `docs/research/basin_screen.md`; exact protocol
-  and seeds remain to be frozen before launch within twelve hours. Start with corpus
+  and seeds remain to be frozen before launch; the current screen uses twelve science hours. Start with corpus
   coverage/lineage/role compatibility without Objective evaluations. Preserve
   diversity in parameter space; mere topology distance is not basin diversity.
   Offline metadata audit September 4: 29,650 entries / 12,437 topology strings;

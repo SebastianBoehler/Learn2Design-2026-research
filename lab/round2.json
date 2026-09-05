@@ -5,7 +5,6 @@
   "deadline_verified_at": "2026-09-04T21:32:00+02:00",
   "candidate_freeze": "2026-09-09T18:00:00+02:00",
   "review_ready": "2026-09-12T12:00:00+02:00",
-  "additional_allocated_gpu_hours_ceiling": 104,
   "max_concurrent_gpus_including_exp082": 2,
   "overhead_and_contingency_gpu_hours": 20,
   "plan": "docs/research/round2.md",
@@ -45,7 +44,9 @@
       "id": "hardware_transfer",
       "science_gpu_hours": 8,
       "status": "reserved",
-      "next": "One four-hour pair on the official hardware class if available under the same total ceiling; otherwise report the transfer gap."
+      "next": "One four-hour pair on the official hardware class if available within the deadline window; otherwise report the transfer gap."
     }
-  ]
+  ],
+  "budget_basis": "round2-deadline",
+  "budget_updated_by_user": "2026-09-05"
 }

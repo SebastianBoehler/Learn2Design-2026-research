@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime
 import json
+import math
 from pathlib import Path
 
 
@@ -21,11 +22,11 @@ def validate_plan(plan: dict) -> float:
         raise ValueError("workstreams must be nonempty and unique")
     hours = [row["science_gpu_hours"] for row in streams]
     hours.append(plan["overhead_and_contingency_gpu_hours"])
-    if any(type(value) not in (int, float) or not 0 <= value <= 104 for value in hours):
+    if any(type(value) not in (int, float) or not math.isfinite(value) or value < 0 for value in hours):
         raise ValueError("GPU-hours must be finite nonnegative numbers")
     total = sum(hours)
-    if plan["additional_allocated_gpu_hours_ceiling"] != 104 or total > 104:
-        raise ValueError("plan exceeds the user-confirmed 104 GPU-hour ceiling")
+    if plan["budget_basis"] != "round2-deadline":
+        raise ValueError("the user-defined budget is the Round 2 deadline")
     if plan["max_concurrent_gpus_including_exp082"] != 2:
         raise ValueError("user-confirmed concurrent GPU limit is two")
     if plan["submission_mutation_authorized"] is not False:
@@ -40,11 +41,9 @@ def render_context(root: Path, now: datetime) -> str:
     entries = usage["entries"]
     ids = [row["resource_id"] for row in entries]
     hours = [row["allocated_gpu_hours_accounted"] for row in entries]
-    if len(ids) != len(set(ids)) or any(not 0 <= value <= 104 for value in hours):
+    if len(ids) != len(set(ids)) or any(type(value) not in (int, float) or not math.isfinite(value) or value < 0 for value in hours):
         raise ValueError("invalid or duplicated resource usage")
     accounted = sum(hours)
-    if accounted > 104:
-        raise ValueError("recorded usage exceeds the ceiling")
     manifest = json.loads((root / "submissions/current/manifest.json").read_text())
     catalog = json.loads((root / "research_artifact/catalog/experiments.json").read_text())
     deadline = datetime.fromisoformat(plan["deadline"])
@@ -54,8 +53,8 @@ def render_context(root: Path, now: datetime) -> str:
         f"Deadline: {plan['deadline']} ({remaining:.1f} hours remaining).",
         f"Deadline observed: {plan['deadline_verified_at']}; recheck before submission.",
         f"Freeze: {plan['candidate_freeze']}; review-ready: {plan['review_ready']}.",
-        f"Plan ceiling: {total:g}/104 additional allocated GPU-hours; two GPUs total at once.",
-        f"Accounted usage plus reservations: {accounted:g} GPUh; at most {104-accounted:g} GPUh remain unreserved. Reconcile active ledgers before launch.",
+        f"Budget: time until Round 2 deadline; no cumulative GPU-hour ceiling. Two GPUs total at once.",
+        f"Tracked usage plus reservations: {accounted:g} GPUh (accounting only). Current work estimates: {total:g} GPUh, not a spending cap.",
         f"Submitted control: {manifest['codabench_submission_id']}, SHA256 {manifest['source_sha256']}.",
         "Read STATUS.md for current operations; dates below are not live scheduler observations.",
         f"Current plan: {plan['plan']}",
