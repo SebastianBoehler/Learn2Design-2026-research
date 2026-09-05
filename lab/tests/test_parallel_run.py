@@ -8,6 +8,7 @@ from lab import parallel_run as runner
 @pytest.mark.parametrize('failure', ['row', 'identity', 'missing'])
 def test_failure_scope_and_durable_summary(monkeypatch, tmp_path, failure):
     calls = []
+    monkeypatch.setattr(runner, 'require_source', lambda source: None)
     monkeypatch.setattr(runner, 'require_gpu_free_processes', lambda p: {'gpu_context_absent':True})
 
     def execute(command, **kwargs):

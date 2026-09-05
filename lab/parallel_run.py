@@ -10,6 +10,7 @@ import traceback
 from lab.analysis.parallel_depth import readouts
 from lab.campaigns.durable_json import write_json_durable as save
 from lab.campaigns.gpu_process_gate import require_gpu_free_processes
+from lab.parallel_identity import require_source
 
 MATRIX = ((360, 'control'), (360, 'parallel4'), (360, 'parallel8'),
           (361, 'parallel8'), (361, 'parallel4'), (361, 'control'))
@@ -36,6 +37,7 @@ def validate(row, probe, source, topology, arm):
 
 
 def run(output, source, control_path):
+    require_source(source)
     if output.exists():
         raise ValueError('existing full comparison')
     root = output.parent

@@ -141,3 +141,9 @@ The future GPU probe now binds each arm's exact initial parameter bytes, includi
 nested4/8 populations. Worker and independent runner checks reject a different
 start; the control row must also carry the submitted artifact hash. Six focused
 worker/runner checks pass, including explicit initial-state corruption rejection.
+
+Pinned bootstrap is prepared in `lab/parallel_bootstrap.py`. A dependency-free
+`lab/parallel_identity.py` binds bootstrap, runner, worker, analysis and this
+protocol before execution. Bootstrap/runner imports remain JAX-free; six focused
+runner/worker checks pass after the extraction. Slurm packaging and allocation
+preflight remain outstanding; no new GPU job has been submitted.

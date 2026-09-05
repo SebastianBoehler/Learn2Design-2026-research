@@ -13,25 +13,11 @@ from lab.campaigns.durable_json import write_json_durable as save
 from lab.campaigns.gpu_process_gate import require_gpu_free_processes
 from lab.campaigns.runtime_provenance import collect_runtime_provenance, validate_runtime_provenance
 from lab.analysis.parallel_depth import readouts
+from lab.parallel_identity import fingerprint, source_paths
 
-ROOT = Path(__file__).resolve().parents[1]
 TOPOLOGIES = (360, 361)
 SECONDS = 14400
 ARMS = {'control': 1, 'parallel4': 4, 'parallel8': 8}
-
-
-def source_paths():
-    return ([ROOT/'lab'/name for name in ('parallel_worker.py', 'parallel_context.py',
-            'parallel_control.py', 'parallel_optimizer.py', 'scalar_trace.py', 'parallel_run.py')]
-            + [ROOT/'lab/analysis/parallel_depth.py']
-            + sorted((ROOT/'lab/campaigns').glob('*.py')))
-
-
-def fingerprint():
-    h = hashlib.sha256()
-    for p in source_paths():
-        h.update(p.relative_to(ROOT).as_posix().encode() + b'\0' + p.read_bytes() + b'\0')
-    return h.hexdigest()
 
 
 def context(t):
