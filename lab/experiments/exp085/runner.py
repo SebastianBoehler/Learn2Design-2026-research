@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -9,7 +10,7 @@ import traceback
 from lab.campaigns.durable_json import write_json_durable
 from . import protocol
 from .identity import require_source
-from .worker import prepare, runtime
+from .process_gate import require_gpu_free_processes
 from .analysis import validate
 
 
@@ -21,9 +22,11 @@ def run(output, source):
     raw = root / 'raw'
     raw.mkdir(exist_ok=False)
     probe_path = root / 'runtime_probe.json'
-    probe = {'source': source, 'status': 'success', 'objective_evaluations': 0,
-             'runtime': runtime(), 'identities': {str(t): prepare(t)[2] for t in protocol.TOPOLOGIES}}
-    write_json_durable(probe_path, probe)
+    subprocess.run([sys.executable, '-m', 'lab.experiments.exp085.probe',
+        '--output', str(probe_path), '--source', source], check=True, timeout=300)
+    probe = json.loads(probe_path.read_text())
+    gate = require_gpu_free_processes((os.getpid(), probe['probe_pid']))
+    write_json_durable(root / 'probe_process_gate.json', gate)
     rows, failures = [], []
     try:
         for t, n in protocol.tasks():
@@ -32,7 +35,7 @@ def run(output, source):
             path = raw / (task + '.json')
             command = [sys.executable, '-m', 'lab.experiments.exp085.worker', '--topology', str(t),
                 '--size', str(n), '--source', source, '--output', str(path), '--probe', str(probe_path)]
-            process = subprocess.run(command, timeout=660, check=False)
+            process = subprocess.run(command, timeout=840, check=False)
             if not path.exists():
                 raise RuntimeError('worker missing identity-bound result')
             row = json.loads(path.read_text())

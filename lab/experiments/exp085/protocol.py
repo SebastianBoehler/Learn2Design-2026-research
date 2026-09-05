@@ -1,6 +1,6 @@
 """Frozen profile, not a performance-selection tournament."""
-EXPERIMENT = 'EXP-085-parallel-depth-profile'
-SIZES = (1, 2, 4, 8, 16)
+EXPERIMENT = 'EXP-085R-isolated-parallel-depth-profile'
+SIZES = (1, 2, 4, 8)
 TOPOLOGIES = (350, 351)
 SECONDS = 480
 EXPECTED_EVALUATOR = '96c2d637800937dd82cd91e18e55a60cabdafbd15f90fe66b9d556091dd82e68'

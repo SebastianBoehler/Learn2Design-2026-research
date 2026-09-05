@@ -64,7 +64,8 @@ def test_profile_validator_rejects_count_mismatch(monkeypatch):
     result = optimize(Clock(), np.array([[1.], [3.]]))
     row = result | {'task_id': protocol.task_id(350, 2), 'topology': 350, 'size': 2,
                     'source': 'frozen', 'identity': {}, 'budget_seconds': 10,
-                    'worker_seconds': 12, 'status': 'success'}
+                    'worker_seconds': 12, 'status': 'success',
+                    'parent_gate': {'gpu_context_absent': True}}
     probe = {'identities': {'350': {}}}
     assert validate(row, probe, 'frozen')['evaluations_per_chain'] == 4
     row['eval_count'] += 2
@@ -77,4 +78,18 @@ def test_profile_hard_two_hour_cap_and_single_gpu(tmp_path):
         submission_nonce='exp085-test', remote_root=Path('/mnt/lustre/work/gehler/gfh527/learn2design/exp085-test'), source='a'*64)
     assert spec.gpus == 1 and spec.time_limit == '02:00:00'
     assert hashlib.sha256((tmp_path/'job.sbatch').read_bytes()).hexdigest() == spec.script_sha256
-    assert len(protocol.tasks()) * protocol.SECONDS == 4800
+    assert len(protocol.tasks()) * protocol.SECONDS == 3840
+
+
+def test_orchestrator_import_never_initializes_jax():
+    import subprocess, sys
+    subprocess.run([sys.executable, '-c',
+        "import sys; import lab.experiments.exp085.runner; assert 'jax' not in sys.modules"], check=True)
+
+
+def test_gpu_process_gate_rejects_retained_parent(monkeypatch):
+    from lab.experiments.exp085 import process_gate
+    monkeypatch.setattr(process_gate.subprocess, 'check_output', lambda *a, **k: '123\n456\n')
+    assert process_gate.require_gpu_free_processes((789, 890))['gpu_context_absent']
+    with pytest.raises(RuntimeError, match='still owns'):
+        process_gate.require_gpu_free_processes((123, 890))

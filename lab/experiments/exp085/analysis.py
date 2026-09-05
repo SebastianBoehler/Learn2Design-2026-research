@@ -5,6 +5,8 @@ from . import protocol
 
 def validate(row, probe, source):
     n, t = row['size'], row['topology']
+    if row.get('parent_gate', {}).get('gpu_context_absent') is not True:
+        raise ValueError('missing parent GPU isolation gate')
     if (row['task_id'] != protocol.task_id(t, n) or row['source'] != source
             or row['identity'] != probe['identities'][str(t)]):
         raise ValueError('profile identity mismatch')

@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import time
 import traceback
@@ -14,6 +15,7 @@ from lab.campaigns.runtime_provenance import collect_runtime_provenance, validat
 from . import protocol
 from .identity import require_source
 from .optimizer import optimize
+from .process_gate import require_gpu_free_processes
 
 
 def runtime():
@@ -50,13 +52,14 @@ def run(topology, size, output, probe, source):
     task = protocol.task_id(topology, size)
     if output.exists():
         raise ValueError('existing worker result')
+    expected = json.loads(probe.read_text())
+    parent_gate = require_gpu_free_processes((os.getppid(), expected['probe_pid']))
     r = runtime()
     objective, population, identity = prepare(topology)
-    expected = json.loads(probe.read_text())
     if expected['source'] != source or expected['identities'][str(topology)] != identity:
         raise ValueError('source/proposal probe mismatch')
     row = {'task_id': task, 'source': source, 'runtime': r, 'identity': identity,
-           'topology': topology, 'size': size, 'budget_seconds': protocol.SECONDS}
+           'parent_gate': parent_gate, 'topology': topology, 'size': size, 'budget_seconds': protocol.SECONDS}
     write_json_durable(output.with_suffix('.probe.json'), row)
     try:
         row.update(optimize(objective, population[:size]))

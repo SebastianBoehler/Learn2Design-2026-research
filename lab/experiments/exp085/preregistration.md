@@ -1,14 +1,31 @@
-# EXP-085 population-depth profile
+# EXP-085R isolated population-depth profile
 
-User authorized September5 a short second-GPU run lasting at most two hours.
+September5: user explicitly authorized a new one-to-two-hour run after cancelling
+EXP085. This is a new source/nonce/deployment, not a restart of2847777. Original
+EXP085source.tar and all cancellation evidence stay unchanged. Existing optimizer
+arithmetic and nested16-start generation are retained. Test only n1/2/4/8 on the
+same development topologies350/351,480seconds each:64science minutes. Skip n16.
+
+The GPU probe runs in a separate child process and exits before workers. The
+orchestrator imports no JAX/evaluator code. A mandatory GPU-process check verifies
+both the parent and exited probe have no GPU context before the first worker and
+again in each worker. Persist these checks. Scientific workers retain their own
+normal allocator settings. This directly addresses the measured30GB parent
+allocation in EXP085; no blanket allocator fallback or silent retry.
+
+Hard allocation02:00:00 including fresh setup; individual worker timeout840seconds
+allows compilation overhead, with overall Slurm cap authoritative. Independent
+identity-verified failures are recorded; missing output, source/runtime mismatch
+or process-gate failure aborts. No automatic retry, extension or further overlap.
+
 One Galvani A100-PCIE-40GB, accountgehler/usergfh527, normal a100-galvani,
 4 CPUs/32G, hard02:00:00 allocation including fresh setup. No retries, extensions,
 or chained second-GPU jobs. Exact deployment root and nonce frozen at packaging.
 
 Two fresh development topologies350/351, optimizer seeds85101/85102 and separate
 proposal seeds85201/85202. Draw16 starting vectors once per topology, use prefixes
-for n1/2/4/8/16. Forward population order on350, reverse on351. Each configuration
-runs480 scored seconds, total80science minutes, leaving40minutes for setup and
+for n1/2/4/8. Forward population order on350, reverse on351. Each configuration
+runs480 scored seconds, total64science minutes, leaving56minutes for setup and
 compilation. n1 is the same portfolio arithmetic, not the exact submitted control.
 
 Algorithm arithmetic is adapted from EXP072's documented parallel archive Adam:
