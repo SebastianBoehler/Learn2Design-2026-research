@@ -52,3 +52,16 @@
   .landscape-timeline output { grid-row: 2; }
   .landscape-canvas { height: 350px; }
 }
+.landscape-canvas { cursor: grab; touch-action: none; }
+.landscape-canvas.is-dragging { cursor: grabbing; }
+.landscape-canvas.is-map { cursor: default; touch-action: pan-y; }
+.landscape-canvas:focus-visible { outline: 3px solid #ffcc80; outline-offset: -4px; }
+.landscape-experience .landscape-gesture { margin: .25rem 0 1rem; color: #a6c2b8; font-size: .8rem; text-align: center; }
+.reset-landscape > p { color: #d5e4de; }
+.reset-landscape .reset-state { color: #a6c2b8; font-size: .8rem; }
+.reset-landscape > label, .reset-landscape > output { display: block; margin: 1rem 0; color: #e9f0eb; }
+.reset-landscape input { display: block; width: 100%; margin-top: .7rem; accent-color: #79d8cf; }
+.reset-landscape .landscape-controls { flex-wrap: wrap; }
+.reset-landscape > .landscape-controls, .reset-landscape > p,
+.reset-landscape > label, .reset-landscape > output { margin: 1rem clamp(1rem, 3vw, 1.6rem); }
+.reset-landscape > output { font: .83rem/1.6 var(--mono); color: #fff2c7; }

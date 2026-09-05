@@ -1,5 +1,6 @@
 import { element, evidenceBadge, unavailableEvidence } from "./components.js";
 import { getState, updateState, validateEvidenceBundle } from "./state.js";
+import { renderOrientation } from "./chapters/orientation.js";
 import { renderBounds } from "./chapters/bounds.js";
 import { renderAdam } from "./chapters/adam.js";
 import { renderEvidence } from "./chapters/evidence.js";
@@ -15,8 +16,8 @@ import { renderTopology } from "./chapters/topology.js";
 let evidenceBundle = null;
 const SECTIONS = [
   {
-    id: "orientation", step: "1", label: "The complete problem", render: renderOrientation,
-    bridge: "The loop begins with physics. Before discussing an optimizer, we need to know what the instrument measures and why one good parameter vector is not enough.",
+    id: "orientation", step: "1", label: "One design attempt", render: renderOrientation,
+    bridge: "What is the signal this instrument is trying to hear? Follow the light through a simple interferometer.",
   },
   {
     id: "purpose", step: "2", label: "Physical and meta objective", render: renderPurpose,
@@ -56,49 +57,6 @@ const SECTIONS = [
   },
   { id: "reconstruct", step: "11", label: "Conclusion", render: renderReconstruction },
 ];
-
-function renderOrientation(root) {
-  const badge = evidenceBadge(
-    "schematic",
-    "concept_lab/teaching_model.py",
-    "Conceptual sequence, not a measured trajectory.",
-  );
-  root.replaceChildren(
-    element("article", { className: "chapter" }, [
-      element("h2", { text: "The complete problem, from physical signal to optimizer decision" }),
-      element("p", {
-        className: "lede",
-        text: "It receives a detector topology it has never seen, tunes roughly 200 bounded physical parameters, and must preserve its best physically feasible design while a four-hour clock keeps moving.",
-      }),
-      badge,
-      element("ol", { className: "loop-flow", attributes: { "aria-label": "Detector optimization loop" } }, [
-        ["Fixed topology", "graph"],
-        ["Bounded design", "θ = map(z)"],
-        ["Simulator", "curve + powers"],
-        ["Scored state", "loss + feasible?"],
-        ["Optimizer", "point + memory"],
-        ["Archive", "best feasible"],
-      ].map(([label, detail]) => element("li", {}, [
-        element("strong", { text: label }),
-        element("span", { text: detail }),
-      ]))),
-      element("div", { className: "concept-grid" }, [
-        element("section", { className: "concept-card" }, [
-          element("h3", { text: "Understand the instrument" }),
-          element("p", { text: "The graph fixes what optical components exist. Continuous values decide how that instrument behaves." }),
-        ]),
-        element("section", { className: "concept-card" }, [
-          element("h3", { text: "Search without losing validity" }),
-          element("p", { text: "Optimizer coordinates, physical bounds, numeric penalties, and physical feasibility are related but distinct." }),
-        ]),
-        element("section", { className: "concept-card" }, [
-          element("h3", { text: "Decide when to reset" }),
-          element("p", { text: "A reset changes the point, the optimizer memory, or both. The feasible archive remains protected." }),
-        ]),
-      ]),
-    ]),
-  );
-}
 
 function renderNavigation() {
   const root = document.querySelector("#chapter-navigation");

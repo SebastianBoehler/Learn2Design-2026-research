@@ -74,7 +74,6 @@ def test_article_shell_is_static_reading_not_a_tutor_interface() -> None:
         'type: "radio"',
         "Reveal comparison answers",
         "state-summary",
-        "IntersectionObserver",
     ):
         assert forbidden not in browser_source
 
@@ -94,7 +93,7 @@ def test_article_explains_configuration_power_checks_and_human_reference() -> No
         "Per-instance selection",
         "Learning to optimize",
         "It does not prove that the topology has a deep basin there.",
-        "Sigmoid compression was useful",
+        "gradient clipping is a separate operation",
         "thin feasible corridor",
         "Parallelize complementary search roles",
         "perspective rendering of an analytic teaching surface",

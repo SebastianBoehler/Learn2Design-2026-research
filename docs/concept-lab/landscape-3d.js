@@ -1,4 +1,5 @@
 import { element } from "./components.js";
+import { attachCamera, attachLoop } from "./landscape-interaction.js";
 import { drawLandscape } from "./landscape-renderer.js";
 import { getTopology, topologyIds, REPLAY_STEPS, replayStep } from "./landscape-model.js";
 
@@ -13,11 +14,8 @@ function stageAt(progress) {
 
 export function createLandscapeExperience() {
   let topologyId = topologyIds[0];
-  let progress = 0.43;
-  let yaw = -0.68;
+  let progress = 0;
   let map = false;
-  let running = false;
-  let token = 0;
   const canvas = element("canvas", {
     className: "landscape-canvas",
     attributes: { role: "img", "aria-label": "Schematic loss surface over two abstract design coordinates u and v. Hatched region is infeasible; diamond is the best feasible archive." },
@@ -33,8 +31,6 @@ export function createLandscapeExperience() {
   const position = element("output", { attributes: { "aria-live": "off" } });
   const timeline = element("input", { attributes: { type: "range", min: 0, max: REPLAY_STEPS,
     step: 1, value: progress * REPLAY_STEPS, "aria-label": "Search progress" } });
-  const rotation = element("input", { attributes: { type: "range", min: -120, max: 30,
-    value: -39, step: 1, "aria-label": "Rotate loss surface" } });
   const play = element("button", { text: "Play search", attributes: { type: "button" } });
   const reset = element("button", { text: "Start over", attributes: { type: "button" } });
   const topologyButtons = topologyIds.map((id, index) => element("button", {
@@ -55,7 +51,7 @@ export function createLandscapeExperience() {
       canvas.height = pixelHeight;
     }
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    const archive = drawLandscape(context, { topologyId, progress, width, height, yaw, map });
+    const archive = drawLandscape(context, { topologyId, progress, width, height, ...camera, map });
     title.textContent = getTopology(topologyId).label;
     summary.textContent = getTopology(topologyId).summary;
     const [heading, copy] = stageAt(progress);
@@ -68,46 +64,21 @@ export function createLandscapeExperience() {
     canvas.setAttribute("aria-label", `${map ? "Contour map" : "3D loss surface"} over abstract coordinates u and v. ${summary.textContent} ${copy} ${archiveCopy.textContent}.`);
   }
 
-  function stop() {
-    running = false;
-    token += 1;
-    play.textContent = "Play search";
-  }
-
-  play.addEventListener("click", () => {
-    if (running) { stop(); return; }
-    if (progress >= 1) progress = 0;
-    running = true;
-    play.textContent = "Pause search";
-    const startProgress = progress;
-    const startedAt = performance.now();
-    const runToken = ++token;
-    const tick = (time) => {
-      if (runToken !== token) return;
-      progress = Math.min(1, startProgress + (time - startedAt) / 18000);
-      paint();
-      if (progress < 1) requestAnimationFrame(tick);
-      else stop();
-    };
-    requestAnimationFrame(tick);
-  });
-  timeline.addEventListener("input", () => { stop(); progress = Number(timeline.value) / REPLAY_STEPS; paint(); });
-  rotation.addEventListener("input", () => { yaw = Number(rotation.value) * Math.PI / 180; paint(); });
-  reset.addEventListener("click", () => { stop(); progress = 0; paint(); });
+  const camera = attachCamera(canvas, paint, () => map);
+  const playback = attachLoop(canvas, play, (value) => { progress = value; paint(); });
+  timeline.addEventListener("input", () => playback.seek(Number(timeline.value) / REPLAY_STEPS));
+  reset.addEventListener("click", () => playback.seek(0));
   topologyButtons.forEach((button, index) => button.addEventListener("click", () => {
-    stop();
     topologyId = topologyIds[index];
     topologyButtons.forEach((item, i) => item.setAttribute("aria-pressed", i === index));
     paint();
   }));
   views.forEach((button, index) => button.addEventListener("click", () => {
     map = index === 1;
-    rotation.disabled = map;
+    canvas.classList.toggle("is-map", map);
     views.forEach((item, i) => item.setAttribute("aria-pressed", i === index));
     paint();
   }));
-  document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
-  // Start still, including for prefers-reduced-motion: reduce. Playback is explicit.
   const root = element("figure", { className: "landscape-experience" }, [
     element("div", { className: "landscape-heading" }, [title, summary]),
     element("div", { className: "landscape-toolbar" }, [
@@ -119,7 +90,7 @@ export function createLandscapeExperience() {
       element("span", { text: "Teaching loss" }), element("i", { attributes: { "aria-hidden": "true" } }),
       element("span", { text: "−0.9 low → 2.5 high" }),
     ]),
-    element("label", { className: "landscape-rotation", text: "Rotate the surface" }, [rotation]),
+    element("p", { className: "landscape-gesture", text: "Drag to turn and tilt · Arrow keys also work · Home resets the view" }),
     element("div", { className: "landscape-readout" }, [element("div", {}, [stageTitle, stageCopy]), archiveCopy]),
     element("div", { className: "landscape-timeline" }, [
       element("label", { text: "Scrub the search" }, [timeline]), position,
@@ -131,7 +102,7 @@ export function createLandscapeExperience() {
       element("span", { className: "legend-infeasible", text: "Hatched = invalid" }),
       element("span", { className: "legend-archive", text: "Best feasible" }),
     ]),
-    element("figcaption", { text: "u and v are abstract design coordinates, not positions in the detector. Both views show the same analytic surface; contour lines are 0.5 loss units apart. Paths are scripted illustrations, overlaid for legibility, not measured optimizer runs. The percentage is illustration progress, not the competition clock." }),
+    element("figcaption", { text: "u and v are abstract design coordinates, not positions in the detector. Both views show the same analytic surface; contour lines are 0.5 loss units apart. Paths are scripted illustrations, overlaid for legibility, not measured optimizer runs. The search loops after a short hold; each replay begins a new archive. Pause or scrub to inspect a moment. The percentage is illustration progress, not the competition clock." }),
   ]);
   new ResizeObserver(paint).observe(canvas);
   return root;

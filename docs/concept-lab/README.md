@@ -194,6 +194,9 @@ local descent. Strong positive alignment suggests accumulated memory still
 supports the present gradient. Weak or negative alignment suggests memory may be
 steering elsewhere. It is a diagnostic feature, not a universal reset theorem.
 
+See [the interactive visualization guide](./VISUALIZATIONS.md) for controls and the
+new meta-learning and reset teaching examples.
+
 ## 6. The exact reset fork
 
 From one byte-identical checkpoint, compare exactly three actions:

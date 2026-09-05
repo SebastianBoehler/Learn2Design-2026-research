@@ -5,7 +5,7 @@ const GRID_SIZE = 25;
 const AMBER = "#ffcc80";
 const TEAL = "#79d8cf";
 
-export function projectPoint(point, width, height, yaw, map = false) {
+export function projectPoint(point, width, height, yaw, map = false, pitch = 0.49) {
   if (map) {
     const scale = Math.min(width - 96, height - 88) / (2 * DOMAIN);
     return { x: width / 2 + point.x * scale, y: height / 2 - point.y * scale, depth: 0 };
@@ -14,7 +14,7 @@ export function projectPoint(point, width, height, yaw, map = false) {
   const rotatedX = point.x * Math.cos(yaw) - point.y * Math.sin(yaw);
   const depth = point.x * Math.sin(yaw) + point.y * Math.cos(yaw);
   return { x: width / 2 + rotatedX * scale,
-    y: height * 0.57 + depth * scale * 0.43 - point.z * scale * 0.8, depth };
+    y: height * 0.57 + depth * scale * Math.sin(pitch) * 0.91 - point.z * scale * Math.cos(pitch) * 0.91, depth };
 }
 
 function surfaceColor(loss) {
@@ -176,12 +176,18 @@ function tracks(context, topologyId, progress, project) {
   });
 }
 
-export function drawLandscape(context, { topologyId, progress, width, height, yaw, map }) {
-  const project = (point) => projectPoint(point, width, height, yaw, map);
+export function drawTerrainScene(context, { topologyId, width, height, yaw, map = false, pitch = 0.49 }) {
+  const project = (point) => projectPoint(point, width, height, yaw, map, pitch);
   context.fillStyle = "#101b19";
   context.fillRect(0, 0, width, height);
   terrain(context, topologyId, width, height, yaw, map, project);
   axes(context, project, width, height, map);
+  return project;
+}
+
+export function drawLandscape(context, options) {
+  const { topologyId, progress } = options;
+  const project = drawTerrainScene(context, options);
   tracks(context, topologyId, progress, project);
   const archive = archiveAtProgress(topologyId, progress);
   const point = project({ ...archive, z: archive.loss + 0.08 });

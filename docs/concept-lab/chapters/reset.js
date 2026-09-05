@@ -1,81 +1,31 @@
 import { element, evidenceBadge } from "../components.js";
-import { adamStep, forkReset } from "../optimizer.js";
-import { svgElement } from "../plots.js";
+import { createResetLandscape } from "../reset-landscape.js";
 
-
-const ACTIONS = [
-  { id: "continue", title: "Continue", detail: "Keep current θ and complete Adam state." },
-  { id: "reset-current", title: "Reset at current", detail: "Keep current θ; set m, v, and t to zero." },
-  { id: "reanchor-archive", title: "Reanchor + reset", detail: "Copy feasible archive θ; set m, v, and t to zero." },
-];
-
-function snapshotFromState(state) {
-  return {
-    current: [...state.currentPoint], archive: [...state.archivePoint], archiveLoss: state.archiveLoss,
-    firstMoment: [...state.firstMoment], secondMoment: [...state.secondMoment], step: state.adamStep,
-  };
-}
-
-function miniTrajectory(action, start, end, archive) {
-  const svg = svgElement("svg", { viewBox: "0 0 220 145", role: "img", "aria-label": `${action} schematic trajectory` });
-  const map = ([x, y]) => [110 + x * 42, 72 - y * 42];
-  const [sx, sy] = map(start);
-  const [ex, ey] = map(end);
-  const [ax, ay] = map(archive);
-  svg.append(
-    svgElement("line", { x1: sx, y1: sy, x2: ex, y2: ey, stroke: "#0f766e", "stroke-width": 5, "stroke-linecap": "round" }),
-    svgElement("circle", { cx: sx, cy: sy, r: 7, fill: "white", stroke: "#15213a", "stroke-width": 3 }),
-    svgElement("circle", { cx: ex, cy: ey, r: 7, fill: "#0f766e" }),
-    svgElement("path", { d: `M ${ax} ${ay - 9} l 3 6 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1 z`, fill: "#facc15", stroke: "#15213a", "stroke-width": 2 }),
-  );
-  return svg;
-}
-
-function outcomeCard(action, snapshot) {
-  const forked = forkReset(snapshot, action.id);
-  const result = adamStep(forked, [0.4, -0.1]);
-  return element("section", { className: "reset-outcome" }, [
-    element("h3", { text: action.title }),
-    miniTrajectory(action.title, forked.current, result.after.current, forked.archive),
-    element("p", { text: `starts at (${forked.current.map((v) => v.toFixed(2)).join(", ")}) · t = ${forked.step}` }),
-    element("p", { className: "archive-proof", text: `archive preserved at (${forked.archive.map((v) => v.toFixed(2)).join(", ")})` }),
-  ]);
-}
-
-
-export function renderReset(root, state) {
-  const snapshot = snapshotFromState(state);
-  const choices = element("div", { className: "reset-choices", attributes: { "aria-label": "Three reset transitions" } },
-    ACTIONS.map((action) => element("div", { className: "reset-choice" }, [
-      element("strong", { text: action.title }), element("small", { text: action.detail }),
-    ])),
-  );
-  const reveal = element("button", { className: "action-button", text: "Compare the next step from all three states" });
-  const outcomes = element("div", { className: "reset-outcomes", attributes: { "aria-live": "polite" } });
-  reveal.addEventListener("click", () => {
-    outcomes.replaceChildren(...ACTIONS.map((action) => outcomeCard(action, snapshot)));
-    reveal.textContent = "All three next steps shown";
-    reveal.disabled = true;
-  });
-
+export function renderReset(root) {
   root.replaceChildren(element("article", { className: "chapter" }, [
-    element("h2", { text: "A reset is a precise state transition, not a vague restart." }),
-    element("p", { className: "lede", text: "Freeze one common state, then change exactly one action. This isolates whether future progress came from retaining optimizer memory, clearing it, or returning to the best feasible point." }),
-    evidenceBadge("schematic", "browser optimizer.js", "The trajectories are illustrative; the three state transitions are exact."),
-    element("section", { className: "fork-invariant" }, [
-      element("span", { text: "Shared before fork" }),
-      element("strong", { text: `current θ + archive θ★ + gradient + Adam(m, v, t=${snapshot.step})` }),
+    element("h2", { text: "When progress stalls, what should a reset actually change?" }),
+    element("p", { className: "lede", text: "The optimizer has a position, a memory of earlier gradients, and a saved best feasible design. A reset can change one of these without erasing the others. Those choices lead to different futures on the same landscape." }),
+    evidenceBadge("schematic", "analytic surface + browser Adam", "Computed teaching trajectories; exact state transitions; no measured reset advantage implied."),
+    createResetLandscape(),
+    element("h3", { text: "A reset does not have to mean starting over." }),
+    element("dl", { className: "search-vocabulary" }, [
+      element("dt", { text: "Clear optimizer memory" }), element("dd", { text: "Keep the position and set Adam’s first moment m, second moment v, and step counter t to zero. This removes accumulated direction and scale estimates. It cannot transport the search out of a basin by itself." }),
+      element("dt", { text: "Reanchor to the archive" }), element("dd", { text: "Return to the best feasible point already found, optionally clearing optimizer state. The version shown here clears it. This can recover a useful region after a chain wanders, but revisiting a point does not guarantee new progress." }),
+      element("dt", { text: "Restart elsewhere" }), element("dd", { text: "Draw a new initialization and clear optimizer state. This buys a different basin opportunity at the cost of abandoning the current local trajectory. Keep the archive so an unsuccessful restart does not erase the best result." }),
+      element("dt", { text: "Perturb locally" }), element("dd", { text: "Move a limited distance from the current or archived point, then resume search. This explores a neighborhood; its direction and scale determine whether it stays useful or violates a constraint. It is different from drawing a completely new initialization." }),
+      element("dt", { text: "Restart the step schedule" }), element("dd", { text: "Change the learning-rate schedule while keeping the position. Whether moments also reset is a separate choice that an implementation must specify." }),
     ]),
-    choices,
-    reveal,
-    outcomes,
+    element("h3", { text: "When to reset is a second decision." }),
+    element("p", { text: "A fixed schedule acts at predetermined fractions of the budget. A stagnation trigger waits for a period without feasible improvement. A learned controller could use recent loss, validity, gradient statistics, and remaining time to select an action. Compare these policies across held-out topologies under equal total time; resetting more often is not automatically better." }),
     element("section", { className: "equation-block" }, [
-      element("p", { className: "equation", text: "continue: (θ, m, v, t)      reset-current: (θ, 0, 0, 0)      reanchor: (θ★, 0, 0, 0)" }),
-      element("p", { text: "Every arm keeps θ★ in the feasible archive. None is a random restart, a new initialization, or an orthogonal parameter kick." }),
+      element("p", { className: "equation", text: "continue: (θ, m, v, t) → (θ, m, v, t)" }),
+      element("p", { className: "equation", text: "clear memory: (θ, m, v, t) → (θ, 0, 0, 0)" }),
+      element("p", { className: "equation", text: "reanchor + clear: (θ, m, v, t) → (θ★, 0, 0, 0)" }),
+      element("p", { text: "Every arm preserves the feasible archive at the fork and may improve its own copy afterward. The shared object is the starting checkpoint, not the future gradient: after positions diverge, each trajectory must evaluate its own gradient." }),
     ]),
     element("section", { className: "takeaway" }, [
       element("strong", { text: "There is no topology-independent winner assumed here." }),
-      element("p", { text: "Different landscapes and search states can favor different actions. The next chapter asks what the paired experiments actually observed and what they do not prove." }),
+      element("p", { text: "Submission 48 uses archive reanchor plus Adam reset at 20% and 60% of the scored clock. The toy lets you understand that mechanism; the paired experiments in the next section determine what the real implementation achieved." }),
     ]),
   ]));
 }

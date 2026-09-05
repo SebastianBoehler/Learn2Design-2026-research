@@ -1,4 +1,4 @@
-import { element, evidenceBadge, explanation } from "../components.js";
+import { element, evidenceBadge } from "../components.js";
 import { svgElement } from "../plots.js";
 
 
@@ -70,23 +70,18 @@ export function renderPurpose(root) {
       element("p", { className: "equation", text: "h = ΔL / L" }),
       element("p", { text: "Learn2Design tunes an interferometer so its strain sensitivity is lower across 20–5000 Hz while constrained optical powers remain physically acceptable." }),
     ]),
-    explanation(
-      "Why the submission is an algorithm, not one parameter vector",
-      "Because the evaluation topology is unseen. A parameter vector belongs to one graph; the submitted algorithm must produce a strong feasible vector for every new graph.",
-    ),
-    element("div", { className: "two-column" }, [
-      element("section", { className: "concept-card" }, [
-        element("h3", { text: "Physical task: design one detector" }),
-        element("p", { text: "For a fixed optical graph, tune continuous parameters to lower broadband strain sensitivity without violating physical power thresholds." }),
-      ]),
-      element("section", { className: "concept-card" }, [
-        element("h3", { text: "Meta-learning task: design a way of designing" }),
-        element("p", { text: "Submit one algorithm that repeatedly learns good settings for unseen topologies under a four-hour wall-clock budget." }),
-      ]),
-    ]),
-    element("section", { className: "takeaway" }, [
-      element("strong", { text: "The question behind the benchmark" }),
-      element("p", { text: "Can an AI system discover a general strategy for scientific-instrument design that goes beyond a human-crafted design while remaining physically meaningful and experimentally constrained?" }),
+    element("section", { className: "task-story" }, [
+      element("h3", { text: "Design one instrument. Then test the method on another." }),
+      element("p", { text: "The physical goal stays the same: reveal fainter signals without exceeding the power limits. What changes from one benchmark task to the next is the instrument’s structure." }),
+      element("ol", { className: "task-sequence" }, [
+        ["Tune this detector", "For one fixed optical graph, the algorithm repeatedly proposes settings, simulates the result, and keeps its best feasible design."],
+        ["Give the algorithm an unseen graph", "Start a new four-hour search on a different instrument structure. Its settings and optical couplings can be different; the previous detector’s parameter vector is not the answer."],
+        ["Judge the search method", "Repeat across ten hidden topologies and average their best feasible losses. We submit the algorithm because it must carry out the design process on each new graph."],
+      ].map(([title, copy], index) => element("li", {}, [
+        element("span", { className: "task-number", text: String(index + 1) }),
+        element("div", {}, [element("h4", { text: title }), element("p", { text: copy })]),
+      ]))),
+      element("p", { text: "This is the meta-level question: can we find a search strategy that works well across a family of instruments? Learning that strategy is one possible approach; a trained controller is not required to enter the competition." }),
     ]),
   ]));
 }
