@@ -55,6 +55,13 @@ and paired mean delta `-0.915723`. This is not a four-hour hidden-score estimate
 
 ## Latest experiments
 
+- EXP085 job2847777 cancelled with explicit user authorization September5 at
+  11:44:48CEST. Terminal `CANCELLED by 5394`,2389seconds (0.663611GPUh),
+  absent from queue. All35 raw/probe/log/control/terminal files hash-verified
+  locally; remote root preserved. No retry authorized. EXP082 continues.
+  Completed scores are evidence from a memory-confounded allocation, not a
+  clean comparison of available GPU capacity. See EXP085 closure.json.
+
 - EXP085 memory confound identified September5 around11:39CEST, job2847777
   still running. Exact-job process inspection: parent runner PID3770608 holds
   30,792MiB GPU memory while topology351/n8 worker PID749121 holds9,028MiB.
