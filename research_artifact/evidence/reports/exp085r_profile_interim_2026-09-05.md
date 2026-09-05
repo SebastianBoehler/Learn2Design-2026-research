@@ -40,3 +40,18 @@ or a performance advantage. Relative to n1, throughput is2.25x while per-chain
 depth is56%. The n8 worker is underway. Wait for the remaining five cells.
 The allocation ends no later than13:53:32 CEST.
 The cancelled original EXP085 remains a separate memory-confounded campaign.
+
+## First topology complete
+
+At12:44, n8 also passed independent reconstruction and remote/local hash
+verification:2992 evaluations,374 per chain,6.22903 evaluations/s, best feasible
+loss4.0817987295, warmup119.8222 seconds, worker632.2359 seconds.
+Evidence: `fourth-row-validation.json`; raw SHA256
+`28265c9b3246290e0896930ae5499d784c9b39ed1ab040963373bf620874fcd6`.
+
+Doubling n4 to n8 adds only0.9% total evaluations while halving per-chain depth
+(741 to374). This topology shows throughput saturation on this A10040GB runtime,
+not a universal n8 limitation. Both n4 and n8 now complete without the original
+memory failure. All parallel losses remain worse than n1 on this topology at
+eight minutes. The second topology is running in reverse arm order, starting
+with n8. Await it before freezing the future runtime comparison.

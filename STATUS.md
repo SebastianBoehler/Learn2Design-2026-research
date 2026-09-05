@@ -55,6 +55,12 @@ and paired mean delta `-0.915723`. This is not a four-hour hidden-score estimate
 
 ## Latest experiments
 
+- EXP085R first topology complete and independently validated at12:44CEST.
+  n8:2992 evaluations,374 per chain,loss4.081799; n4:2964 evaluations,741 per
+  chain. Doubling chains adds only0.9% total evaluations on this topology.
+  Four of eight cells valid; topology351/n8 underway. Both larger populations
+  complete after probe isolation. See the interim profile report; no promotion.
+
 - EXP085R n4/topology350 independently validated September5 at12:31CEST:
   2964 evaluations,741 per chain,loss4.303625. It completes after probe isolation,
   unlike the memory-confounded original allocation. Three of eight cells valid;
