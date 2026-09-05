@@ -83,3 +83,13 @@ zero-evaluation cases against the unchanged rescue helper: eligible fixed point
 with zero changed coordinates, bit-preserved ineligible saturated coordinate,
 and insufficient-support no-op. The input array remains unchanged. These checks
 validate rescue semantics; they do not constitute a new action-label campaign.
+
+The prospective `lab/meta_actions.py` now constructs independent copies of both
+starts and records their hashes. Rescue availability means at least one eligible
+role, even when its current value is already at the target. No eligible roles
+means unavailable for policy selection, while paired diagnostic records still
+retain the case. Both tails must reset Adam; this helper does not implement the
+clock or optimizer. Its raw cosine uses scale-normalized vectors to avoid
+intermediate overflow, returns unavailable for a zero norm, and rejects malformed
+or nonfinite geometry. Eight focused action/geometry tests pass. Campaign source,
+seeds, fork persistence and sealed training/test execution remain to be built.
