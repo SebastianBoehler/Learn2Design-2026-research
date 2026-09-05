@@ -1,4 +1,5 @@
 import json
+import hashlib
 from pathlib import Path
 import subprocess
 import pytest
@@ -9,6 +10,9 @@ from lab import parallel_run as runner
 def test_failure_scope_and_durable_summary(monkeypatch, tmp_path, failure):
     calls = []
     monkeypatch.setattr(runner, 'require_source', lambda source: None)
+    control = tmp_path/'control.py'
+    control.write_bytes(b'test control')
+    monkeypatch.setattr(runner, 'CONTROL_SHA256', hashlib.sha256(control.read_bytes()).hexdigest())
     monkeypatch.setattr(runner, 'require_gpu_free_processes', lambda p: {'gpu_context_absent':True})
 
     def execute(command, **kwargs):

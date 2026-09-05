@@ -1,149 +1,92 @@
-# Four-hour parallel comparison — prospective protocol
+# EXP-087: four-hour parallel comparison — prospective protocol
 
-Prepared September5 while EXP082/085 run. This specifies the next diagnostic,
-not a deployed campaign. Runtime/source packaging and tests remain required.
+Prepared September5. Code and the Slurm plan are local; no campaign is deployed
+or submitted. Complete the physical-evaluator/runtime preflight and obtain launch
+authorization before submission. Run on one GPU after EXP082; no long overlap.
 
-## Question and matrix
+## Question and frozen matrix
 
-Does parallel archive Adam benefit from the full four-hour refinement window,
-relative to exact submission48, with the existing20%/60% reset schedule fixed?
+Does parallel archive Adam benefit from four hours of refinement relative to
+exact submission48, with the existing20%/60% reset schedule fixed?
 
-Use fresh development topologies360/361, optimizer seeds86101/86102 and separate
-proposal seeds86201/86202. These topology seeds do not appear as prior protocol
-topology constants in the checkout. Draw a16-member population per topology using
-the same proposal procedure as EXP085. Control receives member0; parallel4/8 get
-the first4/8 members. Freeze GPU-derived proposal hashes before scored evaluation.
+Fresh development topologies360/361, optimizer seeds86101/86102 and independent
+proposal seeds86201/86202. Draw16 public random starts per topology. Control gets
+member0, parallel4/8 get the first4/8. Freeze GPU-derived base, individual-start,
+whole-population and arm-initial hashes before any scored evaluation. CPU hashes
+are provenance, not a requirement for CPU/GPU bitwise equality.
 
-| Topology | Arm order | Scored seconds per arm |
+| Topology | Arm order | Seconds per arm |
 |---|---|---:|
 | 360 | control, parallel4, parallel8 | 14,400 |
 | 361 | parallel8, parallel4, control | 14,400 |
 
-This is six independent fresh-process workers,24science GPU-hours, on one GPU
-after EXP082 completes. No overlapping long allocation. Final wall limit must
-cover measured setup/warmup overhead from EXP085, without reserving a week.
-Source/dependency/GPU compatibility and nested starts are shared gates.
+Six fresh-process workers,24science GPU-hours. Slurm requests one A10040GB,
+4CPU32G,26hours including setup/warmup and contingency, on Galvani gfh527/gehler,
+a100-galvani,normal. EXP085R measured roughly1–2minutes warmup per worker;
+26hours leaves room without a week-long reservation. Worker timeout15,600seconds;
+no automatic retry, extension or resume. Protect40GPUh untouched confirmation
+and final review time. This two-topology diagnostic never authorizes promotion.
 
-## Implementation boundaries
+## Scientific and lifecycle contracts
 
-Control is byte-identical submission48, SHA256
+Control is exact submission48, SHA256
 `97e45c58c4a5137b04920aaa53e6db0f80ec70ba886aa5d68b871ddc7c8a44c8`.
-The new reusable parallel implementation must preserve EXP085's arithmetic and
-own-chain feasible-archive resets, while accepting the four-hour Objective budget.
-Do not modify running EXP085 or import its historical runner as a shared library.
-Freeze the new implementation and demonstrate matched arithmetic/admission tests.
-No corpus, cross-chain cloning, new reset timing or curvature in these arms.
+Package its bytes as `control/submission.py`; verify before the probe and execute
+those same hash-checked buffered bytes. Pass the explicit initial member and
+optimizer seed. Its own prepare/warmup/start_logging lifecycle remains intact.
+No caller starts logging first. No extra target-specific preclock work.
 
-Persist complete loss/feasibility/time traces and per-chain minima, plus the exact
-initial/base/source/runtime fingerprints. Keep durable checkpoints during four-hour
-workers, not only at exit. Resume/retry is not automatic. Expired calls cannot
-alter parameters, archives or counts; incomplete batches are errors. Validate
-individual rows immediately; isolate result failures while shared identity failures
-stop the campaign. An incomplete matrix cannot pass as a successful comparison.
+Parallel arithmetic preserves EXP085's clipped Adam0.2 and own-chain feasible
+archives/reset20/60. No corpus, curvature, noise, cross-chain cloning, n16/n32 or
+adaptive restart changes. More time is the question; do not combine hypotheses.
+EXP085R confirms n4/n8 runtime feasibility; n8 throughput saturates versus n4 on
+both measured topologies. Its eight-minute losses do not select the four-hour arm.
 
-## Readout and decision
+GPU probe runs in an exiting child; orchestration imports no JAX. Verify expected
+A10040GB/x64/evaluator and source/proposal identity before workers. Preserve runtime
+fingerprints. Missing results/shared identity drift are fatal; independent worker
+failures persist and permit remaining workers, but make the overall matrix failed.
+Never accept an incomplete matrix as a successful comparison.
 
-Extract best feasible loss at1h/2h/4h from each completed trace, with no extra
-evaluations. Report parallel-minus-control by topology, mean/median, win count,
-worst harm and evaluations/member. Report missing feasible values explicitly.
-Do not treat checkpoints or optimizer chains as independent topology samples.
+Persist complete accepted loss/feasibility/time traces, counts, per-chain minima,
+and source/base/runtime/fork identity, including progress snapshots every60scored
+seconds. Expired unlogged calls are absent from traces. Partial batch accounting
+is an error. Exact control bytes are unchanged, including its boundary behavior.
+Checkpoint I/O is inside scored time; quantify its overhead in runtime preflight.
 
-The short EXP085 profile determines runtime feasibility, not which arm has the
-best final loss. If n4 or n8 fails runtime gates, revise this protocol before
-launch rather than silently dropping its rows. Do not add n16 solely because its
-eight-minute loss happens to look good. Full-runtime evidence may nominate one
-candidate for untouched five-pair confirmation; two topologies cannot establish
-generalization or authorize submission. Preserve40GPUh and final review time.
+Extract feasible incumbents at1h/2h/4h without extra evaluations. Report paired
+parallel-minus-control losses, mean, median, wins, worst harm and per-chain depth.
+Explicitly report absent feasible values. Checkpoints and chains are not independent
+topology samples. Five untouched confirmation pairs remain required before any
+submission-facing decision; no tuning on confirmation results.
 
+## Implementation and evidence
 
-## Local implementation checkpoint
+- `lab/parallel_context.py`: public zero-evaluation setup. Actual CPU preparation
+  produced16 starts with186/193 parameters on360/361;
+  `run_data/round2/parallel_four_hour_zero_eval.json`.
+- `lab/parallel_optimizer.py`: frozen arithmetic plus durable callbacks. Matched
+  controlled-clock trace/reset/incumbent checks and storage-failure propagation.
+- `lab/scalar_trace.py`, `lab/parallel_control.py`: exact-control capture/adapter.
+  All12 quadratic-clock updates match the uninstrumented submitted optimizer,
+  including reset boundaries; no additional evaluations. Evidence:
+  `run_data/round2/exact_control_trace_replay.json` and
+  `run_data/round2/parallel_control_adapter_replay.json`.
+- `lab/analysis/parallel_depth.py`: independent cutoff/count/incumbent readout.
+- `lab/parallel_worker.py`, `lab/parallel_run.py`: isolated worker/probe and fixed
+  sequence with immediate validation and durable failure closure.
+- `lab/parallel_identity.py`, `lab/parallel_bootstrap.py`, `lab/parallel_plan.py`:
+  source binding, pinned runtime and one26h Slurm package through the established
+  held-submit/readback/release controller. No pasted sbatch submission.
 
-`lab/parallel_optimizer.py` preserves the frozen EXP085 arithmetic and adds
-required durable progress callbacks every60 scored seconds. The active EXP085
-source remains unchanged. Two focused checks establish identical trace/reset/
-incumbent output against the frozen profile on a controlled clock, and propagate
-storage failure rather than concealing it. The future worker must attach source,
-base and runtime identity to each persisted checkpoint. This does not yet provide
-an executable four-hour campaign or authorize launching one.
+Focused tests cover cutoff leakage, initial-state drift, malformed evidence,
+worker failure isolation, missing output, source identity and exact script hashes.
+Physical-evaluator replay and GPU overhead preflight remain outstanding. Do not
+mistake deterministic quadratic tests for real scientific performance evidence.
 
-
-The future public-context helper `lab/parallel_context.py` has passed actual
-CPU zero-evaluation preparation on topology360 (186parameters) and361
-(193parameters), producing16 nested starts per topology with separate optimizer
-and proposal seeds. Evidence: `run_data/round2/parallel_four_hour_zero_eval.json`.
-CPU hashes are provenance, not a replacement for a fresh GPU identity probe.
-All GPU preparation must run in an exiting probe child; the controller must stay
-GPU-free, as now verified by EXP085R's live parent/probe gates.
-
-`lab/analysis/parallel_depth.py` reconstructs1h/2h/4h feasible incumbents and
-evaluations per chain from completed traces. Seven focused checks cover cutoff
-boundaries, future/infeasible loss exclusion, missing feasible points, incomplete
-workers and invalid clocks/counts. It is a numerical readout helper; the future
-campaign validator must separately bind source/runtime/base identity and final
-incumbents before accepting a row. No active campaign imports this helper.
-
-Exact-control interface reviewed September5: its source hash still matches the
-submitted hash above. `MyAlgorithm.optimize` accepts `init_params` and
-`random_seed`, calls its own `prepare`, warms the scalar evaluator and starts
-logging itself. The future worker must pass population member0 explicitly and
-must not start logging before invoking this method. Capture accepted evaluations
-through the Objective boundary without changing the submitted optimizer bytes;
-verify that instrumentation preserves evaluation results and admission counts.
-Installed dfbench source was located with an ignore-aware search on September5.
-`OptimizationAlgorithm.prepare` sets space mode, algorithm label, Objective seed,
-Python/NumPy RNG seeds and returns a JAX key; it does not start logging or evaluate.
-Pass the frozen optimizer seed explicitly to avoid its system-random default.
-The separately seeded, already generated proposal member remains the explicit
-initial parameter. The deployed evaluator fingerprint must still match preflight.
-
-`lab/scalar_trace.py` now captures accepted scalar evaluations and60-second
-progress callbacks around the exact optimizer's Objective method. It returns the
-original result unchanged, makes no extra evaluations, excludes unlogged expired
-calls and restores the method even on storage failure. Two focused boundary
-checks pass (nine with the depth readout suite). Actual evaluator/control replay
-and instrumentation overhead still need verification before campaign freeze.
-
-The exact hash-verified submitted optimizer has now run with and without scalar
-capture on a deterministic quadratic clock using actual JAX/Optax. All12
-parameter updates match exactly, including the20/60 reset boundaries; capture
-adds no evaluations and writes two progress callbacks. Evidence:
-`run_data/round2/exact_control_trace_replay.json`. This verifies adapter arithmetic
-and call semantics, not physical-evaluator behavior or GPU instrumentation cost.
-
-`lab/parallel_control.py` now executes a supplied, hash-verified control artifact
-and returns the same trace/count/incumbent schema as the parallel helper. It reads
-and executes the same buffered bytes, supplies the frozen start/seed and captures
-progress without rewriting the optimizer. Its deterministic quadratic-clock replay
-matches all12 events from the earlier exact-control replay. Evidence:
-`run_data/round2/parallel_control_adapter_replay.json`. No active campaign imports
-this adapter. Physical-evaluator and GPU overhead verification remain outstanding.
-
-`lab/parallel_worker.py` now supplies the future probe/worker CLI for the fixed
-360/361 control/n4/n8 matrix. It binds source/runtime/public-context identity,
-checks parent GPU isolation, persists progress and failures, and reconstructs
-1h/2h/4h readouts before accepting a worker. Eleven focused worker/readout/capture
-checks pass. This adds an executable worker, not a deployed campaign: the
-GPU-free sequential runner, pinned bootstrap and Slurm package remain to prepare.
-No four-hour allocation has been submitted.
-
-`lab/parallel_run.py` now sequences the six fixed workers in fresh processes,
-uses an exiting probe, reconstructs each row and preserves independent failures.
-Its parent import path is verified JAX-free. The existing11 worker/readout/capture
-checks still pass; runner failure-isolation tests and the pinned bootstrap/Slurm
-package remain outstanding. No allocation is authorized or submitted by this CLI.
-
-Three runner failure-scope checks now pass: an identity-bound worker failure
-continues the other five rows but fails the overall matrix; shared identity drift
-or missing worker output stops immediately. Each case leaves a durable failed
-summary. The existing allocation remains unchanged.
-
-The future GPU probe now binds each arm's exact initial parameter bytes, including
-nested4/8 populations. Worker and independent runner checks reject a different
-start; the control row must also carry the submitted artifact hash. Six focused
-worker/runner checks pass, including explicit initial-state corruption rejection.
-
-Pinned bootstrap is prepared in `lab/parallel_bootstrap.py`. A dependency-free
-`lab/parallel_identity.py` binds bootstrap, runner, worker, analysis and this
-protocol before execution. Bootstrap/runner imports remain JAX-free; six focused
-runner/worker checks pass after the extraction. Slurm packaging and allocation
-preflight remain outstanding; no new GPU job has been submitted.
+Freeze a fresh exact exp087- deployment below
+`/mnt/lustre/work/gehler/gfh527/learn2design` only at launch preparation. After
+terminal success, fetch/hash-verify all raw/probe/log/controller/source evidence,
+independently reconstruct all six rows, confirm the exact job absent from queue,
+then remove that disposable root while retaining controller nonce tombstones.
+On any failure preserve the remote deployment. Never modify historical archives.

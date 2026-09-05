@@ -5,8 +5,7 @@ import time
 from types import ModuleType
 import numpy as np
 from lab.scalar_trace import capture
-
-CONTROL_SHA256 = '97e45c58c4a5137b04920aaa53e6db0f80ec70ba886aa5d68b871ddc7c8a44c8'
+from lab.parallel_identity import CONTROL_SHA256
 
 
 def optimize(objective, initial, optimizer_seed, control_path, persist):

@@ -10,7 +10,7 @@ import traceback
 from lab.analysis.parallel_depth import readouts
 from lab.campaigns.durable_json import write_json_durable as save
 from lab.campaigns.gpu_process_gate import require_gpu_free_processes
-from lab.parallel_identity import require_source
+from lab.parallel_identity import require_source, CONTROL_SHA256
 
 MATRIX = ((360, 'control'), (360, 'parallel4'), (360, 'parallel8'),
           (361, 'parallel8'), (361, 'parallel4'), (361, 'control'))
@@ -28,7 +28,7 @@ def validate(row, probe, source, topology, arm):
         raise ValueError('wrong worker size')
     if row['initial_sha256'] != probe['identities'][str(topology)]['arm_initial_sha256'][arm]:
         raise ValueError('initial parameter mismatch')
-    if arm == 'control' and row.get('control_sha256') != '97e45c58c4a5137b04920aaa53e6db0f80ec70ba886aa5d68b871ddc7c8a44c8':
+    if arm == 'control' and row.get('control_sha256') != CONTROL_SHA256:
         raise ValueError('submitted control mismatch')
     points = readouts(row['trace'], expected_size, row['eval_count'], row['scored_seconds'])
     if points != row['readouts'] or points[-1]['chain_best'] != row['chain_best']:
@@ -38,6 +38,8 @@ def validate(row, probe, source, topology, arm):
 
 def run(output, source, control_path):
     require_source(source)
+    if hashlib.sha256(control_path.read_bytes()).hexdigest() != CONTROL_SHA256:
+        raise ValueError('submitted control mismatch')
     if output.exists():
         raise ValueError('existing full comparison')
     root = output.parent
