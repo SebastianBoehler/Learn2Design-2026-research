@@ -1,4 +1,5 @@
 import { element, evidenceBadge, explanation, metric } from "../components.js";
+import { createLandscapeExperience } from "../landscape-3d.js";
 import { svgElement } from "../plots.js";
 
 
@@ -17,84 +18,6 @@ function textNode(text, x, y, attributes = {}) {
   });
   node.textContent = text;
   return node;
-}
-
-function landscapePath(x, phase, depth) {
-  const base = 195 - depth;
-  return Array.from({ length: 61 }, (_, index) => {
-    const localX = (index / 60) * 440;
-    const y = base
-      - 29 * Math.sin(localX / 47 + phase)
-      - 17 * Math.sin(localX / 21 + 0.7 * phase)
-      + 0.00035 * (localX - 235) ** 2;
-    return `${index ? "L" : "M"} ${(x + localX).toFixed(1)} ${y.toFixed(1)}`;
-  }).join(" ");
-}
-
-function nestedSearchFigure() {
-  const svg = svgElement("svg", {
-    viewBox: "0 0 820 500",
-    role: "img",
-    "aria-label": "One optimizer policy applied to ten topology-specific landscapes, with one control start and seven independent starts inside each topology",
-  });
-
-  svg.append(
-    textNode("INSIDE ONE TOPOLOGY Gᵢ", 40, 34, { size: 16, weight: 700 }),
-    textNode("parallel multistart search", 40, 56, { size: 13, fill: MUTED }),
-    svgElement("rect", { x: 38, y: 72, width: 500, height: 212, fill: "#fff", stroke: "#d4d6cf" }),
-    svgElement("path", { d: landscapePath(68, 0.4, 0), fill: "none", stroke: INK, "stroke-width": 2.5 }),
-  );
-
-  const starts = [90, 145, 204, 266, 328, 391, 445, 496];
-  const ends = [125, 125, 245, 245, 352, 425, 425, 500];
-  starts.forEach((x, index) => {
-    const startY = 102 + (index % 3) * 13;
-    const endX = ends[index];
-    const endY = 212 + 16 * Math.sin(endX / 47 + 0.4) + 8 * Math.sin(endX / 21 + 0.28);
-    const color = index === 0 ? ORANGE : TEAL;
-    svg.append(
-      svgElement("path", {
-        d: `M ${x} ${startY} Q ${(x + endX) / 2} ${150 + (index % 2) * 18} ${endX} ${endY}`,
-        fill: "none", stroke: color, "stroke-width": index === 0 ? 3.5 : 2, "stroke-dasharray": index === 0 ? "" : "5 4",
-      }),
-      svgElement("circle", { cx: x, cy: startY, r: index === 0 ? 6 : 4.5, fill: color }),
-    );
-  });
-
-  svg.append(
-    svgElement("circle", { cx: 90, cy: 310, r: 6, fill: ORANGE }),
-    textNode("chain 0: control initialization", 104, 315, { size: 13 }),
-    svgElement("circle", { cx: 333, cy: 310, r: 5, fill: TEAL }),
-    textNode("chains 1–7: independent starts", 347, 315, { size: 13 }),
-    textNode("Each chain has its own Adam state and feasible archive.", 40, 344, { size: 13, fill: MUTED }),
-    textNode("The topology score keeps the best feasible point seen by any chain.", 40, 365, { size: 13, fill: MUTED }),
-  );
-
-  svg.append(
-    svgElement("path", { d: "M 565 178 L 616 178", stroke: TEAL, "stroke-width": 3 }),
-    svgElement("path", { d: "M 616 178 l -12 -8 v 16 z", fill: TEAL }),
-    textNode("sᵢ", 660, 173, { size: 25, weight: 700, anchor: "middle" }),
-    textNode("best feasible", 660, 197, { size: 13, fill: MUTED, anchor: "middle" }),
-    textNode("within 4 h", 660, 215, { size: 13, fill: MUTED, anchor: "middle" }),
-  );
-
-  svg.append(
-    textNode("OUTER GENERALIZATION", 40, 420, { size: 16, weight: 700 }),
-    textNode("the same policy π is evaluated on ten new topology graphs", 40, 442, { size: 13, fill: MUTED }),
-  );
-  for (let index = 0; index < 10; index += 1) {
-    const x = 40 + index * 58;
-    svg.append(
-      svgElement("rect", { x, y: 458, width: 46, height: 30, fill: index % 2 ? PAPER : "#e7f1ef", stroke: INK }),
-      textNode(`G${index + 1}`, x + 23, 478, { size: 12, weight: 700, anchor: "middle" }),
-    );
-  }
-  svg.append(
-    svgElement("path", { d: "M 628 473 L 672 473", stroke: TEAL, "stroke-width": 3 }),
-    svgElement("path", { d: "M 672 473 l -12 -8 v 16 z", fill: TEAL }),
-    textNode("mean(s₁…s₁₀)", 742, 479, { size: 15, weight: 700, anchor: "middle" }),
-  );
-  return svg;
 }
 
 function coordinateEdgeFigure() {
@@ -172,10 +95,14 @@ export function renderMetaSearch(root) {
       text: "Learn2Design is a nested optimization problem: search deeply inside each fixed topology, then judge whether the same search policy transfers across unseen topologies.",
     }),
     evidenceBadge("schematic", "EXP-072 source semantics and official scoring rule", "Paths are illustrative; no UIFO landscape is reconstructed."),
-    element("section", { className: "interactive-panel" }, [
-      element("h3", { text: "Eight starts inside one landscape; one policy across ten landscapes" }),
-      nestedSearchFigure(),
-      element("p", { className: "muted", text: "EXP-072 preserved the control start as chain 0 and sampled seven additional starts. It did not launch eight copies from one identical point." }),
+    element("section", { className: "concept-section" }, [
+      element("p", { text: "Three kinds of geometry appear in this article: the optical graph describes connections in an instrument; parameter space describes possible settings; a loss landscape attaches one number to every setting. A 3D landscape adds loss as height above two chosen coordinates. That height is not a third spatial dimension of the detector." }),
+      element("h3", { text: "Read a landscape as a map of possible designs" }),
+      element("p", { text: "Each horizontal location represents one candidate setting, not a place inside the detector. Height and brightness encode teaching loss; lower and brighter is better. Hatching marks a separate feasibility failure. Follow the diamond to see why the lowest visited point is not always the best scoreable design." }),
+      createLandscapeExperience(),
+      element("p", { className: "muted", text: "This is a perspective rendering of an analytic teaching surface, not measured UIFO geometry. EXP-072 preserved the control start as chain 0 and sampled seven additional starts. It did not launch eight copies from one identical point. The scripted replay isolates one illustrative archive reanchor; submission 48 applies archive reanchor and Adam reset at 20% and 60% of its scored clock." }),
+      element("p", { text: "Switch to the contour map to see basin shapes without perspective hiding them. Scrub past 58% to inspect the dashed reanchor. Switch topology at the same progress to compare how the same starting coordinates sit in a different landscape." }),
+      element("p", { text: "Switch topology and the surface, infeasible region, and useful trajectories all change. Meta-learning does not seek one point shared by every surface. It seeks one policy that chooses productive search behavior for each unseen topology." }),
     ]),
     element("section", { className: "equation-block" }, [
       element("p", { className: "equation", text: "s(π, G) = min feasible loss found by policy π on topology G within four hours" }),
@@ -191,7 +118,7 @@ export function renderMetaSearch(root) {
         metric("Projected mean loss", "3.186407", "won 0/3 paired seeds"),
         metric("Projected feasibility", "0.21–0.37%", "left the feasible region quickly"),
       ]),
-      element("p", { text: "This rejects simple projection or freezing at the box edge. It does not prove that the topology has a deep basin there. A more precise hypothesis is that useful low-loss regions sometimes run near a box face along a thin feasible corridor, whose orientation and connectivity change with topology." }),
+      element("p", { text: "This screen rejected the tested projection and freezing variants at its checkpoints. It does not prove that the topology has a deep basin there. A more precise hypothesis is that useful low-loss regions sometimes run near a box face along a thin feasible corridor, whose orientation and connectivity change with topology." }),
     ]),
     element("div", { className: "concept-grid" }, [
       element("section", { className: "concept-card" }, [
@@ -206,7 +133,7 @@ export function renderMetaSearch(root) {
       element("section", { className: "concept-card" }, [
         element("h3", { text: "3. Search consequence" }), portfolioFigure(),
         evidenceBadge("inferred", "EXP-020 mechanism plus multistart framing", "This portfolio is a research design, not a measured winner."),
-        element("p", { text: "Parallelize complementary search roles, then share the best feasible archive and basin novelty—not Adam moments or averaged parameters." }),
+        element("p", { text: "“Parallelize complementary search roles” is a hypothesis to test: compare their discoveries under the same total clock and protect the best feasible archive. The schematic does not establish that more chains, shared moments, or a learned policy will improve the score." }),
       ]),
     ]),
     element("div", { className: "concept-grid" }, vocabulary.map(([title, description]) =>

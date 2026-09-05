@@ -97,6 +97,9 @@ def test_article_explains_configuration_power_checks_and_human_reference() -> No
         "Sigmoid compression was useful",
         "thin feasible corridor",
         "Parallelize complementary search roles",
+        "perspective rendering of an analytic teaching surface",
+        "Meta-learning does not seek one point shared by every surface.",
+        "submission 48 applies archive reanchor and Adam reset at 20% and 60%",
     ):
         assert required in browser_source
 
