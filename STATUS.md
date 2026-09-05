@@ -58,12 +58,18 @@ and paired mean delta `-0.915723`. This is not a four-hour hidden-score estimate
   `24f969b9c8b6a1c7952a976d70afd10584ec2e14e1e17fec803b2387551d505a`.
   Exact science job 2847257 remained RUNNING at 02:43 CEST, elapsed 8:00:23.
 
-- EXP-084 preparation: fixed four-topology, three-arm one-hour basin screen;
-  source/worker/probe/runner and offline evidence validation are local work.
-  All four CPU proposal preparations used zero evaluations; full audit passed
-  568 tests. Bounded Slurm packages and warmup records are implemented.
-  No allocation or launch yet. Cluster preflight and scientific source freeze
-  remain required; see `lab/experiments/exp084/preregistration.md`.
+- EXP-084 probe launched September 5, about 03:54 CEST: exact Galvani job
+  **2847596**, user gfh527/account gehler, one A100 slot, 30-minute cap.
+  Science has not been submitted. Source is frozen at
+  `9a374869edaf496b0c89cdba996cec280b0ebfbccbc63cb4a73cd8fa4835839c`;
+  remote root `/mnt/lustre/work/gehler/gfh527/learn2design/exp084-basin-20260905-0154-9a374869`.
+  Local deployment and controller evidence live under the same basename in
+  `run_data/exp084/`. All four CPU preparations used zero evaluations; full
+  audit passed 568 tests and required controller tests passed 104 tests.
+  Probe + science reserve **14.5 allocated GPU-hours**, leaving **86.86**
+  unreserved after EXP-083. The 40-hour confirmation reserve remains protected.
+  Verify probe success, source/runtime/identities and terminal accounting before
+  the single science submission; do not retry the probe or edit deployed source.
 
 - EXP-082 interim update, September 5 at 00:00 CEST: third short pair
   (topology 325 / optimizer 82101) is independently validated: relay `1.457982`
