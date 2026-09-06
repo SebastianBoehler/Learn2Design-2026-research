@@ -12,7 +12,9 @@ LaneA remains failed with retained evidence; no replacement or cancellation.
 
 The new task prepared the surgical recovered-warmup gate correction and worker
 regressions in worktree `/Users/sebastianboehler/.codex/worktrees/cdbc/Learn2Design-2026`.
-Deployed and canonical scientific source are unchanged. That worktree also owns
+The deployed worker and frozen archives are unchanged. The user subsequently
+authorized pushing these changes to main; the corrected future harness and
+visualizer are now also integrated into this canonical checkout. That worktree owns
 `docs/concept-lab/MEASURED.md`, the measured replay/exporter, and
 `docs/research/round2_assessment_2026-09-06.md`. The viewer uses exact-hash EXP091
 sparse vectors and topology376 reconstruction (zeroevaluations, basehashmatch),
