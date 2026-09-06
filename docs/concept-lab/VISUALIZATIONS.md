@@ -47,3 +47,12 @@ The reset tests check state semantics, local-gradient updates, independent
 feasible archives, full camera rotation and tilt, loop timing, visibility,
 explicit pause, and reduced-motion behavior. Browser review covers the actual
 controls and responsive layouts.
+
+## Measured experiment chapter
+
+The separate `#measured` chapter uses `measured-view.js`, `measured-plots.js` and
+`concept_lab/measured_data.py`. It adds an actual reconstructed graph, measured
+curves and sparse PCA snapshots from EXP091, and local EXP092 progress refresh.
+The analytic teaching figures above retain their original evidence class.
+See [MEASURED.md](MEASURED.md) for exact semantics and reproduction. Mobile
+figures stack vertically and expose point values in text as well as SVG titles.

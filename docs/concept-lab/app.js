@@ -1,5 +1,6 @@
 import { element, evidenceBadge, unavailableEvidence } from "./components.js";
 import { getState, updateState, validateEvidenceBundle } from "./state.js";
+import { renderMeasured } from "./chapters/measured.js";
 import { renderOrientation } from "./chapters/orientation.js";
 import { renderBounds } from "./chapters/bounds.js";
 import { renderAdam } from "./chapters/adam.js";
@@ -55,7 +56,8 @@ const SECTIONS = [
     id: "evidence", step: "10", label: "Evidence and transfer", render: renderEvidence,
     bridge: "The evidence supports a specific, bounded claim. The conclusion now assembles the physical model, search state, and empirical limits into one argument.",
   },
-  { id: "reconstruct", step: "11", label: "Conclusion", render: renderReconstruction },
+  { id: "measured", step: "11", label: "Measured experiment replay", render: renderMeasured },
+  { id: "reconstruct", step: "12", label: "Conclusion", render: renderReconstruction },
 ];
 
 function renderNavigation() {

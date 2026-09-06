@@ -1,0 +1,16 @@
+.measured-view { margin-block: 1.5rem; }
+.measured-view svg { display: block; width: 100%; height: auto; }
+.measured-view label { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-block: .75rem; }
+.measured-view input[type="range"] { flex: 1; min-width: 100px; }
+.measured-view select { max-width: 100%; padding: .5rem; }
+.measured-view button { padding: .6rem .9rem; }
+.measured-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.measured-grid > section { min-width: 0; }
+.measured-hash { overflow-wrap: anywhere; font-size: .75rem; }
+.measured-readout { font-variant-numeric: tabular-nums; }
+.measured-view svg g[role="button"] { cursor: pointer; }
+.measured-view svg g[role="button"]:focus { outline: 2px solid #b65b2a; }
+@media (max-width: 800px) { .measured-grid { grid-template-columns: 1fr; } }
+
+@media (max-width: 500px) { .measured-view svg text { font-size: 20px; } }
+.measured-point-details { font-size: .85rem; }

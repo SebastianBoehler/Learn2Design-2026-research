@@ -324,3 +324,12 @@ Evidence classes shown throughout are:
 - **schematic:** an analytic teaching construction, supporting no empirical claim;
 - **measured:** a value directly validated from persisted evidence;
 - **inferred:** a derived interpretation with its source and limitation stated.
+
+## Measured experiment replay
+
+Chapter 11 now shows actual topology 376, EXP091 loss/clock replay and sparse
+3D projected states, plus captured EXP092 progress. The final conclusion is
+chapter 12. Read [MEASURED.md](MEASURED.md) for provenance, projection limits,
+refresh commands and future telemetry overhead. A sparse point projection is
+not a trajectory or measured loss surface. EXP092 currently has no vector
+telemetry; the viewer says so explicitly.
