@@ -71,4 +71,4 @@ def test_allocation_is_one_gpu_with_three_full_arms(tmp_path):
     assert s.gpus == 1 and s.time_limit == '13:00:00'
     script = (tmp_path/'job.sbatch').read_text()
     assert '--topology 377' in script and 'lab.public_reference.runner' in script
-    assert sum(len(v) for v in protocol.ORDERS.values()) * protocol.SECONDS == 86400
+    assert sum(len(protocol.ORDERS[t]) for t in (377, 378)) * protocol.SECONDS == 86400

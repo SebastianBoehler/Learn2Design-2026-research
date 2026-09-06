@@ -1,8 +1,9 @@
 """Frozen six-run public recipe comparison; no automatic promotion."""
 EXPERIMENT = 'EXP-092-public-reference-reproduction'
-TOPOLOGIES = (377, 378)
+TOPOLOGIES = (377, 378, 379, 380)
 SECONDS = 14400
-ORDERS = {377: ('rank4', 'control', 'rank14'), 378: ('control', 'rank14', 'rank4')}
+ORDERS = {377: ('rank4', 'control', 'rank14'), 378: ('control', 'rank14', 'rank4'),
+          379: ('rank14', 'rank4', 'control'), 380: ('control', 'rank4', 'rank14')}
 EVALUATOR = '96c2d637800937dd82cd91e18e55a60cabdafbd15f90fe66b9d556091dd82e68'
 GPU = 'NVIDIA A100-PCIE-40GB'
 
