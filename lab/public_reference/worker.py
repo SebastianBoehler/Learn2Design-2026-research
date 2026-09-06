@@ -15,6 +15,7 @@ from lab.campaigns.gpu_process_gate import require_gpu_free_processes
 from lab.campaigns.runtime_provenance import collect_runtime_provenance, validate_runtime_provenance
 from . import protocol
 from .identity import ASSETS, require_source
+from .phases import mechanism_failures
 
 
 def load(method):
@@ -75,7 +76,7 @@ def run(output, source, topology, method=None, probe=None):
 
     def logged(*args, **kwargs):
         nonlocal last
-        if method == 'rank4' and any('failed' in s.lower() for s in algo.phase_log):
+        if method == 'rank4' and mechanism_failures(algo.phase_log):
             raise RuntimeError('native rank4 mechanism failed: ' + repr(algo.phase_log[-5:]))
         if 'first_evaluation_sha256' not in row:
             params = args[0] if args else kwargs['params']

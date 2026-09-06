@@ -40,6 +40,31 @@ def test_native_safety_stop_is_retained():
     assert validate(row, probe, 's')['loss'] == .5
 
 
+RECOVERED_OOM = ("screen warm failed, fallback JaxRuntimeError("
+                 "'RESOURCE_EXHAUSTED: Out of memory while trying to allocate 48.17GiB.')")
+
+
+def test_exact_exp092_recovered_screen_warmup_is_not_mechanism_failure():
+    row, probe = fixture()
+    row.update(method='rank4', phase_log=['chunk_size=8', RECOVERED_OOM,
+               'donor dist=6 loss=0.373 fill=0.97 topo=HGAFBCHFB-SSSSLSLSSDLL',
+               'warmstart_built_in=0.7s'])
+    assert validate(row, probe, 's')['loss'] == .5
+    row['status'] = 'failed'
+    with pytest.raises(ValueError):
+        validate(row, probe, 's')
+
+
+@pytest.mark.parametrize('message', ['index_load_failed: error', 'warmstart_failed: error',
+    'resume_probe_failed: error', 'resume_failed: error', 'ckpt_failed: error',
+    'polish_failed: error', 'unknown mechanism failed', 'screen warm failed without recovery'])
+def test_recovery_does_not_hide_other_failures(message):
+    row, probe = fixture()
+    row.update(method='rank4', phase_log=[RECOVERED_OOM, 'donor dist=6', message])
+    with pytest.raises(ValueError, match='mechanism failure'):
+        validate(row, probe, 's')
+
+
 def test_allocation_is_one_gpu_with_three_full_arms(tmp_path):
     s = prepare_plan(tmp_path, Path('/mnt/lustre/work/gehler/gfh527/learn2design/exp092-test'),
                      'exp092-test-science', 'a'*64, 377)

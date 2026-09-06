@@ -1,6 +1,7 @@
 """Reconstruct scores from complete batched Objective histories."""
 import math
 from . import protocol
+from .phases import mechanism_failures
 
 
 def validate(row, probe, source):
@@ -37,7 +38,7 @@ def validate(row, probe, source):
         phases = row['phase_log']
         if not any(s.startswith('donor dist=') for s in phases):
             raise ValueError('native corpus starts were not exercised')
-        if any('failed' in s.lower() for s in phases):
+        if mechanism_failures(phases):
             raise ValueError('public recipe logged a mechanism failure')
     return dict(topology=t, method=row['method'], loss=best, checkpoints=checkpoints,
                 evaluations=count, scored_seconds=row['scored_seconds'],
