@@ -459,16 +459,32 @@
       "id": "EXP-092",
       "type": "experiment",
       "title": "Full public recipe reproduction against submission48",
-      "status": "lane-a-failed-lane-b-running",
+      "status": "original-lane-a-failed-corrected377-and-original378-running",
       "science_job_ids": [
         "2851455",
-        "2851456"
+        "2851456",
+        "2852860"
       ],
       "campaign_source_fingerprint": "52cb000ff7339b2e5531d1ebff955a2b89076f7c059c5c30b5eb7e3327f28475",
       "evidence": [
         "lab/public_reference/preregistration.md",
         "lab/public_reference/assets.json",
         "research_artifact/evidence/reports/exp092_lane_a_failure_2026-09-06.md"
+      ],
+      "replacement_source_fingerprint": "66ff64798cde7684125b0c526aa29c8e3c0399ec608cf02f7ba642ca0faf0f90"
+    },
+    {
+      "id": "EXP-093",
+      "type": "experiment",
+      "title": "Overnight fresh-topology complete public reference replication",
+      "status": "queued-two-dependent-gpu-chains",
+      "science_job_ids": [
+        "2853554",
+        "2853556"
+      ],
+      "campaign_source_fingerprint": "62cc3d0dddd16e65966e3bc257546e6c7f95d742df0fec953acccb128e3bc437",
+      "evidence": [
+        "lab/public_reference/preregistration.md"
       ]
     }
   ],
@@ -707,6 +723,11 @@
       "source": "EXP-090",
       "target": "EXP-092",
       "relation": "followed_by_full_public_reference_comparison"
+    },
+    {
+      "source": "EXP-092",
+      "target": "EXP-093",
+      "relation": "replicated_on_fresh_development_topologies"
     }
   ]
 }

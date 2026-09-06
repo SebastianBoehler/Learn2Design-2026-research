@@ -9,6 +9,42 @@ September6–7 single-lane slots below; not submitted).
 
 Current execution timetable: `round2_timetable.md` (all times CEST; planned, not queued).
 
+## September 6 night: concrete coverage beyond 09:00
+
+User requested both lanes have scheduled experiments through at least09:00CEST
+September7, possibly longer. EXP093 freezes fresh development topologies379/380,
+all three unchanged reference methods, four scored hours each.379 follows current
+job2851456;380 follows2852860. Each chain uses a5min infrastructure smoke afterany
+its predecessor, then a13h science allocation afterok its smoke. Scheduler
+readback verifies dependency before release; at most two GPUs can be allocated.
+These are independent reference replications, not final confirmation topologies.
+See `lab/public_reference/preregistration.md` and `run_data/exp093/latest-*.json`
+for exact submissions. Expected chains extend into September7 afternoon; queue
+availability and failures can introduce gaps. Heartbeat remains30minutes.
+
+## September 6 evening: sustained two-GPU authorization
+
+The user now requests both GPU lanes remain productive until the Round2
+deadline, including starting the free second GPU immediately. This supersedes
+the earlier one-GPU default, two-hour second-lane limit and per-successor
+approval wording below. It authorizes bounded, evidence-driven successors on
+Galvani gfh527/gehler with at most two concurrently allocated GPUs. Dependency-blocked successors
+may be queued as two serial chains.
+Freeze and validate every campaign before submission; reconcile exact jobs
+before filling a slot. Keep current job caps and deployed bytes unchanged.
+Preserve failed evidence and use new identities for corrected replacements.
+
+First fill: repeat topology377's rank4/control/rank14 four-hour matrix with the
+corrected native recovered-warmup gate. The original had zero scored evaluations.
+Finish the two-topology reference comparison, then spend the available lanes on
+fresh matched comparisons that resolve the leading uncertainty. Do not tune on
+final confirmation topologies. Candidate freeze remains September9 18:00 CEST;
+protect40 science GPU-hours for five untouched pairs and review-ready packaging
+by September12 noon. Stop new jobs that cannot finish with validation time before
+the September13 13:59 CEST deadline; recheck its official value. No upload or
+submission replacement is authorized. Scheduled monitoring may launch qualified
+successors within this envelope without asking again.
+
 ## September 6 priority correction: public-method reproduction first
 
 User requested a stronger external baseline before further local variations.

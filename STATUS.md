@@ -2,6 +2,43 @@
 
 Last reconciled: 2026-09-06
 
+## EXP-093 queued through September7 morning and afternoon
+
+User requested concrete work for both GPU lanes through at least09:00CEST.
+Two fresh-topology reference comparisons are now in Slurm, with dependencies
+verified after release. Chain1:2851456 → smoke2853553 → science**2853554**
+(topology379). Chain2:2852860 → smoke2853555 → science**2853556** (topology380).
+Each smoke waits afterany its predecessor; science waits afterok its smoke.
+Each science job has three4h methods and a13h cap,1GPU4CPU32G; at most two GPUs
+can allocate concurrently.132 focused launch/scientific checks passed.
+New source `62cc3d0dddd16e65966e3bc257546e6c7f95d742df0fec953acccb128e3bc437`.
+Exact archives/specs/identities/dependencies under `run_data/exp093/latest-379.json`
+and `latest-380.json`. Native methods unchanged; no promotion or upload.
+Expected work extends to roughly14:00/18:30CEST September7 if existing runs
+complete normally; scheduler delays/failures can cause gaps. Heartbeat30minutes.
+
+## September 6 evening: two sustained research lanes authorized
+
+User requested immediate replacement of the idle second GPU and sustained use
+of up to two GPUs until the Round2 deadline. This supersedes older concurrency
+and successor restrictions below. Corrected topology377 replacement science job**2852860** is RUNNING as of18:21CEST,
+oneA10040/fourCPU/32G,13h cap. Its infrastructure smoke2852811 completed0:0;
+result, terminal, observer and logs hash-verified. Runtime/corpus/zero-evaluation and GPU-free-parent probes
+validated against the frozen source at18:28CEST. Rank4 cleared the recovered warmup and is scoring:1,904 evaluations
+at306.5 scored seconds as of18:34CEST. Exact deployment: `run_data/exp092/latest-377r.json`.
+Original topology378 job2851456 remains running rank14. Both GPU lanes are now
+allocated. See `docs/research/round2.md` for the current envelope.
+Preserve confirmation and packaging windows; no Codabench mutation authorized.
+
+## EXP-092 first control validated (September 6, 17:55 CEST)
+
+Topology378 control finished its four-hour budget: best feasible loss
+**0.468780502617297**, 39,569 evaluations. Frozen-source independent validation
+and remote/local hashes agree. Job2851456 remains RUNNING on rank14; its first
+matched comparison is expected 21:45–22:15 CEST. No promotion decision yet.
+LaneA remains failed; rank4 retains the known deployed warmup-gate risk. See
+`research_artifact/evidence/reports/exp092_control_378_2026-09-06.md`.
+
 ## EXP-092 monitoring transferred and local correction prepared (September6)
 
 The existing30-minute heartbeat now targets task
