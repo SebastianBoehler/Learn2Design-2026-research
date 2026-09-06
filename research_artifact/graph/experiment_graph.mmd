@@ -28,9 +28,17 @@ flowchart TD
   EXP_076R["EXP-076R: Public NAAdam infrastructure retry and Stage-A screen\nrejected-frozen-gate"]
   EXP_080["EXP-080: Optimizer-state and rescue-action interaction replay\ncompleted-no-action-ranking-flip"]
   EXP_081["EXP-081: Submission-48 ML Cloud repeat calibration\ncompleted-measurement-calibration"]
-  EXP_082["EXP-082: Guarded archive-to-curvature relay\nrunning-six-short-pairs-validated"]
+  EXP_082["EXP-082: Guarded archive-to-curvature relay\ncompleted-relay-loses-all-three-full-pairs-no-promotion"]
   EXP_083["EXP-083: First-gradient repeat divergence diagnostic\nclosed-partial-wrapper-timeout"]
-  EXP_084["EXP-084: Matched random and corpus basin screen\nrunning-first-complete-topology-validated"]
+  EXP_084["EXP-084: Matched random and corpus basin screen\nfailed-chain-count-validation-four-valid-rows"]
+  EXP_085["EXP-085: Parallel population-depth profile\ncancelled-user-authorized-parent-memory-confound"]
+  EXP_085R["EXP-085R: Isolated-probe parallel population-depth profile\ncompleted-eight-valid-rows-throughput-saturation"]
+  EXP_086["EXP-086: Shared-prefix annealed branching\ncompleted-one-win-one-harm-no-promotion"]
+  EXP_088["EXP-088: Single continuation versus shared-archive branching\ncompleted-one-diagnostic-win-no-promotion"]
+  EXP_089["EXP-089: Fresh-topology archive branching replication\ncompleted-diagnostic-loss-no-promotion"]
+  EXP_090["EXP-090: Adaptive branch-slot allocation versus fixed allocation\ncompleted-adaptive-loses-both-no-promotion"]
+  EXP_091["EXP-091: Local branching versus independent wider exploration\ncompleted-wide-starts-loss-no-promotion"]
+  EXP_092["EXP-092: Full public recipe reproduction against submission48\nlane-a-failed-lane-b-running"]
   POL_ADAM02["POL-ADAM02: Clipped Adam 0.2 control\nretained-control"]
   SUB_42["SUB-42: Prefix20 current reset60\nsuperseded"]
   SUB_48["SUB-48: Archive20 archive60\nevaluated-organizer-email-0.885837-rank-31-of-43"]
@@ -74,5 +82,10 @@ flowchart TD
   EXP_076 -->|retried_infrastructure_for| EXP_076R
   EXP_076R -->|left_unchanged| SUB_48
   EXP_081 -->|left_unchanged| SUB_48
+  EXP_086 -->|motivated_scalar_comparator| EXP_088
+  EXP_088 -->|motivated_replication| EXP_089
+  EXP_089 -->|motivated_adaptive_allocation_test| EXP_090
+  EXP_090 -->|complemented_by_starting_region_comparison| EXP_091
+  EXP_090 -->|followed_by_full_public_reference_comparison| EXP_092
   POL_ADAM02 -->|control_for| EXP_041
   SUB_42 -->|superseded_by| SUB_48
