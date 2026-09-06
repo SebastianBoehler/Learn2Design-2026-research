@@ -1,8 +1,40 @@
 # Round 2: evidence, priorities, and execution
 
-Updated September 5, 2026. This is the current research plan. It supersedes the
+Updated September 6, 2026. This is the current research plan. It supersedes the
 unlaunched budget envelope in `exp082_first_pair_and_continuation_2026-09-04.md`
 and older next-step recommendations, not their measured evidence or frozen runs.
+
+Today's newer two-lane proposal: `round2_today_two_lanes.md` (supersedes the
+September6–7 single-lane slots below; not submitted).
+
+Current execution timetable: `round2_timetable.md` (all times CEST; planned, not queued).
+
+## September 6 priority correction: public-method reproduction first
+
+User requested a stronger external baseline before further local variations.
+We have not reproduced the complete rank-4-associated portfolio or the exact
+rank-14-associated restart recipe at four-hour duration. EXP075/085 population
+screens, EXP072 restart variants, and EXP088/089 archive branching do not fill
+that gap. Compute limits contributed, but experimental prioritization also did.
+
+After the already authorized EXP082/089 finish, prioritize preparing a pinned
+public-recipe comparison over launching the prepared EXP087 population sweep.
+Keep EXP087 frozen and unlaunched. Proposed first diagnostic: rank4-associated
+public recipe, rank14-associated public recipe, and exact submission48 on the
+same two fresh development topologies, four scored hours per arm (24 science
+GPU-hours, sequential one-GPU allocation). This is a planning estimate, not a
+frozen preregistration or launch authorization. Audit exact entry points, dataset
+assets, evaluator APIs and clock compliance before freezing source or seeds.
+Preserve native initialization/restart/selection semantics; document necessary
+compatibility changes and attribution. Do not silently replace their method
+with our Adam/reset implementation or shrink its population for convenience.
+
+Compare full curves and paired minima on matched hardware. A100 results are a
+local public-topology comparison, not reproduction of hidden H100 scores.
+A valid two-topology screen selects a reference for further validation; it does
+not establish top-ten performance. Reserve the existing untouched confirmation
+window. Only after a strong reference is established, test one proposed change
+against it. Running campaigns remain unchanged and no new GPU job is authorized.
 
 ## Target and deadline
 

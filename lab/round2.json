@@ -6,54 +6,36 @@
   "candidate_freeze": "2026-09-09T18:00:00+02:00",
   "review_ready": "2026-09-12T12:00:00+02:00",
   "max_concurrent_gpus_including_exp082": 2,
-  "overhead_and_contingency_gpu_hours": 20,
+  "overhead_and_contingency_gpu_hours": 12,
   "plan": "docs/research/round2.md",
   "submission_mutation_authorized": false,
   "workstreams": [
     {
-      "id": "measurement",
-      "science_gpu_hours": 2,
-      "status": "closed-exp083",
-      "next": "EXP-083 closed: 23 valid rows, wrapper timeout124, pod deleted. Initial gradients vary at identical inputs. Use round2_usage.json and terminal evidence for allocation; no repeat launch."
-    },
-    {
-      "id": "reset",
-      "science_gpu_hours": 8,
-      "status": "planned",
-      "next": "One four-hour exact-control versus 20/40/60/80 archive-reset pair; diagnostic only."
-    },
-    {
-      "id": "basin",
-      "science_gpu_hours": 12,
-      "status": "exp084-failed-validation",
-      "next": "Preserve EXP084 failure evidence; four rows valid, fifth chain-count mismatch. No automatic retry or cleanup. Prepare future budget-boundary regression without changing frozen source."
-    },
-    {
-      "id": "parallel_long",
+      "id": "public_reproduction",
       "science_gpu_hours": 24,
-      "status": "exp085r-complete-prepare-four-hour",
-      "next": "EXP085R completed eight valid rows and exact-root cleanup. Prepare docs/research/parallel_four_hour_protocol.md: exact control/n4/n8 x two topologies x4h, sequentially after EXP082. No automatic launch or renewed second-GPU overlap."
+      "status": "EXP092-submitted-two-lanes",
+      "next": "Monitor exact jobs2851455/2851456. Three native4h methods per fresh topology377/378; validate all six rows before comparison. No successors authorized."
     },
     {
-      "id": "meta",
-      "science_gpu_hours": 14,
-      "status": "planned",
-      "next": "Implement the reviewed action semantics in docs/research/meta_action_screen.md; freeze 20 training and8 held-out groups before any launch. EXP082 currently occupies one GPU slot; prioritize parallel-long preparation."
+      "id": "adaptive_followup",
+      "science_gpu_hours": 16,
+      "status": "conditional",
+      "next": "Strongest public reference versus one evidence-backed change, or further reference validation if mixed. Two fresh topology pairs,4h per arm."
+    },
+    {
+      "id": "transfer_or_repeat",
+      "science_gpu_hours": 8,
+      "status": "conditional",
+      "next": "One H100 pair if runtime/access ready; otherwise exact repeat of key development comparison. No automatic launch."
     },
     {
       "id": "confirmation",
       "science_gpu_hours": 40,
       "status": "reserved",
-      "next": "Freeze one candidate before five untouched topology pairs, four hours per arm; no tuning on these results."
-    },
-    {
-      "id": "hardware_transfer",
-      "science_gpu_hours": 8,
-      "status": "reserved",
-      "next": "One four-hour pair on the official hardware class if available within the deadline window; otherwise report the transfer gap."
+      "next": "Five untouched candidate/reference pairs,4h per arm after Sep9 18:00 freeze; no tuning on these results."
     }
   ],
   "budget_basis": "round2-deadline",
   "budget_updated_by_user": "2026-09-05",
-  "gpu_scheduling_policy": "One GPU by default. A second GPU may overlap only for a bounded short job of at most two hours including setup. Longer experiments run sequentially; no sustained second lane or chained short jobs to evade this limit."
+  "gpu_scheduling_policy": "September6 user requested a two-concurrent-GPU plan for public-method reproduction; see docs/research/round2_today_two_lanes.md. Proposed24 science GPUh across two13h allocations ending earlySep7. Planning only, not launch approval; existing job caps unchanged. Later concurrency undecided; no indefinite dual lane."
 }

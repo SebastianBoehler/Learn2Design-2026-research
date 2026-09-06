@@ -1,6 +1,139 @@
 # Current Learn2Design status
 
-Last reconciled: 2026-09-05
+Last reconciled: 2026-09-06
+
+## EXP-092 monitoring transferred and local correction prepared (September6)
+
+The existing30-minute heartbeat now targets task
+`01a07696-052a-7833-91a7-49c1b7f0de3a`. LaneB2851456 remains RUNNING at14:14CEST;
+its zero-evaluation corpus/runtime probe and current progress were fetched with
+matching remote/local hashes (`monitor-file-hashes.json` in its canonical root).
+LaneA remains failed with retained evidence; no replacement or cancellation.
+
+The new task prepared the surgical recovered-warmup gate correction and worker
+regressions in worktree `/Users/sebastianboehler/.codex/worktrees/cdbc/Learn2Design-2026`.
+Deployed and canonical scientific source are unchanged. That worktree also owns
+`docs/concept-lab/MEASURED.md`, the measured replay/exporter, and
+`docs/research/round2_assessment_2026-09-06.md`. The viewer uses exact-hash EXP091
+sparse vectors and topology376 reconstruction (zeroevaluations, basehashmatch),
+plus captured EXP092 progress; it does not fabricate missing trajectories.
+
+## EXP-092 lane A failed (September6 13:46 CEST)
+
+Job2851455 failed before scored evaluations: native screen32 OOM recovered to
+screen8, but our overbroad "failed" message gate incorrectly rejected recovery.
+435s allocation; failed evidence fetched/hash-verified, root retained. LaneB
+2851456 still running control at13:56. Its later rank4 arm has the same gate risk.
+Do not change running source or automatically relaunch. See
+`research_artifact/evidence/reports/exp092_lane_a_failure_2026-09-06.md`.
+
+## EXP-092 public-reference matrix submitted (September 6)
+
+User authorized both lanes after EXP090/091 completed. LaneA topology377 job
+**2851455** started13:39:44 CEST; laneB topology378 job **2851456** submitted,
+started13:41:44 CEST. Each13h maximum,1A10040,4CPU32G, Galvani gfh527/gehler.
+377 order: rank4/control/rank14;378: control/rank14/rank4. Each14400s scored.
+112 checks passed. LaneA zero-evaluation asset/runtime probe and GPU-free parent
+gate fetched and hash-verified; laneB gate pending at13:43. Both jobs running.
+Source `52cb000ff7339b2e5531d1ebff955a2b89076f7c059c5c30b5eb7e3327f28475`.
+Exact deployments: `run_data/exp092/latest-377.json` and `latest-378.json`.
+Protocol `lab/public_reference/preregistration.md`, native assets and hashes
+`lab/public_reference/assets.json`. Rank4 only metadata API compatibility patch;
+rank14/control unchanged. No successor, extension, retry or upload authorized.
+
+EXP090 closed13:37:37: adaptive loses both paired topologies, mean+0.083914.
+35 files/source verified and exact-root cleanup done;3.309722GPUh.
+See `research_artifact/evidence/reports/exp090_terminal_2026-09-06.md`.
+EXP091 is also closed. EXP092 is the only active campaign.
+
+## EXP-091 completed (September 6, 12:56 CEST)
+
+Local branches **0.444933** beat wider starts **0.829313** on topology376,
+wide-minus-local+0.384379. Independent validation passed;26 evidence files and
+source archive hash-verified, exact-root cleanup complete.6013seconds,1.670278GPUh.
+No promotion from one pair. Only EXP090 job2850668 remains active, on its final
+fixed tail at13:28. Results expected13:35–14:00. No successor launched.
+See `research_artifact/evidence/reports/exp091_terminal_2026-09-06.md`.
+
+## EXP-090 first pair validated (September 6, 12:22 CEST)
+
+Topology374: fixed4 **0.559074**, adaptive4 **0.574751**, delta+0.015677.
+Adaptive loses this pair; one replacement occurred across four checkpoints.
+Independent frozen-source validation passed. Topology375 underway; no promotion.
+Both exact jobs2850668/2850928 remain running. EXP091 wide tail complete,
+local tail underway. Expected completion windows unchanged.
+See `research_artifact/evidence/reports/exp090_first_pair_2026-09-06.md`.
+
+## EXP-091 local versus wide exploration active (September 6)
+
+User authorized a second two-hour lane while EXP090 runs. Job **2850928**,
+Galvani gfh527/gehler, started **11:16:12 CEST**, hard end **13:16:12**,
+one GPU, four CPUs,32G. Topology376:12min shared prefix, then40min each for
+local four-branch continuation and an incumbent plus three independent starts.
+Same archive resets and optimizer; no adaptive replacement in either arm.
+Expected results around13:00–13:15 CEST including setup and validation.
+112 focused checks passed. At11:50 both jobs running without stderr output.
+EXP091 prefix complete, wide tail underway. Zero-evaluation probe and GPU-free
+parent gate fetched and hash-verified; paired scientific validation still pending.
+Source `d07888d03e1151886ae32efae5ab5913cfce13063471fedd0c71f6b26f7be672`.
+Evidence `run_data/exp091/exp091-adaptive-20260906-111552-d07888d0/`.
+Protocol: `lab/branching/preregistration.md`. One diagnostic pair, no promotion.
+Current lab.branching is EXP091; validate EXP090 using its frozen source archive.
+
+## EXP-082 closed (September 6, 10:34 CEST)
+
+All12 pairs validated; relay loses all3 four-hour comparisons. Final topology329:
+control **0.278703**, relay **0.623969**, delta+0.345266. Mean full delta+0.482575.
+No promotion; stop this relay configuration.114 evidence files and source archive
+hash-verified, final accounting retained, exact-root cleanup complete.
+Total science+probe39.9275GPUh. See
+`research_artifact/evidence/reports/exp082_terminal_2026-09-06.md`.
+EXP090 job2850668 and EXP091 job2850928 are active. Public-reference runs remain unlaunched.
+
+## EXP-090 adaptive allocation active (September 6)
+
+User requested immediate second-lane tests of bounded branching and adaptive
+allocation. Job **2850668**, Galvani gfh527/gehler, started **10:19:02 CEST**;
+hard end **14:19:02**,1GPU4CPU32G. Two fresh topologies374/375; each12min prefix,
+40min fixed four-chain tail and40min adaptive tail, order reversed across pairs.
+Adaptive controller protects elite/fast improver and replaces one stagnant slot
+at20/40/60/80% checks if eligible. Record replacement counts, not just losses.
+114 focused checks passed (104 control-plane,10 scientific). At11:50 fixed tail
+complete and adaptive tail underway on374. Zero-evaluation probe and GPU-free
+parent gate fetched and hash-verified; no completed pair yet. Expected paired campaign results13:35–14:00; no promotion or successors.
+Source `f91d68293fe4a440bb5b435cb670c2f1168c6494bcca8072d1750e0b3ea64f40`.
+Evidence `run_data/exp090/exp090-adaptive-20260906-101846-f91d6829/`.
+Frozen scheduler experiment label retains 'single-versus-branching'; actual
+protocol is fixed4 versus adaptive4, documented in `docs/research/exp090_preregistration.md`.
+EXP082 is now closed. Public-method jobs remain unlaunched.
+
+## EXP-089 completed (September 6)
+
+Job2849921 completed09:48:11CEST,6026seconds (1.673889GPUh), exit0:0.
+Single **0.938467** beats parallel4 **1.000655** on topology373. Across088/089,
+branching has one win and one loss: no established advantage or promotion.
+Independent validation and26 file/source hashes passed; exact-root cleanup done.
+See `research_artifact/evidence/reports/exp089_terminal_2026-09-06.md`.
+SSH restored at10:08. EXP082 job2847257 and EXP090 job2850668 now remain active.
+
+## EXP-088 completed (September 6)
+
+Second-lane job2848998 completed03:28:17 CEST within its two-hour cap,
+using1.667778 GPU-hours. Shared-prefix four-chain continuation scored **0.579236**
+versus **0.675160** for single-chain continuation: about14.2% lower loss on
+one diagnostic topology. Independently validated; no promotion or new launch.
+26 evidence files and source archive hash-verified before exact-root cleanup;
+nonce tombstones preserved. See
+`research_artifact/evidence/reports/exp088_terminal_2026-09-06.md`.
+EXP-082 job2847257 remains active. EXP-087 is unlaunched.
+
+## EXP-082 interim result (September 6, 02:45 CEST)
+
+Two of three four-hour pairs independently validated. On topology328, control
+**0.502036** beats relay **0.746904** (delta +0.244868). Together with topology327,
+relay loses both completed pairs; mean paired delta +0.551230. Final pair remains
+in progress; no promotion. See
+`research_artifact/evidence/reports/exp082_second_full_pair_2026-09-06.md`.
 
 ## Competition
 
