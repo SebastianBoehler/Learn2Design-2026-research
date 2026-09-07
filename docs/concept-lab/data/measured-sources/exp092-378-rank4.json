@@ -1,0 +1,588 @@
+{
+  "entry_eval_count": 0,
+  "error": "Traceback (most recent call last):\n  File \"/mnt/lustre/work/gehler/gfh527/learn2design/exp092-top378-20260906-133902-52cb000f/repo/lab/public_reference/worker.py\", line 95, in run\n    algo.optimize(obj, random_seed=opt)\n  File \"/mnt/lustre/work/gehler/gfh527/learn2design/exp092-top378-20260906-133902-52cb000f/repo/run_data/exp092/reference/rank4_compatible.py\", line 897, in optimize\n    C, merits, fps = self._screen_once(obj, np.asarray(X), rng_s,\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/lustre/work/gehler/gfh527/learn2design/exp092-top378-20260906-133902-52cb000f/repo/run_data/exp092/reference/rank4_compatible.py\", line 653, in _screen_once\n    M, F = self._merit_chunked(obj, jnp.asarray(C), collect_fp=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/lustre/work/gehler/gfh527/learn2design/exp092-top378-20260906-133902-52cb000f/repo/run_data/exp092/reference/rank4_compatible.py\", line 619, in _merit_chunked\n    l, a = obj.vmap_value_aux(Cj[i : i + self.screen_chunk])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/lustre/work/gehler/gfh527/learn2design/exp092-top378-20260906-133902-52cb000f/venv/lib64/python3.11/site-packages/dfbench/core/objective.py\", line 2298, in vmap_value_aux\n    self._log(params, losses, aux=aux)\n  File \"/mnt/lustre/work/gehler/gfh527/learn2design/exp092-top378-20260906-133902-52cb000f/repo/lab/public_reference/worker.py\", line 79, in logged\n    raise RuntimeError('native rank4 mechanism failed: ' + repr(algo.phase_log[-5:]))\nRuntimeError: native rank4 mechanism failed: ['donor dist=11 loss=0.317 fill=0.95 topo=CBHDAEDEG-LSDSSSLLLSLL', 'donor dist=11 loss=0.342 fill=0.93 topo=EEAHCGEHB-SLSSLSLDLSLS', 'donor dist=11 loss=0.361 fill=0.94 topo=DHHFHCAEF-LLLSSSSLSSHS', 'donor dist=10 loss=2.379 fill=0.96 topo=CFBDEFEBD-LSLSSSLHLSLS', 'warmstart_built_in=0.7s']\n",
+  "eval_count": 0,
+  "identity": {
+    "base_hash": "70436100f25731cca6604d68a3b820437a021043433baeba4f70b9c89c332d6f",
+    "fork_fingerprints": [
+      "1594503720e5febec8d19231c1a8ed6eadfc27ed9a4ba67c48c069ffd2bd380a",
+      "1d993af197a92bc977a9b0639d5011ac4df9a913beb5d850accdf2e77d5233de",
+      "9f5094bb83fa2fc93c7f276b5ce4a948015c3b8540e50b1896879aab09f36c1a",
+      "8ffdfad0e121fcbd51bf4e9b7cff2f94a35ca55fc5984626a6fe62c28eb0aab8",
+      "d3421e6c8ae399013e821977e7f65b0df01edd15943451541a6700c003177ce5",
+      "fc5469174fd0eafa4507b2e2439e8c4ebab814d7928d3af0e62f7d460e3f9c79",
+      "588071057b6d256f2be15c8bc75bb2eca5402a7e8453365a4d4829aed37666f5",
+      "f2ec74b9ad8096cbc015e01d20bd38f30d091c9f58e52ca0f35ae292687147a2",
+      "1529475e6d58bec42229045ac550f9094e7b40a1cd915d39df145b70ed79ff46",
+      "b676f29593585b46911322016494371a7a1d8f6d7c47a2e966a6b8fcfab1009b",
+      "4e5763b9c59af367487d29e5f0ab10c32a0718d2b9dd45f214639a9f62932d7d",
+      "406b5a88b7b50cf1dfdf65e5f49339e91b190f072663f4c47a6864ae75af6d7a",
+      "1c45e6fd1084150829e6b04c9a9c71fa74bdc5bb970543d99998c865e051e7e8",
+      "0ece04b0ee4dcab6e2ae14529860b1fe478ac8276ec67891c3cd1dc5a9106106",
+      "0de681ce2e559194eea27dc448fb27c675410eaa550ab0ef9d3e1fc15421f546",
+      "0f49dff678e92b5cf6b76ed18927a396672877942987ddb812e3f9c7ba0e26b8"
+    ],
+    "optimizer_seed": 92102,
+    "population_sha256": "54afc9400fc1e79b739747728467d0a31bd6d6e5b6bd178141c76eac66b37033",
+    "proposal_seed": 92202,
+    "topology_seed": 378
+  },
+  "method": "rank4",
+  "parent_gate": {
+    "checked_pids": [
+      3100405,
+      3100410
+    ],
+    "gpu_context_absent": true
+  },
+  "phase_log": [
+    "chunk_size=8",
+    "screen warm failed, fallback JaxRuntimeError('RESOURCE_EXHAUSTED: Out of memory while trying to allocate 53.84GiB.')",
+    "donor dist=8 loss=0.435 fill=0.95 topo=EECFDGEEE-LSLSSLSLLDSS",
+    "donor dist=8 loss=0.467 fill=0.96 topo=HEAGDDBHC-LSLSSSSLDLSS",
+    "donor dist=8 loss=0.512 fill=0.96 topo=DDBDDEEHD-LHSSSSSLLLLS",
+    "donor dist=7 loss=3.011 fill=0.98 topo=EGADAECFD-LLLSSLSLLSHS",
+    "donor dist=8 loss=2.306 fill=0.97 topo=EBCDAHEBH-SSLSSSSLLSLD",
+    "donor dist=9 loss=0.323 fill=0.97 topo=EHAABAEAE-LSLSSLSLLLHL",
+    "donor dist=9 loss=0.341 fill=0.96 topo=BEDDCEEEE-LSLDSSSLLLLL",
+    "donor dist=9 loss=0.409 fill=0.91 topo=EEFGEEEEH-LSLSSLLDSSLS",
+    "donor dist=9 loss=0.423 fill=0.94 topo=EEBCEEHHG-LLLSHSLLLSLS",
+    "donor dist=9 loss=0.450 fill=0.93 topo=AEAFHEEHE-LSLLSSSSSSSH",
+    "donor dist=9 loss=0.455 fill=0.96 topo=HEEDDADEA-LSLSSSSDSSLS",
+    "donor dist=9 loss=0.481 fill=0.96 topo=CDCEDEEFF-LHLSSSSLSSSS",
+    "donor dist=9 loss=0.483 fill=0.95 topo=DEDDEEGGH-LSSSLSHLLSLS",
+    "donor dist=9 loss=0.506 fill=0.96 topo=BBCFFHEHG-LSLSSSSSSSHS",
+    "donor dist=9 loss=0.816 fill=0.94 topo=EECGDGECH-LSLSSSLSLLDL",
+    "donor dist=9 loss=0.876 fill=0.96 topo=ECEDCGCGE-LSLSSSLLLSDS",
+    "donor dist=9 loss=1.084 fill=0.94 topo=EAGDGGGHH-SSLSHSSSLSLS",
+    "donor dist=9 loss=1.449 fill=0.94 topo=AEHDEHCHB-SDLSSSSLLSLS",
+    "donor dist=9 loss=1.959 fill=0.96 topo=EDEDCADHA-SSLSSLLLLSHS",
+    "donor dist=10 loss=-0.029 fill=0.97 topo=EBBCDGHAB-HSLSSSSLLSLL",
+    "donor dist=9 loss=1.990 fill=0.95 topo=EEAHCDECF-LSSLSSSLDSSS",
+    "donor dist=10 loss=0.113 fill=0.93 topo=EFAEDDFHA-LLLLSSSLLLLH",
+    "donor dist=10 loss=0.178 fill=0.93 topo=DEAGFHBHG-LDSSLSSLLSLS",
+    "donor dist=10 loss=0.239 fill=0.93 topo=EEFEDFEDA-SSLSSSLSLHSS",
+    "donor dist=10 loss=0.366 fill=0.95 topo=BGABFEHBH-LSSSLSLLLSHL",
+    "donor dist=10 loss=0.411 fill=0.95 topo=EEHDCFDCG-SSLSSSLHLSLS",
+    "donor dist=10 loss=0.413 fill=0.94 topo=FEGDAHEEH-LSHSSLLLLSLL",
+    "donor dist=10 loss=0.418 fill=0.96 topo=EADDBEBAF-LSLHSSLSLSSS",
+    "donor dist=10 loss=0.423 fill=0.93 topo=GEFADEFEH-LDLSLLSLLSSL",
+    "donor dist=10 loss=0.425 fill=0.95 topo=EEAEBFAAB-LSSSSSSLHLSS",
+    "donor dist=10 loss=0.427 fill=0.95 topo=GEADAEEBD-SSSLDSSSLSSS",
+    "donor dist=10 loss=0.429 fill=0.94 topo=AHAEDBACH-LDLLSSLLLSSS",
+    "donor dist=10 loss=0.439 fill=0.95 topo=HAHBDAAAH-LSLSSDSLLLSS",
+    "donor dist=10 loss=0.440 fill=0.94 topo=DEAFBFEHG-DSLLLSLLLSLS",
+    "donor dist=10 loss=0.445 fill=0.96 topo=AFBFDFFCE-LSLSLSSLLSDS",
+    "donor dist=10 loss=0.452 fill=0.95 topo=ECABBEGEH-SSLSDLSLLSSL",
+    "donor dist=10 loss=0.452 fill=0.97 topo=HBADAGGGD-LSSSSSSLLSLD",
+    "donor dist=10 loss=0.468 fill=0.94 topo=EFADAEFHC-LLLLLLSLHSSS",
+    "donor dist=8 loss=4.479 fill=0.95 topo=EHADDCEDH-SSLLLSLLLSHL",
+    "donor dist=10 loss=0.488 fill=0.96 topo=EBDDDHHBH-HSLLSSSSSSLS",
+    "donor dist=10 loss=0.501 fill=0.97 topo=ECACAFDGD-LSLSSSSSLSSH",
+    "donor dist=10 loss=0.508 fill=0.96 topo=EFADDGDDD-LLLSLSSSDSLS",
+    "donor dist=10 loss=0.511 fill=0.94 topo=DGABGEFHA-LSLLHSSLLSSL",
+    "donor dist=10 loss=0.521 fill=0.94 topo=EECGDDGDH-LSSLLHSLLSSS",
+    "donor dist=9 loss=2.524 fill=0.95 topo=EEEAEDFHD-LSHSSSSLSSSS",
+    "donor dist=10 loss=0.526 fill=0.95 topo=GBBFDEFDA-LSLSLSSLLSLD",
+    "donor dist=10 loss=0.528 fill=0.95 topo=DEHDCDEGG-SSLSSSDLSSLS",
+    "donor dist=10 loss=0.568 fill=0.96 topo=EDDADGFHG-LLLSHSSLLSSL",
+    "donor dist=10 loss=0.589 fill=0.97 topo=BEABBAAHG-SSLSSSSSLDSS",
+    "donor dist=10 loss=0.642 fill=0.94 topo=EBGBBHHHH-LSLSSSLLLLLD",
+    "donor dist=10 loss=0.657 fill=0.95 topo=EDAEDAHBG-LSLLLSSLSSDS",
+    "donor dist=10 loss=0.894 fill=0.95 topo=BEBCGACHD-LSLLSLLLLSHS",
+    "donor dist=9 loss=2.907 fill=0.96 topo=DFADEGGFG-LSLHSSSLLSLS",
+    "donor dist=10 loss=0.961 fill=0.94 topo=EBAHAHEHC-LSLSLLSHLSLL",
+    "donor dist=10 loss=1.022 fill=0.95 topo=AEAFDGGFF-SDLSSLSLLSLS",
+    "donor dist=9 loss=3.027 fill=0.98 topo=HHAADDAEB-LSSSSLSLLSHS",
+    "donor dist=9 loss=3.191 fill=0.95 topo=EHGAGCEBE-LSLSHSSLLSLS",
+    "donor dist=10 loss=1.224 fill=0.96 topo=CEAHCCCEC-LSLSSSSDSSSS",
+    "donor dist=9 loss=3.353 fill=0.96 topo=FBAFDDEGD-DSLSLSSLLSSS",
+    "donor dist=10 loss=1.358 fill=0.95 topo=BHAHBEFDH-LSDLSSSLLLSS",
+    "donor dist=10 loss=1.387 fill=0.95 topo=HCGDBEECC-SSLSSSSLLLLD",
+    "donor dist=10 loss=1.589 fill=0.95 topo=FHEDAEDGH-LSLSHSLSLSSS",
+    "donor dist=10 loss=1.714 fill=0.93 topo=AAEDFFEHF-SSLSHLSLLSLS",
+    "donor dist=10 loss=1.724 fill=0.93 topo=AEAHEAHEH-LHLSSSSSLLLS",
+    "donor dist=10 loss=1.746 fill=0.96 topo=HGAFBHGBH-HLLSSSSLLSSS",
+    "donor dist=9 loss=3.748 fill=0.96 topo=GEADECAAE-LSSSSLSLLSHL",
+    "donor dist=10 loss=1.764 fill=0.95 topo=HCDDHEGBH-LSSSSSSHLSLL",
+    "donor dist=10 loss=1.826 fill=0.95 topo=DGBGAEEGH-LLSSHSSLLSLS",
+    "donor dist=10 loss=1.830 fill=0.94 topo=DHDDDEEHH-LSSSHLSSSLSS",
+    "donor dist=9 loss=3.916 fill=0.96 topo=BCABDEEBB-LSLSDSSLSLLS",
+    "donor dist=10 loss=1.948 fill=0.93 topo=BEGFFHAHB-SSSSSSSLLSDS",
+    "donor dist=10 loss=1.956 fill=0.96 topo=EHBDACGHG-LHLSSLSLSSLS",
+    "donor dist=10 loss=1.979 fill=0.97 topo=DHCADHFHD-LSLSSLSSLLHS",
+    "donor dist=10 loss=1.984 fill=0.96 topo=HFCHDDDDH-LSLSSSSLSHLS",
+    "donor dist=10 loss=2.043 fill=0.97 topo=EABHBCBDF-LSLSSSSDLSSS",
+    "donor dist=11 loss=0.046 fill=0.93 topo=ADAEEGEFG-LSLSSDSSLSLL",
+    "donor dist=9 loss=4.064 fill=0.93 topo=CDAGHDEHH-SDLSLSSLLSLS",
+    "donor dist=11 loss=0.069 fill=0.95 topo=DFGDBFECC-LLLSSLSHLSLS",
+    "donor dist=11 loss=0.116 fill=0.94 topo=EFAGBFHHC-LLLSLDSSLSSS",
+    "donor dist=9 loss=4.130 fill=0.93 topo=EEHGEBHGF-LSLSSDSLLSLS",
+    "donor dist=10 loss=2.130 fill=0.95 topo=CFGDBECBH-LSHSSSSSLSSL",
+    "donor dist=10 loss=2.134 fill=0.94 topo=EEGCAEFBH-LSSLSSLLHSLS",
+    "donor dist=11 loss=0.157 fill=0.96 topo=HEDBAHEGD-LSLSSLSLSLHL",
+    "donor dist=11 loss=0.176 fill=0.92 topo=ABFGEHDHH-LHLSSSSSSSLS",
+    "donor dist=10 loss=2.182 fill=0.96 topo=CHEGDHHAF-SSSSSSSLLSHS",
+    "donor dist=11 loss=0.192 fill=0.91 topo=CFHFDEECH-SLLSSSHLLLSL",
+    "donor dist=10 loss=2.221 fill=0.93 topo=EAAGECEFE-LSLSSSLSLHLS",
+    "donor dist=11 loss=0.228 fill=0.92 topo=EHEEADECH-LLLHSSSLLLLL",
+    "donor dist=11 loss=0.237 fill=0.93 topo=AEEFBEAAH-SDSSSSLLLSSS",
+    "donor dist=11 loss=0.269 fill=0.93 topo=EBBCGEAHD-LSLSSLHLLLLL",
+    "donor dist=11 loss=0.287 fill=0.96 topo=GDCDEFGFG-LSSSSSSLHSSS",
+    "donor dist=11 loss=0.309 fill=0.93 topo=HCHEHECEG-SSLSSDSLLSLS",
+    "donor dist=11 loss=0.317 fill=0.95 topo=CBHDAEDEG-LSDSSSLLLSLL",
+    "donor dist=11 loss=0.342 fill=0.93 topo=EEAHCGEHB-SLSSLSLDLSLS",
+    "donor dist=11 loss=0.361 fill=0.94 topo=DHHFHCAEF-LLLSSSSLSSHS",
+    "donor dist=10 loss=2.379 fill=0.96 topo=CFBDEFEBD-LSLSSSLHLSLS",
+    "warmstart_built_in=0.7s"
+  ],
+  "runtime": {
+    "environment": {
+      "CUBLAS_WORKSPACE_CONFIG": null,
+      "CUDA_LAUNCH_BLOCKING": null,
+      "CUDA_MODULE_LOADING": null,
+      "CUDA_VISIBLE_DEVICES": "0",
+      "JAX_DEFAULT_MATMUL_PRECISION": null,
+      "JAX_ENABLE_X64": "1",
+      "JAX_PLATFORMS": null,
+      "NVIDIA_TF32_OVERRIDE": null,
+      "PYTHONHASHSEED": "0",
+      "XLA_FLAGS": null,
+      "XLA_PYTHON_CLIENT_ALLOCATOR": null,
+      "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+      "XLA_PYTHON_CLIENT_PREALLOCATE": null
+    },
+    "evaluator_fingerprint": "96c2d637800937dd82cd91e18e55a60cabdafbd15f90fe66b9d556091dd82e68",
+    "evaluator_sources": {
+      "dfbench": "e23605e0339c556ad836bc9c286e4619c236cf0dceb5a3f6d003a4851f4ea258",
+      "differometor": "ce6b54f02575d4e2d377f71cae02ff300c7754ce0fce753168c5bdafed5d4ec3"
+    },
+    "jax": {
+      "default_backend": "gpu",
+      "devices": [
+        {
+          "device_kind": "NVIDIA A100-PCIE-40GB",
+          "id": 0,
+          "platform": "gpu",
+          "platform_version": "PJRT C API\ncuda 13000",
+          "process_index": 0,
+          "runtime_type": "pjrt_ifrt"
+        }
+      ],
+      "enable_x64": true
+    },
+    "nvidia_smi": "NVIDIA A100-PCIE-40GB, GPU-b5405cab-7d18-8cc9-f358-4f94057fbd9c, 40960, 580.173.02, 8.0, 00000000:81:00.0",
+    "packages": {
+      "absl-py": {
+        "metadata_sha256": "24eb8b2dbab3053ea20e46ae02ddb3b9157b5be7e7a38ad931fd0c596f517015",
+        "normalized_record_sha256": "a3c3c73b1ffe2d5293336e240bc64893c704026b80b21577f82e186c148ae7d9",
+        "version": "2.5.0"
+      },
+      "dfbench": {
+        "metadata_sha256": "17f4a96496cdb00be0509024b01cfa7f594d41146eac327610ac055bde32cb0f",
+        "normalized_record_sha256": "232e265d2f54c23e04994f29b240c2b8482ce1dd3021e79591cf00e21dd201a2",
+        "version": "0.3.3"
+      },
+      "differometor": {
+        "metadata_sha256": "f15c7a89818741f7c09c0c21c07546003cc337b4e5a0f008bba1cee3a1aa4126",
+        "normalized_record_sha256": "e3ce9842b13a74772e6d79b2fea690eb0e36d2d8f31162a9ba789de1f99d13bc",
+        "version": "0.0.5"
+      },
+      "h5py": {
+        "metadata_sha256": "e461fcf7eb9fee6242205f9225cc178455a0212d1c0cb8f997f7eebf8cd9695e",
+        "normalized_record_sha256": "fa090ce4821e6970d229d54b09d396d18597d26e7a01fe4f3fa1baafd6ecfaca",
+        "version": "3.16.0"
+      },
+      "jax": {
+        "metadata_sha256": "fbaf347e4317de0a09a9feac02a8efb0655535775f9e5467fbb437c59ff8d9be",
+        "normalized_record_sha256": "1681e4a5765cf5111adcaeb895476056224ff93c211e4bd0e02d418106e39f90",
+        "version": "0.9.0.1"
+      },
+      "jax-cuda12-pjrt": null,
+      "jax-cuda12-plugin": null,
+      "jaxlib": {
+        "metadata_sha256": "86422c7fbcc0a61f6ca83f63da2a5a500e6d517a0fda1b03cb852cd84fb8492a",
+        "normalized_record_sha256": "9813b5ebe1392299adbc311f8d179d353890f60c5329395ba78c3ee160b5b929",
+        "version": "0.9.0.1"
+      },
+      "jaxtyping": {
+        "metadata_sha256": "204f677c3418d00fdab75a3fdd24400e52624f17e5f273e42fd3b81ac9348cc8",
+        "normalized_record_sha256": "0864a2790cd0a74dd19e47ef6a374047028d673b34dc7ad3f86cf8bcc6c62898",
+        "version": "0.3.11"
+      },
+      "ml_dtypes": {
+        "metadata_sha256": "363d582174259be78c619e314216fc8979e5a5ec245337ee236b244945df3f01",
+        "normalized_record_sha256": "b00ec6dc31e5b31fd3b26be4fd4c79abb6b6560f1de9654d8885f707135a7a98",
+        "version": "0.6.0"
+      },
+      "numpy": {
+        "metadata_sha256": "b082c52ccbe3b880bae177c35171b52ed6c947f3ad71e3762f2723f60a411de0",
+        "normalized_record_sha256": "eccd29dc118b7a3d210e9d4fdd03d8d03cf5201169782469fad7334abe1f221e",
+        "version": "2.4.6"
+      },
+      "nvidia-cublas-cu12": null,
+      "nvidia-cuda-cupti-cu12": null,
+      "nvidia-cuda-nvcc-cu12": null,
+      "nvidia-cuda-nvrtc-cu12": null,
+      "nvidia-cuda-runtime-cu12": null,
+      "nvidia-cudnn-cu12": null,
+      "nvidia-cufft-cu12": null,
+      "nvidia-cusolver-cu12": null,
+      "nvidia-cusparse-cu12": null,
+      "nvidia-nccl-cu12": null,
+      "nvidia-nvjitlink-cu12": null,
+      "nvidia-nvshmem-cu12": null,
+      "opt_einsum": {
+        "metadata_sha256": "9f6791140c5e1be4f1b189365e6312d711a1eaaeb399b5dd6741f7a4bd99d03b",
+        "normalized_record_sha256": "742f5992146e5f0fdbe635f078094aa1ce12ce9bb45eb3cd11e1a31562ec365f",
+        "version": "3.4.0"
+      },
+      "optax": {
+        "metadata_sha256": "bdfc8bcec7a25beccfb0cd446f7a52b0aaa46010d730bc10f61c580581253a1e",
+        "normalized_record_sha256": "901d80f024f64d2deeea8ca6ca6f1db8f81ffaf29188bd264ca3a05135134bd9",
+        "version": "0.2.8"
+      },
+      "scipy": {
+        "metadata_sha256": "7cdd5544eb610b86e000b6f0a21e86f84423faf0aacbb99990f3d41f25e1f314",
+        "normalized_record_sha256": "77df3fff933af31c59592283ff0201fdbafd43c1c005a60be623f19e66d519af",
+        "version": "1.17.1"
+      },
+      "wadler_lindig": {
+        "metadata_sha256": "83659a4fe5e6a3a96abda2af32163a27769bb6e807e8babcd1fe37c54b87fa16",
+        "normalized_record_sha256": "eec5e9388a48c9782ed1f454d93a8418a1640219339adc81c7b44d1b9049593a",
+        "version": "0.1.7"
+      }
+    },
+    "process": {
+      "implementation": "CPython",
+      "machine": "x86_64",
+      "platform": "Linux-4.18.0-553.146.1.el8_10.x86_64-x86_64-with-glibc2.28",
+      "python": "3.11.13"
+    },
+    "resolved_distributions": {
+      "absl-py": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "24eb8b2dbab3053ea20e46ae02ddb3b9157b5be7e7a38ad931fd0c596f517015",
+        "normalized_record_sha256": "a3c3c73b1ffe2d5293336e240bc64893c704026b80b21577f82e186c148ae7d9",
+        "record_sha256": "0dc75d6272b12a1b67afe49ae8fafdb4b149d7bf7eceac967428af9ec4340617",
+        "version": "2.5.0"
+      },
+      "contourpy": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "c43cef86baef09cff9c77975e578fa8cca0c9454df40dc176938b499a63de54a",
+        "normalized_record_sha256": "9e7d7db1c64466ed70ec124d18e7dd1f525f6a739cccc373aaefc1b10819691a",
+        "record_sha256": "f64770812b948e954eeb76f82c937bc5133fdd72026b30501e6a15d91c322189",
+        "version": "1.3.3"
+      },
+      "cycler": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "23289e19b76f1e01394227696e6af2b6cd1ce79e89731209bf9195148b18ed36",
+        "normalized_record_sha256": "ecea2953396af10cb58129360e3d002326567d8caf0e96dab60c9890cdd8e083",
+        "record_sha256": "564b9fd56f9f1730196522406a8ac8766040b69bc979b97b325e05f3490f6108",
+        "version": "0.12.1"
+      },
+      "dfbench": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "17f4a96496cdb00be0509024b01cfa7f594d41146eac327610ac055bde32cb0f",
+        "normalized_record_sha256": "232e265d2f54c23e04994f29b240c2b8482ce1dd3021e79591cf00e21dd201a2",
+        "record_sha256": "2e09760408a8f1c9fcc62ffab2bd2afcb38ca78277db907f7754750772e041d0",
+        "version": "0.3.3"
+      },
+      "differometor": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "f15c7a89818741f7c09c0c21c07546003cc337b4e5a0f008bba1cee3a1aa4126",
+        "normalized_record_sha256": "e3ce9842b13a74772e6d79b2fea690eb0e36d2d8f31162a9ba789de1f99d13bc",
+        "record_sha256": "34e409990c9fe662dd9759e5f6b3683ba167f5f1b550ac09c7d2ad448f3e6159",
+        "version": "0.0.5"
+      },
+      "fonttools": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "39fcfdbbbf0f14887cf15eb17aa86ef1a6486b8bde96345c1f7c861cda2c59b9",
+        "normalized_record_sha256": "b46da3c92cfd3273b18d710b2e153b25a1bb70c5a80a6799a72a790cef7ab817",
+        "record_sha256": "469fa3966d41cec9f310366cbfebb92dd5ddbfc75fedca993f70ad3b5370b727",
+        "version": "4.64.0"
+      },
+      "h5py": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "e461fcf7eb9fee6242205f9225cc178455a0212d1c0cb8f997f7eebf8cd9695e",
+        "normalized_record_sha256": "fa090ce4821e6970d229d54b09d396d18597d26e7a01fe4f3fa1baafd6ecfaca",
+        "record_sha256": "453bcd6c237db7812028ecc9f36498706c2f771ce763f96a6300d94739b03fe9",
+        "version": "3.16.0"
+      },
+      "jax": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "fbaf347e4317de0a09a9feac02a8efb0655535775f9e5467fbb437c59ff8d9be",
+        "normalized_record_sha256": "1681e4a5765cf5111adcaeb895476056224ff93c211e4bd0e02d418106e39f90",
+        "record_sha256": "4944b3e12b7f590972e1d4c90db46cb74d5b0f9112822128785f5f14adc00128",
+        "version": "0.9.0.1"
+      },
+      "jax-cuda13-pjrt": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "a567c5feb0085d5f1afc285e7a047746a278ac7679c898f6b9c96a8158fe9c15",
+        "normalized_record_sha256": "fd28441261fa6f20f7ef23f7a3618323d4db3d422f375372f1dc51189e0dbbf7",
+        "record_sha256": "6469b404091dc9b8f3b3a76cee28432997ce54a65c1bc169c30e18aa6797039c",
+        "version": "0.9.0.1"
+      },
+      "jax-cuda13-plugin": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "9d8a0b365bbaad70348e093d9984b4a4cbe386b40f20b7dcade7336d2f3194ff",
+        "normalized_record_sha256": "464004ce7d70662dccebd10fe47c9f14c4b3085705e7994fea172d3928a8ac43",
+        "record_sha256": "d0fbc3b7e6d1f8b54adb62e489b8b79ac6fc73d236e191f088c26bf5a1ad9b56",
+        "version": "0.9.0.1"
+      },
+      "jaxlib": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "86422c7fbcc0a61f6ca83f63da2a5a500e6d517a0fda1b03cb852cd84fb8492a",
+        "normalized_record_sha256": "9813b5ebe1392299adbc311f8d179d353890f60c5329395ba78c3ee160b5b929",
+        "record_sha256": "fb5e935367025ddcf71b82063e80c2f0647b1c461474d1822f944ffec78ceb2f",
+        "version": "0.9.0.1"
+      },
+      "jaxtyping": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "204f677c3418d00fdab75a3fdd24400e52624f17e5f273e42fd3b81ac9348cc8",
+        "normalized_record_sha256": "0864a2790cd0a74dd19e47ef6a374047028d673b34dc7ad3f86cf8bcc6c62898",
+        "record_sha256": "f16166cc8c8562df1e5027c1d1fb6878a6fa5ed359ab983f35e82f0914a25b71",
+        "version": "0.3.11"
+      },
+      "kiwisolver": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "f07b7b6c0c9c2a624c8a31f931e16712f2cf3490e7dfd51643d68e9d42d4b2c9",
+        "normalized_record_sha256": "a6f109160a075227f6989c9354fcdef316197b4805e1aefa8b40264c1a994486",
+        "record_sha256": "026de1a2707ce8f1e3fe8d90ad0e3c2e837ff2c0b4a00b4e866fc80dfca35c0a",
+        "version": "1.5.1"
+      },
+      "matplotlib": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "e42a4867d0c790804bce9ccd38972e1e71e24a81f2dbc9633efc71e63ce69f59",
+        "normalized_record_sha256": "5e43f65cb8568b0af0e02928dea756bfce1adef00895c10eaf5dc53899c66892",
+        "record_sha256": "460aa070d2493272255584f8ca22a0c6ff6ccec1c2f61c014a340e04cb5d5a7d",
+        "version": "3.11.1"
+      },
+      "ml-dtypes": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "363d582174259be78c619e314216fc8979e5a5ec245337ee236b244945df3f01",
+        "normalized_record_sha256": "b00ec6dc31e5b31fd3b26be4fd4c79abb6b6560f1de9654d8885f707135a7a98",
+        "record_sha256": "bee3e868e45fa5504b8a900b1df289930bd17cf3cd49d6fbb7df945ac91886fd",
+        "version": "0.6.0"
+      },
+      "narwhals": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "7fd4dedd283bf242b7d04fff6979e25ba9d98da1d3ee3703001908dc8f854a1b",
+        "normalized_record_sha256": "ed9decc0174319ef84e62cbbb62f67768afa72a11ee5b7a9777416e158c01495",
+        "record_sha256": "f252d3df1ab5d16584aa7aa1b4dd2d48be5621e495fdd3af4d3e8a3745f3381e",
+        "version": "2.25.0"
+      },
+      "numpy": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "b082c52ccbe3b880bae177c35171b52ed6c947f3ad71e3762f2723f60a411de0",
+        "normalized_record_sha256": "eccd29dc118b7a3d210e9d4fdd03d8d03cf5201169782469fad7334abe1f221e",
+        "record_sha256": "5e298f9051c686fc30c921b0f6182ea5213b2545479401a065f0146930cba3f2",
+        "version": "2.4.6"
+      },
+      "nvidia-cublas": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "ae6b95796ea76ba69480ae8527b8190e2cce5a6a593de70890b095a79e3cd8a9",
+        "normalized_record_sha256": "943954aefc6146b39e6d7dd4c13a9355df2da70fa987da7608d002aa1e2b336f",
+        "record_sha256": "926c5f6078d57d16eedb2e91932317a89082a526fe1280e1f60429896ad5bc84",
+        "version": "13.6.1.10"
+      },
+      "nvidia-cuda-cccl": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "4735a1b0bbcc03c3aa3885befc8d9d3a8e004ebffef0a8e1fa1849e5ce0df61a",
+        "normalized_record_sha256": "523148748b842027b215a44e3146663ec35183240e547f765d86572be5b5bb8e",
+        "record_sha256": "628555e39c262fcd89bc30bbf12832ec45b332410c13f9c1a86011f6505b7f18",
+        "version": "13.3.3.4.1"
+      },
+      "nvidia-cuda-crt": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "08c0e6187b87b23595e052cb142e106ca08dc46a60ee1421a4096977e04760ae",
+        "normalized_record_sha256": "31080450c588e6133b59bd607f9782734e3cb68cbeeb0ec04e51678f305167ff",
+        "record_sha256": "cac7b045d720e30bc3882aa946c2d7c3d74c5a233681c33b1c234a2e1d7d5f1e",
+        "version": "13.3.73"
+      },
+      "nvidia-cuda-cupti": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "c7c9ac2fc22378881a72775452f8267eabfa7d9c36cf9d9e3a2c7a35ab1e32b0",
+        "normalized_record_sha256": "95225042ec63e583d0bf6f79e8bcebc5241e1f228f94ca59a520294fb381c3a8",
+        "record_sha256": "2bd05e274b5ce0e3a29e136e3e22cb3680aa1693f746ed060d80ae8a06bead54",
+        "version": "13.3.75"
+      },
+      "nvidia-cuda-nvcc": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "2a679ff7dd9cb3e203b31f6ba25e7ae81ae92295db45610d6044f1911e3b227f",
+        "normalized_record_sha256": "efc553d2817ca38fec1be3289e187505fc8178fbe43d59588b57e4013595feca",
+        "record_sha256": "817a0d9e3c70ea29b6139af6beea18c43bbb51f5e21cb62a39453c016d924990",
+        "version": "13.3.73"
+      },
+      "nvidia-cuda-nvrtc": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "fede668809ad95ef296b313866ca6a98dcbb2849bc4eab8054161d4503d5f1a1",
+        "normalized_record_sha256": "d18107710cd8bb3d731118dbca3eb0306cf8a80fba0afa04ac29b05128532303",
+        "record_sha256": "8d623f710415ff94cbd5dee1a2152af83db449ae220d1cc5c93adce8be016948",
+        "version": "13.3.33"
+      },
+      "nvidia-cuda-runtime": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "6ba9a5d29e239abf2ae0cf9a08389e6aa4be6c6297760b463456d884e8209593",
+        "normalized_record_sha256": "3d55a61a1302eb02d954179608440a1c1c3c9e5a3abcde781f88c3b1bbffc4c7",
+        "record_sha256": "b465f7f45161f3bed6faef16947e2cb2b950a8cbef7ee8e86a2f025166486736",
+        "version": "13.3.29"
+      },
+      "nvidia-cudnn-cu13": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "7f234eca34ce5f098a20a7bd9bb4792dd9ce7bf71945153631ac6a574907b4c0",
+        "normalized_record_sha256": "f064ac1962fa38ce108f8998b872efdde0f43a13ce2ffd242a357bf32a24dc43",
+        "record_sha256": "598f4848b252ae684fb2bcaec8b588e29e781c86f37f91f33c6e8fb9f11bd132",
+        "version": "9.25.1.1"
+      },
+      "nvidia-cufft": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "2d2ca3a03be8a6fd20c4766c0f9f01e3b237305acfb430ae9ccb20243652ff21",
+        "normalized_record_sha256": "c534e9938b854a6caf52834dfdc11b0795d576507662465a184a3c4c0c3b91c6",
+        "record_sha256": "08dc2476c6b616c0e4273fb8bad28f604bdcd09648939973954e7f2e265f959a",
+        "version": "12.3.0.29"
+      },
+      "nvidia-cusolver": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "4da49aad738b1a5e8f778e4c017a4574edd284b65262d0ebb914bc637fcc830b",
+        "normalized_record_sha256": "f76dfe88e6a0381a5f0e94a9d7887a8fe300bbf30e4117e50f01d98800e49c42",
+        "record_sha256": "b68d8e52b764bed5468c35f8abc2ac6acf608ecfe2acfcad09b76c7fc78523eb",
+        "version": "12.2.6.9"
+      },
+      "nvidia-cusparse": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "3bf7d4faa16a014b9a4284a404e6fb8ae967cd8ba6f0c8c7e11b616d607d240a",
+        "normalized_record_sha256": "6a568822ea1f9529a11d64332454469e241b6b8f948f88dc8908c7a0a0497319",
+        "record_sha256": "57e35604ecf523053de6aedfbf6f11ee274d19ae9bd02ba6f669caa7ef125ab0",
+        "version": "12.8.2.51"
+      },
+      "nvidia-nccl-cu13": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "7237947334187bb36d3048fc775db063fbb95845bfc532adfd0c0781d31a259c",
+        "normalized_record_sha256": "6eae17a9ee237d4a55d6e9b09052292d53b3b7fa512be1cee0251fb70b8e4b68",
+        "record_sha256": "81346d74ebb36f51bcab417e3fe08361b5beb558ff79b19862f5a4cd1fdb917b",
+        "version": "2.31.2"
+      },
+      "nvidia-nvjitlink": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "908bff94497d21be5d218bf2905aec3f0751242e1e4cc9af07d0380bda91e6d0",
+        "normalized_record_sha256": "5f82104288e6dfe595db93a8092cbb435bf804c3e952b3c3453f2db1ef4905ef",
+        "record_sha256": "35fae6d8009c7c627d1991b56a6445564affec28b3366b3b96903f76ba148675",
+        "version": "13.3.33"
+      },
+      "nvidia-nvshmem-cu13": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "a9dd31ab1b9c908f82d5be6c69b451390919c23e9c89f7fe00e1ca4f9ed29ccf",
+        "normalized_record_sha256": "a7ec2024726a74e6292fb8cbe1641f3d7635600c91fdf4b52cfe18907538f02e",
+        "record_sha256": "64f4862994376aeaac6e7f6906ac4603c4cdab914e33fc8f78a43b16093db01d",
+        "version": "3.7.2"
+      },
+      "nvidia-nvvm": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "f1b8da057512ecc6861ed1070a4ff37900e3cf782a54770de260d57035953b9b",
+        "normalized_record_sha256": "aec1c7df70e647d88e511daa25c4c350bd74055c601de544010d77af1f4eeeac",
+        "record_sha256": "116882890f7fb0a434b9d8f513ffbfcf65aa6bf46f00e9f363b020725b074b7b",
+        "version": "13.3.73"
+      },
+      "opt-einsum": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "9f6791140c5e1be4f1b189365e6312d711a1eaaeb399b5dd6741f7a4bd99d03b",
+        "normalized_record_sha256": "742f5992146e5f0fdbe635f078094aa1ce12ce9bb45eb3cd11e1a31562ec365f",
+        "record_sha256": "2f85a79c2959ad0b4f97951cf5e0ab2c127e1698d5cbaad1cb861876e26df65c",
+        "version": "3.4.0"
+      },
+      "optax": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "bdfc8bcec7a25beccfb0cd446f7a52b0aaa46010d730bc10f61c580581253a1e",
+        "normalized_record_sha256": "901d80f024f64d2deeea8ca6ca6f1db8f81ffaf29188bd264ca3a05135134bd9",
+        "record_sha256": "cf43c2b3e2f4a11bcd4ee3611a42bc79ae0b61ab9a21ed7c53b7b63fdd717e7d",
+        "version": "0.2.8"
+      },
+      "packaging": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "70fdb89fc4d4a9a043bf7372b8972bcc883fddff34ab55e9cf80d73875384763",
+        "normalized_record_sha256": "f71ce153ec6da9d62071ae7e2fe2c0b70fd2ea60af42e818b5be18f151cd90ed",
+        "record_sha256": "194236f63fa503ef6bc832807d7f1a28f6b8c645a208880d557244ef4941adbc",
+        "version": "26.3"
+      },
+      "pillow": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "8fc07146cab33ef7582361dab6eac596d340b03ec648f18217da7894f73838c8",
+        "normalized_record_sha256": "1327e81dfd305d4df846d7219eb693568e40a406275883e60a7fdaa827e2575a",
+        "record_sha256": "d67571156a1abfdcb25fbb895cdd005a3d59c4d1a9c11f253febdd84419d1e93",
+        "version": "12.3.0"
+      },
+      "pip": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "6bd08e61ce6ace494381b1a5aca624ca9317a27e00e880e0a5e51358bafbcf36",
+        "normalized_record_sha256": "72293fb320fdc8c35f05ed343a8099d20a2f1941777c57f145527e751b265e2d",
+        "record_sha256": "8eec8f1ead1798eb6da99c3e337c5130cdcd9797965649deafee3920d1771e7a",
+        "version": "22.3.1"
+      },
+      "plotly": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "26cdf97ba719ec39222bc87c76aa0f309fb830560cf3c89b85bc2c5a767ed0dd",
+        "normalized_record_sha256": "f5eecfa3a41a270adc50faccdecb712889dd5f9970aeb06cc1d2403ab7b65a1d",
+        "record_sha256": "3b1aa669d97922a117b4dec281dc12f44fb74776be24344ddc0cb5e4e9881a8b",
+        "version": "7.0.0"
+      },
+      "pyparsing": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "3311a8b949d70f71a2b9788a9327f11d9d5a6a8012d6c046ca254ad2de877f45",
+        "normalized_record_sha256": "8d4c1c26d68ccd0406c4810e8cd02a3ed9967f0b383409810ed7e44e4a119456",
+        "record_sha256": "acc03430ada47aca59feb65383f938e3be6cc52097da55d01501fe93cf0300a3",
+        "version": "3.3.2"
+      },
+      "python-dateutil": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "a9d436da322be808332f98d88325998e87cb693a678a9969feb4cfad729a6e93",
+        "normalized_record_sha256": "a6dc80d5ab9eda32cf7916da43f21f9606fca03f814cc70553afcd659c204de3",
+        "record_sha256": "ea009219f435165e7013386035f57b84d75e0676dec16cefcf99db3310324aa2",
+        "version": "2.9.0.post0"
+      },
+      "scipy": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "7cdd5544eb610b86e000b6f0a21e86f84423faf0aacbb99990f3d41f25e1f314",
+        "normalized_record_sha256": "77df3fff933af31c59592283ff0201fdbafd43c1c005a60be623f19e66d519af",
+        "record_sha256": "485fe4ad92e86f03501d939dff29a16350947458d449264d313e506b3a47fde4",
+        "version": "1.17.1"
+      },
+      "setuptools": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "2eecb1ad5c65641da44ae95ff56c9e350e3962c4a8d82ff2308886f439f77830",
+        "normalized_record_sha256": "6a9bc9dda6a1848eb8635036ed1522694d2a2b533ab0d4bc2ee3748bc44df0ea",
+        "record_sha256": "f1c9c8c314f8312f668a92ff76cb6cd57ce8c2ed3cd939892d9c2bc4eb371a1f",
+        "version": "65.5.1"
+      },
+      "six": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "562042078c2752549f6d8a7c86dbc5dd708088a7be6d80672ec7b07100b72468",
+        "normalized_record_sha256": "3154d93f4b71a551396082d08c34f2d4093ab73f8878dccd06e18f0ab03fa152",
+        "record_sha256": "b4da9e24e598662bf65a3e2314bf54cb7d88a8cb29e42b5dfcb50d6bb746b777",
+        "version": "1.17.0"
+      },
+      "tqdm": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "0d95b85b90428f8776afc4a92b17c5094f78ee98d150b3255acbcdf4e9d57941",
+        "normalized_record_sha256": "5df6ca97a9332794b66048e781c7425046d823135762d4cd20db83c51005dd72",
+        "record_sha256": "13deab2dc919c0d322d42b3f543dfc4a2a7e5de2c29c13cfd3ca450f583caf5f",
+        "version": "4.70.0"
+      },
+      "wadler-lindig": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "83659a4fe5e6a3a96abda2af32163a27769bb6e807e8babcd1fe37c54b87fa16",
+        "normalized_record_sha256": "eec5e9388a48c9782ed1f454d93a8418a1640219339adc81c7b44d1b9049593a",
+        "record_sha256": "8c5ffb58da94e6c0223ad3d265e436cc799dbdb78f5d8f22a99d2ce809f3cf4f",
+        "version": "0.1.7"
+      }
+    },
+    "runtime_fingerprint": "c7519897ed545eacc1649e6b291c90b65c18895e87de516fcd4f449c2b8f2c18",
+    "schema": "learn2design.runtime-provenance.v1"
+  },
+  "scored_seconds": 1.83424973487854,
+  "source": "52cb000ff7339b2e5531d1ebff955a2b89076f7c059c5c30b5eb7e3327f28475",
+  "status": "failed",
+  "topology": 378,
+  "trace": [],
+  "wall_seconds": 232.4906898639165
+}
