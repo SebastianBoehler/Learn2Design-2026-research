@@ -226,9 +226,29 @@
       "target": "EXP-092"
     },
     {
+      "relation": "motivated",
+      "source": "EXP-092",
+      "target": "EXP-097"
+    },
+    {
+      "relation": "recovers_missing_rank4_arm",
+      "source": "EXP-092",
+      "target": "EXP-094"
+    },
+    {
       "relation": "replicated_on_fresh_development_topologies",
       "source": "EXP-092",
       "target": "EXP-093"
+    },
+    {
+      "relation": "motivated_fresh_reference_breadth_check",
+      "source": "EXP-093",
+      "target": "EXP-095"
+    },
+    {
+      "relation": "motivated_learning_rate_ablation",
+      "source": "EXP-093",
+      "target": "EXP-096"
     },
     {
       "relation": "control_for",
@@ -671,7 +691,11 @@
       "evidence": [
         "lab/public_reference/preregistration.md",
         "lab/public_reference/assets.json",
-        "research_artifact/evidence/reports/exp092_lane_a_failure_2026-09-06.md"
+        "research_artifact/evidence/reports/exp092_lane_a_failure_2026-09-06.md",
+        "research_artifact/evidence/reports/exp092_top378_terminal_2026-09-06.md",
+        "research_artifact/evidence/reports/exp092_rank4_377_2026-09-06.md",
+        "research_artifact/evidence/reports/exp092_pair377_2026-09-07.md",
+        "research_artifact/evidence/reports/exp092_top377_terminal_2026-09-07.md"
       ],
       "id": "EXP-092",
       "replacement_source_fingerprint": "66ff64798cde7684125b0c526aa29c8e3c0399ec608cf02f7ba642ca0faf0f90",
@@ -680,22 +704,89 @@
         "2851456",
         "2852860"
       ],
-      "status": "original-lane-a-failed-corrected377-and-original378-running",
+      "status": "top377-complete-validated-top378-partial-failed",
       "title": "Full public recipe reproduction against submission48",
       "type": "experiment"
     },
     {
       "campaign_source_fingerprint": "62cc3d0dddd16e65966e3bc257546e6c7f95d742df0fec953acccb128e3bc437",
       "evidence": [
-        "lab/public_reference/preregistration.md"
+        "lab/public_reference/preregistration.md",
+        "research_artifact/evidence/reports/exp093_rank14_379_2026-09-07.md",
+        "research_artifact/evidence/reports/exp093_public_pair379_2026-09-07.md",
+        "research_artifact/evidence/reports/exp093_top379_terminal_2026-09-07.md",
+        "research_artifact/evidence/reports/exp093_control380_2026-09-07.md",
+        "research_artifact/evidence/reports/exp094_recovery_and_exp093_pair380_2026-09-07.md",
+        "research_artifact/evidence/reports/exp093_terminal380_exp095_progress_2026-09-07.md"
       ],
       "id": "EXP-093",
       "science_job_ids": [
         "2853554",
         "2853556"
       ],
-      "status": "queued-two-dependent-gpu-chains",
+      "status": "completed-validated-rank4-wins-both-topologies",
       "title": "Overnight fresh-topology complete public reference replication",
+      "type": "experiment"
+    },
+    {
+      "campaign_source_fingerprint": "d7cbdc7bc6646bbea809f79ea4d3b76d64865a2a878ccd14293e67648397e9ea",
+      "evidence": [
+        "lab/public_reference/preregistration.md",
+        "research_artifact/evidence/reports/exp093_top379_terminal_2026-09-07.md",
+        "research_artifact/evidence/reports/exp094_recovery_and_exp093_pair380_2026-09-07.md"
+      ],
+      "id": "EXP-094",
+      "science_job_ids": [
+        "2855593"
+      ],
+      "status": "completed-validated-rank4-wins",
+      "title": "Recover missing topology378 rank4 arm",
+      "type": "experiment"
+    },
+    {
+      "campaign_source_fingerprint": "b4115af752540889977c1ff0cfe0560990073a4fe153105acf9d92fbcbc45568",
+      "evidence": [
+        "lab/public_reference/preregistration.md",
+        "research_artifact/evidence/reports/exp094_recovery_and_exp093_pair380_2026-09-07.md",
+        "research_artifact/evidence/reports/exp093_terminal380_exp095_progress_2026-09-07.md"
+      ],
+      "id": "EXP-095",
+      "science_job_ids": [
+        "2856936",
+        "2856938"
+      ],
+      "status": "381-rank4-validated-both-controls-running",
+      "title": "Fresh development rank4 versus submission48 breadth check",
+      "type": "experiment"
+    },
+    {
+      "campaign_source_fingerprint": "c578d7546253ba2a1f066d701c2152e3ac969ae73d59d16687bc1784de52c777",
+      "evidence": [
+        "lab/public_reference/preregistration.md"
+      ],
+      "id": "EXP-096",
+      "science_job_ids": [
+        "2857762",
+        "2857764"
+      ],
+      "status": "two-single-arms-queued",
+      "title": "Fixed versus decaying learning rate in rank4 on reused topologies",
+      "type": "experiment"
+    },
+    {
+      "campaign_source_fingerprint": "f226d1654af0482adaa064d0198a90c995c4eb9b2365eb3d12e785ca40bd8eae",
+      "evidence": [
+        "lab/public_reference/preregistration.md",
+        "docs/research/2026-09-07-research-synthesis.md"
+      ],
+      "id": "EXP-097",
+      "science_job_ids": [
+        "2858121",
+        "2858123",
+        "2858125"
+      ],
+      "status": "three-single-arms-queued",
+      "title": "Survivor forecast versus current archive merit in rank4",
       "type": "experiment"
     },
     {

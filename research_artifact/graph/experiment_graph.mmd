@@ -38,8 +38,12 @@ flowchart TD
   EXP_089["EXP-089: Fresh-topology archive branching replication\ncompleted-diagnostic-loss-no-promotion"]
   EXP_090["EXP-090: Adaptive branch-slot allocation versus fixed allocation\ncompleted-adaptive-loses-both-no-promotion"]
   EXP_091["EXP-091: Local branching versus independent wider exploration\ncompleted-wide-starts-loss-no-promotion"]
-  EXP_092["EXP-092: Full public recipe reproduction against submission48\noriginal-lane-a-failed-corrected377-and-original378-running"]
-  EXP_093["EXP-093: Overnight fresh-topology complete public reference replication\nqueued-two-dependent-gpu-chains"]
+  EXP_092["EXP-092: Full public recipe reproduction against submission48\ntop377-complete-validated-top378-partial-failed"]
+  EXP_093["EXP-093: Overnight fresh-topology complete public reference replication\ncompleted-validated-rank4-wins-both-topologies"]
+  EXP_094["EXP-094: Recover missing topology378 rank4 arm\ncompleted-validated-rank4-wins"]
+  EXP_095["EXP-095: Fresh development rank4 versus submission48 breadth check\n381-rank4-validated-both-controls-running"]
+  EXP_096["EXP-096: Fixed versus decaying learning rate in rank4 on reused topologies\ntwo-single-arms-queued"]
+  EXP_097["EXP-097: Survivor forecast versus current archive merit in rank4\nthree-single-arms-queued"]
   POL_ADAM02["POL-ADAM02: Clipped Adam 0.2 control\nretained-control"]
   SUB_42["SUB-42: Prefix20 current reset60\nsuperseded"]
   SUB_48["SUB-48: Archive20 archive60\nevaluated-organizer-email-0.885837-rank-31-of-43"]
@@ -88,6 +92,10 @@ flowchart TD
   EXP_089 -->|motivated_adaptive_allocation_test| EXP_090
   EXP_090 -->|complemented_by_starting_region_comparison| EXP_091
   EXP_090 -->|followed_by_full_public_reference_comparison| EXP_092
+  EXP_092 -->|motivated| EXP_097
+  EXP_092 -->|recovers_missing_rank4_arm| EXP_094
   EXP_092 -->|replicated_on_fresh_development_topologies| EXP_093
+  EXP_093 -->|motivated_fresh_reference_breadth_check| EXP_095
+  EXP_093 -->|motivated_learning_rate_ablation| EXP_096
   POL_ADAM02 -->|control_for| EXP_041
   SUB_42 -->|superseded_by| SUB_48

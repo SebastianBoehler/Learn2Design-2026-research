@@ -1,6 +1,167 @@
 # Current Learn2Design status
 
-Last reconciled: 2026-09-06
+Last reconciled: 2026-09-07
+
+## 21:06 CEST: both GPU lanes queued through September8 09:00
+
+EXP097 isolates native survivor forecasting: select_rule=current instead of
+extrap; other native settings unchanged, including LR decay. Three4h arms on
+reused377/379/380,12scienceGPUh plus setup,147 focused checks passed.
+Source f226d1654af0482adaa064d0198a90c995c4eb9b2365eb3d12e785ca40bd8eae.
+Verified chains2857762→smoke2858120→science2858121(377)→smoke2858124→
+science2858125(380);2857764→smoke2858122→science2858123(379). All afterok;
+only existing2856936/2856938 currently RUNNING, both control arms progressing.
+Expected377selection~02:40–06:50,380~06:50–11:00,379~07:10–11:20Sept8.
+Both lanes covered at09:00 subject to success/queue/setup. Frozen references
+in run_data/exp097/reference-comparators.json; deployments latest-*.json.
+Full4h endpoints primary;1h/2h descriptive. Own-source runtime gates pending.
+30min heartbeat updated; no promotion, cancellation, push or submission mutation.
+
+## 19:18 CEST: topology380 complete;381 rank4 validated;382 running
+
+Topology380 job2853556 completed0:0 at18:42:25. Own-source validation confirms
+rank4 **0.19045413498523192**, rank14 **0.5589148143957957**, control
+**1.832581233860754**. Rank4 wins both comparisons on all four completed
+377–380 development topologies; no causal attribution or promotion.
+381 rank4 validated **0.18294052924427356**; control running, pair due~22:25.
+382 smoke2856937 passed; science2856938 started18:42:46 with own-source
+runtime gates passed. Control due~22:45, full pair~02:55September8.
+Both GPUs active; EXP096 fixed-LR successors2857762/2857764 remain queued
+with correct dependencies. Terminal380 root retained,43841s accounted.
+See `research_artifact/evidence/reports/exp093_terminal380_exp095_progress_2026-09-07.md`.
+
+## 17:10 CEST: fixed-learning-rate ablation queued on existing topologies
+
+User requested reuse of existing topology reference results to save compute.
+EXP096 runs ONLY rank4_fixed_lr on377/379,4h each; native constructor changes
+only lr_final_frac0.1→1.0. All other settings unchanged;141 checks passed.
+Verified chains2856936 → smoke2857761 → science2857762(377), and2856938 →
+smoke2857763 → science2857764(379). Each science1A10040/4CPU32G/5hcap.
+Source `c578d7546253ba2a1f066d701c2152e3ac969ae73d59d16687bc1784de52c777`;
+exact deployments `run_data/exp096/latest-377.json` and `latest-379.json`.
+Compare frozen references in `run_data/exp096/reference-comparators.json`;
+require same base/first evaluated population/scientific runtime compatibility,
+retain allocation and instrumentation differences.1h/2h partial trace snapshots
+are descriptive only; full4h comparison decides. No fresh confirmation claim.
+Expected377~22:30–02:40,379~03:00–07:10September8 plus queue/setup.
+Max two allocated GPUs; no cancellation, promotion, push or upload.
+
+## 16:40 CEST: access restored; rank4 wins378/380; successor381 running
+
+Validated rank4 losses378 **0.2916713265146232**,380 **0.19045413498523192**.
+Rank4 now beats control on all four development comparisons; no promotion.
+Recovery2855593 completed14:10:14; smoke2856935 passed and successor2856936
+started14:11:13, own-source runtime gates passed.381 rank4 due~18:20,full pair
+~22:25.380 rank14 continues due~18:45;382 successor chain remains pending.
+Both GPU lanes active. NumPy RECORD/allocation caveat on378 retained.
+See `research_artifact/evidence/reports/exp094_recovery_and_exp093_pair380_2026-09-07.md`.
+
+## 14:09 CEST: observation blocked by expired SSH authentication
+
+Galvani returns Permission denied (keyboard-interactive). No current scheduler
+or new result state could be fetched. Last verified: both active jobs healthy,
+and both EXP095 afterok chains queued. Scheduler jobs/dependencies do not rely
+on the local SSH session; do not resubmit or cancel. Refresh interactive
+`ssh mlcloud-galvani` with MFA to restore result validation/monitoring.
+Evidence `run_data/exp095/heartbeat-20260907-1409-transport.json`.
+
+## 13:34 CEST: evening successors queued on both GPU chains
+
+User requested scheduling before leaving around14:00-14:30, returning17:00-18:00.
+EXP095 two fresh development rank4/control pairs queued with verified afterok
+chains:2855593 → smoke2856935 → science2856936(top381), and2853556 →
+smoke2856937 → science2856938(top382). Each science1A10040,4CPU32G,9hcap;
+four scored hours per method, reversed order.137 focused checks passed.
+Source `b4115af752540889977c1ff0cfe0560990073a4fe153105acf9d92fbcbc45568`.
+Exact deployments `run_data/exp095/latest-381.json` and `latest-382.json`.
+Expected381~14:15–22:30,382~18:45–03:00September8, plus queue/setup delays.
+Both current rank4 jobs healthy; no interim scores used to choose successors.
+Successful predecessors and smokes required; failures block for diagnosis.
+Two allocated GPUs maximum. Runtime/science gates pending; no promotion/push.
+
+## 10:55 CEST: topology380 control validated; both rank4 arms scoring
+
+Topology380 control finished at **1.832581233860754**,39503 evaluations/full4h.
+Own frozen-source validation and remote/local hashes agree. Job2853556 now
+runs rank4; job2855593 continues missing378 rank4. Both GPUs active.
+Expected rank4 results~14:15/~14:45CEST. No matched380 result yet, no promotion.
+See `research_artifact/evidence/reports/exp093_control380_2026-09-07.md`.
+
+## 10:22 CEST: topology379 complete; topology378 recovery scoring
+
+Job2853554 completed0:0 at10:02:49. Independently validated: rank4
+**0.42058379994689504**, control **0.6743919224178451**, rank14
+**0.7725300544324561**. Rank4 beats control37.6%, now two complete development
+wins377/379; no promotion. EXP094 smoke2855592 passed; science2855593 started
+10:03:18, own-source runtime gates passed and rank4 scoring. Expected~14:15.
+Original378 base/seeds/runtime versions match; NumPy RECORD hash differs and
+is retained as a provenance caveat. Topology380 control due~10:35; both GPUs
+active. See `research_artifact/evidence/reports/exp093_top379_terminal_2026-09-07.md`.
+Terminal379 root retained. No new launches or push.
+
+## 07:43 CEST: missing topology378 rank4 arm queued
+
+User requested the single missing arm using corrected worker and unchanged seeds.
+EXP094 smoke2855592 waits afterany2853554; science2855593 waits afterok2855592.
+Both scheduler dependencies verified after release. One A10040,4CPU32G,5h cap;
+rank4 only14400s on378,optimizer92102/proposal92202.135 focused checks passed.
+Source `d7cbdc7bc6646bbea809f79ea4d3b76d64865a2a878ccd14293e67648397e9ea`; exact deployment
+`run_data/exp094/latest-378.json`. Expected~10:05 start/~14:15 result plus queue.
+Preserve original failed378 and completed controls; no extra concurrent GPU.
+
+## 07:02 CEST: topology377 complete; topology380 successor running
+
+Job2852860 completed0:0 at06:30:54. Validated losses: rank4 **0.17578890302504138**,
+rank14 **0.3643234379562342**, control **0.38274407204139466**. One complete
+development topology; no promotion. Successor smoke2853555 completed and
+science2853556 started06:31:44; frozen-source runtime gates passed, control scoring.
+Both GPUs active on topologies379/380; next results~10:05/~10:35CEST. See
+`research_artifact/evidence/reports/exp092_top377_terminal_2026-09-07.md`. Terminal377 root retained.
+
+## 06:05 CEST: topology379 rank4 beats rank14; control running
+
+Validated rank4 **0.42058379994689504** versus rank14 **0.7725300544324561**
+(45.6% lower loss). Control now running on2853554, expected~10:05CEST.
+Topology377 final rank14 on2852860 expected~06:30; topology380 successor
+chain remains queued. Both GPUs active; no promotion. See
+`research_artifact/evidence/reports/exp093_public_pair379_2026-09-07.md`.
+
+## 03:00 CEST: topology377 rank4 beats matched control
+
+Validated rank4 **0.17578890302504138** versus control **0.38274407204139466**,
+54.1% lower loss on one development pair. No promotion. Job2852860 now runs
+rank14, expected~06:30CEST. Topology379 job2853554 runs rank4, expected~06:00,
+then control. Both GPU lanes active; topology380 chain remains queued. See
+`research_artifact/evidence/reports/exp092_pair377_2026-09-07.md`.
+
+## 01:58 CEST: topology379 rank14 validated
+
+Rank14 completed topology379 at **0.7725300544324561**,79,352 evaluations
+over the full4h budget. Own frozen-source validation matches remote result.
+Job2853554 remains running; rank4 then control follow. No matched379 pair yet.
+Topology377 control on2852860 is due~02:30CEST. Both GPUs allocated and
+topology380 dependencies intact. See `research_artifact/evidence/reports/exp093_rank14_379_2026-09-07.md`.
+
+## 22:52 CEST: corrected rank4 completes topology377
+
+Rank4 **0.17578890302504138**,89,912 evaluations, full4h budget; independently
+validated against its frozen source. Matched control is now running on2852860,
+expected~02:30CEST September7; no cross-topology comparison or promotion.
+Topology379 job2853554 continues rank14, first result~01:55CEST.
+Both GPUs active; topology380 successor dependencies intact. See
+`research_artifact/evidence/reports/exp092_rank4_377_2026-09-06.md`.
+
+## 22:18 CEST: first matched result and overnight successor running
+
+Topology378 rank14 **0.3764523743282512** versus control **0.468780502617297**
+(19.7% lower loss), independently validated; one development pair only.
+Job2851456 ended FAILED1:0 at21:51:46 when rank4 hit the old worker gate.
+Failed root retained. Queued smoke2853553 completed; successor2853554 started
+21:52:23 and passed frozen-source runtime/corpus/zero-evaluation gates.
+Topology379 is scoring rank14, with expected full-matrix finish around10:00Sept7.
+Topology377 job2852860 remains scoring rank4, result expected around22:30.
+Both GPU lanes allocated; topology380 chain remains dependency-blocked.
+See `research_artifact/evidence/reports/exp092_top378_terminal_2026-09-06.md`. No new jobs or promotion.
 
 ## EXP-093 queued through September7 morning and afternoon
 
