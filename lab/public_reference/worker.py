@@ -19,12 +19,16 @@ from .phases import mechanism_failures
 
 
 def load(method):
-    filename = 'rank4_compatible' if method == 'rank4' else method
+    native = 'rank4' if method in protocol.RANK4_METHODS else method
+    filename = 'rank4_compatible' if native == 'rank4' else native
     spec = importlib.util.spec_from_file_location('native_' + method, ASSETS/(filename+'.py'))
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    cls = {'rank4': 'ParallelAdamSubmission', 'rank14': 'BatchedRestartAdam', 'control': 'MyAlgorithm'}[method]
-    return getattr(mod, cls)(), mod
+    cls = {'rank4': 'ParallelAdamSubmission', 'rank14': 'BatchedRestartAdam', 'control': 'MyAlgorithm'}[native]
+    kwargs = {'lr_final_frac': 1.0} if method == 'rank4_fixed_lr' else {}
+    if method == 'rank4_current_selection':
+        kwargs = {'select_rule': 'current'}
+    return getattr(mod, cls)(**kwargs), mod
 
 
 def trace(obj):
@@ -73,15 +77,24 @@ def run(output, source, topology, method=None, probe=None):
     save(output.with_suffix('.probe.json'), row)
     original = obj._log  # Harness observation only; native Objective evaluation/logging is unchanged.
     last = time.monotonic()
+    captured_checkpoints = set()
 
     def logged(*args, **kwargs):
         nonlocal last
-        if method == 'rank4' and mechanism_failures(algo.phase_log):
+        if method in protocol.RANK4_METHODS and mechanism_failures(algo.phase_log):
             raise RuntimeError('native rank4 mechanism failed: ' + repr(algo.phase_log[-5:]))
         if 'first_evaluation_sha256' not in row:
             params = args[0] if args else kwargs['params']
             row['first_evaluation_sha256'] = hashlib.sha256(np.asarray(params).tobytes()).hexdigest()
         result = original(*args, **kwargs)
+        if method in ('rank4_fixed_lr', 'rank4_current_selection'):
+            for cutoff in (3600, 7200):
+                if obj.time_elapsed >= cutoff and cutoff not in captured_checkpoints:
+                    save(output.with_name(output.stem + f'.checkpoint-{cutoff}.json'),
+                         dict(row, status='partial', cutoff_seconds=cutoff,
+                              scored_seconds=float(obj.time_elapsed),
+                              eval_count=int(obj.eval_count), trace=trace(obj)))
+                    captured_checkpoints.add(cutoff)
         if time.monotonic() - last >= 60:
             save(output.with_suffix('.progress.json'), dict(source=source, topology=topology,
                  method=method, eval_count=int(obj.eval_count), seconds=float(obj.time_elapsed)))
@@ -109,6 +122,6 @@ if __name__ == '__main__':
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--source', required=True)
     p.add_argument('--topology', type=int, choices=protocol.TOPOLOGIES, required=True)
-    p.add_argument('--method', choices=('rank4', 'rank14', 'control'))
+    p.add_argument('--method', choices=protocol.METHODS)
     p.add_argument('--probe', type=Path)
     run(**vars(p.parse_args()))

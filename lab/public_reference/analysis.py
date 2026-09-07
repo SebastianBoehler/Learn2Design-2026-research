@@ -8,7 +8,7 @@ def validate(row, probe, source):
     t = row['topology']
     if (row['status'] != 'success' or row['source'] != source
             or row['identity'] != probe['identity'] or row['runtime'] != probe['runtime']
-            or row['method'] not in protocol.ORDERS[t]
+            or row['method'] not in protocol.allowed_methods(t)
             or not row['parent_gate']['gpu_context_absent']):
         raise ValueError('identity or runtime mismatch')
     best, count, previous = math.inf, 0, 0.
@@ -34,7 +34,7 @@ def validate(row, probe, source):
         raise ValueError('incomplete scored budget')
     if row['wall_seconds'] > 16200:
         raise ValueError('per-method runtime cap exceeded')
-    if row['method'] == 'rank4':
+    if row['method'] in protocol.RANK4_METHODS:
         phases = row['phase_log']
         if not any(s.startswith('donor dist=') for s in phases):
             raise ValueError('native corpus starts were not exercised')

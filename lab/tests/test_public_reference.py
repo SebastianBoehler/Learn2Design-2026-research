@@ -72,3 +72,24 @@ def test_allocation_is_one_gpu_with_three_full_arms(tmp_path):
     script = (tmp_path/'job.sbatch').read_text()
     assert '--topology 377' in script and 'lab.public_reference.runner' in script
     assert sum(len(protocol.ORDERS[t]) for t in (377, 378)) * protocol.SECONDS == 86400
+
+
+def test_single_arm_plan_keeps_full_budget_and_limits_allocation(tmp_path):
+    spec = prepare_plan(tmp_path, Path('/mnt/lustre/work/gehler/gfh527/learn2design/exp092-one'),
+                        'exp092-one-science', 'a'*64, 378, method='rank4')
+    assert spec.time_limit == '05:00:00' and spec.gpus == 1
+    batch = (tmp_path/'job.sbatch').read_text()
+    assert '--method rank4' in batch and '--topology 378' in batch
+    assert protocol.SECONDS == 14400 and protocol.seeds(378) == (92102, 92202)
+
+
+@pytest.mark.parametrize('topology,order,seeds', [
+    (381, ('rank4', 'control'), (92105, 92205)),
+    (382, ('control', 'rank4'), (92106, 92206)),
+])
+def test_fresh_pair_has_reversed_order_and_nine_hour_cap(tmp_path, topology, order, seeds):
+    spec = prepare_plan(tmp_path, Path('/mnt/lustre/work/gehler/gfh527/learn2design/exp092-pair'),
+                        'exp092-pair-science', 'a'*64, topology)
+    assert spec.gpus == 1 and spec.time_limit == '09:00:00'
+    assert protocol.ORDERS[topology] == order and protocol.seeds(topology) == seeds
+    assert protocol.SECONDS * len(order) == 28800

@@ -16,7 +16,10 @@ PACKAGES = ('jax[cuda13]==0.9.0.1', 'dfbench[cuda13]==0.3.3', 'differometor==0.0
             'optax==0.2.8', 'numpy==2.4.6', 'h5py==3.16.0')
 
 
-def run(output, source, topology, venv=None):
+def run(output, source, topology, venv=None, method=None):
+    methods = protocol.ORDERS[topology] if method is None else (method,)
+    if any(m not in protocol.allowed_methods(topology) for m in methods):
+        raise ValueError("unregistered method")
     require_source(source)
     if output.exists():
         raise ValueError('existing result')
@@ -29,7 +32,8 @@ def run(output, source, topology, venv=None):
             subprocess.run([python, '-m', 'pip', 'install', '--disable-pip-version-check',
                             '--no-input', '--only-binary=:all:', *PACKAGES], check=True, timeout=600)
             subprocess.run([python, '-m', __spec__.name, '--output', str(output),
-                            '--source', source, '--topology', str(topology)], check=True)
+                            '--source', source, '--topology', str(topology)]
+                           + ([] if method is None else ['--method', method]), check=True)
         except BaseException:
             if not output.exists():
                 save(output, {'status': 'failed', 'source': source, 'error': traceback.format_exc()})
@@ -45,7 +49,7 @@ def run(output, source, topology, venv=None):
     save(root / 'probe_process_gate.json', require_gpu_free_processes((os.getpid(), probe['probe_pid'])))
     rows, failures = [], []
     try:
-        for method in protocol.ORDERS[topology]:
+        for method in methods:
             require_source(source)
             path = raw / f'{method}-result.json'
             process = subprocess.run(command + ['--output', str(path), '--method', method,
@@ -78,4 +82,5 @@ if __name__ == '__main__':
     p.add_argument('--source', required=True)
     p.add_argument('--topology', type=int, choices=protocol.TOPOLOGIES, required=True)
     p.add_argument('--venv', type=Path)
+    p.add_argument('--method', choices=protocol.METHODS)
     run(**vars(p.parse_args()))
