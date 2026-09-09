@@ -22,8 +22,13 @@ def load(method):
     native = 'rank4' if method in protocol.RANK4_METHODS else method
     filename = 'rank4_compatible' if native == 'rank4' else native
     spec = importlib.util.spec_from_file_location('native_' + method, ASSETS/(filename+'.py'))
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
+    if method == 'rank4_logit_diversity':
+        from .logit_diversity import load as load_variant
+        mod, fork = load_variant(ASSETS/(filename+'.py'))
+        mod.source_fork = fork
+    else:
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
     cls = {'rank4': 'ParallelAdamSubmission', 'rank14': 'BatchedRestartAdam', 'control': 'MyAlgorithm'}[native]
     kwargs = {'lr_final_frac': 1.0} if method == 'rank4_fixed_lr' else {}
     if method == 'rank4_current_selection':
@@ -53,6 +58,8 @@ def run(output, source, topology, method=None, probe=None):
         raise ValueError('runtime mismatch')
     opt, proposal = protocol.seeds(topology)
     obj, initial, identity = prepare(topology, opt, proposal, protocol.SECONDS)
+    if topology in protocol.FRESH_BASES and identity['base_hash'] != protocol.FRESH_BASES[topology]:
+        raise ValueError('fresh development base differs from metadata preregistration')
     if method is None:
         with h5py.File(ASSETS/'dataset.h5', 'r') as h:
             topos = {x.decode() if isinstance(x, bytes) else str(x) for x in h['entries']['topology_string'][:]}
@@ -87,7 +94,7 @@ def run(output, source, topology, method=None, probe=None):
             params = args[0] if args else kwargs['params']
             row['first_evaluation_sha256'] = hashlib.sha256(np.asarray(params).tobytes()).hexdigest()
         result = original(*args, **kwargs)
-        if method in ('rank4_fixed_lr', 'rank4_current_selection'):
+        if method in protocol.RANK4_METHODS or method == 'control':
             for cutoff in (3600, 7200):
                 if obj.time_elapsed >= cutoff and cutoff not in captured_checkpoints:
                     save(output.with_name(output.stem + f'.checkpoint-{cutoff}.json'),
@@ -102,7 +109,13 @@ def run(output, source, topology, method=None, probe=None):
         return result
 
     obj._log = logged
-    algo, _ = load(method)
+    algo, module = load(method)
+    if method in ('rank4', 'rank4_logit_diversity'):
+        from .screen_audit import install
+        install(algo, output, row)
+        digest = hashlib.sha256((ASSETS/'rank4_compatible.py').read_bytes()).hexdigest()
+        row['algorithm_source'] = getattr(module, 'source_fork',
+            {'original_sha256': digest, 'fork_sha256': digest, 'changed_expressions': 0})
     started = time.monotonic()
     try:
         # Public defaults own their starts; control uses its original seeded draw.
@@ -112,9 +125,19 @@ def run(output, source, topology, method=None, probe=None):
         row.update(status='failed', error=traceback.format_exc())
         raise
     finally:
+        audit_error = None
+        if row.get('status') == 'success' and 'screen_audit' in row:
+            from .screen_audit import verify
+            try:
+                row['screen_audit']['validation'] = verify(row, output, digest)
+            except Exception as error:
+                audit_error = error
+                row.update(status='failed', error=traceback.format_exc())
         row.update(wall_seconds=time.monotonic()-started, scored_seconds=float(obj.time_elapsed),
                    eval_count=int(obj.eval_count), trace=trace(obj), phase_log=getattr(algo, 'phase_log', []))
         save(output, row)
+        if audit_error is not None:
+            raise audit_error
 
 
 if __name__ == '__main__':

@@ -10,16 +10,16 @@ from lab.campaigns.durable_json import write_json_durable as save
 from lab.campaigns.gpu_process_gate import require_gpu_free_processes
 from . import protocol
 from .analysis import validate
-from .identity import require_source
+from .identity import HERE, require_source
 
 PACKAGES = ('jax[cuda13]==0.9.0.1', 'dfbench[cuda13]==0.3.3', 'differometor==0.0.5',
             'optax==0.2.8', 'numpy==2.4.6', 'h5py==3.16.0')
 
 
-def run(output, source, topology, venv=None, method=None):
-    methods = protocol.ORDERS[topology] if method is None else (method,)
-    if any(m not in protocol.allowed_methods(topology) for m in methods):
-        raise ValueError("unregistered method")
+def run(output, source, topology, venv=None, method=None, selection_repeat=False,
+        geometry_repeat=False, fresh_geometry_repeat=False):
+    methods = protocol.run_methods(topology, method, selection_repeat, geometry_repeat,
+                                   fresh_geometry_repeat)
     require_source(source)
     if output.exists():
         raise ValueError('existing result')
@@ -33,7 +33,10 @@ def run(output, source, topology, venv=None, method=None):
                             '--no-input', '--only-binary=:all:', *PACKAGES], check=True, timeout=600)
             subprocess.run([python, '-m', __spec__.name, '--output', str(output),
                             '--source', source, '--topology', str(topology)]
-                           + ([] if method is None else ['--method', method]), check=True)
+                           + ([] if method is None else ['--method', method])
+                           + (['--selection-repeat'] if selection_repeat else [])
+                           + (['--geometry-repeat'] if geometry_repeat else [])
+                           + (['--fresh-geometry-repeat'] if fresh_geometry_repeat else []), check=True)
         except BaseException:
             if not output.exists():
                 save(output, {'status': 'failed', 'source': source, 'error': traceback.format_exc()})
@@ -47,7 +50,7 @@ def run(output, source, topology, venv=None, method=None):
     subprocess.run(command + ['--output', str(probe_path)], check=True, timeout=300)
     probe = json.loads(probe_path.read_text())
     save(root / 'probe_process_gate.json', require_gpu_free_processes((os.getpid(), probe['probe_pid'])))
-    rows, failures = [], []
+    rows, failures, raw_rows = [], [], {}
     try:
         for method in methods:
             require_source(source)
@@ -59,15 +62,26 @@ def run(output, source, topology, venv=None, method=None):
                 raise ValueError('shared identity drift')
             try:
                 process.check_returncode()
+                if method in ('rank4', 'rank4_logit_diversity'):
+                    from .screen_audit import verify
+                    original = json.loads((HERE/'assets.json').read_text())['rank4_compatible.py']
+                    if verify(row, path, original) != row.get('screen_audit', {}).get('validation'):
+                        raise ValueError('screen audit validation drift')
                 result = validate(row, probe, source)
                 rows.append(result)
+                raw_rows[method] = row
                 save(raw / f'{method}-validation.json', result)
             except (ValueError, subprocess.CalledProcessError) as error:
                 failures.append({'method': method, 'error': str(error)})
                 save(raw / f'{method}-validation.json', failures[-1])
                 break
+        paired_screen = None
+        if (geometry_repeat or fresh_geometry_repeat) and not failures:
+            from .screen_audit import compare_pair
+            paired_screen = compare_pair(raw_rows)
         save(output, {'status': 'failed' if failures else 'success', 'source': source,
-                      'rows': rows, 'failures': failures, 'promotion_authorized': False})
+                      'rows': rows, 'failures': failures, 'paired_screen': paired_screen,
+                      'promotion_authorized': False})
     except BaseException:
         save(output, {'status': 'failed', 'source': source, 'rows': rows,
                       'failures': failures, 'error': traceback.format_exc()})
@@ -83,4 +97,7 @@ if __name__ == '__main__':
     p.add_argument('--topology', type=int, choices=protocol.TOPOLOGIES, required=True)
     p.add_argument('--venv', type=Path)
     p.add_argument('--method', choices=protocol.METHODS)
+    p.add_argument('--selection-repeat', action='store_true')
+    p.add_argument('--geometry-repeat', action='store_true')
+    p.add_argument('--fresh-geometry-repeat', action='store_true')
     run(**vars(p.parse_args()))

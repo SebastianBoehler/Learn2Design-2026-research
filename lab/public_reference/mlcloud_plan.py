@@ -8,11 +8,21 @@ from lab.campaigns.durable_artifacts import write_bytes_durable_no_clobber, writ
 from . import protocol
 
 
-def prepare_plan(output_dir, remote_root, task_id, source, topology, method=None):
-    if method is not None and method not in protocol.allowed_methods(topology):
-        raise ValueError("unregistered method")
-    arm_count = 1 if method is not None else len(protocol.ORDERS[topology])
+def latest_start_guard():
+    code = ('from datetime import datetime; '
+            f'assert datetime.now().astimezone() <= datetime.fromisoformat({protocol.EXP104_LATEST_START!r}), '
+            '"EXP104 latest start passed; no scientific work permitted"')
+    return shlex.join(['/usr/bin/python3', '-c', code]) + '\n'
+
+
+def prepare_plan(output_dir, remote_root, task_id, source, topology, method=None,
+                 selection_repeat=False, geometry_repeat=False, fresh_geometry_repeat=False):
+    arm_count = len(protocol.run_methods(topology, method, selection_repeat, geometry_repeat,
+                                         fresh_geometry_repeat))
     time_limit = f"{4 * arm_count + 1:02d}:00:00"
+    fresh_geometry = topology in protocol.FRESH_BASES and method == 'rank4_logit_diversity'
+    if fresh_geometry:
+        time_limit = '04:30:00'
     if (remote_root.parent != Path('/mnt/lustre/work/gehler/gfh527/learn2design')
             or not remote_root.name.startswith('exp092-') or '..' in remote_root.parts):
         raise ValueError('invalid exact deployment root')
@@ -33,8 +43,22 @@ def prepare_plan(output_dir, remote_root, task_id, source, topology, method=None
                '--output', str(spec.result_path), '--topology', str(topology)]
     if method is not None:
         command += ['--method', method]
+    if selection_repeat:
+        command += ['--selection-repeat']
+        spec = replace(spec, experiment='EXP-098-contemporary-selection-pairs')
+    if geometry_repeat:
+        command += ['--geometry-repeat']
+        spec = replace(spec, experiment='EXP-101-logit-diversity-pairs')
+    if topology in protocol.FRESH_BASES:
+        spec = replace(spec, experiment=('EXP-104-fresh-logit-diversity'
+                       if fresh_geometry else 'EXP-102-native-continuation-breadth'))
+    if fresh_geometry_repeat:
+        command += ['--fresh-geometry-repeat']
+        spec = replace(spec, experiment='EXP-105-fresh-geometry-pairs')
     batch = ('#!/usr/bin/env bash\n' + ''.join(f'#SBATCH --{k}={v}\n' for k,v in fields.items())
-             + 'set -euo pipefail\numask 077\nexport JAX_ENABLE_X64=1\nexport PYTHONHASHSEED=0\n'
+             + 'set -euo pipefail\numask 077\n'
+             + (latest_start_guard() if fresh_geometry else '')
+             + 'export JAX_ENABLE_X64=1\nexport PYTHONHASHSEED=0\n'
              + f'export PYTHONPATH={shlex.quote(str(remote_root/"repo"))}\n'
              + 'exec ' + shlex.join(command) + '\n').encode()
     spec = replace(spec, script_sha256=hashlib.sha256(batch).hexdigest())

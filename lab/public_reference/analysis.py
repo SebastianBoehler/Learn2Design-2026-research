@@ -40,6 +40,12 @@ def validate(row, probe, source):
             raise ValueError('native corpus starts were not exercised')
         if mechanism_failures(phases):
             raise ValueError('public recipe logged a mechanism failure')
-    return dict(topology=t, method=row['method'], loss=best, checkpoints=checkpoints,
+    result = dict(topology=t, method=row['method'], loss=best, checkpoints=checkpoints,
                 evaluations=count, scored_seconds=row['scored_seconds'],
                 last_evaluation_seconds=previous, promotion_authorized=False)
+    if 'screen_audit' in row or row['method'] == 'rank4_logit_diversity':
+        audit = row['screen_audit']['validation']
+        if audit.get('passed') is not True:
+            raise ValueError('screen audit failed')
+        result['screen_audit'] = audit
+    return result

@@ -5,6 +5,9 @@ from lab.public_reference import runner
 
 
 def test_only_requested_arm_executes(tmp_path, monkeypatch):
+    from lab.public_reference import screen_audit
+    monkeypatch.setattr(screen_audit, 'verify', lambda *a: None)
+    monkeypatch.setattr(screen_audit, 'compare_pair', lambda *a: {})
     calls = []
     probe = dict(source='s', identity={}, runtime={}, probe_pid=123)
     def execute(command, **kwargs):

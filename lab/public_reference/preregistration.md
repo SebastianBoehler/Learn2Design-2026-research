@@ -185,3 +185,100 @@ Freeze exact new deployment names/IDs in run_data/exp097/latest-*.json; own-sour
 runtime/probe/validator gates mandatory. Failures block successors; no automatic
 retry/cancellation/cleanup. Preserve raw sources/results and confirmation budget.
 No Codabench mutation, source promotion or push authorized by this schedule.
+
+## EXP098: contemporary selection comparisons for September8 evening review
+
+September8 user requested a complete retrospective, then evidence-driven daytime
+runs and an evening review around22:00–23:00CEST before choosing overnight work.
+EXP097 ends with deltas current-minus-native:377 -0.009230184654508755,
+379 +0.010200006770876069,380 -0.0293175128814524. Two wins, but omitting380
+reverses the mean. Native remains the established reference; selection is
+unconfirmed. Hypothesis: the small total-selection-policy improvement survives
+contemporary comparisons with symmetric instrumentation/runtime.
+
+Freeze exactly two repeated development pairs, not new topology evidence:
+377 optimizer92101/proposal92201: current selection then original native;
+379 optimizer92103/proposal92203: original native then current selection.
+Same base/corpus/assets and native constructor parameters as EXP097; current
+changes only select_rule and its associated history collection. Each pair uses
+one fresh allocation/runtime, one shared probe and isolated child processes.
+Both arms retain identical checkpoint instrumentation. No untested combination.
+
+Each arm14400 scored seconds, pair8scienceGPUh,1A10040/4CPU32G/9hcap plus5min
+smoke. Two independent serial smoke/science chains, maximum2allocatedGPUs.
+Total16scienceGPUh:8reserved repeat plus8additional development under the user's
+September8 daytime request. Protect40confirmation scienceGPUh,12h overhead,
+September9 18:00freeze and September12noon review-ready packaging.
+
+All four rows must pass own-source, shared-runtime/probe, base/seed, first-batch,
+clock/count/feasible-minimum and mechanism gates. Compare entire screen only if
+actually recorded; first-batch equality does not establish complete equality.
+Gate for retaining current selection as candidate: both contemporary full4h
+deltas strictly negative. Otherwise retain original native as the default and
+close this selection change for the deadline. Report historical and repeat pairs
+separately, paired mean/median/worst harm/counts and per-topology repeat spreads;
+never average a sign reversal away or count repeats as fresh topologies.
+One-hour/two-hour checkpoints descriptive only; no early quality stop or promotion.
+This is a robustness diagnostic, not proof of causality or hidden performance.
+
+Freeze new deployment/source/script/nonce identities in run_data/exp098/latest-*.json.
+Use versioned controller and detached observer with own smoke gates, terminal
+hash/validation/cleanup rules; preserve failures and nonce tombstones. No blind
+retry, upload, push or released-job cancellation. Evening review at22:30CEST
+chooses qualified overnight work; no speculative overnight successor is queued.
+
+## EXP101/102: September8 evening challenger and morning baselines
+
+The user moved the evening review forward to20:00 and clarified that reproduced
+native rank4 is now the working baseline: prioritize evidence of improvements
+beyond it. This supersedes the planned22:30 wait. See the completed review in
+`docs/research/2026-09-08-evening-review-and-night-plan.md`.
+
+EXP101 changes exactly the initial best64 diversity embedding from
+`(C[cand]-lb_s)/rng_s2` to `C[cand]`, where C contains unbounded logits. Preserve
+candidate generation, screen losses/merits, max-min selection, native decay,
+16chains, moments, later selection and kicks. Original public asset bytes stay
+unchanged; the loader validates exactly one replacement and records both source
+hashes. This removes physical-unit weighting, not proof that physical priors are
+bad. Identical observational hooks retain full evaluated screens and selected
+starts in NPZ files; include their measured overhead in the scored budget.
+
+Two contemporary four-hour pairs, one9h allocation per topology:377 order
+logit-diversity/native with optimizer92101,proposal92201;379 native/logit-diversity
+with optimizer92103,proposal92203. Compare complete screen candidate bytes, bases,
+seeds, evaluator and compatible runtime; first-batch equality alone is inadequate.
+Selected starts may differ by design. Finite valid endpoint deltas are variant
+minus native. Both strictly negative and mean at most-0.02 are required to
+qualify ONE unchanged follow-up on fresh development groups. This is a practical
+screening gate on two groups, not a significance or leaderboard claim. Otherwise
+retain native and close this geometry intervention for the deadline. No retuned
+geometry, survivor combination, or promotion from intermediate checkpoints.
+
+EXP102 prepares native four-hour baselines on fresh development383/384, one5h
+allocation each, afterok the corresponding EXP101 science and its own fresh
+smoke. Optimizer/proposal seeds92107/92207 and92108/92208. Exact metadata-only base
+hashes are frozen in protocol.FRESH_BASES. Groups must be absent from the donor
+corpus, prior evaluated groups and confirmation reservations. These baseline arms
+also provide full continuation curves; alone they establish no relative gain.
+If EXP101 qualifies, freeze unchanged geometry4h arms on383/384 after the morning
+review, with identical seeds/bases/screen capture. Both fresh deltas<0 and mean
+<=-0.02 are again required before candidate nomination; retain separate-allocation
+runtime caveats. No morning challenger is submitted before that decision.
+
+Both stages use galvani/gfh527/gehler/a100-galvani/normal through mlcloud-galvani,
+one A100-PCIE-40GB,4CPU,32G per lane. EXP10116 plus EXP1028scienceGPUh are new
+development allocation, separate from the40h untouched confirmation reserve.
+Expected20:30 starts finish paired rows near04:45 and fresh baselines near09:00;
+queue/setup may move these times. Actual source/archive/identity/job dependencies
+live in run_data/exp101/latest-{377,379}.json and exp102/latest-{383,384}.json.
+Every job requires its own smoke/controller/probe gates. Retain all NPZ evidence
+with raw JSON and hashes before exact successful-root cleanup; preserve failures
+and nonce tombstones. Temporary third-lane EXP103 is independent and may not
+change the frozen long-lane source. September9 18:00freeze remains protected.
+
+## September8 third-lane extension
+
+The subsequent explicit full4h third-lane request supersedes the unrun EXP103
+plan. See [EXP104 preregistration](geometry_breadth_preregistration.md). Existing
+EXP101 archives/jobs stay unchanged; this future source adds the single fresh
+geometry arm and keeps both EXP102 native continuations.

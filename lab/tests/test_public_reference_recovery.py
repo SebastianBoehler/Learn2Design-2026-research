@@ -8,6 +8,8 @@ from lab.public_reference import worker
 
 @pytest.mark.parametrize('retry_fails', [False, True])
 def test_worker_logs_after_recovery_and_preserves_unrecovered_failure(tmp_path, monkeypatch, retry_fails):
+    from lab.public_reference import screen_audit
+    monkeypatch.setattr(screen_audit, 'install', lambda *args: None)
     runtime = {'jax': {'enable_x64': True, 'default_backend': 'gpu',
                       'devices': [{'device_kind': worker.protocol.GPU}]}}
     identity = {'base_hash': 'test'}
