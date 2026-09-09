@@ -1,13 +1,66 @@
 # Round 2: evidence, priorities, and execution
 
-Updated September 6, 2026. This is the current research plan. It supersedes the
+## September9 travel update: final review Friday morning
+
+The user extended availability to FridaySeptember11,08:00–09:00CEST during the
+Vienna layover after a06:00 Stuttgart departure. ThursdaySeptember10,20:00 is
+now an interim readiness checkpoint, not the final cutoff. Target Thursday-night
+science completion byFriday07:00, validation/package ready by08:00, and user
+review/submission08:00–09:00. This adds roughly12hours to the previous target.
+
+Keep the two sustained GPU lanes and current EXP105 schedule. Thursday night
+may complete confirmation or run a small number of evidence-driven follow-ups;
+choose exact arms after the earlier results, freeze/test them before launch,
+and include setup/queue/validation time. No additional job is queued by this
+schedule update. Protect40scienceGPUh confirmation and12GPUh contingency.
+Do not tune on the confirmation panel or replace a validated candidate with an
+unconfirmed last-minute change. Prepare the best validated artifact at Thursday's
+checkpoint when eligible, then update it only if later evidence supports it.
+The final upload remains the user's action or requires explicit upload approval.
+
+
+LATEST DECISION, September8 21:05 CEST: [Originality constraint](2026-09-08-originality-boundary.md) supersedes every native fallback, copied-candidate nomination, public-package preparation and automatic geometry384 follow-up below. These public-derived methods are research-only. Existing jobs continue; the09:00 review stays. The unsubmitted384 extension is deferred, and13:15 is no longer its automatic finish estimate. Thursday20:00 remains a delivery target, but no eligible own candidate at reference performance has yet been validated. Earlier readiness reasoning based on adopting the public recipe is superseded.
+
+Travel deadline update: [Thursday delivery plan](2026-09-08-travel-deadline-plan.md) now requires candidate freeze WednesdaySeptember9 15:00 and a reviewed submission package ThursdaySeptember10 20:00. The prior Saturday packaging target is superseded.
+
+Updated September 8, 2026 evening. This is the current research plan. It supersedes the
 unlaunched budget envelope in `exp082_first_pair_and_continuation_2026-09-04.md`
 and older next-step recommendations, not their measured evidence or frozen runs.
 
-Today's newer two-lane proposal: `round2_today_two_lanes.md` (supersedes the
-September6–7 single-lane slots below; not submitted).
+Current review and schedule: [September8 evening decision](2026-09-08-evening-review-and-night-plan.md).
+Older timetable and proposal files below are historical. EXP101 native-versus-
+geometry pairs377/379 are running as jobs2860586/2860590; EXP104 fresh geometry383
+is running as2860593. Native383/384 successors2860595/2860597 are dependency-queued
+through roughly09:00 September9. The user chose three lanes under high cluster
+load, returning to two after the single temporary four-hour run. No fourth lane.
+The short donor-structure EXP103 is prepared but unrun. See STATUS.md and exact
+deployment pointers for source, probes, accounting and current progress.
 
-Current execution timetable: `round2_timetable.md` (all times CEST; planned, not queued).
+Native rank4 reproduction is the working baseline to beat. Both contemporary
+geometry deltas must be negative with mean<=-0.02; fresh383 must also win with
+full-screen/base/runtime compatibility before one unchanged384 morning arm may
+be frozen. Both fresh wins and mean<=-0.02 are required for nomination. Otherwise
+retain native and close this intervention. No leaderboard-rank claim or submission
+mutation follows from development scores. Protect40h untouched confirmation and
+September9 15:00freeze. The old22:30wait is superseded by the completed early review.
+
+## September 8 sparse third-lane follow-up authorization
+
+The user explicitly extended third-lane permission to a single or very few sparse
+follow-ups, roughly30–60minutes each. This is not a permanent third GPU lane.
+EXP100 uses a5min smoke plus25min science cap, including setup/evaluation. It
+checks a measured scaling weakness in EXP099 with a controlled2x2 comparison
+and broader topology coverage. No automatic EXP100 successor; retain the final
+confirmation reserve and evening review. See lab/surrogate_followup/preregistration.md.
+
+## September 8 temporary third-lane exception
+
+The user explicitly authorized a short third GPU lane for the small-model pilot.
+EXP099 has a5min smoke plus55min science maximum, including setup/training/evaluation,
+with no automatic third-lane successors. Existing two EXP098 jobs stay frozen.
+The clarified objective is a physics-informed search strategy across unfamiliar
+landscapes; this pilot tests physical input features on a held-out topology, not
+an already-trained general optimizer. See lab/surrogate_pilot/preregistration.md.
 
 ## September 6 night: concrete coverage beyond 09:00
 

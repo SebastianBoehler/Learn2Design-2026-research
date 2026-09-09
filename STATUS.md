@@ -1,6 +1,626 @@
 # Current Learn2Design status
 
-Last reconciled: 2026-09-07
+## September9 17:40: EXP105 completed; advancement gate failed
+
+Both science jobs2861448/2861450 completed0:0 at17:28:56/17:29:52 CEST.
+Four full endpoints validate.383 geometry0.3993400278 vs native0.4100385955
+(2.609% better);384 geometry0.4235800491 vs native0.3996876376 (5.978% worse).
+Mean geometry-minus-native+0.0065969219: frozen both-win/mean<=-0.02 gate FAILED.
+No broad geometry promotion. Earlier EXP101 failed gate remains failed.
+Owned-user queue is empty; no follow-up GPU run scheduled. Research/readiness
+heartbeat remains active. Full controller closure/remote cleanup pending.
+Report:research_artifact/evidence/reports/exp105_paired_results_2026-09-09.md.
+
+## September9 travel update: final review Friday morning
+
+The user extended availability to FridaySeptember11,08:00–09:00CEST during the
+Vienna layover after a06:00 Stuttgart departure. ThursdaySeptember10,20:00 is
+now an interim readiness checkpoint, not the final cutoff. Target Thursday-night
+science completion byFriday07:00, validation/package ready by08:00, and user
+review/submission08:00–09:00. This adds roughly12hours to the previous target.
+
+Keep the two sustained GPU lanes and current EXP105 schedule. Thursday night
+may complete confirmation or run a small number of evidence-driven follow-ups;
+choose exact arms after the earlier results, freeze/test them before launch,
+and include setup/queue/validation time. No additional job is queued by this
+schedule update. Protect40scienceGPUh confirmation and12GPUh contingency.
+Do not tune on the confirmation panel or replace a validated candidate with an
+unconfirmed last-minute change. Prepare the best validated artifact at Thursday's
+checkpoint when eligible, then update it only if later evidence supports it.
+The final upload remains the user's action or requires explicit upload approval.
+
+
+## September9 daytime: EXP105 running on two sustained lanes
+
+At15:40 both counterpart2h checkpoints validate. Paired2h geometry/native:
+3830.4342371064/0.4425767425;3840.4304644463/0.4314430268. Small geometry
+advantages remain descriptive only; fullpairs pending. Exact source/runtime,
+trace/count/clock and actual screen hashes pass. Evidence:
+run_data/exp105/paired-2h-20260909-1540.json. Schedule unchanged.
+
+Latest13:35: both first4h arms completed and validated.383geometry loss
+0.3993400278010175 (80024evaluations);384native0.3996876376010788 (90224).
+Second arms native383/geometry384 actively score and shared-runtime entry gates
+pass. Full1024candidate pools exactly match within each pair; selected16 differ.
+383screen losses differ by at most1.78e-15;384all screen arrays match. No paired
+endpoint decision yet. Both allocations RUNNING; fullpairs17:30–17:45 expected.
+Report: research_artifact/evidence/reports/exp105_first_arms_2026-09-09.md.
+
+User explicitly approved two full4h arms per lane, accepting results after17:00.
+EXP105 runs unchanged geometry versus native under a shared runtime on383/384:
+383 geometry then native,384 native then geometry. Science jobs2861448/2861450,
+own smoke jobs2861447/2861449, galvani/gfh527/gehler, oneA100 per lane.
+Source cdbf7a33e6e7d2606640732a10ffdf5c684f9097dc424e2c4fe86040699e5027.
+Deployments: run_data/exp105/latest-383.json and latest-384.json. First allocation
+started09:17:12 and second09:18:26. At09:58 both actively score and own-source,
+runtime, base/seeds, zero-evaluation entry and parent-context gates pass.383 has
+11424evaluations/2053.69scoredseconds;384 has12264/1958.99. Full1024candidate
+pools and selected16 membership validate;383 logit-selection replay matches.
+Evidence: run_data/exp105/start-validation-20260909-0958.json. No endpoint yet. Estimated first arms13:30–13:45
+and complete pairs17:30–17:45CEST,
+subject to setup/queue. Candidate review target18:00 supersedes15:00.
+Preregistration lab/public_reference/fresh_pairs_preregistration.md; retrospective
+and critical path docs/research/2026-09-09-daytime-plan.md.138 tests passed.
+Bothdelta<0 and mean<=-0.02 required for candidate review; EXP101 gate remains
+failed. No automatic confirmation, replacement, third lane or submission change.
+Protect40scienceGPUh confirmation plus12GPUh contingency. Thursday20:00 is the
+interim checkpoint; Friday08:00 is the final review-ready target per travel update.
+All old night roots remain closed/deleted; monitor only these new exact IDs.
+
+## September9 morning: access restored; all night campaigns completed and cleaned
+
+EXP102383 job2860595 completed08:42:39 CEST with native loss0.42673632907112635;
+384 job2860597 completed08:43:50 with0.41049017286342965. Both full endpoints and
+smoke/science lifecycles validated;38files each retained and exact successful
+remote roots removed.14853+14834science allocationseconds debited; smoke0 each.
+No running or queued job remains in this authorized night campaign. Do not poll
+any deleted EXP101/102/104 root again. The earlier SSH observation gap is resolved.
+
+Fresh383 geometry0.39725263423838003 is6.9091% below native, but NumPy normalized
+installation hashes differ despite matching2.4.6 version/metadata. Full candidate
+pools, seeds/base, evaluator, JAX and other collected package identities match;
+retain the unresolved package caveat and do not claim fully controlled replication.
+EXP101's mean-gain gate remains failed. No promotion or automatic geometry384.
+Morning review: research_artifact/evidence/reports/exp102_morning_review_2026-09-09.md.
+Confirmation40scienceGPUh untouched; no candidate frozen or new GPU run scheduled.
+Today's15:00 freeze and Thursday20:00 delivery remain targets with readiness risk.
+
+## 05:26 CEST September9: SSH authentication blocks monitoring
+
+Both exact EXP102 captures failed before remote observation with
+Permission denied (keyboard-interactive). Last verified state was both native
+jobs2860595/2860597 actively scoring around04:49 CEST; current state is unknown.
+This is an observation failure, not evidence of scientific job failure. Refresh
+`ssh mlcloud-galvani` interactively with MFA, then inspect the same two jobs.
+No resubmission, cancellation or new campaign. Previous08:45–09:05 endpoint
+expectations remain unverified until observation resumes. Failure evidence:
+run_data/round2/monitoring-auth-gap-20260909-0526.json.
+
+## 04:53 CEST September9: EXP101 closed; small wins miss advancement gate
+
+Both full pairs validated and successful remote roots cleaned.377 geometry
+0.16394444169521927 versus native0.16893837690835017;379 geometry
+0.41416791522492497 versus native0.4275909632949278. Both improve, but mean delta
+-0.009208491641566868 misses the frozen <=-0.02 requirement. No advancement,
+nearby retuning or candidate nomination. Full candidate pools match; selected
+starts differ. Own-source/raw/runtime/full-array/lifecycle checks passed;45files
+per job retained.29494+29498science allocationseconds debited, smoke0 each.
+Do not remotely poll or clean the deleted EXP101 roots again.
+
+EXP102 native383 job2860595 started04:35:06 and native384 job2860597 started
+04:36:36; both actively scoring with own-source startup gates passed. Expected
+08:45–09:05 endpoints and09:00 review remain. Fresh383 paired effect still awaits
+native383. Geometry384 remains deferred/unsubmitted; no13:15 scheduled finish.
+Only these two science jobs remain active; confirmation reserve untouched.
+See research_artifact/evidence/reports/exp101_paired_terminal_2026-09-09.md.
+
+## 01:08 CEST September9: EXP104383 complete; back to two lanes
+
+Temporary science2860593 finished00:37:40 with exit0:0, four-hour loss
+0.39725263423838003 and72832evaluations. Own-source, full screen/raw/runtime and
+lifecycle/observer validation passed. All37capturedfiles retained; exact successful
+root cleaned after fresh accounting and queue exclusion.14957allocationseconds
+(4.154722GPUh) debited; smoke2860592 recorded0seconds. No successor on this lane.
+The aged-out exact squeue-ID lookup was resolved by terminal accounting plus a
+successful owned-user queue listing, without retrying scientific work.
+
+EXP1012860586/2860590 counterparts are scoring; fullpairs expected04:35–04:50.
+EXP1022860595/2860597 remain dependency-queued, expectedaround09:00. Fresh383
+variant cannot yet be compared; await its native counterpart. No candidate
+nomination or submission change. See
+research_artifact/evidence/reports/exp104_fresh383_terminal_2026-09-09.md.
+
+## 00:34 CEST September9: first EXP101 arms complete and validated
+
+377 geometry finished4h at0.16394444169521927;379 native finished4h at
+0.4275909632949278. Both pass own-source archive, raw/runtime/base, full trace and
+actual screen-byte validation. Their matching counterparts remain unfinished,
+so there is no paired intervention verdict. Both science allocations continue:377
+native is scoring;379 geometry entry probe is present. Complete pairs still
+expected04:35–04:50. EXP104383 remains scoring near its endpoint; two EXP102
+successors remain dependency-pending. No allocation cleanup or terminal debit.
+See research_artifact/evidence/reports/exp101_first_arms_terminal_2026-09-09.md.
+
+Latest observation23:00CEST: all three two-hour checkpoints pass retained source-archive,
+source-fork, runtime/base, trace and complete screen-byte checks; full paired results
+remain pending. Evidence: run_data/round2/overnight-validation-20260908-2300.json.
+No scheduler or ETA change. Confirmation reservation additionally passes exact
+topology/base text exclusions across all four other registered local worktrees;
+run_data/round2/confirmation-panel-worktree-audit-20260908.json. Target-runtime
+identity, subsequent-use reconciliation and candidate/protocol freeze remain open.
+
+## 22:26 CEST: confirmation metadata reserved; live state unchanged
+
+Local CPU preparation reserved topology seeds1000001–1000005 with five distinct
+base identities, zero instance Objective evaluations and no loss-based selection.
+All pass donor-corpus exclusion and exact topology/base searches of canonical
+local research text plus both retained historical snapshot archives. Reservation:
+run_data/round2/confirmation-panel-reservation-20260908.json. These groups are
+excluded from development. This is not final sealing: other active checkouts,
+subsequent use, target-runtime base reproduction and an actual candidate/protocol
+must still be reconciled before confirmation. No confirmation job launched.
+
+Exact live capture run_data/round2/overnight-status-20260908-2226.json confirms the
+same three RUNNING and two dependency-pending jobs; all three evaluation counters
+advanced. No completed pair, material ETA change or new candidate claim.
+
+## Evening heartbeat: healthy runs; contribution and calendar review
+
+Exact capture run_data/round2/overnight-status-20260908-2152.json retains all five
+science identities:2860586/2860590/2860593 RUNNING,2860595/2860597 dependency-pending.
+All three first-hour traces pass source/count/clock/finite-feasible checks and
+captured file hashes; no complete pair or terminal promotion. Existing ETAs stand.
+
+Concrete synthesis: docs/research/2026-09-08-contribution-hypothesis.md. The current
+geometry study tests coordinate-consistent initial coverage, with public proposal
+and refinement mechanisms attributed. Other historical gains are not assumed to
+combine. A new same-allocation4h+4h experiment starting when the sustained lanes
+free around09:00 cannot finish by15:00freeze; earliest17:00 plus setup. This is a
+calendar risk for a brand-new hybrid, not permission to shorten endpoints or
+consume confirmation. Morning review must reconcile an actual candidate and
+evidence with Thursday delivery. No additional job or submission change.
+
+## User clarification: combine public principles with our research
+
+The intended direction has always been to understand the strong public benchmark,
+combine its principles with our experiments and data, and demonstrate our own
+incremental contribution. No requirement to reinvent every component or restart
+research. Originality is not measured by patch size; public-reference gains remain
+attributed to their source. Current geometry studies can inform a candidate, but
+have not established a validated contribution on their own. Compare the combined
+method against the reference and ablate our contribution under equal budgets.
+See docs/research/2026-09-08-originality-boundary.md. Existing deployments unchanged.
+
+## 21:05 CEST: originality constraint supersedes copied candidate path
+
+The user requires our own method, inspired by public research. Native is public
+reference code with API compatibility changes; current geometry is a one-expression
+fork of it. BOTH are research-only, not eligible submission candidates. The six-pair
+approximately80% improvement belongs to the public reference versus submission48,
+not an optimizer improvement invented by us. No new submission was uploaded.
+
+Existing EXP101/102/104383 deployments continue unchanged as benchmark/mechanism
+studies. The September9 around09:00 review remains; the unsubmitted geometry384
+follow-up is deferred pending a revised own-method plan, so13:15 is no longer an
+automatic finish estimate. No public-native fallback, geometry nomination or
+copied-package preparation. The existing heartbeat now enforces this decision.
+Protect40scienceGPUh confirmation. Wednesday15:00 freeze and Thursday20:00 delivery
+remain targets, but an eligible own candidate at reference performance is not yet
+validated. See docs/research/2026-09-08-originality-boundary.md.
+
+## 20:56 CEST: travel deadline advances freeze and delivery
+
+User leaves forChina FridaySeptember11 morning and needs a reviewed submission
+ready ThursdaySeptember10 evening. Internal review-ready deadline is now
+September10 20:00CEST, superseding September12noon. Candidatefreeze advances to
+WednesdaySeptember9 15:00, after the conditional~13:15 endpoint. Currentrunning
+andqueuedjobsstayunchanged; a late optionalextensionmustnotdelayfreeze.
+OfficialAPIphase13 reverified 2026-09-08T20:56:13.713328+02:00: cutoffSundaySeptember13 13:59CEST,
+notFriday. Retained run_data/round2/portal-20260908-evening.json.
+
+Protect40scienceGPUh confirmation. Five same-allocation4h+4h pairs in two lanes
+require THREEwaves,24science wallhours plussetup/queue, not merely20hours.
+TargetWednesday15:00start throughThursdayafternoon; preparepackage/attribution/
+clean-environmentchecks concurrently. Confirmationpanel and exactsubmissionZIP
+are not yet frozen or complete. No hiddenrankguarantee; nativewins6/6development
+pairs overoldsubmission(mean1.358453→0.275398),all12rawhashesrechecked.
+See docs/research/2026-09-08-travel-deadline-plan.md fordeliverygatesandtiming.
+
+
+## 20:34 CEST: all three startup gates validated
+
+Independent own-archive audit at20:33:55 passes source/manifests/evaluator/runtime/
+base/seeds/corpus/zeroeval/parent-context gates for allthree running sciences.
+377 is scoring1536evaluations, screen1024x187/selected16x187; exact replay of
+unweightedlogitselection matches.379 is scoring1368evaluations, screen1024x201/
+selected16x201.383's runtime/entryprobes pass and warmup is underway; firstscreen
+pending, no endpointyet. Retained run_data/exp101/start-validation-20260908-203355-preflight.json.
+Two native successorsremain dependencyqueued; fourthlaneexplicitlyunrun. Morning
+conditional384 requires a NEW dated submissionadapter/source (the current
+fresh_geometrylauncher expires21:00September8), withidenticalalgorithmfork.
+
+
+## 20:32 CEST: user chose three lanes; no fourth lane tonight
+
+Explicit reply: “Keep three under this load.” EXP104384 is NOTsubmitted and
+will not be queued as a fourth lane. Keep currentthree sciences2860586/2860590/
+2860593; temporary383endsafteritsonefull4h run, leavingtwoovernight. Native383/
+384successors2860595/2860597remainqueued. Unchangedgeometry384mayqualifyasone
+morning4h run aftervalidEXP101bothwinmean<=-0.02andfresh383delta<0, withfullscreen/
+runtimegates. Retainbothfreshwinsmean<=-0.02nominationrule and40hconfirmation.
+
+
+## 20:30 CEST: three science lanes running; overnight successors queued
+
+EXP101377 science2860586 and379science2860590 remain RUNNING, expected fullpairs
+04:35–04:50. EXP104freshgeometry383 science2860593 started20:28:23 oncn227;
+full4h result expected00:35–00:50 then that lane ends. Ownsmoke2860592completed0:0.
+Future-source95cf98b51def390d7ce7701e8acd6243ed5757da384d96951766db0ed76acb28
+preserves original algorithm and the one-expressiongeometryfork;163focusedchecks
+passed. EXP102native383science2860595 is queued aftersmoke2860594 after2860586;
+native384science2860597 aftersmoke2860596 after2860590. These two4h baselines
+are expected08:45–09:05, subjecttoqueue/setup. Exactpointers in run_data/exp102.
+Fourthgeometry384 is prepared but NOTsubmitted: userconfirmedfourconcurrent,
+but the low-loadconditionfailed(182/185usableGPUsallocated); clarificationabout
+normalqueueingunderthisload is pending. Do notinterpret silenceasapproval.
+EXP103 remainsunrun. Fullscreen/raw/ownarchivevalidatorsmustbefetched; no terminal
+qualityclaim yet. Existingearlyreviewmarker/40hconfirmation/Sep9freeze stand.
+
+
+## 20:26 CEST: evening review complete; native-baseline challenger running
+
+The user moved the22:30 review forward and clarified that reproduced native
+rank4 is the working baseline to beat. EXP101 contemporary4h geometry/native
+pairs are now running:377science2860586(start20:21:59),379science2860590(start20:22:50),
+with own fresh smokes2860585/2860588. Source8f417da811632ca2d67d5243d256e05bc5f1e150bf2031c90a51617ae88d5a04.
+One change removes physical-range weighting from the initial logit diversity
+metric. Full candidate pools/selected starts/source forks are retained. Frozen
+both-wins and mean delta<=-0.02 gate; no intermediate promotion.158focused/control
+checks plus final24checks passed.377 zero-evaluation/runtime/corpus/probe gates
+observed;379 installation/probe preparation still in progress at this snapshot.
+
+EXP102 native383/384 four-hour successors are prepared for around04:40–09:00,
+not yet submitted. Metadata-only corpus/prior/base exclusions passed. The user
+extended the temporary lane to a full4h challenger; EXP104 fresh383 is preparing,
+replacing prepared-but-UNRUN EXP103 donor-prefix diagnostic. A fourth lane was
+requested subject to low cluster load: capacity is182/185 usable GPUs allocated;
+user clarification about normal queueing under this load is pending. No fourth
+run has been launched. Existing third full run remains authorized.
+
+Full reflection and gates: docs/research/2026-09-08-evening-review-and-night-plan.md.
+Early-review marker run_data/round2/evening-review-20260908.json supersedes22:30
+wait and prevents duplicate launch.40h confirmation and Sep9 18:00freeze protected.
+
+
+Last reconciled: 2026-09-08
+
+## 19:56 CEST: EXP098 complete; native retained, selection branch closed
+
+All four full4h rows validated.377 selection0.16109061594393745 versus native
+0.1540519600233822(delta+0.007038655920555248);379 selection0.34752335990169314
+versus native0.38075131095045806(delta-0.033227951048764914).1/2wins,
+mean-0.013094647564104833; BOTH historical pair signs reverse on repeat.
+Frozen both-pairs-win gate fails: retain original native, no further selection
+variant for deadline. No hidden-test promotion or submission change.
+Science2858916/2858919 completed19:39:15/19:47:25,29523/29501seconds.
+Both successful roots archived(41files each), hashes/control/observer/accounting
+verified and cleaned; failed root/nonces retained. Total16.3956allocatedGPUh.
+No lanes running or successors queued for this matrix.22:30 review remains active;
+overnight work will be selected then.40h confirmation reserve unchanged. See
+research_artifact/evidence/reports/exp098_terminal_paired_decision_2026-09-08.md.
+
+## 18:04 CEST: contemporary two-hour checkpoints remain mixed
+
+377selection0.20026156000222073 versus native0.17771522087323738;
+379selection0.45914131485636644 versus native0.4864520431571506.
+377 favors native;379 now favors selection after its1h deficit. Own-source/hash,
+shared runtime/base/first-batch and clock/count/feasibility gates pass. Partial only;
+no final paired decision. Both jobs RUNNING; full4h19:40–20:00,22:30 review unchanged.
+See research_artifact/evidence/reports/exp098_contemporary_2h_2026-09-08.md.
+
+## 17:02 CEST: contemporary one-hour checkpoints verified
+
+Both second-arm first batches match their contemporary counterparts and historical
+identities; own-source/hash/runtime/clock/count gates pass. At1h native leads:
+377selection0.255189 versus native0.223749;379selection0.624187 versus native0.587414.
+Preselection gaps are descriptive, not a causal effect or final paired decision.
+Both science jobs continue; full4h endpoints19:40–20:00 and22:30 review unchanged.
+See research_artifact/evidence/reports/exp098_contemporary_1h_2026-09-08.md.
+
+## 15:59 CEST: first four-hour endpoints validated; counterparts running
+
+377 current selection0.16109061594393745,83744evaluations;379 NATIVErepeat
+0.38075131095045806,80376evaluations. Both full4h own-source/raw/hash/runtime,
+base/seed/first-batch/clock/count gates pass. Historical-native deltas are
+-0.014698287081103933/-0.03983248899643699, descriptive only;379 is not selection.
+Both counterpart arms now score and startup probes pass; first batches pending.
+Science2858916/2858919 remain RUNNING. Full pairs expected19:40–20:00;
+22:30 review unchanged. No promotion, cleanup, launch or final usage accounting.
+See research_artifact/evidence/reports/exp098_first_arms_terminal_2026-09-08.md.
+
+## 13:49 CEST: both first arms pass two-hour checkpoint validation
+
+377 current selection0.20026156000222073 versus historical native0.20578400225399968.
+379 NATIVE repeat0.4864520431571506 versus historical native0.43474940283142605;
+its historical ordering reversed since1h. This is native repeat variability,
+not a selection-variant result. Both own-source/hash/runtime/base/first-batch and
+trace/clock/count gates pass; package/allocation/instrumentation caveats retained.
+Science2858916/2858919 remain RUNNING, counterpart arms pending in each allocation.
+No contemporary paired endpoint or decision yet. No launch/stop/accounting change.
+Full pairs still expected19:40–20:00;22:30 review unchanged. Evidence:
+research_artifact/evidence/reports/exp098_first_arms_2h_2026-09-08.md.
+
+## 13:15 CEST: scaling lesson confirmed; physical-feature pilot closes
+
+EXP100 completed12:47:41 with smoke1s+science350s allocation, setup94.80s,
+train/evaluation250.53s. Bounded input scaling cuts median quality macro-MAE
+2.538764→0.760811 (70.03%), wins8/8 held-out groups; scaling gate passes.
+Physical encodings add9.44% improvement to0.688978 with7/8 wins, but miss the
+10% quality/baseline improvement gates. Stop this implementation for this pilot
+window; no general disproof of physics-informed search or optimizer benefit.
+All source/input/controller/runtime and raw prediction metrics verified. Extra
+CPU model replay has retained numerical differences; headline gate decisions agree.
+Both EXP099/100 successful roots cleaned after exact archival/terminal gates;
+502GPU-seconds total across both pilots. No third-lane successor.
+EXP098 first1h checkpoints validated:377selection0.255189;379native0.587414.
+Bases/seeds/first batches match historical references; contemporaneous counterpart
+arms remain pending within running jobs. Partial only; keep4h endpoints and
+22:30 evening review. See exp100_scaling_physics_terminal_2026-09-08.md in reports.
+
+## 12:36 CEST: sparse third-lane scaling/physics follow-up queued
+
+User explicitly authorized a single or very few short third-lane follow-ups.
+EXP100 smoke2859146 is pending(Resources), science2859147 waits afterok its own
+smoke.5min+25min allocation caps total30minutes;10min training/evaluation cap.
+Source a5545f4ffeedb6b42ea3df797fa7aaa062012e37629f0a04caccd50f7a978371.
+Measured EXP099 input scaling amplified unseen constant features to100; this
+confounds broad interpretation of its negative result. EXP100 tests raw/physical
+features x legacy/fixed-bounded scaling,3seeds each;16train/4validation/8test
+topology groups,11610/257/503designs, equal-topology weighting. Two records were
+excluded by input-contract checks before labels.111focused checks passed; zero
+Objective evaluations in preparation. Frozen gates in
+lab/surrogate_followup/preregistration.md; run_data/exp100/latest.json identities.
+Both EXP098 jobs remain running; no automatic EXP100 successor, no continuous
+third lane. Existing heartbeat follows this pilot and retains22:30 evening review.
+
+## 12:27 CEST: small-model pilot finished; daytime schedule verified
+
+EXP099 smoke2858964 completed12:15:19 after1s; science2858965 completed12:18:18
+with exit0:0 after150s. Setup95.32s; train/evaluation49.80s. Remote/local
+result/model hashes and source archive verified; stored prediction MAE recomputed.
+All three physical-feature MLP seeds fail the frozen held-out gate. This short
+implementation does not establish transfer; no third-lane successor. Exact
+terminal closure/remote cleanup remains pending. Both EXP098 science jobs are
+actively scoring:377 at3022.51s/17680evals,379 at2514.10s/14104evals around12:25.
+Estimated1h checkpoints12:34/12:43, first4h arms15:34/15:43, complete pairs
+19:40–20:00; hard allocation ends20:27/20:35. No successors currently queued.
+Existing22:30 review will choose overnight work; those jobs are not yet scheduled.
+Evidence run_data/round2/schedule-20260908-1225.json and EXP099 validation record.
+
+## 12:10 CEST: temporary third-lane physical-feature pilot queued
+
+EXP099 smoke2858964 is pending; science2858965 waits afterok its own smoke.
+User explicitly authorized one short third lane:5min smoke+55min science maximum,
+including setup/training/evaluation; no automatic third-lane successor.
+Both EXP098 science2858916/2858919 are running. Their frozen bytes stay unchanged.
+EXP099 compares physical parameter encodings with normalized inputs, mean/ridge
+controls and three MLP seeds on whole-topology splits4823train/1585val/1397test.
+This is prediction on one held-out topology, not a learned optimizer, a PINN,
+a feasibility-boundary model, or established proposal benefit. Inputs are historical
+50-frequency feasible optimized designs.107 focused checks pass; zero Objective
+calls during preparation. See lab/surrogate_pilot/preregistration.md and
+run_data/exp099/latest.json. Existing heartbeat tracks all three exact jobs and
+retains the22:30 evening review and40h confirmation reserve.
+
+## 11:33 CEST: daytime paired repeats submitted; evening review scheduled
+
+EXP098377science2858916 RUNNING after smoke2858915 success;379smoke2858918
+PENDING(Resources), science2858919 PENDING(own smoke). Each pair8scored hours,
+1A10040/4CPU32G/9hcap.377 current/native;379 native/current.165focused tests pass;
+377 own-source/runtime/base/corpus/zeroeval/parent gates pass; first batch pending.
+Source70c490bf24557b037745814364613ea081e03f0bcac17c3fb349439f55044394.
+The failed initial377 dependency attempt is retained with no matching Slurm job;
+corrected fresh smoke has no historical dependency. Both rows must win to nominate
+selection; otherwise retain native. Existing30min heartbeat targets22:30 review,
+then evidence-driven overnight scheduling.40h confirmation remains protected.
+See `research_artifact/evidence/reports/exp098_daytime_launch_2026-09-08.md`.
+
+## 11:19 CEST: EXP097 complete; selection requires replication
+
+379 current0.4307838067177711 versus native0.42058379994689504, a small loss.
+All three full rows validated and successful roots cleaned.2/3wins,mean delta
+-0.0094492303; omitting380 reverses mean. Native remains the reference.
+User requested full retrospective and daytime runs with22:30 evening review.
+See `docs/research/2026-09-08-retrospective-and-day-plan.md` and
+`research_artifact/evidence/reports/exp097_terminal379_matrix_2026-09-08.md`.
+
+## 10:48 CEST: selection380 full win validated and root closed
+
+380 current selection **0.16113662210377952** versus native **0.19045413498523192**,
+delta-0.0293175129 at4h. Own-source/shared-probe/base/first-batch gates pass;
+package/allocation/instrumentation caveats retained. Science2858125 completed0:0,
+14804s accounted;36 terminal files/source verified and exact successful root cleaned.
+377/380 now full wins;379science2858123 remains RUNNING at13201 scored seconds.
+Await379 before the full-matrix robustness and candidate/repeat decision. No new
+launch or promotion. See `research_artifact/evidence/reports/exp097_terminal380_2026-09-08.md`.
+
+## 09:14 CEST: selection checkpoints mixed at two hours
+
+379 current selection **0.4979181625299646** versus native **0.43474940283142605**;
+its one-hour lead has reversed.380 **0.17820468010663162** versus **0.28779579440379394**
+still leads. Own-source/hash, shared-probe/base/first-batch and cutoff checks pass.
+Partial/descriptive only; full4h remains decisive, runtime caveats retained.
+Science2858123/2858125 RUNNING at7526/9057 scored seconds. No terminal, launch,
+cleanup or accounting change. See
+`research_artifact/evidence/reports/exp097_checkpoints379_380_2h_2026-09-08.md`.
+
+## 08:08 CEST: selection380 first checkpoint verified
+
+At1h current selection **0.22619337640363782** versus historical native
+**0.4512612883353086**, delta−0.2250679119. Own-source/hash,
+base/seeds/first-batch and trace/count/cutoff checks pass. This gap precedes
+scheduled survivor selection and cannot directly establish its causal benefit.
+Partial/descriptive only; full4h remains primary, runtime caveats retained.
+Both selection379/380 jobs progress; no terminal row, launch or accounting change.
+See `research_artifact/evidence/reports/exp097_checkpoint380_1h_2026-09-08.md`.
+
+## 07:29 CEST: fixed-LR intervention closes; native decay wins both
+
+379 fixedLR **0.43295509154950623** versus native **0.42058379994689504**,
+delta+0.0123712916. Both377/379 full4h pairs favor decay; mean delta+0.024861824618894565.
+Preregistered support for retaining native decay; close fixed-LR intervention.
+Own-source/shared-probe/base/first-batch checks pass; runtime caveats retained.
+379science2857764 completed0:0,14816s accounted;36 terminal files/source
+verified and successful root cleaned. Both EXP096 roots now closed.
+Selection3792858123 started06:59:50; smoke2858122 passed1s, startup gates pass.
+Selection380 continues. Finish both remaining arms before candidate/repeat choice.
+See `research_artifact/evidence/reports/exp096_terminal379_paired_decision_2026-09-08.md`.
+
+## 06:56 CEST: current-selection377 wins narrowly;380 successor running
+
+Full4h current selection **0.16655871837053263** versus historical native
+**0.17578890302504138**, delta−0.0092301847. Own-source/shared-probe,
+base/seeds/first-batch gates pass. One reused pair; preselection divergence and
+package/allocation/instrumentation caveats retained. No promotion.
+Science2858121 completed0:0,14806s accounted;36 terminal files/source verified,
+exact successful root cleaned. Selection3802858125 started06:35:19; smoke2858124
+passed1s and runtime/corpus/base/parent gates pass. First-batch check pending.
+FixedLR3792857764 continues near full4h; selection379 dependencies intact.
+See `research_artifact/evidence/reports/exp097_terminal377_start380_2026-09-08.md`.
+
+## 05:21 CEST: fixedLR379 ordering reverses at two hours
+
+At2h fixedLR **0.4612438138785312** versus historical native decay
+**0.43474940283142605**, delta+0.0264944110. Own-source/hash,
+identity/first-batch and trace/count/cutoff checks pass. Its1h lead has reversed;
+partial/descriptive only, full4h remains decisive. Runtime caveats retained.
+Both science2857764/2858121 progress; four queued dependencies intact.
+No launch, stop, promotion or accounting change.
+See `research_artifact/evidence/reports/exp096_checkpoint379_2h_2026-09-08.md`.
+
+## 04:50 CEST: survivor-selection377 two-hour checkpoint verified
+
+At2h current selection **0.18936175504513958** versus historical native
+**0.20578400225399968**, delta−0.0164222472. Own-source/hash,
+identity/first-batch and trace/count/cutoff checks pass. Partial/descriptive
+only; full4h decisive, package/allocation/instrumentation caveats retained.
+Both science2858121/2857764 progress; four pending dependencies intact.
+No launch, stop, promotion or accounting change.
+See `research_artifact/evidence/reports/exp097_checkpoint377_2h_2026-09-08.md`.
+
+## 04:18 CEST: fixedLR379 first checkpoint verified
+
+At1h fixedLR **0.5832357214873196** versus historical native decay
+**0.6615993616454691**, delta−0.0783636402. Own-source/hash,
+base/seeds/first-batch and trace/count/cutoff checks pass. Partial/descriptive
+only; full4h remains decisive and377 terminal loss remains in the comparison.
+Both science2857764/2858121 progress; four queued dependencies intact.
+No terminal row, launch, stop, promotion or accounting change.
+See `research_artifact/evidence/reports/exp096_checkpoint379_1h_2026-09-08.md`.
+
+## 03:46 CEST: survivor-selection377 first checkpoint verified
+
+At1h current-merit selection **0.2218223018419516** versus historical native
+forecast **0.25740911578980574**, delta−0.0355868139. Own-source/hash,
+base/seeds/first evaluated batch, trace/count/cutoff checks pass. Partial and
+descriptive only; full4h remains primary. Package/allocation/instrumentation
+caveats retained. Both science2858121/2857764 progress; four pending dependencies
+intact. No launch, stop, promotion or accounting change.
+See `research_artifact/evidence/reports/exp097_checkpoint377_1h_2026-09-08.md`.
+
+## 03:14 CEST: sixth native development win; both ablation lanes running
+
+382 full4h native **0.39095095796080304** versus control **1.0453494766750069**,
+delta−0.6543985187. Own-source validated; all six377–382 pairs now favor native.
+Twelve rows revalidated: mean delta−1.0830551246, median−0.4541033206; all
+leave-one-out means negative. Development evidence only, no promotion.
+Science2856938 completed0:0,29326s accounted;38 terminal files/source verified
+and exact successful root cleaned. EXP096 smoke2857763 passed, science2857764
+started02:52:04; own-source runtime/corpus/base/parent gates pass. First-batch
+comparison pending; package/allocation caveats retained. EXP097377 continues.
+Four queued dependencies intact; both GPUs active. Finish frozen ablations next.
+See `research_artifact/evidence/reports/exp095_terminal382_exp096_start379_2026-09-08.md`.
+
+## 02:40 CEST: fixedLR377 loses; survivor-selection successor running
+
+Own-source validated full4h fixedLR **0.21314126066021932** versus native
+**0.17578890302504138**, delta+0.0373523576. Base/seeds/first-batch match;
+package RECORD/allocation/instrumentation caveats retained. One reused pair,
+no promotion;379 remains queued. Science2857762 completed0:0,14815s accounted.
+All36 terminal files/source verified; successful root cleaned, nonces preserved.
+EXP097 smoke2858120 passed; science2858121 started02:27:50, startup runtime,
+corpus/base/zeroeval/parent gates passed. First-batch check awaits checkpoint.
+382native2856938 continues; six pending dependencies intact, two GPUs allocated.
+See `research_artifact/evidence/reports/exp096_terminal377_exp097_start_2026-09-08.md`.
+
+## 02:05 CEST: replacement377 archived; mixed-history root retained
+
+Replacement377 has44 terminal files hash-verified and all three rows revalidated
+against its exact source archive. Science2852860 and staged smoke2852811 terminal
+outcomes, result hashes and accounting agree. The original smoke observer/controller
+failed because its spec had not been staged; that failure is preserved alongside
+the later successful staged observer. Retain this mixed-history remote root under
+the failed-evidence rule. No cleanup or accounting increase.
+Archive `run_data/exp092/exp092-top377r-20260906-180945-66ff6479/archive-20260908-0205.json`.
+At02:03 fixedLR377 has12909 scored seconds;382 native has11477, both progressing.
+Eight pending dependencies intact; no new endpoint. Next decision remains full
+EXP095/096/097 results. Existing queued successors reserve both lanes.
+
+## 01:30 CEST: topology379/380 terminal evidence closed
+
+EXP093379/380 each have42 terminal files hash-verified and all six raw rows
+revalidated against their own frozen source. Smoke/science controllers, detached
+observers and exact terminal accounting passed; both successful temporary roots
+removed. Existing allocation hours unchanged; failed roots/nonces retained.
+Closure records: `run_data/exp093/exp092-night379-20260906-211353-62cc3d0d/cleanup-20260908-0126.json`
+and `run_data/exp093/exp092-night380-20260906-211437-62cc3d0d/cleanup-20260908-0126.json`.
+At01:24 both science jobs2857762/2856938 progress and eight successor dependencies
+remain intact. No new endpoint or launch. Replacement377 evidence closure remains.
+
+## 00:54 CEST: fixedLR377 two-hour checkpoint verified
+
+At2h fixedLR **0.21692057441225226** versus historical native
+**0.20578400225399968**, delta+0.0111365722. Own-source/remote-local hash,
+identity/first-batch and cutoff/count checks pass. Partial/descriptive only;
+full4h endpoints remain decisive. Both science jobs2857762/2856938 healthy,
+eight successor dependencies intact. No new launch, stop, promotion or accounting
+change. See `research_artifact/evidence/reports/exp096_checkpoint377_2h_2026-09-08.md`.
+
+## 00:21 CEST: recovery378 evidence closure
+
+EXP094 recovery378 raw row revalidated against its exact archive;34 terminal
+scientific/controller/observer/log files and source hash verified. Smoke2855592
+and science2855593 terminal/queue gates passed; exact successful recovery root
+removed. Original failed378 and all nonce tombstones remain. Allocation14816s
+was already accounted; no budget increase. Closure `run_data/exp094/exp092-rank4retry378-20260907-074222-d7cbdc7b/cleanup-20260908-0019.json`.
+At00:18,2857762/2856938 continue progressing; no new2h checkpoint or terminal
+row. All eight pending dependencies unchanged. Next scientific decision remains
+full EXP095/096/097 completion; no new launch, promotion, push or upload.
+
+## 23:47 CEST: fixedLR377 first-batch identity verified
+
+The1h checkpoint is hash-verified: fixedLR **0.2773398565090493** versus
+historical native **0.25740911578980574**, delta+0.0199307407. Partial/descriptive
+only; original4h schedules continue. Base/seeds/first evaluated batch match.
+Full-screen/trajectory equality is not established; package/allocation and
+instrumentation caveats retained. Jobs2857762/2856938 remain RUNNING; all eight
+pending successors retain correct dependencies. No new job or promotion.
+See `research_artifact/evidence/reports/exp096_checkpoint377_2026-09-07.md`.
+
+## 23:12 CEST: fifth native win; fixedLR successor running
+
+Topology381 job2856936 completed0:0 at22:20:20. Own-source validated native
+**0.18294052924427356** versus control **3.7468731916563924**, delta−3.5639326624.
+Native wins all five completed377–381 development pairs; no promotion.
+382control validated **1.0453494766750069**; native now running on2856938.
+FixedLR377 job2857762 started22:20:43 after successful smoke2857761; own-source
+runtime/corpus/base/zeroeval gates pass. First evaluated batch match pending;
+NumPy and other normalized RECORD drift retained despite matching versions.
+Two GPUs active; remaining EXP096/097 dependency chains intact, no new jobs.
+381's38 terminal files/source hash-verified and exact successful root cleaned;
+29347science allocation seconds accounted. Failed roots/nonces untouched.
+Official Round2 deadline reverified September13 13:59CEST. See
+`research_artifact/evidence/reports/exp095_terminal381_exp096_start_2026-09-07.md`.
 
 ## 21:06 CEST: both GPU lanes queued through September8 09:00
 

@@ -39,11 +39,19 @@ flowchart TD
   EXP_090["EXP-090: Adaptive branch-slot allocation versus fixed allocation\ncompleted-adaptive-loses-both-no-promotion"]
   EXP_091["EXP-091: Local branching versus independent wider exploration\ncompleted-wide-starts-loss-no-promotion"]
   EXP_092["EXP-092: Full public recipe reproduction against submission48\ntop377-complete-validated-top378-partial-failed"]
-  EXP_093["EXP-093: Overnight fresh-topology complete public reference replication\ncompleted-validated-rank4-wins-both-topologies"]
-  EXP_094["EXP-094: Recover missing topology378 rank4 arm\ncompleted-validated-rank4-wins"]
-  EXP_095["EXP-095: Fresh development rank4 versus submission48 breadth check\n381-rank4-validated-both-controls-running"]
-  EXP_096["EXP-096: Fixed versus decaying learning rate in rank4 on reused topologies\ntwo-single-arms-queued"]
-  EXP_097["EXP-097: Survivor forecast versus current archive merit in rank4\nthree-single-arms-queued"]
+  EXP_093["EXP-093: Overnight fresh-topology complete public reference replication\ncompleted-validated-rank4-wins-both-topologies-cleaned"]
+  EXP_094["EXP-094: Recover missing topology378 rank4 arm\ncompleted-validated-rank4-wins-cleaned"]
+  EXP_095["EXP-095: Fresh development rank4 versus submission48 breadth check\ncompleted-validated-native-wins-both-topologies-cleaned"]
+  EXP_096["EXP-096: Fixed versus decaying learning rate in rank4 on reused topologies\ncompleted-native-decay-wins-both-fixed-lr-rejected-cleaned"]
+  EXP_097["EXP-097: Survivor forecast versus current archive merit in rank4\ncompleted-validated-cleaned-mixed-selection-effect"]
+  EXP_098["EXP-098: Contemporary selection versus native paired repeats\ncompleted-validated-cleaned-native-retained"]
+  EXP_099["EXP-099: Physical feature surrogate with whole-topology holdout\ncompleted-negative-pilot-cleaned"]
+  EXP_100["EXP-100: Controlled bounded-scaling and physical-feature transfer follow-up\ncompleted-scaling-pass-physics-fail-cleaned"]
+  EXP_101["EXP-101: Unweighted logit diversity versus native contemporary four-hour pairs\ncompleted-validated-cleaned-gate-failed"]
+  EXP_102["EXP-102: Fresh native four-hour development baselines and continuation curves\ncompleted-validated-cleaned"]
+  EXP_103["EXP-103: Initial donor joint structure under matched short native prefixes\nprepared-unrun-superseded-for-this-night"]
+  EXP_104["EXP-104: Fresh geometry challenger full-horizon replication\n383-completed-validated-cleaned-384-unsubmitted"]
+  EXP_105["EXP-105: Shared-runtime geometry replication383 and breadth384\ncompleted-validated-advancement-gate-failed-cleanup-pending"]
   POL_ADAM02["POL-ADAM02: Clipped Adam 0.2 control\nretained-control"]
   SUB_42["SUB-42: Prefix20 current reset60\nsuperseded"]
   SUB_48["SUB-48: Archive20 archive60\nevaluated-organizer-email-0.885837-rank-31-of-43"]
@@ -97,5 +105,9 @@ flowchart TD
   EXP_092 -->|replicated_on_fresh_development_topologies| EXP_093
   EXP_093 -->|motivated_fresh_reference_breadth_check| EXP_095
   EXP_093 -->|motivated_learning_rate_ablation| EXP_096
+  EXP_098 -->|motivated_contemporary_native_control| EXP_101
+  EXP_099 -->|motivated_scaling_diagnostic| EXP_100
+  EXP_101 -->|replicated_on_fresh_development_topologies| EXP_104
+  EXP_102 -->|provides_native_baselines| EXP_104
   POL_ADAM02 -->|control_for| EXP_041
   SUB_42 -->|superseded_by| SUB_48

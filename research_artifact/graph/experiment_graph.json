@@ -251,6 +251,26 @@
       "target": "EXP-096"
     },
     {
+      "relation": "motivated_contemporary_native_control",
+      "source": "EXP-098",
+      "target": "EXP-101"
+    },
+    {
+      "relation": "motivated_scaling_diagnostic",
+      "source": "EXP-099",
+      "target": "EXP-100"
+    },
+    {
+      "relation": "replicated_on_fresh_development_topologies",
+      "source": "EXP-101",
+      "target": "EXP-104"
+    },
+    {
+      "relation": "provides_native_baselines",
+      "source": "EXP-102",
+      "target": "EXP-104"
+    },
+    {
       "relation": "control_for",
       "source": "POL-ADAM02",
       "target": "EXP-041"
@@ -695,7 +715,8 @@
         "research_artifact/evidence/reports/exp092_top378_terminal_2026-09-06.md",
         "research_artifact/evidence/reports/exp092_rank4_377_2026-09-06.md",
         "research_artifact/evidence/reports/exp092_pair377_2026-09-07.md",
-        "research_artifact/evidence/reports/exp092_top377_terminal_2026-09-07.md"
+        "research_artifact/evidence/reports/exp092_top377_terminal_2026-09-07.md",
+        "run_data/exp092/exp092-top377r-20260906-180945-66ff6479/archive-20260908-0205.json"
       ],
       "id": "EXP-092",
       "replacement_source_fingerprint": "66ff64798cde7684125b0c526aa29c8e3c0399ec608cf02f7ba642ca0faf0f90",
@@ -717,14 +738,16 @@
         "research_artifact/evidence/reports/exp093_top379_terminal_2026-09-07.md",
         "research_artifact/evidence/reports/exp093_control380_2026-09-07.md",
         "research_artifact/evidence/reports/exp094_recovery_and_exp093_pair380_2026-09-07.md",
-        "research_artifact/evidence/reports/exp093_terminal380_exp095_progress_2026-09-07.md"
+        "research_artifact/evidence/reports/exp093_terminal380_exp095_progress_2026-09-07.md",
+        "run_data/exp093/exp092-night379-20260906-211353-62cc3d0d/cleanup-20260908-0126.json",
+        "run_data/exp093/exp092-night380-20260906-211437-62cc3d0d/cleanup-20260908-0126.json"
       ],
       "id": "EXP-093",
       "science_job_ids": [
         "2853554",
         "2853556"
       ],
-      "status": "completed-validated-rank4-wins-both-topologies",
+      "status": "completed-validated-rank4-wins-both-topologies-cleaned",
       "title": "Overnight fresh-topology complete public reference replication",
       "type": "experiment"
     },
@@ -733,13 +756,14 @@
       "evidence": [
         "lab/public_reference/preregistration.md",
         "research_artifact/evidence/reports/exp093_top379_terminal_2026-09-07.md",
-        "research_artifact/evidence/reports/exp094_recovery_and_exp093_pair380_2026-09-07.md"
+        "research_artifact/evidence/reports/exp094_recovery_and_exp093_pair380_2026-09-07.md",
+        "run_data/exp094/exp092-rank4retry378-20260907-074222-d7cbdc7b/cleanup-20260908-0019.json"
       ],
       "id": "EXP-094",
       "science_job_ids": [
         "2855593"
       ],
-      "status": "completed-validated-rank4-wins",
+      "status": "completed-validated-rank4-wins-cleaned",
       "title": "Recover missing topology378 rank4 arm",
       "type": "experiment"
     },
@@ -748,28 +772,38 @@
       "evidence": [
         "lab/public_reference/preregistration.md",
         "research_artifact/evidence/reports/exp094_recovery_and_exp093_pair380_2026-09-07.md",
-        "research_artifact/evidence/reports/exp093_terminal380_exp095_progress_2026-09-07.md"
+        "research_artifact/evidence/reports/exp093_terminal380_exp095_progress_2026-09-07.md",
+        "research_artifact/evidence/reports/exp095_terminal381_exp096_start_2026-09-07.md",
+        "research_artifact/evidence/reports/exp095_terminal382_exp096_start379_2026-09-08.md"
       ],
       "id": "EXP-095",
       "science_job_ids": [
         "2856936",
         "2856938"
       ],
-      "status": "381-rank4-validated-both-controls-running",
+      "status": "completed-validated-native-wins-both-topologies-cleaned",
       "title": "Fresh development rank4 versus submission48 breadth check",
       "type": "experiment"
     },
     {
       "campaign_source_fingerprint": "c578d7546253ba2a1f066d701c2152e3ac969ae73d59d16687bc1784de52c777",
       "evidence": [
-        "lab/public_reference/preregistration.md"
+        "lab/public_reference/preregistration.md",
+        "research_artifact/evidence/reports/exp095_terminal381_exp096_start_2026-09-07.md",
+        "research_artifact/evidence/reports/exp096_checkpoint377_2026-09-07.md",
+        "research_artifact/evidence/reports/exp096_checkpoint377_2h_2026-09-08.md",
+        "research_artifact/evidence/reports/exp096_terminal377_exp097_start_2026-09-08.md",
+        "research_artifact/evidence/reports/exp095_terminal382_exp096_start379_2026-09-08.md",
+        "research_artifact/evidence/reports/exp096_checkpoint379_1h_2026-09-08.md",
+        "research_artifact/evidence/reports/exp096_checkpoint379_2h_2026-09-08.md",
+        "research_artifact/evidence/reports/exp096_terminal379_paired_decision_2026-09-08.md"
       ],
       "id": "EXP-096",
       "science_job_ids": [
         "2857762",
         "2857764"
       ],
-      "status": "two-single-arms-queued",
+      "status": "completed-native-decay-wins-both-fixed-lr-rejected-cleaned",
       "title": "Fixed versus decaying learning rate in rank4 on reused topologies",
       "type": "experiment"
     },
@@ -777,7 +811,16 @@
       "campaign_source_fingerprint": "f226d1654af0482adaa064d0198a90c995c4eb9b2365eb3d12e785ca40bd8eae",
       "evidence": [
         "lab/public_reference/preregistration.md",
-        "docs/research/2026-09-07-research-synthesis.md"
+        "docs/research/2026-09-07-research-synthesis.md",
+        "research_artifact/evidence/reports/exp096_terminal377_exp097_start_2026-09-08.md",
+        "research_artifact/evidence/reports/exp097_checkpoint377_1h_2026-09-08.md",
+        "research_artifact/evidence/reports/exp097_checkpoint377_2h_2026-09-08.md",
+        "research_artifact/evidence/reports/exp097_terminal377_start380_2026-09-08.md",
+        "research_artifact/evidence/reports/exp096_terminal379_paired_decision_2026-09-08.md",
+        "research_artifact/evidence/reports/exp097_checkpoint380_1h_2026-09-08.md",
+        "research_artifact/evidence/reports/exp097_checkpoints379_380_2h_2026-09-08.md",
+        "research_artifact/evidence/reports/exp097_terminal380_2026-09-08.md",
+        "research_artifact/evidence/reports/exp097_terminal379_matrix_2026-09-08.md"
       ],
       "id": "EXP-097",
       "science_job_ids": [
@@ -785,8 +828,136 @@
         "2858123",
         "2858125"
       ],
-      "status": "three-single-arms-queued",
+      "status": "completed-validated-cleaned-mixed-selection-effect",
       "title": "Survivor forecast versus current archive merit in rank4",
+      "type": "experiment"
+    },
+    {
+      "campaign_source_fingerprint": "70c490bf24557b037745814364613ea081e03f0bcac17c3fb349439f55044394",
+      "decision": "Current selection wins1/2; both-pairs-win nomination gate fails. Retain native; close modification for deadline.",
+      "evidence": [
+        "lab/public_reference/preregistration.md",
+        "docs/research/2026-09-08-retrospective-and-day-plan.md",
+        "research_artifact/evidence/reports/exp098_daytime_launch_2026-09-08.md",
+        "research_artifact/evidence/reports/exp098_first_arms_terminal_2026-09-08.md",
+        "research_artifact/evidence/reports/exp098_terminal_paired_decision_2026-09-08.md"
+      ],
+      "id": "EXP-098",
+      "science_job_ids": [
+        "2858916",
+        "2858919"
+      ],
+      "status": "completed-validated-cleaned-native-retained",
+      "title": "Contemporary selection versus native paired repeats",
+      "type": "experiment"
+    },
+    {
+      "campaign_source_fingerprint": "c4bee6430a217be89ee88e221d4a30b803beebfa02eb09cbeafb7a8bf68580ef",
+      "evidence": [
+        "lab/surrogate_pilot/preregistration.md",
+        "run_data/exp099/latest.json",
+        "run_data/exp099/exp099-physical-20260908-120919-c4bee643/validation-20260908-1227.json"
+      ],
+      "id": "EXP-099",
+      "science_job_ids": [
+        "2858965"
+      ],
+      "status": "completed-negative-pilot-cleaned",
+      "title": "Physical feature surrogate with whole-topology holdout",
+      "type": "experiment"
+    },
+    {
+      "campaign_source_fingerprint": "a5545f4ffeedb6b42ea3df797fa7aaa062012e37629f0a04caccd50f7a978371",
+      "evidence": [
+        "lab/surrogate_followup/preregistration.md",
+        "run_data/exp100/latest.json",
+        "run_data/exp100/exp099-scaling-diagnosis.json",
+        "research_artifact/evidence/reports/exp100_scaling_physics_terminal_2026-09-08.md"
+      ],
+      "id": "EXP-100",
+      "physics_gate": false,
+      "scaling_gate": true,
+      "science_job_ids": [
+        "2859147"
+      ],
+      "status": "completed-scaling-pass-physics-fail-cleaned",
+      "title": "Controlled bounded-scaling and physical-feature transfer follow-up",
+      "type": "experiment"
+    },
+    {
+      "campaign_source_fingerprint": "8f417da811632ca2d67d5243d256e05bc5f1e150bf2031c90a51617ae88d5a04",
+      "evidence": [
+        "lab/public_reference/preregistration.md",
+        "docs/research/2026-09-08-evening-review-and-night-plan.md",
+        "research_artifact/evidence/reports/exp101_first_arms_terminal_2026-09-09.md",
+        "research_artifact/evidence/reports/exp101_paired_terminal_2026-09-09.md"
+      ],
+      "id": "EXP-101",
+      "progress": "Both4h pairs favor geometry; mean delta-0.009208491641566868 misses required<=-0.02. Complete pools equal; selected starts differ. No advancement or nomination.",
+      "science_job_ids": [
+        "2860586",
+        "2860590"
+      ],
+      "status": "completed-validated-cleaned-gate-failed",
+      "title": "Unweighted logit diversity versus native contemporary four-hour pairs",
+      "type": "experiment"
+    },
+    {
+      "campaign_source_fingerprint": "95cf98b51def390d7ce7701e8acd6243ed5757da384d96951766db0ed76acb28",
+      "evidence": [
+        "run_data/exp102/preflight-development-groups.json",
+        "run_data/exp102/start-validation-20260909-0451.json",
+        "research_artifact/evidence/reports/exp102_morning_review_2026-09-09.md"
+      ],
+      "id": "EXP-102",
+      "progress": "383/384 full4h native endpoints0.42673632907112635/0.41049017286342965. Both exact successful roots cleaned; no active successor.",
+      "science_job_ids": [
+        "2860595",
+        "2860597"
+      ],
+      "status": "completed-validated-cleaned",
+      "title": "Fresh native four-hour development baselines and continuation curves",
+      "type": "experiment"
+    },
+    {
+      "decision": "User expanded temporary lane to full4h; prioritize fullhorizon fresh challenger comparison EXP104.",
+      "evidence": [
+        "lab/donor_structure/preregistration.md"
+      ],
+      "id": "EXP-103",
+      "status": "prepared-unrun-superseded-for-this-night",
+      "title": "Initial donor joint structure under matched short native prefixes",
+      "type": "experiment"
+    },
+    {
+      "campaign_source_fingerprint": "95cf98b51def390d7ce7701e8acd6243ed5757da384d96951766db0ed76acb28",
+      "evidence": [
+        "docs/research/2026-09-08-evening-review-and-night-plan.md",
+        "research_artifact/evidence/reports/exp104_fresh383_terminal_2026-09-09.md",
+        "research_artifact/evidence/reports/exp102_morning_review_2026-09-09.md"
+      ],
+      "id": "EXP-104",
+      "progress": "Fresh383 geometry6.9091% below native, full candidate pool equal. NumPy normalized RECORD differs; exact package equivalence unresolved. EXP101 gate failed; no nomination and384 remains unsubmitted.",
+      "science_job_ids": [
+        "2860593"
+      ],
+      "status": "383-completed-validated-cleaned-384-unsubmitted",
+      "title": "Fresh geometry challenger full-horizon replication",
+      "type": "experiment"
+    },
+    {
+      "evidence": [
+        "lab/public_reference/fresh_pairs_preregistration.md",
+        "docs/research/2026-09-09-daytime-plan.md",
+        "run_data/exp105/latest-383.json",
+        "run_data/exp105/latest-384.json",
+        "run_data/exp105/submission-validation.json",
+        "research_artifact/evidence/reports/exp105_first_arms_2026-09-09.md",
+        "research_artifact/evidence/reports/exp105_paired_results_2026-09-09.md"
+      ],
+      "id": "EXP-105",
+      "status": "completed-validated-advancement-gate-failed-cleanup-pending",
+      "title": "Shared-runtime geometry replication383 and breadth384",
       "type": "experiment"
     },
     {

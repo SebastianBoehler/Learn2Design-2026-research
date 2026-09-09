@@ -2,9 +2,9 @@
   "round": "Public round 2 \u2014 September",
   "deadline": "2026-09-13T13:59:00+02:00",
   "deadline_source": "https://submit.learn2design2026.com/competitions/4/#/phases-tab",
-  "deadline_verified_at": "2026-09-04T21:32:00+02:00",
+  "deadline_verified_at": "2026-09-08T20:56:13.713328+02:00",
   "candidate_freeze": "2026-09-09T18:00:00+02:00",
-  "review_ready": "2026-09-12T12:00:00+02:00",
+  "review_ready": "2026-09-11T08:00:00+02:00",
   "max_concurrent_gpus_including_exp082": 2,
   "overhead_and_contingency_gpu_hours": 12,
   "plan": "docs/research/round2.md",
@@ -14,40 +14,137 @@
       "id": "public_reproduction",
       "science_gpu_hours": 24,
       "status": "377-through380-completed-validated-rank4-wins",
-      "next": "All four development comparisons complete; rank4 beats control and rank14. No promotion or causal attribution. Preserve terminal roots and allocation caveats. EXP096 isolates learning-rate decay."
+      "next": "All four377\u2013380 development comparisons complete; rank4 beats control/rank14. Successful recovery378,379,380 and breadth381 roots cleaned. Replacement377 terminal archive verified; retain its remote root because the original smoke controller/observer failed before the later staged success. Preserve original failed roots and allocation caveats. Finish frozen LR/selection ablations; no promotion."
     },
     {
       "id": "adaptive_followup",
       "science_gpu_hours": 16,
-      "status": "381-control-and382-control-running",
-      "next": "381 rank4 validated0.18294052924427356; matched control due~22:25.382 science2856938 started18:42:46 with own-source runtime gates passed; control~22:45/full~02:55Sept8. EXP096 successor dependencies intact; no duplicate launches."
+      "status": "EXP095-completed-native-wins-both-topologies-cleaned",
+      "next": "All six377\u2013382 development pairs validated; native wins6/6, mean delta-1.0830551246, all leave-one-out means negative. Both EXP095 roots cleaned. No promotion; finish frozen LR/selection ablations, then justified repeat/candidate comparison. Preserve confirmation and transfer/repeat reserves."
     },
     {
       "id": "transfer_or_repeat",
-      "science_gpu_hours": 8,
-      "status": "conditional",
-      "next": "One H100 pair if runtime/access ready; otherwise exact repeat of key development comparison. No automatic launch."
+      "science_gpu_hours": 16,
+      "status": "EXP098-completed-validated-cleaned-native-retained",
+      "next": "Native retained; selection intervention closed. Evening review completed early. EXP101 now tests one initial geometry change against native."
     },
     {
       "id": "confirmation",
       "science_gpu_hours": 40,
       "status": "reserved",
-      "next": "Five untouched candidate/reference pairs,4h per arm after Sep9 18:00 freeze; no tuning on these results."
+      "next": "Protect40scienceGPUh. Freeze eligible contribution and untouched panel before evaluation. Five same-allocation4h+4h pairs on two lanes take24scored wallhours plus setup/queue. Thursday night is available; target terminal science byFriday07:00 and reviewed evidence/package by08:00. Any candidate change after confirmation requires renewed validation; do not tune on the confirmation panel."
     },
     {
       "id": "learning_rate_ablation",
       "science_gpu_hours": 8,
-      "status": "EXP096-two-dependent-single-arms-queued",
-      "next": "Run rank4_fixed_lr on377/379 with historical native rank4 comparators. Validate same base/first-evaluation/scientific runtime; retain separate allocations. Full4h endpoint primary,1h/2h snapshots descriptive. Jobs2857762/2857764 after EXP095. No promotion."
+      "status": "EXP096-completed-native-decay-wins-both-cleaned",
+      "next": "Fixed LR loses both reused4h pairs377/379; mean delta+0.024861824618894565, worst harm+0.03735235763517794. Preregistered support for retaining native decay in this recipe; close fixed-LR intervention. Both roots cleaned, provenance caveats retained. No promotion or additional LR variant."
     },
     {
       "id": "survivor_selection_ablation",
       "science_gpu_hours": 12,
-      "status": "EXP097-three-dependent-arms-queued",
-      "next": "Native current-merit versus forecast selection on reused377/379/380; jobs2858121/2858123/2858125 cover both lanes through09:00Sept8 and finish~11:00\u201311:20. Full4h endpoints; no promotion."
+      "status": "EXP097-completed-validated-cleaned-mixed",
+      "next": "EXP098 contemporary repeats fail both-pairs-win gate. Retain native; close current-selection modification for deadline. Original EXP097 evidence stays unchanged."
+    },
+    {
+      "id": "physical_surrogate_pilot",
+      "science_gpu_hours": 0.9166666666666666,
+      "status": "EXP099-completed-negative-cleaned",
+      "next": "Historical pilot source/results preserved; scaling pathology motivated EXP100. No further action on EXP099."
+    },
+    {
+      "id": "surrogate_scaling_followup",
+      "science_gpu_hours": 0.4166666666666667,
+      "status": "EXP100-completed-scaling-pass-physics-fail-cleaned",
+      "next": "Retain stable bounded scaling lesson. Physics encodings fail frozen quality/baseline improvement gates despite7/8directional wins. Stop this implementation in this pilot window; no automatic third-lane successor. Both pilots total502GPU-seconds."
+    },
+    {
+      "id": "logit_diversity",
+      "science_gpu_hours": 16,
+      "status": "EXP101-completed-validated-cleaned-gate-failed",
+      "next": "Both full4h pairs improve but mean delta-0.009208491641566868 misses frozen<=-0.02. Close advancement; no nearby retuning or nomination. Finish already-running fresh383 comparison for morning review."
+    },
+    {
+      "id": "fresh_native_continuation",
+      "science_gpu_hours": 8,
+      "status": "EXP102-completed-validated-cleaned",
+      "next": "Native3830.42673632907112635 and3840.41049017286342965 completed08:42:39/08:43:50 September9. All exact jobs closed and cleaned; no queued successor."
+    },
+    {
+      "id": "fresh_geometry_replication",
+      "science_gpu_hours": 4,
+      "status": "EXP104383-completed-validated-cleaned",
+      "next": "Fresh383 geometry0.39725263423838003 versus native0.42673632907112635 is6.9091% lower. Exact candidate pool matches, but NumPy normalized installation RECORD differs. Retain comparability caveat; EXP101 advancement gate failed,384 remains unsubmitted/deferred."
+    },
+    {
+      "id": "fresh_geometry_pairs",
+      "science_gpu_hours": 16,
+      "status": "EXP105-running-2861448-2861450",
+      "next": "383 geometry then native;384 native then geometry. Bothdelta<0 and mean<=-0.02 for candidate review; EXP101 failure preserved. No automatic confirmation."
     }
   ],
   "budget_basis": "round2-deadline",
   "budget_updated_by_user": "2026-09-06",
-  "gpu_scheduling_policy": "User authorized sustained use of up to two concurrent Galvani GPUs until Round2 deadline, replenishing free lanes with evidence-driven preregistered runs. Supersedes prior second-lane duration restrictions. Freeze each source, seed matrix, resource cap and stop rule before launch. Preserve confirmation and final packaging windows; no submission mutation. September6 night clarification: schedule both serial GPU chains through at least September7 09:00CEST, possibly longer. Dependency-blocked queued successors do not count as concurrently allocated GPUs. Heartbeat30minutes."
+  "gpu_scheduling_policy": "September9 user authorized two sequential4h arms on each of two concurrent lanes, accepting completion after17:00. EXP105 unchanged geometry versus native on383/384; exact deployments under run_data/exp105. No third lane, no automatic replacement. Protect40h confirmation and12h contingency; no submission mutation. September9 travel update permits bounded Thursday-night work on the same two-lane ceiling; finish targetFriday07:00 with final review08:00\u201309:00. Concrete overnight arms depend on evidence and must be preregistered; none is newly queued by this timeline update.",
+  "current_review": "docs/research/2026-09-09-daytime-plan.md",
+  "temporary_third_lane": {
+    "experiment": "EXP-104",
+    "authorized_on": "2026-09-08",
+    "scored_seconds": 14400,
+    "science_allocation_cap_minutes": 270,
+    "smoke_cap_minutes": 5,
+    "successors_authorized": false,
+    "purpose": "Full fresh383 geometrychallenger instead of unrun EXP103 shortdiagnostic; one extra GPU then return to2",
+    "status": "completed-validated-cleaned-2860593-no-successor",
+    "science_job_id": "2860593",
+    "completed_at": "2026-09-09T00:37:40+02:00",
+    "result_loss": 0.39725263423838003
+  },
+  "early_evening_review_marker": "run_data/round2/evening-review-20260908.json",
+  "fourth_lane": {
+    "status": "not-authorized-under-current-load-not-submitted",
+    "proposed_experiment": "EXP-104-T384",
+    "user_decision": "Keep three under this load",
+    "next": "No fourth lane tonight. Unsubmitted morning384 deferred under latest originality constraint; keep09:00 evidence review."
+  },
+  "deadline_evidence": "run_data/round2/portal-20260908-evening.json",
+  "delivery_reason": "September9 user extension: Thursday evening is an interim checkpoint; Thursday night may be used for bounded experiments or confirmation. Prepare final evidence/package by FridaySeptember11 08:00 for user review/submission around08:00\u201309:00 in Vienna.",
+  "delivery_plan": "docs/research/2026-09-08-travel-deadline-plan.md",
+  "originality_policy": "docs/research/2026-09-08-originality-boundary.md",
+  "candidate_eligibility": "Identifiable own contribution combining attributed public principles with our experiments and data, validated against the strong benchmark. No requirement to reinvent all components; line count does not establish originality. Unchanged public reproduction is not our contribution; the current geometry ablation alone has not yet established a submission contribution.",
+  "candidate_readiness": "No eligible candidate frozen. EXP105 review targetWednesday18:00 remains. Thursday20:00 interim checkpoint; Friday08:00 final review target. Additional time is validation/targeted research headroom, not evidence of a candidate or improved rank.",
+  "confirmation_panel": {
+    "reservation": "run_data/round2/confirmation-panel-reservation-20260908.json",
+    "sha256": "2d43e73fc1b383d3938d4e797548b4162b6f3d0a7af59d07e27afb491b4cb256",
+    "status": "metadata-reserved-not-finally-sealed",
+    "topology_seeds": [
+      1000001,
+      1000002,
+      1000003,
+      1000004,
+      1000005
+    ],
+    "development_use_forbidden": true,
+    "objective_evaluations": 0,
+    "remaining_gates": "Reconcile subsequent use and any unregistered active clones; reproduce exact bases on target runtime; freeze eligible candidate, comparator and protocol before any evaluation.",
+    "registered_local_worktree_audit": {
+      "path": "run_data/round2/confirmation-panel-worktree-audit-20260908.json",
+      "sha256": "81d33d5ec26514d223a2bc7875334e7d40db6a1f30d474d226149e4505393cc2",
+      "other_worktrees_checked": 4,
+      "passed": true
+    }
+  },
+  "morning_review": "research_artifact/evidence/reports/exp102_morning_review_2026-09-09.md",
+  "morning_review_marker": "run_data/round2/morning-followup-decision-20260909.json",
+  "daytime_deployments": [
+    "run_data/exp105/latest-383.json",
+    "run_data/exp105/latest-384.json"
+  ],
+  "interim_review": "2026-09-10T20:00:00+02:00",
+  "user_submission_window": {
+    "start": "2026-09-11T08:00:00+02:00",
+    "end": "2026-09-11T09:00:00+02:00",
+    "context": "User expects availability during Vienna layover after06:00 departure from Stuttgart."
+  },
+  "final_science_finish_target": "2026-09-11T07:00:00+02:00"
 }
