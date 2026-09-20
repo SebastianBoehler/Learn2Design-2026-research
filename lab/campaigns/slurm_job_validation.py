@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import re
 from pathlib import Path
 from typing import Protocol
 
@@ -27,6 +28,16 @@ _ACTIVE_STATES = frozenset(
 class IdentityScheduler(Protocol):
     def live_cluster(self) -> str: ...
     def live_user(self) -> str: ...
+
+
+def duration_seconds(value: str) -> int:
+    match = re.fullmatch(r"(?:(\d+)-)?(\d+):(\d{2}):(\d{2})", value)
+    if match is None:
+        raise ValueError("unsupported finite Slurm duration")
+    days, hours, minutes, seconds = (int(part or 0) for part in match.groups())
+    if minutes >= 60 or seconds >= 60:
+        raise ValueError("invalid Slurm duration")
+    return days * 86400 + hours * 3600 + minutes * 60 + seconds
 
 
 def validate_inputs(
@@ -69,7 +80,10 @@ def require_job(spec: SlurmJobSpec, job: SlurmJob, job_id: str, *, held: bool) -
         "work_dir": str(spec.campaign_dir),
     }
     for field, value in expected.items():
-        if getattr(job, field) != value:
+        observed = getattr(job, field)
+        if field == "time_limit":
+            observed, value = duration_seconds(observed), duration_seconds(value)
+        if observed != value:
             raise RuntimeError(f"Slurm {field} mismatch")
     if held and not job.held:
         raise RuntimeError("Slurm job is not held")

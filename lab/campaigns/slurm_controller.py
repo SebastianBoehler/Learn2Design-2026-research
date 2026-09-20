@@ -280,7 +280,7 @@ class SlurmController:
             job_id = row.get("job_id")
             if not isinstance(job_id, str) or not job_id.isdigit() or row != spec.identity(job_id):
                 raise RuntimeError("durable Slurm identity mismatch")
-            if failure.exists():
+            if failure.exists() and not is_recoverable_inspection_failure(spec, failure, job_id):
                 raise RuntimeError("Slurm task failure prevents recovery")
             return self._resume_known_job(spec, job_id, identity_exists=True)
         if submission.is_file():

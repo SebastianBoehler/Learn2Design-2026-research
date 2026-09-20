@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import cast
 
 from .durable_artifacts import write_json_durable_no_clobber
-from .slurm_spec import SlurmJobSpec, SlurmTerminal
+from .slurm_spec import SlurmJob, SlurmJobSpec, SlurmTerminal
 
 
 def attempt_row(spec: SlurmJobSpec) -> dict[str, object]:
@@ -64,6 +64,18 @@ def is_recoverable_inspection_failure(spec: SlurmJobSpec, path: Path, job_id: st
     identity = {**spec.identity(job_id), "schema": "learn2design.slurm-failure.v1"}
     if any(row.get(field) != value for field, value in identity.items()):
         return False
+    if row.get("phase") == "identity-quarantine":
+        from .slurm_job_validation import require_job
+        if (row.get("error") != "Slurm time_limit mismatch"
+                or row.get("error_type") != "RuntimeError"
+                or row.get("cleanup_status") != "not-attempted-identity-mismatch"
+                or set(row) != set(identity) | {"phase", "error_type", "error", "cleanup_status", "observed"}):
+            return False
+        try:
+            require_job(spec, SlurmJob(**row["observed"]), job_id, held=True)
+        except (TypeError, ValueError, RuntimeError):
+            return False
+        return True
     return (
         row.get("phase") == "scheduler-inspect"
         and row.get("cleanup_status") == "not-attempted-unverified"
