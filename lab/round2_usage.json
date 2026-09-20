@@ -1,544 +1,922 @@
 {
+  "active_allocations": [
+    {
+      "allocation_limit_gpu_hours": 23.583333333333332,
+      "experiment": "EXP-118-a",
+      "provider": "MLCloud-Galvani",
+      "remote_root": "/mnt/lustre/work/gehler/gfh527/learn2design/exp118-flight-window-20260911-111246-9029647e",
+      "science_job_id": "2869122",
+      "smoke_job_id": "2869121",
+      "source": "9029647ebcea6483139373231b6e9a3f444180c0b612e7ada7021fd6bad1fc60"
+    },
+    {
+      "allocation_limit_gpu_hours": 23.583333333333332,
+      "experiment": "EXP-118-b",
+      "provider": "MLCloud-Galvani",
+      "remote_root": "/mnt/lustre/work/gehler/gfh527/learn2design/exp118-flight-window-20260911-111246-9029647e",
+      "science_job_id": "2869124",
+      "smoke_job_id": "2869123",
+      "source": "9029647ebcea6483139373231b6e9a3f444180c0b612e7ada7021fd6bad1fc60"
+    },
+    {
+      "allocation_limit_gpu_hours": 23.583333333333332,
+      "concurrency_basis": "afterok same-lane EXP118 science; maximum2GPUs across both campaigns",
+      "dependency_predecessor_job_id": "2869122",
+      "experiment": "EXP-120-a",
+      "provider": "MLCloud-Galvani",
+      "remote_root": "/mnt/lustre/work/gehler/gfh527/learn2design/exp120-refinement-panel-20260912-053054-708ffbdc",
+      "science_job_id": "2871248",
+      "smoke_job_id": "2871247",
+      "source": "708ffbdc9ba7037028c37a610f059fcc81fb75ab72ec7957d9847457398cdbef"
+    },
+    {
+      "allocation_limit_gpu_hours": 23.583333333333332,
+      "concurrency_basis": "afterok same-lane EXP118 science; maximum2GPUs across both campaigns",
+      "dependency_predecessor_job_id": "2869124",
+      "experiment": "EXP-120-b",
+      "provider": "MLCloud-Galvani",
+      "remote_root": "/mnt/lustre/work/gehler/gfh527/learn2design/exp120-refinement-panel-20260912-053054-708ffbdc",
+      "science_job_id": "2871250",
+      "smoke_job_id": "2871249",
+      "source": "708ffbdc9ba7037028c37a610f059fcc81fb75ab72ec7957d9847457398cdbef"
+    },
+    {
+      "allocation_limit_gpu_hours": 95.91666666666667,
+      "experiment": "EXP-121",
+      "provider": "MLCloud-Galvani",
+      "remote_root": "/mnt/lustre/work/gehler/gfh527/learn2design/exp121-probe-allocation-20260913-141651-01323589",
+      "science_gpus": 2,
+      "science_job_id": "2875932",
+      "smoke_job_id": "2875931",
+      "source": "013235894d277238da2296219f21f1d49095576d2cc7eb91aac90ea634b07319"
+    },
+    {
+      "allocation_limit_gpu_hours": 95.91666666666667,
+      "experiment": "EXP-122",
+      "provider": "MLCloud-Galvani",
+      "remote_root": "/mnt/lustre/work/gehler/gfh527/learn2design/exp122-refinement-clock-20260915-124940-0cd1d505",
+      "science_gpus": 2,
+      "science_job_id": "2883667",
+      "smoke_job_id": "2883666",
+      "source": "0cd1d505c65f934d53f4c6a035cd80680ce2997ad35097ecd7600c7f84971a95"
+    },
+    {
+      "allocation_limit_gpu_hours": 95.91666666666667,
+      "experiment": "EXP-123",
+      "provider": "MLCloud-Galvani",
+      "remote_root": "/mnt/lustre/work/gehler/gfh527/learn2design/exp123-gentle-refinement-20260916-235735-fecfe302",
+      "science_gpus": 2,
+      "science_job_id": "2889068",
+      "smoke_job_id": "2889067",
+      "source": "fecfe302273723d9c6c136c4139b31bfb9892647dd0c3fe0b95f68e9006f0e2e"
+    },
+    {
+      "allocation_limit_gpu_hours": 95.91666666666667,
+      "experiment": "EXP-124",
+      "provider": "MLCloud-Galvani",
+      "remote_root": "/mnt/lustre/work/gehler/gfh527/learn2design/exp124-correlated-proposals-20260919-111401-68c765f0",
+      "science_gpus": 2,
+      "science_job_id": "2898294",
+      "smoke_job_id": "2898293",
+      "source": "68c765f015eaa28df5f8fba58f48e378318418362e4a02f98e895fe4f06d4776"
+    }
+  ],
+  "budget_basis": "round2-deadline",
   "entries": [
     {
+      "accounting_basis": "conservative creation-to-post-deletion-confirmation upper bound, rounded up to 0.01h",
+      "allocated_gpu_hours_accounted": 2.64,
+      "evidence": "run_data/exp083/closure.json",
       "experiment": "EXP-083",
       "provider": "RunPod",
       "resource_id": "mvig8wiq9mdgzq",
-      "allocated_gpu_hours_accounted": 2.64,
-      "accounting_basis": "conservative creation-to-post-deletion-confirmation upper bound, rounded up to 0.01h",
-      "evidence": "run_data/exp083/closure.json",
       "status": "closed-partial-timeout"
     },
     {
+      "accounting_basis": "terminal Slurm allocation: probe181s plus science18544s, one GPU each",
+      "allocated_gpu_hours_accounted": 5.201388888888889,
+      "evidence": "run_data/exp084/exp084-basin-20260905-0154-9a374869/failure-validation.json",
       "experiment": "EXP-084",
+      "probe_job_id": "2847596",
       "provider": "MLCloud-Galvani",
       "resource_id": "exp084-basin-20260905-0154-9a374869",
-      "allocated_gpu_hours_accounted": 5.201388888888889,
-      "accounting_basis": "terminal Slurm allocation: probe181s plus science18544s, one GPU each",
-      "status": "failed-validation-evidence-preserved",
-      "evidence": "run_data/exp084/exp084-basin-20260905-0154-9a374869/failure-validation.json",
-      "probe_job_id": "2847596",
-      "science_job_id": "2847606"
+      "science_job_id": "2847606",
+      "status": "failed-validation-evidence-preserved"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed2389s on one GPU",
+      "allocated_gpu_hours_accounted": 0.6636111111111112,
+      "evidence": "run_data/exp085/exp085-profile-20260905-110413-93aba146/closure.json",
       "experiment": "EXP-085",
       "provider": "MLCloud-Galvani",
       "resource_id": "2847777",
-      "allocated_gpu_hours_accounted": 0.6636111111111112,
-      "accounting_basis": "terminal Slurm elapsed2389s on one GPU",
-      "status": "cancelled-user-authorized-parent-memory-confound",
-      "evidence": "run_data/exp085/exp085-profile-20260905-110413-93aba146/closure.json"
+      "status": "cancelled-user-authorized-parent-memory-confound"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed5085s on one GPU",
+      "allocated_gpu_hours_accounted": 1.4125,
+      "evidence": "run_data/exp085/exp085-profile-20260905-115302-93441757/complete-validation.json",
       "experiment": "EXP-085R",
       "provider": "MLCloud-Galvani",
       "resource_id": "2847791",
-      "allocated_gpu_hours_accounted": 1.4125,
-      "accounting_basis": "terminal Slurm elapsed5085s on one GPU",
-      "status": "completed-eight-valid-rows",
-      "evidence": "run_data/exp085/exp085-profile-20260905-115302-93441757/complete-validation.json"
+      "status": "completed-eight-valid-rows"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed5596s on one GPU",
+      "allocated_gpu_hours_accounted": 1.5544444444444445,
+      "evidence": "run_data/exp086/exp086-branch-20260905-135541-653b8dc0/complete-validation.json",
       "experiment": "EXP-086",
       "provider": "MLCloud-Galvani",
       "resource_id": "2847876",
-      "allocated_gpu_hours_accounted": 1.5544444444444445,
-      "accounting_basis": "terminal Slurm elapsed5596s on one GPU",
-      "status": "completed-one-win-one-harm",
-      "evidence": "run_data/exp086/exp086-branch-20260905-135541-653b8dc0/complete-validation.json"
+      "status": "completed-one-win-one-harm"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed6004s on one GPU",
+      "allocated_gpu_hours_accounted": 1.6677777777777778,
+      "allocation_limit_gpu_hours": 2,
+      "evidence": "run_data/exp088/exp088-branch-20260906-014041-afe462d3/complete-validation.json",
       "experiment": "EXP-088",
       "provider": "MLCloud-Galvani",
       "resource_id": "2848998",
-      "allocated_gpu_hours_accounted": 1.6677777777777778,
-      "allocation_limit_gpu_hours": 2,
-      "accounting_basis": "terminal Slurm elapsed6004s on one GPU",
-      "status": "completed-one-diagnostic-win",
-      "evidence": "run_data/exp088/exp088-branch-20260906-014041-afe462d3/complete-validation.json"
+      "status": "completed-one-diagnostic-win"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed6026s on one GPU",
+      "allocated_gpu_hours_accounted": 1.673888888888889,
+      "evidence": "run_data/exp089/exp089-branch-20260906-080725-e004ecec/complete-validation.json",
       "experiment": "EXP-089",
       "provider": "MLCloud-Galvani",
       "resource_id": "2849921",
-      "allocated_gpu_hours_accounted": 1.673888888888889,
-      "accounting_basis": "terminal Slurm elapsed6026s on one GPU",
-      "status": "completed-diagnostic-branching-loss",
-      "evidence": "run_data/exp089/exp089-branch-20260906-080725-e004ecec/complete-validation.json"
+      "status": "completed-diagnostic-branching-loss"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed11915s on one GPU",
+      "allocated_gpu_hours_accounted": 3.3097222222222222,
+      "evidence": "run_data/exp090/exp090-adaptive-20260906-101846-f91d6829/complete-validation.json",
       "experiment": "EXP-090",
       "provider": "MLCloud-Galvani",
       "resource_id": "2850668",
-      "allocated_gpu_hours_accounted": 3.3097222222222222,
-      "accounting_basis": "terminal Slurm elapsed11915s on one GPU",
-      "status": "closed-adaptive-loses-both",
-      "evidence": "run_data/exp090/exp090-adaptive-20260906-101846-f91d6829/complete-validation.json"
+      "status": "closed-adaptive-loses-both"
     },
     {
+      "accounting_basis": "terminal science143470s plus probe269s, one GPU each",
+      "allocated_gpu_hours_accounted": 39.9275,
+      "evidence": "run_data/exp082/mlcloud/exp082-e1-20260904-183437-66be56ae/complete-validation.json",
       "experiment": "EXP-082",
+      "probe_job_id": "2847254",
       "provider": "MLCloud-Galvani",
       "resource_id": "2847257",
-      "probe_job_id": "2847254",
-      "allocated_gpu_hours_accounted": 39.9275,
-      "accounting_basis": "terminal science143470s plus probe269s, one GPU each",
-      "status": "closed-relay-loses-all-full-pairs",
-      "evidence": "run_data/exp082/mlcloud/exp082-e1-20260904-183437-66be56ae/complete-validation.json"
+      "status": "closed-relay-loses-all-full-pairs"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed6013s on one GPU",
+      "allocated_gpu_hours_accounted": 1.6702777777777778,
+      "evidence": "run_data/exp091/exp091-adaptive-20260906-111552-d07888d0/complete-validation.json",
       "experiment": "EXP-091",
       "provider": "MLCloud-Galvani",
       "resource_id": "2850928",
-      "allocated_gpu_hours_accounted": 1.6702777777777778,
-      "accounting_basis": "terminal Slurm elapsed6013s on one GPU",
-      "status": "completed-wide-starts-loss",
-      "evidence": "run_data/exp091/exp091-adaptive-20260906-111552-d07888d0/complete-validation.json"
+      "status": "completed-wide-starts-loss"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed435s on one GPU",
+      "allocated_gpu_hours_accounted": 0.12083333333333333,
+      "evidence": "run_data/exp092/exp092-top377-20260906-133831-52cb000f/science/identity.json",
       "experiment": "EXP-092-T377",
       "provider": "MLCloud-Galvani",
       "resource_id": "2851455",
-      "allocated_gpu_hours_accounted": 0.12083333333333333,
-      "accounting_basis": "terminal Slurm elapsed435s on one GPU",
-      "status": "failed-harness-rejected-native-oom-recovery",
-      "evidence": "run_data/exp092/exp092-top377-20260906-133831-52cb000f/science/identity.json"
+      "status": "failed-harness-rejected-native-oom-recovery"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed29402s on one GPU",
+      "allocated_gpu_hours_accounted": 8.167222222222222,
+      "evidence": "run_data/exp092/exp092-top378-20260906-133902-52cb000f/science/identity.json",
       "experiment": "EXP-092-T378",
       "provider": "MLCloud-Galvani",
       "resource_id": "2851456",
-      "allocated_gpu_hours_accounted": 8.167222222222222,
-      "accounting_basis": "terminal Slurm elapsed29402s on one GPU",
-      "status": "failed-partial-results-validated",
-      "evidence": "run_data/exp092/exp092-top378-20260906-133902-52cb000f/science/identity.json"
+      "status": "failed-partial-results-validated"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed1s on one GPU",
+      "allocated_gpu_hours_accounted": 0.0002777777777777778,
+      "archive_evidence": "run_data/exp092/exp092-top377r-20260906-180945-66ff6479/archive-20260908-0205.json",
+      "evidence": "run_data/exp092/exp092-top377r-20260906-180945-66ff6479/smoke/identity.json",
       "experiment": "EXP-092-T377R-SMOKE",
       "provider": "MLCloud-Galvani",
       "resource_id": "2852811",
-      "allocated_gpu_hours_accounted": 0.0002777777777777778,
-      "accounting_basis": "terminal Slurm elapsed1s on one GPU",
-      "status": "completed-validated-archived-root-retained",
-      "evidence": "run_data/exp092/exp092-top377r-20260906-180945-66ff6479/smoke/identity.json",
-      "archive_evidence": "run_data/exp092/exp092-top377r-20260906-180945-66ff6479/archive-20260908-0205.json"
+      "status": "completed-validated-archived-root-retained"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed43782s on one GPU",
+      "allocated_gpu_hours_accounted": 12.161666666666667,
+      "archive_evidence": "run_data/exp092/exp092-top377r-20260906-180945-66ff6479/archive-20260908-0205.json",
+      "evidence": "run_data/exp092/exp092-top377r-20260906-180945-66ff6479/science/identity.json",
       "experiment": "EXP-092-T377R",
       "provider": "MLCloud-Galvani",
       "resource_id": "2852860",
-      "allocated_gpu_hours_accounted": 12.161666666666667,
-      "accounting_basis": "terminal Slurm elapsed43782s on one GPU",
-      "status": "completed-validated-archived-root-retained",
-      "evidence": "run_data/exp092/exp092-top377r-20260906-180945-66ff6479/science/identity.json",
-      "archive_evidence": "run_data/exp092/exp092-top377r-20260906-180945-66ff6479/archive-20260908-0205.json"
+      "status": "completed-validated-archived-root-retained"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed0s on one GPU",
+      "allocated_gpu_hours_accounted": 0,
+      "cleanup_evidence": "run_data/exp093/exp092-night379-20260906-211353-62cc3d0d/cleanup-20260908-0126.json",
+      "evidence": "run_data/exp093/exp092-night379-20260906-211353-62cc3d0d/smoke/identity.json",
       "experiment": "EXP-093-T379-smoke",
       "provider": "MLCloud-Galvani",
       "resource_id": "2853553",
-      "allocated_gpu_hours_accounted": 0,
-      "accounting_basis": "terminal Slurm elapsed0s on one GPU",
-      "status": "completed-validated-cleaned",
-      "evidence": "run_data/exp093/exp092-night379-20260906-211353-62cc3d0d/smoke/identity.json",
-      "cleanup_evidence": "run_data/exp093/exp092-night379-20260906-211353-62cc3d0d/cleanup-20260908-0126.json"
+      "status": "completed-validated-cleaned"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed43826s on one GPU",
+      "allocated_gpu_hours_accounted": 12.17388888888889,
+      "cleanup_evidence": "run_data/exp093/exp092-night379-20260906-211353-62cc3d0d/cleanup-20260908-0126.json",
+      "evidence": "run_data/exp093/exp092-night379-20260906-211353-62cc3d0d/science/identity.json",
       "experiment": "EXP-093-T379-science",
       "provider": "MLCloud-Galvani",
       "resource_id": "2853554",
-      "allocated_gpu_hours_accounted": 12.17388888888889,
-      "accounting_basis": "terminal Slurm elapsed43826s on one GPU",
-      "status": "completed-validated-cleaned",
-      "evidence": "run_data/exp093/exp092-night379-20260906-211353-62cc3d0d/science/identity.json",
-      "cleanup_evidence": "run_data/exp093/exp092-night379-20260906-211353-62cc3d0d/cleanup-20260908-0126.json"
+      "status": "completed-validated-cleaned"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed0s on one GPU",
+      "allocated_gpu_hours_accounted": 0,
+      "cleanup_evidence": "run_data/exp093/exp092-night380-20260906-211437-62cc3d0d/cleanup-20260908-0126.json",
+      "evidence": "run_data/exp093/exp092-night380-20260906-211437-62cc3d0d/smoke/identity.json",
       "experiment": "EXP-093-T380-smoke",
       "provider": "MLCloud-Galvani",
       "resource_id": "2853555",
-      "allocated_gpu_hours_accounted": 0,
-      "accounting_basis": "terminal Slurm elapsed0s on one GPU",
-      "status": "completed-validated-cleaned",
-      "evidence": "run_data/exp093/exp092-night380-20260906-211437-62cc3d0d/smoke/identity.json",
-      "cleanup_evidence": "run_data/exp093/exp092-night380-20260906-211437-62cc3d0d/cleanup-20260908-0126.json"
+      "status": "completed-validated-cleaned"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed43841s on one GPU",
+      "allocated_gpu_hours_accounted": 12.178055555555556,
+      "cleanup_evidence": "run_data/exp093/exp092-night380-20260906-211437-62cc3d0d/cleanup-20260908-0126.json",
+      "evidence": "run_data/exp093/exp092-night380-20260906-211437-62cc3d0d/science/identity.json",
       "experiment": "EXP-093-T380-science",
       "provider": "MLCloud-Galvani",
       "resource_id": "2853556",
-      "allocated_gpu_hours_accounted": 12.178055555555556,
-      "accounting_basis": "terminal Slurm elapsed43841s on one GPU",
-      "status": "completed-validated-cleaned",
-      "evidence": "run_data/exp093/exp092-night380-20260906-211437-62cc3d0d/science/identity.json",
-      "cleanup_evidence": "run_data/exp093/exp092-night380-20260906-211437-62cc3d0d/cleanup-20260908-0126.json"
+      "status": "completed-validated-cleaned"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed0s on one GPU",
+      "allocated_gpu_hours_accounted": 0,
+      "cleanup_evidence": "run_data/exp094/exp092-rank4retry378-20260907-074222-d7cbdc7b/cleanup-20260908-0019.json",
+      "evidence": "run_data/exp094/exp092-rank4retry378-20260907-074222-d7cbdc7b/smoke/identity.json",
       "experiment": "EXP-094-T378-smoke",
       "provider": "MLCloud-Galvani",
       "resource_id": "2855592",
-      "allocated_gpu_hours_accounted": 0,
-      "accounting_basis": "terminal Slurm elapsed0s on one GPU",
-      "status": "completed-validated-cleaned",
-      "evidence": "run_data/exp094/exp092-rank4retry378-20260907-074222-d7cbdc7b/smoke/identity.json",
-      "cleanup_evidence": "run_data/exp094/exp092-rank4retry378-20260907-074222-d7cbdc7b/cleanup-20260908-0019.json"
+      "status": "completed-validated-cleaned"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed14816s on one GPU",
+      "allocated_gpu_hours_accounted": 4.115555555555556,
+      "cleanup_evidence": "run_data/exp094/exp092-rank4retry378-20260907-074222-d7cbdc7b/cleanup-20260908-0019.json",
+      "evidence": "run_data/exp094/exp092-rank4retry378-20260907-074222-d7cbdc7b/science/identity.json",
       "experiment": "EXP-094-T378-science",
       "provider": "MLCloud-Galvani",
       "resource_id": "2855593",
-      "allocated_gpu_hours_accounted": 4.115555555555556,
-      "accounting_basis": "terminal Slurm elapsed14816s on one GPU",
-      "status": "completed-validated-cleaned",
-      "evidence": "run_data/exp094/exp092-rank4retry378-20260907-074222-d7cbdc7b/science/identity.json",
-      "cleanup_evidence": "run_data/exp094/exp092-rank4retry378-20260907-074222-d7cbdc7b/cleanup-20260908-0019.json"
+      "status": "completed-validated-cleaned"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed1s on one GPU",
+      "allocated_gpu_hours_accounted": 0.0002777777777777778,
+      "evidence": "run_data/exp095/exp092-breadth381-20260907-133239-b4115af7/smoke/identity.json",
       "experiment": "EXP-095-T381-smoke",
       "provider": "MLCloud-Galvani",
       "resource_id": "2856935",
-      "allocated_gpu_hours_accounted": 0.0002777777777777778,
-      "accounting_basis": "terminal Slurm elapsed1s on one GPU",
-      "status": "completed-validated",
-      "evidence": "run_data/exp095/exp092-breadth381-20260907-133239-b4115af7/smoke/identity.json"
+      "status": "completed-validated"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed29347s on one GPU",
+      "allocated_gpu_hours_accounted": 8.151944444444444,
+      "evidence": "run_data/exp095/exp092-breadth381-20260907-133239-b4115af7/science/identity.json",
       "experiment": "EXP-095-T381-science",
       "provider": "MLCloud-Galvani",
       "resource_id": "2856936",
-      "allocated_gpu_hours_accounted": 8.151944444444444,
-      "accounting_basis": "terminal Slurm elapsed29347s on one GPU",
-      "status": "completed-validated-cleaned",
-      "evidence": "run_data/exp095/exp092-breadth381-20260907-133239-b4115af7/science/identity.json"
+      "status": "completed-validated-cleaned"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed0s on one GPU",
+      "allocated_gpu_hours_accounted": 0.0,
+      "cleanup_evidence": "run_data/exp095/exp092-breadth382-20260907-133314-b4115af7/cleanup-20260908-0313.json",
+      "evidence": "run_data/exp095/exp092-breadth382-20260907-133314-b4115af7/smoke/identity.json",
       "experiment": "EXP-095-T382-smoke",
       "provider": "MLCloud-Galvani",
       "resource_id": "2856937",
-      "allocated_gpu_hours_accounted": 0.0,
-      "accounting_basis": "terminal Slurm elapsed0s on one GPU",
-      "status": "completed-validated-cleaned",
-      "evidence": "run_data/exp095/exp092-breadth382-20260907-133314-b4115af7/smoke/identity.json",
-      "cleanup_evidence": "run_data/exp095/exp092-breadth382-20260907-133314-b4115af7/cleanup-20260908-0313.json"
+      "status": "completed-validated-cleaned"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed29326s on one GPU",
+      "allocated_gpu_hours_accounted": 8.14611111111111,
+      "cleanup_evidence": "run_data/exp095/exp092-breadth382-20260907-133314-b4115af7/cleanup-20260908-0313.json",
+      "evidence": "run_data/exp095/exp092-breadth382-20260907-133314-b4115af7/science/identity.json",
       "experiment": "EXP-095-T382-science",
       "provider": "MLCloud-Galvani",
       "resource_id": "2856938",
-      "allocated_gpu_hours_accounted": 8.14611111111111,
-      "accounting_basis": "terminal Slurm elapsed29326s on one GPU",
-      "status": "completed-validated-cleaned",
-      "evidence": "run_data/exp095/exp092-breadth382-20260907-133314-b4115af7/science/identity.json",
-      "cleanup_evidence": "run_data/exp095/exp092-breadth382-20260907-133314-b4115af7/cleanup-20260908-0313.json"
+      "status": "completed-validated-cleaned"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed0s on one GPU",
+      "allocated_gpu_hours_accounted": 0.0,
+      "cleanup_evidence": "run_data/exp096/exp092-fixedlr377-20260907-170813-c578d754/cleanup-20260908-0242.json",
+      "evidence": "run_data/exp096/exp092-fixedlr377-20260907-170813-c578d754/smoke/identity.json",
       "experiment": "EXP-096-T377-smoke",
       "provider": "MLCloud-Galvani",
       "resource_id": "2857761",
-      "allocated_gpu_hours_accounted": 0.0,
-      "accounting_basis": "terminal Slurm elapsed0s on one GPU",
-      "status": "completed-validated-cleaned",
-      "evidence": "run_data/exp096/exp092-fixedlr377-20260907-170813-c578d754/smoke/identity.json",
-      "cleanup_evidence": "run_data/exp096/exp092-fixedlr377-20260907-170813-c578d754/cleanup-20260908-0242.json"
+      "status": "completed-validated-cleaned"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed14815s on one GPU",
+      "allocated_gpu_hours_accounted": 4.115277777777778,
+      "cleanup_evidence": "run_data/exp096/exp092-fixedlr377-20260907-170813-c578d754/cleanup-20260908-0242.json",
+      "evidence": "run_data/exp096/exp092-fixedlr377-20260907-170813-c578d754/science/identity.json",
       "experiment": "EXP-096-T377-science",
       "provider": "MLCloud-Galvani",
       "resource_id": "2857762",
-      "allocated_gpu_hours_accounted": 4.115277777777778,
-      "accounting_basis": "terminal Slurm elapsed14815s on one GPU",
-      "status": "completed-validated-cleaned",
-      "evidence": "run_data/exp096/exp092-fixedlr377-20260907-170813-c578d754/science/identity.json",
-      "cleanup_evidence": "run_data/exp096/exp092-fixedlr377-20260907-170813-c578d754/cleanup-20260908-0242.json"
+      "status": "completed-validated-cleaned"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed0s on one GPU",
+      "allocated_gpu_hours_accounted": 0.0,
+      "cleanup_evidence": "run_data/exp096/exp092-fixedlr379-20260907-170851-c578d754/cleanup-20260908-0729.json",
+      "evidence": "run_data/exp096/exp092-fixedlr379-20260907-170851-c578d754/smoke/identity.json",
       "experiment": "EXP-096-T379-smoke",
       "provider": "MLCloud-Galvani",
       "resource_id": "2857763",
-      "allocated_gpu_hours_accounted": 0.0,
-      "accounting_basis": "terminal Slurm elapsed0s on one GPU",
-      "status": "completed-validated-cleaned",
-      "evidence": "run_data/exp096/exp092-fixedlr379-20260907-170851-c578d754/smoke/identity.json",
-      "cleanup_evidence": "run_data/exp096/exp092-fixedlr379-20260907-170851-c578d754/cleanup-20260908-0729.json"
+      "status": "completed-validated-cleaned"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed14816s on one GPU",
+      "allocated_gpu_hours_accounted": 4.115555555555556,
+      "cleanup_evidence": "run_data/exp096/exp092-fixedlr379-20260907-170851-c578d754/cleanup-20260908-0729.json",
+      "evidence": "run_data/exp096/exp092-fixedlr379-20260907-170851-c578d754/science/identity.json",
       "experiment": "EXP-096-T379-science",
       "provider": "MLCloud-Galvani",
       "resource_id": "2857764",
-      "allocated_gpu_hours_accounted": 4.115555555555556,
-      "accounting_basis": "terminal Slurm elapsed14816s on one GPU",
-      "status": "completed-validated-cleaned",
-      "evidence": "run_data/exp096/exp092-fixedlr379-20260907-170851-c578d754/science/identity.json",
-      "cleanup_evidence": "run_data/exp096/exp092-fixedlr379-20260907-170851-c578d754/cleanup-20260908-0729.json"
+      "status": "completed-validated-cleaned"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed0s on one GPU",
+      "allocated_gpu_hours_accounted": 0.0,
+      "cleanup_evidence": "run_data/exp097/exp092-selection377-20260907-210326-f226d165/cleanup-20260908-0657.json",
+      "evidence": "run_data/exp097/exp092-selection377-20260907-210326-f226d165/smoke/identity.json",
       "experiment": "EXP-097-T377-smoke",
       "provider": "MLCloud-Galvani",
       "resource_id": "2858120",
-      "allocated_gpu_hours_accounted": 0.0,
-      "accounting_basis": "terminal Slurm elapsed0s on one GPU",
-      "status": "completed-validated-cleaned",
-      "evidence": "run_data/exp097/exp092-selection377-20260907-210326-f226d165/smoke/identity.json",
-      "cleanup_evidence": "run_data/exp097/exp092-selection377-20260907-210326-f226d165/cleanup-20260908-0657.json"
+      "status": "completed-validated-cleaned"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed14806s on one GPU",
+      "allocated_gpu_hours_accounted": 4.112777777777778,
+      "cleanup_evidence": "run_data/exp097/exp092-selection377-20260907-210326-f226d165/cleanup-20260908-0657.json",
+      "evidence": "run_data/exp097/exp092-selection377-20260907-210326-f226d165/science/identity.json",
       "experiment": "EXP-097-T377-science",
       "provider": "MLCloud-Galvani",
       "resource_id": "2858121",
-      "allocated_gpu_hours_accounted": 4.112777777777778,
-      "accounting_basis": "terminal Slurm elapsed14806s on one GPU",
-      "status": "completed-validated-cleaned",
-      "evidence": "run_data/exp097/exp092-selection377-20260907-210326-f226d165/science/identity.json",
-      "cleanup_evidence": "run_data/exp097/exp092-selection377-20260907-210326-f226d165/cleanup-20260908-0657.json"
+      "status": "completed-validated-cleaned"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed1s on one GPU",
+      "allocated_gpu_hours_accounted": 0.0002777777777777778,
+      "cleanup_evidence": "run_data/exp097/exp092-selection379-20260907-210411-f226d165/cleanup-20260908-1120.json",
+      "evidence": "run_data/exp097/exp092-selection379-20260907-210411-f226d165/smoke/identity.json",
       "experiment": "EXP-097-T379-smoke",
       "provider": "MLCloud-Galvani",
       "resource_id": "2858122",
-      "allocated_gpu_hours_accounted": 0.0002777777777777778,
-      "accounting_basis": "terminal Slurm elapsed1s on one GPU",
-      "status": "completed-validated-cleaned",
-      "evidence": "run_data/exp097/exp092-selection379-20260907-210411-f226d165/smoke/identity.json",
-      "cleanup_evidence": "run_data/exp097/exp092-selection379-20260907-210411-f226d165/cleanup-20260908-1120.json"
+      "status": "completed-validated-cleaned"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed14846s on one GPU",
+      "allocated_gpu_hours_accounted": 4.123888888888889,
+      "cleanup_evidence": "run_data/exp097/exp092-selection379-20260907-210411-f226d165/cleanup-20260908-1120.json",
+      "evidence": "run_data/exp097/exp092-selection379-20260907-210411-f226d165/science/identity.json",
       "experiment": "EXP-097-T379-science",
       "provider": "MLCloud-Galvani",
       "resource_id": "2858123",
-      "allocated_gpu_hours_accounted": 4.123888888888889,
-      "accounting_basis": "terminal Slurm elapsed14846s on one GPU",
-      "status": "completed-validated-cleaned",
-      "evidence": "run_data/exp097/exp092-selection379-20260907-210411-f226d165/science/identity.json",
-      "cleanup_evidence": "run_data/exp097/exp092-selection379-20260907-210411-f226d165/cleanup-20260908-1120.json"
+      "status": "completed-validated-cleaned"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed1s on one GPU",
+      "allocated_gpu_hours_accounted": 0.0002777777777777778,
+      "cleanup_evidence": "run_data/exp097/exp092-selection380-20260907-210458-f226d165/cleanup-20260908-1049.json",
+      "evidence": "run_data/exp097/exp092-selection380-20260907-210458-f226d165/smoke/identity.json",
       "experiment": "EXP-097-T380-smoke",
       "provider": "MLCloud-Galvani",
       "resource_id": "2858124",
-      "allocated_gpu_hours_accounted": 0.0002777777777777778,
-      "accounting_basis": "terminal Slurm elapsed1s on one GPU",
-      "status": "completed-validated-cleaned",
-      "evidence": "run_data/exp097/exp092-selection380-20260907-210458-f226d165/smoke/identity.json",
-      "cleanup_evidence": "run_data/exp097/exp092-selection380-20260907-210458-f226d165/cleanup-20260908-1049.json"
+      "status": "completed-validated-cleaned"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed14804s on one GPU",
+      "allocated_gpu_hours_accounted": 4.112222222222222,
+      "cleanup_evidence": "run_data/exp097/exp092-selection380-20260907-210458-f226d165/cleanup-20260908-1049.json",
+      "evidence": "run_data/exp097/exp092-selection380-20260907-210458-f226d165/science/identity.json",
       "experiment": "EXP-097-T380-science",
       "provider": "MLCloud-Galvani",
       "resource_id": "2858125",
-      "allocated_gpu_hours_accounted": 4.112222222222222,
-      "accounting_basis": "terminal Slurm elapsed14804s on one GPU",
-      "status": "completed-validated-cleaned",
-      "evidence": "run_data/exp097/exp092-selection380-20260907-210458-f226d165/science/identity.json",
-      "cleanup_evidence": "run_data/exp097/exp092-selection380-20260907-210458-f226d165/cleanup-20260908-1049.json"
+      "status": "completed-validated-cleaned"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed0s on one GPU",
+      "allocated_gpu_hours_accounted": 0.0,
+      "cleanup_evidence": "run_data/exp098/exp092-repeat377-20260908-112643-70c490bf/cleanup-20260908-1956.json",
+      "evidence": "run_data/exp098/exp092-repeat377-20260908-112643-70c490bf/smoke/identity.json",
       "experiment": "EXP-098-T377-smoke",
       "provider": "MLCloud-Galvani",
       "resource_id": "2858915",
-      "allocated_gpu_hours_accounted": 0.0,
-      "accounting_basis": "terminal Slurm elapsed0s on one GPU",
-      "status": "completed-validated-cleaned",
-      "evidence": "run_data/exp098/exp092-repeat377-20260908-112643-70c490bf/smoke/identity.json",
-      "cleanup_evidence": "run_data/exp098/exp092-repeat377-20260908-112643-70c490bf/cleanup-20260908-1956.json"
+      "status": "completed-validated-cleaned"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed29523s on one GPU",
+      "allocated_gpu_hours_accounted": 8.200833333333334,
+      "cleanup_evidence": "run_data/exp098/exp092-repeat377-20260908-112643-70c490bf/cleanup-20260908-1956.json",
+      "evidence": "run_data/exp098/exp092-repeat377-20260908-112643-70c490bf/science/identity.json",
       "experiment": "EXP-098-T377-science",
       "provider": "MLCloud-Galvani",
       "resource_id": "2858916",
-      "allocated_gpu_hours_accounted": 8.200833333333334,
-      "accounting_basis": "terminal Slurm elapsed29523s on one GPU",
-      "status": "completed-validated-cleaned",
-      "evidence": "run_data/exp098/exp092-repeat377-20260908-112643-70c490bf/science/identity.json",
-      "cleanup_evidence": "run_data/exp098/exp092-repeat377-20260908-112643-70c490bf/cleanup-20260908-1956.json"
+      "status": "completed-validated-cleaned"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed0s on one GPU",
+      "allocated_gpu_hours_accounted": 0.0,
+      "cleanup_evidence": "run_data/exp098/exp092-repeat379-20260908-112817-70c490bf/cleanup-20260908-1956.json",
+      "evidence": "run_data/exp098/exp092-repeat379-20260908-112817-70c490bf/smoke/identity.json",
       "experiment": "EXP-098-T379-smoke",
       "provider": "MLCloud-Galvani",
       "resource_id": "2858918",
-      "allocated_gpu_hours_accounted": 0.0,
-      "accounting_basis": "terminal Slurm elapsed0s on one GPU",
-      "status": "completed-validated-cleaned",
-      "evidence": "run_data/exp098/exp092-repeat379-20260908-112817-70c490bf/smoke/identity.json",
-      "cleanup_evidence": "run_data/exp098/exp092-repeat379-20260908-112817-70c490bf/cleanup-20260908-1956.json"
+      "status": "completed-validated-cleaned"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed29501s on one GPU",
+      "allocated_gpu_hours_accounted": 8.194722222222222,
+      "cleanup_evidence": "run_data/exp098/exp092-repeat379-20260908-112817-70c490bf/cleanup-20260908-1956.json",
+      "evidence": "run_data/exp098/exp092-repeat379-20260908-112817-70c490bf/science/identity.json",
       "experiment": "EXP-098-T379-science",
       "provider": "MLCloud-Galvani",
       "resource_id": "2858919",
-      "allocated_gpu_hours_accounted": 8.194722222222222,
-      "accounting_basis": "terminal Slurm elapsed29501s on one GPU",
-      "status": "completed-validated-cleaned",
-      "evidence": "run_data/exp098/exp092-repeat379-20260908-112817-70c490bf/science/identity.json",
-      "cleanup_evidence": "run_data/exp098/exp092-repeat379-20260908-112817-70c490bf/cleanup-20260908-1956.json"
+      "status": "completed-validated-cleaned"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed1s on one GPU",
+      "allocated_gpu_hours_accounted": 0.0002777777777777778,
+      "cleanup_evidence": "run_data/exp099/exp099-physical-20260908-120919-c4bee643/cleanup-20260908-1314.json",
+      "evidence": "run_data/exp099/exp099-physical-20260908-120919-c4bee643/smoke/identity.json",
       "experiment": "EXP-099-smoke",
       "provider": "MLCloud-Galvani",
       "resource_id": "2858964",
-      "allocated_gpu_hours_accounted": 0.0002777777777777778,
-      "accounting_basis": "terminal Slurm elapsed1s on one GPU",
-      "status": "completed-validated-cleaned",
-      "evidence": "run_data/exp099/exp099-physical-20260908-120919-c4bee643/smoke/identity.json",
-      "cleanup_evidence": "run_data/exp099/exp099-physical-20260908-120919-c4bee643/cleanup-20260908-1314.json"
+      "status": "completed-validated-cleaned"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed150s on one GPU",
+      "allocated_gpu_hours_accounted": 0.041666666666666664,
+      "cleanup_evidence": "run_data/exp099/exp099-physical-20260908-120919-c4bee643/cleanup-20260908-1314.json",
+      "evidence": "run_data/exp099/exp099-physical-20260908-120919-c4bee643/science/identity.json",
       "experiment": "EXP-099-science",
       "provider": "MLCloud-Galvani",
       "resource_id": "2858965",
-      "allocated_gpu_hours_accounted": 0.041666666666666664,
-      "accounting_basis": "terminal Slurm elapsed150s on one GPU",
-      "status": "completed-validated-cleaned",
-      "evidence": "run_data/exp099/exp099-physical-20260908-120919-c4bee643/science/identity.json",
-      "cleanup_evidence": "run_data/exp099/exp099-physical-20260908-120919-c4bee643/cleanup-20260908-1314.json"
+      "status": "completed-validated-cleaned"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed1s on one GPU",
+      "allocated_gpu_hours_accounted": 0.0002777777777777778,
+      "cleanup_evidence": "run_data/exp100/exp100-physical-20260908-123529-a5545f4f/cleanup-20260908-1314.json",
+      "evidence": "run_data/exp100/exp100-physical-20260908-123529-a5545f4f/smoke/identity.json",
       "experiment": "EXP-100-smoke",
       "provider": "MLCloud-Galvani",
       "resource_id": "2859146",
-      "allocated_gpu_hours_accounted": 0.0002777777777777778,
-      "accounting_basis": "terminal Slurm elapsed1s on one GPU",
-      "status": "completed-validated-cleaned",
-      "evidence": "run_data/exp100/exp100-physical-20260908-123529-a5545f4f/smoke/identity.json",
-      "cleanup_evidence": "run_data/exp100/exp100-physical-20260908-123529-a5545f4f/cleanup-20260908-1314.json"
+      "status": "completed-validated-cleaned"
     },
     {
+      "accounting_basis": "terminal Slurm elapsed350s on one GPU",
+      "allocated_gpu_hours_accounted": 0.09722222222222222,
+      "cleanup_evidence": "run_data/exp100/exp100-physical-20260908-123529-a5545f4f/cleanup-20260908-1314.json",
+      "evidence": "run_data/exp100/exp100-physical-20260908-123529-a5545f4f/science/identity.json",
       "experiment": "EXP-100-science",
       "provider": "MLCloud-Galvani",
       "resource_id": "2859147",
-      "allocated_gpu_hours_accounted": 0.09722222222222222,
-      "accounting_basis": "terminal Slurm elapsed350s on one GPU",
-      "status": "completed-validated-cleaned",
-      "evidence": "run_data/exp100/exp100-physical-20260908-123529-a5545f4f/science/identity.json",
-      "cleanup_evidence": "run_data/exp100/exp100-physical-20260908-123529-a5545f4f/cleanup-20260908-1314.json"
+      "status": "completed-validated-cleaned"
     },
     {
+      "accounting_basis": "terminal exact Slurm allocation elapsed0s on one GPU",
+      "allocated_gpu_hours_accounted": 0.0,
+      "cleanup_evidence": "run_data/exp104/exp092-fresh-geometry383-20260908-202747-95cf98b5/cleanup-20260909-0110.json",
+      "evidence": "run_data/round2/completed-exp104383-20260909-0107-terminal.json",
       "experiment": "EXP-104-T383-smoke",
       "provider": "MLCloud-Galvani",
       "resource_id": "2860592",
-      "allocated_gpu_hours_accounted": 0.0,
-      "accounting_basis": "terminal exact Slurm allocation elapsed0s on one GPU",
-      "status": "completed-validated-cleaned",
-      "evidence": "run_data/round2/completed-exp104383-20260909-0107-terminal.json",
-      "cleanup_evidence": "run_data/exp104/exp092-fresh-geometry383-20260908-202747-95cf98b5/cleanup-20260909-0110.json"
+      "status": "completed-validated-cleaned"
     },
     {
+      "accounting_basis": "terminal exact Slurm allocation elapsed14957s on one GPU",
+      "allocated_gpu_hours_accounted": 4.154722222222222,
+      "cleanup_evidence": "run_data/exp104/exp092-fresh-geometry383-20260908-202747-95cf98b5/cleanup-20260909-0110.json",
+      "evidence": "run_data/round2/completed-exp104383-20260909-0107-terminal.json",
       "experiment": "EXP-104-T383-science",
       "provider": "MLCloud-Galvani",
       "resource_id": "2860593",
-      "allocated_gpu_hours_accounted": 4.154722222222222,
-      "accounting_basis": "terminal exact Slurm allocation elapsed14957s on one GPU",
-      "status": "completed-validated-cleaned",
-      "evidence": "run_data/round2/completed-exp104383-20260909-0107-terminal.json",
-      "cleanup_evidence": "run_data/exp104/exp092-fresh-geometry383-20260908-202747-95cf98b5/cleanup-20260909-0110.json"
+      "status": "completed-validated-cleaned"
     },
     {
+      "accounting_basis": "terminal exact Slurm allocation elapsed0s on one GPU",
+      "allocated_gpu_hours_accounted": 0.0,
+      "cleanup_evidence": "run_data/exp101/exp092-geometry377-20260908-202127-8f417da8/cleanup-20260909-0453.json",
+      "evidence": "run_data/round2/exp101-paired-terminal-20260909-0451.json",
       "experiment": "EXP-101-T377-smoke",
       "provider": "MLCloud-Galvani",
       "resource_id": "2860585",
-      "allocated_gpu_hours_accounted": 0.0,
-      "accounting_basis": "terminal exact Slurm allocation elapsed0s on one GPU",
-      "status": "completed-validated-cleaned",
-      "evidence": "run_data/round2/exp101-paired-terminal-20260909-0451.json",
-      "cleanup_evidence": "run_data/exp101/exp092-geometry377-20260908-202127-8f417da8/cleanup-20260909-0453.json"
+      "status": "completed-validated-cleaned"
     },
     {
+      "accounting_basis": "terminal exact Slurm allocation elapsed29494s on one GPU",
+      "allocated_gpu_hours_accounted": 8.192777777777778,
+      "cleanup_evidence": "run_data/exp101/exp092-geometry377-20260908-202127-8f417da8/cleanup-20260909-0453.json",
+      "evidence": "run_data/round2/exp101-paired-terminal-20260909-0451.json",
       "experiment": "EXP-101-T377-science",
       "provider": "MLCloud-Galvani",
       "resource_id": "2860586",
-      "allocated_gpu_hours_accounted": 8.192777777777778,
-      "accounting_basis": "terminal exact Slurm allocation elapsed29494s on one GPU",
-      "status": "completed-validated-cleaned",
-      "evidence": "run_data/round2/exp101-paired-terminal-20260909-0451.json",
-      "cleanup_evidence": "run_data/exp101/exp092-geometry377-20260908-202127-8f417da8/cleanup-20260909-0453.json"
+      "status": "completed-validated-cleaned"
     },
     {
+      "accounting_basis": "terminal exact Slurm allocation elapsed0s on one GPU",
+      "allocated_gpu_hours_accounted": 0.0,
+      "cleanup_evidence": "run_data/exp101/exp092-geometry379-20260908-202211-8f417da8/cleanup-20260909-0453.json",
+      "evidence": "run_data/round2/exp101-paired-terminal-20260909-0451.json",
       "experiment": "EXP-101-T379-smoke",
       "provider": "MLCloud-Galvani",
       "resource_id": "2860588",
-      "allocated_gpu_hours_accounted": 0.0,
-      "accounting_basis": "terminal exact Slurm allocation elapsed0s on one GPU",
-      "status": "completed-validated-cleaned",
-      "evidence": "run_data/round2/exp101-paired-terminal-20260909-0451.json",
-      "cleanup_evidence": "run_data/exp101/exp092-geometry379-20260908-202211-8f417da8/cleanup-20260909-0453.json"
+      "status": "completed-validated-cleaned"
     },
     {
+      "accounting_basis": "terminal exact Slurm allocation elapsed29498s on one GPU",
+      "allocated_gpu_hours_accounted": 8.193888888888889,
+      "cleanup_evidence": "run_data/exp101/exp092-geometry379-20260908-202211-8f417da8/cleanup-20260909-0453.json",
+      "evidence": "run_data/round2/exp101-paired-terminal-20260909-0451.json",
       "experiment": "EXP-101-T379-science",
       "provider": "MLCloud-Galvani",
       "resource_id": "2860590",
-      "allocated_gpu_hours_accounted": 8.193888888888889,
-      "accounting_basis": "terminal exact Slurm allocation elapsed29498s on one GPU",
-      "status": "completed-validated-cleaned",
-      "evidence": "run_data/round2/exp101-paired-terminal-20260909-0451.json",
-      "cleanup_evidence": "run_data/exp101/exp092-geometry379-20260908-202211-8f417da8/cleanup-20260909-0453.json"
+      "status": "completed-validated-cleaned"
     },
     {
+      "accounting_basis": "terminal exact Slurm allocation elapsed0s on one GPU",
+      "allocated_gpu_hours_accounted": 0.0,
+      "cleanup_evidence": "run_data/exp102/exp092-breadth383-20260908-202844-95cf98b5/cleanup-20260909-0900.json",
+      "evidence": "run_data/round2/exp102-terminal-20260909-0855.json",
       "experiment": "EXP-102-T383-smoke",
       "provider": "MLCloud-Galvani",
       "resource_id": "2860594",
-      "allocated_gpu_hours_accounted": 0.0,
-      "accounting_basis": "terminal exact Slurm allocation elapsed0s on one GPU",
-      "status": "completed-validated-cleaned",
-      "evidence": "run_data/round2/exp102-terminal-20260909-0855.json",
-      "cleanup_evidence": "run_data/exp102/exp092-breadth383-20260908-202844-95cf98b5/cleanup-20260909-0900.json"
+      "status": "completed-validated-cleaned"
     },
     {
+      "accounting_basis": "terminal exact Slurm allocation elapsed14853s on one GPU",
+      "allocated_gpu_hours_accounted": 4.1258333333333335,
+      "cleanup_evidence": "run_data/exp102/exp092-breadth383-20260908-202844-95cf98b5/cleanup-20260909-0900.json",
+      "evidence": "run_data/round2/exp102-terminal-20260909-0855.json",
       "experiment": "EXP-102-T383-science",
       "provider": "MLCloud-Galvani",
       "resource_id": "2860595",
-      "allocated_gpu_hours_accounted": 4.1258333333333335,
-      "accounting_basis": "terminal exact Slurm allocation elapsed14853s on one GPU",
-      "status": "completed-validated-cleaned",
-      "evidence": "run_data/round2/exp102-terminal-20260909-0855.json",
-      "cleanup_evidence": "run_data/exp102/exp092-breadth383-20260908-202844-95cf98b5/cleanup-20260909-0900.json"
+      "status": "completed-validated-cleaned"
     },
     {
+      "accounting_basis": "terminal exact Slurm allocation elapsed0s on one GPU",
+      "allocated_gpu_hours_accounted": 0.0,
+      "cleanup_evidence": "run_data/exp102/exp092-breadth384-20260908-202934-95cf98b5/cleanup-20260909-0900.json",
+      "evidence": "run_data/round2/exp102-terminal-20260909-0855.json",
       "experiment": "EXP-102-T384-smoke",
       "provider": "MLCloud-Galvani",
       "resource_id": "2860596",
-      "allocated_gpu_hours_accounted": 0.0,
-      "accounting_basis": "terminal exact Slurm allocation elapsed0s on one GPU",
-      "status": "completed-validated-cleaned",
-      "evidence": "run_data/round2/exp102-terminal-20260909-0855.json",
-      "cleanup_evidence": "run_data/exp102/exp092-breadth384-20260908-202934-95cf98b5/cleanup-20260909-0900.json"
+      "status": "completed-validated-cleaned"
     },
     {
+      "accounting_basis": "terminal exact Slurm allocation elapsed14834s on one GPU",
+      "allocated_gpu_hours_accounted": 4.120555555555556,
+      "cleanup_evidence": "run_data/exp102/exp092-breadth384-20260908-202934-95cf98b5/cleanup-20260909-0900.json",
+      "evidence": "run_data/round2/exp102-terminal-20260909-0855.json",
       "experiment": "EXP-102-T384-science",
       "provider": "MLCloud-Galvani",
       "resource_id": "2860597",
-      "allocated_gpu_hours_accounted": 4.120555555555556,
-      "accounting_basis": "terminal exact Slurm allocation elapsed14834s on one GPU",
-      "status": "completed-validated-cleaned",
-      "evidence": "run_data/round2/exp102-terminal-20260909-0855.json",
-      "cleanup_evidence": "run_data/exp102/exp092-breadth384-20260908-202934-95cf98b5/cleanup-20260909-0900.json"
-    }
-  ],
-  "historical_gpu_hours_ceiling_superseded": 104,
-  "budget_basis": "round2-deadline",
-  "active_allocations": [
-    {
-      "experiment": "EXP-105",
-      "provider": "MLCloud-Galvani",
-      "resource_id": "2861448",
-      "smoke_job_id": "2861447",
-      "topology": 383,
-      "science_gpu_hours_reserved": 8,
-      "allocation_gpu_hours_ceiling": 9,
-      "status": "running-scoring-startup-validated",
-      "evidence": "run_data/exp105/latest-383.json",
-      "started_at": "2026-09-09T09:17:12+02:00",
-      "startup_evidence": "run_data/exp105/start-validation-20260909-0958.json"
+      "status": "completed-validated-cleaned"
     },
     {
-      "experiment": "EXP-105",
+      "accounting_basis": "terminal exact Slurm allocation elapsed0s on one GPU",
+      "allocated_gpu_hours_accounted": 0.0,
+      "cleanup_evidence": "run_data/exp105/exp092-fresh-pair383-20260909-091549-cdbf7a33/cleanup-20260909-155617-utc.json",
+      "evidence": "run_data/exp105/exp092-fresh-pair383-20260909-091549-cdbf7a33/terminal-validation-20260909-155617-utc.json",
+      "experiment": "EXP-105-T383-smoke",
+      "provider": "MLCloud-Galvani",
+      "resource_id": "2861447",
+      "status": "completed-validated-cleaned-gate-failed"
+    },
+    {
+      "accounting_basis": "terminal exact Slurm allocation elapsed29504s on one GPU",
+      "allocated_gpu_hours_accounted": 8.195555555555556,
+      "cleanup_evidence": "run_data/exp105/exp092-fresh-pair383-20260909-091549-cdbf7a33/cleanup-20260909-155617-utc.json",
+      "evidence": "run_data/exp105/exp092-fresh-pair383-20260909-091549-cdbf7a33/terminal-validation-20260909-155617-utc.json",
+      "experiment": "EXP-105-T383-science",
+      "provider": "MLCloud-Galvani",
+      "resource_id": "2861448",
+      "status": "completed-validated-cleaned-gate-failed"
+    },
+    {
+      "accounting_basis": "terminal exact Slurm allocation elapsed1s on one GPU",
+      "allocated_gpu_hours_accounted": 0.0002777777777777778,
+      "cleanup_evidence": "run_data/exp105/exp092-fresh-pair384-20260909-091719-cdbf7a33/cleanup-20260909-155617-utc.json",
+      "evidence": "run_data/exp105/exp092-fresh-pair384-20260909-091719-cdbf7a33/terminal-validation-20260909-155617-utc.json",
+      "experiment": "EXP-105-T384-smoke",
+      "provider": "MLCloud-Galvani",
+      "resource_id": "2861449",
+      "status": "completed-validated-cleaned-gate-failed"
+    },
+    {
+      "accounting_basis": "terminal exact Slurm allocation elapsed29486s on one GPU",
+      "allocated_gpu_hours_accounted": 8.190555555555555,
+      "cleanup_evidence": "run_data/exp105/exp092-fresh-pair384-20260909-091719-cdbf7a33/cleanup-20260909-155617-utc.json",
+      "evidence": "run_data/exp105/exp092-fresh-pair384-20260909-091719-cdbf7a33/terminal-validation-20260909-155617-utc.json",
+      "experiment": "EXP-105-T384-science",
       "provider": "MLCloud-Galvani",
       "resource_id": "2861450",
-      "smoke_job_id": "2861449",
-      "topology": 384,
-      "science_gpu_hours_reserved": 8,
-      "allocation_gpu_hours_ceiling": 9,
-      "status": "running-scoring-startup-validated",
-      "evidence": "run_data/exp105/latest-384.json",
-      "started_at": "2026-09-09T09:18:26+02:00",
-      "startup_evidence": "run_data/exp105/start-validation-20260909-0958.json"
+      "status": "completed-validated-cleaned-gate-failed"
+    },
+    {
+      "accounting_basis": "terminal exact Slurm elapsed0s on one GPU",
+      "allocated_gpu_hours_accounted": 0.0,
+      "cleanup_evidence": "run_data/exp106/exp106-diagnostic383-20260909-185032-ed777435/cleanup-20260909-201200.json",
+      "evidence": "run_data/exp106/terminal-validation-20260909-201057.json",
+      "experiment": "EXP-106-T383-smoke",
+      "provider": "MLCloud-Galvani",
+      "resource_id": "2863757",
+      "status": "completed-validated-cleaned-mechanism-gate-passed"
+    },
+    {
+      "accounting_basis": "terminal exact Slurm elapsed11560s on one GPU",
+      "allocated_gpu_hours_accounted": 3.2111111111111112,
+      "cleanup_evidence": "run_data/exp106/exp106-diagnostic383-20260909-185032-ed777435/cleanup-20260909-201200.json",
+      "evidence": "run_data/exp106/terminal-validation-20260909-201057.json",
+      "experiment": "EXP-106-T383-science",
+      "provider": "MLCloud-Galvani",
+      "resource_id": "2863759",
+      "status": "completed-validated-cleaned-mechanism-gate-passed"
+    },
+    {
+      "accounting_basis": "terminal exact Slurm elapsed0s on one GPU",
+      "allocated_gpu_hours_accounted": 0.0,
+      "cleanup_evidence": "run_data/exp106/exp106-diagnostic384-20260909-185110-ed777435/cleanup-20260909-201200.json",
+      "evidence": "run_data/exp106/terminal-validation-20260909-201057.json",
+      "experiment": "EXP-106-T384-smoke",
+      "provider": "MLCloud-Galvani",
+      "resource_id": "2863771",
+      "status": "completed-validated-cleaned-mechanism-gate-passed"
+    },
+    {
+      "accounting_basis": "terminal exact Slurm elapsed11500s on one GPU",
+      "allocated_gpu_hours_accounted": 3.1944444444444446,
+      "cleanup_evidence": "run_data/exp106/exp106-diagnostic384-20260909-185110-ed777435/cleanup-20260909-201200.json",
+      "evidence": "run_data/exp106/terminal-validation-20260909-201057.json",
+      "experiment": "EXP-106-T384-science",
+      "provider": "MLCloud-Galvani",
+      "resource_id": "2863772",
+      "status": "completed-validated-cleaned-mechanism-gate-passed"
+    },
+    {
+      "accounting_basis": "terminal exact Slurm allocation elapsed0s on one GPU",
+      "allocated_gpu_hours_accounted": 0.0,
+      "cleanup_evidence": "run_data/exp107/exp107-development385-20260909-221330-ed777435/cleanup-20260910-044541.json",
+      "evidence": "run_data/exp107/terminal-validation-20260910-0644.json",
+      "experiment": "EXP-107-T385-smoke",
+      "provider": "MLCloud-Galvani",
+      "resource_id": "2864281",
+      "status": "completed-validated-cleaned-gate-failed"
+    },
+    {
+      "accounting_basis": "terminal exact Slurm allocation elapsed29514s on one GPU",
+      "allocated_gpu_hours_accounted": 8.198333333333334,
+      "cleanup_evidence": "run_data/exp107/exp107-development385-20260909-221330-ed777435/cleanup-20260910-044541.json",
+      "evidence": "run_data/exp107/terminal-validation-20260910-0644.json",
+      "experiment": "EXP-107-T385-science",
+      "provider": "MLCloud-Galvani",
+      "resource_id": "2864282",
+      "status": "completed-validated-cleaned-gate-failed"
+    },
+    {
+      "accounting_basis": "terminal exact Slurm allocation elapsed0s on one GPU",
+      "allocated_gpu_hours_accounted": 0.0,
+      "cleanup_evidence": "run_data/exp107/exp107-development386-20260909-221424-ed777435/cleanup-20260910-044541.json",
+      "evidence": "run_data/exp107/terminal-validation-20260910-0644.json",
+      "experiment": "EXP-107-T386-smoke",
+      "provider": "MLCloud-Galvani",
+      "resource_id": "2864283",
+      "status": "completed-validated-cleaned-gate-failed"
+    },
+    {
+      "accounting_basis": "terminal exact Slurm allocation elapsed29614s on one GPU",
+      "allocated_gpu_hours_accounted": 8.226111111111111,
+      "cleanup_evidence": "run_data/exp107/exp107-development386-20260909-221424-ed777435/cleanup-20260910-044541.json",
+      "evidence": "run_data/exp107/terminal-validation-20260910-0644.json",
+      "experiment": "EXP-107-T386-science",
+      "provider": "MLCloud-Galvani",
+      "resource_id": "2864284",
+      "status": "completed-validated-cleaned-gate-failed"
+    },
+    {
+      "accounting_basis": "terminal exact Slurm elapsed29527s on one GPU",
+      "allocated_gpu_hours_accounted": 8.201944444444445,
+      "evidence": "run_data/exp109/terminal-validation-20260910-151253.json",
+      "experiment": "EXP-109-T387-science",
+      "provider": "MLCloud-Galvani",
+      "resource_id": "2865285",
+      "source": "3c0b017c02db82f672db45adc1b70a03c9ccbe4562647043b3e32163bce12def",
+      "status": "completed-validated-retained"
+    },
+    {
+      "accounting_basis": "terminal exact Slurm elapsed0s on one GPU",
+      "allocated_gpu_hours_accounted": 0.0,
+      "evidence": "run_data/exp109/terminal-validation-20260910-151253.json",
+      "experiment": "EXP-109-T387-smoke",
+      "provider": "MLCloud-Galvani",
+      "resource_id": "2865284",
+      "source": "3c0b017c02db82f672db45adc1b70a03c9ccbe4562647043b3e32163bce12def",
+      "status": "completed-validated-retained"
+    },
+    {
+      "accounting_basis": "terminal exact Slurm elapsed29558s on one GPU",
+      "allocated_gpu_hours_accounted": 8.210555555555555,
+      "evidence": "run_data/exp109/terminal-validation-20260910-151253.json",
+      "experiment": "EXP-109-T388-science",
+      "provider": "MLCloud-Galvani",
+      "resource_id": "2865287",
+      "source": "3c0b017c02db82f672db45adc1b70a03c9ccbe4562647043b3e32163bce12def",
+      "status": "completed-validated-retained"
+    },
+    {
+      "accounting_basis": "terminal exact Slurm elapsed0s on one GPU",
+      "allocated_gpu_hours_accounted": 0.0,
+      "evidence": "run_data/exp109/terminal-validation-20260910-151253.json",
+      "experiment": "EXP-109-T388-smoke",
+      "provider": "MLCloud-Galvani",
+      "resource_id": "2865286",
+      "source": "3c0b017c02db82f672db45adc1b70a03c9ccbe4562647043b3e32163bce12def",
+      "status": "completed-validated-retained"
+    },
+    {
+      "accounting_basis": "terminal exact Slurm elapsed29365s on one GPU",
+      "allocated_gpu_hours_accounted": 8.156944444444445,
+      "evidence": "run_data/exp112/terminal-validation-20260910-232834.json",
+      "experiment": "EXP-112-T393-science",
+      "provider": "MLCloud-Galvani",
+      "resource_id": "2866901",
+      "source": "87cacf80e54db3112fb74105f4792c1f676d048c09eda75ec376c82d5946c3da",
+      "status": "completed-validated-retained"
+    },
+    {
+      "accounting_basis": "terminal exact Slurm elapsed0s on one GPU",
+      "allocated_gpu_hours_accounted": 0.0,
+      "evidence": "run_data/exp112/terminal-validation-20260910-232834.json",
+      "experiment": "EXP-112-T393-smoke",
+      "provider": "MLCloud-Galvani",
+      "resource_id": "2866900",
+      "source": "87cacf80e54db3112fb74105f4792c1f676d048c09eda75ec376c82d5946c3da",
+      "status": "completed-validated-retained"
+    },
+    {
+      "accounting_basis": "terminal exact Slurm elapsed29362s on one GPU",
+      "allocated_gpu_hours_accounted": 8.15611111111111,
+      "evidence": "run_data/exp112/terminal-validation-20260910-232834.json",
+      "experiment": "EXP-112-T394-science",
+      "provider": "MLCloud-Galvani",
+      "resource_id": "2866903",
+      "source": "87cacf80e54db3112fb74105f4792c1f676d048c09eda75ec376c82d5946c3da",
+      "status": "completed-validated-retained"
+    },
+    {
+      "accounting_basis": "terminal exact Slurm elapsed0s on one GPU",
+      "allocated_gpu_hours_accounted": 0.0,
+      "evidence": "run_data/exp112/terminal-validation-20260910-232834.json",
+      "experiment": "EXP-112-T394-smoke",
+      "provider": "MLCloud-Galvani",
+      "resource_id": "2866902",
+      "source": "87cacf80e54db3112fb74105f4792c1f676d048c09eda75ec376c82d5946c3da",
+      "status": "completed-validated-retained"
+    },
+    {
+      "accounting_basis": "terminal exact Slurm elapsed0s on one GPU",
+      "allocated_gpu_hours_accounted": 0.0,
+      "cleanup_evidence": "run_data/exp113/exp113-overnight-20260911-013002-597f3c4a/cleanup.json",
+      "evidence": "run_data/exp113/exp113-overnight-20260911-013002-597f3c4a/terminal-validation.json",
+      "experiment": "EXP-113-114-a-smoke",
+      "provider": "MLCloud-Galvani",
+      "resource_id": "2867815",
+      "source": "597f3c4adfacbbbe91193fd03743b8323ed20da93b29b4e42603eface22cbaf9",
+      "status": "completed-validated-cleaned"
+    },
+    {
+      "accounting_basis": "terminal exact Slurm elapsed22520s on one GPU",
+      "allocated_gpu_hours_accounted": 6.2555555555555555,
+      "cleanup_evidence": "run_data/exp113/exp113-overnight-20260911-013002-597f3c4a/cleanup.json",
+      "evidence": "run_data/exp113/exp113-overnight-20260911-013002-597f3c4a/terminal-validation.json",
+      "experiment": "EXP-113-114-a-science",
+      "provider": "MLCloud-Galvani",
+      "resource_id": "2867817",
+      "source": "597f3c4adfacbbbe91193fd03743b8323ed20da93b29b4e42603eface22cbaf9",
+      "status": "completed-validated-cleaned"
+    },
+    {
+      "accounting_basis": "terminal exact Slurm elapsed1s on one GPU",
+      "allocated_gpu_hours_accounted": 0.0002777777777777778,
+      "cleanup_evidence": "run_data/exp113/exp113-overnight-20260911-013002-597f3c4a/cleanup.json",
+      "evidence": "run_data/exp113/exp113-overnight-20260911-013002-597f3c4a/terminal-validation.json",
+      "experiment": "EXP-113-114-b-smoke",
+      "provider": "MLCloud-Galvani",
+      "resource_id": "2867818",
+      "source": "597f3c4adfacbbbe91193fd03743b8323ed20da93b29b4e42603eface22cbaf9",
+      "status": "completed-validated-cleaned"
+    },
+    {
+      "accounting_basis": "terminal exact Slurm elapsed22278s on one GPU",
+      "allocated_gpu_hours_accounted": 6.1883333333333335,
+      "cleanup_evidence": "run_data/exp113/exp113-overnight-20260911-013002-597f3c4a/cleanup.json",
+      "evidence": "run_data/exp113/exp113-overnight-20260911-013002-597f3c4a/terminal-validation.json",
+      "experiment": "EXP-113-114-b-science",
+      "provider": "MLCloud-Galvani",
+      "resource_id": "2867819",
+      "source": "597f3c4adfacbbbe91193fd03743b8323ed20da93b29b4e42603eface22cbaf9",
+      "status": "completed-validated-cleaned"
+    },
+    {
+      "accounting_basis": "Exact terminal Slurm one-GPU elapsed seconds",
+      "allocated_gpu_hours_accounted": 0.0,
+      "evidence": "run_data/exp116/failure-closure.json",
+      "experiment": "EXP-116-a-smoke",
+      "provider": "MLCloud-Galvani",
+      "resource_id": "2868904",
+      "source": "4bee8d65838513f1110551182a53f15c8554dadb2a7dc5c294c0d29442552a61",
+      "status": "terminal-probe-failure-evidence-retained"
+    },
+    {
+      "accounting_basis": "Exact terminal Slurm one-GPU elapsed seconds",
+      "allocated_gpu_hours_accounted": 0.05333333333333334,
+      "evidence": "run_data/exp116/failure-closure.json",
+      "experiment": "EXP-116-a-science",
+      "provider": "MLCloud-Galvani",
+      "resource_id": "2868905",
+      "source": "4bee8d65838513f1110551182a53f15c8554dadb2a7dc5c294c0d29442552a61",
+      "status": "terminal-probe-failure-evidence-retained"
+    },
+    {
+      "accounting_basis": "Exact terminal Slurm one-GPU elapsed seconds",
+      "allocated_gpu_hours_accounted": 0.0,
+      "evidence": "run_data/exp116/failure-closure.json",
+      "experiment": "EXP-116-b-smoke",
+      "provider": "MLCloud-Galvani",
+      "resource_id": "2868906",
+      "source": "4bee8d65838513f1110551182a53f15c8554dadb2a7dc5c294c0d29442552a61",
+      "status": "terminal-probe-failure-evidence-retained"
+    },
+    {
+      "accounting_basis": "Exact terminal Slurm one-GPU elapsed seconds",
+      "allocated_gpu_hours_accounted": 0.05138888888888889,
+      "evidence": "run_data/exp116/failure-closure.json",
+      "experiment": "EXP-116-b-science",
+      "provider": "MLCloud-Galvani",
+      "resource_id": "2868907",
+      "source": "4bee8d65838513f1110551182a53f15c8554dadb2a7dc5c294c0d29442552a61",
+      "status": "terminal-probe-failure-evidence-retained"
+    },
+    {
+      "accounting_basis": "Exact terminal Slurm one-GPU elapsed seconds",
+      "allocated_gpu_hours_accounted": 0.0,
+      "evidence": "run_data/exp116r/calibration-review.json",
+      "experiment": "EXP-116R-a-smoke",
+      "provider": "MLCloud-Galvani",
+      "resource_id": "2868916",
+      "source": "e6d7385c118240f772094ecad8942399d91cf1bb5382ca259bfcc925449128e2",
+      "status": "terminal-calibration-prefix-evidence-retained"
+    },
+    {
+      "accounting_basis": "Exact terminal Slurm one-GPU elapsed seconds",
+      "allocated_gpu_hours_accounted": 1.1111111111111112,
+      "evidence": "run_data/exp116r/calibration-review.json",
+      "experiment": "EXP-116R-a-science",
+      "provider": "MLCloud-Galvani",
+      "resource_id": "2868917",
+      "source": "e6d7385c118240f772094ecad8942399d91cf1bb5382ca259bfcc925449128e2",
+      "status": "terminal-calibration-prefix-evidence-retained"
+    },
+    {
+      "accounting_basis": "Exact terminal Slurm one-GPU elapsed seconds",
+      "allocated_gpu_hours_accounted": 0.0,
+      "evidence": "run_data/exp116r/calibration-review.json",
+      "experiment": "EXP-116R-b-smoke",
+      "provider": "MLCloud-Galvani",
+      "resource_id": "2868918",
+      "source": "e6d7385c118240f772094ecad8942399d91cf1bb5382ca259bfcc925449128e2",
+      "status": "terminal-calibration-prefix-evidence-retained"
+    },
+    {
+      "accounting_basis": "Exact terminal Slurm one-GPU elapsed seconds",
+      "allocated_gpu_hours_accounted": 1.1083333333333334,
+      "evidence": "run_data/exp116r/calibration-review.json",
+      "experiment": "EXP-116R-b-science",
+      "provider": "MLCloud-Galvani",
+      "resource_id": "2868919",
+      "source": "e6d7385c118240f772094ecad8942399d91cf1bb5382ca259bfcc925449128e2",
+      "status": "terminal-calibration-prefix-evidence-retained"
     }
-  ]
+  ],
+  "historical_gpu_hours_ceiling_superseded": 104
 }

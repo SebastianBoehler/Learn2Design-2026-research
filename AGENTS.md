@@ -8,6 +8,19 @@ Read these files in order before changing this checkout:
 4. `research_artifact/PAPER.md` — current evidence narrative.
 5. `research_artifact/catalog/experiments.json` — normalized experiment decisions.
 
+## Research reasoning
+
+Before proposing or evaluating experiments, read
+[Research approach](docs/agents/research-approach.md). Reproduce the strongest
+complete baseline early; distinguish mechanism checks from endpoint gains;
+evaluate changes against both that reference and our submitted method. Record
+what would change the next decision before spending compute.
+
+Keep that guide current after meaningful results, failures or retrospectives.
+Update supported lessons and revise contradicted advice with evidence links;
+label tentative findings and keep campaign status in `STATUS.md`. Routine
+repo-local learning updates are authorized; keep this entry point short.
+
 ## Authority
 
 - Frozen raw JSON and its source fingerprints override derived tables, reports,

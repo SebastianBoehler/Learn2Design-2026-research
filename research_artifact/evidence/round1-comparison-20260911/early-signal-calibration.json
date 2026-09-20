@@ -1,0 +1,123 @@
+{
+  "official_ranking": [
+    {
+      "minutes": 15,
+      "spearman_with_final": 0.6732105104198127,
+      "pair_order_agreement": 0.7552602436323367,
+      "eventual_top10_in_early_top10": 8,
+      "eventual_top5_in_early_top5": 4,
+      "eventual_top5_early_ranks": [
+        1,
+        4,
+        3,
+        2,
+        7
+      ]
+    },
+    {
+      "minutes": 30,
+      "spearman_with_final": 0.7612503775294472,
+      "pair_order_agreement": 0.8106312292358804,
+      "eventual_top10_in_early_top10": 9,
+      "eventual_top5_in_early_top5": 5,
+      "eventual_top5_early_ranks": [
+        1,
+        4,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "minutes": 60,
+      "spearman_with_final": 0.895499848988221,
+      "pair_order_agreement": 0.875968992248062,
+      "eventual_top10_in_early_top10": 9,
+      "eventual_top5_in_early_top5": 5,
+      "eventual_top5_early_ranks": [
+        1,
+        5,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "minutes": 120,
+      "spearman_with_final": 0.9557535487768045,
+      "pair_order_agreement": 0.9224806201550387,
+      "eventual_top10_in_early_top10": 9,
+      "eventual_top5_in_early_top5": 5,
+      "eventual_top5_early_ranks": [
+        1,
+        3,
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "minutes": 180,
+      "spearman_with_final": 0.9835397160978556,
+      "pair_order_agreement": 0.9612403100775194,
+      "eventual_top10_in_early_top10": 9,
+      "eventual_top5_in_early_top5": 5,
+      "eventual_top5_early_ranks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "local_comparisons": [
+    {
+      "receipt": "run_data/exp109/terminal-validation-20260910-151253.json",
+      "topology": 387,
+      "control": "rank4",
+      "candidate_minus_control": {
+        "3600": 0.02173959265700459,
+        "7200": -0.026290742437051873,
+        "14400": -0.053990076590611016
+      }
+    },
+    {
+      "receipt": "run_data/exp109/terminal-validation-20260910-151253.json",
+      "topology": 388,
+      "control": "rank4",
+      "candidate_minus_control": {
+        "3600": 0.0008385491792043953,
+        "7200": -0.0026958273979414415,
+        "14400": -0.007770060407111867
+      }
+    },
+    {
+      "receipt": "run_data/exp112/terminal-validation-20260910-232834.json",
+      "topology": 393,
+      "control": "control",
+      "candidate_minus_control": {
+        "3600": -0.21991832815567847,
+        "7200": -0.224799155156726,
+        "14400": -0.24837043209774948
+      }
+    },
+    {
+      "receipt": "run_data/exp112/terminal-validation-20260910-232834.json",
+      "topology": 394,
+      "control": "control",
+      "candidate_minus_control": {
+        "3600": -0.2835617552002859,
+        "7200": -0.5653441561152059,
+        "14400": -0.8167829702414846
+      }
+    }
+  ],
+  "limitations": [
+    "Retrospective calibration across 43 different methods, not within-family variant validation.",
+    "Official early ranks aggregate ten matched topologies; fewer-topology screens have more uncertainty.",
+    "Early checkpoints can be sampled upper bounds.",
+    "Both EXP109 reference pairs rank the candidate worse at one hour, better at four hours.",
+    "Preserve the nominal four-hour event schedule; short prefixes cannot test inactive late interventions."
+  ]
+}

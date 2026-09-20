@@ -1,5 +1,11 @@
 # Originality constraint and source provenance
 
+September10 11:48 update: [Submission-first decision](2026-09-10-submission-first.md)
+supersedes earlier successor and delivery priorities below. Approximate native rank4
+performance plus a large improvement over submission48 is required; strict
+rank4 superiority is a stretch goal. Old-submission improvement alone is insufficient.
+Running experiment gates and honest source attribution remain unchanged.
+
 Updated September 8, 2026, 21:05 CEST after the user's explicit clarification.
 This decision supersedes earlier public-native fallback, geometry nomination,
 public-package preparation and automatic geometry384 follow-up instructions.

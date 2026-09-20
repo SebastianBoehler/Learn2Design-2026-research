@@ -1,5 +1,1627 @@
 # Current Learn2Design status
 
+## September20: recorder smoke completed; measured replay verified
+
+User authorized an additional recorder-only lane. Galvani/gfh527/gehler jobs
+**2899597** (infrastructure gate) and **2899598** (recorder) both completed with
+exit `0:0`; the recorder allocation lasted 307 seconds. Exact accounting is in
+`run_data/recorder-smoke/accounting.json`. Source:
+`03cc92e6129f7a63fc18fc86c219e1f342818e4a8db2394c1cbdb75aff85446f`.
+Deployment: `run_data/recorder-smoke/prepared-03cc92e6129f/dispatched.json`.
+Remote root:
+`/mnt/lustre/work/gehler/gfh527/learn2design/recorder-smoke-20260920-030252-03cc92e6`.
+
+The [protocol](lab/telemetry/smoke_protocol.md) uses public reused topology402,
+optimizer seed130101, eight candidates, and deliberately short selection/elite-hop
+schedules. This is an instrumentation check, not a method comparison. The worker
+validated 136 populations /1088 evaluated states against Objective loss and
+feasibility history, with 14 replacement/reset events. One refused final batch
+is an explicit coverage gap. Measured recorder work: 0.971 seconds during a
+120.75-second scored run; this is not a four-hour storage/throughput guarantee.
+109 recorder/control-plane checks passed before dispatch.
+
+Local result and controller terminal are retained; result SHA-256:
+`76891de9f41b57da444ed909424b2285aaa9d4f37debebe9b2d526966be372d3`.
+Full trajectory SHA-256:
+`98700c6c2a733628c40245a81e7ba53720c019bfc2f85b499b54fb9412667d07`.
+Full trajectory (3961853 bytes), both jobs' logs, identities, terminal records and
+results are retained under `run_data/recorder-smoke/retained/`. Bounded chunk
+transfer recovered a stalled bulk download; no MFA refresh was ultimately needed.
+All raw hashes match their terminal-bound results. Local validation/export and
+browser checks passed: playback, scrubbing, candidate selection, drag rotation,
+320/390px layout, and missing-export error/recovery. The viewer has 1088 measured
+states, 11 replacements and 3 moment resets. Retention/QA receipt:
+`run_data/recorder-smoke/retention.json`; explorer export:
+`run_data/search-explorer/trajectory.json`.
+Preserve the remote evidence; no cleanup or replacement job is authorized.
+The [future recorder adapter](lab/telemetry/README.md) is opt-in and captures the
+main loop; screening/refinement prefixes are explicitly outside its coverage.
+
+## September19,13:15CEST /19:15Shanghai: EXP124 submitted, queued
+
+User explicitly authorized starting now. Smoke2898293 is PENDING(Resources);
+two-GPU science2898294 is PENDING(Dependency), afterok its own smoke. Observed
+11:15UTC in `run_data/exp124/observation-20260919-111501.json`; a scheduler start
+estimate is not a promise or scored start. Do not redeploy or submit a duplicate.
+Both exact source-bound identities verified: Galvani/gfh527/gehler,
+a100-galvani/QOSnormal. Scientific source:
+`68c765f015eaa28df5f8fba58f48e378318418362e4a02f98e895fe4f06d4776`.
+Root `/mnt/lustre/work/gehler/gfh527/learn2design/exp124-correlated-proposals-20260919-111401-68c765f0`;
+local `run_data/exp124/prepared-68c765f015ea`. Exact pointer `run_data/exp124/latest.json`.
+
+Frozen [preregistration](lab/correlated_proposals/preregistration.md): C changes
+only native initial-screen noise correlations; Q orientation diagnostic; N native,
+S213, R fixed refinement controls. Four30min paired diagnostics then conditional
+twenty4h arms, with balanced C/N repeats on411/412 and sealed413/414 confirmation.
+New topology candidates passed local JSON/archive identity-history checks; fresh
+runtime base/corpus checks remain mandatory before any scoring. No reserved seeds
+used.138focused/control-plane tests passed before dispatch. Offline controller
+uses retained pinned123environment read-only, no pip/network admission or heartbeat.
+One5min oneGPU smoke plus47h55 twoGPU science≤95.916667allocatedGPUh;
+scientific gates may stop early, never shorten4h arms or launch replacements.
+Old heartbeat was deleted at user request. No new automation, upload, cleanup,
+cancellation or successor authorized; submission213 unchanged. All older evidence/
+accounting obligations remain recorded and reservations preserved.
+
+## September19: next48h preparation authorized; heartbeat removed
+
+User requested scheduling the proposed campaign and removing the heartbeat.
+Automation `complete-exp-082-e1-on-galvani` was deleted as explicitly requested;
+this does not close EXP118/120/121/122/123 evidence/accounting obligations.
+The new campaign is not yet queued: implementation, source/seed/runtime gates
+and held-controller dispatch must pass first. Proposed start is being clarified;
+the controller must not depend on a heartbeat for any scientific admission.
+EXP118 consolidation now revalidates all26local rows and exact terminal identities,
+44.799444allocatedGPUh; no debit or reservation release has occurred. Receipt:
+`run_data/exp118/per-file-closure-20260919/consolidated-validation.json`.
+
+## September19: EXP118 last missing local result and arrays validated
+
+Bounded per-file retrieval recovered block11/a (science2869122, topology399,
+refine64) plus all four retained NPZs. Remote/local hashes match; frozen118
+source fingerprint and `read_result` validator pass, including array identities
+and full4h endpoint0.1064833876. Receipt:
+`run_data/exp118/per-file-closure-20260919/validation.json`.
+Together with the earlier22+3validated rows, local result/array coverage is now
+26/26; this turn revalidated only the last row. Consolidated terminal/accounting
+closure is still pending: no debit, reservation release or remote cleanup.
+EXP120/121/122/123 obligations remain; heartbeat retained. No new science or upload.
+
+## September19: literature review and next48h proposal, not launched
+
+New [all-history synthesis](docs/research/2026-09-19-all-history-synthesis.md),
+[primary literature review](docs/research/2026-09-19-literature-review.md),
+[candidate specification](docs/research/2026-09-19-correlated-proposals.md),
+[48h proposal](docs/research/2026-09-19-48h-proposal.md) and
+[measured log](docs/research/2026-09-19-research-log.md).
+Recommendation: test donor-correlated initial jitter on complete native, rather
+than another refinement-rate change. It is an unimplemented hypothesis; only a
+retained-array/CPU algebra check ran. The proposed positive path has20full4h arms,
+native/213/refinement controls and95.916667maximum allocatedGPUh. Exact fresh
+seed identities, implementation/source freeze and separate approval block launch.
+No GPU/cloud/portal actions; submission213 and evidence-closure heartbeat unchanged.
+EXP118/120/121/122/123raw/array/accounting obligations remain pending.
+
+## September19: fresh-task retrospective and handoff
+
+See docs/research/2026-09-19-thread-retrospective.md and
+docs/research/2026-09-19-next-thread-handoff.md. The next task should begin with
+measured primary literature research and all-history context, then propose a
+two-lane48h campaign. No new GPU dispatch or portal mutation is authorized by
+the handoff. All118/120/121/122/123closure obligations remain pending.
+
+## September19: EXP123 completed normally; development gate failed
+
+Reconnected through explicit SSH socket ~/.ssh/galvani-codex.sock. Receipt
+run_data/exp123/compact-20260919-092652.json confirms smoke2889067 and science
+2889068 COMPLETED0:0, exact queue empty. Science used133691seconds on2GPUs
+(74.272778GPUh); ended September18,15:09CEST /21:09Shanghai. Blocks0–9 complete:
+two diagnostic arms and eighteen4h arms. The410extension was not launched.
+The final summary's incomplete panel refers to410, not missing408/409results.
+Equal-topology means, averaging every replicate within topology:
+D=-0.1408614338,N=-0.1742383865,R=-0.1474081741,S=-0.1618948340.
+D is worse than native by0.0333769527,R by0.0065467402,S by0.0210334002.
+On409 D=-0.4810545770 slightly beats N=-0.4705552598 and R=-0.4580508361,
+but trails S=-0.4859802671; this does not offset408losses. Mechanism pass did
+not translate into mean endpoint gain. Do not promote this multiplier or infer
+all refinement is ineffective. No infrastructure failure, successor or upload.
+Full local raw/array closure and once-only debit remain pending for123and older
+campaigns; all reservations and roots retained. Submission213 unchanged.
+
+## September17,23:10CEST /September18,05:10Shanghai: complete408panel favors controls
+
+Receipt run_data/exp123/observation-20260917-211035.json: exact2889068 RUNNING;
+blocks0–5 complete. Fourth D408=0.2198401287 vs S213=0.1621905991 at4h.
+All four D408 mean0.1993317094 versus native two-repeat mean0.1220784868,
+R0.1632344880 and S0.1621905991. D-minus-N=+0.0772532226,
+D-minus-R=+0.0360972213,D-minus-S=+0.0371411102 (all worse).
+D repeat range0.0952772469; N range0.3968361275. This complete one-topology
+panel provides no endpoint gain despite the mechanism pass; it is not the
+two-topology development verdict. R/S each have one run, not measured stability.
+Block6 N/D409 began20:52:37UTC (22:52CEST /Sep18 04:52Shanghai). The controller
+continues409as preregistered;410remains conditional on block9. No manual stop,
+retry, new allocation or upload. Source-bound remote result hashes verified;
+full local raw/array closure and exact terminal accounting remain pending.
+
+## September17,19:06CEST /September18,01:06Shanghai: third D408 repeat loses to R
+
+Receipt run_data/exp123/observation-20260917-170601.json: exact2889068 RUNNING,
+block4 completed D0.2559189629 vs R0.1632344880 at4h (D worse by0.0926844748).
+All three D408 repeats now average0.1924955696, range0.0952772469; native408
+two-repeat mean0.1220784868. The initial two close D repeats did not establish
+stability: this third repeat materially widens the range. No causal attribution
+or final development verdict; fourth D and S408are still running,409unlaunched.
+Block5 S/D408 scoring began16:47:07UTC (18:47CEST /Sep18 00:47Shanghai),
+with4h endpoints expected about22:47CEST /Sep18 04:47Shanghai. Autonomous
+controller continues unchanged; no manual gate, retry, upload or source edits.
+Remote result hashes verified by observer; full local raw/array closure pending.
+
+## September17,16:32CEST /22:32Shanghai: EXP123 running; mechanism passed
+
+Exact science2889068 RUNNING on galvani-cn202; smoke2889067 COMPLETED0:0.
+Receipt run_data/exp123/observation-20260917-143225.json verifies source/job identity
+and remote result hashes. Blocks0–3 complete; block4 D/R408 began12:41:43–45UTC
+(14:41CEST /20:41Shanghai). Its4h endpoints are due about18:41CEST /Sep18 00:41
+Shanghai, subject to normal finalization. No intervention or successor submitted.
+Mechanism gate passed: R response0.112246 versus D0.055536 (about50.5%smaller),
+but unperturbed noise is substantial (R0.094165,D0.034436). This is a heuristic
+sensitivity pass, not isolated causal proof or endpoint improvement.
+Native406 repeats -0.082949/-0.096545. First408 pairs: D0.160926/0.160642;
+N0.320497/-0.076340. Partial Dmean0.160784 vs Nmean0.122078: D worse by0.038705.
+Native408spread0.396836 is much larger than Dspread0.000284; only two repeats
+on one topology, with two more D and R/S controls pending. No development verdict
+yet;409and gated410remain unlaunched. Autonomous progression continues as frozen.
+Full local raw/array closure and terminal accounting remain pending.
+
+## September17,16:30CEST /22:30Shanghai: observation blocked by SSH authentication
+
+One bounded EXP123 observer attempt failed with keyboard-interactive permission
+denied (SSH exit255). No new scheduler/result receipt was obtained. Last verified
+science2889068 state remains the September16,23:59UTC PENDING(Resources) receipt;
+current execution state is unknown, not inferred from elapsed time or queue ETA.
+The on-cluster controller does not require SSH or heartbeat admission to proceed.
+No retry, new job, source mutation, transfer, cancellation or upload performed.
+All existing raw-evidence closure and accounting obligations remain pending.
+
+## September17,01:59CEST /07:59Shanghai: EXP123 dispatched, waiting for resources
+
+Smoke2889067 COMPLETED0:0; two-GPU science2889068 PENDING(Resources).
+Receipt run_data/exp123/observation-20260916-235948.json. Source
+fecfe302273723d9c6c136c4139b31bfb9892647dd0c3fe0b95f68e9006f0e2e;
+local run_data/exp123/prepared-fecfe3022737; exact remote root in latest.json.
+129prelaunch tests passed; prior metadata audit covers2729files,132base hashes,
+805topology strings and no408–410seed matches. This is local metadata scope, not
+individual revalidation of every historical run. On-cluster freshness/runtime
+checks and scoring have not started. Scheduler estimate03:39:49CEST /09:39:49
+Shanghai is tentative, not a start promise. The controller advances without
+laptop/internet/heartbeat and stops on failed mechanism/development/contract gates.
+See docs/research/2026-09-17-exp123-dispatch.md for the complete two-lane schedule.
+Existing heartbeat now monitors123and retains118/120/121/122closure obligations.
+No extra dispatch, upload, cleanup or cancellation; submission213 unchanged.
+
+## September17: EXP123 authorized; prelaunch validation in progress
+
+User explicitly authorized starting the conditional two-lane campaign. SSH access
+restored; no EXP123 job dispatched yet. Future-only implementation/preregistration:
+lab/gentle_refinement/. Sixteen selected EXP122 NPZs now pass file and array hashes;
+see docs/research/2026-09-17-exp122-numerical-review.md. Small initial differences
+amplify during refinement; endpoint causality remains unproven. Remaining launch
+gates: complete local/control-plane tests, frozen historical audit, source bundle,
+live cluster preflight. On-cluster zero-evaluation freshness precedes all scoring.
+No upload, source mutation of completed campaigns, or old evidence closure implied.
+
+## September17: retrospective and conditional next48h proposal prepared
+
+See docs/research/2026-09-17-exp122-retrospective.md and
+docs/research/2026-09-17-next-48h-proposal.md. No dispatch authorized or performed.
+Proposed diagnosis precedes a refinement-only0.2to0.1step-multiplier experiment,
+with native repeats, matched4h native/R/213controls and conditional fresh extension.
+Gradient magnitude remains unmeasured locally; retained NPZ retrieval, source tests
+and all-history seed/base/corpus checks are blocking prelaunch prerequisites.
+
+## September17,00:35CEST: EXP122 completed; full-budget development gate failed
+
+Exact science2883667 COMPLETED0:0,119607seconds on2GPUs (66.448333GPUh);
+smoke2883666 COMPLETED0:0,1second on1GPU. Exact queue empty. Science ended
+September17,00:07CEST /06:07Shanghai. Blocks0–9 completed20arms,16at4h.
+Block9 gate failed autonomously;407blocks10–12 were not launched, not negative
+results. No successor running or authorized; submission213 remains unchanged.
+F averages all three repeats per topology:405=0.2522540826,406=-0.0947917424.
+Two-topology Fmean0.0787311701 versus R0.0350285191, N-0.0024612005,
+S0.2170317762. F-minus-R+0.0437026510; F-minus-N+0.0811923706;
+F-minus-S-0.1383006061. Better than213 here, but not native or mixed refinement.
+Repeat spreads0.0546171480/0.2994544320 also exceed final eligibility limit.
+Summary's incomplete matched factorial panel refers to the unlaunched407
+extension; the405/406development panel is complete. No infrastructure failure.
+Receipt run_data/exp122/observation-20260916-223452.json retains source-bound
+worker/gate summaries and scheduler accounting, not full local raw/array closure.
+All118/120/121/122reservations retained pending exact closure and once-only debit.
+
+## September16,20:30CEST: EXP122 native reference wins405; final development pair running
+
+Block8 four-hour405: F0.2471602117 versus N0.1617316606. All three F405
+repeats now complete, mean0.2522540826: better than R0.2761095727 and
+S0.2894728741, but worse than N by0.0905224220. Spread0.0546171480 remains
+above final eligibility limit. These are worker receipts, not local raw closure.
+Exact2883667 RUNNING; block9 N/F406 began18:06:52UTC,
+20:06:52CEST /September17,02:06:52Shanghai. Its results determine block9
+continuation gate; no407 launch inferred yet. Existing repeat-spread exclusion
+still applies irrespective of that gate. No manual change to frozen campaign.
+Receipt run_data/exp122/observation-20260916-183018.json. All reservations and
+raw/array closure obligations retained; no upload or additional dispatch.
+
+## September16,16:50CEST: EXP122 reconnected; fresh repeat spread exceeds limit
+
+Receipt run_data/exp122/observation-20260916-145010.json confirms2883667 RUNNING,
+blocks0–7 worker-validated, block8 F/N405 scoring since14:01:44UTC.
+New four-hour rows:406 R-0.2060525345 versus F0.0859103544;
+405 F0.2821095921 versus S0.2894728741;
+406 S0.1445906784 versus F-0.2135440776.
+F repeats already span0.0546171480 on405 and0.2994544320 on406, both above
+the frozen0.05 final eligibility limit. A third repeat cannot reduce these
+ranges: final eligibility cannot pass under the current protocol. This is not
+the block9 continuation gate, which still awaits all three F repeats and N
+controls; no manual stop or change to the authorized coordinator.
+Results remain mixed against R and favorable in the paired S comparisons;
+do not select the best F repeat or claim a settled topology-average gain.
+SSH restored; no infrastructure failure reported. Full local raw/array closure
+and all reservations remain pending. No upload, retry or new dispatch.
+
+## September16,07:54CEST: EXP122 observation authentication expired
+
+One bounded observation failed with SSH keyboard-interactive permission denied.
+No new scheduler/results receipt was obtained. Last verified state at05:13UTC
+was2883667 RUNNING in block5; do not infer completion from elapsed time.
+The on-cluster coordinator needs neither SSH nor heartbeat admission to proceed.
+No retries, job mutations or bulk transfers; closure reservations retained.
+
+## September16,07:13CEST: EXP122 first fresh comparison favors native clocks
+
+Block4 topology405 four-hour worker receipts: F0.2274924441 versus
+R0.2761095727, paired delta-0.0486171287. One fresh pair favors F; its other
+two repeats and native/submission213 controls remain pending, so this is not
+the preregistered topology-average gain or a promotion decision.
+Exact2883667 remains RUNNING. Block5 topology406 R/F began01:45:59UTC,
+03:45:59CEST /09:45:59Shanghai. No failure reported or job mutation.
+Receipt run_data/exp122/observation-20260916-051319.json. Complete local
+raw/array closure and all campaign accounting reservations remain pending.
+
+## September15,23:42CEST: EXP122 candidate repeats complete; fresh panel started
+
+Block3 F/F four-hour topology402 repeats have source-bound worker receipts:
+0.1679414221 and0.1761543726, spread0.0082129505, below0.05.
+Their mean0.1720478973 is worse than block2 R/R mean0.0726789888 by0.0993689086.
+Two repeats on one reused diagnostic topology do not establish improved
+stability or generalization; the candidate has not demonstrated a mean gain.
+Exact2883667 remains RUNNING. Block4 fresh405 F/R began21:40:50UTC,
+23:40:50CEST /September16,05:40:50Shanghai, without observer admission.
+Receipt run_data/exp122/observation-20260915-214209.json. Block9 development
+gate and fresh repeat checks remain pending. No upload or job mutation;
+all raw/array closure obligations and reservations remain intact.
+
+## September15,19:36CEST: EXP122 four-hour reference repeats diverge
+
+Block2 R/R on topology402, optimizer130101 completed with worker validation
+receipts: losses -0.0284189302 and0.1737769078, spread0.2021958380.
+Same base/fork/screen identities and first refinement inputs/losses match;
+first gradient hashes and second-call input hashes differ. Numerical magnitude
+and cause remain unverified. This repeats the stability concern, not a fresh
+topology gain or a candidate gate failure. Counts135776/136808 differ by1032.
+Exact2883667 remains RUNNING; both block3 F/Ffour-hour arms autonomously began
+17:35:43UTC,19:35:43CEST /September16,01:35:43Shanghai. F results remain pending.
+Receipt run_data/exp122/observation-20260915-173613.json retains source-bound
+worker summaries, not complete local raw/array closure. No job changes or upload;
+all118/120/121/122closure obligations and reservations remain intact.
+
+## September15,15:55CEST: EXP122 mechanism gate passed
+
+Exact2883667 remains RUNNING. Four10min R/R,F/Farms passed the fixed-work,
+input-identity and overhead gate; F/Rmean refinement time ratio0.998936.
+First gradient-call inputs and losses match exactly across all four arms,
+but gradient byte hashes differ from the first arm in the other three.
+This localizes a numerical discrepancy to the first refinement gradient call;
+its magnitude and cause remain unverified, and no endpoint benefit is established.
+Both lanes autonomously began block2four-hour R/Rrepeats at13:30:31UTC,
+15:30:31CEST /21:30:31Shanghai. No intervention or new dispatch.
+Receipt run_data/exp122/observation-20260915-135527.json. Older closure obligations
+and all reservations remain intact; no bulk transfer retried.
+
+## September15,15:24CEST: EXP122 running and scoring both lanes
+
+Exact2883667 RUNNING on galvani-cn218. Allocation started12:53:33UTC,
+14:53:33CEST /20:53:33Shanghai, superseding the later queue estimate.
+Maximum47h55 end September17,14:48:33CEST /20:48:33Shanghai.
+Fresh405–407zero-evaluation history/corpus gates passed. Both block0R/R10min
+arms have worker validation receipts with1536refinement points and two gradient
+prefix captures. Both block1F/Farms started timed scoring13:15:33UTC;
+the combined mechanism/overhead gate remains pending. No endpoint gain claimed.
+Receipt run_data/exp122/observation-20260915-132435.json. All progress occurred
+without heartbeat admission; no new dispatch or source change. Older118/120/121
+local raw/array closure and accounting remain pending with reservations retained.
+
+## September15,14:50CEST: EXP122 autonomous successor queued
+
+User authorized another48h two-lane campaign after interpreting121results.
+Exact smoke2883666 COMPLETED0:0(elapsed1second); science2883667 PENDING(Resources),
+held-submit identities verified and released. Science has not started scoring.
+Single2A10047h55 allocation plus5min1GPU smoke <=95.916667allocatedGPUh.
+Full13-block path88.666667scoredGPUh; on-cluster gates can end early.
+Source0cd1d505c65f934d53f4c6a035cd80680ce2997ad35097ecd7600c7f84971a95;
+root /mnt/lustre/work/gehler/gfh527/learn2design/exp122-refinement-clock-20260915-124940-0cd1d505.
+Local run_data/exp122/prepared-0cd1d505c65f; jobs in run_data/exp122/latest.json.
+127prelaunch tests passed, all exact118/120/121predecessor jobs terminal0:0,
+their queues empty. Their local closure/accounting reservations remain intact.
+
+Ftests native clocks after unchanged fixed refinement versus Rmixed-refine,
+S213and Nnative. Paired402repeats first, fresh405/406then gated407; no reserved
+confirmation seeds. Full schedule/gates: lab/refinement_clock/preregistration.md.
+Review: docs/research/2026-09-15-exp121-context-and-exp122.md.
+Latest receipt run_data/exp122/observation-20260915-125159.json. Science queue
+estimate September15,20:59:56CEST /September16,02:59:56Shanghai is provisional,
+not an actual start or promise. Smoke started14:50:49CEST and passed a second later.
+Science maximum end is actual allocation start+47h55; no laptop or heartbeat
+admission required. No upload, retries, extra GPUs, successor or cleanup.
+Local-only observer added after scientific freeze; never sync it into that root.
+Existing heartbeat updated to122monitoring plus118/120/121/122evidence closure;
+it is not needed to admit or continue jobs. No duplicate automation.
+
+## September15: EXP121 completed autonomously; no promotion
+
+Reauthenticated observation run_data/exp121/observation-20260915-122748.json
+confirms smoke2875931 and science2875932 COMPLETED0:0, exact queue empty.
+All15blocks/30arms have source-bound worker validation receipts. Science ended
+September15,08:31:25CEST /14:31:25Shanghai after144517seconds,80.287222GPUh.
+Candidate selection failed the45min gate; the coordinator completed the
+preregistered reference branch without laptop intervention. No candidate4h
+comparisons were launched and no promotion is authorized.
+Fixed refinement beat native on fresh401/402/403 and213 on401/402/404 in their
+paired comparisons, but same-seed repeat variability is material: public3spread
+0.054069 exceeds0.05calibration limit, and fresh402refine repeats differ0.466881.
+These receipts are not complete local raw/array revalidation or official scores.
+All121/118/120accounting reservations remain pending exact closure; no new jobs,
+uploads or cleanup. See docs/research/2026-09-15-exp121-initial-results.md.
+
+## September13,19:18CEST: monitoring authentication expired
+
+One bounded EXP121 observation failed with SSH keyboard-interactive permission
+denied; no fresh scheduler or gate evidence was obtained. Last successful receipt
+run_data/exp121/observation-20260913-163411.json showed2875932 RUNNING with
+both lanes scoring block4. Current progress is unverified, not a job failure.
+The durable coordinator requires no observer connection. No retry, MFA prompt,
+new dispatch or bulk download;121and118/120closure reservations remain intact.
+
+## September13,17:34CEST: EXP121 mechanism gate passed
+
+Exact2875932 remains RUNNING on both GPUs. All six10min R/C/Udiagnostics
+have source-bound worker validation receipts; decision2 retains the candidate
+branch. Equal1536-point refinement and age12continuation meet the frozen
+mechanism/overhead gate. This is not a4h endpoint gain or promotion.
+The coordinator autonomously started the45min screens at15:16:21UTC(laneaR)
+and15:16:15UTC(lanebU),17:16CEST /23:16Shanghai. The short comparison gate
+still awaits all three screen blocks. No intervention or new dispatch occurred.
+Receipt: run_data/exp121/observation-20260913-153413.json.
+EXP118/120local raw/array closure and accounting remain pending; no unchanged
+bulk transfer was retried and all reservations/roots remain retained.
+
+## September13,17:03CEST: EXP121 initial mechanism comparisons progressing
+
+Exact2875932 remains RUNNING; four10min arms (R/C on public8/10) have
+source-bound worker validation receipts. Initial64candidate/merit hashes match
+between R and C on each case, all used1536refinement evaluations with chunk8,
+and Cretained the age12rung state. Refinement times R/C:167.99/168.81seconds
+on8and168.97/170.59seconds on10. These are mechanism diagnostics, not4h gains.
+Uniform-selection control Ustarted15:01:14/15:01:10UTC; full mechanism/overhead
+gate remains pending both Uresults. The durable coordinator advanced without
+heartbeat intervention. No new job, source change or promotion.
+Receipt: run_data/exp121/observation-20260913-150336.json.
+
+## September13,16:22CEST: autonomous EXP121 two-lane allocation running
+
+User explicitly authorized the48h proposal to run without laptop/heartbeat
+connectivity and reaffirmed after interruption. Exact smoke2875931 passed0:0;
+science2875932 is RUNNING on galvani-cn232 with2A100GPUs,8CPUs,64G RAM.
+Actual allocation start September13,16:22:48CEST /22:22:48Shanghai;
+47h55maximum ends September15,16:17:48CEST /22:17:48Shanghai. Runtime and both
+probe/scored identity gates passed. Both lanes started timed scoring at
+September13,16:30:48CEST /22:30:48Shanghai (public8/10refine64mechanisms).
+All four fresh401–404bases passed zero-evaluation historical/corpus separation.
+Native large-batch warmup OOMs recovered before logging using its existing
+batch8path; these retained diagnostics are not a scored execution failure.
+The illustrative September14start in the proposal is superseded by this receipt.
+
+Frozen source013235894d277238da2296219f21f1d49095576d2cc7eb91aac90ea634b07319;
+local run_data/exp121/prepared-013235894d27, exact root and job identities in
+run_data/exp121/latest.json. One durable Slurm coordinator owns both isolated
+GPU lanes, stage barriers and candidate/reference branches.77.5scoredGPUh maximum
+positive path; science plus smoke≤95.916667allocatedGPUh.115prelaunch tests pass.
+No further interactive dispatch or heartbeat admission is required.
+
+Original controller quarantined science while held because equivalent47:55:00
+and1-23:55:00time strings differed. A tested finite-duration normalization repair
+recovered the SAME2875932 without another sbatch call. Separately hashed repair
+bytes reside in controller-recovery-v2; original source/spec/script/attempt/failure
+remain unchanged.68focused regression/controller tests passed after repair.
+Receipts: run_data/exp121/prepared-013235894d27/controller-recovery-v2/recovered.json,
+run_data/exp121/observation-20260913-142656.json and
+[launch handoff](docs/research/2026-09-13-exp121-launch.md).
+118combined tests passed after the repair. No scientific endpoint gain is claimed.
+
+Heartbeat updated to monitoring and evidence/accounting closure only. Do not
+rerun deploy/recovery, launch successors, cancel, clean roots or upload.
+Submission213and reserved1000001–1000005are untouched.118/120closure obligations
+and reservations remain separate and intact; this campaign adds its own reserve.
+
+## September 13: measured research and48h proposal completed
+
+New task01a09a2f-6f87-7ba1-b92e-74c318061861 completed1218seconds of active
+research after orientation,09:58:49–10:19:07UTC. Saved the
+[research log](docs/research/2026-09-13-research-log.md),
+[all-history synthesis](docs/research/2026-09-13-all-history-synthesis.md),
+linked primary-source reviews and
+[complete two-lane48h proposal](docs/research/2026-09-13-48h-proposal.md).
+Recommendation: fixed refine64reference plus gated budget-neutral probe selection,
+with native/213controls;77.5scoredGPUh within96allocatedGPUh including overhead.
+This is a proposal only, not a deployed successor or authority to upload.
+The user already received the completion summary. Submission213 stays unchanged.
+
+Heartbeat closure obligations remain active: EXP118local25/26and EXP120full local
+raw/array validation/accounting are still incomplete. A bounded September13
+heartbeat metadata read succeeded for the missing118row (8,709,447bytes), but
+this neither transferred nor validated it and does not establish repaired bulk
+connectivity. No unchanged bulk download was restarted; keep all frozen roots
+and existing accounting reservations. No new score or operational change.
+
+## September 13: retrospective and research handoff to new task
+
+User explicitly requested a new task in this project for an all-experiment/data
+synthesis,20minutes of measured active scientific literature research, and a
+proposed48-hour experiment schedule. Thread retrospective completed:
+[reasoning and evidence handoff](docs/research/2026-09-13-thread-retrospective.md).
+New task01a09a2f-6f87-7ba1-b92e-74c318061861 was created in this checkout, started,
+and opened in the app. Existing heartbeat complete-exp-082-e1-on-galvani moved
+to that exact task and remains ACTIVE; no duplicate monitor. Launch/prompt records:
+run_data/research-handoff-20260913/. Initial globalCLI startup was rejected as too
+old; the app owns the new task and the user confirmed it now works. No further
+CLI dispatch should contend for that writer. Research completion must be measured
+in the new task; creation is not completion. Scope is research and a proposal, not new
+GPU launches or submission replacement. Existing118/120evidence validation and
+accounting obligations transfer with the heartbeat; all prior science completed.
+
+## September 13, 11:30 CEST: full EXP120 panel complete, numerical Round1 position6
+
+Exact2871247/2871248/2871249/2871250 COMPLETED0:0; queue empty. All14runs
+completed. Frozen cluster endpoint reports ten4h refine64 cases, mean .2175682262,
+numerical position6 in pinned43participant Round1table. Mean/position independently
+recomputed from source-bound receipt; full local raw/array validation still pending.
+Published rank4 mean .1797592251; ours lower on6/10cases but large deficits3,8,10.
+Old submission48 mean .8858373735:75.4% numerical reduction, not a measured75.4%gain
+over current213. A100/H100 and missing official base-hash caveats remain.
+
+Deep64 short mean delta+.0005186254 (roughly tied); wide128+.0300335250 (worse).
+Both win public3 narrowly and lose2; no short mean improvement. Retain fixedrefine64
+as evaluated candidate; no new source, allocations, or submission change.
+
+EXP118 local25/26validation and both campaigns' accounting remain pending transfer.
+Both targeted archives final-row-20260913-093217.tar.gz (118,475136bytes) and
+terminal-evidence-20260913-093218.tar.gz (120,327680bytes) timed out after300seconds;
+failed exit receipts are retained. Do not use these partial archives. Both remote
+roots remain retained. No scheduled or running successor GPU jobs in these campaigns.
+Evidence: run_data/exp120/observation-20260913-0752.json (observed09:30UTC),
+run_data/exp120/full-panel-comparison-20260913.json and
+[panel review](docs/research/2026-09-13-refinement-panel-results.md).
+
+## September 12, 14:30 CEST: first two public four-hour endpoints; short tests running
+
+Authenticated exact remote read verified EXP120 science2871248/2871250 RUNNING.
+Block0 completed successfully on both lanes: refine64 public2 .14957688745460362,
+public3 .3573947946635251, mean .25348584105906435. These are worker-validated
+full14400-second endpoints with retained raw SHA receipts; local full arrays/raw
+validation remains pending transfer. Current block1 deep64/wide128 public2 scored
+starts13:53:03/13:53:01CEST; first1h endpoints expected14:53CEST/20:53Shanghai,
+then paired public3 short tests and remaining eight public4h runs.
+Evidence: run_data/exp120/observation-20260912-123048.json.
+
+Official rank4 on these exact publiccases scored .1508238417/-.0423534314,
+mean .0542352052. We are approximately tied on case2 but substantially worse on3.
+Seven published participants have lower means on these two cases, which is only
+a two-case numerical comparison, not a ten-case rank. A100 versus officialH100
+and missing official base hashes remain comparability limits. At1h case3 ours
+.4390659174 was close to rank4's sampled .4443835914; the large final gap arose
+later. Do not extrapolate a close short prefix into full-budget equivalence.
+Derived evidence: run_data/exp120/two-case-4h-diagnostic-20260912-1231.json.
+
+EXP118 remains25/26 locally validated pending targeted final-row transfer
+run_data/exp118/final-row-20260912-1231.tar.gz; require its success exit receipt
+and archive integrity before use. Earlier failed or partial artifacts
+must not be treated as captures. No source, portal or GPU scheduling changes.
+
+## September 12, 13:51 CEST: both EXP120 allocations running; result reads denied
+
+SSH briefly worked for the exact queue check at11:51:25UTC: science2871248 and
+2871250 RUNNING, ownergfh527/accountgehler/partitiona100-galvani, elapsed4:10:41.
+Both subsequent result-summary and targeted118final-row downloads were denied
+keyboard-interactive authentication. No new endpoint or current block verified;
+do not infer completion from the expected13:48endpoint. EXP118 remains25/26
+locally validated, all26 validated by cluster. No remote mutation or accounting.
+Evidence: run_data/exp120/observation-20260912-1151.json. The zero-byte failed
+run_data/exp118/final-row-20260912-1152.tar.gz has an exit255 receipt and is unusable.
+
+## September 12, 13:27 CEST: 25/26 EXP118 rows locally verified; observation expired
+
+One bounded SSH attempt failed keyboard-interactive authentication. Current EXP120
+progress is unavailable; last verified state remains both scoring at10:02CEST.
+No schedule-based inference, GPU interruption, relaunch or accounting change.
+
+The targeted transfer ended incomplete, but complete members for10/a,10/b,11/b
+were recovered locally and passed the frozen runtime/base/trace/retained-array
+validators. Each raw SHA matches the cluster endpoint receipt. Together with the
+previous22 validated rows,25/26 are locally verified. Combined398 win .1932581003
+versus .2044242716 is now locally validated;399 incumbent .1081434188 also passes.
+Only399 refine64 result/arrays remain missing for local full closure. Its cluster
+validated score .1064833876 and gate-pass report are unchanged from the user update.
+No new performance result to notify. Keep both118 reservations until closure and
+preserve120 reservations. Evidence:
+run_data/exp118/partial-terminal-validation-20260912-1127.json
+run_data/exp118/observation-20260912-1127.json
+
+## September 12, 10:02 CEST: refinement gate passed remotely; EXP120 scoring
+
+EXP118 exact science2869122/2869124 and smokes2869121/2869123 are
+COMPLETED0:0, queue empty. New fresh399 full4h refine64 loss .1064833876 versus
+submission213 .1081434188, delta-.0016600312. Together with fresh397,
+primary mean .1999455779 versus .2608544487, delta-.0609088708; both wins.
+Frozen cluster endpoint validator and both EXP120 predecessor validators report
+all26 valid and development_gate_passed=true. Combined398 full4h .1932581003
+versus .2044242716 remains separate single-topology evidence.
+
+Local full raw validation of new10/11 is pending: both bulk captures timed out.
+Retained exact endpoint/scheduler/progress hashes and caveat:
+run_data/exp118/observation-20260912-0802.json. Partial captures have no capture.json;
+do not treat them as full snapshots. Targeted read-only transfer is in
+run_data/exp118/terminal-targeted-20260912-0810/science-results.tar.gz;
+verify transfer exit/archive completeness before using. Earlier new-results.tar.gz
+was interrupted locally because it included unchanged packages; preserve as partial.
+No remote run interrupted. EXP118 accounting still pending local closure; preserve
+EXP120 reservations when closing only118.
+
+EXP120 science2871248/2871250 RUNNING from09:40:44CEST; ownsmokes passed.
+Both scored starts09:47:40–42CEST, public2/3 refine64. Local progress source,
+assignment, base and A100 runtime checks passed;15minlosses .2747865320/.4520685628.
+First4h endpoints expected13:47:40–42CEST/19:47:40–42Shanghai today. Ten-case
+panel finish remains approximately08:30SundayCEST/14:30Shanghai, queue/overhead
+permitting. No official-rank claim, promotion or submission213 change.
+
+## September 12, 05:44 CEST: EXP120 fully scheduled behind running118
+
+Exact new Galvani science2871248/2871250, ownsmokes2871247/2871249; all PENDING
+and released. Live exact identity/nonce/dependency readback passed:
+2871247 afterok2869122;2871248 afterok2871247;2871249 afterok2869124;
+2871250 afterok2871249. Maximum2concurrentGPUs across both campaigns.
+Full14run balanced plan is durably scheduled inside the two future allocations.
+Source708ffbdc9ba7037028c37a610f059fcc81fb75ab72ec7957d9847457398cdbef,
+archive7fc9d22a9ff704f7bbf80418ca7d58a039599a636d2a3a8f518f2327ead007e7.
+Pointer run_data/exp120/prepared-repo/run_data/exp120/latest.json; capture
+run_data/exp120/prepared-repo/run_data/exp120/capture-20260912-034345-228584.
+Readback run_data/exp120/dependency-readback.json. Initial source transfer failed
+before submission. Exactnonce absence was verified, data transfer resumed, final
+archive/source hashes verified, then unchanged frozen post-upload controller
+dispatch ran once. All four identity ledgers and final jobs.json are retained.
+Never rerun deploy or resume_upload.py: scheduling is complete. Source is frozen.
+
+EXP118 remains running. Block10 combined398reported full4hsuccess .1932581003
+vsincumbent .2044242716, delta-.0111661713; this second-variant result is from
+an exact remote summary, not yet a newly retained full raw-validation capture.
+Primary refine64secondfresh399 remains the final118test, expected09:40CEST.
+Known fully validated refinement397win remains-.1201577104. Do not combine these
+different variants into one two-case confirmation claim.
+
+EXP120 estimates: start after118~09:40Saturday; two new shortvariant panels
+finish~16:00Saturday; full10case4hrefine64mean~08:30SundayCEST/14:30Shanghai.
+Round2deadline savedportalreceipt: SundaySeptember13 13:59CEST/19:59Shanghai.
+Queue delay can reduce margin; no calendar admission cutoff. No portal mutation.
+When118closes, account/release only118reservations and preserve120queued/running
+reservations. Capture each campaign from its own prepared root, never MAIN116R.
+
+## September 12, 05:40 CEST: approved EXP120 successor staged; transfer recovery active
+
+User approved balanced follow-ups: ten full4hrefine64publiccases plus four1h
+deep64/wide128comparisons on public2/3.14runs,44scoredGPUh, two23h30allocations
+plus own5minsmokes (47.166667allocationGPUh ceiling). Source708ffbdc9ba7037028c37a610f059fcc81fb75ab72ec7957d9847457398cdbef;136focused/controller/dependency checks
+passed and defaultrefinement numerical/source equivalence to118verified. Read
+docs/research/2026-09-12-refinement-public-panel.md and prepared120preregistration.
+
+Each new smoke will depend afterok on its matching118sciencejob; each newscience
+follows its smoke. Maximum2concurrentGPUs despite retaining both campaigns
+reservations. Old118rows remain untouched until exact terminal accounting.
+Pointer run_data/exp120/prepared-repo/run_data/exp120/latest.json exists with
+empty lanes as of05:40: NOT YET SCHEDULED. Initial90MiBsource transfer timed out
+before any dispatch; exactnonce absence and no dispatch/identity records verified.
+Data-transfer recovery resumes the same source/root and will execute only the
+unchanged post-upload dispatch body once. Do not rerun deploy or duplicate attempts.
+Recovery helper: run_data/exp120/resume_upload.py; first helper attempt interrupted
+locally before dispatch to fix its missing pointer binding, raw log retained.
+No cloud job was cancelled. New archive7fc9d22a9ff704f7bbf80418ca7d58a039599a636d2a3a8f518f2327ead007e7.
+
+Expected finish~08:30SundayCEST/14:30Shanghai if successor starts promptly;
+Round2deadline savedportalreceipt is13:59CEST/19:59ShanghaiSundaySeptember13.
+No calendar admission cutoff; queue delay may move finish past deadline.
+No authorization to replace submission213.
+
+## September 12, 05:08–05:13 CEST: SSH restored; first fresh refinement win verified
+
+Exact EXP118 science2869122/2869124 remain RUNNING; 22/26 science runs complete,
+two currently scoring block10 and two remaining in block11. All22 completed raw
+results, retained arrays, runtime/source/ZIP/base gates and frozen selection were
+independently validated after complete hash-verified transfer. No failure rows.
+Refine64 won both1hpublicscreens (mean delta-.0365816478); donor64 mean+.0561717705;
+combined approximately tied (-.0002598410) on its different panel. Publiccase2
+replica spread .0112195099. These are prioritization results, not hidden-rank claims.
+
+First full4hfresh397: refine64 .2934077682457409 vs incumbent .4135654786232956,
+delta-.12015771037755474; paired scoredstartskew4.33seconds. This is one valid
+fresh endpoint win. Primary two-topology development gate is not complete.
+Block10 combined/fresh398 vs incumbent ends05:34:37 /05:34:32CEST. At exact3h
+checkpoint .2656305084 vs .2789629678: provisional lead, not final4hresult.
+Then same refine64 candidate gets full4hfresh399, expected finish09:40CEST.
+Submission213 remains finalRound2; all new evidence targetsRound3. No resubmission,
+cancellation or new allocation. Evidence/review:
+run_data/exp118/prepared-repo/run_data/exp118/capture-20260912-030849-774351
+run_data/exp118/overnight-review-20260912-0308.json
+
+## September 12, 04:49 CEST: observation blocked by expected SSH expiry
+
+One bounded EXP118 capture attempt was denied by keyboard-interactive SSH
+authentication. Current job states/results are unverified; last successful live
+capture remains September11 11:41CEST (both block0 replicas scoring). Do not infer
+progress from the timetable. Existing Slurm allocations do not require SSH, so
+this observation failure is not evidence that they stopped. No remote mutation,
+resubmission, cancellation or accounting. Keep monitoring; do not repeatedly ask
+for MFA during the user's flight. Evidence: run_data/exp118/observation-20260912-0249.json.
+
+## September 11, 11:41: autonomous transition verified; block0 scoring
+
+EXP118 science2869122/2869124 remain RUNNING. Both passed mechanism checks
+transitioned automatically to submitted-method publiccase2 replicas: laneA
+11:39:25.852 CEST, laneB11:38:41.378 CEST. Full1hendpoints expected12:39:26 /
+12:38:42. Capture hashes, runtime gates, exact job/source/ZIP, separate seeds,
+zero entry evaluations, paired base identity and probe/scored identities verified
+locally. No lane failure rows. Capture:
+run_data/exp118/prepared-repo/run_data/exp118/capture-20260911-094115-753637.
+Monitoring moves to30minutes; timetable remains on track. No new result or gain
+claim; no user action required.
+
+## September 11, 11:34: both EXP118 mechanism checks passed
+
+Both complete 600-second combined-method checks succeeded. Independent local
+read_result validation verified raw results, retained arrays, source and mechanism
+gates for both lanes. Losses .4963457797182233 and .4796780821143932 are mechanism
+checks, not comparative gains. No lane failure row was present. Block0 scoring
+start was not yet present at capture; automatic coordinator transition is next.
+Evidence: run_data/exp118/prepared-repo/run_data/exp118/capture-20260911-093417-678886.
+Estimated complete timetable is in docs/research/2026-09-11-flight-window.md and
+run_data/exp118/timetable-20260911.json; final paired endpoint approximately09:35
+Saturday CEST, subject to actual warmup/barriers. All work targets Round3.
+
+## September 11, 11:32: Round 2 final; current running campaign targets Round 3
+
+The user now designates submission 213 as the final Round 2 entry. All new
+performance research targets Round 3; do not replace the Round 2 upload. There is
+no user-imposed calendar admission cutoff for future experiments.
+
+Live exact capture at 11:29 confirms EXP118 science 2869122 and 2869124 RUNNING,
+started 11:15:48 and 11:16:12 CEST. Own smokes 2869121/2869123 COMPLETED, exit 0:0.
+Both combined-method 10-minute checks are scoring, started 11:23:47 / 11:23:11;
+terminal mechanism validation is still pending. Full 26-run plan, including all
+three four-hour fresh comparison pairs, is already inside those allocations.
+Expected completion approximately Saturday 09:00–10:00 CEST, depending on setup
+and barriers. Each allocation is capped at 23h30 from actual start. Its frozen
+EXP118 code also retains the September 12 11:00 absolute limit; do not claim this
+was removed from running code. Current starts leave room for the complete plan.
+
+The earlier queue estimate of 13:18 was superseded by actual scheduler starts.
+EXP119 pending-only replacement dry-run refused before any cancellation: the
+old smoke had already completed and aged out of scontrol; authoritative sacct
+and retained verified identities then confirmed both science jobs are RUNNING.
+No cancellation, replacement deployment, new nonce or extra allocation occurred.
+EXP119 is superseded unlaunched preparation; never deploy or invoke its pending
+cancellation helper. Preserve active EXP118 source 9029647e and exact root.
+Evidence: run_data/exp118/prepared-repo/run_data/exp118/capture-20260911-092922-369281.
+Observe only these exact jobs; follow-up decisions execute on cluster without SSH.
+
+## September11 11:14: EXP118 full flight-window queue submitted
+
+Exact Galvani science2869122/2869124, own smokes2869121/2869123, source
+9029647ebcea6483139373231b6e9a3f444180c0b612e7ada7021fd6bad1fc60.
+Pointer run_data/exp118/prepared-repo/run_data/exp118/latest.json. Archive
+ e8537d0dec31855e2b56326dd6ed14ba230ed7acfa6314214b6b7e827bbcfd86.
+Two oneA10023h30allocations contain the full26run sequence, including three new
+initialization variants and three4hfresh paired comparisons. Maximum2GPUs,
+47.166667newallocationGPUhreservation, absolute11:00CEST September12cutoff.
+Deployment completed through heldidentity/persist/readback/release controllers.
+GPU startup and first10mincombined mechanism check not yet verified.
+
+EXP116R is CLOSED/accounted, failedrootretained. Both full1hprefixes pass the
+separate exact known-validator-defect review: canonicalA0.4375184727155639,
+repeatB0.43325137452045115, spread0.0042670981951127285. Raw FAILED verdicts
+preserved. Exact7990allocationGPU seconds charged once, reservations released.
+Main run_data/exp116r/calibration-closure.json. Never remotelypoll/retry/clean/debit
+these closed116Rjobs again. First close invocation used a relativecapturepath and
+failed only while constructing finalmanifest; repeating with the actual absolute
+capturepath reused identicalreview/accounting and completedclosure without duplicate
+debits. EXP117remains unlaunched/superseded; its reviewedhelper is now frozen closureevidence.
+
+
+## September11 10:55: SSH restored; EXP118 waits for current calibration endpoint
+
+Live preflight confirms Galvani/gfh527/gehler/normal and A100partitionUP with
+three-daymaximum, permitting the23h30plan. Only current116Rscience2868917/2868919
+is in the userqueue. No new118job yet. Same testedsource9029647e; archive roundtrip
+verified, artifactdoctor valid. Next: at/after11:12 capture and exactly close116R,
+then submit118and verify initial10mincombined mechanism checks. No extraapproval.
+
+
+## September11 10:52: EXP118 locally ready; SSH expired, not scheduled
+
+Source9029647ebcea6483139373231b6e9a3f444180c0b612e7ada7021fd6bad1fc60;
+123focused/controller checks pass. Exact397/398/399reuse audit passes. Read
+run_data/exp118/README.md for reviewed closure then launch commands. The10:49live
+preflight was rejected by SSH keyboard-interactive authentication; user asked to
+reauthenticate. NO EXP118 jobs/reservations/nonces yet. Need valid116Rterminal
+closure after11:11 plus restoredSSH before12:00initialadmission. Two23h30science
+allocations will then contain the entire sequence without further SSH or laptop.
+Do not describe prepared runs or heartbeat as scheduled GPU work.
+
+
+## September11: 24hour flight-window extension; EXP118 preparation active
+
+User explicitly requests new performance experiments through approximately
+September12morning while flying to Shanghai, with no assumption of SSH/internet.
+UNLAUNCHED117 is superseded; do not deploy it. New isolated EXP118 preparation:
+run_data/exp118/prepared-repo. Read its lab/public_panel/preregistration.md and
+docs/research/2026-09-11-flight-window.md. Two durable23h30science allocations,
+maximum2GPUs, hardcutoff11:00CEST September12, latestinitial12:00September11.
+First10mincombined mechanism check, publiccache plus three initialization variants,
+then three full4hpaired runs on fresh397/398/399. Frozen adaptive priority chooses
+two candidates for full tests; no automatic upload. Submitted213 remains fixed.
+NOT SUBMITTED YET. Current116Rcontinues unchanged until firstcaseend11:11:08;
+exact reviewed calibration closure is still required before new deployment.
+
+
+## September11 10:22: both calibration prefixes scoring; checked continuation prepared
+
+EXP116R science2868917/2868919 scored starts10:11:07.871/10:11:07.631CEST;
+first endpoints11:11:08. GPU probes, exact public base, runtime and fresh process
+identity checks pass. Startup receipt run_data/exp116r/scored-start-validation.json.
+Latest10:21capture shows both continuing evaluations on public case1.
+
+Native screen warmup exceeded40GB and recovered with its existing batch8 path.
+Our generic EXP116R terminal phase checker is expected to reject that recovered
+warmup after the full1hprefix. Do not edit running/frozen source. Existing native
+lab/public_reference/phases.py already handles this case correctly; EXP117uses it.
+Full raw prefixes will be separately reviewed against all original validity gates,
+while original FAILED terminal verdicts remain FAILED. No performance claim yet.
+
+EXP117 remaining-case continuation PREPARED, not submitted: source10a8d897c49d54ad73f2dcc5b4730bd123ac93598d8c6474bdf7095e9b2e498e,
+117focused/control-plane tests pass. Read run_data/exp117/README.md for exact
+capture, reviewed calibration closure and new deployment steps. Preparation in
+run_data/exp117/prepared-repo preserves MAIN scientific/source and current runs.
+Continuation only after two complete validated prefixes, exact terminal accounting
+and released reservations; failure denies launch. Then10prefixes across2GPUs,
+case2repeated plus remaining8cases, target completion around17:00CEST depending
+on actual starts/compilation. Latestfirstscore12:30, hardcutoff19:00. Existing
+heartbeat will perform review and continuation; no extra user approval needed for
+this reviewed bounded continuation within the requested benchmark setup.
+
+## September11 10:05: revised EXP116R submitted; GPU startup pending
+
+New exact smoke2868916/science2868917 and smoke2868918/science2868919;
+source e6d7385c118240f772094ecad8942399d91cf1bb5382ca259bfcc925449128e2. Pointer run_data/exp116r/latest.json;
+archive2981100b656ad3ec03add0f4046f425e3ff451b90bd11f71a8c28786f6f87da1.
+Same exact submission213 and public-panel budgets.114focused tests including
+cross-backend identity regression and required Slurm-controller tests pass;
+artifact/doctor and compilation pass. Original failed116is closed/accounted
+with its remote evidence retained, not retried or cleaned. New two-lane
+reservation15.166667GPUh. GPU probe/scored startup not yet verified.
+
+## September11 10:03: EXP116 probe failure retained; reviewed EXP116R repair
+
+Both initial science jobs2868905/2868907 failed before scoring at the metadata
+identity gate. All four exact jobs terminal, queue empty,377GPU seconds charged
+once, reservations released. Failed remote root deliberately retained; never
+retry/redeploy/poll116 again. Receipt run_data/exp116/failure-closure.json.
+The earlier finish estimates are withdrawn. No candidate or public-reference
+performance conclusion follows from this infrastructure failure.
+
+Local reconstruction of previously validated GPU case396 reproduces its exact
+base hash/seeds but different diagnostic random population/fork byte hashes.
+Evidence run_data/exp116/cpu-gpu-diagnostic-identity.json. EXP116 incorrectly
+required all identity fields to match across CPU/GPU. Revised EXP116R requires
+exact base+seeds across hosts and full identity equality within each GPU
+probe/scored pair, retaining actual reconstruction before validation. Same exact
+submission213, same10public cases/12prefixes/budget; new source/nonces/root under
+run_data/exp116r/. Reviewed repair and regression tests; not yet deployed.
+Original116frozen source remains under its original deployment/repo.
+
+## September11 09:56: EXP116 allocations running; runtime installation
+
+Two exact science jobs 2868905 and 2868907, with own smoke jobs 2868904/2868906, are
+submitted on Galvani usergfh527/accountgehler/a100-galvani. Source 4bee8d65838513f1110551182a53f15c8554dadb2a7dc5c294c0d29442552a61.
+Pointer run_data/exp116/latest.json; frozen local archive and extracted source
+under its local_root. Twelve1h prefixes of exact submission213 across ten public
+seed pairs, first two duplicated across lanes. Latest scored admission11:30CEST,
+absolute19:00cutoff. Two allocations reserved, maximum15.166667GPUh including
+smokes. No third GPU or automatic replacement. Exact captures confirm both science allocations RUNNING and both own smoke
+checks COMPLETED0:0 on A100-PCIE-40GB. Shared runtime installation underway;
+actual scoring startup and GPU provenance validation remain pending.
+Latest capture run_data/exp116/capture-20260911-075607-868079/.
+Estimated first1hresults11:00–11:15CEST, whole panel16:00–17:00, subject to
+actual scored starts. Five-minute startup heartbeat active.
+903tests pass, artifact checks/doctor and compileall pass. The audit exposed old
+wall-clock-dependent tests and stale graph/manifest paths; fixtures and local
+metadata were corrected without changing the submitted ZIP or scientific87cacf80.
+Research priorities: docs/research/2026-09-11-public-panel-and-blind-spots.md.
+
+## September11 09:50: hotspot restored SSH; EXP113/114 closed
+
+Exact terminal capture validates all four jobs COMPLETED0:0. EXP114 two-hour
+prefix on396 favors submission213 mixed0.2992055275694845 versus native
+0.34348609914031825, delta-0.04428057157083376. This is not a4h endpoint.
+EXP113 retention remains a valid large negative. Both exact allocations cleaned
+after local hash retention;44,799allocation GPU seconds charged once, cumulative
+275.2261111111111GPUh. No active reservations. Never remotely inspect, debit or
+clean113/114 again. Closure: run_data/exp116/predecessor-closure.json.
+
+User requests public-seed baseline-cache validation and follow-up research.
+EXP116 protocol lab/public_panel/preregistration.md: exact submission213 on all
+ten public Round1 seed pairs plus two independent-allocation repeats,12one-hour
+prefixes across two A100s, nominal4h schedule retained. All ten metadata bases
+reconstructed with zero Objective evaluations, no donor overlap, complete
+canonical coverage. Local NumPy pinned2.4.6 in isolated metadata runtime.
+Launch tests and preparation ongoing; no new job submitted yet. EXP115 remains
+unlaunched and superseded. Submission213 ZIP unchanged.
+
+## September 11: official Round1 comparison artifacts ready
+
+User requested comparison plots for all participants. Created an interactive
+all43method selector, all430run heatmap, five PNG/SVG figures and five-page PDF
+in research_artifact/evidence/round1-comparison-20260911/. Pinned numerical
+CSVs match the official release manifest;43means/SEMs reconstructed.
+Read docs/research/2026-09-11-official-round1-comparison.md for findings and next
+bounded research priorities. Rank4beats old submission on10/10official runs;
+run2accounts for51.1%of mean gap, but remaining nine still average0.56676.
+New submission213development evidence is plotted separately, never as an
+official leaderboard score. Living research guide updated with this lesson.
+Another bounded exact113/114capture failed at SSH banner exchange; endpoint
+closure and new GPU launch remain blocked by connectivity. Reservations retained.
+
+## September 11 09:07 CEST: Round 2 submission 213 uploaded
+
+User explicitly authorized submission now and continued iteration, with work past
+13:00 acceptable. Portal account s_boehler, active Round 2 phase13, created
+submission **213** at09:06CEST; observed status **Submitting**, score pending.
+Exact qualified EXP112 ZIP SHA256 b2b3baf3e7acf3d6f87e3bcfd4138cd0b0526bfdfb47dc63d581039f202ff35c
+was uploaded unchanged. User-edited method summary preserved; public-data box
+checked. Attribution and MIT notice remain in the tested archive. Current manifest
+updated; prior submission48 manifest preserved in submissions/history/.
+Receipt run_data/exp112/submission-213-receipt.json and referenced portal snapshot.
+Historical no-upload and unqualified/draft flags below are superseded by the
+external qualification receipt and this explicit authorization; frozen ZIP unchanged.
+
+EXP113 is a valid negative retention result; EXP114 terminal evidence is still
+unverified. Last06:43capture showed both jobs running;08:59/09:00captures timed
+out at SSH banner exchange. Preserve reservations until exact closure. EXP115
+full and prefix preparations are UNLAUNCHED; old timing windows are superseded.
+Do not deploy either until a revised prospective plan and predecessor closure.
+User also supplied official released Round1 per-run/checkpoint data for analysis
+and next-round experiment design. Keep submission213 fixed during that analysis.
+
+## September11 06:47: EXP113 fails advancement; EXP114 running; extension to13:00
+
+SSH restored. Full395paired original-archive validation passes; survivor retention
+loss0.41168858115460977 vs currentmixed0.07199746423088715. Delta+0.3396911169237226
+fails<=-.02gate. Keep qualified112candidate. Evidence run_data/exp113/block0-validation-20260911-0645.json;
+report research_artifact/evidence/reports/exp113_result_2026-09-11.md.
+EXP114 started automatically: native05:50:32.090374 and mixed05:49:46.505936CEST.
+Both jobs2867817/2867819 RUNNING. Paired probes/runtime/full1024pool/16starts
+and45.584438second startupskew pass. Endpoints07:50:32/07:49:47expected.
+Receipt run_data/exp113/prefix-startup-20260911-0646.json; endpoint/recovery pending.
+
+User extends authorized compute window to13:00CEST. New prospective plan
+docs/research/2026-09-11-through-1300.md: EXP115 full4h native vs unchanged mixed
+on fresh397, target08:00–12:00, latest09:00start, twoGPUs max. Prepare isolated
+source/audit/tests now; not yet prepared/submitted/reserved. Existing113/114source
+and08:00deadlines remain unchanged. Preserve qualified112ZIP; no upload authority.
+
+## September11 06:40: SSH expired again; endpoint/transition unverified
+
+A bounded exact successor capture at06:39:47CEST failed keyboard-interactive
+authentication after the earlier successful refresh. Last remote evidence is
+04:57: both science jobs RUNNING. Full395results and automatic396prefix transition
+are now due but unverified; do not infer completion or failure. User needs to
+refresh `ssh mlcloud-galvani` again. Submitted controllers are independent of SSH.
+No new launch, cancellation, cleanup or accounting. Frozen112qualified artifact
+and evidence remain local. Preserve113/114reservations until exact accounting.
+
+## September11 04:27: SSH restored; both overnight lanes scoring normally
+
+Exact jobs2867817/2867819 RUNNING, own smokes completed0:0. Both scored starts
+met01:45admission: laneA01:43:07.534582, laneB01:44:31.702116CEST. Full endpoints
+expected05:43:08/05:44:32, then frozen two-hour396prefix; latest start06:00.
+SSH outage affected observation; both jobs continued. No redeployment or retry.
+
+Original-archive startup checks pass: both numerical probes/runtime compatibility,
+full1024pool and16selected starts match,84.167534second start skew, exact sources.
+At04:23capture: A9583.7scoredseconds/79464eval; B9481.6seconds/79864eval.
+First50%selection passes specified state contract: baseline clears16, challenger
+clears8replaced slots and retains8survivor histories. Selection and32%/52%kicks
+have100finite subsequent samples each. Full endpoint/complete age validation awaits.
+Matched2h losses A0.4292851574687922/B0.4419780852351778; before first selection
+can establish a benefit, so do not attribute that gap to survivor retention.
+80%selection due04:55:08/04:56:32. Next useful observation after05:00.
+
+Receipt run_data/exp113/startup-validation-20260911-0426.json, bound to prepared
+run_data/exp113/capture-20260911-022325-973972.json SHA7f486fe939b9f4b4504c2c23f16c3eb30870687a3917fe9816ee1d37ccb57f75.
+Read-only helper run_data/exp113/validate_startup.py is outside frozen source;
+it validates current one-selection partial evidence, not full endpoint efficacy.
+Keep30minute heartbeat and exact same jobs; qualified112package unchanged.
+
+04:57capture confirms both jobs RUNNING. Baseline80%selection is observed with
+44of100recovery samples; challenger captured just before its80%event. No failure
+or endpoint claim. Retained prepared/run_data/exp113/capture-20260911-025640-721668.json.
+Recheck full80%recovery on the next heartbeat; endpoints05:43/05:45 unchanged.
+
+## September11 01:41: SSH expired; successor startup unverified
+
+Exact successor capture failed after the multiplexed SSH connection broke. One
+bounded retry reached Galvani but was denied keyboard-interactive authentication.
+User must refresh `ssh mlcloud-galvani` for monitoring. Submitted jobs continue
+independently with their frozen deadlines; last verified state remains01:32PENDING.
+No failure, startup, cancellation or new submission inferred. Error receipts and
+run_data/exp113/ssh-expired-20260911-0141.json retained. EXP112 qualified package
+and all terminal evidence are already local. Preserve new reservations until exact
+accounting can be retrieved. Do not repeat user notifications for unchanged auth.
+One bounded01:46attempt again failed authentication; heartbeat reduced to30minutes
+while awaiting access. Whether01:45scored admission was met remains unknown.
+
+## September11 01:32: EXP112 qualified; overnight successors submitted
+
+EXP112 full terminal/package validation PASSES. Candidate393loss0.17871455779643028
+versus exactold0.42708498989417976; candidate394loss-0.24007248055240804 versus
+exactold0.5767104896890766. Both fresh wins and mean<=.80old gate pass. Candidate
+mean-0.03067896137798888 versus old0.5018977397916282; two development pairs only,
+no hidden-rank claim. Report research_artifact/evidence/reports/exp112_terminal_closure_2026-09-11.md.
+Terminal receipt run_data/exp112/terminal-validation-20260910-232834.json;
+external qualification run_data/exp112/qualified-package-20260911-0132.json.
+The same15member ZIP b2b3baf3 remains unchanged, including embedded draft flags.
+Two fullA100 executions validated; H100 transfer unverified, upload not authorized.
+
+EXP112 CLOSED: all four exact jobs completed0:0,58727GPU seconds charged once,
+reservations released,45files per lane and source archives retained. Both exact
+successful roots cleaned; cleanup-20260910-233032.json in each local deployment.
+Never remotely poll, charge or clean112 again. Actual cumulative262.78194444444443GPUh.
+
+EXP113/114 deployed from isolated source597f3c4a at01:30. Exact pointer:
+run_data/exp113/prepared-repo/run_data/exp113/latest.json. Remote root:
+/mnt/lustre/work/gehler/gfh527/learn2design/exp113-overnight-20260911-013002-597f3c4a.
+LaneA smoke2867815/science2867817; laneB smoke2867818/science2867819.
+Deployed archiveSHAb427257f3a9a8c2b41782c7a969d3a267654866a7ca02b0b1b8fe8a7782758a3;
+source identity unchanged from review. Two future allocations reserved in MAIN.
+All four jobs PENDING in capture-20260910-233048-507010.json under the prepared
+run_data/exp113 directory. Own smoke/probe/scored startup validation remains.
+Do not redeploy. Latest scored starts01:45/06:00; complete horizons, cutoff08:00.
+Keep5minute heartbeat during startup; restore30minutes after both scored starts
+validate. Package/report work proceeds alongside startup.
+
+
+## September10: user extends overnight science through Friday08:00
+
+New authorized plan: docs/research/2026-09-10-through-0800.md. Keep EXP112 frozen.
+Prepare EXP113 now: a full4h paired performance attempt, current mixed candidate
+versus the same mixture retaining unchanged survivor moments, fresh395 proposed.
+Then EXP114: a2h native-versus-unchanged-mixed prefix on fresh396 proposed, with
+nominal4h schedules and no efficacy promotion. Target01:40–05:40 and05:50–07:50
+on two GPUs; new absolute cutoff08:00, superseding07:00 for successor work only.
+Preparation is complete at22:34CEST: isolated successor source597f3c4a is frozen;
+30 focused tests pass, and the retained source archive replays its identity and
+freshness checks. Zero-evaluation395/396 reuse audit passes. Review:
+run_data/exp113/review-20260910-2236/review.json. Main scientific87cacf80 remains
+unchanged. These are prepared scheduled blocks, not yet submitted Slurm jobs.
+Launch after EXP112 terminal evidence/accounting; commands and scope are in
+run_data/exp113/overnight-handoff.md. Packaging proceeds alongside science.
+
+Local package/attribution review passes23:30: all15ZIPmembers match frozen
+source, the root defines only MyAlgorithm, static imports contain no forbidden
+differometor import, and pinned public provenance/MIT attribution are retained.
+Receipt run_data/exp112/offline-package-review-20260910-2330.json. The evaluated
+ZIP remains byte-for-byte unchanged; full qualification is still pending and
+will be an external receipt. This review does not establish H100 transfer or
+authorize upload.
+
+EXP112 second-arm progress passes Friday00:50: old393 at12219scoredseconds and
+mixed394 at12110seconds; both exact science jobs remain RUNNING and candidate
+package bytes match. The80%selection clears all16slots and passes all100 required
+finite subsequent updates. Receipts:
+run_data/exp112/second-arm-validation-20260911-0050.json and
+second-arm-selection80-20260911-0050.json. Full endpoints remain01:26/01:28;
+no paired qualification yet. Next action is terminal capture/validation/accounting
+around01:28, then prompt successor launch before latest scored admission01:45.
+No further routine partial capture is needed before terminal time.
+
+## September10 21:33: first full endpoints pass; counterparts scoring
+
+First full4h results rebuild successfully inside original source archives:
+mixed393 loss0.17871455779643028 at139808evaluations; old394 loss0.5767104896890766
+at70492evaluations. Candidate screen, mixed-age observations and all15package
+files validate; exactold source validates. These are different topologies and
+are not a paired efficacy comparison. Exact science jobs2866901/2866903 RUNNING.
+
+Second arms pass explicit startup checks: old393 scored start21:25:46.196293CEST,
+candidate394 start21:28:03.999905CEST. Candidate394 package matches the frozen
+draft. Expected endpointsFriday01:25:46/01:28:04, then full lifecycle validation.
+Receipts run_data/exp112/first-endpoints-validation-20260910-2135.json and
+second-arm-validation-20260910-2133.json from scoring-start-capture-20260910-193038.json.
+The first-endpoint helper only reads local retained captures and original archives;
+it does not grant paired qualification or terminal accounting/cleanup authority.
+No source change, additional launch, debit or cleanup.
+
+## September10 21:00: final first-arm selection recovery passes
+
+Both exact EXP112 science jobs remain RUNNING. Mixed393 passes partial checks at
+12858scoredseconds/124888evaluations; control394 at12937seconds/63423evaluations.
+Both candidate50%/80% selections cleared all16slots and each has100subsequent
+finite updates. Nine clear events observed; package/source identities unchanged.
+Receipts: run_data/exp112/first-arm-validation-20260910-2100.json and
+first-arm-selection80-20260910-2100.json, capture scoring-start-capture-20260910-185840.json.
+Next: first full endpoints21:23/21:24, validate retained results and explicit
+second-arm startups. Full pairs forecastFriday01:30–01:40. No paired efficacy
+decision, accounting, cleanup or new launch.
+
+## September10 20:28: first selection and scheduled kicks validated
+
+Exact EXP112 science jobs2866901/2866903 remain RUNNING. Both first arms pass
+partial validation: mixed393 at10963scoredseconds/106536evaluations and control394
+at11025seconds/54194evaluations. Candidate32%/52% scheduled kicks and50% selection
+each have100subsequent finite updates; eight total clear events observed. Package
+bytes still match the draft and old control source remains exact. Receipts:
+run_data/exp112/first-arm-validation-20260910-2028.json and
+first-arm-events-20260910-2028.json, from scoring-start-capture-20260910-182642.json.
+Candidate80% selection is due20:35:46CEST; full first endpoints21:23/21:24 and
+complete pairs forecastFriday01:30–01:40. No paired efficacy decision, source
+change, additional launch, debit or cleanup.
+
+## September10 18:21: both first arms scoring; closure helpers prepared
+
+Explicit first-arm validation passes: mixed393 started17:23:46.396266CEST,
+at3282scoredseconds/31952evaluations; control394 started17:23:14.172897CEST,
+at3322seconds/16467evaluations. Candidate observed mixed-state/screen checks pass;
+its retained package is byte-identical to draft-package-87cacf80.zip. Control
+source remains exact submission48. Receipt:
+run_data/exp112/first-arm-validation-20260910-1819.json. No efficacy comparison
+yet. First endpoints21:23/21:24; complete pairs forecastFriday01:30–01:40CEST.
+
+Exact EXP112 record_usage.py and cleanup_terminal.py are prepared outside the
+frozen source. Both rebuild full archived terminal/package evidence before any
+accounting or cleanup. Two focused tests pass: exact/idempotent charges preserve
+unrelated reservations, and real partial evidence cannot charge or reach remote
+cleanup. Receipt run_data/exp112/closure-preparation-20260910-1821.json.
+No actual debit, reservation release or cleanup. Source87cacf80 unchanged.
+
+## September10 17:24: both EXP112 own GPU probes pass
+
+Both exact allocations pass their zero-Objective numerical/runtime/source/base
+checks and leave the probe GPU context clean. Receipt:
+run_data/exp112/probe-validation-20260910-1723.json. Old control394 began scoring
+at17:23:14CEST; candidate393 progress was not yet present in this capture.
+Complete explicit-arm startup/package checks remain for the next observation.
+Full-pair forecast remains aroundFriday01:30–01:45CEST. Both reservations active;
+no science-source changes or additional launches.
+
+## September10 17:20: EXP109 passes; EXP112 allocations running
+
+All four EXP109 full4h endpoints validate. Mixed beats native on387
+(0.12479300964185751 vs0.17878308623246852) and388
+(0.40944187154451755 vs0.4172119319516294). Mean delta−0.030880068498861442,
+10.3625%lower mean loss: original both-win/mean-delta superiority gate PASSES.
+The separate prospective reference floor also passes. This is two development
+pairs, not significance or a hidden-rank prediction. Full report:
+research_artifact/evidence/reports/exp109_terminal_closure_2026-09-10.md.
+
+Exact EXP109 smokes/science completed0:0;46files per lane and original source
+archives retained and validated. Charged59085allocated GPU seconds exactly once,
+released both reservations, and cleaned only both successful exact roots;
+nonce tombstones remain. Cumulative actual246.4688888888889GPUh. Never remotely
+poll, clean or charge those closed roots again.
+
+EXP112 source87cacf80 is promoted and frozen. Metadata/freshness and original
+scientific identity checks pass; freeze and admission receipts are in
+run_data/exp112. Both new exact one-A100/4CPU/32GB allocations are RUNNING:
+393 smoke2866900/science2866901 (allocation start17:16:29),
+394 smoke2866902/science2866903 (start17:18:50). Exact roots/pointers:
+run_data/exp112/latest-393.json and latest-394.json. Both own smokes pass;
+dependency installation and scientific probes/scoring startup remain in progress.
+Reserved16science/17.666667allocationGPUh across the two lanes. Candidate393 then
+old; old394 then candidate. Forecast full pairs aboutFriday01:30–01:45CEST,
+pending actual scoring starts. No further deployment or retry of these pairs.
+
+Promoted tests exposed a local test-isolation bug: the missing-freeze test called
+live393deploy after freeze existed. It dispatched the approved exact source and
+controller; those same recorded jobs were retained and reserved. Fixed the test
+to use a temporary root, fixed test clock and fail on network access. Twelve other
+submission/package tests passed and the isolated repaired test passed. No science
+source changed. Incident: run_data/exp112/test-isolation-incident-20260910-1718.json.
+
+## September10 16:49: final selection recovery and refreshed preparation checks pass
+
+Both EXP109 second arms pass partial validation at13494/13475scoredseconds,
+123696/122696evaluations. Both80percent selections clearall16slots and have100
+subsequent finite updates. Receipts under run_data/exp109:
+counterpart-validation-20260910-1647.json and
+counterpart-selection80-validation-20260910-1647.json. Jobs remain RUNNING;
+full endpoints17:00/17:01CEST. Full validity and efficacy still pending.
+
+EXP112 read-only source/draft review passes again at16:47, source fingerprints
+unchanged. Freshness audit144652 initially flagged the two local preparation
+patches. Their only matching content is the exact bases.json addition, bound to
+both recorded preparation receipts. patch_freshness.py verifies that exact hunk
+and rejects any match elsewhere in a patch; one focused regression passes.
+The complete refreshed audit144830 passes with no unexpected matches or donor
+overlap. Both audit receipts remain retained; no seed or scientific source changed.
+Use run_data/exp112/prior-use-audit-20260910-144830.json and
+promotion-source-review-20260910-1647.json as current preparation evidence;
+recheck before promotion as required. No launch, final freeze, debit or cleanup.
+
+## September10 16:15: final selections observed; recovery coverage pending
+
+Exact EXP109 jobs2865285/2865287 remain RUNNING. Partial checks pass at11587/
+11583scoredseconds and106344/105584evaluations. Both80percent selections cleared
+all16slots; the captured histories contain37/34finite subsequent updates, so the
+required100sample recovery check is still pending. Recheck on the next heartbeat.
+Receipts under run_data/exp109: counterpart-validation-20260910-1614.json and
+counterpart-selection80-observation-20260910-1615.json. Full endpoints remain
+17:00/17:01CEST; no efficacy decision or resource/source change.
+
+## September10 15:43: monitoring checkpoint and launch handoff prepared
+
+Both exact EXP109 counterpart arms remain valid in partial checks at9627/9615
+scoredseconds,88424/87688evaluations. No new efficacy or selection decision;
+80percent checks remain16:12/16:13 and full endpoints17:00/17:01CEST. Receipt:
+run_data/exp109/counterpart-validation-20260910-1543.json.
+run_data/exp112/launch-checklist.md records the concrete terminal retention,
+separate reference-floor gate, accounting/cleanup, guarded source promotion,
+freshness/freeze and sequential exact-reservation handoff. No step has executed;
+both source fingerprints and all resource reservations remain unchanged.
+
+## September10 15:10: second50percent selections pass
+
+Both exact EXP109 counterpart arms pass partial validation at7611/7592seconds
+and69944/69248evaluations. Each50percent selection clears all16slots with100
+subsequent finite updates. Receipts under run_data/exp109:
+counterpart-validation-20260910-1508.json and
+counterpart-selection50-validation-20260910-1508.json. The80percent selections
+remain due16:12/16:13; endpoints17:00/17:01CEST. No efficacy decision yet.
+
+Future EXP112 validate_progress.py now accepts an explicit arm index and checks
+only the exact frozen393/394 deployments inside their archived source. It checks
+the old comparator's source separately from candidate mixed-state/screen/package
+integrity. One test rejects actual EXP109 evidence without writing a result;
+embedded validator compiles. Successful EXP112 runtime validation still awaits
+its own jobs. This is a partial monitor, not full endpoint/package qualification.
+Main scientific source and prepared package remain unchanged; no new resource.
+
+## September10 14:36: second scheduled-kick recovery passes
+
+Both exact EXP109 second arms pass partial validation at5538/5512scoredseconds
+and50904/50272evaluations. Each has four observed clears and400finite updates;
+the scheduled32% kick has100subsequent finite updates in each. Receipts:
+run_data/exp109/counterpart-validation-20260910-1434.json and
+counterpart-kick-validation-20260910-1435.json. Selection gates remain ahead at
+15:00/15:01 and16:12/16:13; full endpoints17:00/17:01CEST. No efficacy decision.
+
+Read-only EXP112 verify_preparation.py checks all17 original/prepared file hashes,
+the complete fingerprint difference and portable draft identity. Two focused
+tests cover conflicting workspace edits and missing prepared source. Actual
+source review passes: promotion-source-review-20260910-1436.json. This does not
+admit a launch; full closure, reference floor, accounting/cleanup, refreshed audit
+and final freeze remain required. Main source3c0b017c and prepared87cacf80 intact.
+
+## September10 13:58: counterpart partial checks pass
+
+Exact EXP109 capture succeeds after renewed SSH login. Native387 and mixed388
+pass partial source/runtime/clock/count/age checks at3468/3388scoredseconds,
+31872/30912evaluations. Each has one observed clear and100finite subsequent
+updates. No paired efficacy decision; full endpoints remain17:00/17:01CEST.
+Receipt: run_data/exp109/counterpart-validation-20260910-1358.json.
+EXP112 remains prepared and conditional; no source promotion or new resource.
+
+## September10 13:26: first endpoints validated; counterparts scoring
+
+SSH observation failed13:10; user renewed login and exact capture succeeded13:18.
+Full first results validate: mixed387 loss0.12479300964185751 (132152evals);
+native388 loss0.4172119319516294 (130856evals). Different topologies: no paired
+performance conclusion. Counterparts started13:00:11/13:01:12 and passed startup
+checks. Both paired1024candidate pools and16selected starts match exactly.
+Expected full pairs17:00/17:01 plus closure. See
+research_artifact/evidence/reports/exp109_first_endpoints_2026-09-10.md.
+
+Exact EXP109 record_usage.py helper is prepared/tested under shared usage.lock;
+full retained revalidation is required before charge/release. Two tests cover
+idempotence, unrelated provider/reservation preservation and actual partial
+evidence denial without ledger mutation. No debit, release or cleanup executed.
+
+EXP112 prepared source87cacf80 supersedes provisional e7fe8a17. Candidate arm now
+loads its portable entry class; worker/runner/terminal verify and retain the
+archive.44focused method/package/native checks pass; prior104controller checks
+remain applicable. Scientific modules/assets are unchanged. Exact public source
+and asset Git blobs match commit8a9fa0f41bc922d88beeb007c6ac232a26eb4651 with
+its MIT notice; draft includes licence and provenance. This is still unqualified,
+with actual GPU package execution and full candidate comparison pending.
+Current pointer run_data/exp112/current-preparation.json; receipt1327 and updated
+prepared-changes.patch bind17paths. Draft-package-87cacf80.zip SHA
+b2b3baf3e7acf3d6f87e3bcfd4138cd0b0526bfdfb47dc63d581039f202ff35c.
+No final freeze or EXP112 resource. Main running source3c0b017c remains unchanged.
+
+## September10 12:38: both selection checks pass; EXP112 adapter and draft prepared
+
+At12:21 both EXP109 first arms pass partial source/runtime/clock/count/age checks
+at12307/12256scoredseconds and113024/111576evaluations. Both50% and80% selections
+clear all16slots and have100subsequent finite observed updates in EACH arm.
+No full endpoint or paired efficacy decision yet. First endpoints12:55/12:56,
+full pairs about17:00–17:15. Receipts explicit-arm-validation-20260910-1222.json
+and selection-validation-20260910-1223.json under run_data/exp109.
+
+EXP112 is implemented/tested in isolated run_data/exp112/prepared-repo. Prepared
+source e7fe8a17 is provisional. Native candidate scientific modules remain exact
+EXP109 bytes; control.py is byte-identical submission48.50method/regression,
+104controller and one isolated-package tests pass. Actual incomplete EXP109 raw
+capture is denied by the original full lifecycle validator. Fresh393/394 metadata
+and exact reuse/donor audit pass with zero evaluations. No final freeze or resource.
+
+Draft archive run_data/exp112/draft-package-e7fe8a17.zip loads outside checkout,
+resolves assets, matches exact scientific hashes and recreates state per topology.
+It remains unqualified: no fresh dependency installation, actual Objective/GPU
+package run, efficacy approval or completed licence/contribution review.
+Preparation record run_data/exp112/preparation-20260910-1239.json and reviewable
+prepared-changes.patch retain15changed paths with original/prepared hashes.
+Main running source3c0b017c is unchanged. Next: exact EXP109 accounting helper,
+first/counterpart endpoint capture, and package review/real smoke preparation.
+
+## September10 11:48: submission-first objective and Friday delivery
+
+The user requires an attributed modified submission with approximately native
+rank4 performance AND a large gain over submission48; strict rank4 superiority
+is a stretch goal. Beating the old submission alone is insufficient. Keep running EXP109 and its original
+gates unchanged. Prioritize new EXP112 full4h candidate-versus-old pairs on
+prospective fresh393/394 for the next two-lane window only after EXP109 validity
+and the new prospective reference-performance floor pass: candidate mean<=1.10
+native mean and each paired loss<=1.20*native, positive native scores. This is an
+engineering tolerance, not a significance test; original superiority gate stays. EXP110/111 automatic
+branches are superseded; preserve their preparation, do not launch them.
+
+Candidate is the unchanged EXP109 fixed eight/eight clock mixture, selected
+before full endpoints. EXP112 has a prospective both-win/20% mean-reduction gate,
+not a claim that our modification beats native or a statistical confirmation.
+Protocol is specified; adapter, freshness audit, portable package and source
+freeze remain to prepare. No new job or reservation. Main science source unchanged.
+
+Target Friday08:00 review-ready,08:00–09:00 submission; science cutoff07:00.
+Official phase13 reverified11:45CEST: Round2 SundaySeptember13,13:59CEST/19:59China.
+China extension is conditional on access and a revised plan, not automatic.
+See docs/research/2026-09-10-submission-first.md and
+docs/research/2026-09-10-exp112-submission-comparison.md.
+
+## September10 10:43: scheduled-kick recovery passed; selection checks next
+
+Both EXP109 first arms remain RUNNING. Partial frozen-source/runtime/count/clock/
+age checks pass at6385/6354scoredseconds and58704/58016evaluations. The scheduled
+32% kick and100subsequent finite updates are observed in both. Full selection
+coverage remains pending at10:55/10:56 and12:07/12:08. First full endpoints12:55/
+12:56 and complete-pair forecast17:00–17:15 unchanged. No efficacy decision.
+Receipts: run_data/exp109/explicit-arm-validation-20260910-1043.json and
+scheduled-kick-validation-20260910-1044.json.
+
+EXP109 terminal validation now exposes a reusable read-only validator, and its
+exact-root cleanup helper is prepared with fresh full revalidation before any
+remote mutation. Both deny incomplete/absent terminal evidence in local checks;
+no cleanup or debit has executed. Receipt closure-preparation-20260910-1047.json.
+EXP111 prospective survivor-moment retention is documented as the alternative
+only if all EXP109 evidence is valid but its gate fails. This is an existing
+public option ablation, not a novel optimizer claim. Implementation/freeze remain
+pending; no resource. Prefer prepared EXP110 replication if the mixture qualifies.
+See docs/research/2026-09-10-exp111-survivor-state.md.
+
+## September10 10:10: EXP110 prepared in isolation; EXP109 continues
+
+At10:03, EXP109 first arms pass partial source/runtime/base/count/clock/age checks
+at4012/3994scoredseconds,36864/36488evaluations. Each has two observed clear events
+and200finite post-clear samples. Scheduled32% kick and both selections remain
+ahead; first endpoints12:55/12:56, full pairs17:00–17:15 unchanged. Receipt:
+run_data/exp109/scoring-start-validation-20260910-080256.json.
+
+Conditional EXP110 orchestration is implemented/tested in
+run_data/exp110/prepared-repo, leaving current EXP109 source3c0b017c unchanged.
+Prepared source8ad9cd68 is NOT a final freeze. Candidate/native scientific files
+match EXP109. Fresh389/390 zero-evaluation metadata and exact prior-use/donor
+exclusion audit pass.30stage/native tests and111controller/admission tests pass;
+actual incomplete EXP109 evidence is rejected before deployment. No EXP110 job,
+reservation or campaign freeze exists. Preparation receipt and reviewable patch:
+run_data/exp110/preparation-20260910-1010.json and prepared-changes.patch.
+
+Before launch: full EXP109 qualification, refreshed freshness audit, controlled
+promotion of prepared orchestration only after EXP109 closes, final source freeze,
+released reservations and live preflight. Do not deploy from the main checkout's
+old stage or modify its running source early. First/terminal EXP109 capture and
+validation utilities remain ready. Further local preparation should cover the
+explicit counterpart-progress validator and prospective alternative if EXP109
+fails; no speculative or third-lane science.
+
+## September10 09:27: both EXP109 first arms scoring and partially validated
+
+Mixed387 started08:55:29CEST; native388 started08:56:20. Exact science jobs
+2865285/2865287 remain RUNNING. Frozen-source/runtime/base/zero-entry/count/clock,
+1024screen/16start shapes and current correction-age observations pass at
+1883/1814scoredseconds,17296/16568evaluations. No clears yet; scheduled kick and
+both selections remain ahead. Native screened-warmup OOM recovery is observed
+and accepted by the frozen mechanism contract; this is not an allocation failure.
+First full endpoints12:55/12:56; complete opposite-order pairs around17:00–17:15.
+No efficacy decision. Receipt: run_data/exp109/scoring-start-validation-20260910-072720.json.
+
+First-endpoint and terminal capture/validation utilities are prepared locally
+under run_data/exp109. Negative checks reject incomplete evidence; full successful
+validation awaits real endpoints. EXP110 conditional fresh389/390 replication
+is specified in docs/research/2026-09-10-exp110-conditional-replication.md, requiring
+EXP109's unchanged gate. It remains unimplemented/unfrozen/unlaunched. Prepare its
+isolated orchestration before17:00; no third GPU. Running source remains3c0b017c.
+
+## September10 08:50: EXP109 running under renewed Friday authorization
+
+The user explicitly requested new experiments immediately and evidence-directed
+follow-ups whenever the two GPU lanes become idle, through Friday morning.
+This supersedes the old Thursday09:00 pause and local-only follow-up limit below.
+Science cutoff Friday07:00CEST; review ready08:00. No Codabench mutation.
+
+EXP109 tests a fixed population of eight native-clock and eight reset-age chains,
+balanced within both native demes, against native rank4 on fresh387/388. Each pair
+runs full4h arms sequentially in one allocation, with order reversed across pairs.
+Source3c0b017c02db82f672db45adc1b70a03c9ccbe4562647043b3e32163bce12def;
+873tests plus artifact/doctor/compile checks passed before source freeze/dispatch.
+Fresh-use audit and live Galvani preflight passed. Smokes2865284/2865286 completed0:0;
+sciences2865285/2865287 RUNNING from08:48:09/08:48:39, in runtime setup.
+Both actual A100 numerical/base probes now pass: zero Objective evaluations,
+zero pre-reset arithmetic discrepancy,57–68microseconds added update cost.
+Evidence: run_data/exp109/startup-probes-validation-20260910-065150.json.
+Scoring starts remain pending during optimizer warmup. No efficacy result yet.
+
+Reserve16scienceGPUh and17.666667allocationGPUh across exactly two A100 lanes.
+Pointers run_data/exp109/latest-387.json/latest-388.json register exact roots/IDs;
+never rerun deployment against them. Both full deltas must be negative and their
+mean<=-.02, with all raw/clock/source/runtime/mechanism checks valid. Prior EXP107
+failed; no improvement over rank4 is established. Expected full pairs around17:00,
+subject to actual scored starts. Prepare justified successors during execution;
+freeze each hypothesis/source/seeds/budget/gates before launch and retain full4h
+horizons. The original20hour confirmation cannot follow within Friday cutoff;
+reserved five-panel topologies remain excluded from development.
+
+Report: research_artifact/evidence/reports/exp109_launch_2026-09-10.md.
+Preregistration: lab/reset_age/mixed_preregistration.md. Sole30minute heartbeat
+now covers Friday07:00/08:00; only meaningful changes notify. Closed EXP107 and
+earlier remote roots stay closed. Submission48 unchanged.
+
+## September10 06:48: EXP107 closed; reset-age candidate fails qualification
+
+All four full4h endpoints, paired initial arrays, frozen source/runtime/base/seeds,
+count/clock, complete correction-age mechanism and terminal controller/observer
+lifecycle validate. Candidate3850.21835964883366793 versus native0.4172279350173308
+wins; candidate3860.334478529837643 versus native0.12919544044133513 loses.
+Mean candidate-minus-native+0.003207401606322491 fails both-win/mean<=-0.02 gate.
+Close this candidate; no confirmation seal, EXP108 launch or further variant.
+
+Exact sciences2864282/2864284 and smokes2864281/2864283 completed0:0. All92captured
+files plus source archives/manifests retained; fresh accounting, owned-queue
+exclusion and hash checks preceded removal of both exact successful roots.
+Nonce tombstones preserved.59128GPU-seconds=16.424444444GPUh debited once;
+cumulative230.056388889GPUh. Both reservations released; no active allocation
+remains in the local ledger. Never remotely poll/reclean/redebit deleted EXP107
+roots or earlier closed campaigns.
+
+Report: research_artifact/evidence/reports/exp107_terminal_closure_2026-09-10.md.
+Evidence: run_data/exp107/terminal-validation-20260910-0644.json and
+run_data/exp107/usage-20260910-0647.json. Confirmation40+12reserve unused;
+submission48 unchanged. Morning follow-ups through Thursday09:00 cover local
+report/evidence completeness only. Friday's review now has an honest
+failure-to-qualify result ready early, not a new eligible submission package.
+
+## September10 02:24: both EXP107 first full arms validated
+
+Candidate385 loss0.21835964883366793 (125352evaluations) and native386
+loss0.12919544044133513 (119664evaluations) completed full4h. Complete frozen-source,
+runtime/base/seeds, count/clock, screen bytes and both selection/age mechanisms
+pass. Different topologies: no paired efficacy decision yet. Native385 counterpart
+entry is retained with0evaluations; candidate386 entry/scoring still pending in
+this capture. Both science2864282/2864284 remain RUNNING. Fullpairs forecast
+06:30–06:45; no terminal debit, cleanup or confirmation seal/launch.
+Evidence: run_data/exp107/first-endpoints-validation-20260910-0224.json.
+Report: research_artifact/evidence/reports/exp107_first_arms_2026-09-10.md.
+
+## September10 02:20: confirmation closure tools verified; EXP107 gate pending
+
+Latest02:08 exact-job capture: both sciences RUNNING;385candidate13625scoredseconds,
+118680evaluations;386native13485seconds,112112evaluations. Partial own-source/runtime
+and count/clock checks pass. Both first arms now pass complete clear-mechanism
+coverage, including scheduled-kick recovery and both selection stages;700/915
+finite post-clear samples. First4h endpoints expected02:21–02:23.
+Full-pair forecast remains Thursday06:30–06:45. No full endpoint or advancement.
+Evidence: run_data/exp107/scoring-start-validation-20260910-0208.json.
+
+Future-only confirmation integration is implemented: persistent two-lane runner,
+one shared prepared runtime,22hour batch/deadline, exact-job smoke/dispatch
+registry, worker context and charged barrier, full-pair validation and final
+seal tooling. Independent review findings in runtime, audit and capture binding
+were fixed. Full `make audit` passes868tests plus artifact/doctor/compile checks.
+Synthetic five-block integration exercises real validators; no live confirmation
+GPU validation or panel evaluation has occurred.
+
+Cache-policy recording is confined to confirmation so historical runtime source
+bytes remain unchanged. Cross-allocation NumPy normalized installation hashes
+differ despite matching versions; confirmation requires one shared environment.
+Retained proof: run_data/exp107/cross-allocation-runtime-review-20260909-2355.json.
+
+Before any EXP108 dispatch: all four complete EXP107 endpoints and terminal jobs,
+fresh untouched-panel audit, unchanged development gate, immutable final seal,
+source freeze and live preflight. The seal requires complete retained-file hashes
+and exact accounting/observer closure; no actual seal or EXP108 resources exist.
+Read-only exact-job capture and frozen-source revalidation of downloaded pairs
+are now implemented. Five synthetic relocated pairs reproduce their original
+results after removing the original test tree; all raw paths remain unchanged.
+Capture path/identity checks precede reads, and failed transfers retain verified
+partial hashes. Complete frozen archive/import checks pass. No EXP108 remote
+capture has run. Full terminal controller/spec/script/source/result/accounting
+checks, exact queue exclusion and hash-checked cleanup, and idempotent actual
+allocation accounting are implemented and locally tested. Direct terminal
+validation binds the raw registry to lifecycle IDs and every scored interval to
+its allocation. All cleanup/debit paths remain unused on real EXP108 resources.
+See lab/reset_age/confirmation.md.
+The sole30minute heartbeat covers Thursday06:30–09:00 for these follow-ups;
+Friday07:00 science cutoff and08:00 readiness remain unchanged.
+
+## September9 22:50: EXP107 scoring; morning forecast06:30–06:45
+
+Candidate385 began22:21:21CEST; native38622:23:14. Both exact jobs RUNNING.
+Own-source/runtime/base/zero-entry/count/clock partial checks pass;1696/1570
+scoredseconds,14864/13120evaluations retained. Full1024-screen and16selected-start
+shapes present. First4h endpoints around02:21–02:23, fullpairs around06:30–06:45
+including second warmups. No full endpoint or efficacy decision yet. Evidence:
+run_data/exp107/scoring-start-validation-20260909-2250.json.
+Confirmation coordinator/deadline tests are being prepared locally; no panel
+evaluation or confirmation allocation before EXP107 eligibility and sealing.
+The fixed five-block schedule, whole-panel deadline and five-minute scored-start
+skew now have three passing local tests; coordinator integration remains pending.
+The sole30minute heartbeat explicitly covers Thursday06:30–09:00 for full-result
+validation, the frozen advancement decision and conditional confirmation prep.
+The user explicitly confirmed this Thursday morning follow-up window;
+Friday07:00 science cutoff and Friday08:00 readiness are unchanged.
+
+## September9 22:16: EXP106 closed; approved EXP107 full development running
+
+All four EXP106 prefixes and exact paired starts pass frozen mechanism/validity
+gates; both successful roots removed after88files/source/controller/observer/raw
+validation.23060GPU-seconds debited once; cumulative213.631944444GPUh. Never poll
+removed EXP106 roots again. Report: research_artifact/evidence/reports/exp106_terminal_closure_2026-09-09.md.
+
+EXP107 science385=2864282,386=2864284; smokes2864281/2864283 completed0:0.
+Exact Galvani/gfh527/gehler; twoA100 lanes,4CPU/32GB,8h45 caps. Sciences started
+22:14:16/22:15:05 and are setting up isolated runtimes. Sourceed777435 is unchanged
+from EXP106.385 candidate then native;386 opposite; each arm full4h. Full gate
+both deltas<0 and mean<=-.02; no early efficacy gate.16scienceGPUh reserved,
+allocation ceiling17.666667h including smokes; confirmation40+12 protected.
+Pointers run_data/exp107/latest-385.json/latest-386.json. No retries.
+110control-plane/launch tests passed; fresh-use audit and current preflight pass.
+Both own A100/base/numerical probes now pass with0Objective evaluations;
+pre-reset error0 and55–67microseconds added correction/update. Scoring starts
+pending during optimizer warmup. Evidence: run_data/exp107/startup-probes-validation-20260909-2219.json.
+Sole heartbeat now follows EXP107.
+
+## September9 20:34: EXP106 first90minute arms validated
+
+Latest21:37: both counterparts still RUNNING at3722/3791scoredseconds; partial
+source/runtime/count/age/finite-update checks pass. Scheduled32% kick remains
+ahead for these counterparts; endpoint forecast22:04–22:05 unchanged.
+Evidence: run_data/exp106/counterpart-validation-20260909-2137.json.
+Terminal-only capture/own-source validation prepared in run_data/exp106/capture_terminal.py
+and validate_terminal.py; not executed against unfinished jobs.
+
+Latest21:06: both counterparts actively score from20:34CEST;1831/1892seconds
+and9184/11840evaluations retained. Partial own-source/runtime/count/age gates
+pass. Within BOTH pairs, all1024initial candidate arrays, screen losses and
+selected16 starts match exactly. Final counterparts expected22:04–22:05;
+full diagnostic gates remain pending. Evidence: run_data/exp106/counterpart-validation-20260909-2106.json
+and paired-arrays-20260909-2106.json.
+
+Candidate383 finished0.4555761352; native384 finished0.4335143772. Both valid
+90minute prefixes, including required32% kick,100following updates, exact ages,
+finite observations, source/runtime/count/clock and full screen-byte checks.
+This is not a paired efficacy comparison. Science2863759/2863772 remain RUNNING;
+second-arm entry probes match and counterparts are warming up. Complete pairs
+expected22:05–22:15, then frozen gates decide EXP107 admission. No new launch,
+terminal debit or cleanup. Report:
+research_artifact/evidence/reports/exp106_first_prefixes_2026-09-09.md.
+
+## September9 19:30: EXP106 first arms scoring; entry checks pass
+
+Latest20:02 capture: both jobs still RUNNING, first arms3730scoredseconds.
+Retained partial source/runtime/count/age checks and first-hour full screen-byte
+validation pass.383 has200finite post-clear samples; required32% kick still ahead.
+No complete arm or material forecast change; no successor admission. Evidence:
+run_data/exp106/partial-validation-20260909-2002.json and screen-validation-20260909-2002.json.
+
+Science2863759/2863772 remain RUNNING. Candidate383 began18:59:46CEST, native384
+18:59:26; captured1774/1778scoredseconds and8888/11136evaluations. Both complete
+source snapshots, runtime/base/zero-entry/count/clock and1024-screen/16-start
+shape checks pass. Native warmup OOM recovered through its existing smaller
+batch path.383 already records one early kick and100finite post-clear updates
+with reconstructed ages; the required32% scheduled kick and full pairs remain.
+First endpoints expected20:29, complete pairs22:05–22:15 after second warmups.
+No efficacy decision or EXP107 launch yet. Evidence:
+run_data/exp106/scoring-start-validation-20260909-1930.json.
+
+## September9 18:52: approved EXP106 diagnostics submitted
+
+Exact Galvani/gfh527/gehler science383=2863759,384=2863772; own smokes
+2863757/2863771. Both use frozen source ed7774355abc6423847e3003eee309c0a2f9f2a18db6d686695a2e4ef6aa0b20.
+Pointers: run_data/exp106/latest-383.json and latest-384.json. Reconcile these
+identities only; never rerun deploy or replace a failed job. Two GPU lanes,
+6scienceGPUh reserved, allocation ceiling7.166667GPUh including smokes.
+Full make audit745 tests/artifact/doctor/compile pass, plus six actual-source
+regressions and one complete-snapshot import test. Both own GPU probes pass
+with0Objective evaluations,0pre-reset numerical discrepancy and47–48microseconds
+added correction/update. First workers reached optimizer warmup; full diagnostic
+gates remain. Launch report: research_artifact/evidence/reports/exp106_launch_2026-09-09.md.
+Approved conditional EXP107 and confirmation continue only after frozen gates;
+no short-loss efficacy selection, no Codabench mutation. Sole heartbeat updated.
+
+## September9 18:48: overnight sequence approved; local gates in progress
+
+User approved the concrete reset-age plan at18:21CEST, including gated EXP106
+diagnostics, EXP107 fresh development and conditional concurrent-pair confirmation.
+Implementation and independent review are in progress; no new cloud job launched
+yet. Approval persists across the conditional sequence. Two GPU lanes maximum,
+no failed-job replacement or sibling tuning, no Codabench change. Latest diagnostic
+first/second scoring20:20/22:00 protects development admission23:50/04:00.
+Authority: lab/reset_age/preregistration.md and the approved overnight plan below.
+
+## September9 18:16: retrospective complete; overnight proposal awaits review
+
+EXP000–105, including suffixes and unrun attempts, are covered in the new full
+retrospective. Fresh raw revalidation was targeted, not a replay of every run:
+12 current-recipe arm hashes/checkpoints and selected historical archives/gates.
+The fresh primary-source research block ran18:01:28–18:11:37CEST,609seconds.
+Evidence and strategy: docs/research/2026-09-09-all-experiment-retrospective.md
+and docs/research/2026-09-09-timed-research-and-strategy.md.
+
+EXP105 terminal closure is complete:90 retained files, four source-bound full
+endpoints, controller/observer lifecycle, fresh accounting and exact queue
+exclusion checked. Both successful remote roots deleted; nonce tombstones
+preserved.58991GPU-seconds debited once (16.386389GPUh); cumulative207.226389h.
+No active reservations or successor launch. Never poll deleted EXP105 roots.
+Report: research_artifact/evidence/reports/exp105_terminal_closure_2026-09-09.md.
+Geometry gate remains FAILED; no eligible contribution is frozen.
+
+Proposed next contribution: per-chain Adam bias-correction age synchronized with
+existing native moment clears. Source-confirmed mechanism, untested score effect.
+Plan: docs/research/2026-09-09-overnight-plan.md. Two90min diagnostic pairs, then
+conditional two fresh4h+4h development pairs:22scienceGPUh, aroundThursday07:40
+endpoints and09:00 review if Wednesday20:00 diagnostic scoring starts hold.
+Confirmation40scienceGPUh and12overhead/contingency remain protected. Proposed
+20h concurrent-pair confirmation needs an explicit protocol amendment; it trades
+same-GPU pairing for alternating lane assignments and Friday08:00 feasibility.
+No new campaign authorized, frozen or launched by this proposal. Existing sole
+heartbeat belongs to task01a086de-8014-7cb3-bb14-29e377eb545c; no Codabench change.
+
+Live official documentation confirms10 NEW hidden topologies and4h scored on
+H10080GB. Phase13 deadline reverified September13,13:59CEST. A100 development and
+confirmation cannot guarantee H100 transfer or a top3/top10 rank. Friday08:00
+readiness remains conditional on approval, all gates and queue/setup timing.
+
+
 ## September9 17:40: EXP105 completed; advancement gate failed
 
 Both science jobs2861448/2861450 completed0:0 at17:28:56/17:29:52 CEST.

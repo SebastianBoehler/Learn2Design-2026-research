@@ -271,6 +271,61 @@
       "target": "EXP-104"
     },
     {
+      "relation": "motivated_distinct_reset_age_intervention",
+      "source": "EXP-105",
+      "target": "EXP-106"
+    },
+    {
+      "relation": "passed_mechanism_gate_for_full_fresh_comparison",
+      "source": "EXP-106",
+      "target": "EXP-107"
+    },
+    {
+      "relation": "opposite_topology_effects_motivate_fixed_mixed_population",
+      "source": "EXP-107",
+      "target": "EXP-109"
+    },
+    {
+      "relation": "alternative_only_if_valid_full_development_fails",
+      "source": "EXP-109",
+      "target": "EXP-111"
+    },
+    {
+      "relation": "conditional_on_full_development_gate",
+      "source": "EXP-109",
+      "target": "EXP-110"
+    },
+    {
+      "relation": "unchanged-candidate-new-old-submission-comparison",
+      "source": "EXP-109",
+      "target": "EXP-112"
+    },
+    {
+      "relation": "exact_qualified_submission_benchmark",
+      "source": "EXP-112",
+      "target": "EXP-116"
+    },
+    {
+      "relation": "unchanged_submission_candidate_followup",
+      "source": "EXP-112",
+      "target": "EXP-113"
+    },
+    {
+      "relation": "unchanged_submission_candidate_followup",
+      "source": "EXP-112",
+      "target": "EXP-114"
+    },
+    {
+      "relation": "reviewed_cross_backend_identity_validator_repair",
+      "source": "EXP-116",
+      "target": "EXP-116R"
+    },
+    {
+      "relation": "remaining_cases_after_validated_calibration",
+      "source": "EXP-116R",
+      "target": "EXP-117"
+    },
+    {
       "relation": "control_for",
       "source": "POL-ADAM02",
       "target": "EXP-041"
@@ -946,6 +1001,8 @@
       "type": "experiment"
     },
     {
+      "campaign_source_fingerprint": "cdbf7a33e6e7d2606640732a10ffdf5c684f9097dc424e2c4fe86040699e5027",
+      "decision": "Geometry wins383 but loses384; mean delta+0.006596921915361403 fails frozen both-win/mean<=-0.02 gate. No advancement; both exact successful roots cleaned and actual allocations debited once.",
       "evidence": [
         "lab/public_reference/fresh_pairs_preregistration.md",
         "docs/research/2026-09-09-daytime-plan.md",
@@ -953,11 +1010,350 @@
         "run_data/exp105/latest-384.json",
         "run_data/exp105/submission-validation.json",
         "research_artifact/evidence/reports/exp105_first_arms_2026-09-09.md",
-        "research_artifact/evidence/reports/exp105_paired_results_2026-09-09.md"
+        "research_artifact/evidence/reports/exp105_paired_results_2026-09-09.md",
+        "research_artifact/evidence/reports/exp105_terminal_closure_2026-09-09.md"
       ],
       "id": "EXP-105",
-      "status": "completed-validated-advancement-gate-failed-cleanup-pending",
+      "science_job_ids": [
+        "2861448",
+        "2861450"
+      ],
+      "status": "completed-validated-cleaned-advancement-gate-failed",
       "title": "Shared-runtime geometry replication383 and breadth384",
+      "type": "experiment"
+    },
+    {
+      "campaign_source_fingerprint": "ed7774355abc6423847e3003eee309c0a2f9f2a18db6d686695a2e4ef6aa0b20",
+      "decision": "All four90minute prefixes and paired source/runtime/initial-array/mechanism gates pass. No efficacy threshold applied to prefixes. Closed and actual23060GPU-seconds debited once. Approved unchanged full fresh development proceeds.",
+      "evidence": [
+        "lab/reset_age/preregistration.md",
+        "docs/research/2026-09-09-overnight-plan.md",
+        "run_data/exp106/latest-383.json",
+        "run_data/exp106/latest-384.json",
+        "research_artifact/evidence/reports/exp106_launch_2026-09-09.md",
+        "run_data/exp106/scoring-start-validation-20260909-1930.json",
+        "research_artifact/evidence/reports/exp106_first_prefixes_2026-09-09.md",
+        "research_artifact/evidence/reports/exp106_terminal_closure_2026-09-09.md"
+      ],
+      "id": "EXP-106",
+      "science_job_ids": [
+        "2863759",
+        "2863772"
+      ],
+      "status": "completed-validated-cleaned-mechanism-gate-passed",
+      "title": "Reset-age mechanism diagnostics on reused383/384",
+      "type": "experiment"
+    },
+    {
+      "campaign_source_fingerprint": "ed7774355abc6423847e3003eee309c0a2f9f2a18db6d686695a2e4ef6aa0b20",
+      "decision": "All four full4h endpoints and exact paired source/runtime/initial-array/mechanism/lifecycle gates validate. Candidate wins385 and loses386; mean delta+0.003207401606322491 fails both-win/mean<=-0.02. Candidate closed, confirmation reserve unused, submission48 unchanged. Both successful roots cleaned;59128GPU-seconds charged once.",
+      "evidence": [
+        "lab/reset_age/preregistration.md",
+        "run_data/exp107/campaign-freeze.json",
+        "run_data/exp107/latest-385.json",
+        "run_data/exp107/latest-386.json",
+        "research_artifact/evidence/reports/exp107_launch_2026-09-09.md",
+        "research_artifact/evidence/reports/exp107_terminal_closure_2026-09-10.md",
+        "run_data/exp107/terminal-validation-20260910-0644.json",
+        "run_data/exp107/usage-20260910-0647.json"
+      ],
+      "id": "EXP-107",
+      "science_job_ids": [
+        "2864282",
+        "2864284"
+      ],
+      "status": "completed-validated-cleaned-advancement-gate-failed",
+      "title": "Fresh four-hour reset-age development385/386",
+      "type": "experiment"
+    },
+    {
+      "campaign_source_fingerprint": "3c0b017c02db82f672db45adc1b70a03c9ccbe4562647043b3e32163bce12def",
+      "decision": "Both full4h mixed candidate wins; mean delta -0.030880068498861442 (10.36% lower mean), original superiority gate and separate prospective reference floor pass. Two development pairs, no significance or hidden-rank claim. Exact resources closed/accounted/cleaned; EXP112 admitted.",
+      "evidence": [
+        "lab/reset_age/mixed_preregistration.md",
+        "run_data/exp109/campaign-freeze.json",
+        "run_data/exp109/latest-387.json",
+        "run_data/exp109/latest-388.json",
+        "research_artifact/evidence/reports/exp109_launch_2026-09-10.md",
+        "run_data/exp109/scoring-start-validation-20260910-072720.json",
+        "run_data/exp109/scoring-start-validation-20260910-080256.json",
+        "run_data/exp109/scheduled-kick-validation-20260910-1044.json",
+        "research_artifact/evidence/reports/exp109_first_endpoints_2026-09-10.md",
+        "run_data/exp109/terminal-validation-20260910-151253.json",
+        "research_artifact/evidence/reports/exp109_terminal_closure_2026-09-10.md"
+      ],
+      "id": "EXP-109",
+      "science_job_ids": [
+        "2865285",
+        "2865287"
+      ],
+      "status": "completed-validated-cleaned-gate-passed",
+      "title": "Fresh four-hour fixed mixed-age population387/388",
+      "type": "experiment"
+    },
+    {
+      "decision": "September10 user clarification prioritizes EXP112 candidate versus exact submission48. Preserve preparation; earlier automatic admission branch superseded. No resource or reservation.",
+      "evidence": [
+        "docs/research/2026-09-10-exp110-conditional-replication.md",
+        "run_data/exp110/preparation-20260910-1010.json",
+        "run_data/exp110/prior-use-audit-20260910-080802.json",
+        "docs/research/2026-09-10-submission-first.md"
+      ],
+      "id": "EXP-110",
+      "status": "deferred-by-submission-first-priority-unlaunched",
+      "title": "Conditional fresh mixed-population replication389/390",
+      "type": "experiment"
+    },
+    {
+      "decision": "September10 user clarification prioritizes EXP112 candidate versus exact submission48. Preserve preparation; earlier automatic admission branch superseded. No resource or reservation.",
+      "evidence": [
+        "docs/research/2026-09-10-exp111-survivor-state.md",
+        "docs/research/2026-09-10-submission-first.md"
+      ],
+      "id": "EXP-111",
+      "status": "deferred-by-submission-first-priority-unlaunched",
+      "title": "Conditional unchanged-survivor moment retention391/392",
+      "type": "experiment"
+    },
+    {
+      "campaign_source_fingerprint": "87cacf80e54db3112fb74105f4792c1f676d048c09eda75ec376c82d5946c3da",
+      "decision": "Both fresh full4h candidate wins over exact submission48; mean loss -0.03067896137798888 versus0.5018977397916282. Both-win/mean<=.80old qualification passes. Exact ZIP retained and two fullA100 executions validated; no H100 or ranking claim, Submission213 uploaded September11 09:06CEST under explicit user authority; official score pending. Closed/accounted/cleaned.",
+      "evidence": [
+        "docs/research/2026-09-10-submission-first.md",
+        "docs/research/2026-09-10-exp112-submission-comparison.md",
+        "run_data/exp112/preparation-20260910-1239.json",
+        "run_data/exp112/prior-use-audit-20260910-103211.json",
+        "run_data/exp112/preparation-20260910-1327.json",
+        "run_data/exp112/provenance-20260910-1313/verified-provenance.json",
+        "run_data/exp112/campaign-freeze.json",
+        "run_data/exp112/development-admission-20260910-1713.json",
+        "run_data/exp112/latest-393.json",
+        "run_data/exp112/latest-394.json",
+        "run_data/exp112/test-isolation-incident-20260910-1718.json",
+        "run_data/exp112/terminal-validation-20260910-232834.json",
+        "research_artifact/evidence/reports/exp112_terminal_closure_2026-09-11.md",
+        "run_data/exp112/qualified-package-20260911-0132.json",
+        "run_data/exp112/submission-213-receipt.json"
+      ],
+      "id": "EXP-112",
+      "science_job_ids": [
+        "2866901",
+        "2866903"
+      ],
+      "status": "completed-validated-cleaned-qualification-passed",
+      "title": "Fixed mixed candidate versus submission48 on fresh393/394",
+      "type": "experiment"
+    },
+    {
+      "campaign_source_fingerprint": "597f3c4adfacbbbe91193fd03743b8323ed20da93b29b4e42603eface22cbaf9",
+      "decision": "Full4h retention0.41168858115460977 versus unchanged mixed0.07199746423088715; valid negative, no advancement.",
+      "evidence": [
+        "research_artifact/evidence/reports/exp114_terminal_closure_2026-09-11.md",
+        "run_data/exp116/predecessor-closure.json"
+      ],
+      "id": "EXP-113",
+      "science_job_ids": [
+        "2867817",
+        "2867819"
+      ],
+      "status": "completed-validated-cleaned",
+      "title": "Survivor-history retention on fresh395",
+      "type": "experiment"
+    },
+    {
+      "campaign_source_fingerprint": "597f3c4adfacbbbe91193fd03743b8323ed20da93b29b4e42603eface22cbaf9",
+      "decision": "Nominal4h schedule retained; two-hour mixed0.2992055275694845 versus native0.34348609914031825. Favorable prefix diagnostic only, not full4h evidence.",
+      "evidence": [
+        "research_artifact/evidence/reports/exp114_terminal_closure_2026-09-11.md",
+        "run_data/exp116/predecessor-closure.json"
+      ],
+      "id": "EXP-114",
+      "science_job_ids": [
+        "2867817",
+        "2867819"
+      ],
+      "status": "completed-validated-cleaned",
+      "title": "Native versus mixed two-hour prefix on fresh396",
+      "type": "experiment"
+    },
+    {
+      "campaign_source_fingerprint": "4bee8d65838513f1110551182a53f15c8554dadb2a7dc5c294c0d29442552a61",
+      "decision": "CPU/GPU diagnostic byte equality was incorrectly used as a cross-backend instance gate. No scoring. Exact377GPU seconds accounted; original source and failed root retained.",
+      "evidence": [
+        "run_data/exp116/exp116-public-panel-20260911-095323-4bee8d65/repo/lab/public_panel/preregistration.md",
+        "run_data/exp116/failure-closure.json",
+        "run_data/exp116/cpu-gpu-diagnostic-identity.json"
+      ],
+      "id": "EXP-116",
+      "science_job_ids": [
+        "2868905",
+        "2868907"
+      ],
+      "status": "failed-zero-scoring-probe-retained-accounted",
+      "title": "Submission213 public-panel cache calibration",
+      "type": "experiment"
+    },
+    {
+      "campaign_source_fingerprint": "e6d7385c118240f772094ecad8942399d91cf1bb5382ca259bfcc925449128e2",
+      "decision": "Two valid1hprefixes under narrow originalwarmup-validator review: .4375184727155639 and .43325137452045115; spread.0042670981951127285. OriginalFAILEDstatus/rootretained. Exact7990GPU secondschargedonce.",
+      "evidence": [
+        "lab/public_panel/preregistration.md",
+        "lab/public_panel/bases.json",
+        "run_data/exp116/cpu-gpu-diagnostic-identity.json",
+        "run_data/exp116r/latest.json",
+        "run_data/exp116r/prelaunch-validation.json",
+        "run_data/exp116r/scored-start-validation.json",
+        "run_data/exp117/README.md",
+        "run_data/exp116r/calibration-closure.json"
+      ],
+      "id": "EXP-116R",
+      "science_job_ids": [
+        "2868917",
+        "2868919"
+      ],
+      "status": "closed-reviewed-full-prefixes-original-failure-retained-accounted",
+      "title": "Public-panel cache with backend-scoped diagnostic identities",
+      "type": "experiment"
+    },
+    {
+      "campaign_source_fingerprint": "10a8d897c49d54ad73f2dcc5b4730bd123ac93598d8c6474bdf7095e9b2e498e",
+      "decision": "User extends window to24hours with novel performance experiments; retain prepared117 as unlaunched history and its reviewed116Rclosure helper. Do not deploy117.",
+      "evidence": [
+        "run_data/exp117/README.md",
+        "run_data/exp117/preparation.json",
+        "run_data/exp117/prepared-repo/lab/public_panel/preregistration.md"
+      ],
+      "id": "EXP-117",
+      "status": "superseded-unlaunched-by-24hour-EXP118",
+      "title": "Remaining public cases using established native phase validation",
+      "type": "experiment"
+    },
+    {
+      "campaign_source_fingerprint": "9029647ebcea6483139373231b6e9a3f444180c0b612e7ada7021fd6bad1fc60",
+      "decision": "All26 complete; frozen cluster validator reports refine64 wins fresh397/399 at4h, mean delta -0.0609088708. Local25/26validated;399candidate raw/arrays remain incomplete after transfer loss. Combined398 locally validated .1932581003 vs .2044242716, separate variant. Accounting pending; submission213 unchanged.",
+      "evidence": [
+        "docs/research/2026-09-11-flight-window.md",
+        "run_data/exp118/README.md",
+        "run_data/exp118/preparation.json",
+        "run_data/exp118/freshness-review.json",
+        "run_data/exp118/prepared-repo/run_data/exp118/latest.json",
+        "run_data/exp118/prepared-repo/run_data/exp118/capture-20260911-092922-369281/capture.json",
+        "run_data/exp118/prepared-repo/run_data/exp118/capture-20260911-093417-678886/capture.json",
+        "run_data/exp118/overnight-review-20260912-0308.json",
+        "run_data/exp118/observation-20260912-0802.json",
+        "run_data/exp118/partial-terminal-validation-20260912-1127.json"
+      ],
+      "id": "EXP-118",
+      "science_job_ids": [
+        "2869122",
+        "2869124"
+      ],
+      "status": "completed-cluster-development-gate-passed-local-closure-pending",
+      "title": "Flight-window donor coverage and refinement with fresh full-budget comparisons",
+      "type": "experiment"
+    },
+    {
+      "decision": "Pending-only replacement dry-run refused before cancellation; exact accounting confirmed original science RUNNING. Do not deploy. User targets Round3 and freezes submission213 for Round2.",
+      "evidence": [
+        "run_data/exp119/README.md"
+      ],
+      "id": "EXP-119",
+      "status": "superseded-unlaunched-original-EXP118-already-running",
+      "title": "Unlaunched calendar-cutoff removal preparation",
+      "type": "experiment"
+    },
+    {
+      "campaign_source_fingerprint": "708ffbdc9ba7037028c37a610f059fcc81fb75ab72ec7957d9847457398cdbef",
+      "decision": "Ten full4h refine64 cases mean0.2175682262, numerical Round1 position6; official rank4 mean0.1797592251. Ours wins6/10 but larger deficits3/8/10 dominate. Deep64 short mean delta+0.0005186, wide128+0.0300335: no improvement. Allfour exactjobs COMPLETED0:0, queue empty. Local full raw/array validation and accounting pending. No successor or portal upload.",
+      "evidence": [
+        "docs/research/2026-09-12-refinement-public-panel.md",
+        "run_data/exp120/preparation.json",
+        "run_data/exp120/baseline-equivalence.json",
+        "run_data/exp120/prepared-repo/run_data/exp120/latest.json",
+        "run_data/exp120/dependency-readback.json",
+        "run_data/exp120/prepared-repo/run_data/exp120/capture-20260912-034345-228584/capture.json",
+        "run_data/exp118/observation-20260912-0802.json",
+        "run_data/exp120/observation-20260912-123048.json",
+        "run_data/exp120/two-case-4h-diagnostic-20260912-1231.json",
+        "docs/research/2026-09-13-refinement-panel-results.md",
+        "run_data/exp120/observation-20260913-0752.json",
+        "run_data/exp120/full-panel-comparison-20260913.json"
+      ],
+      "id": "EXP-120",
+      "science_job_ids": [
+        "2871248",
+        "2871250"
+      ],
+      "status": "completed-cluster-validated-fourteen-runs-local-closure-pending",
+      "title": "Refinement full public panel and depth versus breadth",
+      "type": "experiment"
+    },
+    {
+      "campaign_source_fingerprint": "013235894d277238da2296219f21f1d49095576d2cc7eb91aac90ea634b07319",
+      "decision": "All30arms completed autonomously; science2875932 COMPLETED0:0,144517seconds on2GPUs. Candidate selection failed45min gate; no candidate4h tests. Reference branch shows fresh gains but same-seed402spread0.466881 and public3calibration failure withhold promotion. Local raw/array closure and accounting pending.",
+      "evidence": [
+        "docs/research/2026-09-13-48h-proposal.md",
+        "lab/probe_allocation/preregistration.md",
+        "run_data/exp121/latest.json",
+        "run_data/exp121/prepared-013235894d27/manifest.json",
+        "run_data/exp121/prepared-013235894d27/tests.json",
+        "run_data/exp121/prepared-013235894d27/controller-recovery-v2/recovered.json",
+        "run_data/exp121/observation-20260913-142403.json",
+        "run_data/exp121/observation-20260913-153413.json",
+        "run_data/exp121/observation-20260915-122748.json",
+        "run_data/exp121/repeat-review-20260915.json",
+        "docs/research/2026-09-15-exp121-context-and-exp122.md"
+      ],
+      "id": "EXP-121",
+      "science_job_ids": [
+        "2875932"
+      ],
+      "status": "completed-reference-branch-calibration-failed-local-closure-pending",
+      "title": "Budget-neutral probe allocation with native and submission controls",
+      "type": "experiment"
+    },
+    {
+      "campaign_source_fingerprint": "0cd1d505c65f934d53f4c6a035cd80680ce2997ad35097ecd7600c7f84971a95",
+      "decision": "Completed20arms,16full4h; science2883667 COMPLETED0:0,119607seconds on2GPUs. Block9development failed;407unlaunched. All-repeat Fmean .0787311701 vs R .0350285191,N -.0024612005,S .2170317762. Candidate improves over213 but not native/R on this panel. Selected16NPZ numerical review validates tiny initial discrepancies and amplification, not endpoint causality or full local closure.",
+      "evidence": [
+        "lab/refinement_clock/preregistration.md",
+        "docs/research/2026-09-15-exp121-context-and-exp122.md",
+        "run_data/exp122/latest.json",
+        "run_data/exp122/prepared-0cd1d505c65f/tests.json",
+        "run_data/exp122/observation-20260915-125046.json",
+        "run_data/exp122/observation-20260915-125159.json",
+        "run_data/exp122/observation-20260915-132435.json",
+        "run_data/exp122/observation-20260915-135527.json",
+        "run_data/exp122/observation-20260916-223452.json",
+        "run_data/exp122/gradient-review/numerical-review.json",
+        "docs/research/2026-09-17-exp122-numerical-review.md"
+      ],
+      "id": "EXP-122",
+      "science_job_ids": [
+        "2883667"
+      ],
+      "status": "completed-development-gate-failed-local-closure-pending",
+      "title": "Fixed refinement and native correction-clock interaction with repeat controls",
+      "type": "experiment"
+    },
+    {
+      "campaign_source_fingerprint": "fecfe302273723d9c6c136c4139b31bfb9892647dd0c3fe0b95f68e9006f0e2e",
+      "decision": "Science2889068 COMPLETED0:0 after133691seconds on2GPUs; mechanism passed but development failed. Blocks0\u20139 complete;410unlaunched. Compact terminal receipt gives equal-topology means D-.1408614338,N-.1742383865,R-.1474081741,S-.1618948340. D worse than all controls overall. No promotion or successor; full local raw/array closure and once-only accounting pending.",
+      "evidence": [
+        "lab/gentle_refinement/preregistration.md",
+        "docs/research/2026-09-17-exp123-dispatch.md",
+        "run_data/exp123/latest.json",
+        "run_data/exp123/prepared-fecfe3022737/manifest.json",
+        "run_data/exp123/prepared-fecfe3022737/tests.json",
+        "run_data/exp123/observation-20260916-235948.json",
+        "run_data/exp123/compact-20260919-092652.json"
+      ],
+      "id": "EXP-123",
+      "science_job_ids": [
+        "2889068"
+      ],
+      "status": "completed-development-gate-failed-local-closure-pending",
+      "title": "Conservative fixed refinement with numerical sensitivity gate and native repeats",
       "type": "experiment"
     },
     {
