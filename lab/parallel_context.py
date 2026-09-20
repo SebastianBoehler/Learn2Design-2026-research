@@ -7,10 +7,10 @@ from dfbench import Objective
 from dfbench.problems import UIFOProblem
 
 
-def prepare(topology_seed, optimizer_seed, proposal_seed, seconds):
+def prepare(topology_seed, optimizer_seed, proposal_seed, seconds, objective_factory=Objective):
     if not jax.config.jax_enable_x64:
         raise ValueError('parallel comparisons require float64')
-    objective = Objective(UIFOProblem(topology_seed=topology_seed), max_time=seconds,
+    objective = objective_factory(UIFOProblem(topology_seed=topology_seed), max_time=seconds,
         save=['batched_loss', 'batched_is_feasible'], verbose=0, display_mode='log')
     objective.set_space_mode(True)
     objective.set_seed(optimizer_seed)

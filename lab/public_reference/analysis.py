@@ -4,11 +4,13 @@ from . import protocol
 from .phases import mechanism_failures
 
 
-def validate(row, probe, source):
+def validate(row, probe, source, age_stage=None):
+    from lab.reset_age.protocol import contract
+    rules = contract(age_stage)
     t = row['topology']
     if (row['status'] != 'success' or row['source'] != source
             or row['identity'] != probe['identity'] or row['runtime'] != probe['runtime']
-            or row['method'] not in protocol.allowed_methods(t)
+            or row['method'] not in rules.allowed_methods(t)
             or not row['parent_gate']['gpu_context_absent']):
         raise ValueError('identity or runtime mismatch')
     best, count, previous = math.inf, 0, 0.
@@ -22,7 +24,7 @@ def validate(row, probe, source):
             raise ValueError('batch shape mismatch')
         count += len(event['losses'])
         for loss, feasible in zip(event['losses'], event['feasible']):
-            if feasible and loss is not None and math.isfinite(loss) and seconds <= protocol.SECONDS:
+            if feasible and loss is not None and math.isfinite(loss) and seconds <= rules.SECONDS:
                 best = min(best, loss)
         for cutoff in checkpoints:
             if seconds <= int(cutoff) and math.isfinite(best):
@@ -30,11 +32,11 @@ def validate(row, probe, source):
     if count != row['eval_count'] or not math.isfinite(best) or row['entry_eval_count'] != 0:
         raise ValueError('invalid count or feasible archive')
     # Preserve native early-stop safety, but reject materially shortened runs.
-    if not protocol.SECONDS - 120 <= row['scored_seconds'] <= protocol.SECONDS + 120:
+    if not rules.SECONDS - 120 <= row['scored_seconds'] <= rules.SECONDS + 120:
         raise ValueError('incomplete scored budget')
     if row['wall_seconds'] > 16200:
         raise ValueError('per-method runtime cap exceeded')
-    if row['method'] in protocol.RANK4_METHODS:
+    if row['method'] in rules.RANK4_METHODS:
         phases = row['phase_log']
         if not any(s.startswith('donor dist=') for s in phases):
             raise ValueError('native corpus starts were not exercised')
@@ -48,4 +50,12 @@ def validate(row, probe, source):
         if audit.get('passed') is not True:
             raise ValueError('screen audit failed')
         result['screen_audit'] = audit
+    if age_stage == 'submission-comparison':
+        from lab.reset_age.submission_validation import validate_method
+        result['method_validation'] = validate_method(row, rules)
+        result['age_stage'] = age_stage
+    elif age_stage is not None:
+        from lab.reset_age.analysis import validate_observations
+        result['correction_age'] = validate_observations(row, rules)
+        result['age_stage'] = age_stage
     return result

@@ -73,6 +73,12 @@ def verify(row, output, original_sha256):
         expected = hashlib.sha256(variant_source((ASSETS/'rank4_compatible.py').read_text()).encode()).hexdigest()
         if fork['fork_sha256'] != expected:
             raise ValueError('variant fork differs from frozen expression change')
+    return verify_arrays(row, output, original_sha256)
+
+
+def verify_arrays(row, output, original_sha256):
+    """Verify retained bytes after the caller has bound its exact algorithm fork."""
+    audit, fork = row['screen_audit'], row['algorithm_source']
     if len(audit['screens']) != 1 or 'selected_starts' not in audit:
         raise ValueError('initial screen or selected starts missing')
     records = [*audit['screens'], audit['selected_starts']]
