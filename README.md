@@ -47,16 +47,16 @@ More Infos in the accepted proposal for [Learn2Design-2026](Learn2Design_details
 
 ## Current optimizer evidence
 
-Start with [STATUS.md](STATUS.md) for current runs and verified outcomes, and
-[the Round 2 research plan](docs/research/round2.md) for the deadline, budget,
-experiment priorities and continuation workflow. Run `make context` for a compact
-restart briefing. The historical research snapshot and the live catalog have
-separate cutoffs; neither overrides frozen raw results.
+Start with [STATUS.md](STATUS.md) for the current evidence and exact submitted
+schedule, and [research approach](docs/agents/research-approach.md) for interpreting
+results. `make context` prints the current local briefing; it never observes the
+cluster. The [morning handoff](docs/research/2026-09-23-morning-handoff.md) records
+retrieval instructions and hypotheses for the eight overnight science arms.
 
-Submission 48 remains the evaluated control (`0.885837`, Round 1 rank 31/43).
-EXP-082 is testing a guarded curvature relay; its first short pair is favorable,
-but the campaign is incomplete. No learned controller or replacement submission
-has been validated.
+Submission **213** scored **0.178576, rank 10/60** in Round 2. The living paper and
+publication figures are in [technical_report](technical_report/README.md).
+Historical plans and the EXP-076 paper snapshot are evidence references, not
+current instructions. Short screens do not establish four-hour performance.
 
 ## Prize money
 

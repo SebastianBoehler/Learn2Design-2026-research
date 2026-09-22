@@ -1,0 +1,25 @@
+# Reading the experiment catalog
+
+`experiments.json` records historical campaign decisions and evidence pointers.
+Its status strings are not live scheduler observations or permanent restrictions
+on which algorithms may be researched. `STATUS.md` is the current entry point.
+
+In particular, `rejected`, `stop_*_family`, or `failed gate` preserves the
+decision made by that campaign under its own budget and rules. Before carrying
+that decision into a new design, inspect the executed candidate's actual scored
+horizon, comparator, mechanism activation and validity. A short performance
+screen does not establish four-hour failure; a four-hour reference elsewhere in
+the same campaign does not make the short candidate a four-hour test.
+
+Use these descriptions in new summaries:
+
+- **Short-horizon observation; four-hour performance untested.**
+- **Implementation/mechanism failure; performance unresolved.**
+- **Valid four-hour comparison on the stated development cases.**
+- **Fresh-topology confirmation**, only where actually completed and verified.
+- **Unknown horizon/closure**, when the exact record has not been checked.
+
+Do not delete unfavorable measurements or change frozen gate outcomes. Apply the
+current interpretation above when deciding future work. Select relevant entries
+by research question rather than loading every historical conclusion as a prompt.
+See [research approach](../../docs/agents/research-approach.md).

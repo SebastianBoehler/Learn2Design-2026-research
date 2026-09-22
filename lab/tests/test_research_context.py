@@ -58,3 +58,23 @@ def test_context_rejects_duplicate_usage_debits(tmp_path):
     (folder / 'round2_usage.json').write_text(json.dumps({'entries': [debit, debit]}))
     with pytest.raises(ValueError, match='duplicated'):
         render_context(tmp_path, datetime.now(timezone.utc))
+
+
+def test_context_uses_current_status_without_expired_round2_plan(tmp_path):
+    from datetime import datetime, timezone
+    from lab.research_context import render_context
+
+    (tmp_path / 'lab').mkdir()
+    (tmp_path / 'lab/round2_usage.json').write_text(json.dumps({'entries': []}))
+    current = tmp_path / 'submissions/current'
+    current.mkdir(parents=True)
+    (current / 'manifest.json').write_text(json.dumps({
+        'codabench_submission_id': 213, 'source_sha256': 'exact-source',
+    }))
+    (tmp_path / 'STATUS.md').write_text('Current campaign: exact approved jobs only.')
+    text = render_context(tmp_path, datetime(2026, 9, 22, tzinfo=timezone.utc))
+    assert 'Current campaign: exact approved jobs only.' in text
+    assert 'Submitted artifact: 213' in text
+    assert 'Short screens do not establish four-hour performance' in text
+    assert 'hours remaining' not in text
+    assert 'two sustained GPUs' not in text

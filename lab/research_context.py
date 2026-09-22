@@ -1,4 +1,4 @@
-"""Print the small Round 2 restart context; never access or launch cloud jobs."""
+"""Print current local research context; never access or launch cloud jobs."""
 
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def validate_plan(plan: dict) -> float:
+    """Validate the historical Round 2 plan; not current scheduling authority."""
     dates = [datetime.fromisoformat(plan[key]) for key in
              ("candidate_freeze", "review_ready", "deadline")]
     if any(date.tzinfo is None for date in dates) or not dates[0] < dates[1] < dates[2]:
@@ -35,8 +36,6 @@ def validate_plan(plan: dict) -> float:
 
 
 def render_context(root: Path, now: datetime) -> str:
-    plan = json.loads((root / "lab/round2.json").read_text())
-    total = validate_plan(plan)
     usage = json.loads((root / "lab/round2_usage.json").read_text())
     entries = usage["entries"]
     ids = [row["resource_id"] for row in entries]
@@ -45,35 +44,18 @@ def render_context(root: Path, now: datetime) -> str:
         raise ValueError("invalid or duplicated resource usage")
     accounted = sum(hours)
     manifest = json.loads((root / "submissions/current/manifest.json").read_text())
-    catalog = json.loads((root / "research_artifact/catalog/experiments.json").read_text())
-    deadline = datetime.fromisoformat(plan["deadline"])
-    remaining = (deadline - now).total_seconds() / 3600
+    status = (root / "STATUS.md").read_text().strip()
     lines = [
-        f"Round 2 restart context — {now.isoformat()}",
-        f"Deadline: {plan['deadline']} ({remaining:.1f} hours remaining).",
-        f"Deadline observed: {plan['deadline_verified_at']}; recheck before submission.",
-        f"Freeze: {plan['candidate_freeze']}; review-ready: {plan['review_ready']}.",
-        f"Budget: deadline-limited, with {plan['max_concurrent_gpus_including_exp082']} sustained GPUs. Read STATUS.md for bounded temporary lanes.",
-        f"Accounted GPU time: {accounted:g} GPUh; active allocations are recorded separately. Current work estimates: {total:g} GPUh, not measured consumption.",
-        f"Submitted control: {manifest['codabench_submission_id']}, SHA256 {manifest['source_sha256']}.",
-        "Read STATUS.md for current operations; dates below are not live scheduler observations.",
-        f"Current plan: {plan['plan']}",
+        f"Learn2Design current local context — {now.isoformat()}",
+        "This command does not inspect the cluster; observation dates remain historical.",
+        f"Submitted artifact: {manifest['codabench_submission_id']}, SHA256 {manifest['source_sha256']}.",
+        f"Retained usage ledger: {accounted:g} allocated GPUh; incomplete/unaccounted work is separate. This is not a spending cap.",
+        "Read docs/agents/research-approach.md and research_artifact/catalog/README.md.",
+        "Short screens do not establish four-hour performance or reject a family.",
+        "Dated plans and frozen campaign decisions are evidence, not current launch authority.",
         "",
-        "Next work by lane:",
+        status,
     ]
-    lines.extend(f"- {row['id']} [{row['status']}, {row['science_gpu_hours']} science GPUh]: {row['next']}"
-                 for row in plan["workstreams"])
-    lines.extend(["", "Recent catalog decisions (follow evidence before reusing a claim):"])
-    recent = [node for node in catalog["nodes"] if node["type"] == "experiment"][-6:]
-    for node in recent:
-        lines.append(f"- {node['id']}: {node['status']}; {node['evidence'][-1]}")
-    lines.extend([
-        "",
-        "Before edits: task files and relevant evidence. Before cluster actions: docs/operations/mlcloud.md.",
-        "Continue one hypothesis -> frozen protocol -> exact-job run -> raw validation -> decision.",
-        "Historical snapshots and deployed sources stay frozen; unrelated dirty files are not blockers.",
-        "No automatic job retry, no unapproved upload, no tuning on confirmation topologies.",
-    ])
     return "\n".join(lines)
 
 

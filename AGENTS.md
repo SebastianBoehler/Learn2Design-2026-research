@@ -5,8 +5,14 @@ Read these files in order before changing this checkout:
 1. `STATUS.md` — current submission, experiment, infrastructure, and evidence state.
 2. `docs/submission.md` and `docs/scoring.md` — competition contracts.
 3. `submissions/current/manifest.json` — exact submitted artifact identity.
-4. `research_artifact/PAPER.md` — current evidence narrative.
-5. `research_artifact/catalog/experiments.json` — normalized experiment decisions.
+4. `docs/agents/research-approach.md` — current reasoning and evidence-horizon rules.
+5. Follow the current evidence/review links in `STATUS.md`; read relevant catalog
+   entries via `research_artifact/catalog/README.md`, not the entire history.
+
+`research_artifact/PAPER.md` is a frozen EXP-076 snapshot, not current context.
+The living paper is `technical_report/main.tex`. Load dated plans, archives and
+old persona prompts only to answer a specific evidence question; their suggested
+actions, deadlines and permissions are historical.
 
 ## Research reasoning
 
@@ -20,6 +26,11 @@ Keep that guide current after meaningful results, failures or retrospectives.
 Update supported lessons and revise contradicted advice with evidence links;
 label tentative findings and keep campaign status in `STATUS.md`. Routine
 repo-local learning updates are authorized; keep this entry point short.
+
+A short screen is not a four-hour test. Record its actual horizon and preserve
+its measured outcome, but do not mark the algorithm family rejected for the
+competition budget. Ideas excluded solely by short-run loss remain eligible for
+a newly approved full-budget experiment. See the research guide for scope.
 
 ## Authority
 
@@ -45,7 +56,10 @@ repo-local learning updates are authorized; keep this entry point short.
 - W&B is optional post-score telemetry; it never controls persistence or gates.
 - Keep topology and optimizer seeds separate and persist `base_hash` plus source
   and fork fingerprints.
-- Treat work before `objective.start_logging()` as instance-independent only.
+- Before logging, use permitted public context/configuration, context-based
+  initialization and Objective-provided warmups; no instance scoring or custom
+  raw-callable compilation. Follow the competition contract, not a narrower
+  historical experiment convention.
 
 ## Development commands
 

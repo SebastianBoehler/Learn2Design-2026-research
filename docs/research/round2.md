@@ -1,5 +1,10 @@
 # Round 2: evidence, priorities, and execution
 
+> Historical September 2026 plan. Its dates, budgets, running states and next
+> actions are superseded. Start at [current status](../../STATUS.md) and the
+> [current research guide](../agents/research-approach.md). Short-run campaign
+> decisions below do not reject algorithm families at the four-hour horizon.
+
 ## September9 travel update: final review Friday morning
 
 The user extended availability to FridaySeptember11,08:00–09:00CEST during the
