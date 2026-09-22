@@ -1,0 +1,924 @@
+{
+  "retrospective": true,
+  "scope": "Recent four-hour campaigns with locally retained hash-verified complete curves; not every historical experiment.",
+  "raw_architecture_arrays_still_transferring": true,
+  "thresholds_posthoc": true,
+  "results": [
+    {
+      "topology": 402,
+      "method": "P",
+      "label": "Stalled-chain reset",
+      "checkpoints": {
+        "20": {
+          "candidate": 0.428836155602543,
+          "native": 0.5391853262236732,
+          "delta": -0.1103491706211302
+        },
+        "30": {
+          "candidate": 0.41624697368331953,
+          "native": 0.406749880653265,
+          "delta": 0.009497093030054526
+        },
+        "50": {
+          "candidate": 0.41467803016109545,
+          "native": 0.36685837006501926,
+          "delta": 0.04781966009607619
+        },
+        "60": {
+          "candidate": 0.41467803016109545,
+          "native": 0.36685837006501926,
+          "delta": 0.04781966009607619
+        },
+        "120": {
+          "candidate": 0.2888839675005838,
+          "native": 0.26163192399029506,
+          "delta": 0.02725204351028876
+        },
+        "240": {
+          "candidate": 0.16326106040350724,
+          "native": 0.16786593227218963,
+          "delta": -0.004604871868682386
+        }
+      },
+      "time_to_native_targets": {
+        "30": {
+          "loss": 0.406749880653265,
+          "candidate_first_minute": 64.7168972214063,
+          "native_first_minute": 27.541317733128867
+        },
+        "50": {
+          "loss": 0.36685837006501926,
+          "candidate_first_minute": 66.42716052134831,
+          "native_first_minute": 34.15900519688924
+        },
+        "60": {
+          "loss": 0.36685837006501926,
+          "candidate_first_minute": 66.42716052134831,
+          "native_first_minute": 34.15900519688924
+        },
+        "240": {
+          "loss": 0.16786593227218963,
+          "candidate_first_minute": 223.19183557828268,
+          "native_first_minute": 239.10983147621155
+        }
+      }
+    },
+    {
+      "topology": 415,
+      "method": "C",
+      "label": "CMA + Adam",
+      "checkpoints": {
+        "20": {
+          "candidate": 0.578486918113377,
+          "native": 0.45671048431534117,
+          "delta": 0.12177643379803588
+        },
+        "30": {
+          "candidate": 0.5172143233920495,
+          "native": 0.45442473047460996,
+          "delta": 0.06278959291743957
+        },
+        "50": {
+          "candidate": 0.45421951539977073,
+          "native": 0.4169322220312972,
+          "delta": 0.03728729336847353
+        },
+        "60": {
+          "candidate": 0.44650121305234225,
+          "native": 0.4169322220312972,
+          "delta": 0.029568991021045044
+        },
+        "120": {
+          "candidate": 0.43168159272097095,
+          "native": 0.4169322220312972,
+          "delta": 0.014749370689673746
+        },
+        "240": {
+          "candidate": 0.41620192378135723,
+          "native": 0.3338955815944605,
+          "delta": 0.08230634218689675
+        }
+      },
+      "time_to_native_targets": {
+        "30": {
+          "loss": 0.45442473047460996,
+          "candidate_first_minute": 40.90652163028717,
+          "native_first_minute": 26.557925780614216
+        },
+        "50": {
+          "loss": 0.4169322220312972,
+          "candidate_first_minute": 237.71610142389935,
+          "native_first_minute": 44.82868323326111
+        },
+        "60": {
+          "loss": 0.4169322220312972,
+          "candidate_first_minute": 237.71610142389935,
+          "native_first_minute": 44.82868323326111
+        },
+        "240": {
+          "loss": 0.3338955815944605,
+          "candidate_first_minute": null,
+          "native_first_minute": 235.1921502629916
+        }
+      }
+    },
+    {
+      "topology": 415,
+      "method": "U",
+      "label": "Fixed + Adam",
+      "checkpoints": {
+        "20": {
+          "candidate": 0.6293580454666308,
+          "native": 0.45671048431534117,
+          "delta": 0.1726475611512896
+        },
+        "30": {
+          "candidate": 0.5408495127765908,
+          "native": 0.45442473047460996,
+          "delta": 0.08642478230198081
+        },
+        "50": {
+          "candidate": 0.4818457482499084,
+          "native": 0.4169322220312972,
+          "delta": 0.06491352621861118
+        },
+        "60": {
+          "candidate": 0.4685379107534148,
+          "native": 0.4169322220312972,
+          "delta": 0.05160568872211757
+        },
+        "120": {
+          "candidate": 0.4219210940068491,
+          "native": 0.4169322220312972,
+          "delta": 0.004988871975551867
+        },
+        "240": {
+          "candidate": 0.2635250085002634,
+          "native": 0.3338955815944605,
+          "delta": -0.07037057309419709
+        }
+      },
+      "time_to_native_targets": {
+        "30": {
+          "loss": 0.45442473047460996,
+          "candidate_first_minute": 99.26476900577545,
+          "native_first_minute": 26.557925780614216
+        },
+        "50": {
+          "loss": 0.4169322220312972,
+          "candidate_first_minute": 124.95397403240204,
+          "native_first_minute": 44.82868323326111
+        },
+        "60": {
+          "loss": 0.4169322220312972,
+          "candidate_first_minute": 124.95397403240204,
+          "native_first_minute": 44.82868323326111
+        },
+        "240": {
+          "loss": 0.3338955815944605,
+          "candidate_first_minute": 214.63510755697885,
+          "native_first_minute": 235.1921502629916
+        }
+      }
+    },
+    {
+      "topology": 416,
+      "method": "C",
+      "label": "CMA + Adam",
+      "checkpoints": {
+        "20": {
+          "candidate": 0.4387713947639885,
+          "native": 0.20031131845426906,
+          "delta": 0.23846007630971947
+        },
+        "30": {
+          "candidate": 0.20816917687960548,
+          "native": 0.19952277460238335,
+          "delta": 0.008646402277222132
+        },
+        "50": {
+          "candidate": 0.1983057516981671,
+          "native": 0.19501083478797562,
+          "delta": 0.0032949169101914866
+        },
+        "60": {
+          "candidate": 0.19401075194438458,
+          "native": 0.19328905531967036,
+          "delta": 0.0007216966247142187
+        },
+        "120": {
+          "candidate": 0.18405619341421847,
+          "native": 0.18972508380270434,
+          "delta": -0.005668890388485864
+        },
+        "240": {
+          "candidate": 0.16525073430702267,
+          "native": 0.16784909624440356,
+          "delta": -0.0025983619373808886
+        }
+      },
+      "time_to_native_targets": {
+        "30": {
+          "loss": 0.19952277460238335,
+          "candidate_first_minute": 37.46998880704244,
+          "native_first_minute": 29.933605980873107
+        },
+        "50": {
+          "loss": 0.19501083478797562,
+          "candidate_first_minute": 57.872392416000366,
+          "native_first_minute": 48.50351562102636
+        },
+        "60": {
+          "loss": 0.19328905531967036,
+          "candidate_first_minute": 73.01290859381358,
+          "native_first_minute": 58.683134786287944
+        },
+        "240": {
+          "loss": 0.16784909624440356,
+          "candidate_first_minute": 214.92324857314426,
+          "native_first_minute": 238.84404795567195
+        }
+      }
+    },
+    {
+      "topology": 416,
+      "method": "U",
+      "label": "Fixed + Adam",
+      "checkpoints": {
+        "20": {
+          "candidate": 0.40117337256496527,
+          "native": 0.20031131845426906,
+          "delta": 0.20086205411069621
+        },
+        "30": {
+          "candidate": 0.2049427751952517,
+          "native": 0.19952277460238335,
+          "delta": 0.005420000592868346
+        },
+        "50": {
+          "candidate": 0.19682461638632315,
+          "native": 0.19501083478797562,
+          "delta": 0.0018137815983475247
+        },
+        "60": {
+          "candidate": 0.19585579732506225,
+          "native": 0.19328905531967036,
+          "delta": 0.002566742005391892
+        },
+        "120": {
+          "candidate": 0.18618074886797434,
+          "native": 0.18972508380270434,
+          "delta": -0.003544334934729998
+        },
+        "240": {
+          "candidate": 0.1655804704035377,
+          "native": 0.16784909624440356,
+          "delta": -0.0022686258408658455
+        }
+      },
+      "time_to_native_targets": {
+        "30": {
+          "loss": 0.19952277460238335,
+          "candidate_first_minute": 44.95499231815338,
+          "native_first_minute": 29.933605980873107
+        },
+        "50": {
+          "loss": 0.19501083478797562,
+          "candidate_first_minute": 66.3922845005989,
+          "native_first_minute": 48.50351562102636
+        },
+        "60": {
+          "loss": 0.19328905531967036,
+          "candidate_first_minute": 70.61424930890401,
+          "native_first_minute": 58.683134786287944
+        },
+        "240": {
+          "loss": 0.16784909624440356,
+          "candidate_first_minute": 222.52230871121088,
+          "native_first_minute": 238.84404795567195
+        }
+      }
+    },
+    {
+      "topology": 419,
+      "method": "U",
+      "label": "Fixed + Adam",
+      "checkpoints": {
+        "20": {
+          "candidate": 0.43208805275450957,
+          "native": 0.4202270159558477,
+          "delta": 0.01186103679866185
+        },
+        "30": {
+          "candidate": 0.41804442626751837,
+          "native": 0.4202270159558477,
+          "delta": -0.0021825896883293505
+        },
+        "50": {
+          "candidate": 0.41302367286972896,
+          "native": 0.4148466915883525,
+          "delta": -0.0018230187186235591
+        },
+        "60": {
+          "candidate": 0.4119697977851624,
+          "native": 0.4132218283651847,
+          "delta": -0.0012520305800222675
+        },
+        "120": {
+          "candidate": 0.40893944033096075,
+          "native": 0.4096291012153416,
+          "delta": -0.0006896608843808272
+        },
+        "240": {
+          "candidate": 0.27298145546790514,
+          "native": 0.2608820362099061,
+          "delta": 0.012099419257999067
+        }
+      },
+      "time_to_native_targets": {
+        "30": {
+          "loss": 0.4202270159558477,
+          "candidate_first_minute": 24.270006318887074,
+          "native_first_minute": 18.40873690843582
+        },
+        "50": {
+          "loss": 0.4148466915883525,
+          "candidate_first_minute": 32.043854081630705,
+          "native_first_minute": 42.77200145324071
+        },
+        "60": {
+          "loss": 0.4132218283651847,
+          "candidate_first_minute": 46.685555160045624,
+          "native_first_minute": 58.25182598034541
+        },
+        "240": {
+          "loss": 0.2608820362099061,
+          "candidate_first_minute": null,
+          "native_first_minute": 239.77695230642954
+        }
+      }
+    },
+    {
+      "topology": 420,
+      "method": "D",
+      "label": "DE + Adam",
+      "checkpoints": {
+        "20": {
+          "candidate": 0.5747313323233716,
+          "native": 0.5367859845730458,
+          "delta": 0.037945347750325764
+        },
+        "30": {
+          "candidate": 0.5259225286065695,
+          "native": 0.47331895521718526,
+          "delta": 0.05260357338938426
+        },
+        "50": {
+          "candidate": 0.44713922540270573,
+          "native": 0.43887762412471104,
+          "delta": 0.00826160127799469
+        },
+        "60": {
+          "candidate": 0.4386082847508648,
+          "native": 0.438852562328852,
+          "delta": -0.0002442775779872286
+        },
+        "120": {
+          "candidate": 0.4242824697731129,
+          "native": 0.4244639556473993,
+          "delta": -0.00018148587428640228
+        },
+        "240": {
+          "candidate": 0.41268962147934796,
+          "native": 0.32627878654238446,
+          "delta": 0.0864108349369635
+        }
+      },
+      "time_to_native_targets": {
+        "30": {
+          "loss": 0.47331895521718526,
+          "candidate_first_minute": 34.96725314458211,
+          "native_first_minute": 29.801840742429096
+        },
+        "50": {
+          "loss": 0.43887762412471104,
+          "candidate_first_minute": 56.186869569619496,
+          "native_first_minute": 48.85167944431305
+        },
+        "60": {
+          "loss": 0.438852562328852,
+          "candidate_first_minute": 56.186869569619496,
+          "native_first_minute": 57.500606687863666
+        },
+        "240": {
+          "loss": 0.32627878654238446,
+          "candidate_first_minute": null,
+          "native_first_minute": 236.19352159897485
+        }
+      }
+    },
+    {
+      "topology": 421,
+      "method": "U",
+      "label": "Fixed + Adam",
+      "checkpoints": {
+        "20": {
+          "candidate": 0.7054492483183618,
+          "native": 0.2093290369585617,
+          "delta": 0.49612021135980006
+        },
+        "30": {
+          "candidate": 0.41915167211702214,
+          "native": 0.19791295024800504,
+          "delta": 0.2212387218690171
+        },
+        "50": {
+          "candidate": 0.39645063094360977,
+          "native": 0.19183645661151985,
+          "delta": 0.20461417433208992
+        },
+        "60": {
+          "candidate": 0.38999302544773445,
+          "native": 0.19116943799340017,
+          "delta": 0.1988235874543343
+        },
+        "120": {
+          "candidate": 0.19225320249537853,
+          "native": 0.1472092102823448,
+          "delta": 0.045043992213033734
+        },
+        "240": {
+          "candidate": 0.14673510350052746,
+          "native": 0.1404546309436554,
+          "delta": 0.006280472556872058
+        }
+      },
+      "time_to_native_targets": {
+        "30": {
+          "loss": 0.19791295024800504,
+          "candidate_first_minute": 109.43985304832458,
+          "native_first_minute": 25.39455341498057
+        },
+        "50": {
+          "loss": 0.19183645661151985,
+          "candidate_first_minute": 124.51207270224889,
+          "native_first_minute": 40.93718185822169
+        },
+        "60": {
+          "loss": 0.19116943799340017,
+          "candidate_first_minute": 124.51207270224889,
+          "native_first_minute": 54.93779901663462
+        },
+        "240": {
+          "loss": 0.1404546309436554,
+          "candidate_first_minute": null,
+          "native_first_minute": 233.86413727204004
+        }
+      }
+    },
+    {
+      "topology": 423,
+      "method": "BASIN",
+      "label": "Basin portfolio",
+      "checkpoints": {
+        "20": {
+          "candidate": 0.47600078864431683,
+          "native": 0.4849120146769309,
+          "delta": -0.008911226032614072
+        },
+        "30": {
+          "candidate": 0.465295029977814,
+          "native": 0.46237829793997093,
+          "delta": 0.002916732037843095
+        },
+        "50": {
+          "candidate": 0.45843733680168597,
+          "native": 0.45221999619452347,
+          "delta": 0.006217340607162503
+        },
+        "60": {
+          "candidate": 0.456140168811457,
+          "native": 0.44713900382400357,
+          "delta": 0.009001164987453458
+        },
+        "120": {
+          "candidate": 0.39527011794889944,
+          "native": 0.40314544993158696,
+          "delta": -0.007875331982687528
+        },
+        "240": {
+          "candidate": 0.3322609332841121,
+          "native": 0.3566827047954641,
+          "delta": -0.024421771511351997
+        }
+      },
+      "time_to_native_targets": {
+        "30": {
+          "loss": 0.46237829793997093,
+          "candidate_first_minute": 42.460676598548886,
+          "native_first_minute": 29.02305427392324
+        },
+        "50": {
+          "loss": 0.45221999619452347,
+          "candidate_first_minute": 60.86197903553645,
+          "native_first_minute": 43.99894194602966
+        },
+        "60": {
+          "loss": 0.44713900382400357,
+          "candidate_first_minute": 63.306464314460754,
+          "native_first_minute": 51.00383773247401
+        },
+        "240": {
+          "loss": 0.3566827047954641,
+          "candidate_first_minute": 168.80239147742589,
+          "native_first_minute": 238.01791004737217
+        }
+      }
+    },
+    {
+      "topology": 423,
+      "method": "QN",
+      "label": "L-BFGS",
+      "checkpoints": {
+        "20": {
+          "candidate": 0.6797918030235681,
+          "native": 0.4849120146769309,
+          "delta": 0.19487978834663722
+        },
+        "30": {
+          "candidate": 0.667314619467719,
+          "native": 0.46237829793997093,
+          "delta": 0.20493632152774804
+        },
+        "50": {
+          "candidate": 0.667314619467719,
+          "native": 0.45221999619452347,
+          "delta": 0.2150946232731955
+        },
+        "60": {
+          "candidate": 0.667314619467719,
+          "native": 0.44713900382400357,
+          "delta": 0.2201756156437154
+        },
+        "120": {
+          "candidate": 0.667314619467719,
+          "native": 0.40314544993158696,
+          "delta": 0.264169169536132
+        },
+        "240": {
+          "candidate": 0.667314619467719,
+          "native": 0.3566827047954641,
+          "delta": 0.31063191467225487
+        }
+      },
+      "time_to_native_targets": {
+        "30": {
+          "loss": 0.46237829793997093,
+          "candidate_first_minute": null,
+          "native_first_minute": 29.02305427392324
+        },
+        "50": {
+          "loss": 0.45221999619452347,
+          "candidate_first_minute": null,
+          "native_first_minute": 43.99894194602966
+        },
+        "60": {
+          "loss": 0.44713900382400357,
+          "candidate_first_minute": null,
+          "native_first_minute": 51.00383773247401
+        },
+        "240": {
+          "loss": 0.3566827047954641,
+          "candidate_first_minute": null,
+          "native_first_minute": 238.01791004737217
+        }
+      }
+    },
+    {
+      "topology": 423,
+      "method": "U",
+      "label": "Fixed + Adam",
+      "checkpoints": {
+        "20": {
+          "candidate": 0.7374371667465397,
+          "native": 0.4849120146769309,
+          "delta": 0.2525251520696088
+        },
+        "30": {
+          "candidate": 0.5275929143878587,
+          "native": 0.46237829793997093,
+          "delta": 0.06521461644788779
+        },
+        "50": {
+          "candidate": 0.4623335693861695,
+          "native": 0.45221999619452347,
+          "delta": 0.01011357319164602
+        },
+        "60": {
+          "candidate": 0.4623335693861695,
+          "native": 0.44713900382400357,
+          "delta": 0.015194565562165918
+        },
+        "120": {
+          "candidate": 0.12031711690329563,
+          "native": 0.40314544993158696,
+          "delta": -0.28282833302829136
+        },
+        "240": {
+          "candidate": -0.2065099613081312,
+          "native": 0.3566827047954641,
+          "delta": -0.5631926661035953
+        }
+      },
+      "time_to_native_targets": {
+        "30": {
+          "loss": 0.46237829793997093,
+          "candidate_first_minute": 34.995262535413104,
+          "native_first_minute": 29.02305427392324
+        },
+        "50": {
+          "loss": 0.45221999619452347,
+          "candidate_first_minute": 74.82687287330627,
+          "native_first_minute": 43.99894194602966
+        },
+        "60": {
+          "loss": 0.44713900382400357,
+          "candidate_first_minute": 74.82687287330627,
+          "native_first_minute": 51.00383773247401
+        },
+        "240": {
+          "loss": 0.3566827047954641,
+          "candidate_first_minute": 78.8167139530182,
+          "native_first_minute": 238.01791004737217
+        }
+      }
+    },
+    {
+      "topology": 424,
+      "method": "BASIN",
+      "label": "Basin portfolio",
+      "checkpoints": {
+        "20": {
+          "candidate": 0.4150680161931109,
+          "native": 0.4144629028874213,
+          "delta": 0.0006051133056895752
+        },
+        "30": {
+          "candidate": 0.36250409007852924,
+          "native": 0.4144629028874213,
+          "delta": -0.051958812808892085
+        },
+        "50": {
+          "candidate": 0.19508851820814954,
+          "native": 0.26615786207712566,
+          "delta": -0.07106934386897612
+        },
+        "60": {
+          "candidate": 0.19508851820814954,
+          "native": 0.2584921180259483,
+          "delta": -0.06340359981779875
+        },
+        "120": {
+          "candidate": 0.17829953063906798,
+          "native": 0.16346271150885194,
+          "delta": 0.014836819130216033
+        },
+        "240": {
+          "candidate": 0.16093057424965104,
+          "native": 0.15167487074229605,
+          "delta": 0.009255703507354995
+        }
+      },
+      "time_to_native_targets": {
+        "30": {
+          "loss": 0.4144629028874213,
+          "candidate_first_minute": 23.297857936223348,
+          "native_first_minute": 17.51934656302134
+        },
+        "50": {
+          "loss": 0.26615786207712566,
+          "candidate_first_minute": 35.75272678931554,
+          "native_first_minute": 49.99361406962077
+        },
+        "60": {
+          "loss": 0.2584921180259483,
+          "candidate_first_minute": 35.75272678931554,
+          "native_first_minute": 59.574141172568005
+        },
+        "240": {
+          "loss": 0.15167487074229605,
+          "candidate_first_minute": null,
+          "native_first_minute": 239.50227736234666
+        }
+      }
+    },
+    {
+      "topology": 424,
+      "method": "QN",
+      "label": "L-BFGS",
+      "checkpoints": {
+        "20": {
+          "candidate": 0.415228448498193,
+          "native": 0.4144629028874213,
+          "delta": 0.0007655456107716896
+        },
+        "30": {
+          "candidate": 0.415228448498193,
+          "native": 0.4144629028874213,
+          "delta": 0.0007655456107716896
+        },
+        "50": {
+          "candidate": 0.415228448498193,
+          "native": 0.26615786207712566,
+          "delta": 0.14907058642106735
+        },
+        "60": {
+          "candidate": 0.415228448498193,
+          "native": 0.2584921180259483,
+          "delta": 0.15673633047224472
+        },
+        "120": {
+          "candidate": 0.415228448498193,
+          "native": 0.16346271150885194,
+          "delta": 0.25176573698934107
+        },
+        "240": {
+          "candidate": 0.415228448498193,
+          "native": 0.15167487074229605,
+          "delta": 0.26355357775589694
+        }
+      },
+      "time_to_native_targets": {
+        "30": {
+          "loss": 0.4144629028874213,
+          "candidate_first_minute": null,
+          "native_first_minute": 17.51934656302134
+        },
+        "50": {
+          "loss": 0.26615786207712566,
+          "candidate_first_minute": null,
+          "native_first_minute": 49.99361406962077
+        },
+        "60": {
+          "loss": 0.2584921180259483,
+          "candidate_first_minute": null,
+          "native_first_minute": 59.574141172568005
+        },
+        "240": {
+          "loss": 0.15167487074229605,
+          "candidate_first_minute": null,
+          "native_first_minute": 239.50227736234666
+        }
+      }
+    },
+    {
+      "topology": 424,
+      "method": "U",
+      "label": "Fixed + Adam",
+      "checkpoints": {
+        "20": {
+          "candidate": 0.4168965861375087,
+          "native": 0.4144629028874213,
+          "delta": 0.0024336832500873595
+        },
+        "30": {
+          "candidate": 0.41361486879635323,
+          "native": 0.4144629028874213,
+          "delta": -0.000848034091068095
+        },
+        "50": {
+          "candidate": 0.4135219795604925,
+          "native": 0.26615786207712566,
+          "delta": 0.14736411748336686
+        },
+        "60": {
+          "candidate": 0.4135219795604925,
+          "native": 0.2584921180259483,
+          "delta": 0.15502986153454423
+        },
+        "120": {
+          "candidate": 0.40774647394900726,
+          "native": 0.16346271150885194,
+          "delta": 0.24428376244015532
+        },
+        "240": {
+          "candidate": 0.18724516197452132,
+          "native": 0.15167487074229605,
+          "delta": 0.03557029123222527
+        }
+      },
+      "time_to_native_targets": {
+        "30": {
+          "loss": 0.4144629028874213,
+          "candidate_first_minute": 20.456461675961812,
+          "native_first_minute": 17.51934656302134
+        },
+        "50": {
+          "loss": 0.26615786207712566,
+          "candidate_first_minute": 141.1428460041682,
+          "native_first_minute": 49.99361406962077
+        },
+        "60": {
+          "loss": 0.2584921180259483,
+          "candidate_first_minute": 141.37182965278626,
+          "native_first_minute": 59.574141172568005
+        },
+        "240": {
+          "loss": 0.15167487074229605,
+          "candidate_first_minute": null,
+          "native_first_minute": 239.50227736234666
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "path": "run_data/cma-population-repair/terminal-20260921/arms/0/result.json",
+      "curve_sha256": "91f4bd71d71dfae97f780d9e337cc67ebdfda9db70eb575f662b6869739598e9"
+    },
+    {
+      "path": "run_data/cma-population-repair/terminal-20260921/arms/1/result.json",
+      "curve_sha256": "33ba04952b56984d3e01e9ac5606ea1fdf80d2311b1358bed6d3ed9706f136ff"
+    },
+    {
+      "path": "run_data/cma-population-repair/terminal-20260921/arms/2/result.json",
+      "curve_sha256": "14410c3363a578cd0f7fcb2b0e3b930affdfa5554f2391154397430023df32b5"
+    },
+    {
+      "path": "run_data/cma-population-repair/terminal-20260921/arms/3/result.json",
+      "curve_sha256": "8a3d6a672876eaa3b5c9be8628280b730292001464660d6561c397b390222dfd"
+    },
+    {
+      "path": "run_data/cma-population-repair/terminal-20260921/arms/4/result.json",
+      "curve_sha256": "f22d339cdf714b4337db22254bb1f309980ea702b3b55da7eb1d2455abc7f57f"
+    },
+    {
+      "path": "run_data/cma-population-repair/terminal-20260921/arms/5/result.json",
+      "curve_sha256": "4635356c390d09df6e3c7f4eace420aba1a1cfe73019d65c01c596ca659c14fc"
+    },
+    {
+      "path": "run_data/proposal-followup/retained-20260922/arms/0/result.json",
+      "curve_sha256": "e85d45a0c56a8f54016a029b4e38281ba2eab2f405fb74dea71e9ae6f2e0355c"
+    },
+    {
+      "path": "run_data/proposal-followup/retained-20260922/arms/1/result.json",
+      "curve_sha256": "faf9b8929dadf74015ba769d3f8128a9fb679795abd4fd7f0d8c44362bfda1a8"
+    },
+    {
+      "path": "run_data/proposal-followup/retained-20260922/arms/2/result.json",
+      "curve_sha256": "19972dd85d4c14a009230a0fb012d21e7badb9489744c5b95b6cd0e0a05c10cd"
+    },
+    {
+      "path": "run_data/proposal-followup/retained-20260922/arms/3/result.json",
+      "curve_sha256": "f95fc6fde73d9deaf62f517dc585f9d2599c37375a49cc1f0af01e8dd61cff5d"
+    },
+    {
+      "path": "run_data/proposal-followup/retained-20260922/arms/4/result.json",
+      "curve_sha256": "a35996b5c84b8c95e4c1223f22c9d5f78fa0f96377c699b1c281afdf94c65786"
+    },
+    {
+      "path": "run_data/proposal-followup/retained-20260922/arms/5/result.json",
+      "curve_sha256": "14b2ccf9071660f3a4e11c7352c0854eb2e5e66bf8dfb9855bbfa97995f44d6f"
+    },
+    {
+      "path": "run_data/fixed-replication/retained-20260922/arms/0/result.json",
+      "curve_sha256": "d46b12128fde39119092a700b3ac8906890970feaf3017f4a547326f6f3b77ac"
+    },
+    {
+      "path": "run_data/fixed-replication/retained-20260922/arms/1/result.json",
+      "curve_sha256": "0b5a0edff879a35987037988ec33738662d2fd2bfc4ba2adc7b0120e6560a422"
+    },
+    {
+      "path": "run_data/fixed-replication/retained-20260922/arms/2/result.json",
+      "curve_sha256": "102a859025dbac9b5be08e34002d4e370bb558043bb1a73a73e223eca63011f6"
+    },
+    {
+      "path": "run_data/fixed-replication/retained-20260922/arms/3/result.json",
+      "curve_sha256": "aa279510c1b948990497ee3703fdfe69ada58eb15060ea2dd392b22b0df87ff2"
+    },
+    {
+      "path": "run_data/stalled-chains-overnight/terminal-20260921/arms/0/result.json",
+      "curve_sha256": "dee0f0a0eb4449afd621407180bf703a79dca7c42afb7da3ababd09772d6f12d"
+    },
+    {
+      "path": "run_data/stalled-chains-overnight/terminal-20260921/arms/1/result.json",
+      "curve_sha256": "75254bb354eaad4271576fa96638e27fa444f431842f1e63ce136707b8110b19"
+    },
+    {
+      "path": "run_data/architecture-search/first-results-20260922/architecture-repair/arms/0/result.json",
+      "curve_sha256": "59e877a1c642958930c3a5cb39f4e2c01d3d3d127f8155d932c3205478d5464a"
+    },
+    {
+      "path": "run_data/architecture-search/first-results-20260922/architecture-search/arms/2/result.json",
+      "curve_sha256": "f0f0313aaec1c3cd00149b578d73c22bd54708125e8fb564b395b2237fab9071"
+    },
+    {
+      "path": "run_data/architecture-search/second-results-20260922/architecture-repair/arms/1/result.json",
+      "curve_sha256": "98c26c96cc3f659089bc0aef9b3bbdd19e9b615bca7eb029a7df8b52de6fff1b"
+    },
+    {
+      "path": "run_data/architecture-search/second-results-20260922/architecture-basin-repair/arms/3/result.json",
+      "curve_sha256": "e67ea1f5443e129558d68daac221fa92e91bd08089fbd081e5d79b749f9d9747"
+    }
+  ]
+}

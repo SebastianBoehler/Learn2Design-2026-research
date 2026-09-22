@@ -1,0 +1,5459 @@
+{
+  "allocation": {
+    "account": "gehler",
+    "cluster": "galvani",
+    "cpus": 4,
+    "experiment": "ARCHITECTURE-SEARCH-001R-QN",
+    "gpus": 1,
+    "job_id": "2905022",
+    "job_name": "architecture-repair-20260922-025643-762df82b-lane-0",
+    "memory": "32G",
+    "nodes": 1,
+    "partition": "a100-galvani",
+    "qos": "normal",
+    "result_path": "/mnt/lustre/work/gehler/gfh527/learn2design/architecture-repair-20260922-025643-762df82b/lane-0/result.json",
+    "schema": "learn2design.slurm-identity.v1",
+    "script_sha256": "db2960f88f7731cf947682f1b40ca92d3b2ad7e967724db84186eaf3db9a7ed3",
+    "source_sha256": "762df82b5aa1eae962abb78a2729ee0b01b43bcad562dff7014adf5addeb311f",
+    "stderr_path": "/mnt/lustre/work/gehler/gfh527/learn2design/architecture-repair-20260922-025643-762df82b/lane-0/logs/%j.err",
+    "stdout_path": "/mnt/lustre/work/gehler/gfh527/learn2design/architecture-repair-20260922-025643-762df82b/lane-0/logs/%j.out",
+    "submission_nonce": "architecture-repair-20260922-025643-762df82b-lane-0",
+    "task_id": "architecture-repair-20260922-025643-762df82b-lane-0",
+    "tasks": 1,
+    "time_limit": "04:35:00",
+    "user": "gfh527"
+  },
+  "assignment": {
+    "index": 0,
+    "method": "QN",
+    "optimizer_seed": 200105,
+    "proposal_seed": 201105,
+    "seconds": 14400,
+    "topology_seed": 423
+  },
+  "corpus": {
+    "canonical_coverage": true,
+    "corpus_overlap": false,
+    "objective_evaluations": 0
+  },
+  "ended_at": "2026-09-22T07:02:03.676984+00:00",
+  "entry_eval_count": 0,
+  "eval_count": 119804,
+  "files": {
+    "curve.json": "59e877a1c642958930c3a5cb39f4e2c01d3d3d127f8155d932c3205478d5464a",
+    "evaluations-0000.npz": "4488d75c591f894a2a441cb59dbbf9e0b36450b850296b45670579d814f18672",
+    "evaluations-0001.npz": "1f5d9107121f2daf93f61e4791d8db2e2b73a246ad97c6e7f2326ac88a51802e",
+    "evaluations-0002.npz": "958e332b47b5edcc4a84b25374767f34319e5f8f04fc5b114f0a4faa9cc2c7b1",
+    "evaluations-0003.npz": "862ca9265245db4b35573101ee1c61511feffca038f7e45175e98460785bb3e5",
+    "evaluations-0004.npz": "2b309fe3f47e0171835346f358ae895bbc193cd5d897c8932e2f13588c0dbc4e",
+    "evaluations-0005.npz": "ad93fae141abd8604adf851f50ba9fe521b41b6cb3fe630c9f03f28829f3f237",
+    "evaluations-0006.npz": "6db7eea4078378f190f4ff3dab56c95e53dddbbae7f083d35e8bd3ed22db2049",
+    "evaluations-0007.npz": "09c06d39b9989a66e639978b39659fee55261068cd693fe36df25ed68dc5cb60",
+    "evaluations-0008.npz": "304209c3b236fbca5c161b172d0d1eca4e6eae05237bd2c4ec62392102f45154",
+    "evaluations-0009.npz": "ef582af96e40d2f76597e0ded3669b019f457f0e5ef10a376fba8f8d034c0ca5",
+    "evaluations-0010.npz": "43f8f9271a59418d13756ef3cd736a4372fdc6bea987104656ee226dbeb314f4",
+    "evaluations-0011.npz": "8da91ccfc31023b5aadc4f09941c27f75ce5256420b55a081605297adc969c4d",
+    "evaluations-0012.npz": "a4042e5dc19177abde6a804b5d2e4397adf4ec6dbb3ae65058c9045b15284f3f",
+    "evaluations-0013.npz": "40eaee9f8e51270e1530c16d18c37a7253847555345b5efa5ac904f8b5f95e13",
+    "evaluations-0014.npz": "70532f362669a5f313d96475c737bd39a29a185d587426bbabaebb32fbe5d124",
+    "evaluations-0015.npz": "c5a623bdeff2cc0f403f95a8d065dad11704400a77bf573f88aecba8adb7b273",
+    "evaluations-0016.npz": "fca12c066ea7d812dceff6957fc5bfb8e81ab8d242813151de4e126045ecb3e0",
+    "evaluations-0017.npz": "60d7ce6405272e2d7f4d65425c0926cc14db27c17eec365f30808f29d784c30f",
+    "evaluations-0018.npz": "ad0bf5825762e9e4f1dc72cf8b208c05107589686a289bdbba0f691f817476e2",
+    "evaluations-0019.npz": "1ea9be6b07b1671f772d369c69dfa2979da85359d890387929a28f3a72a31f17",
+    "evaluations-0020.npz": "4d7686f21777131bfd6f1c0b504c356c459e4170311e7735ba9037e6addd631b",
+    "evaluations-0021.npz": "2af08fbb8a26f64d4a7dc29879e09a755c11b3d267f1d146d65d0c516dec7475",
+    "evaluations-0022.npz": "be351fbb56c575feb79a9cc60dd85e5eca3a014a99add769a6ce4484bfa9da5c",
+    "evaluations-0023.npz": "40d6d9a5c97edcf8a96468ee590c89e8856c0cfee9b33c7310e24ee3ddcdcc6c",
+    "evaluations-0024.npz": "bc1fd51f98fdba118ef7b77fc003d8bfaa784cbaac097bda6008f7fa4731c7e4",
+    "evaluations-0025.npz": "f26025efb9a14b9b92e238e74641796cd77f39a028cfed87d4997f5633c56aaa",
+    "evaluations-0026.npz": "1f80755353dd435de5ce8881d81cf60d81cec4e6a9fea3d1f300b3b13beed382",
+    "evaluations-0027.npz": "a1dd9ec4db96371f6a85538d6bdeeebcbaa7d87310f7e8c67d305492bfb486d9",
+    "evaluations-0028.npz": "afee66bebf8462648edec3820a79734e9a4590fe357bb76d784d66e4ffc97597",
+    "evaluations-0029.npz": "ccf81056010c7fd595df2ed077e523c3356fa64f41c5615466df380b9fa173d4",
+    "evaluations-0030.npz": "a6bafa6f5edc89f205d3c76e0a3df3589d223db2c7656d498b2f1d9cae80e2c5",
+    "evaluations-0031.npz": "278bac69667d420ff1a1f17df0c138e6ee0b3f6ddd8ff40ec79161fb399d26eb",
+    "evaluations-0032.npz": "ebf60ca4583989d0024666428715d5970912e90009362c70e1baf301b9e89219",
+    "evaluations-0033.npz": "d1feed792b4108c26c40b95bc6ab7194d8705988dff2dbf515bf66e1682d76a4",
+    "evaluations-0034.npz": "0d8e4ed87b572b0f3e58d517b4fc4e19eb1b27adbb29d3991316f7c9e94e452e",
+    "evaluations-0035.npz": "438caca520ec2f7db8fe203c1c3d212fb0186308b0f0300036a830f1a90ad27a",
+    "evaluations-0036.npz": "7d229150fadd6ee81c3eaf40e5b65dbaf15991cb65e80ecc3107f476d7e14713",
+    "evaluations-0037.npz": "857b12f0ed542e7b83c33d6bf0c5ad59430a7d1775e4b6a69825f0e5737d43df",
+    "evaluations-0038.npz": "d2d6ab16c5e49d85d3fe6691d219d6d36f2f59745fa165bec365ff4acdaf1b43",
+    "evaluations-0039.npz": "e26077effb0f3e32f0234e5ffe587a5ec293c3e8fb51b776eb346b07e3cb8880",
+    "evaluations-0040.npz": "093c392a00db43ac79cb6aad8602b4fdaacaf8278b2a51dbea037fdd04fdfeba",
+    "evaluations-0041.npz": "b38f28c129f855b8ec463266ec39a38c65ba1ca8022f827520b76f3d1faf7c6f",
+    "evaluations-0042.npz": "e9af1939c4fefae8b8fdea5abc7f42086b8448a7a42f886cc13f590f6982e7f6",
+    "evaluations-0043.npz": "874c6262071409b5c06cff3affb7b7e6f9c2058928697b8c2047808ae7274460",
+    "evaluations-0044.npz": "608142b3be4c2eb4a6bbfcf76d15ebd4c46b16d89b7add48f4a967ba8d4674cd",
+    "evaluations-0045.npz": "4f0844b89c70188b74a539ae6b0528861402a9684043aa61cf4667f56f3638eb",
+    "evaluations-0046.npz": "a4a209790e1dc8a6150a39fe7e7db91b773aca25adff3a7677176cae6fc58674",
+    "evaluations-0047.npz": "25e81b8a7b4455735410e40ab9c10587fd46b96524db5ca60e76cf88e3d8af57",
+    "evaluations-0048.npz": "a8cb614baa935fc8113f0c6a600fa69476164a611e96d284e46be45571163fcd",
+    "evaluations-0049.npz": "2e33ee46dceaeaae36c9bd14eff9e40b03b090a428d5c90b08d20b894bee55f1",
+    "evaluations-0050.npz": "6aa8fc2970900dbbb4b3c2d82e5df9eb6ad367e17eca374dd422a4e055616bb9",
+    "evaluations-0051.npz": "96720c35a8eeefbf700334eba78ad7aab35313a3f1a68be99f445eca6ae3962c",
+    "evaluations-0052.npz": "ab70c7f5b89554d9fe0c767029ea71d67d8d27478229d5b33aa73607d9e7aa14",
+    "evaluations-0053.npz": "66c4e3a98ced019d4b7e5c912095bf2892ce9518256dcb1850c3fcbf3695f132",
+    "evaluations-0054.npz": "44d854b3500bd4d1fcb2dd8896072e88eb4d4fe77cef8b1f1e2cc5ddb83d438d",
+    "evaluations-0055.npz": "5a418445490fe8d8275b2343fd9eb2318529b89bdfbbf6bc0765f07da5af095d",
+    "evaluations-0056.npz": "84fc0ec290a21a7a21961f720ccd0f348767b450c31d588c9ebbed882d329471",
+    "evaluations-0057.npz": "ad38c0b2de32a8879b9b6568d7aa89c2e2fa955a8fefbe09a55a849d669d9735",
+    "events.jsonl": "367c8c744ead5451a435f5742ee46ecab59eac2969927ca307aff484d865083d",
+    "initial-screen.npz": "a20fb059960d0943c57e33e4bfc72dab25e4402c20e8a16199683512e2528446",
+    "initialization-numerical-diagnostic.json": "0047426b62eb049dc212285a066216c8c796e701e7d840972da9c18a9d2606a7",
+    "initialization-validated.json": "c414e4a1544538600100c2548e06be594a45351e486c9a02d63f0fbc8451471c",
+    "pre-evaluation.json": "3ba2a2bd24253b202f0cb6e0bb92b9c323712da01c61e2266ff987f726887861",
+    "scored-start.json": "64cf31ed249666d596a27115bb02e0f9b0194edd04de8ab3e29071b3b5de283d",
+    "selected-starts.npz": "fcb9d28f92dc975c5e8aab1527ba197debc98806745d591ce127b280c1a87ed5"
+  },
+  "full_runtime": {
+    "cuda": {
+      "driver_version": "580.173.02",
+      "major": 13,
+      "nvcc": null
+    },
+    "environment": {
+      "CUBLAS_WORKSPACE_CONFIG": null,
+      "CUDA_LAUNCH_BLOCKING": null,
+      "CUDA_MODULE_LOADING": null,
+      "CUDA_VISIBLE_DEVICES": "0",
+      "JAX_DEFAULT_MATMUL_PRECISION": null,
+      "JAX_ENABLE_X64": "1",
+      "JAX_PLATFORMS": null,
+      "NVIDIA_TF32_OVERRIDE": null,
+      "PYTHONHASHSEED": "0",
+      "XLA_FLAGS": null,
+      "XLA_PYTHON_CLIENT_ALLOCATOR": null,
+      "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+      "XLA_PYTHON_CLIENT_PREALLOCATE": null
+    },
+    "evaluator_fingerprint": "96c2d637800937dd82cd91e18e55a60cabdafbd15f90fe66b9d556091dd82e68",
+    "evaluator_sources": {
+      "dfbench": "e23605e0339c556ad836bc9c286e4619c236cf0dceb5a3f6d003a4851f4ea258",
+      "differometor": "ce6b54f02575d4e2d377f71cae02ff300c7754ce0fce753168c5bdafed5d4ec3"
+    },
+    "gpu_identity": {
+      "compute_capability": "8.0",
+      "driver_version": "580.173.02",
+      "memory_mib": 40960,
+      "name": "NVIDIA A100-PCIE-40GB",
+      "pci_bus_id": "00000000:81:00.0",
+      "uuid": "GPU-e4e9fc56-fb8f-a8b3-d399-f05306c66677"
+    },
+    "host": {
+      "cpu_count": 64,
+      "cpu_model": "AMD EPYC 7302 16-Core Processor",
+      "memory_gib": 1007.2349281311035,
+      "os": {
+        "almalinux_mantisbt_project": "AlmaLinux-8",
+        "almalinux_mantisbt_project_version": "8.10",
+        "ansi_color": "0;34",
+        "bug_report_url": "https://bugs.almalinux.org/",
+        "cpe_name": "cpe:/o:almalinux:almalinux:8::baseos",
+        "documentation_url": "https://wiki.almalinux.org/",
+        "home_url": "https://almalinux.org/",
+        "id": "almalinux",
+        "id_like": "rhel centos fedora",
+        "logo": "fedora-logo-icon",
+        "name": "AlmaLinux",
+        "platform_id": "platform:el8",
+        "pretty_name": "AlmaLinux 8.10 (Cerulean Leopard)",
+        "redhat_support_product": "AlmaLinux",
+        "redhat_support_product_version": "8.10",
+        "support_end": "2029-06-01",
+        "version": "8.10 (Cerulean Leopard)",
+        "version_id": "8.10"
+      },
+      "root_disk_total_gib": 349.8291015625
+    },
+    "jax": {
+      "default_backend": "gpu",
+      "devices": [
+        {
+          "device_kind": "NVIDIA A100-PCIE-40GB",
+          "id": 0,
+          "platform": "gpu",
+          "platform_version": "PJRT C API\ncuda 13000",
+          "process_index": 0,
+          "runtime_type": "pjrt_ifrt"
+        }
+      ],
+      "enable_x64": true
+    },
+    "nvidia_smi": "NVIDIA A100-PCIE-40GB, GPU-e4e9fc56-fb8f-a8b3-d399-f05306c66677, 40960, 580.173.02, 8.0, 00000000:81:00.0",
+    "packages": {
+      "absl-py": {
+        "metadata_sha256": "24eb8b2dbab3053ea20e46ae02ddb3b9157b5be7e7a38ad931fd0c596f517015",
+        "normalized_record_sha256": "a3c3c73b1ffe2d5293336e240bc64893c704026b80b21577f82e186c148ae7d9",
+        "version": "2.5.0"
+      },
+      "dfbench": {
+        "metadata_sha256": "17f4a96496cdb00be0509024b01cfa7f594d41146eac327610ac055bde32cb0f",
+        "normalized_record_sha256": "232e265d2f54c23e04994f29b240c2b8482ce1dd3021e79591cf00e21dd201a2",
+        "version": "0.3.3"
+      },
+      "differometor": {
+        "metadata_sha256": "f15c7a89818741f7c09c0c21c07546003cc337b4e5a0f008bba1cee3a1aa4126",
+        "normalized_record_sha256": "e3ce9842b13a74772e6d79b2fea690eb0e36d2d8f31162a9ba789de1f99d13bc",
+        "version": "0.0.5"
+      },
+      "h5py": {
+        "metadata_sha256": "e461fcf7eb9fee6242205f9225cc178455a0212d1c0cb8f997f7eebf8cd9695e",
+        "normalized_record_sha256": "fa090ce4821e6970d229d54b09d396d18597d26e7a01fe4f3fa1baafd6ecfaca",
+        "version": "3.16.0"
+      },
+      "jax": {
+        "metadata_sha256": "fbaf347e4317de0a09a9feac02a8efb0655535775f9e5467fbb437c59ff8d9be",
+        "normalized_record_sha256": "1681e4a5765cf5111adcaeb895476056224ff93c211e4bd0e02d418106e39f90",
+        "version": "0.9.0.1"
+      },
+      "jax-cuda12-pjrt": null,
+      "jax-cuda12-plugin": null,
+      "jax-cuda13-pjrt": {
+        "metadata_sha256": "a567c5feb0085d5f1afc285e7a047746a278ac7679c898f6b9c96a8158fe9c15",
+        "normalized_record_sha256": "fd28441261fa6f20f7ef23f7a3618323d4db3d422f375372f1dc51189e0dbbf7",
+        "version": "0.9.0.1"
+      },
+      "jax-cuda13-plugin": {
+        "metadata_sha256": "9d8a0b365bbaad70348e093d9984b4a4cbe386b40f20b7dcade7336d2f3194ff",
+        "normalized_record_sha256": "464004ce7d70662dccebd10fe47c9f14c4b3085705e7994fea172d3928a8ac43",
+        "version": "0.9.0.1"
+      },
+      "jaxlib": {
+        "metadata_sha256": "86422c7fbcc0a61f6ca83f63da2a5a500e6d517a0fda1b03cb852cd84fb8492a",
+        "normalized_record_sha256": "9813b5ebe1392299adbc311f8d179d353890f60c5329395ba78c3ee160b5b929",
+        "version": "0.9.0.1"
+      },
+      "jaxtyping": {
+        "metadata_sha256": "204f677c3418d00fdab75a3fdd24400e52624f17e5f273e42fd3b81ac9348cc8",
+        "normalized_record_sha256": "0864a2790cd0a74dd19e47ef6a374047028d673b34dc7ad3f86cf8bcc6c62898",
+        "version": "0.3.11"
+      },
+      "ml_dtypes": {
+        "metadata_sha256": "363d582174259be78c619e314216fc8979e5a5ec245337ee236b244945df3f01",
+        "normalized_record_sha256": "b00ec6dc31e5b31fd3b26be4fd4c79abb6b6560f1de9654d8885f707135a7a98",
+        "version": "0.6.0"
+      },
+      "numpy": {
+        "metadata_sha256": "b082c52ccbe3b880bae177c35171b52ed6c947f3ad71e3762f2723f60a411de0",
+        "normalized_record_sha256": "8b4c39c5106812b8bb1e5dfc8fbccbd37160e9a7813bb7892ebfc5ac3412c078",
+        "version": "2.4.6"
+      },
+      "nvidia-cublas": {
+        "metadata_sha256": "024c05ffb7133985105821ee9f92adebac1f21d1db44579251d04eeee273add4",
+        "normalized_record_sha256": "42fa37269140dc852d99138df4defc7d4360f6b510cb444f776e95ec7aedd560",
+        "version": "13.8.0.4"
+      },
+      "nvidia-cublas-cu12": null,
+      "nvidia-cuda-cupti": {
+        "metadata_sha256": "5e79685f0df4b1c21945ded720d68d568a4ec75ea5333c0b59f05262caa49a6e",
+        "normalized_record_sha256": "896a98e9d81f85b7302919c24a316ab4936af019a4366aa64501f53a6bbdf784",
+        "version": "13.4.92"
+      },
+      "nvidia-cuda-cupti-cu12": null,
+      "nvidia-cuda-nvcc": {
+        "metadata_sha256": "7613334339f4c242c0144afc140a8f57a13fb3d3103a85b42f864c6709648f35",
+        "normalized_record_sha256": "b1e3965ebf3b1cca067bbaa14e469c0b2d799edc3399d509e328cffaf312ff9a",
+        "version": "13.4.92"
+      },
+      "nvidia-cuda-nvcc-cu12": null,
+      "nvidia-cuda-nvrtc": {
+        "metadata_sha256": "567a20443d78f9f2d829283f041332564d5bbd78ca5f7d4b96722785010c0dbf",
+        "normalized_record_sha256": "3c24039899abe9e5fcd9229dcf0eb3f05bd818f3fc0affa850292b08de619a77",
+        "version": "13.4.92"
+      },
+      "nvidia-cuda-nvrtc-cu12": null,
+      "nvidia-cuda-runtime": {
+        "metadata_sha256": "657aa972e018b0f32df86cca99ff11eb111f65584ad469795003145f3a7d6e3a",
+        "normalized_record_sha256": "bf412b8955c1e8399f9eb5a152d06c25e9bbfb1e2926a2af79ea96a66ef0e352",
+        "version": "13.4.92"
+      },
+      "nvidia-cuda-runtime-cu12": null,
+      "nvidia-cudnn-cu12": null,
+      "nvidia-cudnn-cu13": {
+        "metadata_sha256": "3c18a94cb2c9eb8d10327bc07fa1d26dc252e4a749cb7952fc6ef1e5fb66762c",
+        "normalized_record_sha256": "6537c4751a2ab2e28380a6f6714e2efbd7eaddd272991f6df9b7f2c86e4fc5ea",
+        "version": "9.26.0.51"
+      },
+      "nvidia-cufft": {
+        "metadata_sha256": "04ab40c8b26a42f4acc746c084aa7a8ea9152c5b474d2c994d07d40d5d207c20",
+        "normalized_record_sha256": "b23acc2faa255e44d123d615ac1fda2bd36edd2b38e6097ef7640027f8f291eb",
+        "version": "12.4.0.43"
+      },
+      "nvidia-cufft-cu12": null,
+      "nvidia-cusolver": {
+        "metadata_sha256": "02164c387358a3d8e768a5cf4fc9b2566a536bc26a2097d79f80003371df62f9",
+        "normalized_record_sha256": "9aabf7ea12c68c5ad14f43036adb956d4f558a9c93c07d8589512be751c43aaf",
+        "version": "12.3.4.7"
+      },
+      "nvidia-cusolver-cu12": null,
+      "nvidia-cusparse": {
+        "metadata_sha256": "226de5fccb24d87cc1a8d8a360f95697e1d64fe972c80d679f084c0897c2143b",
+        "normalized_record_sha256": "68dc21db5f3e816ae9a83847c80fb34390c9bef329beceafbb502d0377df2a92",
+        "version": "12.8.6.72"
+      },
+      "nvidia-cusparse-cu12": null,
+      "nvidia-nccl-cu12": null,
+      "nvidia-nccl-cu13": {
+        "metadata_sha256": "7237947334187bb36d3048fc775db063fbb95845bfc532adfd0c0781d31a259c",
+        "normalized_record_sha256": "6eae17a9ee237d4a55d6e9b09052292d53b3b7fa512be1cee0251fb70b8e4b68",
+        "version": "2.31.2"
+      },
+      "nvidia-nvjitlink": {
+        "metadata_sha256": "01600042bf5d720d60c812b6eac495b4aef127622b684745748ebf5f42d51475",
+        "normalized_record_sha256": "a0f9772bfb930686bd6a183c35f86703f4c56773050f007b401ec5ab2b453d75",
+        "version": "13.4.92"
+      },
+      "nvidia-nvjitlink-cu12": null,
+      "nvidia-nvshmem-cu12": null,
+      "nvidia-nvshmem-cu13": {
+        "metadata_sha256": "a9dd31ab1b9c908f82d5be6c69b451390919c23e9c89f7fe00e1ca4f9ed29ccf",
+        "normalized_record_sha256": "a7ec2024726a74e6292fb8cbe1641f3d7635600c91fdf4b52cfe18907538f02e",
+        "version": "3.7.2"
+      },
+      "nvidia-nvvm": {
+        "metadata_sha256": "bef731c2b2f9188e62e6fcb5acfb19e32a8feed898bbea55cf47dd5c082e5947",
+        "normalized_record_sha256": "96192a3d5692b3f9ed627ae9e33e86726399de17629fd9bf5908775f11ac02e1",
+        "version": "13.4.92"
+      },
+      "opt_einsum": {
+        "metadata_sha256": "9f6791140c5e1be4f1b189365e6312d711a1eaaeb399b5dd6741f7a4bd99d03b",
+        "normalized_record_sha256": "742f5992146e5f0fdbe635f078094aa1ce12ce9bb45eb3cd11e1a31562ec365f",
+        "version": "3.4.0"
+      },
+      "optax": {
+        "metadata_sha256": "bdfc8bcec7a25beccfb0cd446f7a52b0aaa46010d730bc10f61c580581253a1e",
+        "normalized_record_sha256": "901d80f024f64d2deeea8ca6ca6f1db8f81ffaf29188bd264ca3a05135134bd9",
+        "version": "0.2.8"
+      },
+      "scipy": {
+        "metadata_sha256": "7cdd5544eb610b86e000b6f0a21e86f84423faf0aacbb99990f3d41f25e1f314",
+        "normalized_record_sha256": "77df3fff933af31c59592283ff0201fdbafd43c1c005a60be623f19e66d519af",
+        "version": "1.17.1"
+      },
+      "wadler_lindig": {
+        "metadata_sha256": "83659a4fe5e6a3a96abda2af32163a27769bb6e807e8babcd1fe37c54b87fa16",
+        "normalized_record_sha256": "eec5e9388a48c9782ed1f454d93a8418a1640219339adc81c7b44d1b9049593a",
+        "version": "0.1.7"
+      }
+    },
+    "process": {
+      "implementation": "CPython",
+      "machine": "x86_64",
+      "platform": "Linux-4.18.0-553.146.1.el8_10.x86_64-x86_64-with-glibc2.28",
+      "python": "3.11.13"
+    },
+    "resolved_distributions": {
+      "absl-py": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "24eb8b2dbab3053ea20e46ae02ddb3b9157b5be7e7a38ad931fd0c596f517015",
+        "normalized_record_sha256": "a3c3c73b1ffe2d5293336e240bc64893c704026b80b21577f82e186c148ae7d9",
+        "record_sha256": "0dc75d6272b12a1b67afe49ae8fafdb4b149d7bf7eceac967428af9ec4340617",
+        "version": "2.5.0"
+      },
+      "cma": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "dcbd7a2169cdd2ddf42c94c1773ecf911ab04e5cd4e723cb44b2b4fa52f48706",
+        "normalized_record_sha256": "35c3032296289e0ac2aee5ede72f3c84a61550a295213f211678485d5cbb67a2",
+        "record_sha256": "6797ee2e0ae446d31b85b052bb5cc4f25debfeca8a8a240d9ca09e0741aa5299",
+        "version": "4.4.4"
+      },
+      "contourpy": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "c43cef86baef09cff9c77975e578fa8cca0c9454df40dc176938b499a63de54a",
+        "normalized_record_sha256": "9e7d7db1c64466ed70ec124d18e7dd1f525f6a739cccc373aaefc1b10819691a",
+        "record_sha256": "f64770812b948e954eeb76f82c937bc5133fdd72026b30501e6a15d91c322189",
+        "version": "1.3.3"
+      },
+      "cycler": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "23289e19b76f1e01394227696e6af2b6cd1ce79e89731209bf9195148b18ed36",
+        "normalized_record_sha256": "ecea2953396af10cb58129360e3d002326567d8caf0e96dab60c9890cdd8e083",
+        "record_sha256": "564b9fd56f9f1730196522406a8ac8766040b69bc979b97b325e05f3490f6108",
+        "version": "0.12.1"
+      },
+      "dfbench": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "17f4a96496cdb00be0509024b01cfa7f594d41146eac327610ac055bde32cb0f",
+        "normalized_record_sha256": "232e265d2f54c23e04994f29b240c2b8482ce1dd3021e79591cf00e21dd201a2",
+        "record_sha256": "2e09760408a8f1c9fcc62ffab2bd2afcb38ca78277db907f7754750772e041d0",
+        "version": "0.3.3"
+      },
+      "differometor": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "f15c7a89818741f7c09c0c21c07546003cc337b4e5a0f008bba1cee3a1aa4126",
+        "normalized_record_sha256": "e3ce9842b13a74772e6d79b2fea690eb0e36d2d8f31162a9ba789de1f99d13bc",
+        "record_sha256": "34e409990c9fe662dd9759e5f6b3683ba167f5f1b550ac09c7d2ad448f3e6159",
+        "version": "0.0.5"
+      },
+      "fonttools": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "767c772df5fec424631e48baa13cfa55498f4d7be9b41d1071b34bf52cc28fa8",
+        "normalized_record_sha256": "690908482741c80c03d4cbdc2b4d36fbf30c08a440b4e874b2bdbc4dece8c452",
+        "record_sha256": "e06c6ffef560ad78dfa9d2da9d294dd886a38093b307bba3c0a998e82192dd37",
+        "version": "4.65.0"
+      },
+      "h5py": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "e461fcf7eb9fee6242205f9225cc178455a0212d1c0cb8f997f7eebf8cd9695e",
+        "normalized_record_sha256": "fa090ce4821e6970d229d54b09d396d18597d26e7a01fe4f3fa1baafd6ecfaca",
+        "record_sha256": "453bcd6c237db7812028ecc9f36498706c2f771ce763f96a6300d94739b03fe9",
+        "version": "3.16.0"
+      },
+      "jax": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "fbaf347e4317de0a09a9feac02a8efb0655535775f9e5467fbb437c59ff8d9be",
+        "normalized_record_sha256": "1681e4a5765cf5111adcaeb895476056224ff93c211e4bd0e02d418106e39f90",
+        "record_sha256": "4944b3e12b7f590972e1d4c90db46cb74d5b0f9112822128785f5f14adc00128",
+        "version": "0.9.0.1"
+      },
+      "jax-cuda13-pjrt": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "a567c5feb0085d5f1afc285e7a047746a278ac7679c898f6b9c96a8158fe9c15",
+        "normalized_record_sha256": "fd28441261fa6f20f7ef23f7a3618323d4db3d422f375372f1dc51189e0dbbf7",
+        "record_sha256": "6469b404091dc9b8f3b3a76cee28432997ce54a65c1bc169c30e18aa6797039c",
+        "version": "0.9.0.1"
+      },
+      "jax-cuda13-plugin": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "9d8a0b365bbaad70348e093d9984b4a4cbe386b40f20b7dcade7336d2f3194ff",
+        "normalized_record_sha256": "464004ce7d70662dccebd10fe47c9f14c4b3085705e7994fea172d3928a8ac43",
+        "record_sha256": "d0fbc3b7e6d1f8b54adb62e489b8b79ac6fc73d236e191f088c26bf5a1ad9b56",
+        "version": "0.9.0.1"
+      },
+      "jaxlib": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "86422c7fbcc0a61f6ca83f63da2a5a500e6d517a0fda1b03cb852cd84fb8492a",
+        "normalized_record_sha256": "9813b5ebe1392299adbc311f8d179d353890f60c5329395ba78c3ee160b5b929",
+        "record_sha256": "fb5e935367025ddcf71b82063e80c2f0647b1c461474d1822f944ffec78ceb2f",
+        "version": "0.9.0.1"
+      },
+      "jaxtyping": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "204f677c3418d00fdab75a3fdd24400e52624f17e5f273e42fd3b81ac9348cc8",
+        "normalized_record_sha256": "0864a2790cd0a74dd19e47ef6a374047028d673b34dc7ad3f86cf8bcc6c62898",
+        "record_sha256": "f16166cc8c8562df1e5027c1d1fb6878a6fa5ed359ab983f35e82f0914a25b71",
+        "version": "0.3.11"
+      },
+      "kiwisolver": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "f07b7b6c0c9c2a624c8a31f931e16712f2cf3490e7dfd51643d68e9d42d4b2c9",
+        "normalized_record_sha256": "a6f109160a075227f6989c9354fcdef316197b4805e1aefa8b40264c1a994486",
+        "record_sha256": "026de1a2707ce8f1e3fe8d90ad0e3c2e837ff2c0b4a00b4e866fc80dfca35c0a",
+        "version": "1.5.1"
+      },
+      "matplotlib": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "e5f532226d1025af2dd15ff951df27391f66d46403b8244ea61e6b8eb3e4d806",
+        "normalized_record_sha256": "29ad243743735bea6279fb741e44ca487acdecbf3e4b03728b054e72d6d2b791",
+        "record_sha256": "3d65cd7506f2e7559ab94be561e7eb01c8c5c2d285f01dfceb7c8c672163edd6",
+        "version": "3.11.2"
+      },
+      "ml-dtypes": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "363d582174259be78c619e314216fc8979e5a5ec245337ee236b244945df3f01",
+        "normalized_record_sha256": "b00ec6dc31e5b31fd3b26be4fd4c79abb6b6560f1de9654d8885f707135a7a98",
+        "record_sha256": "bee3e868e45fa5504b8a900b1df289930bd17cf3cd49d6fbb7df945ac91886fd",
+        "version": "0.6.0"
+      },
+      "narwhals": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "7e09d821259f98ca6ce639ddf38d5314fca112911dc3ba58d8546381ac1b2861",
+        "normalized_record_sha256": "defcad83174c2788b6813b01802a4b90b1bf69f67d141b095d5165ecc6d202ce",
+        "record_sha256": "22e1ab03d906d2113b9f273dbb493944f2a3e1f96a8453aab37f1566e787d4fb",
+        "version": "2.26.0"
+      },
+      "numpy": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "b082c52ccbe3b880bae177c35171b52ed6c947f3ad71e3762f2723f60a411de0",
+        "normalized_record_sha256": "8b4c39c5106812b8bb1e5dfc8fbccbd37160e9a7813bb7892ebfc5ac3412c078",
+        "record_sha256": "6a952470aa9a54a02ef15521065a5b0ebe83313031235abe1096d501c36c0f55",
+        "version": "2.4.6"
+      },
+      "nvidia-cublas": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "024c05ffb7133985105821ee9f92adebac1f21d1db44579251d04eeee273add4",
+        "normalized_record_sha256": "42fa37269140dc852d99138df4defc7d4360f6b510cb444f776e95ec7aedd560",
+        "record_sha256": "f0840bfd712bd3b950dea44006b0ad3f3539dc9b6946e8bfd9fb38df5206c884",
+        "version": "13.8.0.4"
+      },
+      "nvidia-cuda-cccl": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "50a74195e2d533c4475dd129ffda9b8f678d21eb527f8c1176139bbc88b344e3",
+        "normalized_record_sha256": "dc67294fa4ac83ea3887350524e8759a7f16db20d7f035f6f3ae7a3eb8a00043",
+        "record_sha256": "c452879f4203b4410d380fa53434b272bd3db4b409f5c2a59a9e4e51e46bf781",
+        "version": "13.3.4.3.1"
+      },
+      "nvidia-cuda-crt": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "b531c5f031e3b04f9d1547eafc92d1c02d3eae5124c12e8fc0b14124eb76bb13",
+        "normalized_record_sha256": "de530fe8c98ef1677c85f89517395047fa599521ad0da78ffb5144d0b7573858",
+        "record_sha256": "d92b796e3d52f0278e60894a9d04b2943c25d7794563a1712cffa4977f0ec735",
+        "version": "13.4.92"
+      },
+      "nvidia-cuda-cupti": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "5e79685f0df4b1c21945ded720d68d568a4ec75ea5333c0b59f05262caa49a6e",
+        "normalized_record_sha256": "896a98e9d81f85b7302919c24a316ab4936af019a4366aa64501f53a6bbdf784",
+        "record_sha256": "ccc756e4708b3df34e097ac7255e26cf028e88bbb94a7a4876c8549c02a6bbef",
+        "version": "13.4.92"
+      },
+      "nvidia-cuda-nvcc": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "7613334339f4c242c0144afc140a8f57a13fb3d3103a85b42f864c6709648f35",
+        "normalized_record_sha256": "b1e3965ebf3b1cca067bbaa14e469c0b2d799edc3399d509e328cffaf312ff9a",
+        "record_sha256": "65e6ca29eae4641ba7327b6064a12bd3c356ca7c166dd2f3a195b510fb25d562",
+        "version": "13.4.92"
+      },
+      "nvidia-cuda-nvrtc": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "567a20443d78f9f2d829283f041332564d5bbd78ca5f7d4b96722785010c0dbf",
+        "normalized_record_sha256": "3c24039899abe9e5fcd9229dcf0eb3f05bd818f3fc0affa850292b08de619a77",
+        "record_sha256": "48900919fd33a09fa3d1ce6ab5c9bc0613e536dd10077d574eace16712e27b55",
+        "version": "13.4.92"
+      },
+      "nvidia-cuda-runtime": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "657aa972e018b0f32df86cca99ff11eb111f65584ad469795003145f3a7d6e3a",
+        "normalized_record_sha256": "bf412b8955c1e8399f9eb5a152d06c25e9bbfb1e2926a2af79ea96a66ef0e352",
+        "record_sha256": "e1890f2e91ab907609578f7f67cf18ca3a1141471c37be1c9bbbd7cf817c3a74",
+        "version": "13.4.92"
+      },
+      "nvidia-cudnn-cu13": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "3c18a94cb2c9eb8d10327bc07fa1d26dc252e4a749cb7952fc6ef1e5fb66762c",
+        "normalized_record_sha256": "6537c4751a2ab2e28380a6f6714e2efbd7eaddd272991f6df9b7f2c86e4fc5ea",
+        "record_sha256": "68e95314422dda507485ee2b09e74a280c9c584ecfd1df68fa3369cdf40bd125",
+        "version": "9.26.0.51"
+      },
+      "nvidia-cufft": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "04ab40c8b26a42f4acc746c084aa7a8ea9152c5b474d2c994d07d40d5d207c20",
+        "normalized_record_sha256": "b23acc2faa255e44d123d615ac1fda2bd36edd2b38e6097ef7640027f8f291eb",
+        "record_sha256": "17f14a33475d080b6622a7c239edaf0594ffabaf60b2dcfb811dba65b87d408c",
+        "version": "12.4.0.43"
+      },
+      "nvidia-cusolver": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "02164c387358a3d8e768a5cf4fc9b2566a536bc26a2097d79f80003371df62f9",
+        "normalized_record_sha256": "9aabf7ea12c68c5ad14f43036adb956d4f558a9c93c07d8589512be751c43aaf",
+        "record_sha256": "07b06ce7c437f6b02638d9dbceab9d797d43db9d51f5ae72329d44030eeecd66",
+        "version": "12.3.4.7"
+      },
+      "nvidia-cusparse": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "226de5fccb24d87cc1a8d8a360f95697e1d64fe972c80d679f084c0897c2143b",
+        "normalized_record_sha256": "68dc21db5f3e816ae9a83847c80fb34390c9bef329beceafbb502d0377df2a92",
+        "record_sha256": "3c0775b129f842e6c277b03059e905a5db17d2ea806e5ac6f9036a13ba9a2108",
+        "version": "12.8.6.72"
+      },
+      "nvidia-nccl-cu13": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "7237947334187bb36d3048fc775db063fbb95845bfc532adfd0c0781d31a259c",
+        "normalized_record_sha256": "6eae17a9ee237d4a55d6e9b09052292d53b3b7fa512be1cee0251fb70b8e4b68",
+        "record_sha256": "81346d74ebb36f51bcab417e3fe08361b5beb558ff79b19862f5a4cd1fdb917b",
+        "version": "2.31.2"
+      },
+      "nvidia-nvjitlink": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "01600042bf5d720d60c812b6eac495b4aef127622b684745748ebf5f42d51475",
+        "normalized_record_sha256": "a0f9772bfb930686bd6a183c35f86703f4c56773050f007b401ec5ab2b453d75",
+        "record_sha256": "44aacb6b5943d6fc0deca2fa977838836f215b18cd00f4f608424078168a52c5",
+        "version": "13.4.92"
+      },
+      "nvidia-nvshmem-cu13": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "a9dd31ab1b9c908f82d5be6c69b451390919c23e9c89f7fe00e1ca4f9ed29ccf",
+        "normalized_record_sha256": "a7ec2024726a74e6292fb8cbe1641f3d7635600c91fdf4b52cfe18907538f02e",
+        "record_sha256": "64f4862994376aeaac6e7f6906ac4603c4cdab914e33fc8f78a43b16093db01d",
+        "version": "3.7.2"
+      },
+      "nvidia-nvvm": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "bef731c2b2f9188e62e6fcb5acfb19e32a8feed898bbea55cf47dd5c082e5947",
+        "normalized_record_sha256": "96192a3d5692b3f9ed627ae9e33e86726399de17629fd9bf5908775f11ac02e1",
+        "record_sha256": "dd136ceefc2af468b74d9307d67ddff5777f281e9b68981476ba310d4f54a497",
+        "version": "13.4.92"
+      },
+      "opt-einsum": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "9f6791140c5e1be4f1b189365e6312d711a1eaaeb399b5dd6741f7a4bd99d03b",
+        "normalized_record_sha256": "742f5992146e5f0fdbe635f078094aa1ce12ce9bb45eb3cd11e1a31562ec365f",
+        "record_sha256": "2f85a79c2959ad0b4f97951cf5e0ab2c127e1698d5cbaad1cb861876e26df65c",
+        "version": "3.4.0"
+      },
+      "optax": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "bdfc8bcec7a25beccfb0cd446f7a52b0aaa46010d730bc10f61c580581253a1e",
+        "normalized_record_sha256": "901d80f024f64d2deeea8ca6ca6f1db8f81ffaf29188bd264ca3a05135134bd9",
+        "record_sha256": "cf43c2b3e2f4a11bcd4ee3611a42bc79ae0b61ab9a21ed7c53b7b63fdd717e7d",
+        "version": "0.2.8"
+      },
+      "packaging": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "70fdb89fc4d4a9a043bf7372b8972bcc883fddff34ab55e9cf80d73875384763",
+        "normalized_record_sha256": "f71ce153ec6da9d62071ae7e2fe2c0b70fd2ea60af42e818b5be18f151cd90ed",
+        "record_sha256": "194236f63fa503ef6bc832807d7f1a28f6b8c645a208880d557244ef4941adbc",
+        "version": "26.3"
+      },
+      "pillow": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "8fc07146cab33ef7582361dab6eac596d340b03ec648f18217da7894f73838c8",
+        "normalized_record_sha256": "1327e81dfd305d4df846d7219eb693568e40a406275883e60a7fdaa827e2575a",
+        "record_sha256": "d67571156a1abfdcb25fbb895cdd005a3d59c4d1a9c11f253febdd84419d1e93",
+        "version": "12.3.0"
+      },
+      "pip": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "6bd08e61ce6ace494381b1a5aca624ca9317a27e00e880e0a5e51358bafbcf36",
+        "normalized_record_sha256": "5bdef15243847f6c65b2115082f4d50e6ac9b36a52b9f1fd5745c3a4038c9c05",
+        "record_sha256": "2b93446ff6b61de9eef4631bec4bf3c49ccc01fa8de1ff6bbb04efba981b402b",
+        "version": "22.3.1"
+      },
+      "plotly": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "06b5359b97e92b0cf267237e7ec1b51fe531b6744d83810f2fb543e743687e1e",
+        "normalized_record_sha256": "f4c1b3e93ed55254b518593b1891884712b54daa7c7689262be2d5847d83f56d",
+        "record_sha256": "43c243d7d21ff346deb85417c6c7ed970fbeed6cedd71563909fa2c00cd3dcbf",
+        "version": "7.1.0"
+      },
+      "pyparsing": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "3311a8b949d70f71a2b9788a9327f11d9d5a6a8012d6c046ca254ad2de877f45",
+        "normalized_record_sha256": "8d4c1c26d68ccd0406c4810e8cd02a3ed9967f0b383409810ed7e44e4a119456",
+        "record_sha256": "acc03430ada47aca59feb65383f938e3be6cc52097da55d01501fe93cf0300a3",
+        "version": "3.3.2"
+      },
+      "python-dateutil": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "a9d436da322be808332f98d88325998e87cb693a678a9969feb4cfad729a6e93",
+        "normalized_record_sha256": "a6dc80d5ab9eda32cf7916da43f21f9606fca03f814cc70553afcd659c204de3",
+        "record_sha256": "ea009219f435165e7013386035f57b84d75e0676dec16cefcf99db3310324aa2",
+        "version": "2.9.0.post0"
+      },
+      "scipy": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "7cdd5544eb610b86e000b6f0a21e86f84423faf0aacbb99990f3d41f25e1f314",
+        "normalized_record_sha256": "77df3fff933af31c59592283ff0201fdbafd43c1c005a60be623f19e66d519af",
+        "record_sha256": "485fe4ad92e86f03501d939dff29a16350947458d449264d313e506b3a47fde4",
+        "version": "1.17.1"
+      },
+      "setuptools": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "2eecb1ad5c65641da44ae95ff56c9e350e3962c4a8d82ff2308886f439f77830",
+        "normalized_record_sha256": "6a9bc9dda6a1848eb8635036ed1522694d2a2b533ab0d4bc2ee3748bc44df0ea",
+        "record_sha256": "f1c9c8c314f8312f668a92ff76cb6cd57ce8c2ed3cd939892d9c2bc4eb371a1f",
+        "version": "65.5.1"
+      },
+      "six": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "562042078c2752549f6d8a7c86dbc5dd708088a7be6d80672ec7b07100b72468",
+        "normalized_record_sha256": "3154d93f4b71a551396082d08c34f2d4093ab73f8878dccd06e18f0ab03fa152",
+        "record_sha256": "b4da9e24e598662bf65a3e2314bf54cb7d88a8cb29e42b5dfcb50d6bb746b777",
+        "version": "1.17.0"
+      },
+      "tqdm": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "a5da70b966afea3a759716041bad7187f2ece02c22348cf9e7c0a512bbf15f57",
+        "normalized_record_sha256": "5f59d471e5c428d63085fe2e8b0484d0ab145df4096484b4fde98d6ffe00767b",
+        "record_sha256": "121346689b7bffd976bb17a829f3a67bee8157252d178b00ce30351349ad1bb3",
+        "version": "4.70.1"
+      },
+      "wadler-lindig": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "83659a4fe5e6a3a96abda2af32163a27769bb6e807e8babcd1fe37c54b87fa16",
+        "normalized_record_sha256": "eec5e9388a48c9782ed1f454d93a8418a1640219339adc81c7b44d1b9049593a",
+        "record_sha256": "8c5ffb58da94e6c0223ad3d265e436cc799dbdb78f5d8f22a99d2ce809f3cf4f",
+        "version": "0.1.7"
+      }
+    },
+    "runtime_fingerprint": "911fef5ba1916ec0165bc896d363457bb696dc69ae9eb0c7a22b8063590144c6",
+    "schema": "learn2design.runtime-provenance.v2"
+  },
+  "identity": {
+    "base_hash": "9424a604bbd916215b980fc5189d46ebb25834b12d9ace187f79dcf4de8bf89a",
+    "fork_fingerprints": [
+      "7933c3c2ad5069f25b8616e6a20b5e043e1c2389e93a06096b748050a80e5df1",
+      "9d63aa4f250a50a7fa78e68d626756ce1c745d280b2c42c253b8d5efe72b5334",
+      "686bbfa2b686fc7fa64329c731452980c04d3a55d7aaa7083784547df0aad2f7",
+      "d4429187ac534130d9e161cb1c1cd0cbaa8cd3dfe7f231d4c547c35130323ebc",
+      "e1ab5226fdcdb8c039ac7fa74f52cff4b7a2f1d590ef98d2f206af06f402f720",
+      "3275ebf6bbc4625426528ed7338edfc29f86242c1004f146b6a1eb9bbf43c2b1",
+      "418209f1d4de066768b7f7746c0a642e3be54402137629fb1ee902e923542389",
+      "5fd4212f64d4a3bdc9104ba4e0455eeb6217a5e0b246caf37514c9d264c26e66",
+      "a0c755ed831a25e41c782fe6d8024813f21b4417c53c9805c20802d9e84f01b4",
+      "8e07bbb364bec7d5cfd8abb74501e97489cce0b0d54257e7413abe63e4f2c379",
+      "46f6877adf73d3ac4eb1eff7d24c6ef24a6b701e60bc359565cba270fa9fbdc5",
+      "b238cbe7eb1ec50604d2b1f6d176db860e7b41787d2a676c849e682c8ac0b8dc",
+      "7a6ec5a08b74c1858211636add35a448dd0162b8be8a6f36de713c55ebd8e785",
+      "1b1b503681f19e31a6060ed7992aae30d8938bd2fe941ef5ca3d331e6409a570",
+      "0ba17de60231b0058c57dec6e2eb0b095bfb43bc0aea940452b0fd20b4d47c51",
+      "d93a066a68ba4e8699cc361ad004944ca644f5c969ea19f19be40cc70b879215"
+    ],
+    "optimizer_seed": 200105,
+    "population_sha256": "7d2dc74da8be98eae84886ef7dcbae4bb862987104d40df034b8fc546eb7e754",
+    "proposal_seed": 201105,
+    "topology_seed": 423
+  },
+  "initial_screen": {
+    "arrays": {
+      "candidates": {
+        "dtype": "<f8",
+        "sha256": "6e3d8bf7907fc2caacbe283e07376267b9192adcd6d13712386c875bf49d8659",
+        "shape": [
+          1024,
+          194
+        ]
+      },
+      "feasible": {
+        "dtype": "|b1",
+        "sha256": "14eb07a6e469ae7af6e0ef80a75fbcd767e45d6c5667df98ff84b5b3cac732a9",
+        "shape": [
+          1024
+        ]
+      },
+      "fingerprints": {
+        "dtype": "<f8",
+        "sha256": "53b33711acbbe27a34acd8daf3e0d8d175172f5e487c4230ab86fd77b2b52ded",
+        "shape": [
+          1024,
+          272
+        ]
+      },
+      "losses": {
+        "dtype": "<f8",
+        "sha256": "d2ba1d598aee05ad39944837c54d75bc907f3b5591c56ff607d03e94368cf962",
+        "shape": [
+          1024
+        ]
+      },
+      "merits": {
+        "dtype": "<f8",
+        "sha256": "b54ca31383c1ed31295c9623987e2e7f8e9fc55de04d3fe4b686e6f7fd7e4e05",
+        "shape": [
+          1024
+        ]
+      }
+    },
+    "file": "initial-screen.npz",
+    "sha256": "a20fb059960d0943c57e33e4bfc72dab25e4402c20e8a16199683512e2528446"
+  },
+  "initialization_numerical_diagnostic": {
+    "file": "initialization-numerical-diagnostic.json",
+    "sha256": "0047426b62eb049dc212285a066216c8c796e701e7d840972da9c18a9d2606a7"
+  },
+  "initialization_phases": [
+    "chunk_size=4",
+    "donor dist=8 loss=0.269 fill=0.97 topo=EBBCGEAHD-LSLSSLHLLLLL",
+    "donor dist=8 loss=0.512 fill=0.95 topo=HDCBFGDGB-LLLSSLHSLLLL",
+    "donor dist=8 loss=0.530 fill=0.94 topo=HFBHDAHEB-LSLSLLHLLLLL",
+    "donor dist=8 loss=0.713 fill=0.97 topo=FBCEBBCDB-HSLLSLLLSLLL",
+    "donor dist=9 loss=-0.052 fill=0.93 topo=HBBGHCFGA-LSLSSSSLLHLL",
+    "donor dist=8 loss=2.325 fill=0.95 topo=HBCDBECCB-LSLLLSSSHLLL",
+    "donor dist=9 loss=0.348 fill=0.96 topo=BBDFCHGCB-LSSSSLSLLHLS",
+    "donor dist=9 loss=0.361 fill=0.94 topo=DBEGFFCAB-LDSSSLSLLSLL",
+    "donor dist=9 loss=0.423 fill=0.93 topo=AEHGDHCAE-LSLSSLLLDLSL",
+    "donor dist=7 loss=4.448 fill=0.96 topo=CCFFBHCCB-LSLSSLSSHLLL",
+    "donor dist=9 loss=0.474 fill=0.92 topo=FGCDBHEFH-SLLSSSHLLLLL",
+    "donor dist=9 loss=0.500 fill=0.94 topo=HFCFBAAEB-SLLSSLLLLLHL",
+    "donor dist=9 loss=0.585 fill=0.97 topo=FDCBBAACA-LLLSLLHLLLSL",
+    "donor dist=9 loss=0.642 fill=0.92 topo=EBGBBHHHH-LSLSSSLLLLLD",
+    "donor dist=9 loss=0.672 fill=0.93 topo=HBAGEEGGD-HSLSSLLSLLLL",
+    "donor dist=9 loss=0.752 fill=0.93 topo=HBCGBFHHA-LLLSSLSLSLHS",
+    "donor dist=9 loss=0.761 fill=0.94 topo=GFCHBHCCE-SSHSSSLLLLSL",
+    "donor dist=9 loss=0.764 fill=0.93 topo=CECHGBBHB-LLLSLLHLLLLL",
+    "donor dist=9 loss=0.773 fill=0.96 topo=HBAEGBFDD-LSLSSLHSSLLL",
+    "donor dist=9 loss=1.026 fill=0.92 topo=EGHGBBHBH-LSLSSLLDLLLL",
+    "donor dist=9 loss=1.054 fill=0.93 topo=HAGBEHHBG-LSLSSLHLSLSL",
+    "donor dist=8 loss=3.293 fill=0.93 topo=HFEGBDFHA-LSLSSLHLSLLS",
+    "donor dist=8 loss=3.302 fill=0.95 topo=ACAGBCHCF-LSLSSLSLLHLL",
+    "donor dist=9 loss=1.493 fill=0.93 topo=BFAGFHCDG-SSLSLLDLLLLL",
+    "donor dist=9 loss=1.627 fill=0.95 topo=BBCGBADCB-LDLSLSLLLSLS",
+    "donor dist=9 loss=1.736 fill=0.96 topo=HBFGDFCAD-LSHSSSLSLLLL",
+    "donor dist=9 loss=1.761 fill=0.95 topo=HCEDDHCCC-LLHSLLLLLLLL",
+    "donor dist=9 loss=1.786 fill=0.95 topo=HGCAAHACA-LSLLSLLSLHLL",
+    "donor dist=9 loss=1.806 fill=0.95 topo=ABAHBHEDH-SSLSSLHLLSSL",
+    "donor dist=9 loss=2.098 fill=0.97 topo=HBCHHAAAA-SSLSSLHSSLLL",
+    "donor dist=9 loss=2.123 fill=0.95 topo=FACHEHBCB-LSSSLHLLLLLL",
+    "donor dist=9 loss=2.140 fill=0.94 topo=FACGEDFCB-LLLSSLSSLHLL",
+    "donor dist=10 loss=0.157 fill=0.93 topo=HEDBAHEGD-LSLSSLSLSLHL",
+    "donor dist=9 loss=2.268 fill=0.93 topo=HFCHFGCAH-LSSSSLLHLLLL",
+    "donor dist=10 loss=0.323 fill=0.94 topo=EHAABAEAE-LSLSSLSLLLHL",
+    "donor dist=10 loss=0.344 fill=0.92 topo=GBHFEBBHB-LHLLSLLLLLLL",
+    "donor dist=10 loss=0.414 fill=0.89 topo=CGGGFEFFF-LSHSSLSLLLLL",
+    "donor dist=10 loss=0.415 fill=0.91 topo=EGEDFHCFB-LDLSSSSLLLSL",
+    "donor dist=10 loss=0.416 fill=0.94 topo=GBBFDHGCG-LSSSSLSLSDLL",
+    "donor dist=10 loss=0.418 fill=0.94 topo=EBGCBEACE-LSLSSLLLLHSS",
+    "donor dist=10 loss=0.419 fill=0.96 topo=FCCGGGDAC-LSLSLLSLLLHL",
+    "donor dist=10 loss=0.422 fill=0.93 topo=FGCABGGCF-LSDSSLLLLLSS",
+    "donor dist=10 loss=0.424 fill=0.93 topo=HEBGBHGAB-LSLDSSLSSLSL",
+    "donor dist=10 loss=0.438 fill=0.94 topo=GBHHACCFB-SSLLSLHLSLSL",
+    "donor dist=10 loss=0.448 fill=0.95 topo=ABCFBAEAB-LSSLSLLLDSLL",
+    "donor dist=10 loss=0.452 fill=0.94 topo=BAFADHCDG-SDLSSLLLLLLL",
+    "donor dist=10 loss=0.453 fill=0.92 topo=DHCGHCECC-SSLSHLLSLLLL",
+    "donor dist=10 loss=0.455 fill=0.94 topo=CDEGGFCCD-LSLLSLLLLDLS",
+    "donor dist=10 loss=0.465 fill=0.94 topo=DBCGCDBGF-LLDSSLLLLSLL",
+    "donor dist=10 loss=0.485 fill=0.96 topo=BDAFBECAG-LSLSSLLLLLSH",
+    "donor dist=10 loss=0.497 fill=0.95 topo=BBBDBGDGG-LSLSSLLLLLSD",
+    "donor dist=10 loss=0.506 fill=0.94 topo=HBHHBBBFA-LSLSSDLSLLSL",
+    "donor dist=10 loss=0.516 fill=0.92 topo=GBHEGGGCB-LDLSSLLLSSLL",
+    "donor dist=10 loss=0.522 fill=0.95 topo=ECHGDHCBA-LSLHSLSSLLLS",
+    "donor dist=10 loss=0.524 fill=0.93 topo=DGCGBFHCB-HLLSSSLLLSSL",
+    "donor dist=10 loss=0.549 fill=0.93 topo=HBHBCEAEF-HSLSSLLSLLLL",
+    "donor dist=10 loss=0.554 fill=0.93 topo=HBEGAACDE-LDLSSSSSLLSL",
+    "donor dist=9 loss=2.558 fill=0.93 topo=HBHGBAGBD-LSLLLLLLLLLD",
+    "donor dist=10 loss=0.567 fill=0.95 topo=DBAGBCFHD-SSLSSSHLLLSS",
+    "donor dist=10 loss=0.568 fill=0.95 topo=HBFAAHBDB-LLLSSHLLSSLL",
+    "donor dist=10 loss=0.592 fill=0.95 topo=BGCHAFGAB-SSLSSLHLSLLS",
+    "donor dist=10 loss=0.594 fill=0.96 topo=EBBACAHAB-DSLSSSLLLLLL",
+    "donor dist=9 loss=2.606 fill=0.96 topo=GBDDBAHCA-DSLSLLSLLLLL",
+    "donor dist=9 loss=2.641 fill=0.94 topo=HHDFBHCDF-LSSLSLLLLLLD",
+    "donor dist=10 loss=0.733 fill=0.92 topo=CBGGGBCEB-SLLSSSLLLLDL",
+    "donor dist=10 loss=0.760 fill=0.95 topo=GHCHADAHA-LSLSSLLLLDLL",
+    "donor dist=10 loss=0.767 fill=0.93 topo=FBCDDHCFH-SSLLSSSLHLLL",
+    "donor dist=9 loss=2.815 fill=0.94 topo=DBCGBDEBE-LSSSLSHLLSLL",
+    "donor dist=10 loss=0.816 fill=0.93 topo=EECGDGECH-LSLSSSLSLLDL",
+    "donor dist=10 loss=0.845 fill=0.97 topo=ACCHBABBB-LDSSSLLLLSLL",
+    "donor dist=10 loss=0.852 fill=0.93 topo=FFGGBFCCB-SSSSLSDLLLLS",
+    "donor dist=9 loss=2.906 fill=0.94 topo=EDEGDGCEH-LSLSSLLLHLLL",
+    "donor dist=9 loss=2.912 fill=0.95 topo=EHFGDFCCA-LSLSSLLLHLLS",
+    "donor dist=9 loss=2.930 fill=0.95 topo=CBBDCHCEH-LSLSLLHLLSSL",
+    "donor dist=10 loss=0.946 fill=0.92 topo=EBACEHHHB-LSLLSDLLSLLL",
+    "donor dist=9 loss=2.951 fill=0.95 topo=AHBGAHHBD-LSLLSLHLSLLL",
+    "donor dist=10 loss=0.957 fill=0.92 topo=GECGBHDEE-LLSSSSHSLLLS",
+    "donor dist=9 loss=3.220 fill=0.94 topo=HECGCCHBB-SSLSSSSLLLHL",
+    "donor dist=10 loss=1.331 fill=0.92 topo=EHBHBBHCG-LLLSDLLLLLLL",
+    "donor dist=10 loss=1.387 fill=0.94 topo=HCGDBEECC-SSLSSSSLLLLD",
+    "donor dist=10 loss=1.442 fill=0.92 topo=AFCAHHBHG-LSLSSLLSLLLD",
+    "donor dist=10 loss=1.472 fill=0.92 topo=DGCBEHECC-SSLDSSSLLLLL",
+    "donor dist=10 loss=1.490 fill=0.91 topo=HGEBFGDHH-LSLSSLLLDLLL",
+    "donor dist=10 loss=1.499 fill=0.95 topo=DAEECGCGB-LSLSSLLLSLLH",
+    "donor dist=10 loss=1.517 fill=0.92 topo=HBGGBGCDF-LLLLHSLLLLSL",
+    "donor dist=10 loss=1.569 fill=0.95 topo=HBDCHDBCC-LSLLHLSLLSLL",
+    "donor dist=11 loss=-0.399 fill=0.95 topo=CDAGBFAHB-LSHSSLSSSLLS",
+    "donor dist=9 loss=3.705 fill=0.94 topo=DDCHHECCG-LSLLSLSLLLHL",
+    "donor dist=10 loss=1.777 fill=0.93 topo=HHEEBGAEC-LLDSSLLLLLLL",
+    "donor dist=10 loss=1.793 fill=0.95 topo=ABDFHGEBC-SSLSSLDLLLLL",
+    "donor dist=10 loss=1.817 fill=0.94 topo=FCCGBDFGB-SSLSSSDSLLSL",
+    "donor dist=10 loss=1.847 fill=0.91 topo=AHCGHDFHE-SSLSSLHLSLSL",
+    "donor dist=10 loss=1.882 fill=0.97 topo=BDBGCCCCD-HLSSSLLLLLLL",
+    "donor dist=10 loss=1.884 fill=0.95 topo=CBAGCCCAH-LSLLSSSLHLLL",
+    "donor dist=9 loss=3.930 fill=0.92 topo=HBEGEDBCB-LLLLDLSLLLLS",
+    "donor dist=10 loss=1.961 fill=0.94 topo=CDBGAGCGH-LSDLSLSLLLLL",
+    "warmstart_built_in=0.7s",
+    "screen_fp: feas=1.00 pr=4.1 overlap=9/16 mode=param",
+    "screen: pool=1024 cascade=0 in 122s, best 2.261 med 7.966"
+  ],
+  "initialization_source": {
+    "initializer_sha256": "20b33c3d7a884af67085b6593a93dbca165b553c1a71fa7909c1733843479537",
+    "parent_native": {
+      "changed_expressions": 5,
+      "correction_age_enabled": false,
+      "fork_sha256": "b142e6dfd1e38d777ea13b9f679d520613f0c7b55b3428ca671b3e76096008b6",
+      "original_sha256": "54feb6fd8c3227ac9cd36fa03493ba147f219163fb17cfeea929e29670c942f3",
+      "shared_instrumentation": true
+    }
+  },
+  "loss": 0.667314619467719,
+  "method": "QN",
+  "native_reference": {
+    "loss": 0.3566827047954641,
+    "result_sha256": "d28a861df190c0ccd03c0cdda5c6e0ce4561712e076002d0638c99cbc556f4a5",
+    "source": "bc84f727f8409a9fd489daeb54d45f3889f4f1a26ddcd900af474b751cf11eab"
+  },
+  "runtime": {
+    "environment": {
+      "CUBLAS_WORKSPACE_CONFIG": null,
+      "CUDA_LAUNCH_BLOCKING": null,
+      "CUDA_MODULE_LOADING": null,
+      "CUDA_VISIBLE_DEVICES": "0",
+      "JAX_DEFAULT_MATMUL_PRECISION": null,
+      "JAX_ENABLE_X64": "1",
+      "JAX_PLATFORMS": null,
+      "NVIDIA_TF32_OVERRIDE": null,
+      "PYTHONHASHSEED": "0",
+      "XLA_FLAGS": null,
+      "XLA_PYTHON_CLIENT_ALLOCATOR": null,
+      "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+      "XLA_PYTHON_CLIENT_PREALLOCATE": null
+    },
+    "evaluator_fingerprint": "96c2d637800937dd82cd91e18e55a60cabdafbd15f90fe66b9d556091dd82e68",
+    "evaluator_sources": {
+      "dfbench": "e23605e0339c556ad836bc9c286e4619c236cf0dceb5a3f6d003a4851f4ea258",
+      "differometor": "ce6b54f02575d4e2d377f71cae02ff300c7754ce0fce753168c5bdafed5d4ec3"
+    },
+    "jax": {
+      "default_backend": "gpu",
+      "devices": [
+        {
+          "device_kind": "NVIDIA A100-PCIE-40GB",
+          "id": 0,
+          "platform": "gpu",
+          "platform_version": "PJRT C API\ncuda 13000",
+          "process_index": 0,
+          "runtime_type": "pjrt_ifrt"
+        }
+      ],
+      "enable_x64": true
+    },
+    "nvidia_smi": "NVIDIA A100-PCIE-40GB, GPU-e4e9fc56-fb8f-a8b3-d399-f05306c66677, 40960, 580.173.02, 8.0, 00000000:81:00.0",
+    "packages": {
+      "absl-py": {
+        "metadata_sha256": "24eb8b2dbab3053ea20e46ae02ddb3b9157b5be7e7a38ad931fd0c596f517015",
+        "normalized_record_sha256": "a3c3c73b1ffe2d5293336e240bc64893c704026b80b21577f82e186c148ae7d9",
+        "version": "2.5.0"
+      },
+      "dfbench": {
+        "metadata_sha256": "17f4a96496cdb00be0509024b01cfa7f594d41146eac327610ac055bde32cb0f",
+        "normalized_record_sha256": "232e265d2f54c23e04994f29b240c2b8482ce1dd3021e79591cf00e21dd201a2",
+        "version": "0.3.3"
+      },
+      "differometor": {
+        "metadata_sha256": "f15c7a89818741f7c09c0c21c07546003cc337b4e5a0f008bba1cee3a1aa4126",
+        "normalized_record_sha256": "e3ce9842b13a74772e6d79b2fea690eb0e36d2d8f31162a9ba789de1f99d13bc",
+        "version": "0.0.5"
+      },
+      "h5py": {
+        "metadata_sha256": "e461fcf7eb9fee6242205f9225cc178455a0212d1c0cb8f997f7eebf8cd9695e",
+        "normalized_record_sha256": "fa090ce4821e6970d229d54b09d396d18597d26e7a01fe4f3fa1baafd6ecfaca",
+        "version": "3.16.0"
+      },
+      "jax": {
+        "metadata_sha256": "fbaf347e4317de0a09a9feac02a8efb0655535775f9e5467fbb437c59ff8d9be",
+        "normalized_record_sha256": "1681e4a5765cf5111adcaeb895476056224ff93c211e4bd0e02d418106e39f90",
+        "version": "0.9.0.1"
+      },
+      "jax-cuda12-pjrt": null,
+      "jax-cuda12-plugin": null,
+      "jaxlib": {
+        "metadata_sha256": "86422c7fbcc0a61f6ca83f63da2a5a500e6d517a0fda1b03cb852cd84fb8492a",
+        "normalized_record_sha256": "9813b5ebe1392299adbc311f8d179d353890f60c5329395ba78c3ee160b5b929",
+        "version": "0.9.0.1"
+      },
+      "jaxtyping": {
+        "metadata_sha256": "204f677c3418d00fdab75a3fdd24400e52624f17e5f273e42fd3b81ac9348cc8",
+        "normalized_record_sha256": "0864a2790cd0a74dd19e47ef6a374047028d673b34dc7ad3f86cf8bcc6c62898",
+        "version": "0.3.11"
+      },
+      "ml_dtypes": {
+        "metadata_sha256": "363d582174259be78c619e314216fc8979e5a5ec245337ee236b244945df3f01",
+        "normalized_record_sha256": "b00ec6dc31e5b31fd3b26be4fd4c79abb6b6560f1de9654d8885f707135a7a98",
+        "version": "0.6.0"
+      },
+      "numpy": {
+        "metadata_sha256": "b082c52ccbe3b880bae177c35171b52ed6c947f3ad71e3762f2723f60a411de0",
+        "normalized_record_sha256": "8b4c39c5106812b8bb1e5dfc8fbccbd37160e9a7813bb7892ebfc5ac3412c078",
+        "version": "2.4.6"
+      },
+      "nvidia-cublas-cu12": null,
+      "nvidia-cuda-cupti-cu12": null,
+      "nvidia-cuda-nvcc-cu12": null,
+      "nvidia-cuda-nvrtc-cu12": null,
+      "nvidia-cuda-runtime-cu12": null,
+      "nvidia-cudnn-cu12": null,
+      "nvidia-cufft-cu12": null,
+      "nvidia-cusolver-cu12": null,
+      "nvidia-cusparse-cu12": null,
+      "nvidia-nccl-cu12": null,
+      "nvidia-nvjitlink-cu12": null,
+      "nvidia-nvshmem-cu12": null,
+      "opt_einsum": {
+        "metadata_sha256": "9f6791140c5e1be4f1b189365e6312d711a1eaaeb399b5dd6741f7a4bd99d03b",
+        "normalized_record_sha256": "742f5992146e5f0fdbe635f078094aa1ce12ce9bb45eb3cd11e1a31562ec365f",
+        "version": "3.4.0"
+      },
+      "optax": {
+        "metadata_sha256": "bdfc8bcec7a25beccfb0cd446f7a52b0aaa46010d730bc10f61c580581253a1e",
+        "normalized_record_sha256": "901d80f024f64d2deeea8ca6ca6f1db8f81ffaf29188bd264ca3a05135134bd9",
+        "version": "0.2.8"
+      },
+      "scipy": {
+        "metadata_sha256": "7cdd5544eb610b86e000b6f0a21e86f84423faf0aacbb99990f3d41f25e1f314",
+        "normalized_record_sha256": "77df3fff933af31c59592283ff0201fdbafd43c1c005a60be623f19e66d519af",
+        "version": "1.17.1"
+      },
+      "wadler_lindig": {
+        "metadata_sha256": "83659a4fe5e6a3a96abda2af32163a27769bb6e807e8babcd1fe37c54b87fa16",
+        "normalized_record_sha256": "eec5e9388a48c9782ed1f454d93a8418a1640219339adc81c7b44d1b9049593a",
+        "version": "0.1.7"
+      }
+    },
+    "process": {
+      "implementation": "CPython",
+      "machine": "x86_64",
+      "platform": "Linux-4.18.0-553.146.1.el8_10.x86_64-x86_64-with-glibc2.28",
+      "python": "3.11.13"
+    },
+    "resolved_distributions": {
+      "absl-py": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "24eb8b2dbab3053ea20e46ae02ddb3b9157b5be7e7a38ad931fd0c596f517015",
+        "normalized_record_sha256": "a3c3c73b1ffe2d5293336e240bc64893c704026b80b21577f82e186c148ae7d9",
+        "record_sha256": "0dc75d6272b12a1b67afe49ae8fafdb4b149d7bf7eceac967428af9ec4340617",
+        "version": "2.5.0"
+      },
+      "cma": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "dcbd7a2169cdd2ddf42c94c1773ecf911ab04e5cd4e723cb44b2b4fa52f48706",
+        "normalized_record_sha256": "35c3032296289e0ac2aee5ede72f3c84a61550a295213f211678485d5cbb67a2",
+        "record_sha256": "6797ee2e0ae446d31b85b052bb5cc4f25debfeca8a8a240d9ca09e0741aa5299",
+        "version": "4.4.4"
+      },
+      "contourpy": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "c43cef86baef09cff9c77975e578fa8cca0c9454df40dc176938b499a63de54a",
+        "normalized_record_sha256": "9e7d7db1c64466ed70ec124d18e7dd1f525f6a739cccc373aaefc1b10819691a",
+        "record_sha256": "f64770812b948e954eeb76f82c937bc5133fdd72026b30501e6a15d91c322189",
+        "version": "1.3.3"
+      },
+      "cycler": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "23289e19b76f1e01394227696e6af2b6cd1ce79e89731209bf9195148b18ed36",
+        "normalized_record_sha256": "ecea2953396af10cb58129360e3d002326567d8caf0e96dab60c9890cdd8e083",
+        "record_sha256": "564b9fd56f9f1730196522406a8ac8766040b69bc979b97b325e05f3490f6108",
+        "version": "0.12.1"
+      },
+      "dfbench": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "17f4a96496cdb00be0509024b01cfa7f594d41146eac327610ac055bde32cb0f",
+        "normalized_record_sha256": "232e265d2f54c23e04994f29b240c2b8482ce1dd3021e79591cf00e21dd201a2",
+        "record_sha256": "2e09760408a8f1c9fcc62ffab2bd2afcb38ca78277db907f7754750772e041d0",
+        "version": "0.3.3"
+      },
+      "differometor": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "f15c7a89818741f7c09c0c21c07546003cc337b4e5a0f008bba1cee3a1aa4126",
+        "normalized_record_sha256": "e3ce9842b13a74772e6d79b2fea690eb0e36d2d8f31162a9ba789de1f99d13bc",
+        "record_sha256": "34e409990c9fe662dd9759e5f6b3683ba167f5f1b550ac09c7d2ad448f3e6159",
+        "version": "0.0.5"
+      },
+      "fonttools": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "767c772df5fec424631e48baa13cfa55498f4d7be9b41d1071b34bf52cc28fa8",
+        "normalized_record_sha256": "690908482741c80c03d4cbdc2b4d36fbf30c08a440b4e874b2bdbc4dece8c452",
+        "record_sha256": "e06c6ffef560ad78dfa9d2da9d294dd886a38093b307bba3c0a998e82192dd37",
+        "version": "4.65.0"
+      },
+      "h5py": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "e461fcf7eb9fee6242205f9225cc178455a0212d1c0cb8f997f7eebf8cd9695e",
+        "normalized_record_sha256": "fa090ce4821e6970d229d54b09d396d18597d26e7a01fe4f3fa1baafd6ecfaca",
+        "record_sha256": "453bcd6c237db7812028ecc9f36498706c2f771ce763f96a6300d94739b03fe9",
+        "version": "3.16.0"
+      },
+      "jax": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "fbaf347e4317de0a09a9feac02a8efb0655535775f9e5467fbb437c59ff8d9be",
+        "normalized_record_sha256": "1681e4a5765cf5111adcaeb895476056224ff93c211e4bd0e02d418106e39f90",
+        "record_sha256": "4944b3e12b7f590972e1d4c90db46cb74d5b0f9112822128785f5f14adc00128",
+        "version": "0.9.0.1"
+      },
+      "jax-cuda13-pjrt": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "a567c5feb0085d5f1afc285e7a047746a278ac7679c898f6b9c96a8158fe9c15",
+        "normalized_record_sha256": "fd28441261fa6f20f7ef23f7a3618323d4db3d422f375372f1dc51189e0dbbf7",
+        "record_sha256": "6469b404091dc9b8f3b3a76cee28432997ce54a65c1bc169c30e18aa6797039c",
+        "version": "0.9.0.1"
+      },
+      "jax-cuda13-plugin": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "9d8a0b365bbaad70348e093d9984b4a4cbe386b40f20b7dcade7336d2f3194ff",
+        "normalized_record_sha256": "464004ce7d70662dccebd10fe47c9f14c4b3085705e7994fea172d3928a8ac43",
+        "record_sha256": "d0fbc3b7e6d1f8b54adb62e489b8b79ac6fc73d236e191f088c26bf5a1ad9b56",
+        "version": "0.9.0.1"
+      },
+      "jaxlib": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "86422c7fbcc0a61f6ca83f63da2a5a500e6d517a0fda1b03cb852cd84fb8492a",
+        "normalized_record_sha256": "9813b5ebe1392299adbc311f8d179d353890f60c5329395ba78c3ee160b5b929",
+        "record_sha256": "fb5e935367025ddcf71b82063e80c2f0647b1c461474d1822f944ffec78ceb2f",
+        "version": "0.9.0.1"
+      },
+      "jaxtyping": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "204f677c3418d00fdab75a3fdd24400e52624f17e5f273e42fd3b81ac9348cc8",
+        "normalized_record_sha256": "0864a2790cd0a74dd19e47ef6a374047028d673b34dc7ad3f86cf8bcc6c62898",
+        "record_sha256": "f16166cc8c8562df1e5027c1d1fb6878a6fa5ed359ab983f35e82f0914a25b71",
+        "version": "0.3.11"
+      },
+      "kiwisolver": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "f07b7b6c0c9c2a624c8a31f931e16712f2cf3490e7dfd51643d68e9d42d4b2c9",
+        "normalized_record_sha256": "a6f109160a075227f6989c9354fcdef316197b4805e1aefa8b40264c1a994486",
+        "record_sha256": "026de1a2707ce8f1e3fe8d90ad0e3c2e837ff2c0b4a00b4e866fc80dfca35c0a",
+        "version": "1.5.1"
+      },
+      "matplotlib": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "e5f532226d1025af2dd15ff951df27391f66d46403b8244ea61e6b8eb3e4d806",
+        "normalized_record_sha256": "29ad243743735bea6279fb741e44ca487acdecbf3e4b03728b054e72d6d2b791",
+        "record_sha256": "3d65cd7506f2e7559ab94be561e7eb01c8c5c2d285f01dfceb7c8c672163edd6",
+        "version": "3.11.2"
+      },
+      "ml-dtypes": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "363d582174259be78c619e314216fc8979e5a5ec245337ee236b244945df3f01",
+        "normalized_record_sha256": "b00ec6dc31e5b31fd3b26be4fd4c79abb6b6560f1de9654d8885f707135a7a98",
+        "record_sha256": "bee3e868e45fa5504b8a900b1df289930bd17cf3cd49d6fbb7df945ac91886fd",
+        "version": "0.6.0"
+      },
+      "narwhals": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "7e09d821259f98ca6ce639ddf38d5314fca112911dc3ba58d8546381ac1b2861",
+        "normalized_record_sha256": "defcad83174c2788b6813b01802a4b90b1bf69f67d141b095d5165ecc6d202ce",
+        "record_sha256": "22e1ab03d906d2113b9f273dbb493944f2a3e1f96a8453aab37f1566e787d4fb",
+        "version": "2.26.0"
+      },
+      "numpy": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "b082c52ccbe3b880bae177c35171b52ed6c947f3ad71e3762f2723f60a411de0",
+        "normalized_record_sha256": "8b4c39c5106812b8bb1e5dfc8fbccbd37160e9a7813bb7892ebfc5ac3412c078",
+        "record_sha256": "6a952470aa9a54a02ef15521065a5b0ebe83313031235abe1096d501c36c0f55",
+        "version": "2.4.6"
+      },
+      "nvidia-cublas": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "024c05ffb7133985105821ee9f92adebac1f21d1db44579251d04eeee273add4",
+        "normalized_record_sha256": "42fa37269140dc852d99138df4defc7d4360f6b510cb444f776e95ec7aedd560",
+        "record_sha256": "f0840bfd712bd3b950dea44006b0ad3f3539dc9b6946e8bfd9fb38df5206c884",
+        "version": "13.8.0.4"
+      },
+      "nvidia-cuda-cccl": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "50a74195e2d533c4475dd129ffda9b8f678d21eb527f8c1176139bbc88b344e3",
+        "normalized_record_sha256": "dc67294fa4ac83ea3887350524e8759a7f16db20d7f035f6f3ae7a3eb8a00043",
+        "record_sha256": "c452879f4203b4410d380fa53434b272bd3db4b409f5c2a59a9e4e51e46bf781",
+        "version": "13.3.4.3.1"
+      },
+      "nvidia-cuda-crt": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "b531c5f031e3b04f9d1547eafc92d1c02d3eae5124c12e8fc0b14124eb76bb13",
+        "normalized_record_sha256": "de530fe8c98ef1677c85f89517395047fa599521ad0da78ffb5144d0b7573858",
+        "record_sha256": "d92b796e3d52f0278e60894a9d04b2943c25d7794563a1712cffa4977f0ec735",
+        "version": "13.4.92"
+      },
+      "nvidia-cuda-cupti": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "5e79685f0df4b1c21945ded720d68d568a4ec75ea5333c0b59f05262caa49a6e",
+        "normalized_record_sha256": "896a98e9d81f85b7302919c24a316ab4936af019a4366aa64501f53a6bbdf784",
+        "record_sha256": "ccc756e4708b3df34e097ac7255e26cf028e88bbb94a7a4876c8549c02a6bbef",
+        "version": "13.4.92"
+      },
+      "nvidia-cuda-nvcc": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "7613334339f4c242c0144afc140a8f57a13fb3d3103a85b42f864c6709648f35",
+        "normalized_record_sha256": "b1e3965ebf3b1cca067bbaa14e469c0b2d799edc3399d509e328cffaf312ff9a",
+        "record_sha256": "65e6ca29eae4641ba7327b6064a12bd3c356ca7c166dd2f3a195b510fb25d562",
+        "version": "13.4.92"
+      },
+      "nvidia-cuda-nvrtc": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "567a20443d78f9f2d829283f041332564d5bbd78ca5f7d4b96722785010c0dbf",
+        "normalized_record_sha256": "3c24039899abe9e5fcd9229dcf0eb3f05bd818f3fc0affa850292b08de619a77",
+        "record_sha256": "48900919fd33a09fa3d1ce6ab5c9bc0613e536dd10077d574eace16712e27b55",
+        "version": "13.4.92"
+      },
+      "nvidia-cuda-runtime": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "657aa972e018b0f32df86cca99ff11eb111f65584ad469795003145f3a7d6e3a",
+        "normalized_record_sha256": "bf412b8955c1e8399f9eb5a152d06c25e9bbfb1e2926a2af79ea96a66ef0e352",
+        "record_sha256": "e1890f2e91ab907609578f7f67cf18ca3a1141471c37be1c9bbbd7cf817c3a74",
+        "version": "13.4.92"
+      },
+      "nvidia-cudnn-cu13": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "3c18a94cb2c9eb8d10327bc07fa1d26dc252e4a749cb7952fc6ef1e5fb66762c",
+        "normalized_record_sha256": "6537c4751a2ab2e28380a6f6714e2efbd7eaddd272991f6df9b7f2c86e4fc5ea",
+        "record_sha256": "68e95314422dda507485ee2b09e74a280c9c584ecfd1df68fa3369cdf40bd125",
+        "version": "9.26.0.51"
+      },
+      "nvidia-cufft": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "04ab40c8b26a42f4acc746c084aa7a8ea9152c5b474d2c994d07d40d5d207c20",
+        "normalized_record_sha256": "b23acc2faa255e44d123d615ac1fda2bd36edd2b38e6097ef7640027f8f291eb",
+        "record_sha256": "17f14a33475d080b6622a7c239edaf0594ffabaf60b2dcfb811dba65b87d408c",
+        "version": "12.4.0.43"
+      },
+      "nvidia-cusolver": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "02164c387358a3d8e768a5cf4fc9b2566a536bc26a2097d79f80003371df62f9",
+        "normalized_record_sha256": "9aabf7ea12c68c5ad14f43036adb956d4f558a9c93c07d8589512be751c43aaf",
+        "record_sha256": "07b06ce7c437f6b02638d9dbceab9d797d43db9d51f5ae72329d44030eeecd66",
+        "version": "12.3.4.7"
+      },
+      "nvidia-cusparse": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "226de5fccb24d87cc1a8d8a360f95697e1d64fe972c80d679f084c0897c2143b",
+        "normalized_record_sha256": "68dc21db5f3e816ae9a83847c80fb34390c9bef329beceafbb502d0377df2a92",
+        "record_sha256": "3c0775b129f842e6c277b03059e905a5db17d2ea806e5ac6f9036a13ba9a2108",
+        "version": "12.8.6.72"
+      },
+      "nvidia-nccl-cu13": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "7237947334187bb36d3048fc775db063fbb95845bfc532adfd0c0781d31a259c",
+        "normalized_record_sha256": "6eae17a9ee237d4a55d6e9b09052292d53b3b7fa512be1cee0251fb70b8e4b68",
+        "record_sha256": "81346d74ebb36f51bcab417e3fe08361b5beb558ff79b19862f5a4cd1fdb917b",
+        "version": "2.31.2"
+      },
+      "nvidia-nvjitlink": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "01600042bf5d720d60c812b6eac495b4aef127622b684745748ebf5f42d51475",
+        "normalized_record_sha256": "a0f9772bfb930686bd6a183c35f86703f4c56773050f007b401ec5ab2b453d75",
+        "record_sha256": "44aacb6b5943d6fc0deca2fa977838836f215b18cd00f4f608424078168a52c5",
+        "version": "13.4.92"
+      },
+      "nvidia-nvshmem-cu13": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "a9dd31ab1b9c908f82d5be6c69b451390919c23e9c89f7fe00e1ca4f9ed29ccf",
+        "normalized_record_sha256": "a7ec2024726a74e6292fb8cbe1641f3d7635600c91fdf4b52cfe18907538f02e",
+        "record_sha256": "64f4862994376aeaac6e7f6906ac4603c4cdab914e33fc8f78a43b16093db01d",
+        "version": "3.7.2"
+      },
+      "nvidia-nvvm": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "bef731c2b2f9188e62e6fcb5acfb19e32a8feed898bbea55cf47dd5c082e5947",
+        "normalized_record_sha256": "96192a3d5692b3f9ed627ae9e33e86726399de17629fd9bf5908775f11ac02e1",
+        "record_sha256": "dd136ceefc2af468b74d9307d67ddff5777f281e9b68981476ba310d4f54a497",
+        "version": "13.4.92"
+      },
+      "opt-einsum": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "9f6791140c5e1be4f1b189365e6312d711a1eaaeb399b5dd6741f7a4bd99d03b",
+        "normalized_record_sha256": "742f5992146e5f0fdbe635f078094aa1ce12ce9bb45eb3cd11e1a31562ec365f",
+        "record_sha256": "2f85a79c2959ad0b4f97951cf5e0ab2c127e1698d5cbaad1cb861876e26df65c",
+        "version": "3.4.0"
+      },
+      "optax": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "bdfc8bcec7a25beccfb0cd446f7a52b0aaa46010d730bc10f61c580581253a1e",
+        "normalized_record_sha256": "901d80f024f64d2deeea8ca6ca6f1db8f81ffaf29188bd264ca3a05135134bd9",
+        "record_sha256": "cf43c2b3e2f4a11bcd4ee3611a42bc79ae0b61ab9a21ed7c53b7b63fdd717e7d",
+        "version": "0.2.8"
+      },
+      "packaging": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "70fdb89fc4d4a9a043bf7372b8972bcc883fddff34ab55e9cf80d73875384763",
+        "normalized_record_sha256": "f71ce153ec6da9d62071ae7e2fe2c0b70fd2ea60af42e818b5be18f151cd90ed",
+        "record_sha256": "194236f63fa503ef6bc832807d7f1a28f6b8c645a208880d557244ef4941adbc",
+        "version": "26.3"
+      },
+      "pillow": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "8fc07146cab33ef7582361dab6eac596d340b03ec648f18217da7894f73838c8",
+        "normalized_record_sha256": "1327e81dfd305d4df846d7219eb693568e40a406275883e60a7fdaa827e2575a",
+        "record_sha256": "d67571156a1abfdcb25fbb895cdd005a3d59c4d1a9c11f253febdd84419d1e93",
+        "version": "12.3.0"
+      },
+      "pip": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "6bd08e61ce6ace494381b1a5aca624ca9317a27e00e880e0a5e51358bafbcf36",
+        "normalized_record_sha256": "5bdef15243847f6c65b2115082f4d50e6ac9b36a52b9f1fd5745c3a4038c9c05",
+        "record_sha256": "2b93446ff6b61de9eef4631bec4bf3c49ccc01fa8de1ff6bbb04efba981b402b",
+        "version": "22.3.1"
+      },
+      "plotly": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "06b5359b97e92b0cf267237e7ec1b51fe531b6744d83810f2fb543e743687e1e",
+        "normalized_record_sha256": "f4c1b3e93ed55254b518593b1891884712b54daa7c7689262be2d5847d83f56d",
+        "record_sha256": "43c243d7d21ff346deb85417c6c7ed970fbeed6cedd71563909fa2c00cd3dcbf",
+        "version": "7.1.0"
+      },
+      "pyparsing": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "3311a8b949d70f71a2b9788a9327f11d9d5a6a8012d6c046ca254ad2de877f45",
+        "normalized_record_sha256": "8d4c1c26d68ccd0406c4810e8cd02a3ed9967f0b383409810ed7e44e4a119456",
+        "record_sha256": "acc03430ada47aca59feb65383f938e3be6cc52097da55d01501fe93cf0300a3",
+        "version": "3.3.2"
+      },
+      "python-dateutil": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "a9d436da322be808332f98d88325998e87cb693a678a9969feb4cfad729a6e93",
+        "normalized_record_sha256": "a6dc80d5ab9eda32cf7916da43f21f9606fca03f814cc70553afcd659c204de3",
+        "record_sha256": "ea009219f435165e7013386035f57b84d75e0676dec16cefcf99db3310324aa2",
+        "version": "2.9.0.post0"
+      },
+      "scipy": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "7cdd5544eb610b86e000b6f0a21e86f84423faf0aacbb99990f3d41f25e1f314",
+        "normalized_record_sha256": "77df3fff933af31c59592283ff0201fdbafd43c1c005a60be623f19e66d519af",
+        "record_sha256": "485fe4ad92e86f03501d939dff29a16350947458d449264d313e506b3a47fde4",
+        "version": "1.17.1"
+      },
+      "setuptools": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "2eecb1ad5c65641da44ae95ff56c9e350e3962c4a8d82ff2308886f439f77830",
+        "normalized_record_sha256": "6a9bc9dda6a1848eb8635036ed1522694d2a2b533ab0d4bc2ee3748bc44df0ea",
+        "record_sha256": "f1c9c8c314f8312f668a92ff76cb6cd57ce8c2ed3cd939892d9c2bc4eb371a1f",
+        "version": "65.5.1"
+      },
+      "six": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "562042078c2752549f6d8a7c86dbc5dd708088a7be6d80672ec7b07100b72468",
+        "normalized_record_sha256": "3154d93f4b71a551396082d08c34f2d4093ab73f8878dccd06e18f0ab03fa152",
+        "record_sha256": "b4da9e24e598662bf65a3e2314bf54cb7d88a8cb29e42b5dfcb50d6bb746b777",
+        "version": "1.17.0"
+      },
+      "tqdm": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "a5da70b966afea3a759716041bad7187f2ece02c22348cf9e7c0a512bbf15f57",
+        "normalized_record_sha256": "5f59d471e5c428d63085fe2e8b0484d0ab145df4096484b4fde98d6ffe00767b",
+        "record_sha256": "121346689b7bffd976bb17a829f3a67bee8157252d178b00ce30351349ad1bb3",
+        "version": "4.70.1"
+      },
+      "wadler-lindig": {
+        "metadata_file": "METADATA",
+        "metadata_sha256": "83659a4fe5e6a3a96abda2af32163a27769bb6e807e8babcd1fe37c54b87fa16",
+        "normalized_record_sha256": "eec5e9388a48c9782ed1f454d93a8418a1640219339adc81c7b44d1b9049593a",
+        "record_sha256": "8c5ffb58da94e6c0223ad3d265e436cc799dbdb78f5d8f22a99d2ce809f3cf4f",
+        "version": "0.1.7"
+      }
+    },
+    "runtime_fingerprint": "bda42bd02e85b01a54dbd8a838d3f1a376324ffd7e51cf1a39dbbac54924ab58",
+    "schema": "learn2design.runtime-provenance.v1"
+  },
+  "scored_seconds": 14401.038961410522,
+  "search_evidence": {
+    "actual_evaluations": 118780,
+    "calls": 17492,
+    "evaluation_shards": [
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "f23c1a1a16372cb25c0fdf4b3a4b65d0e8a20fb486a555216a61b048477a0116",
+            "shape": [
+              2048
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "2b7710a9d93f1bfdb0e19203f2767f5eb33c95726508571053e8a985cf217ae7",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "dcf0c591f11e3b8c0a63e2473d4faaf4a2e27b2842c4dbb9b84eb61c478ae32a",
+            "shape": [
+              2048
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "77afb724462a4bd1ff12a63e225ee4821060308583fd284933f0138271245eea",
+            "shape": [
+              2048
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "f3ae51046161fa0b5ca696c30d750c134d4440d24731f446b9a8ebeaadf7f3a9",
+            "shape": [
+              2048
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "911946d678a10feea69a363ea4637128fa390283a9e40570a2222617d53bf086",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "dd95fc80d73bf655af15fe3732c5b2b53a777ed4ade939f3c4f351127aef3140",
+            "shape": [
+              2048
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "e3d174787958b0d896a5da8cbfa3d22042e31a4c095d3770adf4837b68ea4b91",
+            "shape": [
+              2048
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "dccda1e90fd55c8056d82f66002afc777592da4dfe7b96ff82a0458fdcc1fc89",
+            "shape": [
+              2048
+            ]
+          }
+        },
+        "file": "evaluations-0000.npz",
+        "sha256": "4488d75c591f894a2a441cb59dbbf9e0b36450b850296b45670579d814f18672"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "982d81e6288e9dc0e167c7878f30f66df0a44cdb56db5f0b6776099f7265e456",
+            "shape": [
+              2048
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "af05939994347879eaa4c39985592341fcd503d452f02998b97674a4f9483266",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "c58ff3468712246e29fa2d08191c1e76c0ca9ea36833d8e936586d0fa2c1f084",
+            "shape": [
+              2048
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "c99908505fd0dd0bd94e9fc979dec38fbc436bc9e11180d44a31eaae4449ce84",
+            "shape": [
+              2048
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "9d45ee6f647edded8ba9b76459b939a1ebcaf1e60914628fc037788933b1f5ae",
+            "shape": [
+              2048
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "a4e3f7861f5bfeab415b8dbee23e0da840e7e4f5b9ceec898f6a5b3b14b0e94e",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "bd6a8384658017f7f6823c72db32bdd219b671526c0c4b734dd7ce0614f57281",
+            "shape": [
+              2048
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "490355ca1d847305b8d993c3aeb2295d837cc50f7ebdfc6a225772852126e01f",
+            "shape": [
+              2048
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "aea2bda4084152170e6a77b51e4322d5eb74cf840525915e5397277001cd9e6d",
+            "shape": [
+              2048
+            ]
+          }
+        },
+        "file": "evaluations-0001.npz",
+        "sha256": "1f5d9107121f2daf93f61e4791d8db2e2b73a246ad97c6e7f2326ac88a51802e"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "e75deba2539307e3b0833bedaacec0061429f1030eacbb7c9b90d3707ecf6b97",
+            "shape": [
+              2052
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "59d449cbf12e45e5cf23fd0e6423187dfd2b9c3e06aa4d588a4c681aedcc9f9d",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "88d7b4f52a5f4ed94c75c3d8d1a028f4c22f4f0b972fa04a5e6f5f396749937e",
+            "shape": [
+              2052
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "03488f38b92f819df35981dc8ae0547a2554e2c01f20cf0b99fddd3bb0fedd0b",
+            "shape": [
+              2052
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "39acc37a761eaa0ef2ccdd100701cdab52ffcfeb3bd60e36b890b64a13a50b2a",
+            "shape": [
+              2052
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "13385188db1240d19873fd60e767fe8c8ea421e0754c2c58e80900f1457d930e",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "cc2b18ab93e0d1251c7053259f313dc6dabd255a8284da816043bdb4889213f1",
+            "shape": [
+              2052
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "9310c26d420bda056f93f37389a779bd9b104cea229de7d59569f31884dc5774",
+            "shape": [
+              2052
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "3a2a00cf6b27a5a973c3fb64c41aed995cee0ce9d75d88449bf3fefeddd3eea7",
+            "shape": [
+              2052
+            ]
+          }
+        },
+        "file": "evaluations-0002.npz",
+        "sha256": "958e332b47b5edcc4a84b25374767f34319e5f8f04fc5b114f0a4faa9cc2c7b1"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "39a9e7014c92ed457de75e8a96c6760f2307a7981eb9f8d015275bb0c8db70e6",
+            "shape": [
+              2052
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "fcf5ef8fab853ae177b8cd115ded6f478e22d26c34af4fcfa09db9ef378bf167",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "87b203c9c6fc1733fe01a81d51bb7cbac3c437cef7b5067f930c58f763bdfebd",
+            "shape": [
+              2052
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "b8985ee4d9415dd8842d027dff066acb21bbca3db48d05910fa7b2b21517c9fc",
+            "shape": [
+              2052
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "287a17cae06bdbe05f85e3dde4e8ead6a5eb6f53c66090f288814e884ad350ff",
+            "shape": [
+              2052
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "4c4e4cb84f5e2d5f9dbc230a69eaa2175480c3901381418153e60ea8e157b7a5",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "b30c1d543a1e41eb9ac7b5556351fb1e892be3b14f4c39f725808e09efa37858",
+            "shape": [
+              2052
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "690dfc8129b406763de90f12bbb55f52e978c61d51f0b7968c8882c19b8f2690",
+            "shape": [
+              2052
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "920aafc6c045ab1b133852d802bc334b02e80a64f0e35e0c23af2832c820d0dc",
+            "shape": [
+              2052
+            ]
+          }
+        },
+        "file": "evaluations-0003.npz",
+        "sha256": "862ca9265245db4b35573101ee1c61511feffca038f7e45175e98460785bb3e5"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "d5a7bf7598385dce3b8741790f9ba230bf701cec5f67171cad098eb9bf427b12",
+            "shape": [
+              2048
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "f48de455e5ea67bd2713a6ee7f43ff7e040ba97744b93fdc222340aea037bdaf",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "53c90fb0f621c8c1e9a0cb83af1002c7ce41b06e15f61b8a7c4da37eb1a3a22a",
+            "shape": [
+              2048
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "4d5ca960e0d2de740d7f62ae6f9f72e8ffc68505f1218916d74859496517f48a",
+            "shape": [
+              2048
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "ddbb468614f3f3c35f8011f19ebb72344e50298d7016ca7d38c9a923ab67e213",
+            "shape": [
+              2048
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "48188b47a820b73e70c52ff3d37622f488780e76272f62fd04ecbc0845808dcd",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "18b5d8740117d4b02a29c6853b377105efd0a38ee5b301d53856866452455b5a",
+            "shape": [
+              2048
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "7aee70bdf149141e2e38326572fb7030948d95513e271bef746e3c8b0f41b423",
+            "shape": [
+              2048
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "13fb3c1f041b12349810f5a66b3439207e743ab8b0f456906aab384f9770c4c3",
+            "shape": [
+              2048
+            ]
+          }
+        },
+        "file": "evaluations-0004.npz",
+        "sha256": "2b309fe3f47e0171835346f358ae895bbc193cd5d897c8932e2f13588c0dbc4e"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "ad135d8976eefbe5aef20fe29d480110a99b704cda9c2eb4f6dbf50ae39906ab",
+            "shape": [
+              2052
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "18c9eb8d606b80b922300a4b88bdea41e1fce37fabc4776b762560f5441b14bf",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "fb5691e55450cd6b156cd70fe29e8631eabd7c4993d59c69abb4121b5c6d4015",
+            "shape": [
+              2052
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "08d03ae906126d1741447ff441c5ecdf77a74327c5047e8a64dc511c99944d4f",
+            "shape": [
+              2052
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "8806ca35bd9be1924596e3c736aba2f4dd83df44aac64a38a71a636309fda762",
+            "shape": [
+              2052
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "86714d16b6bd4c6c4a396150d966c72095492866125624cbcb18b2465f0a3b91",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "c83b44e15bddee823105bc77ae8ce78913f3703ff3a6e37644a6f63f677446ad",
+            "shape": [
+              2052
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "86d914a4ed824195597bf5aa08471e1b94e13135cbe4cce1f4f3e2c090505668",
+            "shape": [
+              2052
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "365ee04b43c4f64c6e71c8faeb41c8bf32926b0c6c859f12dea21aed5c7001be",
+            "shape": [
+              2052
+            ]
+          }
+        },
+        "file": "evaluations-0005.npz",
+        "sha256": "ad93fae141abd8604adf851f50ba9fe521b41b6cb3fe630c9f03f28829f3f237"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "3d44fb0a2d7339b4ba872f8e71c61ed45b722ab5aa88487a8ae6964e6205dd82",
+            "shape": [
+              2052
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "c682f21d0e5264eb521f6072b2ffc875e1f6c8d535f4bf23ec68829c8b833878",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "f60cd360f9e07f4b558076e449d0b17581379caf5cccb2e45299df5c116444f6",
+            "shape": [
+              2052
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "b2a6d9e40944c6757a428f072b1aa19c79011d6b28c43ceab97d8d7cead19b2c",
+            "shape": [
+              2052
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "0827026d916efbbd9df5d13de95d6f6b0e511d00e36a58bf2e55210b5c41e12d",
+            "shape": [
+              2052
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "874b289de56871669d41d330358e3972db11213f5837a4de504d5258e3166739",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "0f386d66c26d9dc66f901123e33087b303e1ac3f809511aa92d1e4049d47c61e",
+            "shape": [
+              2052
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "c165bab5d18d9d31766ebbe9956cde63b631d91324da9f19ff344c90f8556422",
+            "shape": [
+              2052
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "8e55e9bf9a63b47fd16769200eba3e1de33fd10d5a7bf431a02eeca037f7f05d",
+            "shape": [
+              2052
+            ]
+          }
+        },
+        "file": "evaluations-0006.npz",
+        "sha256": "6db7eea4078378f190f4ff3dab56c95e53dddbbae7f083d35e8bd3ed22db2049"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "1de4ad12db23229b40e2763d539acf29083f4353058f12b22362a30aa176b537",
+            "shape": [
+              2052
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "4b2561a267a1dc3a8286bedb2d9a0ee71f891646ddc731a6d50e249aadeb9d25",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "9c22535caa4f0bbb6107a49f3c8c6ba9c7b0f74a388176c14330610108e36248",
+            "shape": [
+              2052
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "1d4947591ab66943ebc34c2873684c1c80d341b1379f275e0a978421e26d6d85",
+            "shape": [
+              2052
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "ceb04d06ac495830174d46df4e5e62faeebdac39f36b89c028f549345590fc6a",
+            "shape": [
+              2052
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "9e65db7f2ee7f3c46a0756c980436845feeb89b0fe9a9d9cf970a15cd9ffb45c",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "56f6f1f48bfdddc3c6851b44729ab1ed62d9c5aee4593638413681d0a7d1a474",
+            "shape": [
+              2052
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "131d28e328c41ac776c9a0b5df28e4a3474858b58bbdb36ff54f199a80faa61d",
+            "shape": [
+              2052
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "4f28a914f54c2c454e55f22f7574407f3eac8db10778c2c23b963805bd76170d",
+            "shape": [
+              2052
+            ]
+          }
+        },
+        "file": "evaluations-0007.npz",
+        "sha256": "09c06d39b9989a66e639978b39659fee55261068cd693fe36df25ed68dc5cb60"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "7ec4dae04fb8baa66968d444b912993df073238a33bb3f88d7e4ade9596cbe5d",
+            "shape": [
+              2048
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "733fcd7e36add95d63575fdc1f795f1eb7804d959768b1eaa0cc1bc59e660651",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "23c9390d69c3b7f47f5554663471c03c5ba3857c45a67760384e9247d25c8860",
+            "shape": [
+              2048
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "5d1867fb7d5fdcf0195a2208b3192a3d066d895d0c2a805d081ff25074da3772",
+            "shape": [
+              2048
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "2f16cd3a9c6b1b16ac1123c3a738e65e4c1ed05bbbc46c7f8db4f58f997534ab",
+            "shape": [
+              2048
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "1adc4f6044eef566f897fb9b4c439ac19d46f008ab79de5ebf8680e8a1f66175",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "77cd3ba735ba9eff0a5a412e7b435437136858f1291f1ce6b063f5b96f6b01a8",
+            "shape": [
+              2048
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "bf5f6a6d96179a9f34a90181c8cd314c3a267ceed07ba7d1c40ce80210ad093a",
+            "shape": [
+              2048
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "6607453711889aefee01c174b00c8e02685dfb84a3e13907e64ec8c130939475",
+            "shape": [
+              2048
+            ]
+          }
+        },
+        "file": "evaluations-0008.npz",
+        "sha256": "304209c3b236fbca5c161b172d0d1eca4e6eae05237bd2c4ec62392102f45154"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "b8288ccdd44a09734bc51539cee801109305569d41e547b6fcf966b149ea71df",
+            "shape": [
+              2048
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "a25151d9593a6599945333702aa21d32666ec0e0fcc72c62bf837508781da149",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "825a61194f103e3b4d962eaee297bfa97ad4fd96e2cb40f7a15a59b4c75df0cf",
+            "shape": [
+              2048
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "47e4aaba0b7e0ac9290cba22986dd30397e47d7d1b4e10ebe8e9b22886ac29d3",
+            "shape": [
+              2048
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "ba65cc99c77e37ab0df3605c4dac2229c4583151a916cecd248cc1962ee4b6ad",
+            "shape": [
+              2048
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "cc02d67d4a6eb088ea7f4107743281b2b2bfc1a95be753c8f7739f33ef0513aa",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "037a4a9392454ecdf8663a7550701a16c2931b3afec23dc049da342141652eea",
+            "shape": [
+              2048
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "f9d0ca0b8167318c028966b2236fa2fdf9522f1c1151eab8936e55e3de481366",
+            "shape": [
+              2048
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "16c39f7b98bd5bea7f6f963508fc02e518be39409bb43651fcbb00614e2eb0a2",
+            "shape": [
+              2048
+            ]
+          }
+        },
+        "file": "evaluations-0009.npz",
+        "sha256": "ef582af96e40d2f76597e0ded3669b019f457f0e5ef10a376fba8f8d034c0ca5"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "5cc4c63e61e82be0f36e83f5c313f6f199e8d64feac23d6212fb0eaa91040119",
+            "shape": [
+              2052
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "8178db68ac8d61d6ef24a50791f81064f928a398285a79072c0c04ba30e56ea2",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "9cbaa6d6904bd7c507a064b64a27ebe929c6588a0d5de1a7d289d35f9dd34ac8",
+            "shape": [
+              2052
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "11feb6cdf006b4400f737570e2ee21cce1b77bb4ee64d67aa6848bbc55dc8349",
+            "shape": [
+              2052
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "40b92d929253ad66f514477ec7865383f91829ed72672b83ea00f84ab728b722",
+            "shape": [
+              2052
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "fa6dda617c7e60dd2041303980695f70f75c1cf056bcbbf751beafd0b19234a1",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "a8f4c490a4f4635f83eba2b3f9cf2c7e5160a5a91da095c1ee5a66ff13b3b858",
+            "shape": [
+              2052
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "c86ce3fb965d1aa1fcaaf69fd2ad7678f53eb39aa483d47a03f5aaaa8c24185e",
+            "shape": [
+              2052
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "2dfa5156da7f137f2b493b799fee6731e365cd33e1c1d0b59e97392dc5c9729e",
+            "shape": [
+              2052
+            ]
+          }
+        },
+        "file": "evaluations-0010.npz",
+        "sha256": "43f8f9271a59418d13756ef3cd736a4372fdc6bea987104656ee226dbeb314f4"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "abde255b65e22356efd28b10ecaf4b58476d1b5a55b9a64bd2dd72be8309283d",
+            "shape": [
+              2052
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "4cae63b2b9f33b88335699f9012002fe17cbb505f9ab04f3c322c53d9c2fa993",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "b04067b599a4341e878e1b4f87bbe19c617bdeb7010e2ba53342d6c5ff3693e1",
+            "shape": [
+              2052
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "08923f0a65e85a2ed674bdcdff0e4d647c81a067012a1b857f2a62344294dec5",
+            "shape": [
+              2052
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "9c883a71a3f5566a8231245b31857934878cb92e50aa07a155ae4ddce00c1d77",
+            "shape": [
+              2052
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "9ce40015babed5a21eaa0e422eb2781160aba3b3607d6932952033df91218cbd",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "aac6570d0fabf393b841f5571f5812911a5cab8e52d3a0c084b2a516d30b5493",
+            "shape": [
+              2052
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "76a58a3ac87981d1bb298d3b5096bff4bc8a5a4a08e2a54fa7c4459073486174",
+            "shape": [
+              2052
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "e0063f2795f45adaa65134911a76d9ecc0ab600a600742368f30f9f0a99a2b4c",
+            "shape": [
+              2052
+            ]
+          }
+        },
+        "file": "evaluations-0011.npz",
+        "sha256": "8da91ccfc31023b5aadc4f09941c27f75ce5256420b55a081605297adc969c4d"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "8743296f23cc733beadc14a70c3d9a7aff848cca0b7a9a65af3b1d9cf9c286e9",
+            "shape": [
+              2052
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "b21f455bfc94efcccccf02f2a3ea79a8652bca575776762c1b23811bbcabdfb2",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "29b11e1ec637c1ceb37d409076932fbcac36f2aa76eb840567b8b6473291ab38",
+            "shape": [
+              2052
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "562c7477525103813f4626308675e1888487d86d34a2d11693b643c22a178a73",
+            "shape": [
+              2052
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "2269dab5c06aff893b8650acb9ee1aa59f3cbfa0621858f8b2e578747f0829b3",
+            "shape": [
+              2052
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "265c290af87ccb2ccb9a0529605f2822ba5cf41a03dbdabf86d92054953df558",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "d27d7213413d20350e47b99919fe7d709484e42695000653d266f2fceccceb84",
+            "shape": [
+              2052
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "413110b843ae6e45e7c74698d480161dc123c28cc1fb6b0484dbe6e3577af178",
+            "shape": [
+              2052
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "49b558e74ce032be6a3f76d8b72a90150422cecb9a1906e0f666654f2d0010e9",
+            "shape": [
+              2052
+            ]
+          }
+        },
+        "file": "evaluations-0012.npz",
+        "sha256": "a4042e5dc19177abde6a804b5d2e4397adf4ec6dbb3ae65058c9045b15284f3f"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "42062953d4e967ddd49a9db18e7f11c9ac15d7344259b64f58f8bec1d21937a0",
+            "shape": [
+              2048
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "f1e745122f6b02e6f0f4f2c834425d103af1ecab6ab34e0082312043d576077a",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "b137a9d0565a28decd9614f2e465f8fd99ada304d1ae91fea8f34cc2a0273db0",
+            "shape": [
+              2048
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "bf5f0a153415dc5aeb854257113681a3f0535369958dac0786e711ca94d8d7f7",
+            "shape": [
+              2048
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "ad6d4afdca56fad8b369cea43eda182a9a295b5e097ef269f6c721826d6d1c9a",
+            "shape": [
+              2048
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "5b8afb02700a0cd0cea724fc449d9af681dcf7ba13eff774dcfc2e9543e3b575",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "a1826dcc661589eeb12c1f25e015f07d456f0c1476eaa96ac3f5aa8b98b0694b",
+            "shape": [
+              2048
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "a77e07c6d17392a4daae89fa83e5ae39e03e4a564420349c601168ee23479b98",
+            "shape": [
+              2048
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "12f98e2fe80d843eceee58938299e75981e2491d5bd0541f7af57e8696870baf",
+            "shape": [
+              2048
+            ]
+          }
+        },
+        "file": "evaluations-0013.npz",
+        "sha256": "40eaee9f8e51270e1530c16d18c37a7253847555345b5efa5ac904f8b5f95e13"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "4516ae87d0d0f31cfa74d8fbdaacc5a6fe7c0bddfd17c6fa402b9d62371c5420",
+            "shape": [
+              2048
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "3ab7832018a9c99d580ae3533e75817671cd6ec38ef891b4cd49b53673e34d6b",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "f3c5edbac0c3b8b2cd0477d4ea195a8bc2176fccf73c75e5d4e7712e035eb825",
+            "shape": [
+              2048
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "8fcb9ea1eb0a56d70999c1bac675f0897cefcc8e80a578b9997eea4cc1fe1635",
+            "shape": [
+              2048
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "30025b76be0907418341673f5b8972f1e00d06e0bbda8a6036f327349e10cb29",
+            "shape": [
+              2048
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "fa90e5edf3c25b763a65b460e51f827209d24022b297671a4c8defd1ff89b1ee",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "946d5058ca18866266105868e0757923a5bc0cd165ccc4ffe516885c1e1da2de",
+            "shape": [
+              2048
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "8f7e0b8ce80986b255563180a65418d638868ef19eb8215bd11c260012545473",
+            "shape": [
+              2048
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "ef7faffe5f7e733f274a6ca56a8f649e627c24199205457dbca2b7f995923681",
+            "shape": [
+              2048
+            ]
+          }
+        },
+        "file": "evaluations-0014.npz",
+        "sha256": "70532f362669a5f313d96475c737bd39a29a185d587426bbabaebb32fbe5d124"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "83c49110332e08ed43752dcaea1b52e946b0b122a1812a95d1ec50548c25513f",
+            "shape": [
+              2052
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "bdbc6ee15c6fadc0e10c4eddd8af3c1fe5186f838024a1622e4a66124716c0eb",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "4d7bf9e8cac2a41b2cfa6a918bec2aefdb737304a1ae4e76767a83e53aad4f4e",
+            "shape": [
+              2052
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "4c0cd813f5c8a53f878edeb2607238ac7947eb3ef6268bf74f73d5807cd99cea",
+            "shape": [
+              2052
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "4322e9b3417260040742ba7f42375fbab0e7046690476abd04f4a015383e088e",
+            "shape": [
+              2052
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "3d76bc75e8362a782d69f81e9da43f40c5f8564de644e710aeac68288ca15ffd",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "b7e30ce468fc450b008c01f36adfaf458973c76812bc30e6aa69d6d32fda6ce7",
+            "shape": [
+              2052
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "6330b7c785818ee0240d86c395119c6f077dd1732c4e0bea2b070c545e3df8f6",
+            "shape": [
+              2052
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "00bc6ada3cdd36d93c0b4e5457219ccd4b51ab8b4de4c3aa44a720fe96f5ee21",
+            "shape": [
+              2052
+            ]
+          }
+        },
+        "file": "evaluations-0015.npz",
+        "sha256": "c5a623bdeff2cc0f403f95a8d065dad11704400a77bf573f88aecba8adb7b273"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "07fb2b415683bee6545775aece6cef55b216a093a37718cd448d5af9cacd38c1",
+            "shape": [
+              2052
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "673a703b3105ef32a97f902057909bf39fae2dd16ed81e56691ce5106e30b1ac",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "82c3855d46a3f722168b980a495f0086e484853eca8de895a30442f8c973a571",
+            "shape": [
+              2052
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "4cbf79302a0dfeffa550c6ea41b2b8a5010f1e0602f9ff497ef15576ad7410d8",
+            "shape": [
+              2052
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "3b5ec7456dfe7c732596ad3d2c6363161b04ad383710b847317f3836e1de0d0d",
+            "shape": [
+              2052
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "1ba03d9356b485a2f7e8a5a4b937835eaa80dca83b1f2afe5e8f61db99968645",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "2992a09a73aafcae272ec069691091f3637b5b16fd2f00f44d790737a4959bd7",
+            "shape": [
+              2052
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "638be27cf1e815268334af0ba5c2abad19d253b09a053d71f69900f06de8ccee",
+            "shape": [
+              2052
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "ea730a5f8165fe69ebb82e58556022ab15a3caf2da3e637bcf48e16885292a28",
+            "shape": [
+              2052
+            ]
+          }
+        },
+        "file": "evaluations-0016.npz",
+        "sha256": "fca12c066ea7d812dceff6957fc5bfb8e81ab8d242813151de4e126045ecb3e0"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "03e42f5f5a62bdc2765a18faa0245f35a4b19f1f79f0c1b07ad29d8a6bb3d60c",
+            "shape": [
+              2048
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "5b72cee2d52c977912a9b9452b8c37cbee52344477fc5c143f36cb4b323c089a",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "8d5980229660cab6dcd2991b43ded43e6e13f25b76035fa4386c71d3d0d3ab82",
+            "shape": [
+              2048
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "41c652c933178c387a666b3da7e8852423c8da9a3bd21a1f0c8c29b9ca4ffcf0",
+            "shape": [
+              2048
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "9bb48e374cf843412f04c64f9efcfd7eb162c2f0bb3f4a74ff02dc3f52547b4c",
+            "shape": [
+              2048
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "576402bbe333f74c81fd1dfea35dc165ed3cdd5c53126955223364d0beda00ea",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "1b77a858bb776c8a4865f1f0109fbf4ae2b20fa23e661835bbf6c97e700e8e28",
+            "shape": [
+              2048
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "2acdc34b18a3b374e1b5d7e9dc8a1ee2d06cb05fc3b7127c1765ace14d0fac22",
+            "shape": [
+              2048
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "87d31279f0e277df23df0867496684b5adc40129d8b7580b8739fa55be867869",
+            "shape": [
+              2048
+            ]
+          }
+        },
+        "file": "evaluations-0017.npz",
+        "sha256": "60d7ce6405272e2d7f4d65425c0926cc14db27c17eec365f30808f29d784c30f"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "3ef0dfc3db75c4fd251655c9734773d5f815107ee931eda07368822948de2676",
+            "shape": [
+              2052
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "3fe285d316fb6a7bb0e734816481bfa7ce9ee05a789388e99f518beeede52da8",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "d70ac653f623f9bcd1c3adae409fe5e79373335089f19094cdc7d5e8f5e77ae5",
+            "shape": [
+              2052
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "9fc2734b2eedd717b5ddbb40aabd8c3cef8fe2f46bb2da0cbbfe94597ed8a8c8",
+            "shape": [
+              2052
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "b951502f4d0e68c7fc8b98a273c09ed363195492edbb122e277ce3a4b18dacb0",
+            "shape": [
+              2052
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "4482952ba03968073994ad643c73bbbc053c1157bb89291796a29b3fd7bb25d1",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "b2a0507cdcc53225db61050448b1915eb322baefa3bd6c19339367f351793f9a",
+            "shape": [
+              2052
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "6aaf05dc886756b01b1cf10b4364799df919ca3f60126fd559c57d248bbdb343",
+            "shape": [
+              2052
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "c331d4f5552c9f521504017771c7a3fc84bbd1f8c673d247ceef692a636d9bad",
+            "shape": [
+              2052
+            ]
+          }
+        },
+        "file": "evaluations-0018.npz",
+        "sha256": "ad0bf5825762e9e4f1dc72cf8b208c05107589686a289bdbba0f691f817476e2"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "a4af096b04ae2aca79a32fbee9dd41b47936b034f218c8f9ed5909de875da00e",
+            "shape": [
+              2052
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "badf98bbb6236567eb5e7da805dcc1517a004cb0835a47c12e1b100d5d3e7750",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "2b82460cfa4ff31db815f2cde772b34d272626a98df7cd65d1d3945b43744324",
+            "shape": [
+              2052
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "747e9bdc1de0b24e006cf4d0751626df716f73705b505c6af44239bcaafb3e81",
+            "shape": [
+              2052
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "bc08cf690de2ba699d51dcad054a04a0d8daa03fb93bf3091bdf0f6185efcddf",
+            "shape": [
+              2052
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "5a5daa8c139a74152d3cafca6d70d55b89a1b452b2d0d9007a50b78373cfc6be",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "aaf59ddd78e46f3bb7df3732b0a19dd6af47bb99dbee33dff474721874dfb769",
+            "shape": [
+              2052
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "cff2461e2e98de4dbf020b42639254cb03bfc982139c337ecbf2b65b4189d407",
+            "shape": [
+              2052
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "d8dba854f1577dd5634e9e596e1c67299714ab07e53d49e6b923efade280d458",
+            "shape": [
+              2052
+            ]
+          }
+        },
+        "file": "evaluations-0019.npz",
+        "sha256": "1ea9be6b07b1671f772d369c69dfa2979da85359d890387929a28f3a72a31f17"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "5bc83aa7482e9efb3cd0c55e6b665716cd03e32e73ac69e8845e30bb7c27a660",
+            "shape": [
+              2052
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "c04ea3d6469afb2a8fb3c0759a424550e4f53f21cd8a895cdbd1890b77fe6e5c",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "c1c6a97df2974b3d6112577dc0bed3aaeb207f260baae537e269814591b22cec",
+            "shape": [
+              2052
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "6a9d11e745a4d7f87bc2a1c3261c4363f616f50f6619f19f21ea25e789aa4831",
+            "shape": [
+              2052
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "7799b69925775408980a300ecea1818661640ac9495676b817a45baa6e69de0d",
+            "shape": [
+              2052
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "b4994fb96c94c90f7355e6230b158c5ebd97acbde8458bb79f67a41b968017bf",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "1d300b32b4538914326e56ed9542de90f4ac4e99505a28ccfb34ce7d05658c9b",
+            "shape": [
+              2052
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "6cc37ee614d9a1fde490ad2d3dc2346a32a5f1d7642e112b63b2dc691797ad49",
+            "shape": [
+              2052
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "7bba2607a73f3b77894252b111b2fc89cb0a9106d52701a7f8c54dde5155c095",
+            "shape": [
+              2052
+            ]
+          }
+        },
+        "file": "evaluations-0020.npz",
+        "sha256": "4d7686f21777131bfd6f1c0b504c356c459e4170311e7735ba9037e6addd631b"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "1f9472983de1ca503ad695fb0d60e785a6be11c4c8e1e0a256cceee9813b559c",
+            "shape": [
+              2048
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "aa2fb16d0b10bda80f23d2b16b238e6aff7f695ead5a66dc873c04fdbcf10dcc",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "cbee6e64851cc380c985d21f81973ff7ccb164b923bd53b22ed13930c0bb3658",
+            "shape": [
+              2048
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "3bcd6e65778e80b4234aece733d3677a98e3895422db778963d9afe8095439d3",
+            "shape": [
+              2048
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "1a7fb162b2a6049937b9728feb6c690e78214cdf6f9cb187d486f71c4690e75a",
+            "shape": [
+              2048
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "c2888d7612ba340656e3e82a0e579289fdcd1136205a01df45b8372406f287d9",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "405c4c86e1e9e1769d766bab438daf998fac50eaf5bf88b3ad357c9ad9876b50",
+            "shape": [
+              2048
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "2ac297f22499197fbef60efc8c3dc30dc20d5c965302736ab0fafba594bc3d71",
+            "shape": [
+              2048
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "18eff09f422e476b00ef6ab29858611869526790e891e41abd1ec7b8dd0a8b64",
+            "shape": [
+              2048
+            ]
+          }
+        },
+        "file": "evaluations-0021.npz",
+        "sha256": "2af08fbb8a26f64d4a7dc29879e09a755c11b3d267f1d146d65d0c516dec7475"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "bb2cc0c1b9feb2bed6c04cd273534d5c39015ce3b6070cbbbe33fe88094f3792",
+            "shape": [
+              2048
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "f221ad387dcdcc4ae15ac6f4bd875a237a8d686c4a9ed26d4faf6f4ef23d259b",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "ec4fd3ee3f2167580b5e4ed5c00c9b84d9c3f47083ed8c3aa3efc78a64375980",
+            "shape": [
+              2048
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "ef60ac365e4ee6b798be34b760a775f8de8766a477000585114db11c5ffd01be",
+            "shape": [
+              2048
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "f049599a641361d60b997c3edd2c6b124005b52f66ac46be18dde2a17a88237c",
+            "shape": [
+              2048
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "c6fab72682fb82e64da58e3a297ae526fd69ce80c1ce2ab6f0c1ed7bb013ead7",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "6a73f3378818df11a3f0c4141f9d4a5319ec00a1fa64468213c08cd12ec840d2",
+            "shape": [
+              2048
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "c39e22b4fa93342391091fb8fcc2cf856326cdd216575ab56c7281edbed53520",
+            "shape": [
+              2048
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "09a55b0e35069c833724ea2547634de71705fdfba5622348db988b570b04fecd",
+            "shape": [
+              2048
+            ]
+          }
+        },
+        "file": "evaluations-0022.npz",
+        "sha256": "be351fbb56c575feb79a9cc60dd85e5eca3a014a99add769a6ce4484bfa9da5c"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "d008479f4d2f6e2596797d9de336a4b6db2d866442f37071ed95e5ed6e81b96f",
+            "shape": [
+              2048
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "a71a5b837b9572bed18619af7cae29b2c880f452ac9d4d0e87062b8bb8fdae65",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "0c043aeadd365475689b6b85e1d6147f5bfe18a756100f32b78a6f3f259ab4d9",
+            "shape": [
+              2048
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "422ebbc4dd4124e9667068cad739c19162ac6850a5a6625b82ed39d893d9b279",
+            "shape": [
+              2048
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "aa186dd63e6b6dca33bb78478c0f6cf47a09083745d6a3e98b4764e8fe5c9144",
+            "shape": [
+              2048
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "f35c03e7ae20eda8ab7778d1c9c8c751c6d100076ebe3172cc68cf5f99fa4c57",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "942b8569cc56d994bde634846905f683e2f7ccc8d7b0bbba58d3b9a52d09d3b2",
+            "shape": [
+              2048
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "253d7b5f6a9d65dcd9c02c65f4a5775ee48cc8a9c0a18846ed6f27eebdbbb6c6",
+            "shape": [
+              2048
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "d26c80fe5e075622d07c08e3d5d22722d0bd6f965ff58606f5c8155a2a28cf0a",
+            "shape": [
+              2048
+            ]
+          }
+        },
+        "file": "evaluations-0023.npz",
+        "sha256": "40d6d9a5c97edcf8a96468ee590c89e8856c0cfee9b33c7310e24ee3ddcdcc6c"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "6e2a1231da3d0ae021b7c1691a67cc593025e49b9962d25ce1522c6f60d01c3e",
+            "shape": [
+              2052
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "7664494088ae7f9684cbbca46e7315691f5a40f072883641e717e37854449623",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "9c67d2a8455ed56495cea36c5ca10751cd66948925abfd2012d5042cbc9ada42",
+            "shape": [
+              2052
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "a2513fa5f1ff223c53842d9ec284af6d8f69a3c755a4b437b7973fbf386adf7a",
+            "shape": [
+              2052
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "2f9656c28abc9eeffeffa1023434f521a39e4891213798b73829bfdc203a20ca",
+            "shape": [
+              2052
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "c56365e98a02190e316f933c48b00a09378f4b46b52de218862918146b793e33",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "c2089d3ae0c2b33c4297c3cdc893693f19bd2218ddabead9da25f7bd7ef62556",
+            "shape": [
+              2052
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "f7b22106561fb327959860e53782136ecfabb32adc6a8231481f42656ee75b5e",
+            "shape": [
+              2052
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "57f578de95066022659e0ee92a000105ebfc78b9ffa2899eff504bc50c75130e",
+            "shape": [
+              2052
+            ]
+          }
+        },
+        "file": "evaluations-0024.npz",
+        "sha256": "bc1fd51f98fdba118ef7b77fc003d8bfaa784cbaac097bda6008f7fa4731c7e4"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "daebf74f987f52a2f90052d35492a635b4ce9a23ec2004371639b48256ae66d3",
+            "shape": [
+              2048
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "775dfeed1df8bfa4b3b0c5edbbdaeaa33c4d80b810d01a73ac13b516ed58a426",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "a0d17c9c899bb9aa03ff5112a94c042d0bfbcbb6e7320d75b594fe72274c481d",
+            "shape": [
+              2048
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "7f15ec7ecafa7592e6cce217cd67767a8f52575204a782b61c1e62fca1c61457",
+            "shape": [
+              2048
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "5a6ee98aee54949c06c37ee9827dbe0a854ed5446556aacaa2f02b7b730058d2",
+            "shape": [
+              2048
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "b4e6fa94a99bf4d86ff4b6deb74b7f86699b74871c79516d9e951e731060e9a0",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "25329828224c485ea93746f22a0099a030dde02bd4efb9938ccfe5fed45949b0",
+            "shape": [
+              2048
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "1ed504ae2d962beed1c9cff98c03bbc6ebf01fbaf65a0a894dc7c8576a526017",
+            "shape": [
+              2048
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "06c1976a39d50e5091b0969b22b79a00e78e597dfcee33a654e6f34b569f2430",
+            "shape": [
+              2048
+            ]
+          }
+        },
+        "file": "evaluations-0025.npz",
+        "sha256": "f26025efb9a14b9b92e238e74641796cd77f39a028cfed87d4997f5633c56aaa"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "5ca5614d4955e73eb82c7002845bd18aa50a6aa3616e98b8ac82fafb99adc47d",
+            "shape": [
+              2048
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "f7bfaeac880fbd9ea36dc332f44aadb6453fefd07b80689e4108dc1a242bb0ae",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "9a728b2c889ac70c5b71f23747821d2f9bea1e1176e9b9d499bcd1db0d0984cc",
+            "shape": [
+              2048
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "5e90b16475e6e8c0d2f1dc3d94152ecd65e8d0bf443211400648e6d92ef1e0a6",
+            "shape": [
+              2048
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "c1db83d2e7d32295ab181b7c17af70953f322d103f642940efbb447a93bd449e",
+            "shape": [
+              2048
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "902cc2c23f3e88729474beff8f98d176357f3f341039cc6bc0501b18f5b7d098",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "1d4b0977d725363585a266c5eee8848dd4bda0aff6e84de49cfbf3d9a0517c8f",
+            "shape": [
+              2048
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "c3aeb8d6477ce38c907ab6722a76e3bb8d1f3b8599b8bc2268e6136ab80e6060",
+            "shape": [
+              2048
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "a4730123f8f421dbced37b428530ccc332f9e25b1bc3cde72eb4ec8a809a8404",
+            "shape": [
+              2048
+            ]
+          }
+        },
+        "file": "evaluations-0026.npz",
+        "sha256": "1f80755353dd435de5ce8881d81cf60d81cec4e6a9fea3d1f300b3b13beed382"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "74a7199fafe269bea13509f741d17b916e97571ff6eec41426f06986437266ba",
+            "shape": [
+              2052
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "9cef4b6aad0ddfe85064c6f195372f64bdfa910ad057dcd923345a035630bfb6",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "89fe2ddc530d920a18a80ad7d1a564a48a45ce89cc0211c329778c6e841539eb",
+            "shape": [
+              2052
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "290f57cbff1d044d4d0b2d957f65739d6389f124f38e87b1d4235d32119ef802",
+            "shape": [
+              2052
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "e5c330b80714a5da6a37c6829717714a3c933634504ac5723c5150f1b8415506",
+            "shape": [
+              2052
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "8473895f745e2e07654b48754848723902dae5cb0e2de9b8ccdd3e401f4d4afc",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "259d852bbb5c62cbc292c9fdc7b4c38ca06a5cc42b4700d382b0adf5b9ce2330",
+            "shape": [
+              2052
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "560a8c9cbde6e34c3d3a18862d9929f99ad7ba047c8d93fa9b24b9420a9cf056",
+            "shape": [
+              2052
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "795984c60e0c90516f265186457f512984cc5d826e4045ac4da3da9b21bee9ec",
+            "shape": [
+              2052
+            ]
+          }
+        },
+        "file": "evaluations-0027.npz",
+        "sha256": "a1dd9ec4db96371f6a85538d6bdeeebcbaa7d87310f7e8c67d305492bfb486d9"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "bc723817034d6d371a5baecbf532ae1a44853454e36a4a3ae5507d3bf7adc6ab",
+            "shape": [
+              2048
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "bfb491cf35173ede63d6f896988e14fad409f84eab4f4aab320f420ec78b6a27",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "0256c567ed1051cb7874e09dc3d9c852c9524df29d0eb2c425d33f2ce35fea8d",
+            "shape": [
+              2048
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "1c4a73bdf42ba74e03238a1e65a64c6f2dfa077b6d8ab67a3bdd80d8f3db6025",
+            "shape": [
+              2048
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "fab8ae3d3e8508d7376ddba0c23cbf4cc253e4ed2e44444666b36cc18ea2cbc0",
+            "shape": [
+              2048
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "cec8518e07973e107c617c609abd8219a8b60eccf721b8bb583b4eb737802bea",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "5613b8846d3ac3f07c8189d36ab1af21cbb887ec15a53834c0bb57eaaaf7f8c5",
+            "shape": [
+              2048
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "5b0f956157a1eb29c7c251fbb276628f37536accaa4a840d96c6796294fe891d",
+            "shape": [
+              2048
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "d11879ad82c21372ce3e936a6c60eaa6b492c23ea2265a7b68a07be12980ab8b",
+            "shape": [
+              2048
+            ]
+          }
+        },
+        "file": "evaluations-0028.npz",
+        "sha256": "afee66bebf8462648edec3820a79734e9a4590fe357bb76d784d66e4ffc97597"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "1ac99e68cd172ce08a4d44ea9ef7743e537bf8bbfecdd094646caf817a7d4d43",
+            "shape": [
+              2052
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "9d78f64c981ee2e064eb1c26f715833cc9144046170e446c470c3cf98fc163b5",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "638427a987e42d2b5606553572bb101de3f0fda53b6654fca4cd033822040fbd",
+            "shape": [
+              2052
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "879a5b5f80eeca969319a9541d344c4e382d32f4b6240f480b755d3514196e4f",
+            "shape": [
+              2052
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "dd469cb8f6710d66dd6e1abc59e662645d3b966f78e66696f6fa381ac84dc4ff",
+            "shape": [
+              2052
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "82b6f63cd45b4e99b7e6dca41f25ffc4a1646be0dfdc1f269aee8590daa88e16",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "64625799e844f650863d886a7d9a32d297aaf00e8557ebb31ada0863ca88f311",
+            "shape": [
+              2052
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "e1d52c3cba652c7ff0dea513a84e8e5b4db3776699a4f588d50a94ab57733395",
+            "shape": [
+              2052
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "ed73d195cd9268569e0df924e1fb60338b2fd4482b7c2390b1aae5dddcc3470a",
+            "shape": [
+              2052
+            ]
+          }
+        },
+        "file": "evaluations-0029.npz",
+        "sha256": "ccf81056010c7fd595df2ed077e523c3356fa64f41c5615466df380b9fa173d4"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "510e46926c9a2cfebc4e30f2f77f84f6742f557ee91e61378c78ac8e44b127da",
+            "shape": [
+              2048
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "5695e062f1310ddd9f8d5767a48e488ac260501a003dbe10cf72efffb00cfa93",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "30d182cd089f5e4302aa3456f53e7adbb32e334935f06839edcae426478a2f30",
+            "shape": [
+              2048
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "24c147e81c46690a24ad03b6fee88cebac95a0da64433ae5eacdb5afb64693e1",
+            "shape": [
+              2048
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "daa094d1f9bbe307b8e3e9daa5346fe3a9fae730e0becca687d6cdba9ff04156",
+            "shape": [
+              2048
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "5595d075e075f4e7f1a5edf8f41f8d06ada77aa2c8a4f9a6b0f93b206da72441",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "d4f0789fe7010782638f5ab344c8d4f71ebc5bbc50404f3243ff4aa80de0e282",
+            "shape": [
+              2048
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "7357ada47d5f0616fa40988103aa43bcdf559493e97c0f4aeda15fd4b6107916",
+            "shape": [
+              2048
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "fcefb3e8ba0d9971fe500b24e5433daed4214fa8fb461f5d89200d2e8c68214f",
+            "shape": [
+              2048
+            ]
+          }
+        },
+        "file": "evaluations-0030.npz",
+        "sha256": "a6bafa6f5edc89f205d3c76e0a3df3589d223db2c7656d498b2f1d9cae80e2c5"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "ac64ac5b3b3d4f106dd85248f471bef10721599a1a1e01676afab9cbd418b0d5",
+            "shape": [
+              2048
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "71cc1cbb4371eb6953e112432c2c8c3e3baae5aba811b54949eb4de8ef1bc9b9",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "f4f1a15038fe98bdff840650549ba33a652764e4543ea1068569684c5c9bc875",
+            "shape": [
+              2048
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "17b226e0038fe472a1b6f50b1738859db79803a3c0650b781b35709c29fc16e6",
+            "shape": [
+              2048
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "2c5729c87245ec09c76af83284999b3465ff58701c61b1161c9541ba40c55231",
+            "shape": [
+              2048
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "fdf2ed562e92cba5079c40cf2717e208775a1e2b531c485bbb070d20bfcff55d",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "05dcf834edf1d227245098e2a17471ec97c0ce5773d7b61cfed845b7ba64ee25",
+            "shape": [
+              2048
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "c310ab264aeb4c6b90c53a28e728f54a721b7fd7163d54e0a1e1db03c8bb9ea6",
+            "shape": [
+              2048
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "46e6e07fa3b478913dbc60e03524911141dd48040d47951fac5c601e392e2f0b",
+            "shape": [
+              2048
+            ]
+          }
+        },
+        "file": "evaluations-0031.npz",
+        "sha256": "278bac69667d420ff1a1f17df0c138e6ee0b3f6ddd8ff40ec79161fb399d26eb"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "76a973bdeb9a8d55bb00d48521d884f1695888a302fa855e1dd75b29cc1fe882",
+            "shape": [
+              2048
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "06d6cdf4a6799141e91f4cb6abe5b2e2ed9005659fa954fcbdf6c2cfd39d6b32",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "dc4a34a32b1672b9fc657a3d06b8d8f6ed063124e74c0a150a97fabe40aff9ac",
+            "shape": [
+              2048
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "4968b3023a8b262524b7804dce3e6ed3cb7fb8e2761031b239bc06f3dd4b6582",
+            "shape": [
+              2048
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "a3398f3108d1fbda5b1504f1480ae88e9f2ae5b1ab328f7044518dc1a944f181",
+            "shape": [
+              2048
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "529568beff965d097ddbd547c073751f21c2132ec378664caec7f0a52ed3b4e9",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "781a0d179e5ab54ca121c4b20aadbaabd4e36084a75b4f165aaa23c028088310",
+            "shape": [
+              2048
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "a366db54b57523b3b02e5001740136e20b5cbd426bcb3f51e21eafc88cfe7cab",
+            "shape": [
+              2048
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "04624dbd3bc22c4be6479e022e7040133f1e849b902849970514e71a4c9d9fb2",
+            "shape": [
+              2048
+            ]
+          }
+        },
+        "file": "evaluations-0032.npz",
+        "sha256": "ebf60ca4583989d0024666428715d5970912e90009362c70e1baf301b9e89219"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "085b9d5f428f5b1e8b0b2c0a9af4c6f9c3ee842f7715934d5174e8740918e64e",
+            "shape": [
+              2048
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "fd1866033ac79b1f583b90f0055e9bd0cee083fb80a013860443904bc2c8af56",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "7fd6500576e9f6c3efe407d28b1580ee2b730e22d9005298a1d89c302e35d635",
+            "shape": [
+              2048
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "bf6908283da22fd811e4c875128407837f1b61a247c7ac3349fc423eca96f087",
+            "shape": [
+              2048
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "d9fef9c090eb5421b563ec0c02e83efb3dee8bffa051419a2d4c61d68b2b0e2d",
+            "shape": [
+              2048
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "6790a3bf22e2654e6194711f0771ee83ddbbc1e30b3b36b1df650281a5bdfc90",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "e1ecc915be6a9f3b0ab9e020aaa788299d30dd93a2a2bdeff0af0ffcfbd00a52",
+            "shape": [
+              2048
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "ba15b9b602da011fb56de9d88655b839a3f5457e49bd7e690840a70a8ce4f036",
+            "shape": [
+              2048
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "b1c9f9c68489617b498616bcae334fe28cb4927e474e5e4a5f48749351f4cc5f",
+            "shape": [
+              2048
+            ]
+          }
+        },
+        "file": "evaluations-0033.npz",
+        "sha256": "d1feed792b4108c26c40b95bc6ab7194d8705988dff2dbf515bf66e1682d76a4"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "6c9ffa64809d044cd2d9d940df33f0e9b19767fd7f702048483021d252aa5afc",
+            "shape": [
+              2048
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "85096cde3a6b266f3353b38510adfc492bdb17ddd578aec1cdc02b6fedc87fe4",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "4d608147f6d094022f0668d927d1481a13fa1e34794efd95ee3eeb6a56d05f7f",
+            "shape": [
+              2048
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "a2e06320e15e1bfeb6ab327b158318cbbeacf7dce075368c07f6f10f51e2f1a1",
+            "shape": [
+              2048
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "847e9c234a00ef55e6da3538bb9fce640693a4b5d4cac70d95a8939536a60791",
+            "shape": [
+              2048
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "66dd1921a2bfee0da3b73bbb74d703f4bef259e5e29caf87462e11ee31b26663",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "2cdd6eabbefe9fba8362893807a1a1dddca4313a7712b085242b2c4f3de88cf5",
+            "shape": [
+              2048
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "6116ffedba052997dfba5c209b6cdedc47dd2fb790728e700c9230044e08d709",
+            "shape": [
+              2048
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "bd08cc91bc40dbea6e5ef8bbe7237ce2162b9568b2f2863fa20308a1a1d93443",
+            "shape": [
+              2048
+            ]
+          }
+        },
+        "file": "evaluations-0034.npz",
+        "sha256": "0d8e4ed87b572b0f3e58d517b4fc4e19eb1b27adbb29d3991316f7c9e94e452e"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "615a079967ecd4d23b65e3a519d55658461b094ea4eb1e317c8f821776c5b117",
+            "shape": [
+              2052
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "a393938aea1b515ade732f1d15da37251dbd80a89e97a9e62eab43339eb7acd7",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "38fbea002dff92d5e52cc10f8a7fe5c4a334ceb86e1ddd7b2cb1af8ad4c71c23",
+            "shape": [
+              2052
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "c49a3e80ae31e045eb87555ed0cdd7867f782bd1334bd841c373a00d7d88fd5a",
+            "shape": [
+              2052
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "3e6450facaa0e3083594cb38b7505f8fcbe08b1d8650974c6617fe6012e3e891",
+            "shape": [
+              2052
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "bf9a24f2cd055f119f67c0297a9a3751da1cb75993095f721f110d39cc228ffc",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "6357bd9197ba75bff97c2626e8a2228bc7ffe6206fa88dcacd411a99436b57ef",
+            "shape": [
+              2052
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "e63bdecb8f3f501fdf951753170b647b5d42d44c086a77901c9d162002b933cc",
+            "shape": [
+              2052
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "0dab7e9ee44073059fdb0c5fad412d1318621330b7cb2cd8758442a15df1db48",
+            "shape": [
+              2052
+            ]
+          }
+        },
+        "file": "evaluations-0035.npz",
+        "sha256": "438caca520ec2f7db8fe203c1c3d212fb0186308b0f0300036a830f1a90ad27a"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "b34bcde7a57c7069cecca6f84a4dc38e51cb1d0fb54cf98b5acf3750066621e1",
+            "shape": [
+              2048
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "da68ffade40ec183bf076de524f1bef8688df339e459079866c26b103ccffbd8",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "52e00b6166e3b7a6bc7fbbe235aa55c0b777e79eacc9c2a385a313a2a1c98f11",
+            "shape": [
+              2048
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "f0367e4124d8941c192b33cc25ba1da4ac8c83971d7d3dc11b68a50138e8f501",
+            "shape": [
+              2048
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "17a349e8a08dc5be89d60473b0d40857ba797e2bcee4e8decf2b36000a52a828",
+            "shape": [
+              2048
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "6c473fd255167dfb4270e3c43d998d158ded5132c721053ff1a83831e24e00b7",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "76f69e51b1a2001ba24d7f93fb1facd0e321af1141c3fdd94d3dc67d08c839cf",
+            "shape": [
+              2048
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "8a1d83f8af411903011741d53960bfc11ea7e487bc661c458f1028c447a5af1a",
+            "shape": [
+              2048
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "1871a8cd0d2bb1ee55cb50136c6f535505f5866cc485fba201fd85394a9944dd",
+            "shape": [
+              2048
+            ]
+          }
+        },
+        "file": "evaluations-0036.npz",
+        "sha256": "7d229150fadd6ee81c3eaf40e5b65dbaf15991cb65e80ecc3107f476d7e14713"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "2d819b944579659ec69e0fcac0b08926b5c4c8e78e34bca62dbdac434f2bcf1d",
+            "shape": [
+              2052
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "ed37b45df30a0d4a57b54dabf3cfe5dad3916bd47b4a02d309358f1444ae3e2a",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "7595e02225baae27345c169e4c97f563e0f925e9d0479f445e6c60b8483e4abb",
+            "shape": [
+              2052
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "d0af9ff12aacacbf6044e13e11292c738d141e702efd43309eb8dfb21a2f5e0b",
+            "shape": [
+              2052
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "a9450599f745915682afa3cb665f9dd07dcbd02a19bdd919f41cc065b4b94241",
+            "shape": [
+              2052
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "942a405be820637be48b84f04d31ef797ab35ecc14c588caabff0e5a8fa32165",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "bf217c60eca763a7fb3dd98d793e95834f878c717038eaa193c57c609b88af5a",
+            "shape": [
+              2052
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "317bede664cc6709f0b12b4019ac81594ca3798bc3c74fe14348911a217454c7",
+            "shape": [
+              2052
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "4796f0a2f0228a4a35f43722f8f57fd3abd07cd4af367207a86c85937ccc041a",
+            "shape": [
+              2052
+            ]
+          }
+        },
+        "file": "evaluations-0037.npz",
+        "sha256": "857b12f0ed542e7b83c33d6bf0c5ad59430a7d1775e4b6a69825f0e5737d43df"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "2e7de25b0e3ba4e104c313ff939d59252e6a31385c9e8fdb6e7be028a4ca34a2",
+            "shape": [
+              2052
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "9feb9c60d55728d2562307436612279e26c483fe2ce85a449b0f44ea7441044a",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "be70a3ba280c77341d4e3793b564b29f9f5a92cae087dcd6b869c637d455c252",
+            "shape": [
+              2052
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "41bba9b88b5b3ddfa7fb4ed9b2a42cc554827ab94531bca2ae4749fa123adfc5",
+            "shape": [
+              2052
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "c3e088ae3757a7083dec1b1b105adf30d706c68b1d1a33d64be0fa94f41c57bf",
+            "shape": [
+              2052
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "668c93849c3412711f22b4d9b8b7246fa55799e333009db28128a516cea1fbcf",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "70df59056ad50ce09bc2d52305275ec858d72bfcb99f4b957e6057d8c26e19cb",
+            "shape": [
+              2052
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "89b00f90174ae25eb867eed6d062a33fc4c953f423dfb9a4b4e2bd23861fddea",
+            "shape": [
+              2052
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "defde7211fcf5b6fb56ab882feddac7132a22ee1545cd770dcc8afe005547a10",
+            "shape": [
+              2052
+            ]
+          }
+        },
+        "file": "evaluations-0038.npz",
+        "sha256": "d2d6ab16c5e49d85d3fe6691d219d6d36f2f59745fa165bec365ff4acdaf1b43"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "049273db995eb3de8e055575407c1dd5e935c889f94442de373f4e6791c53258",
+            "shape": [
+              2048
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "040344869e88b697515236a81d2358a9b38052823725738e14710641d06ccf22",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "50e434f19e8d570640bcab95d6d2a0039c3308f7994bcd855e7364b4da834e10",
+            "shape": [
+              2048
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "bdaa628a00783ff97865e258ea332d1b71af0bc86a202d041214db8f22a3645f",
+            "shape": [
+              2048
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "18edc38ee4aaf0b08cb12e3da4d10d22e00d22b2d5460df122959a5b12ee3979",
+            "shape": [
+              2048
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "ae07a6b3c0597cc9f3e5a301286ad16a3ec8992b0278ffe8e91819f46b5136b1",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "f4d079d80cde6411ca55be255ccda22e149f7e1862652ac32f4fa9439737f7e2",
+            "shape": [
+              2048
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "bc6c1d06651854867605a71fcfeea3fbe122e34000abca704837d09ceb8eacb5",
+            "shape": [
+              2048
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "0b83784d96379416c982664e7469fc310d00ad57d748c907bd56648334b59cda",
+            "shape": [
+              2048
+            ]
+          }
+        },
+        "file": "evaluations-0039.npz",
+        "sha256": "e26077effb0f3e32f0234e5ffe587a5ec293c3e8fb51b776eb346b07e3cb8880"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "186afa7aec80f6de3d44237b2ade6180e2f6915549462a838511f065cc08dba3",
+            "shape": [
+              2052
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "f362bd19b0fd427e6a18f77ec40bea1d5c1e3fd9656d01e08544e9812f6f82c5",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "52b20704b63c6257b8c68448e6aafd96ddbb4664cbdb994b26007f2f37885761",
+            "shape": [
+              2052
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "5b0530d40de2bc14b7d76272e5ddfe89ec5f9be1c76ed4949bd8d998acf55898",
+            "shape": [
+              2052
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "d17f5894f7f9a9085d771e2e97547dc386daefd8e1e6f7c3a5f4b4d1b0dc79cd",
+            "shape": [
+              2052
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "2c906e9b7dabf9d3644cc286694042de0a9d09573f9f5b3d405427bde23138e7",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "312561cc3e0216957a75c53c51a68dbcb2e4810c4ea2ce8430b0dde1d75bf491",
+            "shape": [
+              2052
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "3feec837f07047ce0338853accfcc80bd7c1dfed89b7bac8c4ed79e70025ab43",
+            "shape": [
+              2052
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "66f4aeefa2ef0161ca24214d3cb93f4abfa20a4070d6135f7bd94328f319bae8",
+            "shape": [
+              2052
+            ]
+          }
+        },
+        "file": "evaluations-0040.npz",
+        "sha256": "093c392a00db43ac79cb6aad8602b4fdaacaf8278b2a51dbea037fdd04fdfeba"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "ee772acae3e53b9b5886b17f3939c37ddee1c163f3516f2d449f0f651ac09379",
+            "shape": [
+              2048
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "a5575fccbb4f394ce77f2387eee4fc45cb9462da5133de057266c1dfe9772923",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "5c867a1eb684953f55d59d767d981500b9fd2c2e576b0ff8db3f194cd8049548",
+            "shape": [
+              2048
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "7624c0c9ff5c88699c840cddb055aef58f58f3f9647616f87de45dabaf507d60",
+            "shape": [
+              2048
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "1a76d21ae87763639bf26edcb9d9820e1ad8f2e1411c2defb160d6ffe37c58d1",
+            "shape": [
+              2048
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "cce639eb76ec44c70a22cda57a9da0c0a84e9eeed9cda19447cea4dbac4b3599",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "7997ebbee18e353da0c3cab2d2ae1e08b8705a46665b36b0bbaf885a4462e9b8",
+            "shape": [
+              2048
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "e6ee4d4397aedd558a9cd009edf7938dce8b3dde6d2396f0071fd7adc58d2440",
+            "shape": [
+              2048
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "2ae0a188dab44fbaf65675a3918c16d6406ae997224967d7f3ac36a1928f1a12",
+            "shape": [
+              2048
+            ]
+          }
+        },
+        "file": "evaluations-0041.npz",
+        "sha256": "b38f28c129f855b8ec463266ec39a38c65ba1ca8022f827520b76f3d1faf7c6f"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "cc45df6e2b9b81d14426ff5c36ea752b2bedfc97ce9068d2afdc6f79f40d3bdf",
+            "shape": [
+              2052
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "8f2c49bffacb8c663b5cc0db0a43ee73f97ff545529ab1d095df4249fdf285bd",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "b5d066012d38fcf80311f1461c76cb00313eda38f02054cdcaa00a2c33ba4c00",
+            "shape": [
+              2052
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "42be964180c024730f3ec405916c5ae3128b5e77864ec3ef724ac3954132235f",
+            "shape": [
+              2052
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "6172aa3a77737fce8770863e8e6893062848b45bcd434d770eee766ec0cdd368",
+            "shape": [
+              2052
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "b7b7c665a179b16b11d17d3d1ca6224763e8804571c98c15bda08a4a73e55a06",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "c24788741b95f21e65f4969cfc7213bf3c4c4ebd395ccda058594e959f478e68",
+            "shape": [
+              2052
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "eaf8b228c9249ec4d892f82b2b84a2e2d51d3ab23178ec1b2addc5032a11eeec",
+            "shape": [
+              2052
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "e77644760ddcd4fb32dd9b34631c6cca4ef57b24f5b009349f5d0a851f93b6bd",
+            "shape": [
+              2052
+            ]
+          }
+        },
+        "file": "evaluations-0042.npz",
+        "sha256": "e9af1939c4fefae8b8fdea5abc7f42086b8448a7a42f886cc13f590f6982e7f6"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "0701a8305f6b5bf19fae7820076774b2ed65f64bf6c62fb91ce3f9fc6082d845",
+            "shape": [
+              2052
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "38429048473f76f5298a35d3ca0c90b36e8479eaa8a88419ff51c51a750d0560",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "de029ff0af379949aceca0f1d98b4e507745fb6e0b13cfa53933c268203b283d",
+            "shape": [
+              2052
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "1ee933e330dbb0cc49a529ed16d5280454f8098510449fa0c67dbd16000b109b",
+            "shape": [
+              2052
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "64853537e63561296f187b368c9aff747b984fdfdf9e3f22ddf4a309dfdd6094",
+            "shape": [
+              2052
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "d4f933a744cb2a3302f5ef191b5403fab193ab02b1498cea4c06051ddec65ca8",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "48e4435b291522092bc33b4b790678a1d28e1721271af38328c2fde9535bdb32",
+            "shape": [
+              2052
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "d6d66f99e0efb7f217ae9ec42abb01a7b5f633209cd2ff7948b1dfa2ae746fc1",
+            "shape": [
+              2052
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "6c578e51a73908451f19ffe1742b6837f13f6b5aac1187acc9ef3af0d4125dfb",
+            "shape": [
+              2052
+            ]
+          }
+        },
+        "file": "evaluations-0043.npz",
+        "sha256": "874c6262071409b5c06cff3affb7b7e6f9c2058928697b8c2047808ae7274460"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "642c656a77070faf71d613eaa7c635eb1fd4fa4a90c3dbb3db64e85018a3bd51",
+            "shape": [
+              2048
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "cc30a4c9646da65fe8a25777fa46996183875af11309d202dbecd6beb16cb659",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "bd8534ead6a7a9a18a3e391387fd8e18a9453566a30f824da809857accbe84a0",
+            "shape": [
+              2048
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "cf1c9ada5a2af674f33f609f1892e6c88c6018c6c4ff81655ad2d3cb564b1e94",
+            "shape": [
+              2048
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "62febebdce3d1b2ab527d1b23b534e7b46245876e5ba6e42bbf500d5000cc3eb",
+            "shape": [
+              2048
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "fa1e5e47099ed11c5ad015811b29d756324f9f11fd05539f693e0a4318228252",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "dc84baeb921b200bc475eab3995244a310cf38e68ab792e0394dd754a7a6ccf8",
+            "shape": [
+              2048
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "10dee64c878c423db6a6556e2b064b60c9867844171d2405199d156a62091d97",
+            "shape": [
+              2048
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "32107d54747b91907246b61056a850e1ec92c9485095ee7b7c5862998fe87272",
+            "shape": [
+              2048
+            ]
+          }
+        },
+        "file": "evaluations-0044.npz",
+        "sha256": "608142b3be4c2eb4a6bbfcf76d15ebd4c46b16d89b7add48f4a967ba8d4674cd"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "2dc3ff66ac2823a0a29860a75dc53258681804051a48c1532fe0db3ba92f1b5a",
+            "shape": [
+              2048
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "b30b3f1cb0d49ca30c1311f8f8c2ffbeec5e17ab11279197e46a774fb7c9561f",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "a4f3155718e10daa32ceba83fbb6095977a90fbf819d9fca469b4e71c7f7dca7",
+            "shape": [
+              2048
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "4263f144aca07279ff56cc4822a2a8ee17cc709fae92c4a5b54154da5e16ab6e",
+            "shape": [
+              2048
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "5706024e76a062bdfca4d0fac613dd3050865d3067aa75cb024087a5e5a18ef4",
+            "shape": [
+              2048
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "e4c055a4fa67815796f0a4c39a9a2f6929495044e507ee258247e1e8204d4f6e",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "3bb32e9d0b1849fd154e5d62a6602e5b5a17c6dbbd4334c17a1c109ea39a12c8",
+            "shape": [
+              2048
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "6fca83c62170108478c63c1aa40a67c14f073ba29bb8713a8f11e86bf189f208",
+            "shape": [
+              2048
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "f0a0bbac69b34b5c158cd43b292b13dc3c8d0ff32f453c20334b4026181aff86",
+            "shape": [
+              2048
+            ]
+          }
+        },
+        "file": "evaluations-0045.npz",
+        "sha256": "4f0844b89c70188b74a539ae6b0528861402a9684043aa61cf4667f56f3638eb"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "018e7392deba9605b82e721eff9df592c3d8d787081cb6b3b2d5a09b5f97dd9b",
+            "shape": [
+              2048
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "581563c29f765a00de27bb602213d755aa0a18cf7319c57941fca361f42e045e",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "7f54b2b0eb2be35bf51bbc24b1114a455bc9a048256ea87f7f858db022776e5d",
+            "shape": [
+              2048
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "12425cdeac0ba5690682748d32c1f385710eb8c4c48b689a34376a9fc95bfa1f",
+            "shape": [
+              2048
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "26ace6f8cc40ee42609cdd8ca88f565219d3e149c630b564d1a8f7a73c24acab",
+            "shape": [
+              2048
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "444b48b64f5e02b0c8e37db8f54b7b6ff0cbb2feed38364da2b1c8b941a4fdd1",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "da81e599d6c5805488f9025a1763f6387974352b3277d0243acae6ee5667ecbf",
+            "shape": [
+              2048
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "ed51dd881193879f000bd1c08b14dbea98591d9258aff5b04198919b0b168d14",
+            "shape": [
+              2048
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "c32415fa8fe7bf1633c75935b44d1fe0f37113341d28284ab2585f51aa5894a6",
+            "shape": [
+              2048
+            ]
+          }
+        },
+        "file": "evaluations-0046.npz",
+        "sha256": "a4a209790e1dc8a6150a39fe7e7db91b773aca25adff3a7677176cae6fc58674"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "ed3530cc5a424f2925e585ceea61e8a6822de3c68d5dc4369f5f8660bc44189f",
+            "shape": [
+              2052
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "fe4ca4c60e5e9925bebe6500a01938377cc6e71303b839853de819d5fd58f068",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "28c4e3908043a7348dce1c3f0fc7d9ca4c1457c29aec010ca6f0fc499d24ee46",
+            "shape": [
+              2052
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "6594cc1b45bbf63e014b1ec74b04ce721860e918b4d95507cc86d9ba19116fd8",
+            "shape": [
+              2052
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "70856e8276b172fdd580e556b00f8fc22e4a7152cccc41929a92d008d94a6817",
+            "shape": [
+              2052
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "840dd8e14f9d0b275e9fd8e9973385202410a7fdbd527728025dc103192880b0",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "5b1f13999fe79756b76f360aebab57fb4783a5abc51e0a93bf1cda97e7964368",
+            "shape": [
+              2052
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "fd39fa0564cc0bfd8196d4bc64012448975ab38c85b28ea5efd10a2b6a1eb8f5",
+            "shape": [
+              2052
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "ea6bda65dea4233c83b44fcf28ea83410e0b08a15fac93a929df3cbcdfb84137",
+            "shape": [
+              2052
+            ]
+          }
+        },
+        "file": "evaluations-0047.npz",
+        "sha256": "25e81b8a7b4455735410e40ab9c10587fd46b96524db5ca60e76cf88e3d8af57"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "36c522308cc90f0b6367f8f0def62aa0f05579f7c45ae141ae1c270c220414e8",
+            "shape": [
+              2048
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "bc174171214d4970eaa49719cf8d9847858fc209485181445958aaf35eba4313",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "e66fd2ba332aedbf5887d6c071df62ed06570b6278c4a59e551899c8c16b5d02",
+            "shape": [
+              2048
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "2ac9572d08e2e863cf5aa77343681ebec319533d91946a11ce3347bb5e5458df",
+            "shape": [
+              2048
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "eb3e82c9b3f8d208e1c3726ece3165cc544f9fe2e21dc42c990f804513ab49af",
+            "shape": [
+              2048
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "61779eb6ee25daae73686d61fa68463ed4df66e949c21f4cad6536b32617228a",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "cc7211b008a19a2173d79a7aac3617e43792c28f48490ef1f3eabc5e4d4b6249",
+            "shape": [
+              2048
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "1df05c3602ad121c5d8859ee82516f90323252290d681dc72777b05e7ddf5010",
+            "shape": [
+              2048
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "e069086cf764e019e486c534b93608d7c2d5445f1fa41d4dd980eb64be3877c7",
+            "shape": [
+              2048
+            ]
+          }
+        },
+        "file": "evaluations-0048.npz",
+        "sha256": "a8cb614baa935fc8113f0c6a600fa69476164a611e96d284e46be45571163fcd"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "f8a528cf2711e9aabc7f06ed4225612322ac8dd5dce21a123f1db7f3685e31d4",
+            "shape": [
+              2048
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "16ea60e13cfc1099d42959916987e301b5984a221e9604290c7a199aed45132a",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "1bc80770b4180308202e8511f6c5dab6c375f7623bfd5a1707fea2635588572e",
+            "shape": [
+              2048
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "fb7041b6eab0e91b2756c16200d527d192ad47a035ee7e5df5d2bbc1cea6a45e",
+            "shape": [
+              2048
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "e39d0444af20bc73bfa3005f3bbf0a39f0cb26105526330636cd225048ccc32e",
+            "shape": [
+              2048
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "e3df1e77e2f31076472e7f7f82c5364a87dc078294ebd981e0ef9fa3d2ed7959",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "78ed422955f348212198abd7321dcefdca95974a8809c8d761582c46f1c87632",
+            "shape": [
+              2048
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "347595adb66319ccd50818aabd43b439610f309a132be3204c0fe053d86be573",
+            "shape": [
+              2048
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "77d4401390f7f085497d5fb59a8fa2b7bdc4ac71d496f1a393d2628987fe38ff",
+            "shape": [
+              2048
+            ]
+          }
+        },
+        "file": "evaluations-0049.npz",
+        "sha256": "2e33ee46dceaeaae36c9bd14eff9e40b03b090a428d5c90b08d20b894bee55f1"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "3ff51aa66b27985e2273e29a422397fe776bf4b71b7ef6176d1bdf7eaf1323ff",
+            "shape": [
+              2048
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "3a68e70c187cb74521b8575894dec7b7b9b1e294f74e6ead8eac96201faaee4b",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "b8e14e0184675f0cfa87c20a2694ad6d9bb7cd52712c9ddfcad44af08eb23a2e",
+            "shape": [
+              2048
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "9b207d881faca43745d761e4fc889a5bb8fdc14b2f0318ae9d27e06891603700",
+            "shape": [
+              2048
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "73391699e81c22f863ffc655697cb28e9e290d4254afdc8dc3d0ddbec02a51b1",
+            "shape": [
+              2048
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "6455f7ba5668a6fea8a6ad2ba3b91c6bdcca3f25851912bd4efec16a2a4ed4b1",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "faba359dae8976b2cb4bc8b1ec9fe3d7884b24df4dbe4b9d282f74e0e011f784",
+            "shape": [
+              2048
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "47b2c2dd031098f6b7814fccaf6c0054f5482f3f5409f76910049bad725a880b",
+            "shape": [
+              2048
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "d76ba78ba313cb45f72be23a2df5f886ed2ff7984220f51d3ae5820d53d0a56b",
+            "shape": [
+              2048
+            ]
+          }
+        },
+        "file": "evaluations-0050.npz",
+        "sha256": "6aa8fc2970900dbbb4b3c2d82e5df9eb6ad367e17eca374dd422a4e055616bb9"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "b30b19a0574da91577b415a7ed63d10232a65a838bbf1b90e4e7321859d61844",
+            "shape": [
+              2048
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "26f1b808f4d1395b6de0d86c299a97fe69b7c3ecb7196b68e8f02763df2a4e3e",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "d270cfe81b8ee42f38216b96aa5f24a5e71a1776fe230c308458f01c2bf20176",
+            "shape": [
+              2048
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "c44bf8b4350369a8fdf21e738a3d77c6f0b6131bd176136c1137e6228e4e8231",
+            "shape": [
+              2048
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "032e24e03856eb42dfdf479b70c95b7250e441f2e529349bc38175914eb141c8",
+            "shape": [
+              2048
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "d9db42f760b37a0a945241c3ced6bc4a7492279794b592ee9348de0283e7b03c",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "a73ccc8d0ee412f85156a6949daddec7186a396973cf1611380f1e138070b238",
+            "shape": [
+              2048
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "8ad14dccfffb1f852defcfeb9cd3f8cb0780b65b636ebcb6e0d80c5ee9bf063b",
+            "shape": [
+              2048
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "97f094a90467251da9cdd29fd1e44c21ec68df47fa4d13ca1941746108a7443b",
+            "shape": [
+              2048
+            ]
+          }
+        },
+        "file": "evaluations-0051.npz",
+        "sha256": "96720c35a8eeefbf700334eba78ad7aab35313a3f1a68be99f445eca6ae3962c"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "cc80474f8b8a1c51f14a4c34374fbb65dc4e9eabec2f6552a92f6aaa01173853",
+            "shape": [
+              2052
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "7b6257c5be3995fd430289c34dca9b5a828e721e502e6abbaef37ee0047869fb",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "7af7c69fc8b03cd6451f6ef7cad540f43d46ee64ca6fac43a61b196127b88031",
+            "shape": [
+              2052
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "1c8e30a236848c94724d8859f98db15e3023fe99dd8aefd9f6b1110b54d42c42",
+            "shape": [
+              2052
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "678403749e77fc0c4df11dee214a7550b7b81a0abaad548e90423f51e1675af8",
+            "shape": [
+              2052
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "530ea0e793591eb6209e2ba410abbb80a000269f3a3d0e8462b15cd4517de70c",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "0eae8bc96f9074555034dc95b7d667cb0faca91cbf37d112410114f8976ec28c",
+            "shape": [
+              2052
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "7216ac5a56899689381e16ab650fb17e4e5707a19a2fae4b8784effbfc0e8646",
+            "shape": [
+              2052
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "51038025e556bc4e2f5e04af2fbfd71abbbe9d0453bb52cce693fd3b896a8eac",
+            "shape": [
+              2052
+            ]
+          }
+        },
+        "file": "evaluations-0052.npz",
+        "sha256": "ab70c7f5b89554d9fe0c767029ea71d67d8d27478229d5b33aa73607d9e7aa14"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "61abe38dc7d6b5f9d04a320095a795749e4b9c3aa1760fda595e5e2be46f359c",
+            "shape": [
+              2048
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "af9e22a5e36729c2c093562fa54c318313dca3261aa3d8352bc8218115bdf84b",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "2f8ef97d0d3fbb9fa5bbc35c87b8cef3fe94a79a60c581492ba611440baf594c",
+            "shape": [
+              2048
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "17202699d7c8575042581fb731c377d79d51e9238e43c29fa35257796de76f36",
+            "shape": [
+              2048
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "19f6b3cfb0c6b18b0f806ae5f035bd834ef65d861e8beb7e119bfb49dccf1eee",
+            "shape": [
+              2048
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "1b1869b1b6765e20b5601b14384b0a6d4e5b7f0cb793547160fd7df41c45ff95",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "15a18f81609a90a4c8b6d7d26209c642035be8769d22ae021297102cc0c33284",
+            "shape": [
+              2048
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "497455ed70e6c1c95acfd669617e3f1beff0008b15a7750f55475df5d4581ee0",
+            "shape": [
+              2048
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "1f7b06810e43506cba42e7038bf3a8956c9097d8e7047fd76a5425810f22cb3a",
+            "shape": [
+              2048
+            ]
+          }
+        },
+        "file": "evaluations-0053.npz",
+        "sha256": "66c4e3a98ced019d4b7e5c912095bf2892ce9518256dcb1850c3fcbf3695f132"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "389e072c1e72f8614e89828080d73476c2195afae0ed89ea1221bcc08c6fca20",
+            "shape": [
+              2048
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "5bcb1629926fc0010dfd70c58fb5e80e029710f0460a7b8f845c71ba23d477b1",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "e56936e47c42727cf6a49e9f4c21cc9786f202e397f24b72c2965a7570705c94",
+            "shape": [
+              2048
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "e9921d7eaba3279e2d08bddf635a36321ee303c6644974b022a262c4f14e8aa4",
+            "shape": [
+              2048
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "50c9bed95a52833cac79ec04277b8c14bd22baa89492299390beaf53968b176c",
+            "shape": [
+              2048
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "789e004be3af2cf509fd2c062d9270994ca8065faedcc5689c37b2467ec55f72",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "7971e634634dce46fde1d0ef435d97ffbc8cf209c09fa6d3027e28d8007ed221",
+            "shape": [
+              2048
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "18f9929278d3a1fbc6e216ceff9c13f141ae36961513af411fe805d7cb9abf17",
+            "shape": [
+              2048
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "41d479eb92eea0117a2b78457f672088ca972172690ec0dfb253999c86fbdc26",
+            "shape": [
+              2048
+            ]
+          }
+        },
+        "file": "evaluations-0054.npz",
+        "sha256": "44d854b3500bd4d1fcb2dd8896072e88eb4d4fe77cef8b1f1e2cc5ddb83d438d"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "764e714a1c3c1397270dc712bc1add13c52915edb2be72d11a0e0f60b11c0095",
+            "shape": [
+              2052
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "1c629fa1639802158c132b4e7250d07c91683ce41539d48ae70b92bdba84ec62",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "82160b13acacbbe5dc240197063520ab5bb2c7bcd4d27ff246fe0e69bdaa2e88",
+            "shape": [
+              2052
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "ec8161e200f72d79a74232c04fde45382ba94a69c6fcddbe4f8d52e9c8ab809a",
+            "shape": [
+              2052
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "804703c0aae5fd78947fbef74f639b293e9b9c676ec3633c0d9c9927ed828823",
+            "shape": [
+              2052
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "1654a9e21ed11285d62fe4f7a9a8dd7a3280fd4900be8c6761c7da1e7a08f14c",
+            "shape": [
+              2052,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "ac3b7c4344a1caa3ddd8fc49f033421b7a77c3c89f2145ee35bf3433d3ee3e9d",
+            "shape": [
+              2052
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "8bc7f2017f5b5d06c9b0029df17cf4b87ea7df5077987e4f40f4b2ea7eee5a16",
+            "shape": [
+              2052
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "4bb3315ed4e727eb6d89797fdd1901b7435d472d0973d5ba955fa311669f2052",
+            "shape": [
+              2052
+            ]
+          }
+        },
+        "file": "evaluations-0055.npz",
+        "sha256": "5a418445490fe8d8275b2343fd9eb2318529b89bdfbbf6bc0765f07da5af095d"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "d0938014ee468b8007a3e357220209874ae8c00c7cc616cfc99f240f7f2b1425",
+            "shape": [
+              2048
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "effbf906f24d2bb14230e273d3616d52482b46dc4b087ceb76a1244bb72838a0",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "8c6ee7532ae25dd581aa3c832ad40d44359916a2f1c914f1cbea3a8951404650",
+            "shape": [
+              2048
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "0391e80c65cf09765972d1e736ef8dd23730476dfe65a32c4e681a009d548ae8",
+            "shape": [
+              2048
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "9ac47d0e409c93d043f5619458fbeb7d342c29274db86a27465bcad1786fbc9e",
+            "shape": [
+              2048
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "71b865d7d6da4846ab9eaca97ce1bfc9cfee7473a0b7ece9831afc1ea8966a3c",
+            "shape": [
+              2048,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "207519a0ba0ccc83ea65f31139c227c6a9581ec97685bc4143af3b0f5d4f5701",
+            "shape": [
+              2048
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "500845b8abb5f9850cb1bece71edb24dce7b51f2bae3471f23ec253313f31a2e",
+            "shape": [
+              2048
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "5382c80f149e18f8fc3ed705e9d0e196247d8d7dd3d91cbc394a66e724a47ffb",
+            "shape": [
+              2048
+            ]
+          }
+        },
+        "file": "evaluations-0056.npz",
+        "sha256": "84fc0ec290a21a7a21961f720ccd0f348767b450c31d588c9ebbed882d329471"
+      },
+      {
+        "arrays": {
+          "feasible": {
+            "dtype": "|b1",
+            "sha256": "e1fc60a12b1d2685e9e144f269a264918414dedd1470b54db68a8ff53e333942",
+            "shape": [
+              1944
+            ]
+          },
+          "grad": {
+            "dtype": "<f8",
+            "sha256": "a8eea234da1491ade89e6ea892dc8c4fdf7771cf53130c22d988b09ba7708e5b",
+            "shape": [
+              1944,
+              194
+            ]
+          },
+          "gradient_call": {
+            "dtype": "|b1",
+            "sha256": "3f022e396b8ef06cb5ee28f62c956486b5113479d59d0c339cd81c8b206c6221",
+            "shape": [
+              1944
+            ]
+          },
+          "loss": {
+            "dtype": "<f8",
+            "sha256": "afe4486b9eba3e5be8d80ffad476585147384d5db1f2df5fa36b2417715d59f2",
+            "shape": [
+              1944
+            ]
+          },
+          "penalty": {
+            "dtype": "<f8",
+            "sha256": "8faa2697be7abe4ae1ea1324ea3383c8a10b4327a193b0e8b44f3c6746bc276f",
+            "shape": [
+              1944
+            ]
+          },
+          "points": {
+            "dtype": "<f8",
+            "sha256": "b97fcbd11f2de9ff4ddfccbf44990603d10dfb5315dccb02ddd92513983b5625",
+            "shape": [
+              1944,
+              194
+            ]
+          },
+          "request_id": {
+            "dtype": "<i8",
+            "sha256": "052c85f26f7ae58b9fff7bcd68c8479e7ee5ec888a0ca5e620871c27832b0614",
+            "shape": [
+              1944
+            ]
+          },
+          "requested": {
+            "dtype": "|b1",
+            "sha256": "617ab6ce65597dd9a6228c41731eef5834190609681b8f846ec58376a886b2dd",
+            "shape": [
+              1944
+            ]
+          },
+          "seconds": {
+            "dtype": "<f8",
+            "sha256": "7ced014a9b4d5b7f010610ba7413b63a61171812f232cd2c2cc1db56525bab6b",
+            "shape": [
+              1944
+            ]
+          }
+        },
+        "file": "evaluations-0057.npz",
+        "sha256": "ad38c0b2de32a8879b9b6568d7aa89c2e2fa955a8fefbe09a55a849d669d9735"
+      }
+    ],
+    "padding_evaluations": 62540,
+    "requested_evaluations": 56240,
+    "retained": {}
+  },
+  "selected_starts": {
+    "arrays": {
+      "candidates": {
+        "dtype": "<f8",
+        "sha256": "73259ce1428f0e1b01ba7e227aae387c6413e5956342224e0f2df270fccea5cd",
+        "shape": [
+          16,
+          194
+        ]
+      }
+    },
+    "file": "selected-starts.npz",
+    "sha256": "fcb9d28f92dc975c5e8aab1527ba197debc98806745d591ce127b280c1a87ed5"
+  },
+  "source": "762df82b5aa1eae962abb78a2729ee0b01b43bcad562dff7014adf5addeb311f",
+  "status": "success"
+}

@@ -1,5 +1,959 @@
 # Current Learn2Design status
 
+## September22: saved context for the September23 results review
+
+Start the next research task with
+[the morning handoff](docs/research/2026-09-23-morning-handoff.md). It records
+all eight already-submitted science arms, exact probe/dependency/source identities,
+RELAX/EXCHANGE/SPG/MATURE hypotheses, expected diagnostics, native/fixed controls,
+retrieval/validation/accounting steps and the four-persona redesign brief.
+It distinguishes dated startup verification from a fresh job-status observation.
+No fresh SSH, launch or monitoring action was performed for this checkpoint.
+
+`research_artifact/evidence/overnight-20260922/manifest.json` binds exact copies
+of the three frozen source bundles and receipt/identity/script records, previous
+curves/results and raw verification summaries. Bulk arrays remain in ignored
+local/remote run data; this Git checkpoint is not a full raw-data backup.
+Push destination is the private research repository main, not organizer origin.
+
+
+## September22: publication figure restyling
+
+The two main paper figures now use tueplots0.2.4 sizing/typography and a
+figures4papers-inspired palette, minimal axes and consistent line encodings.
+The measured figure has two topology panels; first-hour detail and full-range
+views remain separate companions. The conceptual figure replaces the checklist
+with region discovery, local refinement, state feedback and feasible archive.
+All curve data and scientific claims are unchanged. The four-page LaTeX draft,
+PDF/SVG/300dpi PNG exports and static reader are regenerated together using
+`technical_report/scripts/plot_current_results.py`; reproducible style and
+continuation pointers are in `technical_report/README.md`.
+This task made no cluster, scheduling, submission or monitoring changes.
+
+## September22: static publication figures and updated four-page LaTeX draft
+
+User rejected the laggy, ambiguous 3D reconstruction. The main reader at
+`run_data/architecture-search/search-view-20260922/index.html` is now a static
+SVG page with four-hour/first-hour curves, endpoint table, full-range view and
+PDF/SVG/PNG/CSV exports. There is no JavaScript, WebGL or animation. Prior3D
+artifacts are preserved under `archived-3d/`. A separately labeled analytic toy
+landscape illustrates refinement and branching; it is not fitted to detector data.
+
+`technical_report/main.tex` / `main.pdf` now present selected evidence through
+September22: stateful constrained optimization, matched423/424 results, historical
+reset motivation, geometric reasoning and the limits of meta-learning claims.
+The prior draft/source/PDF is under `technical_report/history/pre-20260922-draft/`;
+the immutable EXP076 research snapshot remains unchanged. New figure/table sources
+and hashes are retained under `technical_report/figures/`. All8 curve endpoints
+and export hashes validate;8 focused tests pass, including the four-page limit.
+LaTeX builds directly; system make is blocked by the host Xcode licence (unchanged).
+No cluster, submission, scheduling or cleanup actions were taken.
+
+## September22: terrain explorer and optimizer trails reconstructed
+
+The explorer now prominently distinguishes control-data coverage. Fixed + Adam
+has a verified negative423 endpoint but its refinement coordinates were never
+recorded; no final3D marker is fabricated. Its hash-verified initial proposal
+coordinates can be toggled separately as orange dots, with recorded batch-end
+timing, in the QN/BASIN projection. They do not alter that terrain. Native's
+refinement coordinates are also absent. The table and banner state these limits.
+
+The offline search view now reconstructs gradient-evaluated QN accepted states
+and BASIN states by request/slot, breaking trails at every recorded restart or
+replacement. Trajectories are decimated to180points per segment plus its best
+feasible state. Terrain interpolates cell medians from150258/136453 finite
+feasible post-screen evaluations on423/424; large unsupported gaps remain empty.
+It is retrospective projected context, not the physical loss surface. Default
+BASIN-region close-up uses the full-run best location; overview and QN regions
+are selectable. Camera is cached per topology; time playback restyles only data,
+without replacing map layout. Seven Python tests and JS camera/data-only playback
+checks plus28 topology/view/time combinations pass. Browser/WebGL rendering is
+still unverified after the earlier URL-policy block. Static terrain preview
+is `run_data/architecture-search/search-view-20260922/terrain-preview.png`.
+No new Objective evaluations, cluster changes, deletions or run launches.
+
+## September22: full prior raw data verified; complete measured-search explorer
+
+The QN/BASIN423/424 download finished at13:29:46UTC (21:29Shanghai).
+All352 retained files /1565048475bytes pass hashes; zero missing files. Local
+`run_data/architecture-search/complete-results-20260922/verification.json` reports
+`all_raw_and_science_validated`. This closes the raw-data limitation; it does not
+change prior endpoints, gates or compute accounting.
+
+`run_data/architecture-search/search-view-20260922/index.html` now requires that
+verification and all244 evaluation shards. Offline controls include topology,
+time replay, 2D/3D measured-loss height, optional population-record links and
+full/focused loss ranges. All post-screen records are shown; clouds sample at
+most48 requested nonpadding points per shard. The export uses fixed per-topology
+PCA bases from complete coverage, so projections differ from the partial preview.
+`preview.png` and `replay.gif` show both topologies directly. PCA distances and
+record links are not physical geometry, basin identification or individual-chain
+paths. Four focused Python tests and28 trace-construction combinations pass;
+static preview inspected. Browser rendering remains unverified after the earlier
+local-file URL-policy block. No remote runs or frozen sources changed.
+
+## September22,21:11Shanghai: fourth policy submitted as two overnight successors
+
+MATURATION-SEARCH-004 is fully submitted. MATURE423 science2906444 waits for
+smoke2906436, which waits for exact RELAX424 science2906320. MATURE424 science
+2906492 waits for smoke2906446, which waits for exact EXCHANGE423 science2906325.
+Each dependency is afterok; both new science arms are independent successors,
+not serially chained. Each receives14400 scored seconds. Expected04:30-04:45 to
+08:30-08:45 Shanghai September23, conditional on predecessor success and queues.
+This completes the user's explicitly approved two-arm extension. Existing three
+lanes remain unchanged; no heartbeat or further automatic experiments.
+
+Source9a5633c52a0ef0fe198fc87b47064b233c0aa8ebd39ac438039dbfbed40daead;
+362 policy/replay/integration/controller tests passed. MATURE continues parents
+beside onehour-maturing trials, with two lottery-protected children. Final
+validation requires birth and admission activation, independently of endpoint
+value. Whole-policy development comparison on reused native/fixed423/424 controls.
+
+`run_data/maturation-search/deployment.json` matches immutable
+`prepared-9a5633c52a0e/dispatched.json`; exact identities/scripts retained per job.
+DispatchPID21526 completed; never rerun dispatch. `timetable.json` binds the two
+successor chains; live source/script/accounting/dependency readback passed in
+`run_data/maturation-search/dispatch-verification.json`. EarlierPID20642/sourcee739 was rejected before any remote action
+because final test edits landed after freeze; preserve the unlaunched evidence.
+No GPU attempt was cancelled or repeated. Source manifests for existing two
+campaigns remain unchanged. No competition submission or cleanup change.
+
+The existing raw transferPID11675 remains active. Last retained checkpoint
+13:05:28UTC reports1125337207/1565048475bytes verified (71.9percent); no final
+all-raw verification yet. Do not duplicate or replace the active transfer.
+
+Offline view:`run_data/architecture-search/search-view-20260922/index.html`, with
+inline preview`preview.png`, covers old QN/BASIN423/424. Complete loss histories
+against native/fixed controls; sampled point clouds reflect explicitly partial
+BASIN shard coverage at export. Projection and record connections do not identify
+individual-chain paths, optical distances, basins or an unvisited loss surface.
+Data/cutoff tests and JavaScript syntax pass; static preview visually inspected.
+Interactive browser verification was blocked by local-file URL policy.
+
+## September22,20:30Shanghai: all three lanes running; all six arms submitted
+
+Exact live observations verify Galvani/gfh527/gehler job, source and script
+identities. LANDSCAPE-SEARCH-002 source40f8e534 (321tests) and
+PROJECTED-SEARCH-003 sourcecb1904c5 (360tests) remain frozen. No duplicate dispatch.
+
+| Lane | Active four-hour arm | Queued four-hour arm | Scored start, Shanghai |
+|---|---|---|---|
+| RELAX |423 /2906302|424 /2906320|Sep22 20:22:35|
+| EXCHANGE |424 /2906318|423 /2906325|Sep22 20:24:23|
+| SPG |423 /2906323|424 /2906326|Sep22 20:26:51|
+
+All three initial zero-evaluation GPU smokes completed0:0. All three policies passed native-matched
+initialization validation and are emitting optimizer step events. Follow-up smoke jobs
+2906319/2906322/2906324 depend on successful predecessor science; each following
+science job depends on its own smoke. These exact dependencies were read back.
+First scored endpoints nominally00:22-00:27 Sep23; whole schedule approximately
+04:30-04:45 Shanghai, subject to successful predecessors, setup and queue delays.
+All jobs are already submitted. Never rerun dispatch or alter frozen sources.
+No heartbeat or automatic expansion. Competition submissions remain unchanged.
+
+Receipts: `run_data/landscape-search/deployment.json`,
+`run_data/projected-search/deployment.json`; combined exact job schedule and
+observation references: `run_data/landscape-search/three-lane-schedule.json`.
+Both dispatch processes completed. Native423/424 controls are reused.
+
+The existing raw download PID/process group11675 was RESUMED at12:23:32UTC after
+source uploads. `run_data/landscape-search/temporary-download-pause.json` has
+resume_required=false. Exact process verified active and retained verified bytes
+advanced to945210129/1565048475 at12:26:42UTC. Do not duplicate this transfer.
+Full prior raw/accounting closure remains pending; expert review and this new
+schedule were explicitly authorized before bulk retention completed.
+
+## September22,20:06Shanghai: two redesigned policies frozen; dispatch in progress
+
+User superseded the earlier all-raw review wait and explicitly approved four
+new4h arms on two lanes, reusing423/424 native controls. Four independent reviews
+are complete: physics, ML, systems, mathematics. Synthesis:
+`docs/research/2026-09-22-landscape-search.md`. Selected RELAX post-refinement basin
+transitions and EXCHANGE persistent hot/cold RMS gradient search. Detailed frozen
+protocol in `lab/landscape_search/preregistration.md`. No heartbeat or expansion.
+
+321focused algorithm, replay, integration and controller tests passed; independent
+scientific/control-plane review found no remaining blocker. New source
+40f8e534af9596685ea46ce07f4a246806d1c3d11fceca3cb40809a54d37d808.
+Dispatch ownerPID16132 runs `python -m lab.landscape_search.deploy`; verify exact
+PID and receipt before any continuation. NEVER start a duplicate deployment.
+`run_data/landscape-search/dispatch.log`, `preparation.json` and eventual
+`deployment.json`/`prepared-40f8e534af95/dispatched.json` record exact jobs.
+First0/2 independent;1after0,3after2, each with own zero-evaluation smoke.
+
+Existing raw transferPID11675 remains active with no tooling changes. Previous
+four curves/non-evaluation evidence validate; full retained-array closure and
+accounting remain pending. Earlier all-raw review gates below are superseded,
+not a reason to block this approved new schedule. Frozen old outcomes unchanged.
+
+## September22,19:45Shanghai: user opens expert review before bulk retention
+
+User now explicitly requests starting the four expert reviews immediately while
+remaining raw arrays download; this supersedes the earlier all-raw review gate
+below. No transfer tooling changes or duplicate download are needed. PID11675
+was verified active. Total inventory is1,565,048,475bytes, of which
+1,515,775,236bytes are per-evaluation arrays. Full raw/science closure remains
+separate and pending; the existing verifier must retain its strict closure test.
+
+All four arms' non-evaluation inventory files now hash-verify locally. Complete
+curves reproduce all endpoints; QN event checks and both BASIN replacement-state
+replays pass. Evidence: `run_data/architecture-search/complete-results-20260922/review-evidence-partial.json`.
+QN loses both cases; BASIN423 wins by0.024422 and BASIN424 loses by0.009256.
+The four personas may design from this evidence with explicit bulk-validation
+limits. Prepare two concrete policies on two matched existing-control cases;
+user now explicitly approved the same four-run schedule (two algorithms x423/424,
+14400 scored seconds each, two GPU lanes). Authorization is retained at
+`run_data/landscape-search/authorization.json`; no new jobs submitted yet.
+
+## September22,19:29Shanghai: both follow-ups complete; full retention before reviews
+
+After user reauthentication, immutable identity observations confirm both science
+jobs COMPLETED0:0: QN4242905024 loss0.415228448498193; BASIN4232905026
+loss0.3322609332841121. These are remote-reported endpoints until full local
+validation. Sources/scripts verified by receipt-bound observers; observations
+`architecture-repair/observation-20260922-111818.json` and
+`architecture-basin-repair/observation-20260922-112022.json` under run_data.
+
+User explicitly chose every raw array before any of the four expert reviews.
+No personas have started. The requested synthesis is two redesigned policies
+on two common existing-control topologies; no new GPU launch is authorized here.
+
+All four science/controller inventories total1565048475bytes. QN423 already
+passes full local raw/science validation. Other arms remain incomplete. Transfer
+was consolidated after confirming rsync sometimes waited for SSH closure even
+when every requested file had arrived. Exact old LOCAL process trees were stopped
+with their existing files preserved; cluster jobs/data were untouched. Receipt:
+`run_data/architecture-search/complete-results-20260922/local-transfer-consolidation.json`.
+
+Current single transfer ownerPID11675 runs `retain-all-results.py`; do not start
+another while that PID/command is alive. It streams bounded batches with lossless
+XZ compression and per-file SHA checks, preserving complete files and partial
+compressed-file offsets between retries. PID10728 was superseded after adding
+within-file resumption; the interrupted-transfer byte-exact test passed.
+Read `complete-results-20260922/transfer-progress.json` and `transfer.log` under
+`run_data/architecture-search/` for live progress. Old first-results continuation
+PID76133 is intentionally stopped, so its progress file is historical. Once all
+files match, the worker invokes `verify-complete-results.py`; only status
+`all_raw_and_science_validated` / `review_gate_open=true` in
+`complete-results-20260922/verification.json` opens the four-persona review.
+No heartbeat or remote cleanup. Final accounting closure still pending.
+
+## September22,19:18Shanghai: retrieval blocked on SSH; all-raw review gate explicit
+
+User requested completed QN4242905024/BASIN4232905026 retrieval, followed by four
+independent expert reviews and two redesigned approaches. In clarification the
+user explicitly chose to WAIT FOR EVERY RAW ARRAY before starting reviews.
+Do not start agents from summaries while bulk retention is incomplete.
+
+Current connection has no authenticated shared master. Both receipt-bound
+observers and new second-arm inventory timed out; a bounded small exact-job
+sacct check then returned255, Permission denied (keyboard-interactive).
+Therefore new terminal states/endpoints are not yet confirmed. Reauthentication
+requested with `ssh -M -o ControlPersist=12h -N mlcloud-galvani` left open.
+Evidence: `run_data/architecture-search/second-results-20260922/access-check.json`.
+
+QN423's84files384379854bytes are now fully retained and its complete local
+validator passes, including all evaluation shards. BASIN424 bulk remains partial.
+Original resumable transfer ownerPID76133 must be checked before another worker
+is started. New `retain-second-results.py` inventory attempt exited on timeout;
+no second transfer remains active from that attempt. Review/schema helpers are
+local only; no agents, new GPU runs, cancellations or heartbeat were started.
+See second-results `current-retention-status.json` and first-results
+`comparison.json`/`continuation-progress.json` for exact transfer state.
+
+## Pending user-requested review: wait for the complete current results
+
+After QN4242905024 and BASIN4232905026 finish and all four effective arms'
+results are retrieved and verified, repeat the four-persona design review:
+physics/GW PhD perspective, machine-learning expert, GPU/kernel expert, and a
+theoretical mathematician with geometry/number-theory expertise and a focus on
+high-dimensional nonconvex optimization, curvature, conditioning, saddle points,
+boundaries and coordinate transformations.
+Use full curves, topology-dependent effects, lineage/mechanism evidence, runtime
+costs and prior failed approaches to propose two new complete algorithms with
+attribution tests. User explicitly requested waiting for those data; do not
+spawn the review early. Provisional ideas only:
+`docs/research/2026-09-22-postcurve-redesign.md`. No additional experiment launch
+or heartbeat is implied. Existing raw-retention worker remains independent;
+check its exact PID/progress before any new transfer.
+
+## September22,15:50Shanghai: first architecture endpoints retained; both second arms running
+
+QN4232905022 and BASIN4242905016 completed0:0. Their full curve/result/event
+files are locally hash-verified and four-hour feasible endpoints reconstruct:
+QN4230.667314619467719 vs native0.3566827047954641 (delta+0.31063191467225487);
+BASIN4240.16093057424965104 vs native0.15167487074229605 (delta+0.009255703507354995).
+QN activated2511iterations/18833curvature updates/266restart events but its best
+was reached at21.73min and then plateaued. BASIN424 was better at30/50/60min
+(deltas-0.051959/-0.071069/-0.063404), worse at2h/4h. Its early lead precedes
+the first scout replacement at61.86min; replacement causality is unproven.
+
+Both follow-ups started automatically and were verifiedRUNNING, oneA100 each:
+- BASIN4232905026 scoring14:48:44→18:48:44Shanghai.
+- QN4242905024 scoring15:06:47→19:06:47Shanghai.
+No new runs, cancellation, source changes or heartbeat. Old blocked/cancelled
+allocations remain excluded from the effective schedule.
+
+Raw retention is still IN PROGRESS, not complete: inventories total173files,
+778269514bytes including controller records/logs. Local resumable workerPID76133
+serializes bounded transfers after the initial transfers; do not duplicate it.
+Check `run_data/architecture-search/first-results-20260922/continuation-progress.json`
+and exact PID before restarting. Full array/mechanism replay and final accounting
+closure remain pending; current summary validation is not full raw closure.
+Evidence: campaign observations20260922-073447/073755/073743; local
+`run_data/architecture-search/first-results-20260922/comparison.json` and
+`loss-curve-comparison.json`. The latter reconstructs12 recent candidate/native
+comparisons at20/30/50/60/120/240min, with a plot and complete table. This is
+retrospective development evidence from prefixes of full4h schedules.
+
+## September22,11:12Shanghai: effective two-lane schedule fully submitted and verified
+
+Two new research GPUs are RUNNING concurrently: QN4232905022 and BASIN4242905016,
+oneA100 each. Existing U4202904809 is the explicitly approved temporarythirdGPU
+until approximately11:57:09Shanghai. Both new optimizers passed initialization;
+QN has real accepted L-BFGS line searches/curvature updates, BASIN its full exact
+native pool and16chain start. No full-endpoint performance claims yet.
+
+Effective four-arm schedule (all timesSeptember22,Asia/Shanghai):
+- LaneA QN4232905022 scoring11:02:01→15:02:01, then QN4242905024,
+  approximately15:10→19:10 aftersmoke2905023.
+- LaneB BASIN4242905016 scoring10:43:50→14:43:50, then repairedBASIN4232905026,
+  approximately14:50→18:50 aftersmoke2905025.
+Follow-up estimates depend on setup/queueing; each scores the full14400seconds.
+BASIN423replacement264tests passed; source
+372a0ed7c47c71a30957282909f40a01123ef5391e60cc127c09e4f795114d06.
+User explicitly approved cancelling/replacing oldpending2905017/2905018; both
+were verifiedCANCELLEDwithzeroelapsed/no scoring before replacement submission.
+Replacement dependencies read back exactly2905016→2905025→2905026. No heartbeat.
+No further launch, replacement or expansion implied. Do not resubmit.
+
+Authoritative consolidated receipt: `run_data/architecture-search/effective-schedule.json`.
+Each arm has its own frozen source and validator: originalBASIN424 uses exact
+initialization matching; QNpair and repairedBASIN423 use the reviewed bounded
+scalar rule with exactallotherstate/rankings. Validate each before applying the
+original four-arm comparison. Never include failedoriginalQN4232905012 as an
+endpoint. OriginaldeadQNfollowers2905013/2905014 stay dependency-blockedwithout
+allocation and are not part of the remaining effective timetable.
+
+All failedoriginalQN423 raw files are locally hash-verified (6files,4032596bytes).
+Previous423/424 native/fixed full raw controls also validate locally. Final
+controller/accounting closures remain separate from science validation.
+Evidence: `run_data/architecture-repair/startup-check.json`,
+`two-lanes-plus-u420.txt`, `run_data/architecture-basin-repair/dispatch-verification.json`.
+
+## September22: two research lanes active; approved BASIN423 replacement dispatching
+
+QN repair source `762df82b5aa1eae962abb78a2729ee0b01b43bcad562dff7014adf5addeb311f` is dispatched and active.
+Science2905022(QN423) started scoring11:02:01.468; full initialization guard passed
+at122.713s, this time all scalar outputs also match native exactly. Eight-chain
+L-BFGS activated with accepted line searches and curvature pairs on all8chains;
+subsequentiterations/restart recorded.235focusedtests passed beforefreeze.
+QN4242905024 is pending after smoke2905023, itself after QN423success;
+smoke2905021 completed0:0. QN423 endpoint15:02:01, QN424 roughly19:10 subject
+to setup/queueing. Receipt `run_data/architecture-repair/deployment.json`;
+activation `run_data/architecture-repair/startup-check.json`. Never resubmit.
+
+Original BASIN4242905016 continues, endpoint14:43:50; original BASIN4232905018
+remains queued behind smoke2905017 and BASIN424. Existing U4202904809 is the
+user-authorized temporary third lane, expectedendpoint11:57:09.
+
+IMPORTANT: separately prepared BASIN423 numerical-guard repair source
+`372a0ed7c47c71a30957282909f40a01123ef5391e60cc127c09e4f795114d06` has264focusedtests passed and is now being dispatched after approval.
+User approved cancellation/replacement of exact pending Galvani/gfh527/gehler
+2905017 and2905018. Both now confirmedCANCELLEDwithzeroelapsed andno scored
+start. Exact authorization/readback are retained under the replacement run_data
+directory. DispatchPID60689 now submits the same frozen replacement; never
+duplicate that process. Prepared
+receipt `run_data/architecture-basin-repair/preparation.json`; the replacement
+keeps one4h BASIN423 arm after original BASIN424, no added scientific arm.
+Its deployment refuses unless oldpendingjobs bothCANCELLEDwithoutscoring.
+No heartbeat. Original frozen sources/outcomes unchanged.
+
+Failed original QN423 fullraw retained locally:6files4032596bytes, allhashes
+verified at11:03:03 under `run_data/architecture-search/failed423-retained/`;
+transferPID60127 complete. Actualfailedscreen passed the prospective repaired
+numericguard, with exactfullmeritranks. Originalattempt remainsfailed, notrescored.
+Failedallocation327s recorded in exactaccounting; aggregatecampaignaccounting
+closure remains for terminal. DeadoriginalQNfollowups2905013/2905014 remain
+blockedwithoutallocation; do not confuse them with active repairedQN jobs.
+
+## September22,10:53Shanghai: QN initialization guard failed; basin lane healthy
+
+Original QN423 job2905012 failed1:0 at10:44:55 after327allocation seconds,
+before QN search. Exact candidates/fingerprints/feasibility/selectedstarts match,
+but17screen losses differ by<=3.552713678800501e-15 andone merit by
+1.1368683772161603e-13. Both default/stable full merit rankings match.
+Original blocked followers2905013/2905014 remain unchanged, with no GPU allocation.
+BASIN424 job2905016 passed exact full initial-pool guard at109.982scoredseconds
+and is running; its original BASIN423 follow-up2905018 remains queued.
+Separate future-only QN validation repair is being prepared under
+`lab/architecture_repair/`, retaining original source/results. Only losses/merits
+may differ by<=1e-12 abs, rtol0; all points/selections/rankings/identities exact.
+No optimizer change or added topology/full-arm variant. Original QN timetable
+is superseded; basin endpoint remains14:43:50Shanghai.
+Evidence `run_data/architecture-search/observation-20260922-025302.json`,
+`initialization-difference.json`, hash-verified `failed423-values.npz`,
+`lab/architecture_repair/numerical-audit.json`. No heartbeat.
+
+## September22,10:41Shanghai: both architecture lanes running; two follow-ups queued
+
+ARCHITECTURE-SEARCH-001 source
+`c4d324090655b064c9ffc02b3235887fa17db094dbbb526a7fa1233075b5af23`.
+User approved two algorithms on two reused topologies: QN423→QN424 and
+BASIN424→BASIN423, each arm14400 scored seconds. Latest instruction explicitly
+allows existing U420 as a temporary third lane; BOTH new lanes eligible now.
+Native423/424 full raw controls verified.201 focused tests passed before freeze.
+All eight allocations submitted under the same frozen deployment. Original
+upload returned a close timeout after all bytes arrived; remote archive hash
+matched and same-identity transport recoveryPID57677 finished dispatch.
+Science2905012(QN423) and2905016(BASIN424) RUNNING since10:39:28/10:40:10;
+smokes2905010/2905015 COMPLETED0:0. Science2905014(QN424) and2905018(BASIN423)
+PENDING after own smokes2905013/2905017, themselves after corresponding first
+science success. Full identities/scripts/dependencies read back; both science
+pre-evaluation rows match native bases/seeds and have zero entry evaluations.
+Scoring clocks started10:42:50.128(QN423) and10:43:50.110(BASIN424)Shanghai,
+zero entry evaluations. Expected endpoints14:42:50/14:43:50; second arms around
+18:50–19:00 subject to setup/queueing. Exact initial-pool guards still being
+observed. Receipt and evidence:
+`run_data/architecture-search/deployment.json`, `prepared-c4d324090655/dispatched.json`
+and `observation-20260922-024410.json`. Do not resubmit.
+No heartbeat, automatic expansion, retry or competition submission change.
+Schedule-level allocation estimate18h40GPU; no standing cumulative GPU cap.
+Design: `docs/research/2026-09-22-architecture-search.md`; exact algorithm,
+validation and decision contract `lab/architecture_search/preregistration.md`.
+No experimental endpoint or performance benefit claimed yet.
+
+## September22: authorization is per experiment or schedule
+
+User clarified that there is no standing cumulative GPU-hour cap. Approval covers
+the particular experiment or schedule, including its runs, duration and concurrency.
+GPU-hour totals are estimates/accounting for that scope, not a remaining allowance
+or a reason to request a separate cap increase. Ask only when the proposed work
+extends beyond the approved experiment/schedule. This does not authorize additional
+unspecified runs. Existing scheduler walltimes and frozen campaign sources remain
+unchanged. Earlier 40/44/47-hour budget wording is historical and superseded by
+this clarification for future authorization decisions.
+
+## September22,09:47Shanghai: 424 pair complete; fixed loses, panel harm gate fails
+
+Native424 job2903323 completed0:0 at08:33:44, loss0.15167487074229605.
+Fixed424 job2903325 completed0:0 at09:46:24, loss0.18724516197452132;
+U-minus-N=+0.03557029123222527. All8192 proposals activated in857.554s;
+full4h budgets complete, exact-source remote curves independently reconstructed.
+Native424 full raw/arrays/curve locally validate. Both424 full local curves are now hash-verified with reconstructed endpoints.
+Transfer PID50283 finished at10:00:28Shanghai. All four423/424 arms now pass
+complete local raw/array/curve verification, including U424; see
+`run_data/fixed-replication/retained-20260922/local-verification.json`.
+Final controller/accounting closure remains pending.
+
+Prospective423/424 panel: deltas-0.5631926661 and+0.0355702912, equal-topology
+mean-0.2638111874. Mean criterion passes but424 exceeds the frozen+0.02 harm
+bound: gate for proposing a larger panel fails. No promotion/generalization/rank
+claim. Earlier419/421 slight losses remain a separate cohort. Existing U420
+job2904809 verified RUNNING09:47 with full proposal/handoff and selected-start
+files present; frozen initial-pool guard reached before Adam. Endpoint due11:57:09.
+No new experiments or heartbeat. Schedule authorization remains per experiment,
+not a cumulative GPU-hour cap. Evidence: `run_data/morning424-20260922/paired-summary.json`,
+`run_data/native424-20260922/local-verification.json` and exact observation
+`run_data/fixed-replication/prepared-bc84f727f840/observation-20260922-014642.json`.
+
+## September22,07:58Shanghai: U420 scoring; three lanes active
+
+User approved one extra four-hour fixed-proposal+Adam arm and combined47GPU-hour
+cap. FIXED-EXISTING-003 sourcefd4e211b16d20e64f556b5b442fac00741147c40aad38a0ab89d0dd0bfacf640
+reuses fully validated native420 loss0.32627878654238446, matching all seeds,
+base/forks and initial1024-point pool.145 focused source/control tests pass.
+Live exact predecessor budget41.860277778h plus new4h40 hard reservation gives
+46.526944444h maximum. Existing424 jobs unchanged; third lane authorized only
+for this arm. Science2904809 RUNNING since07:52:34; smoke2904808 COMPLETED0:0.
+Full frozen source/script/job identities verified; scored start07:57:08.993Shanghai,
+zero entry evaluations, native base/forks/source and A100 runtime checks pass.
+Expected full4h endpoint11:57:09. Warmup memory error recovered as in native420.
+Initial1024pool guard remains enforced; full activation/endpoint validation pending.
+Dispatch complete via same-identity transport recoveryPID44079; never rerun.
+Heartbeat remains paused. Both424 jobs verified RUNNING at07:52.
+
+Completed-evidence raw transferPID39943 finished07:43Shanghai. Both inventories
+locally hash-verified; all seven native/fixed arms validate completely including
+full pools/curves. DE420 still has tiny strict arithmetic replay differences
+(maxabs3.55e-15 first mismatch); preserve original frozen validator and outcome.
+No final controller/accounting closure claimed.424 live artifacts await terminal.
+Evidence: run_data/{proposal-followup,fixed-replication}/retained-20260922/local-verification.json.
+
+## September22,07:14Shanghai: large423 win, small421 loss; raw transfer active
+
+Overnight full4h losses:421 U0.1467351035 versus N0.1404546309, delta+0.0062804726;
+423 U-0.2065099613 versus N0.3566827048, delta-0.5631926661. All four succeeded;
+full downloaded curves locally hash-verified and exact-cutoff endpoints reconstructed.
+423 fixed was behind at1h, ahead at2h, negative by2h06m19s. This is one large
+new-case win, not a generalization/promotion/rank claim. Original419/421 both lost
+slightly; keep cohorts separate. Full first evaluation:
+`docs/research/2026-09-22-overnight-first-results.md`.
+
+Original campaign all13jobs terminal0:0 (DE422scientifically skipped); successor
+2903320completed0:0 at05:41:09. Both424jobs RUNNING: native2903323 endpoint due
+08:33:33; fixed2903325 due09:46:14. These derive from actual scored starts.
+No failures/new launches/schedule changes; heartbeat remains PAUSED per user.
+
+Resumable raw retention PID39943, `run_data/overnight-20260922/pull-completed.py`.
+Check exactPID and `progress.json` before restarting.284files255589146bytes in
+current completed-evidence inventories;137813733bytes reused from prior retention,
+about117.8MBnew transfer. Small metadata and four overnight full curves verified;
+bulk arrays/full pool checks still transferring. Live424 mutable artifacts excluded
+until terminal. DE420 strict local arithmetic replay limitation remains unchanged.
+No final raw/controller/accounting closure claimed yet.
+
+## September22,01:20Shanghai: fixed421 finished; native comparison running
+
+Exact jobs2902214 and2903320 are RUNNING. Fixed421 completed its full4h budget
+successfully at loss0.14673510350052746;8192proposals,888.46s proposal time.
+Native421 scored start00:28:17, endpoint due04:28:17. No paired gain can be judged
+yet. Native423 remains in its first4h arm, due01:35:24, then fixed423 follows.
+Morning424jobs2903323/2903325 remain pending on correct dependencies. Expected
+final ends08:40/09:50 remain estimates. No new failures or schedule changes in
+compact readback. Full local421 raw/curve validation remains pending.
+Evidence: `run_data/proposal-followup/prepared-3e0a0f024858/observation-20260921-172027.json`
+and `run_data/fixed-replication/prepared-bc84f727f840/observation-20260921-172025.json`.
+Heartbeat remains PAUSED as requested; no new jobs launched.
+
+## September21,21:38Shanghai: both lanes scoring; overnight graph fully verified
+
+New science2903320 recovered its warmup memory error and started N423 scoring at
+21:35:24 with entry_eval_count0. By21:39 it retained the full1024-point screen
+and16selected main-search starts (header observation; full arrays due at terminal).
+Existing2902214 continues U/N421. All six new
+source/script/job identities and dependency readbacks verified; dispatch complete.
+Following jobs2903323 N424 and2903325 U424 replace only their respective finished
+lanes. Expected final ends08:40/09:50 September22, subject to queue/setup; no more
+than2concurrent GPUs. Full timetable: `run_data/fixed-replication/timetable.md`.
+New sourcebc84f727f8409a9fd489daeb54d45f3889f4f1a26ddcd900af474b751cf11eab.
+Evidence: `run_data/fixed-replication/prepared-bc84f727f840/dispatch-verification.json`.
+Heartbeat PAUSED by user request; cluster jobs and dependencies persist with laptop
+closed. Resume observation/raw verification manually later. No further launches.
+
+## September21,21:36Shanghai: second allocation running; all follow-ups submitted
+
+FIXED-REPLICATION-002 sourcebc84f727f840: science2903320 (N/U423 sequential),
+2903323 (N424 after existing2902214),2903325 (U424 after new2903320).
+Infrastructure2903319/2903322/2903324. All six immutable source/script/job and
+scheduler dependencies verified. Second allocation started21:29:38; existing
+2902214 remains RUNNING. Runtime/zero-entry/freshness probes pass. At21:35:58
+new N423 had warmup OOM but no scored-start marker; recovery verification ongoing.
+Dispatch finished; do not rerun PID12768/dispatcher. Six-ID receipt:
+`run_data/fixed-replication/prepared-bc84f727f840/dispatched.json`.
+User asked for NO heartbeat; `learn2design-two-lane-overnight-comparisons` is PAUSED.
+All dependent jobs are durable on cluster and do not require this laptop.
+
+Original first-wave raw transfer finished:33files137813733bytes, all exact hashes
+verified locally. N419/U419/N420 full validators pass. DE420 strict local replay
+fails at tiny coordinate differences (first maxabs3.55e-15); remote frozen gate
+passed. Preserve strict validator and investigate arithmetic/runtime before full
+local closure. No retry or scientific result change. Details and original local
+interpreter error in `run_data/proposal-followup/retention-note.md` and
+`first-wave-20260921/verification.json`. Controllers/logs/421 and accounting still due.
+
+## September21,21:23Shanghai: second lane authorized and dispatching
+
+User explicitly requested a second active lane and work through roughly09:00;
+approved an increased44GPU-hour overnight envelope including PROPOSAL-FOLLOWUP-001.
+New FIXED-REPLICATION-002 sourcebc84f727f8409a9fd489daeb54d45f3889f4f1a26ddcd900af474b751cf11eab
+adds N/U423 sequential on the free lane, then N424 after existing2902214 and
+U424 after new423pair. Three new science allocations plus three smoke jobs;
+maximum2GPUs across both campaigns. Full4h arms, no DE retry or source changes.
+Hard new18GPU-hours plus predecessor terminal actual/running cap24.923611111
+is42.923611111, below44. Only matching reservations resized; no actual usage
+charged yet. Preserve original reservation limit and exact accounting evidence.
+145focused tests passed. Dispatch PID12768; do not duplicate.
+User subsequently requested no heartbeat because laptop will close. Automation
+`learn2design-two-lane-overnight-comparisons` is PAUSED. Cluster Slurm graph runs
+independently; resume observation/raw retention manually after reconnecting. Pointer:
+`run_data/fixed-replication/deployment.json`; frozen protocol:
+`lab/fixed_replication/preregistration.md`. Expected final endpoints near09:45–10:00
+September22 if promptly allocated; noon hard queue ceiling, full late arms skip.
+Existing2902214 and all original scientific gates/results remain unchanged.
+
+## September 21, 21:12 Shanghai: first wave complete; one overnight lane active
+
+All four initial science jobs completed 0:0. Remote validated four-hour losses:
+419 native 0.2608820362, fixed 0.2729814555 (fixed-minus-native +0.0120994193);
+420 native 0.3262787865, DE 0.4126896215 (DE-minus-native +0.0864108349).
+Both candidates were worse on their respective fresh cases. Both proposal arms
+completed 8192 evaluations; proposal runtimes 854.3s fixed and 892.7s DE.
+Gate2902212 admitted fixed within the frozen +0.02 replication bound, not as a
+win; rejected DE. Job2902216 skipped topology422 without scoring. No reassignment.
+Only science2902214 is RUNNING: fixed421 scored start20:23:24, endpoint expected
+00:23 September22, then full native421 arm; pair expected around04:30. Allocation
+hard end04:53:45; campaign deadline09:00. No other campaign jobs are queued.
+Source/job/script identities checked; full local raw verification remains pending.
+Completed arms0-3 retention started with helper `run_data/proposal-followup/retain-first-wave.py`;
+check `retention-progress.json` and its exact PID before retrying. Active arm files
+are excluded from this partial retention. No campaign accounting closure yet.
+Evidence: `run_data/proposal-followup/prepared-3e0a0f024858/observation-20260921-131149.json`.
+
+## September21,16:26Shanghai: all four initial science arms scoring
+
+All four exact science jobs2902204/2902206/2902208/2902211 are RUNNING.
+Scored starts: N41916:06:09, U41916:06:45, N42016:07:02, DE42016:17:42.
+Full four-hour endpoints due around20:06–20:18today; supersedes earlier late
+queue estimates below. Gate2902212 and both full follow-up pairs remain pending.
+If admitted with prompt allocation, overnight pairs can finish approximately
+04:30–05:00September22;09:00deadline remains, with no shortening/replacements.
+
+Exact source/job/script identities and all four runtime/zero-evaluation probes
+validated locally; paired base, donor population and fork identities match.
+Fixed arm has recorded256x32=8192proposals,1024handoff candidates and16starts;
+both native controls also retained16starts. DE has its1024-point initial screen;
+its completed proposal/evolution arrays were not yet present at16:26.
+Header observation is activation evidence only: full arrays/DE replay and endpoint
+validation remain due at terminal. No scientific failure result is recorded.
+All four stderr OOM diagnostics precede their successful scored-clock starts;
+classify these as recovered native warmup diagnostics per public_reference/phases.py,
+not as terminal arm failures. Preserve logs and check final phase records.
+Evidence: `run_data/proposal-followup/prepared-3e0a0f024858/observation-20260921-082435.json`
+and `phases-20260921-082604/validation.json` alongside that observation.
+Current full timetable: `run_data/proposal-followup/timetable.md`.
+
+## September21,16:02Shanghai: first science job running; later queue estimates delay gate
+
+Source3e0a0f024858: science2902204 started setup16:01:06. No scored clock marker
+at16:01:49. Science2902206/2902208/2902211 remain queued; current scheduler
+starts16:36:44/19:44:38/20:27:22. All four initial infrastructure probes completed.
+These estimates supersede the optimistic simultaneous-start scenario below.
+If they hold and setup takes roughly5minutes, last first-wave endpoint is near
+00:32September22. Conditional8h pairs may therefore skip against09:00deadline;
+08:35allocation needs a start by00:25. Do not shorten or replace them.
+All13exact identities/source/scripts verified; current full timetable:
+`run_data/proposal-followup/timetable.md`. Observation:
+`run_data/proposal-followup/prepared-3e0a0f024858/observation-20260921-080149.json`.
+
+## September 21, 15:59 Shanghai: all overnight follow-up jobs submitted
+
+PROPOSAL-FOLLOWUP-001 source `3e0a0f024858399cd55fafc9728aba9a4896cc3562ba3b53ea4c3f7f8e063138`.
+Four initial science jobs:2902204 N419,2902206 U419,2902208 N420,2902211 DE420.
+Conditional sequential pairs:2902214 U/N421 and2902216 DE/N422. Gate2902212.
+Infrastructure:2902202/2902205/2902207/2902209/2902213/2902215.
+All13 immutable source/job/script identities read back. Currently all queued;
+setup estimates16:37–16:52, scientific starts unknown until dependencies clear.
+Planning estimate only: initial results around21:00 and admitted pairs around
+05:15 tomorrow if science resources are promptly available. Queue delay can shift
+these; late full pairs skip. Scheduler science/gate deadline09:00 September22.
+Hard reservation36h05GPU against separately authorized40hours; four lanes then
+at most two. Full schedule: `run_data/proposal-followup/timetable.md`.
+Receipt: `run_data/proposal-followup/prepared-3e0a0f024858/dispatched.json`.
+141 focused tests passed; N/U factory unchanged, new DE proposal dynamics replayed
+in tests. Previous CMA campaign is fully raw-verified and accounted (327files,
+24.488333333GPU-hours;25.172222222including original failed attempt).
+Local dispatch completed; do not rerun it. Heartbeat monitors exact existing IDs,
+retains results and closes once. No competition submission changed.
+
+## September 21, 15:56 Shanghai: prior raw closure complete; new dispatch underway
+
+CMA-POPULATION-001R is fully closed:327 files (221994067 bytes) verified locally,
+six complete four-hour endpoints, all handoff pools, selected starts, proposal
+activation and cutoff curves reconstructed. Exact24.488333333GPU-hours charged
+once; its matching reservation removed. Including original failed attempt,
+25.172222222GPU-hours were consumed from the previous48-hour envelope.
+Closure: `run_data/cma-population-repair/terminal-20260921/closure.json`;
+additional controller/observer retention: `terminal-controls-20260921/receipt.json`.
+CMA gate remains rejected; both conditional pairs skipped; no promotion.
+
+PROPOSAL-FOLLOWUP-001 source3e0a0f024858 is now dispatching via exact local
+PID93499. Do not start another dispatcher. Source, remote root and accepted jobs
+are persisted incrementally in `run_data/proposal-followup/deployment.json`.
+Four initial science lanes followed by two conditional sequential pairs;
+36h05GPU maximum against the separately authorized40hours. The updated heartbeat
+`learn2design-six-lane-cma-results` monitors this successor and terminal closure.
+
+## September 21, 15:36 Shanghai: additional overnight campaign authorized
+
+User approved up to **40 additional GPU-hours**, four initial four-hour lanes,
+then at most two lanes, aiming to finish by September 22, 09:00 Shanghai.
+This supersedes the earlier no-successor authorization statement below.
+Preparing PROPOSAL-FOLLOWUP-001: N/U on fresh419, N/DE on fresh420;
+conditional U/N421 and DE/N422 sequential four-hour pairs. Hard reservation
+36h05GPU including all infrastructure. Frozen protocol:
+`lab/proposal_followup/preregistration.md`. Not submitted yet.
+Prepared source `3e0a0f024858399cd55fafc9728aba9a4896cc3562ba3b53ea4c3f7f8e063138`;
+141 focused tests passed. Exact local continuation PID93499 waits for retention,
+then verifies/closes CMA001R and dispatches the approved new source once. Check
+`run_data/proposal-followup/continuation-worker.json` and exact PID before acting;
+do not start another dispatcher. New receipt appears at
+`run_data/proposal-followup/deployment.json` after closure and preflight.
+Previous CMA raw retention continues under exact PID92300. Terminal accounting
+for smoke2901795/2901797 was recovered without submission or source changes;
+original observer-timeout outcomes remain preserved. Full raw verification and
+once-only accounting remain prerequisites for new dispatch.
+
+## September 21, 15:18 Shanghai: CMA comparison terminal; gate rejected
+
+All17 exact campaign jobs completed0:0. Six four-hour development arms succeeded;
+both conditional lanes recorded skipped after the gate rejected continuation.
+No CMA-POPULATION-001R jobs remain scheduled. Native/fixed/CMA endpoint losses:
+415:0.3338955816/0.2635250085/0.4162019238;
+416:0.1678490962/0.1655804704/0.1652507343.
+C-minus-N mean+0.0398539901 and C-minus-U mean+0.0761735896 fail the frozen
+-0.02/-0.01gain thresholds. All four proposal arms completed8192evaluations in
+891.7–897.6seconds. Fixed proposals show a development signal, not fresh confirmation.
+No promotion, replacement, successor or additional compute authorized.
+Source/job/script and compact controller/result hashes retained in
+`run_data/cma-population-repair/prepared-c882cdf28533/compact-results-20260921-071830.json`.
+Full raw retention is in progress:255files,221959969bytes in the current inventory.
+Check exact local PID in `run_data/cma-population-repair/retention-progress.json`
+before retrying; worker `retain-terminal.py` is active. Some detached terminal
+controller records were absent at inventory time; reconcile/read back after transfer.
+Exact allocated use24.488333333GPU-hours is observed, not yet charged in the usage
+ledger; account once at closure and remove only this source's matching reservation.
+Including original failed attempt:25.172222222GPU-hours against48authorized.
+Heartbeat remains active solely for raw verification/controller/accounting closure.
+
+## September 21, 11:50 Shanghai: proposal stage active; EXP124 raw closure complete
+
+All six CMA-POPULATION-001R development jobs are RUNNING, with no recorded failures.
+Each U/C arm has retained256 batches of32 proposals (8192 candidates), a1024-point
+handoff pool and16 selected starts. Both native controls also reached main search.
+Source/job/script identities verified; this is activation evidence, not an endpoint gain.
+Full local proposal/curve validation is due at terminal. First-wave scored endpoints
+expected15:03–15:15today; both conditional follow-up lanes still await the full gate.
+If admitted and resources are promptly available, follow-ups could end around23:30today;
+queue/setup delays remain possible. Supersedes earlier queued-start estimates below.
+Evidence: `run_data/cma-population-repair/prepared-c882cdf28533/phase-observation-20260921-0352.json`;
+updated full timetable: `run_data/cma-population-repair/timetable.md`.
+
+EXP124 is now locally closed:294files (237280112bytes),20arms, full raw arrays,
+covariance transforms, cutoff curves and both frozen gates verified. Development
+C-minus-N remains+0.0498353738 worse;413/414confirmation did not launch.
+Exact jobs2898293/2898294 terminal0:0;54.118888889allocated GPU-hours charged once,
+only the matching EXP124reservation removed. This is older campaign accounting,
+separate from the new48GPU-hour envelope. Original source/outcomes and remote data
+preserved. Closure: `run_data/exp124/terminal-20260921/closure.json`.
+Heartbeat remains active for the unfinished CMA campaign; no new compute authorized.
+
+## September21,11:05Shanghai: corrected scoring started; queue delays later lanes
+
+Sourcec882cdf28533: jobs2901783/2901785/2901787 began scored clocks at11:02:41,
+11:02:57 and11:02:55 respectively. Full results are due approximately15:03today.
+No worker failure reported in this readback. Jobs2901789/2901791/2901793 remain
+queued, with provisional Slurm starts12:00,14:50,15:33. Full timetable:
+`run_data/cma-population-repair/timetable.md` and source-bound scheduler/clock
+records beside the dispatch receipt. These are not guaranteed starts. If the
+complete development gate passes and queue estimates hold, the two conditional
+8scored-hour lanes could finish around04:00September22, later with queue delays.
+The user authorized full scored budgets, not a fixed calendar cutoff.
+
+
+## September 21, 11:02 Shanghai: corrected campaign fully submitted
+
+CMA-POPULATION-001R source `c882cdf2853358b32fb8529bea6bd214f8cacd37dfb10c0622fce48a08e20f2c`.
+Initial science2901783/2901785/2901787/2901789/2901791/2901793; gate2901794;
+conditional follow-up science2901796/2901798. Full17identities and exact batch
+scripts: `run_data/cma-population-repair/prepared-c882cdf28533/dispatched.json`.
+At11:00, first three are RUNNING in setup; remaining first-wave jobs await
+resources/priority. Scheduler predicted12:00 and14:50 starts for two queued
+workers; these are provisional, and the last start was unknown. No guaranteed
+simultaneous six-GPU burst or completion deadline. Full four-hour budgets remain.
+Heartbeat `learn2design-six-lane-cma-results` now tracks only this new source plus
+EXP124 retention. Prior failed17jobs are all terminal and closed.
+EXP124 transfer is resumable in `run_data/exp124/retain-and-verify.py`; check
+`retention-progress.json` and the exact PID in `retention-worker.json` before
+starting another transfer. It has at most3bounded attempts. Do not duplicate it.
+
+## September 21: first wide batch failed at integration; bounded repair prepared
+
+CMA-POPULATION-001 source607d6909e9ff is terminal. Six scientific arms failed
+at `unexpected native fingerprint configuration` after their1024-point screens.
+Native requests three return values whenever screen_diverse exceeds chain count,
+even with the fingerprint selection option empty. The new wrapper assumed two;
+this was our integration error. No proposal/main-search endpoint evidence exists.
+Gate2901774 rejected continuation, and2901776/2901778 skipped scoring. All17jobs
+are terminal,293raw files (1,534,062bytes) verified,0.683888889GPU-hours charged once.
+Receipt: `run_data/cma-population/terminal-20260921/closure.json`.
+
+The future wrapper now preserves original/proposed fingerprints. Actual native
+class integration tests cover this path and exact control equality. A separate
+CMA-POPULATION-001R repair keeps all methods/settings/gates, reuses415/416 as
+explicitly previously screened development cases, and preserves unscored417/418.
+Original source/data remain immutable. This operator-reviewed engineering repair
+fulfills the existing user request within the same48GPU-hours: actual failed
+spend plus new hard reservation is46.100555556GPU-hours. See
+`lab/cma_population/preregistration.md` and `run_data/cma-population-repair/`.
+
+
+## September 21, 10:42 Shanghai: six-lane campaign submitted; third-lane raw closure complete
+
+Pilot and overnight: all139 raw files (58,233,368bytes) retained locally and
+matched to remote hashes. Full starting pools, selected starts, interventions,
+untouched survivors, cleared reset moments/archives and exact-cutoff endpoints
+all independently verify. Receipts: `run_data/stalled-chains/terminal-20260921/closure.json`
+and `run_data/stalled-chains-overnight/terminal-20260921/closure.json`.
+Exact accounting rechecked;11.596388889GPU-hours remains charged once.
+Old heartbeat remains PAUSED; all remote data retained. EXP124 raw retrieval is
+now in progress; its original source and outcomes remain unchanged.
+
+User authorized48GPU-hours and an initial wide batch followed by two lanes.
+CMA-POPULATION-001 is frozen and submitted: N/U/C on415/416, six independent
+four-hour workers; only after the complete development gate passes, two lanes
+run417 C/N and418 S/C sequential full pairs. Allocation cap45h25GPU including
+setup; no expansion. Source `607d6909e9ff` (full fingerprint in preparation receipt),
+127focused tests pass. See `lab/cma_population/preregistration.md` and
+`run_data/cma-population/deployment.json` for exact live dispatch identities.
+Science IDs2901763/2901765/2901767/2901769/2901771/2901773 form wave one.
+Gate2901774 admits conditional science2901776/2901778. Full exact controller
+identities and infrastructure IDs are in `run_data/cma-population/prepared-607d6909e9ff/dispatched.json`.
+Heartbeat `learn2design-six-lane-cma-results` is ACTIVE at20-minute intervals,
+quiet while unchanged. The11 local per-job observers were stopped after dispatch
+to consolidate monitoring: SSH reported a session-limit refusal. Remote Slurm
+jobs/controllers remain untouched. Receipt: `local-observer-consolidation.json`
+beside the dispatch receipt. Queue times are estimates, not a simultaneous-start reservation.
+
+## September 21, 10:00 Shanghai: queue empty; Round 3 strategy reset
+
+A fresh authenticated `squeue -u gfh527` on mlcloud-galvani returned no jobs.
+There is no remaining timetable in that user's Galvani queue. No new jobs were
+submitted. Earlier dated RUNNING/PENDING entries below are historical records.
+User prioritizes the strongest Round 3 approach, including several days of
+learning/data work. [Strategy reset](docs/research/2026-09-21-round3-strategy-reset.md)
+records competing architecture hypotheses, meta-learning targets, parameter
+interactions and validation sequence; it is not a frozen or authorized campaign.
+Existing third-lane local evidence closure remains incomplete as recorded below.
+
+## September 21, 09:50 Shanghai: third lane finished; small full-budget gain
+
+Live exact-identity readback confirms pilot 2900124 COMPLETED 0:0 at 00:11:32
+Shanghai and overnight 2900143 COMPLETED 0:0 at 08:21:22. Both infrastructure
+jobs 2900123/2900142 also completed 0:0. The scheduled third lane is terminal.
+Observation: `run_data/stalled-chains/morning-observation-20260921.json`.
+
+Pilot: all six arms succeeded; intervention activated on both reused topologies.
+P-minus-native losses were +0.0317574183 (402) and +0.0118735241 (408),
+mean +0.0218154712 worse. Mean P-minus-submission was +0.0024114594 worse.
+The pilot failed its superiority gate but passed the separate prospectively
+approved overnight continuation bounds; the full pair therefore ran on 402.
+
+Four-hour result: candidate 0.16326106040350724, native 0.16786593227218963,
+delta -0.004604871868682386. This is a small win on one reused diagnostic,
+below the -0.01 threshold for proposing broader replication. No promotion or
+successor. No four-hour submission comparator was scheduled in this lane.
+EXP124 remains terminal and unchanged; no replacement experiments were launched.
+
+Initial source/job identities, scheduler records and controller result JSON were
+read successfully. Subsequent bulk retention of both campaigns and a small
+accounting refresh each hit bounded 60-second SSH timeouts. Full local raw-array,
+curve and invariant validation remains incomplete; preserve all remote evidence.
+The overnight heartbeat is already PAUSED. As it is past 09:15 Shanghai, stop
+repeated access attempts and retain this limitation for later closure. Allocation
+use from the successful scheduler readback: 12,386 + 29,361 GPU-seconds,
+11.596388889 GPU-hours total; infrastructure elapsed seconds were zero.
+
+## September 20, 23:27 Shanghai: pilot 4/6 complete; EXP124 terminal
+
+Live identity-checked snapshot: `run_data/stalled-chains/update-20260920-152718.json`.
+Pilot 2900124 remains RUNNING. Completed 30-minute losses on topology 402:
+native N 0.47076100664801673, stalled-chain P 0.5025184249024097,
+submission-recipe S 0.492934204965198. P is worse by 0.0317574183 versus N
+and 0.0095842199 versus S. Initial screen and selected-start fingerprints match
+across these arms. P replaced slots 11/1 at 900.96 seconds; subsequent sampled
+states show both reaching feasibility, but neither beats the global incumbent.
+This is activation without an endpoint gain on one reused short diagnostic.
+
+S408 completed at 0.37788276357454936; P408 is scoring and has activated
+replacement of slots 8/5. N408 is still unstarted. Pilot completion is estimated
+around September 21, 00:12 Shanghai, subject to arm/setup time. Overnight jobs
+2900142/2900143 remain pending on their original dependencies. The full pilot
+must pass the frozen continuation gate before the four-hour P/N pair runs;
+expected finish remains around 08:30, with the existing 09:00 deadline.
+Completed result hashes were checked remotely; full local array retention and
+validation remain pending. No campaign, submission or schedule changes.
+
+Independent EXP124 job 2898294 completed 0:0 at 22:19:28 Shanghai after 97,414
+allocation seconds on two GPUs. Its complete development panel failed the gate:
+equal-topology candidate mean 0.2258973465 versus native 0.1760619727,
+refine64 0.1668284177 and submission recipe 0.1788900635. Conditional fresh
+413/414 work did not launch. This rejects the tested configuration, not all donor
+proposals. Exact terminal-summary bytes retained and SHA256 verified at
+`run_data/exp124/terminal-summary-20260920.json`; full local closure and once-only
+GPU accounting remain pending. EXP124 sources, gates and records are unchanged.
+
+## September20,21:24Shanghai: first third-lane control complete
+
+Exact pilot2900124still RUNNING; N402completed its30minprefix at
+0.47076100664801673,17024evaluations,1801.062s. P402began scoring21:23:55Shanghai.
+No candidate endpoint or paired effect yet. Overnight2900142/2900143remain
+PENDING dependencies. Source-bound receipt:
+run_data/stalled-chains/observation-20260920-132407.json.
+
+Locally verified raw result hash, exact-cutoff curve endpoint, runtime gate and
+unchanged control intervention arrays. Counterfactual detector selected slots11/1
+at900.761s; N correctly did not replace them. This establishes an opportunity to
+act, not candidate activation or benefit. Partial local validation:
+run_data/stalled-chains/retained/arms/0/partial-local-validation.json.
+Initial-screen/selected-start array transfer remains incomplete after bounded
+rsync/chunk timeouts; preserve remote evidence and finish retention later. No
+changes to frozen work, job schedule, gates, submissions or EXP124.
+
+## September20,21:00Shanghai: full overnight third-lane pair queued
+
+User approved extending this lane through roughly09:00Shanghai September21.
+Galvani/gfh527/gehler jobs2900142(infrastructure) and2900143(science) are PENDING
+with exact dependencies afterany:2900124 and afterok:2900142 respectively.
+Both scheduler deadlines read back as03:00CEST September21 =09:00Shanghai.
+Science requests one A100,4CPUs32GiB,8h30max;126focused tests passed.
+Sourceb56f08c04c90985ee412b4925b23699bdd7582f8387b9e0bfea5fa123ab9d889.
+Receipt: run_data/stalled-chains-overnight/prepared-b56f08c04c90/dispatched.json;
+scheduler verification: dependency-deadline-readback.json beside it.
+Remote root: /mnt/lustre/work/gehler/gfh527/learn2design/stalled-overnight-20260920-125904-b56f08c0.
+
+[Overnight protocol](lab/stalled_chains/overnight.md) checks all six pilot results
+before any further scoring. Valid activation with mean early harm<=0.05 and
+worst harm<=0.15permits one P/N four-hour pair on402if its intervention fired,
+otherwise408. Selection is by activation, not score gain. Insufficient time,
+failed/inactive or grossly harmful pilot => no further scored work. Existing
+pilot source is preserved; this is a new frozen campaign. Both cases are reused,
+and one full pair cannot establish broad superiority or promotion.
+Expected run roughly00:15–08:30Shanghai, queue/setup dependent. No further jobs.
+
+Heartbeat learn2design-overnight-third-lane-results is ACTIVE every20minutes in
+this task to observe exact IDs, retain results/accounting and provide a morning
+update. It cannot relaunch, replace, cancel released jobs or change submissions.
+It pauses after closure, or reports once and pauses after09:15if access prevents
+closure. EXP124remains independent and unchanged.
+
+## September20,20:45Shanghai: third-lane stalled-chain pilot running
+
+User authorized a short pilot. Galvani/gfh527/gehler infrastructure job2900123
+completed0:0; science2900124is RUNNING on one A100,4CPUs/32GiB,3h55cap.
+Source8e5de48ce8a1b7343eccfbb07dd10dddb8dc9bbf441655376af7b87ea2007a30.
+Receipt: run_data/stalled-chains/prepared-8e5de48ce8a1/dispatched.json.
+Remote root: /mnt/lustre/work/gehler/gfh527/learn2design/stalled-chains-20260920-124424-8e5de48c.
+
+[Prospective protocol](lab/stalled_chains/protocol.md): complete native N versus
+one extra per-chain stalled-slot donor replacement P, plus submission213recipe S.
+Reused402: N/P/S; reused408: S/P/N; six30minprefixes, three scored GPU-hours.
+Nominal4hschedules retained. At15min, replace at most two individually stalled
+slots, excluding the best two and recently natively restarted slots. N/Srecord
+counterfactual choices. Full source/package checks and114focused tests passed.
+No gain claim, fresh evidence, four-hour comparison or automatic successor.
+Expected finish around midnight–00:30September21Shanghai; hard cap00:40:06,
+subject to initial setup/arm completion. Runtime/base/corpus probe passed with zero pre-clock evaluations. First N402
+scoring began20:49:34Shanghai; complete screen and selected-start arrays exist.
+The initial native warmup memory error recovered through its unchanged batch8
+retry; scoring evidence confirms recovery, not a failed experiment. EXP124job2898294continues independently; no changes to its frozen gates.
+Preserve remote evidence; accounting and result retention due after terminal.
+
+## September20: official Round2 imported and assessed
+
+Official public release pinned at53c672eca12dc36ef8e3ada91fed802ab4325bab confirms
+s_boehler rank10/60, score0.17857579991714168; no failed/fallback runs. Fifth place
+0.08830965538941919; winner-0.2107613631293821. All367Round2files plus leaderboard
+image, Round1and support documents retained under run_data/official_round2/53c672eca12d/.
+637files match pinned Git blobs; official manifests and every mean validate.
+Round2:600runs/3600checkpoints. Runs8/10 explain94.2%of the net gap to fifth;
+leader wins9/10. No calibrated top5expectation was established by EXP109/112.
+See [result and reference review](docs/research/2026-09-20-round2-results-review.md).
+Eight direct public forks audited; two additional inspectable approaches found,
+without verified Round2top5source or evidence of stronger performance.
+Organizer email reports compatibility repairs; original213bytes preserved.
+No new compute, portal changes, external messages or remote campaign actions.
+
 ## September20: recorder smoke completed; measured replay verified
 
 User authorized an additional recorder-only lane. Galvani/gfh527/gehler jobs
