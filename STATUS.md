@@ -1,8 +1,8 @@
 # Current Learn2Design status
 
-Updated September 22, 2026 for the September 23 handoff. This is a **local evidence
-briefing**, not a fresh cluster observation. Replace current summaries when facts
-change; do not prepend an unlimited chronology. Older records are archived below.
+Updated September 23, 2026 around 00:38 Shanghai after the first-wave check.
+Cluster observations below are timestamped, not continuous monitoring. Replace
+current summaries when facts change; older records are archived below.
 
 ## Read next
 
@@ -43,11 +43,17 @@ Read `docs/operations/mlcloud.md` before any separately requested cluster action
 | 2 | EXCHANGE424 2906318 /2906303 | EXCHANGE423 2906325 /2906322 | MATURE424 2906492 /2906446 |
 | 3 | SPG423 2906323 /2906321 | SPG424 2906326 /2906324 | none |
 
-First arms were last verified scoring around **20:30 Shanghai September 22**;
-MATURE dependencies were verified around **21:12**. No fresh SSH status has been
-collected during the paper/research/context cleanup. Nominal first endpoints are
-00:22–00:27 September 23, second arms about 04:30–04:45, MATURE about 08:30–08:45.
-Queue/setup delays and failed predecessors can change this timetable.
+First arms **completed successfully**, verified September23 around00:33 Shanghai:
+RELAX423 **0.430631**, EXCHANGE424 **0.318798**, SPG423 **1.787041**; all lose to
+their same-case native and fixed+Adam controls. Result/curve hashes and endpoint
+reconstruction checked remotely; full local array replay is pending.
+[First-wave evidence and retention](docs/research/2026-09-23-first-wave-results.md).
+
+Second science jobs2906320/2906325/2906326 were RUNNING at that observation.
+Expected scored endpoints about04:31–04:40 Shanghai, subject to setup; MATURE
+successors remain scheduled about08:30–08:45, not separately re-observed.
+The user deferred large downloads until hotel Wi-Fi tomorrow. Transfer is stopped;
+no automatic resume. Final accounting/closure waits for full campaign evidence.
 
 All successors use exact `afterok` dependencies through their own smoke jobs;
 MATURE runs on two independent successor lanes. All jobs are already submitted.
