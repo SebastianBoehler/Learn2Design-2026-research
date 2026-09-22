@@ -6,8 +6,8 @@ checkout. This document transfers context; it does not submit new work.
 ## Start here
 
 Read `STATUS.md`, `docs/submission.md`, `docs/scoring.md`,
-`submissions/current/manifest.json`, `research_artifact/PAPER.md`, the current
-experiment catalog, then `docs/agents/research-approach.md` and this handoff.
+`submissions/current/manifest.json`, `docs/agents/research-approach.md`, the
+catalog reading guide and relevant entries, then this handoff.
 `research_artifact/PAPER.md` is an older immutable snapshot, not live status.
 Before SSH read `docs/operations/mlcloud.md`. Frozen receipts/raw JSON take
 precedence over prose. Do not infer current job status from a timetable.
@@ -22,6 +22,16 @@ Suggested first message in the new task:
 > Then repeat the four independent expert reviews with the complete new evidence
 > and propose genuinely redesigned approaches. Do not launch new experiments
 > until I approve their schedule. Keep the paper/figure work separate.
+
+Read the companion [evidence synthesis and research transfer](2026-09-22-evidence-synthesis-and-transfer.md)
+for the overall conclusion, competing explanations and priorities for the next days.
+Also read [context cleanup](2026-09-22-context-cleanup.md): short screens do not
+reject four-hour families; stale plans and the old snapshot are not active instructions.
+The [six-perspective synthesis](2026-09-22-six-perspective-research-review.md)
+adds waves/transport and sequential decisions to the four core roles, with
+independent reviews, cross-review corrections and conditional research priorities.
+Use the [contract/design-space map](2026-09-22-contract-design-space.md) to avoid
+inheriting implementation conventions as competition restrictions.
 
 ## What the user wants
 
