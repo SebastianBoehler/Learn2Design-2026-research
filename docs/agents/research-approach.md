@@ -1,5 +1,195 @@
 # Research approach
 
+## September22: separate geometric intuition from measured performance figures
+
+A PCA surface fitted to projected cell medians is not a physical loss surface.
+Actual trajectory losses can lie above or below it because many high-dimensional
+states project to the same location. The user rejected this reconstruction for
+readability and performance. Use static, source-bound anytime curves for empirical
+comparisons and a clearly labeled analytic schematic for branching/refinement
+intuition. A physically evaluated slice is a different, explicitly budgeted study.
+Do not fabricate missing refinement coordinates from an intact loss curve: older
+fixed-proposal runs retained proposals and losses, not the negative endpoint vector.
+Evidence: `technical_report/figures/current-evidence-manifest.json` and the
+archived3D export. Future visualization claims must distinguish measured, inferred
+and illustrative content without obscuring the main explanation.
+
+## September22: finalize parallel edits before freezing a launch
+
+MATURE's source guard stopped an unlaunched bundle when a final agent test edit
+landed after preparation. Confirm every writer has stopped before the final
+source/test snapshot; retain a rejected freeze and make a new one rather than
+weakening the guard. Here the stop preceded preflight and all remote actions,
+so it consumed no GPU allocation. Evidence: `run_data/maturation-search/prelaunch-source-drift.json`
+and the separately tested final preparation. A local prepare failure is not a
+scientific result or permission to replace an already submitted job.
+
+## September22: distinguish design evidence from full raw closure
+
+The user authorized expert design reviews from complete hash-verified curves,
+endpoints and mechanism snapshots while remaining per-evaluation arrays transfer.
+This permits hypothesis design, not an assertion of complete raw validation.
+QN now loses both423/424 and plateaus after21.73/14.31min. BASIN423 wins while424
+loses; its two-case mean-0.007583 misses the original-0.01 gate. Curve-slot
+reconstruction connects both final BASIN winners to replaced scouts, but the
+unobserved original continuation prevents causal attribution. Keep that boundary
+explicit. Evidence: `run_data/architecture-search/complete-results-20260922/review-evidence-partial.json`.
+
+When restoring or exchanging search states, retain the optimizer memory and age
+that belong to the evaluated parameters, or explicitly reset them. An archive
+point with unrelated current moments is a different intervention. The new
+RELAX/EXCHANGE policies record exact update clocks and replay full gradients,
+noise and state transitions. This verifies mechanics, not endpoint benefit.
+See [four-review synthesis](../research/2026-09-22-landscape-search.md).
+
+## September22: measure early speed separately from the four-hour endpoint
+
+Retained curve reconstruction confirms BASIN424 wins at30/50/60min but loses
+at4h; it reaches native's one-hour loss in35.75min versus59.57min. Its first
+scout replacement occurs at61.86min, so the early gain cannot be attributed to
+that intervention. Fixed423 shows the reverse: early harm, large final gain.
+Compare best feasible loss at equal scored time and first time to the same target;
+do not infer timing from the final score. Label chosen checkpoints/targets as
+retrospective, and preserve full-budget scheduling when interpreting prefixes.
+A hypothetical handoff between early and late winners is a new experiment:
+optimizer states, basins and trajectories may not transfer additively. These
+reused development cases do not establish general early/late dominance.
+QN423 was worse at20/30/50min and plateaued after21.73min despite recorded
+curvature/restart activation. Evidence: `run_data/architecture-search/first-results-20260922/loss-curve-comparison.json`
+(12 comparisons, curve hashes and exact endpoints verified). Architecture bulk
+array replay remains pending; endpoint/curve evidence must not be called raw closure.
+
+## September22: distinguish exact search state from floating-point reproduction
+
+ARCHITECTURE-SEARCH-001 QN423 stopped at its initialization guard: all1024
+candidates, fingerprints, feasibility and16starts matched native exactly, while
+17losses differed by at most3.55e-15 andone merit by1.14e-13. Bothnative/default
+andstable complete rankings matched. Both evaluated batches of8 with identical
+packages/evaluator, on different GPUs/hosts. This supports numerical execution
+variation; it does not identify a specific compiler or hardware cause.
+Keep parameter/seed/source/feasibility/selection identity exact. A future bounded
+engineering tolerance may apply to recomputed scalar outputs, with unchanged
+rankings, explicitly recorded deviations and preserved failed outcomes. Never
+relax reconstruction of a run's own retained endpoint or retrofit a frozen gate.
+The separately frozen QN repair uses abs<=1e-12,rtol0 only for initial losses/
+merits; all scientific comparisons are unchanged. See
+`lab/architecture_repair/preregistration.md` and `numerical-audit.json`.
+
+## September22: coherent algorithm changes remain testable hypotheses
+
+A whole-policy comparison can test a different optimization architecture without
+attributing its gain to one coefficient. ARCHITECTURE-SEARCH-001 freezes batched
+L-BFGS and a persistent-anchor/scout portfolio on the same two verified native
+controls. Population width is part of the QN policy; curvature-only attribution
+would require a later matched-width ablation. Neither policy is trained
+meta-learning, and reused423/424 outcomes cannot establish hidden-rank gains.
+Three expert reviews grounded the proposals in public-interface physics, GPU
+execution costs and post-refinement utility. Use expert terminology to sharpen
+mechanistic questions and primary-source search; require each term to map to an
+available observable, legal intervention or explicit unresolved hypothesis.
+See [architecture synthesis](../research/2026-09-22-architecture-search.md).
+
+## September22: authorization is per experiment or schedule
+
+User clarified that there is no standing cumulative GPU-hour cap. Approval covers
+the particular experiment or schedule, including its runs, duration and concurrency.
+GPU-hour totals are estimates/accounting for that scope, not a remaining allowance
+or a reason to request a separate cap increase. Ask only when the proposed work
+extends beyond the approved experiment/schedule. This does not authorize additional
+unspecified runs. Existing scheduler walltimes and frozen campaign sources remain
+unchanged. Earlier 40/44/47-hour budget wording is historical and superseded by
+this clarification for future authorization decisions.
+
+## September22: reuse verified controls for efficient development
+
+Previously studied topologies are useful development benchmarks. Reuse a complete
+verified native control when source, objective/base, seeds, initial pool, hardware
+class and scored budget match; record cross-allocation runtime differences. This
+saves a redundant four-hour control and permits several-method comparisons on the
+same case. Freeze the candidate and case choice before its result is observed.
+Use a separate untouched panel for final generalization after development choices;
+reused controls are valuable evidence, not intrinsically invalid. Periodic native
+repeats quantify runtime and seed variability. U420 is the explicitly authorized
+single-arm application: `lab/fixed_existing/preregistration.md`.
+
+## September22: a large mean gain can coexist with a failed harm gate
+
+The completed prospective423/424 panel has fixed-minus-native deltas-0.563193
+and+0.035570, mean-0.263811.424 violates its predeclared+0.02 per-case harm
+bound, so the gate for proposing a larger panel fails despite the favorable mean.
+On424 fixed was near native at30min, behind by0.244284 at2h, and recovered much
+of that deficit by4h without winning. Keep the full endpoint and per-case losses
+visible; do not let a spectacular single gain erase another case's harm or
+retroactively change the gate. This supports topology-dependent effects, not
+reliable dominance of fixed proposals. Prior419/421 slight losses remain distinct.
+All423/424 raw arrays and curves now validate locally; final controller/accounting
+closure remains separate. See `run_data/morning424-20260922/paired-summary.json`.
+
+## September22: retain late payoff and topology-dependent effects separately
+
+Fresh423 fixed proposals plus unchanged native Adam lost at1h (0.462334 vs
+0.447139), won at2h and ended-0.206510 vs0.356683 at4h. Full downloaded curves
+and exact-cutoff endpoints verify locally. This confirms that a short winner gate
+can discard a later winner on a new case; it does not prove all weak prefixes
+recover. Fresh419/421 both show small fixed losses; new424 is still running.
+Keep these cohorts distinct and finish the frozen panel before any broader claim.
+A changed proposal stage can accompany a large endpoint gain without replacing
+Adam; which starting region/lineage produced that gain remains unproven pending
+array/chain review. Bulk pool validation is still downloading. Evidence and limits:
+[overnight first results](../research/2026-09-22-overnight-first-results.md).
+
+## September 21: raw proposal quality is not downstream basin value
+
+CMA-POPULATION-001R case415 now has locally reconstructed complete N/U/C curves
+and proposal pools. CMA's best raw proposal was1.013607, better than fixed
+sampling's1.813267, but its four-hour endpoint was0.416202 versus0.263525.
+Fixed sampling was still behind native at two hours and ahead at four hours.
+This single development case does not identify the cause of CMA's loss. It does
+show that raw proposal fitness and short-horizon rankings can mislead the next
+allocation. Judge new proposal policies after complete matched refinement;
+post-refinement utility is a separate future learning target, with its costs
+charged explicitly. Do not promote on proposal score or adaptation alone.
+Evidence: `run_data/cma-population-repair/case415-cutoff-diagnostic.json` and
+retained `terminal-20260921/arms/{0,1,2}` beneath that campaign. New bounded
+fixed/DE comparisons are specified in `lab/proposal_followup/preregistration.md`;
+they test global/local hybrids, not whether Adam is intrinsically limiting.
+
+## September 21: test the actual reference integration path
+
+A scientific wrapper can pass synthetic proposal/controller tests yet fail before
+main search. Native screening returns behavior fingerprints for diagnostics when
+its diversity shortlist exceeds population size, even when fingerprint-based
+selection is disabled. CMA-POPULATION-001 assumed a two-value result and all six
+arms stopped after screening. Preserve every reference output and test the actual
+attributed class contract before launch; a synthetic replacement should not
+define the contract it claims to test. No endpoint evidence was obtained. Failure
+closure: `run_data/cma-population/terminal-20260921/closure.json`.
+
+## September 21: widen architecture hypotheses, preserve attribution
+
+User prioritizes the strongest Round 3 approach, including multi-day data/model
+work. Recent local variants do not establish a ceiling for the donor/Adam family;
+EXP112 already had a negative two-case mean on a different panel. Compare coherent
+alternative policies as complete hypotheses, then ablate useful components; use
+factorial contrasts for suspected interactions. Cheap, isolated edits are not
+the only permissible unit of scientific progress. Learned proposals must earn
+value after exact refinement on topology-disjoint data, not merely predict saved
+endpoints. See [strategy reset](../research/2026-09-21-round3-strategy-reset.md).
+This changes research priorities, not existing campaign authorization.
+
+## September 21: separate activation, prefix harm and endpoint gain
+
+The stalled-chain pilot activated on both reused cases but lost to native at
+30 minutes on both (mean delta +0.021815). Its separately authorized four-hour
+402 pair reversed to a small gain (-0.004605), below the frozen -0.01 threshold
+for broader replication. Early harm did not establish endpoint harm; activation
+did not establish useful gain. Keep generous continuation bounds distinct from
+superiority gates, and do not promote a single reused diagnostic. All139 raw files are now retained and hash-verified locally, including full
+arrays, reconstructed cutoff curves and survivor/reset invariants. The full pair
+was worse at0.5/1/2h and slightly better at3/4h; that does not establish
+fresh-topology value. Evidence: `run_data/stalled-chains/terminal-20260921/local-verification.json`
+and `run_data/stalled-chains-overnight/terminal-20260921/local-verification.json`.
+
 ## September19: distinguish proposal structure from extra work
 
 The native source already offers power-fingerprint diversity; enabling its flag
@@ -296,3 +486,12 @@ the frozen scientific root, spec or nonce. A formatting repair must never accept
 a genuinely larger duration, altered account or unheld unverified job. Retain the
 original quarantine evidence. Regression: lab/tests/test_slurm_duration.py;
 receipt: run_data/exp121/prepared-013235894d27/controller-recovery-v2/recovered.json.
+
+Official Round2 placed213 tenth of60. Two development wins against a strong
+reference and two wins against our old submission did not establish a top-five
+forecast. Do not transfer a public method's prior-round rank to a derivative or
+compare scores across different hidden panels as causal gains. Decompose paired
+deficits and preserve endpoint dynamics: runs8/10 explain94.2%of the gap to fifth,
+but the leader wins9/10and our final hour remains productive. Treat this as
+retrospective prioritization, not a license to tune and confirm on those cases.
+See the [Round2 review](../research/2026-09-20-round2-results-review.md).

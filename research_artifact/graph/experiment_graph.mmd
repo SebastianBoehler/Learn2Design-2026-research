@@ -1,4 +1,9 @@
 flowchart TD
+  ARCHITECTURE_SEARCH_001["ARCHITECTURE-SEARCH-001: Batched quasi-Newton and persistent basin portfolio on two reused native controls\nbasin424-complete-summary-verified-raw-transfer-pending"]
+  ARCHITECTURE_SEARCH_001R_BASIN["ARCHITECTURE-SEARCH-001R-BASIN: Prepared numerical guard replacement for queued BASIN423\nterminal-curve-state-replay-verified-raw-retention-pending"]
+  ARCHITECTURE_SEARCH_001R_QN["ARCHITECTURE-SEARCH-001R-QN: QN-only numerical initialization validation repair\nboth-arms-terminal-curves-verified-raw-retention-pending"]
+  CMA_POPULATION_001["CMA-POPULATION-001: Adaptive CMA proposal populations before complete native refinement\nfailed-wrapper-contract-validated-followups-skipped"]
+  CMA_POPULATION_001R["CMA-POPULATION-001R: Preserved-fingerprint repair of adaptive CMA proposal comparison\ncompleted-validated-retained-gate-rejected"]
   EXP_041["EXP-041: Fixed 20 and 60 percent state resets\npassed"]
   EXP_043["EXP-043: Remove the second reset\nrejected"]
   EXP_044["EXP-044: Add a third reset\nrejected-probe"]
@@ -69,9 +74,20 @@ flowchart TD
   EXP_121["EXP-121: Budget-neutral probe allocation with native and submission controls\ncompleted-reference-branch-calibration-failed-local-closure-pending"]
   EXP_122["EXP-122: Fixed refinement and native correction-clock interaction with repeat controls\ncompleted-development-gate-failed-local-closure-pending"]
   EXP_123["EXP-123: Conservative fixed refinement with numerical sensitivity gate and native repeats\ncompleted-development-gate-failed-local-closure-pending"]
+  EXP_124["EXP-124: Correlated donor proposals before native refinement\ncompleted-validated-retained-gate-rejected"]
+  FIXED_EXISTING_003["FIXED-EXISTING-003: Fixed proposals on420 using a verified historical native control\nrunning-scoring"]
+  FIXED_REPLICATION_002["FIXED-REPLICATION-002: Two fresh matched fixed-proposal comparisons in a bounded second lane\nterminal-mixed-panel-harm-gate-failed-raw-retention-active"]
+  LANDSCAPE_SEARCH_002["LANDSCAPE-SEARCH-002: Post-relaxation basin transitions and persistent exploratory/quiet gradient exchange\nrunning-two-initial-arms-two-followups-queued"]
+  MATURATION_SEARCH_004["MATURATION-SEARCH-004: Delayed admission of matured population offspring alongside continuing parents\nsubmitted-two-successor-arms-dependency-queued"]
   POL_ADAM02["POL-ADAM02: Clipped Adam 0.2 control\nretained-control"]
+  PROJECTED_SEARCH_003["PROJECTED-SEARCH-003: Normalized-coordinate spectral projected population search on native423/424 controls\nrunning-first-arm-followup-queued"]
+  PROPOSAL_FOLLOWUP_001["PROPOSAL-FOLLOWUP-001: Fresh fixed-proposal replication and differential evolution hybrid\nterminal-raw-retained-de-replay-closure-pending"]
+  STALLED_CHAINS_001["STALLED-CHAINS-001: Main-search stalled-chain reallocation pilot\ncompleted-validated-retained"]
+  STALLED_CHAINS_002["STALLED-CHAINS-002: Conditional overnight full-budget stalled-chain pair\ncompleted-validated-retained"]
   SUB_42["SUB-42: Prefix20 current reset60\nsuperseded"]
   SUB_48["SUB-48: Archive20 archive60\nevaluated-organizer-email-0.885837-rank-31-of-43"]
+  ARCHITECTURE_SEARCH_001 -->|redirected_to| ARCHITECTURE_SEARCH_001R_BASIN
+  ARCHITECTURE_SEARCH_001 -->|redirected_to| ARCHITECTURE_SEARCH_001R_QN
   EXP_041 -->|motivated| EXP_043
   EXP_041 -->|motivated| EXP_044
   EXP_041 -->|motivated| EXP_045
@@ -137,5 +153,7 @@ flowchart TD
   EXP_112 -->|unchanged_submission_candidate_followup| EXP_114
   EXP_116 -->|reviewed_cross_backend_identity_validator_repair| EXP_116R
   EXP_116R -->|remaining_cases_after_validated_calibration| EXP_117
+  FIXED_REPLICATION_002 -->|motivated| ARCHITECTURE_SEARCH_001
   POL_ADAM02 -->|control_for| EXP_041
+  PROPOSAL_FOLLOWUP_001 -->|motivated| FIXED_EXISTING_003
   SUB_42 -->|superseded_by| SUB_48

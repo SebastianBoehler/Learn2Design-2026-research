@@ -334,6 +334,26 @@
       "relation": "remaining_cases_after_validated_calibration",
       "source": "EXP-116R",
       "target": "EXP-117"
+    },
+    {
+      "source": "PROPOSAL-FOLLOWUP-001",
+      "target": "FIXED-EXISTING-003",
+      "relation": "motivated"
+    },
+    {
+      "source": "FIXED-REPLICATION-002",
+      "target": "ARCHITECTURE-SEARCH-001",
+      "relation": "motivated"
+    },
+    {
+      "source": "ARCHITECTURE-SEARCH-001",
+      "target": "ARCHITECTURE-SEARCH-001R-QN",
+      "relation": "redirected_to"
+    },
+    {
+      "source": "ARCHITECTURE-SEARCH-001",
+      "target": "ARCHITECTURE-SEARCH-001R-BASIN",
+      "relation": "redirected_to"
     }
   ],
   "nodes": [
@@ -1335,18 +1355,15 @@
         "docs/research/2026-09-15-exp121-context-and-exp122.md"
       ],
       "id": "EXP-121",
-      "science_job_ids": ["2875932"],
+      "science_job_ids": [
+        "2875932"
+      ],
       "status": "completed-reference-branch-calibration-failed-local-closure-pending",
       "title": "Budget-neutral probe allocation with native and submission controls",
       "type": "experiment"
     },
     {
-      "id": "EXP-122",
-      "title": "Fixed refinement and native correction-clock interaction with repeat controls",
-      "type": "experiment",
-      "status": "completed-development-gate-failed-local-closure-pending",
       "campaign_source_fingerprint": "0cd1d505c65f934d53f4c6a035cd80680ce2997ad35097ecd7600c7f84971a95",
-      "science_job_ids": ["2883667"],
       "decision": "Completed20arms,16full4h; science2883667 COMPLETED0:0,119607seconds on2GPUs. Block9development failed;407unlaunched. All-repeat Fmean .0787311701 vs R .0350285191,N -.0024612005,S .2170317762. Candidate improves over213 but not native/R on this panel. Selected16NPZ numerical review validates tiny initial discrepancies and amplification, not endpoint causality or full local closure.",
       "evidence": [
         "lab/refinement_clock/preregistration.md",
@@ -1360,16 +1377,18 @@
         "run_data/exp122/observation-20260916-223452.json",
         "run_data/exp122/gradient-review/numerical-review.json",
         "docs/research/2026-09-17-exp122-numerical-review.md"
-      ]
+      ],
+      "id": "EXP-122",
+      "science_job_ids": [
+        "2883667"
+      ],
+      "status": "completed-development-gate-failed-local-closure-pending",
+      "title": "Fixed refinement and native correction-clock interaction with repeat controls",
+      "type": "experiment"
     },
     {
-      "id": "EXP-123",
-      "title": "Conservative fixed refinement with numerical sensitivity gate and native repeats",
-      "type": "experiment",
-      "status": "completed-development-gate-failed-local-closure-pending",
       "campaign_source_fingerprint": "fecfe302273723d9c6c136c4139b31bfb9892647dd0c3fe0b95f68e9006f0e2e",
-      "science_job_ids": ["2889068"],
-      "decision": "Science2889068 COMPLETED0:0 after133691seconds on2GPUs; mechanism passed but development failed. Blocks0–9 complete;410unlaunched. Compact terminal receipt gives equal-topology means D-.1408614338,N-.1742383865,R-.1474081741,S-.1618948340. D worse than all controls overall. No promotion or successor; full local raw/array closure and once-only accounting pending.",
+      "decision": "Science2889068 COMPLETED0:0 after133691seconds on2GPUs; mechanism passed but development failed. Blocks0\u20139 complete;410unlaunched. Compact terminal receipt gives equal-topology means D-.1408614338,N-.1742383865,R-.1474081741,S-.1618948340. D worse than all controls overall. No promotion or successor; full local raw/array closure and once-only accounting pending.",
       "evidence": [
         "lab/gentle_refinement/preregistration.md",
         "docs/research/2026-09-17-exp123-dispatch.md",
@@ -1378,6 +1397,356 @@
         "run_data/exp123/prepared-fecfe3022737/tests.json",
         "run_data/exp123/observation-20260916-235948.json",
         "run_data/exp123/compact-20260919-092652.json"
+      ],
+      "id": "EXP-123",
+      "science_job_ids": [
+        "2889068"
+      ],
+      "status": "completed-development-gate-failed-local-closure-pending",
+      "title": "Conservative fixed refinement with numerical sensitivity gate and native repeats",
+      "type": "experiment"
+    },
+    {
+      "campaign_source_fingerprint": "8e5de48ce8a1b7343eccfbb07dd10dddb8dc9bbf441655376af7b87ea2007a30",
+      "decision": "All six pilot arms succeeded; activation on402/408, mean P-N +0.0218154712 worse, P-S +0.0024114594 worse. Superiority gate failed; separate authorized overnight continuation gate passed. Job2900124 COMPLETED0:0. Full local raw hashes, arrays, cutoff curves and survivor/reset invariants verified September21. Remote evidence retained; no promotion.",
+      "evidence": [
+        "lab/stalled_chains/protocol.md",
+        "run_data/stalled-chains/prepared-8e5de48ce8a1/dispatched.json",
+        "run_data/stalled-chains/prepared-8e5de48ce8a1/tests.json",
+        "run_data/stalled-chains/update-20260920-152718.json",
+        "run_data/stalled-chains/morning-observation-20260921.json",
+        "run_data/stalled-chains/terminal-20260921/local-verification.json",
+        "run_data/stalled-chains/terminal-20260921/closure.json"
+      ],
+      "id": "STALLED-CHAINS-001",
+      "science_job_ids": [
+        "2900124"
+      ],
+      "status": "completed-validated-retained",
+      "title": "Main-search stalled-chain reallocation pilot",
+      "type": "experiment"
+    },
+    {
+      "campaign_source_fingerprint": "b56f08c04c90985ee412b4925b23699bdd7582f8387b9e0bfea5fa123ab9d889",
+      "decision": "Full four-hour P/N pair completed on reused402 at08:21:22Shanghai. P .1632610604, N .1678659323, delta -.0046048719; below .01 gain threshold, no broader replication proposal or promotion. Job2900143 COMPLETED0:0. Full local raw hashes, arrays, cutoff curves and survivor/reset invariants verified September21. Remote evidence retained; no promotion.",
+      "evidence": [
+        "lab/stalled_chains/overnight.md",
+        "run_data/stalled-chains-overnight/prepared-b56f08c04c90/dispatched.json",
+        "run_data/stalled-chains-overnight/prepared-b56f08c04c90/dependency-deadline-readback.json",
+        "run_data/stalled-chains/morning-observation-20260921.json",
+        "run_data/stalled-chains-overnight/terminal-20260921/local-verification.json",
+        "run_data/stalled-chains-overnight/terminal-20260921/closure.json"
+      ],
+      "id": "STALLED-CHAINS-002",
+      "science_job_ids": [
+        "2900143"
+      ],
+      "status": "completed-validated-retained",
+      "title": "Conditional overnight full-budget stalled-chain pair",
+      "type": "experiment"
+    },
+    {
+      "campaign_source_fingerprint": "607d6909e9ff5eb1f8e54963e6a41f2963ca482eceaa080dc9d06228c3cc8de2",
+      "decision": "All six arms failed after the native1024-point screen because the wrapper expected two return values while native diversity diagnostics request three. No CMA proposals or main optimization; no four-hour comparison. Gate rejected continuation; both follow-up lanes skipped scoring. All293raw files verified; exact total0.683888889GPU-hours charged once. Immutable source retained; independently tested engineering repair uses a separate deployment within the existing48GPU-hour authorization.",
+      "evidence": [
+        "run_data/cma-population/prepared-607d6909e9ff/frozen-preregistration.md",
+        "run_data/cma-population/prepared-607d6909e9ff/dispatched.json",
+        "run_data/cma-population/prepared-607d6909e9ff/tests.json",
+        "docs/research/2026-09-21-optimizer-alternatives.md",
+        "docs/research/2026-09-21-learning-data-readiness.md",
+        "run_data/cma-population/terminal-20260921/closure.json"
+      ],
+      "id": "CMA-POPULATION-001",
+      "science_job_ids": [
+        "2901763",
+        "2901765",
+        "2901767",
+        "2901769",
+        "2901771",
+        "2901773",
+        "2901776",
+        "2901778"
+      ],
+      "status": "failed-wrapper-contract-validated-followups-skipped",
+      "title": "Adaptive CMA proposal populations before complete native refinement",
+      "type": "experiment"
+    },
+    {
+      "campaign_source_fingerprint": "c882cdf2853358b32fb8529bea6bd214f8cacd37dfb10c0622fce48a08e20f2c",
+      "decision": "Six four-hour development arms and all raw pools/curves verified. Fixed-minus-native mean -0.0363195995; CMA-minus-native +0.0398539901 and CMA-minus-fixed +0.0761735896: gate rejected, both conditional lanes skipped. All17 jobs completed; 24.488333333 allocated GPU-hours charged once. Two observer accounting timeouts recovered, original outcomes retained. No promotion. Fresh fixed/DE successor separately authorized.",
+      "evidence": [
+        "lab/cma_population/preregistration.md",
+        "run_data/cma-population-repair/prepared-c882cdf28533/dispatched.json",
+        "run_data/cma-population-repair/prepared-c882cdf28533/tests.json",
+        "run_data/cma-population/terminal-20260921/closure.json",
+        "run_data/cma-population-repair/prepared-c882cdf28533/phase-observation-20260921-0352.json",
+        "run_data/cma-population-repair/prepared-c882cdf28533/compact-results-20260921-071830.json",
+        "run_data/cma-population-repair/terminal-20260921/closure.json",
+        "run_data/cma-population-repair/terminal-controls-20260921/receipt.json"
+      ],
+      "id": "CMA-POPULATION-001R",
+      "science_job_ids": [
+        "2901783",
+        "2901785",
+        "2901787",
+        "2901789",
+        "2901791",
+        "2901793",
+        "2901796",
+        "2901798"
+      ],
+      "status": "completed-validated-retained-gate-rejected",
+      "title": "Preserved-fingerprint repair of adaptive CMA proposal comparison",
+      "type": "experiment"
+    },
+    {
+      "campaign_source_fingerprint": "68c765f015eaa28df5f8fba58f48e378318418362e4a02f98e895fe4f06d4776",
+      "decision": "All20 arms in blocks0-9 succeeded;294files (237280112bytes) locally hash-verified with full arrays, covariance transforms, cutoff curves and reconstructed frozen gates. Development candidate-minus-native +0.0498353738, versus refine64 +0.0590689288 and submission +0.0470072829: rejected.413/414 confirmation unlaunched. Exact54.118888889allocated GPU-hours charged once; source and original outcomes preserved. No promotion.",
+      "evidence": [
+        "lab/correlated_proposals/preregistration.md",
+        "run_data/exp124/prepared-68c765f015ea/deployment.json",
+        "run_data/exp124/terminal-20260921/local-verification.json",
+        "run_data/exp124/terminal-20260921/closure.json"
+      ],
+      "id": "EXP-124",
+      "science_job_ids": [
+        "2898294"
+      ],
+      "status": "completed-validated-retained-gate-rejected",
+      "title": "Correlated donor proposals before native refinement",
+      "type": "experiment"
+    },
+    {
+      "campaign_source_fingerprint": "3e0a0f024858399cd55fafc9728aba9a4896cc3562ba3b53ea4c3f7f8e063138",
+      "decision": "All13jobs terminal0:0; DE422skipped by gate. Fixed419-minus-native +0.0120994193, fixed421-minus-native +0.0062804726: both slight losses.421 endpoints locally reconstructed from full hash-verified curves; full array/controller/accounting closure pending. DE420 strict local replay still differs at roundoff scale despite raw hashes matching and remote gate passing. No promotion. New423/424campaign remains separate. September22 07:43: all retained raw hashes verified, five N/U arms fully validate locally; DE arithmetic replay limitation persists. Accounting/controller closure separate.",
+      "evidence": [
+        "lab/proposal_followup/preregistration.md",
+        "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/run_data/proposal-followup/prepared-3e0a0f024858/dispatched.json",
+        "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/run_data/proposal-followup/prepared-3e0a0f024858/tests.json",
+        "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/run_data/proposal-followup/prepared-3e0a0f024858/observation-20260921-075856.json",
+        "run_data/proposal-followup/timetable.md",
+        "run_data/cma-population-repair/terminal-20260921/closure.json",
+        "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/run_data/proposal-followup/prepared-3e0a0f024858/observation-20260921-080149.json",
+        "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/run_data/proposal-followup/prepared-3e0a0f024858/observation-20260921-082435.json",
+        "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/run_data/proposal-followup/prepared-3e0a0f024858/phases-20260921-082604/validation.json",
+        "run_data/proposal-followup/prepared-3e0a0f024858/observation-20260921-131149.json",
+        "run_data/proposal-followup/prepared-3e0a0f024858/observation-20260921-172027.json",
+        "run_data/proposal-followup/prepared-3e0a0f024858/observation-20260921-231348.json",
+        "run_data/overnight-20260922/local-curve-verification.json",
+        "docs/research/2026-09-22-overnight-first-results.md",
+        "run_data/proposal-followup/retained-20260922/local-verification.json"
+      ],
+      "id": "PROPOSAL-FOLLOWUP-001",
+      "science_job_ids": [
+        "2902204",
+        "2902206",
+        "2902208",
+        "2902211",
+        "2902214",
+        "2902216"
+      ],
+      "status": "terminal-raw-retained-de-replay-closure-pending",
+      "title": "Fresh fixed-proposal replication and differential evolution hybrid",
+      "type": "experiment"
+    },
+    {
+      "id": "FIXED-REPLICATION-002",
+      "type": "experiment",
+      "title": "Two fresh matched fixed-proposal comparisons in a bounded second lane",
+      "status": "terminal-mixed-panel-harm-gate-failed-raw-retention-active",
+      "campaign_source_fingerprint": "bc84f727f8409a9fd489daeb54d45f3889f4f1a26ddcd900af474b751cf11eab",
+      "decision": "Both423/424 complete0:0.423 U-minus-N=-0.5631926661;424 N0.15167487074229605,U0.18724516197452132,delta+0.0355702912. Panel mean-0.2638111874 passes mean criterion, but424 exceeds+0.02 harm gate; frozen gate for larger panel fails. No promotion/rank claim. Native424 fully validates locally; full remote U424 curve reconstructed and8192proposal activation confirmed. U424 raw retentionPID50283 active; final local validation/controller/accounting closure pending. U420 remains separate and running.",
+      "evidence": [
+        "lab/fixed_replication/preregistration.md",
+        "run_data/fixed-replication/preparation.json",
+        "run_data/fixed-replication/deployment.json",
+        "run_data/fixed-replication/prepared-bc84f727f840/tests.json",
+        "run_data/fixed-replication/prepared-bc84f727f840/predecessor-budget.json",
+        "run_data/fixed-replication/prepared-bc84f727f840/dispatched.json",
+        "run_data/fixed-replication/prepared-bc84f727f840/dispatch-verification.json",
+        "run_data/fixed-replication/prepared-bc84f727f840/observation-20260921-133322.json",
+        "run_data/fixed-replication/timetable.md",
+        "run_data/fixed-replication/prepared-bc84f727f840/phases-20260921-133748/0/scored-start.json",
+        "run_data/fixed-replication/prepared-bc84f727f840/observation-20260921-231347.json",
+        "run_data/overnight-20260922/local-curve-verification.json",
+        "docs/research/2026-09-22-overnight-first-results.md",
+        "run_data/fixed-replication/retained-20260922/local-verification.json",
+        "run_data/morning424-20260922/paired-summary.json",
+        "run_data/morning424-20260922/compact-curves.json",
+        "run_data/native424-20260922/local-verification.json",
+        "run_data/fixed-replication/prepared-bc84f727f840/observation-20260922-014642.json"
+      ],
+      "science_job_ids": [
+        "2903320",
+        "2903323",
+        "2903325"
+      ]
+    },
+    {
+      "id": "FIXED-EXISTING-003",
+      "type": "experiment",
+      "title": "Fixed proposals on420 using a verified historical native control",
+      "status": "running-scoring",
+      "campaign_source_fingerprint": "fd4e211b16d20e64f556b5b442fac00741147c40aad38a0ab89d0dd0bfacf640",
+      "decision": "One U420 arm14400seconds; existing native420 loss0.32627878654238446. Exact base/seeds/pool/source guards. Reused development comparison, no promotion. User approved combined47GPU-hour cap; bounded46.526944444.145tests pass; one smoke and one science, no retries/followups/heartbeat. Science2904809 RUNNING07:52:34Shanghai; smoke2904808 COMPLETED0:0. Scoring started07:57:08.993Shanghai with zero entry evaluations and exact base/fork/source/runtime checks passed. Recovered native warmup memory error. Four-hour endpoint due11:57:09. Proposal activation/full initial-pool matching remains to validate.",
+      "evidence": [
+        "lab/fixed_existing/preregistration.md",
+        "lab/fixed_existing/prior.json",
+        "run_data/fixed-existing/preparation.json",
+        "run_data/fixed-existing/deployment.json",
+        "run_data/fixed-existing/prepared-fd4e211b16d2/tests.json",
+        "run_data/fixed-existing/prepared-fd4e211b16d2/predecessor-budget.json",
+        "run_data/fixed-existing/prepared-fd4e211b16d2/dispatched.json",
+        "run_data/fixed-existing/prepared-fd4e211b16d2/dispatch-verification.json"
+      ],
+      "science_job_ids": [
+        "2904809"
+      ]
+    },
+    {
+      "id": "ARCHITECTURE-SEARCH-001",
+      "type": "experiment",
+      "title": "Batched quasi-Newton and persistent basin portfolio on two reused native controls",
+      "status": "basin424-complete-summary-verified-raw-transfer-pending",
+      "campaign_source_fingerprint": "c4d324090655b064c9ffc02b3235887fa17db094dbbb526a7fa1233075b5af23",
+      "decision": "Original BASIN424 complete loss0.16093057424965104, native delta+0.009255703507355. Full curve and both replacement-state replays pass; early gains reverse by2h. Full evaluation shards still downloading. Original failed QN and cancelled/replaced BASIN423 outcomes unchanged.",
+      "evidence": [
+        "lab/architecture_search/preregistration.md",
+        "lab/architecture_search/prior.json",
+        "run_data/architecture-search/preparation.json",
+        "docs/research/2026-09-22-architecture-search.md",
+        "run_data/architecture-search/deployment.json",
+        "run_data/architecture-search/observation-20260922-024108.json",
+        "run_data/architecture-search/initialization-difference.json",
+        "lab/architecture_repair/numerical-audit.json",
+        "run_data/architecture-search/first-results-20260922/comparison.json",
+        "run_data/architecture-search/first-results-20260922/loss-curve-comparison.json",
+        "run_data/architecture-search/complete-results-20260922/review-evidence-partial.json"
+      ],
+      "science_job_ids": [
+        "2905012",
+        "2905014",
+        "2905016",
+        "2905018"
+      ]
+    },
+    {
+      "id": "ARCHITECTURE-SEARCH-001R-QN",
+      "type": "experiment",
+      "title": "QN-only numerical initialization validation repair",
+      "status": "both-arms-terminal-curves-verified-raw-retention-pending",
+      "campaign_source_fingerprint": "762df82b5aa1eae962abb78a2729ee0b01b43bcad562dff7014adf5addeb311f",
+      "decision": "QN423 and424 complete; four-hour native deltas+0.3106319147 and+0.2635535778. Complete hash-verified curves plateau at21.73 and14.31min; both full endpoints worse. QN423 all raw validates; QN424 bulk retention pending. Mechanism activity does not establish useful curvature; no promotion.",
+      "evidence": [
+        "lab/architecture_repair/preregistration.md",
+        "lab/architecture_repair/numerical-audit.json",
+        "run_data/architecture-repair/preparation.json",
+        "run_data/architecture-repair/deployment.json",
+        "run_data/architecture-repair/startup-check.json",
+        "run_data/architecture-repair/failed423-guard-replay.json",
+        "run_data/architecture-search/first-results-20260922/comparison.json",
+        "run_data/architecture-search/first-results-20260922/loss-curve-comparison.json",
+        "run_data/architecture-search/complete-results-20260922/review-evidence-partial.json"
+      ],
+      "science_job_ids": [
+        "2905022",
+        "2905024"
+      ]
+    },
+    {
+      "id": "ARCHITECTURE-SEARCH-001R-BASIN",
+      "type": "experiment",
+      "title": "Prepared numerical guard replacement for queued BASIN423",
+      "status": "terminal-curve-state-replay-verified-raw-retention-pending",
+      "campaign_source_fingerprint": "372a0ed7c47c71a30957282909f40a01123ef5391e60cc127c09e4f795114d06",
+      "decision": "BASIN423 complete loss0.3322609332841121, delta-0.024421771511352 vs native. Both replacement-state replays pass; curve-slot reconstruction identifies a winning scout born62.07min, not a causal gain estimate. Full raw closure pending. Combined BASIN423/424 mean delta-0.007583 misses original mean<=-0.01 gate; no promotion.",
+      "evidence": [
+        "lab/architecture_basin_repair/preregistration.md",
+        "run_data/architecture-basin-repair/preparation.json",
+        "run_data/architecture-basin-repair/cancellation-authorization.json",
+        "run_data/architecture-basin-repair/cancellation-issued.json",
+        "run_data/architecture-basin-repair/prepared-372a0ed7c47c/original-basin-state.json",
+        "run_data/architecture-basin-repair/deployment.json",
+        "run_data/architecture-basin-repair/dispatch-verification.json",
+        "run_data/architecture-search/effective-schedule.json",
+        "run_data/architecture-search/first-results-20260922/comparison.json",
+        "run_data/architecture-search/first-results-20260922/loss-curve-comparison.json",
+        "run_data/architecture-search/complete-results-20260922/review-evidence-partial.json"
+      ],
+      "science_job_ids": [
+        "2905026"
+      ]
+    },
+    {
+      "id": "LANDSCAPE-SEARCH-002",
+      "type": "experiment",
+      "title": "Post-relaxation basin transitions and persistent exploratory/quiet gradient exchange",
+      "status": "running-two-initial-arms-two-followups-queued",
+      "campaign_source_fingerprint": "40f8e534af9596685ea46ce07f4a246806d1c3d11fceca3cb40809a54d37d808",
+      "decision": "User approved four14400second arms RELAX423/424 and EXCHANGE424/423 on two lanes, reusing verified native controls. Four independent reviews completed with explicit partial-raw evidence boundary.321 local algorithm/replay/integration/controller tests pass. No automatic expansion, promotion or heartbeat.",
+      "evidence": [
+        "lab/landscape_search/preregistration.md",
+        "lab/landscape_search/prior.json",
+        "lab/landscape_search/strong-reference.json",
+        "docs/research/2026-09-22-landscape-search.md",
+        "run_data/landscape-search/authorization.json",
+        "run_data/landscape-search/preparation.json",
+        "run_data/landscape-search/deployment.json",
+        "run_data/landscape-search/three-lane-schedule.json"
+      ],
+      "jobs": {
+        "RELAX423": "2906302",
+        "RELAX424": "2906320",
+        "EXCHANGE424": "2906318",
+        "EXCHANGE423": "2906325"
+      }
+    },
+    {
+      "id": "PROJECTED-SEARCH-003",
+      "type": "experiment",
+      "title": "Normalized-coordinate spectral projected population search on native423/424 controls",
+      "status": "running-first-arm-followup-queued",
+      "campaign_source_fingerprint": "cb1904c5ef4b7bf3f1294c51219a9ba921a05274572528702b8d0cc15b765482",
+      "decision": "User approved a third independent lane with two14400second arms, alongside the existing two-lane schedule.360tests passed; public-logit evaluator retained, normalized interior-coordinate updates and bounded-cost nonmonotone spectral steps. No automatic expansion or promotion.",
+      "evidence": [
+        "lab/projected_search/preregistration.md",
+        "lab/projected_search/prior.json",
+        "lab/projected_search/strong-reference.json",
+        "run_data/projected-search/authorization.json",
+        "run_data/projected-search/preparation.json",
+        "docs/research/2026-09-22-landscape-search.md",
+        "run_data/projected-search/deployment.json",
+        "run_data/landscape-search/three-lane-schedule.json"
+      ],
+      "jobs": {
+        "SPG423": "2906323",
+        "SPG424": "2906326"
+      }
+    },
+    {
+      "id": "MATURATION-SEARCH-004",
+      "type": "experiment",
+      "title": "Delayed admission of matured population offspring alongside continuing parents",
+      "status": "submitted-two-successor-arms-dependency-queued",
+      "campaign_source_fingerprint": "9a5633c52a0ef0fe198fc87b47064b233c0aa8ebd39ac438039dbfbed40daead",
+      "decision": "User approved two additional14400second MATURE arms423/424 after exact2906320/2906325 predecessors.362tests passed; onehour offspring maturation and lottery protection. Whole-policy development comparison with reused native and fixed controls; no automatic promotion or expansion.",
+      "evidence": [
+        "lab/maturation_search/preregistration.md",
+        "run_data/maturation-search/authorization.json",
+        "run_data/maturation-search/preparation.json",
+        "docs/research/2026-09-22-ml-second-review.md",
+        "run_data/maturation-search/deployment.json",
+        "run_data/maturation-search/timetable.json",
+        "docs/research/2026-09-22-maturation-extension.md",
+        "run_data/maturation-search/dispatch-verification.json"
+      ],
+      "science_job_ids": [
+        "2906444",
+        "2906492"
+      ],
+      "infrastructure_job_ids": [
+        "2906436",
+        "2906446"
       ]
     }
   ],
