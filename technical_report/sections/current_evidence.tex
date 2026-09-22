@@ -1,0 +1,36 @@
+\section{Complete four-hour comparisons}
+We compare four policies on topology seeds 423 and 424 using matched problem,
+seed and initial-pool identities. Native is a reference recipe, not submission 213. Native and Fixed+Adam are retained controls
+from FIXED-REPLICATION-002. They were prospective cases for that comparison,
+then reused deliberately for the architecture study; the latter is development
+evidence, not fresh confirmation. Runs used separate Galvani A100 allocations.
+
+\textbf{Native} uses the retained 16-chain Adam reference.
+\textbf{Fixed+Adam} adds $64\times4\times32=8192$ fixed Gaussian proposals before
+native refinement, paying proposal cost inside the four hours.
+\textbf{QN} uses eight independently restarted L-BFGS chains, bounded directions
+and batched Armijo search; rejected trial evaluations still count for scoring.
+\textbf{BASIN} retains eight Adam anchors and eight scouts, replacing four
+eligible scouts at each of two approximately one-hour-spaced interventions.
+Thus this is a whole-policy comparison, not an isolated Adam-versus-L-BFGS
+ablation: population size, evaluations and allocation also differ.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/architecture_anytime.pdf}
+\caption{\textbf{Measured anytime performance.} Best feasible logged loss at
+matched scored time on two development cases. The common
+vertical range clips losses above 1.10 for readability; companion vector/data
+artifacts include first-hour detail and the full range. There is one run per method and case, without
+replicate confidence intervals. A prefix of a four-hour schedule is not a
+separately optimized short-budget algorithm.}
+\label{fig:anytime}
+\end{figure}
+
+\begin{table}[h]
+\centering\small
+\caption{Verified four-hour endpoints. $\Delta$ is candidate minus Native;
+negative is favorable. Equal-case means are descriptive.}
+\label{tab:current}
+\input{tables/architecture_endpoints}
+\end{table}

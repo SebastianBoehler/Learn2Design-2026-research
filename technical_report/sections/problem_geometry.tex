@@ -1,0 +1,43 @@
+\section{A constrained search problem with memory}
+For detector topology $\tau$, let $\theta\in\Theta_\tau$ be the continuous design
+parameters and $F_\tau(\theta)$ physical feasibility. The score is the smallest
+logged finite sensitivity-derived loss among feasible designs:
+\begin{equation}
+ S_\tau(B)=\min_{t\leq B:\,F_\tau(\theta_t)=1}\loss_\tau(\theta_t),
+ \qquad B=14{,}400\ \mathrm{s}.
+ \label{eq:score}
+\end{equation}
+The competition averages this score over ten hidden topologies
+\citep{learn2design2026challenge}. Compilation, proposals, refinement and logging
+after the scored start share one budget. Our recent cases have 194 and 183
+parameters; a two-axis picture cannot represent their full geometry.
+
+\paragraph{Location is only part of the optimization state.}
+Physical inverse design maps a model and parameter choice to performance
+\citep{molesky2018inverse}. Different starts and local dynamics can reach different
+useful regions. Adam moments \citep{kingma2015adam} or quasi-Newton curvature
+history change how search moves. In bounded coordinates
+$\theta=\ell+(u-\ell)\odot\sigma(z)$, the sigmoid Jacobian also changes
+conditioning and attenuates gradients near boundaries. The relevant state is
+\begin{equation}
+ s_t=\big\{\theta_t^{(i)},m_t^{(i)},v_t^{(i)},a_t^{(i)}\big\}_{i=1}^{K}
+       \cup\{\mathcal A_t,t\},
+ \label{eq:state}
+\end{equation}
+with moments $m,v$, optimizer age $a$, and feasible archive $\mathcal A_t$;
+quasi-Newton uses curvature history instead. Reanchoring a point and resetting
+memory are distinct interventions. Proposals change starting regions; survival
+rules allocate refinement time. Basin hopping motivates perturb-and-refine
+search \citep{wales1997basinhopping}, not a universal benefit from restarting.
+We infer no convexity or physical basin boundaries from a projected picture.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/search_reasoning.pdf}
+\caption{\textbf{Conceptual reasoning, not measured detector geometry.}
+An analytic toy surface illustrates refinement, proposal branches and retained
+discoveries. Paths are hypothetical. The right panel separates region discovery from local
+refinement, with feedback through optimizer state and a feasible archive; all
+actions share the scored clock.}
+\label{fig:reasoning}
+\end{figure}

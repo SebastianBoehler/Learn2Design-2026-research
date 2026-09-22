@@ -1,0 +1,35 @@
+\section{Problem and method}
+
+Learn2Design scores one four-hour optimization run on each of ten hidden
+interferometer topologies.  A topology contributes its smallest logged finite loss
+whose independent physical-feasibility flag is true, and the competition score is
+the arithmetic mean of the ten minima \citep{learn2design2026challenge}.  Topology,
+not optimizer seed, is therefore the outer generalization unit.
+
+Our control is exact-gradient Adam at learning rate $0.2$, preceded by global-norm
+gradient clipping at one \citep{kingma2015adam}.  The candidate maintains a global
+archive $(x^\star,\loss^\star)$ containing the best finite physically feasible
+point seen during the run.  At 20\% and 60\% of the scored clock, it copies
+$x^\star$ when available and reinitializes Adam's first and second moments and
+bias-correction counter.  The archive survives every intervention and remains
+eligible for the final score.  Objective-provided warmup occurs before logging. The current contract permits
+documented public-context access and sampling before logging; all result-producing
+evaluations, optimization and resets use the scored clock.
+
+This intervention combines parameter source and optimizer state.  To separate
+them, EXP-052/053 ran a common 600-second Adam prefix, serialized the exact current
+parameters, optimizer state, gradient, and feasible archive, then forked three
+independent 600-second tails: (i) continue with full state, (ii) retain the current
+point but reset Adam, or (iii) reanchor at the archive and reset Adam.  Because all
+tails start from the same realized prefix, their differences identify the single
+fork action rather than initialization or pre-fork trajectory noise.
+
+The candidate source confirmed in EXP-051 is byte-identical to the local
+archive20/archive60 ZIP.  It is distinct from Codabench submission 42, which uses
+an earlier 20\% restore/60\% moment-reset policy.  Thus the ten-topology result is
+a submission-candidate validation rather than an organizer score.  The audited
+ZIP was subsequently uploaded as Codabench submission 48; the organizer and
+public leaderboard later reported score $0.885837$, rank 31/43.
+The frozen EXP-051 preregistration's reference to ``submission 48'' is a
+provenance typo, and win count was descriptive rather than a veto; the adjacent
+erratum preserves rather than rewrites that record.

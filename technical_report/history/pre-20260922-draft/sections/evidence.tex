@@ -1,0 +1,110 @@
+\section{Experimental evidence}
+
+We use topology-paired controls, frozen gates, exact source fingerprints, and
+strict post-start construction.  Small three-topology gates reject weak branches;
+ten fresh pairs support submission selection.  Raw JSON remains authoritative.
+A negative paired delta favors the candidate.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Reset evidence leading to the final candidate and mechanism fork.}
+\label{tab:gates}
+\begin{tabular}{@{}llllrrl@{}}
+\toprule
+Exp. & Contrast & Seeds & Minutes & Wins & Mean $\Delta$ & Decision \\
+\midrule
+041 & resets 20/60 vs Adam & 101--103 & 30 & 3/3 & $-0.960$ & retain \\
+043 & 20-only vs 20/60 & 104--106 & 30 & 1/3 & $+0.938$ & reject \\
+044 & add fixed 80 reset & 106 reused & 30 & 0/1 & $+0.051$ & reject \\
+045 & event moment reset vs fixed & 107--109 & 5 & 0/3 & $+1.217$ & reject \\
+047 & archive vs current at 60 & 113--122 & 20 & 5/10 & $-0.763$ & mixed \\
+048 & dynamic timing vs fixed 60 & 123--125 & 10 & 2/3 & $-0.824$ & preliminary \\
+051 & archive20/60 vs Adam & 137--146 & 20 & 6/10 & $-0.916$ & pass \\
+052--053 & current reset vs continue & 147--150 & 10+10 & 4/4 & $-0.176$ & descriptive \\
+052--053 & archive reset vs continue & 147--150 & 10+10 & 3/4 & $-0.338$ & descriptive \\
+054 & current vs archive reset & 151--155 & 12+8 & 1/5 & $+0.408$ & reject$^\dagger$ \\
+055 & archive vs continuation & 156--161 & 12+8 & 5/6 & $-0.559$ & descriptive \\
+056 & typed donor vs safe base & 162--166 & 10 & 1/5 & $+0.341$ & reject \\
+062 & role prior vs safe base & 167--171 & 10 & 2/5 & $-0.237$ & reject \\
+065 & role rescue vs archive & 173--177 & 6+4 & 2/5 & $-0.276$ & mixed \\
+075 & parallel-8 vs submission 48 & 320--322 & 10 & 4/6 & $-0.636$ & reject \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The early ablations establish non-monotonicity.  Two resets beat matched Adam in
+EXP-041; removing the second reset lost two of three in EXP-043, while adding a
+third fixed reset did not help the reused EXP-044 topology.  The EXP-045
+plateau/feasibility-triggered moment reset then lost all three fresh pairs.  Fixed
+archive reanchoring showed large rescues but only 5/10 wins in EXP-047.  EXP-048
+favored delaying the second archive action: both wins used an 80\% trigger or
+fallback, whereas the 55\% trigger lost.  A post-paid source refreeze makes its
+effect estimate preliminary.
+
+EXP-051 tested the exact archive20/archive60 source against strict-clock Adam on
+ten fresh topologies.  Candidate mean loss was $1.577190$ versus $2.492913$ for
+Adam.  The paired mean delta was $-0.915723$, median delta
+$-0.148931$, and the frozen one-sided bootstrap upper 95\% bound was $-0.118168$.
+The candidate won 6/10 and passed its preregistered gate.  The effect was
+asymmetric: on six cases where Adam loss exceeded two, the candidate won five and
+improved mean loss from $3.6389$ to $1.9439$; on the four easier Adam cases it won
+one and worsened mean loss from $0.7739$ to $1.0271$.  This is selective trajectory
+rescue, not measured basin evidence or first-order dominance.
+
+The partial-clock diagnostic also defines an efficient screen.  Candidate-control
+sign agreed with the final 20-minute sign on only 5/10 pairs after two minutes and
+7/10 after five, but on all ten after ten and fifteen minutes.  Ten minutes is
+therefore the first credible screening horizon in this sample, not a guaranteed
+early-stopping theorem.
+
+EXP-052 and the fresh EXP-053 extension isolated one action after a common
+ten-minute Adam prefix.  Continuing produced mean loss $1.004765$.  Resetting Adam
+at the current point produced $0.828803$ and improved all four tails, with mean
+delta $-0.175962$ and worst delta $-0.004191$.  Archive reanchor plus reset produced
+$0.666395$, improved three tails, and had mean delta $-0.338370$; most of this gain
+came from rescuing seed 147, while its only regression was $+0.005544$.  Selecting
+the better reset arm after observing outcomes would yield $0.655941$, but that
+oracle is not an executable policy and must not be reported as candidate
+performance.
+
+EXP-054 then used the exact incumbent prefix and compared its two executable 60\%
+actions.  Current-point reset won 1/5, with paired mean delta $+0.407800$ and
+maximum regression $+1.787155$, so archive reanchor was retained.  The dagger
+marks an evidence qualification: parameter generation preceded logging, the gate
+did not mechanically validate clock order/full row identity, and fork arrays were
+not synchronized locally.  The numerical rejection is preserved but is not
+presented as fully strict-clock confirmatory evidence.
+
+EXP-055's archive action won 5/6 strict common-state pairs, while its frozen
+one-feature selector was correct only 3/6; EXP-061 found those labels insufficient
+for a learned controller.  EXP-056 then rejected typed-donor transfer, EXP-057/058
+rejected richer endpoint models, and EXP-062 rejected static use of the otherwise
+predictive EXP-059/060 role prior (2/5 wins; $+3.3616$ worst harm).
+
+An earlier-fingerprint EXP-063 protocol audit preceded the final-fingerprint
+EXP-064 preflight.  EXP-065 evaluated five shared forks: two rescue wins, two
+archive wins, one tie, mean rescue-minus-archive delta $-0.275701$, and worst
+rescue regression $+2.166648$.  Raw positive cosine is ascent-like;
+\texttt{descent\_alignment = -raw\_cosine}; the geometry is the last evaluated
+gradient/update leading into the fork.  The apparent zero separator is posthoc.
+EXP-066 was unrun; EXP-067 froze it with zero evaluations for fresh-topology
+testing.  No controller was trained and submission 48 was unchanged.
+
+EXP-075 subsequently tested six primary submission-48/parallel-8 pairs on
+untouched topologies 320--322 and repeated one exact same-state pair.  Parallel-8
+won 4/6, had median delta $-1.027345$, mean delta $-0.636427$, and minimum
+throughput $2.185915\times$.  It nevertheless incurred $+1.539675$ worst harm.
+The repeated pair reversed from $-2.346304$ to $+1.803951$, with control and
+parallel within-arm spreads $2.963545$ and $1.186710$.  Bounded harm and repeat
+consistency failed, so the parallel-8 family was stopped.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/submission_decision_dashboard.pdf}
+\caption{Final decision evidence. (a--c) EXP-051 topology-paired effects,
+running mean, and 20-minute endpoints; the shaded organizer four-hour AdamGD
+reference is external and unpaired. (d) Shared-prefix causal reset actions for
+EXP-052/053.  Negative deltas favor the intervention.}
+\label{fig:decision}
+\end{figure}

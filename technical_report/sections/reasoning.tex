@@ -1,0 +1,65 @@
+\section{How the evidence changed our approach}
+\paragraph{From reset timing to stateful allocation.}
+Historical EXP-051 reduced a matched ten-topology, 20-minute mean from
+$2.492913$ to $1.577190$ with archive-preserving resets at 20\% and 60\% of the
+clock (six wins; mean delta $-0.915723$). Shared-prefix EXP-052/053 separated
+continuation, current-point memory reset, and archive reanchoring. These results
+motivated treating parameter source and optimizer memory as distinct decisions.
+They do not imply a four-hour hidden-test gain. Later harm and repeat-consistency
+failures rejected broad claims that more resets or more parallel evaluations
+necessarily improve results. Earlier tables and the previous draft are retained
+in the report history; this report selects evidence rather than surveying every
+campaign.
+
+\paragraph{Early speed and final quality can disagree.}
+On 424, BASIN has lower loss at 30, 50 and 60 minutes, but its endpoint is
+$0.160931$ versus Native's $0.151675$. Its first scout replacement occurs only
+near minute 62, so that early advantage cannot be caused by replacement.
+Conversely, Fixed+Adam on 423 starts slowly but ends at $-0.206510$, versus
+Native's $0.356683$. The tested QN curves stop improving near 21.74 and
+14.31 minutes despite continued mechanism activation. This rejects the tested
+policy on these cases, not quasi-Newton methods in general.
+
+Fixed+Adam's mean delta is favorable, but its $+0.035570$ regression on 424
+exceeds the frozen $+0.02$ per-case harm bound. BASIN's mean delta
+$-0.007583$ misses the $-0.01$ gate, and QN is worse on both cases. None meets its
+stated next-panel rule. These results motivate testing discovery, post-proposal
+maturation, local conditioning and time allocation separately; they do not
+establish a combined policy by adding gains from different runs. Newly scheduled
+policies are excluded until their outcomes are complete and validated.
+
+\paragraph{What a geometric view does and does not explain.}
+A smooth drawing can explain how proposals branch and local search refines, as
+in Fig.~\ref{fig:reasoning}. It cannot establish why an actual trajectory won.
+The attempted empirical 3D view combined PCA coordinates, interpolated cell
+medians and actual trajectory losses; many-to-one projection allowed paths to
+cross the estimated surface. We therefore use measured anytime curves for the
+results figure, and a separate labeled schematic for intuition. The supplied
+29,650-design corpus provides optimized examples, not complete landscapes for
+these cases. A physically evaluated two-direction slice would hold the other
+coordinates fixed; trajectories varying those coordinates need not lie on it.
+
+\paragraph{A meta-learning formulation, not a trained result.}
+The next conceptual step is a policy $\pi_\phi$ that maps public topology context
+and scored history to proposal, continuation or allocation actions. Its outer
+objective would minimize $\mathbb E_{\tau\sim\mathcal D}[S_\tau(B;\pi_\phi)]$,
+including the policy's own compute in $B$. This is algorithm selection and
+adaptation across tasks. We have not trained or validated such a policy here.
+Repeated work on 423/424 is useful for development but supplies only two outer
+cases; topology-disjoint evaluation is required before generalization claims.
+
+\section{Provenance, limitations and submission status}
+All 352 retained QN/BASIN files (1,565,048,475 bytes) passed hash and scientific
+validation on 22 September. Endpoints reconstruct from feasible loss logs within
+the four-hour cutoff. Figure and table sources preserve curve hashes and frozen
+source identities. Reused controls reduce compute but do not remove allocation,
+seed or runtime variation; no H100 transfer is established by these A100 runs.
+
+Older Fixed+Adam runs retain complete loss curves and proposal arrays, but not
+Adam refinement coordinates or the final negative-loss parameter vector. This
+precludes drawing their missing trajectories; it does not invalidate their
+scores. The initial reset submission 48 was followed by the donor-initialized
+mixed-clock submission 213. The official Round 2 release reports the latter's
+score $0.178576$ and rank 10/60. Neither those hidden cases nor the two development
+cases here support a projected Round 3 rank. This document updates the research
+narrative; it does not change or authorize a competition submission.

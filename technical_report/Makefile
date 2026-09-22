@@ -1,7 +1,8 @@
 LATEXMK ?= latexmk
 UV ?= uv
+PYTHON ?= ../.venv/bin/python
 
-.PHONY: all figures clean
+.PHONY: all figures current-figures clean
 
 all: main.pdf
 
@@ -16,7 +17,15 @@ figures/submission_decision_dashboard.pdf: scripts/plot_submission_decision.py
 figures/all_runs_normalized_anytime.pdf: scripts/plot_all_runs_anytime.py
 	$(UV) run --with matplotlib --with numpy python scripts/plot_all_runs_anytime.py
 
-main.pdf: main.tex references.bib sections/method.tex sections/evidence.tex sections/discussion.tex figures/submission_decision_dashboard.pdf figures/all_runs_normalized_anytime.pdf
+CURRENT_INPUTS = scripts/plot_current_results.py scripts/plot_search_reasoning.py ../lab/search_view/curves.py ../lab/search_view/paper.py ../lab/search_view/paper.html ../lab/search_view/publication_style.py requirements-figures.txt
+
+current-figures:
+	$(PYTHON) scripts/plot_current_results.py
+
+figures/architecture_anytime.pdf figures/search_reasoning.pdf tables/architecture_endpoints.tex: $(CURRENT_INPUTS)
+	$(PYTHON) scripts/plot_current_results.py
+
+main.pdf: main.tex references.bib sections/problem_geometry.tex sections/current_evidence.tex sections/reasoning.tex figures/architecture_anytime.pdf figures/search_reasoning.pdf tables/architecture_endpoints.tex
 	$(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error main.tex
 
 clean:

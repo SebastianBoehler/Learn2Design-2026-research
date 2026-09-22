@@ -8,11 +8,15 @@ evidence manifest remain authoritative.
 
 ```bash
 cd technical_report
-make
+latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-The generated `main.pdf` is intentionally ignored. Use `make clean` to remove all
-LaTeX build products.
+The Makefile provides equivalent `make` / `make current-figures` targets. On this
+Mac, the system `make` wrapper is currently blocked by an unaccepted Xcode licence;
+the direct Python and LaTeX commands above were verified without changing it.
+
+The compiled `main.pdf` is tracked as a reviewable checkpoint; auxiliary LaTeX
+products are ignored. `make clean` also removes the compiled PDF locally.
 
 ## Update discipline
 
@@ -24,13 +28,51 @@ LaTeX build products.
 5. Replace the draft method/status paragraph only after the final submission
    candidate and clock interpretation are frozen.
 
-Current scientific-performance cutoff: **EXP-075**; the research artifact's
-terminal infrastructure cutoff is **EXP-076**, which ended before any Objective
-evaluation. EXP-075 completed six fresh submission-48
-versus parallel-8 pairs plus one same-state repeat. Robust primary improvement
-and at least `2.185915x` throughput passed, but `+1.539675` worst harm and a
-repeat sign reversal failed the frozen gate. The parallel-8 family is stopped;
-no long run, scaling experiment, controller, or submission change is authorized.
+Current draft: **selected verified evidence through September 22, 2026**, retaining
+the four-page limit. It combines the historical reset motivation with complete
+Native / Fixed+Adam / BASIN / QN comparisons on development topologies423/424.
+This is not an exhaustive update of the immutable EXP076 research snapshot.
+The previous compiled draft and source are retained in
+`history/pre-20260922-draft/`; older sections remain available but are not included
+in the revised main document.
+
+Regenerate current figures and the table from retained, hash-verified curves:
+
+```bash
+uv pip install --python ../.venv/bin/python -r requirements-figures.txt
+../.venv/bin/python scripts/plot_current_results.py
+latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+```
+
+This uses the project `.venv` and performs no simulator evaluations or cluster
+operations. The local raw verification packet and controls must be available.
+`figures/architecture_anytime.{pdf,svg,png}` is measured; `search_reasoning` is an
+explicitly illustrative analytic toy landscape. Curve data, source fingerprints,
+and figure/table hashes live beside the exports. The reader page is the static
+`run_data/architecture-search/search-view-20260922/index.html`; the rejected 3D
+view is archived under its `archived-3d/` directory.
+
+## Figure design and continuation
+
+The current two main figures use `tueplots==0.2.4` for publication sizing and
+font hierarchy, with the restrained blue/green/red/neutral palette and minimal
+axes inspired by [figures4papers](https://github.com/ChenLiu-1996/figures4papers).
+See also [tueplots](https://github.com/pnkraemer/tueplots). The scripts and conceptual
+layout are our own; no example data or measured trajectories were imported.
+
+- Shared style: `../lab/search_view/publication_style.py` (6.55-inch print width).
+- Measured figure: `../lab/search_view/paper.py`; two matched-scale panels,
+  exact step curves, and direct labels for the lowest endpoint on each case.
+- First-hour and full-range views are separate companion figures in the reader.
+- Concept figure: `scripts/plot_search_reasoning.py`; analytic contour geometry,
+  proposal branches, optimizer state, feasibility and archive feedback.
+- PDF/SVG exports are vector; PNG previews are 300 dpi. SVG text remains editable.
+- Complete provenance: `figures/current-evidence-manifest.json` and the reader's
+  manifest. Preserve the curve data and evidence limits when adjusting appearance.
+
+This is a local paper/figure task, separate from experiment execution and
+monitoring. A future task can start from these files; it should read `../STATUS.md`
+for current operational state rather than assume this paper includes newer runs.
 
 ## Teaching supplement
 

@@ -1,69 +1,44 @@
 \documentclass[10pt]{article}
-
 \usepackage[a4paper,margin=0.72in]{geometry}
-\usepackage{amsmath}
-\usepackage{booktabs}
-\usepackage{enumitem}
+\usepackage{amsmath,amssymb,booktabs,enumitem}
 \usepackage[T1]{fontenc}
-\usepackage{graphicx}
-\usepackage{lmodern}
-\usepackage{microtype}
-\usepackage{multicol}
-\usepackage{natbib}
-\usepackage{xcolor}
-\usepackage{hyperref}
-
-\hypersetup{
-  colorlinks=true,
-  linkcolor=blue!55!black,
-  citecolor=blue!55!black,
-  urlcolor=blue!55!black
-}
+\usepackage{graphicx,lmodern,microtype,natbib,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black}
 \setlist{nosep,leftmargin=*}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{3pt}
-\setlength{\tabcolsep}{4pt}
-
-\newcommand{\pending}{\textcolor{orange!70!black}{\textbf{pending}}}
+\setlength{\tabcolsep}{5pt}
+\setlength{\intextsep}{8pt}
+\setlength{\textfloatsep}{8pt}
 \newcommand{\loss}{\mathcal{L}}
-
-\title{Archive-Preserving Optimizer Resets for\\
-Learn2Design 2026}
+\title{Stateful Search and Feasible Archives for\\Learn2Design 2026}
 \author{Sebastian B\"ohler\\University of T\"ubingen}
-% Active artifact cutoff: EXP-076; the scientific report includes terminal EXP-076R.
-\date{Working draft --- completed evidence through EXP-076R}
-
+\date{Working draft --- selected verified evidence through 22 September 2026}
 \begin{document}
-\maketitle
-\vspace{-1.2em}
-
+\begin{center}
+{\Large\bfseries Stateful Search and Feasible Archives for Learn2Design 2026\par}
+\vspace{5pt}
+Sebastian B\"ohler \quad University of T\"ubingen\par
+{\small Working draft --- selected verified evidence through 22 September 2026}
+\end{center}
+\vspace{-0.6em}
 \begin{abstract}
-We study bounded interventions to clipped Adam for differentiable optimization
-of quasi-universal interferometer parameters in the Learn2Design 2026 challenge.
-The candidate retains the best finite physically feasible design and twice
-reanchors optimization there while fully resetting Adam.  In a strict-clock
-20-minute confirmation over ten paired topologies, it reduced mean loss from
-$2.4929$ to $1.5772$, won six pairs, and achieved mean delta $-0.9157$ with a
-one-sided bootstrap upper 95\% bound of $-0.1182$.  Shared-state forks supported
-conditional trajectory rescue but rejected promoted one-feature action selection.
-A later static role prior failed breadth and harm gates.  EXP-065 then produced
-two rescue wins, two archive wins, and one tie across five shared forks: mean
-rescue-minus-archive delta was $-0.275701$, but worst rescue harm was $+2.166648$.
-The uniform-action lane is closed and the selector-data lane is open.  A later
-replicated fresh-topology gate gave parallel-8 at least $2.19\times$ throughput
-and 4/6 wins, but failed bounded harm and exact-repeat consistency.  The family
-is stopped; no controller was trained and submission 48 remains unchanged.
+We study interferometer design as constrained, stateful search under a four-hour
+budget. Historical reset experiments motivate separating discovery, refinement,
+optimizer memory and population allocation. Recent verified comparisons on two
+development topologies show a large fixed-proposal/Adam gain on one case but a
+regression on the other; early scout-portfolio gains need not survive to the
+endpoint, and the tested quasi-Newton policy loses both cases. We distinguish
+geometric intuition, mechanism activation, endpoint benefit and generalization.
 \end{abstract}
-
-\input{sections/method}
-\input{sections/evidence}
-\input{sections/discussion}
-
+\input{sections/problem_geometry}
+\clearpage
+\input{sections/current_evidence}
+\clearpage
+\input{sections/reasoning}
+\clearpage
 \bibliographystyle{plainnat}
-\footnotesize
-\setlength{\bibsep}{1pt}
-\begin{multicols}{2}
+\begingroup\small\setlength{\bibsep}{2pt}
 \bibliography{references}
-\end{multicols}
-
+\endgroup
 \end{document}

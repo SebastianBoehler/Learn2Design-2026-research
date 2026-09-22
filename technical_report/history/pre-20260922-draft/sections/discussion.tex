@@ -1,0 +1,41 @@
+\section{Interpretation and next evaluation}
+
+The campaign rejects a monotonic ``more resets are better'' rule. A feasible
+archive preserves achieved quality; resetting Adam changes subsequent dynamics;
+reanchoring also changes the parameter trajectory. EXP-051's mean improvement
+was larger than its median and benefited from several large rescues. The same
+intervention can disturb a good trajectory. Effects from a plain-Adam shared
+fork cannot simply be added to the performance of a policy that already resets.
+
+Adaptive gradient restart reacts to objective increase or harmful momentum
+\citep{odonoghue2015adaptive}; SGDR changes learning rate while retaining
+parameters \citep{loshchilov2017sgdr}; basin hopping combines perturbation and
+local minimization \citep{wales1997basinhopping}. Independent-trial restart
+schedules \citep{luby1993optimal} make different assumptions from a shared clock
+and persistent archive. These mechanisms motivate tests, not a universal timing
+rule. Our tested event-triggered moment reset won zero of three pairs.
+
+EXP-054's exact-prefix comparison rejected replacing the archive action with a
+current-point reset. Its numerical result is qualified by incomplete historical
+clock and fork provenance. EXP-062 rejected uniform role-prior use despite a
+small favorable mean. EXP-065 supplies only five action labels: its posthoc
+cosine separator must be tested on fresh topology groups before use. A trained
+controller is not established by these results.
+
+EXP-075 increased throughput but failed harm and repeat-consistency gates.
+The subsequent EXP-076 setup failed before evaluation. Its infrastructure-only
+retry EXP-076R completed: official NAAdam's primary mean delta was $-0.092104$
+but its repeated pair reversed to $+3.247406$; adding archive resets harmed both
+primary states relative to NAAdam. Neither family was promoted. A throughput
+improvement or attractive average is insufficient when the paired effect is
+unstable and harmful on individual topologies.
+
+\paragraph{Scope and Round 2.}
+Submission 48 scored $0.885837$, rank 31/43, while the Round 1 leader scored
+$0.019674$. Our ten-pair, 20-minute EXP-051 result supports the submitted policy
+relative to its matched control; it does not estimate the four-hour hidden mean.
+No hidden per-topology results are available. The next evaluation must prioritize
+basin proposal quality, reliable local refinement and topology-disjoint action
+selection, then confirm one frozen candidate at four hours. Ongoing experiments
+are excluded from this completed-evidence report until their raw results have
+been validated. The submitted artifact remains unchanged.
