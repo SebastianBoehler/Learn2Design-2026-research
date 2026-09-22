@@ -141,6 +141,24 @@ GPU cap or a permit to expand; dependencies can continue without a laptop.
 Account allocations once, retain failures and raw hashes, and do not duplicate an
 active transfer. Current job details live in `STATUS.md` and source-bound receipts.
 
+## Literature access with parallel reviewers
+
+Personas identify exact primary papers and the question each would resolve.
+The coordinating agent retrieves requested full texts through the user's
+university-authenticated in-app browser when needed, then shares locally retained
+text and source provenance with reviewers. Browser authentication does not
+transfer automatically to web search or sub-agents. Open primary manuscripts
+remain useful; distinguish them from the publisher version and record whether
+main text, methods or supplements were actually read.
+
+During China travel the connection can be very slow and some publishers may be
+unreachable. A timeout does not establish a paywall, missing entitlement or a
+regional block. Bound retries, record unresolved requests and revisit when access
+improves. Do not repeatedly ask for authentication merely because loading fails.
+Keep licensed article bodies in ignored local storage; commit citations, access
+metadata and original analysis, not full copyrighted texts. This browser-mediated
+workflow remains the default for later literature reviews after travel.
+
 ## Keep the agent context current
 
 Default context should be compact: current state, contracts, this guide, and

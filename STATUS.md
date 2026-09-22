@@ -12,6 +12,8 @@ change; do not prepend an unlimited chronology. Older records are archived below
   completed results, competing explanations and related-field research.
 - [Six-perspective review](docs/research/2026-09-22-six-perspective-research-review.md):
   independent physics, systems, mathematics, ML, waves and decision-theory proposals.
+- [Authenticated full-text follow-up](docs/research/2026-09-23-fulltext-review.md):
+  four persona reviews, central browser access and remaining literature gaps.
 - [Research approach](docs/agents/research-approach.md): current reasoning rules,
   full-budget interpretation and authority boundaries.
 - [Catalog reading guide](research_artifact/catalog/README.md): historical
