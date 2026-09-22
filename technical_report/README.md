@@ -23,8 +23,8 @@ products are ignored. `make clean` also removes the compiled PDF locally.
 1. Never add a live or partially synchronized experiment to the results table.
 2. Reconstruct numerical claims from frozen gate JSON, not chat or W&B summaries.
 3. State topology seeds, scored duration, evidence class, and candidate direction.
-4. Report rejected mechanisms with their tested scope; never universalize a small
-   negative gate.
+4. State the candidate's actual horizon. A short negative gate is not a four-hour
+   family rejection; mechanism activation and full-budget performance are separate.
 5. Replace the draft method/status paragraph only after the final submission
    candidate and clock interpretation are frozen.
 
