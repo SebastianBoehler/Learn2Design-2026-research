@@ -1,6 +1,6 @@
 # Current Learn2Design status
 
-Updated September 23, 2026 around 00:38 Shanghai after the first-wave check.
+Updated September 23, 2026 at 08:51 Shanghai after all eight terminal job checks.
 Cluster observations below are timestamped, not continuous monitoring. Replace
 current summaries when facts change; older records are archived below.
 
@@ -43,23 +43,26 @@ Read `docs/operations/mlcloud.md` before any separately requested cluster action
 | 2 | EXCHANGE424 2906318 /2906303 | EXCHANGE423 2906325 /2906322 | MATURE424 2906492 /2906446 |
 | 3 | SPG423 2906323 /2906321 | SPG424 2906326 /2906324 | none |
 
-First arms **completed successfully**, verified September23 around00:33 Shanghai:
-RELAX423 **0.430631**, EXCHANGE424 **0.318798**, SPG423 **1.787041**; all lose to
-their same-case native and fixed+Adam controls. Result/curve hashes and endpoint
-reconstruction checked remotely; full local array replay is pending.
-[First-wave evidence and retention](docs/research/2026-09-23-first-wave-results.md).
+All eight science arms and their infrastructure probes were **COMPLETED, exit0:0**
+at the08:51 Shanghai check on September23. The last allocations ended08:43:26
+(MATURE423) and08:45:38 (MATURE424). No jobs remain pending in this schedule.
+Exact job/source/script identities and reported success/endpoints were checked;
+full raw local validation, mechanism replay and accounting closure remain pending.
+[Morning endpoint snapshot](docs/research/evidence/2026-09-23-overnight-endpoints.json).
 
-Second science jobs2906320/2906325/2906326 were RUNNING at that observation.
-Expected scored endpoints about04:31–04:40 Shanghai, subject to setup; MATURE
-successors remain scheduled about08:30–08:45, not separately re-observed.
-The user deferred large downloads until hotel Wi-Fi tomorrow. Transfer is stopped;
-no automatic resume. Final accounting/closure waits for full campaign evidence.
+Bulk downloads remain stopped at the user's request until hotel Wi-Fi. Compact
+curves/diagnostics can be extracted remotely without transferring full arrays.
+A new research/scheduling task is authorized through Thursday September24,10:00
+Europe/Berlin (16:00 Asia/Shanghai); no new jobs have yet been prepared or submitted.
+[New task handoff](docs/research/2026-09-23-flight-research-handoff.md).
 
 All successors use exact `afterok` dependencies through their own smoke jobs;
 MATURE runs on two independent successor lanes. All jobs are already submitted.
 Never rerun dispatch, edit frozen sources, automatically retry, replace, reassign,
 expand, cancel released jobs, remove remote data or modify competition submissions.
-**No heartbeat**: the user disabled it. Slurm owns continuation without the laptop.
+For the completed schedule, **no heartbeat** was used: the user disabled it.
+Slurm owned continuation without the laptop; new travel work must also survive
+laptop disconnection through the scheduler, not depend on a desktop heartbeat.
 Authorization is per experiment/schedule, not a permanent cumulative GPU-hour cap.
 
 Receipts:
@@ -78,12 +81,18 @@ These are reused cases, not fresh confirmation. Lower is better.
 | Fixed proposals + Adam | -0.206510 | 0.187245 |
 | BASIN | 0.332261 | 0.160931 |
 | QN | 0.667315 | 0.415228 |
+| RELAX* | 0.430631 | 0.158837 |
+| EXCHANGE* | 0.402978 | 0.318798 |
+| SPG* | 1.787041 | 0.547804 |
+| MATURE* | 0.431200 | 0.156864 |
 
 Fixed has a large 423 gain but harms 424; its mean gain does not erase the failed
 harm gate. BASIN's mean delta -0.007583 misses its -0.01 gate. QN loses both.
 Early ordering can reverse. These compare whole policies; they do not diagnose
 an Adam ceiling, a unique physical cause, or a universally winning replacement.
-The overnight RELAX/EXCHANGE/SPG/MATURE results are not yet included.
+*Morning endpoints are reported from completed jobs; local full-array validation
+remains pending. All four new policies lose to native on both reused cases.
+Do not infer a unique cause, family-wide failure or an Adam performance ceiling.
 
 **Short screens remain short-horizon observations.** A 10/20/40/45-minute loss
 comparison cannot reject an idea's four-hour performance. Earlier ideas stopped
