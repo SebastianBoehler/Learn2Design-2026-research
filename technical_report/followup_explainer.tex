@@ -1,0 +1,198 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=0.73in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,array,graphicx,lmodern,microtype,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\newcommand{\figdir}{../docs/research/figures}
+\newcommand{\loss}{\mathcal{L}}
+\newcommand{\note}[1]{\par\vspace{2pt}{\small\color{black!65}#1\par}}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Where the next searches can move\par}
+\vspace{5pt}
+{\large A visual field note on donor transfer, power boundaries, and meta-learning\par}
+\vspace{6pt}
+Sebastian B\"ohler \quad 25 September 2026 \quad Working teaching draft
+\end{center}
+
+This note explains the registered FOLLOWUP-WAVE-001 experiments while their
+four-hour outcomes are pending. The landscapes on pages 2--3 are \emph{analytic
+teaching sketches}, not reconstructed detector surfaces. Only the final curve
+figure comes from completed, validated older runs. The exact running protocol
+and current job state are in \texttt{lab/followup\_wave/preregistration.md} and
+\texttt{STATUS.md}.
+
+\section*{One score, many possible paths}
+On topology $\tau$, a design has roughly 183--194 adjustable coordinates in the
+cases at hand. An evaluation returns a loss and an independent physical
+feasibility flag. The run's score is the lowest \emph{logged feasible} loss by
+the four-hour cutoff $B=14{,}400$ scored seconds:
+\[
+S_\tau(B)=\min_{t\leq B:\,F_\tau(\theta_t)=1}\loss_\tau(\theta_t).
+\]
+The active chain may later move somewhere worse. A physically infeasible
+point, however low its numerical loss, cannot improve this score. Discovery,
+refinement, donor retrieval, profiling and logging share the same clock.
+
+\begin{center}
+\includegraphics[width=.95\linewidth]{figures/search_reasoning.pdf}
+\note{From the living paper: toy contours on the left; search-policy state on the right.
+Dashed motion changes the starting region, solid motion refines locally. No true
+high-dimensional basin boundary is inferred from this drawing.}
+\end{center}
+
+\section*{What each policy changes}
+\small
+\begin{tabular}{@{}p{.08\linewidth}p{.42\linewidth}p{.42\linewidth}@{}}
+\toprule
+Policy & Start and later action & Question \\
+\midrule
+N & Screen 1,024 native designs; refine 16 native chains. & What does the simple contemporary parent achieve? \\
+U & Score 8,192 proposals; choose 16 starts from a joint native/proposal handoff pool. & Is a better initial region worth acquisition time? \\
+P & Start eight native and eight proposal chains; allow later public-donor restarts. & Do protected regions and later jumps help? \\
+F & P's acquisition and groups; every other donor birth uses the exact donor. & Was a useful donor displaced at birth? \\
+H & N's start; occasionally probe and move in five source-power coordinates. & Can a chain improve along a tight power edge? \\
+\bottomrule
+\end{tabular}
+\normalsize
+
+\clearpage
+\section*{F: transfer the donor, then refine}
+\begin{center}
+\includegraphics[width=\linewidth]{\figdir/followup-donor-geometry.pdf}
+\note{Schematic unbounded-coordinate contours. This deliberately depicts the
+failure mode under test: a noisy birth leaves a useful donor location. An
+opposite surface could reward the noisy move instead.}
+\end{center}
+
+P retrieves a donor $D$ and, in the optimizer's unbounded coordinates, starts
+a restarted chain at $z_D+\sigma\xi$ for a Gaussian draw $\xi$. F uses $z_D$
+exactly on donor-birth ordinals 0, 2, 4, \ldots; odd births retain P's
+perturbation. F still consumes the same draw. Initial acquisition, eight/eight
+population split and main optimizer remain P's. The bounded physical parameter
+is obtained through a sigmoid map, so equal distances in $z$ do not imply
+equal physical distances near bounds.
+
+The mechanism test asks whether exact births occurred and what their actually
+scored 1-, 32- and 256-update returns were. It cannot observe the unchosen
+future of that same chain. After one changed birth, later gradients, selection
+and donor choices can diverge even with equal seeds. The policy test asks whether
+F beats contemporary P after the full four hours on 423 and 426, then whether
+it beats the strongest complete reference on each case.
+
+\clearpage
+\section*{H: measure a route along the feasible edge}
+\begin{center}
+\includegraphics[width=\linewidth]{\figdir/followup-power-geometry.pdf}
+\note{Schematic intersection of power limits. Two power combinations are drawn;
+H probes five source-power coordinates. Probe distances are exaggerated for
+legibility. Contours and accepted path are not measured detector geometry.}
+\end{center}
+
+Completed runs sampled feasible winners near 97.9--99.9\% of a hard power
+limit. That motivates a local power-aware action; it does not establish that
+power is the remaining bottleneck. Starting from N's native population, H
+examines up to four feasible near-boundary parents at 1,800, 3,600, 5,400 and
+7,200 scored seconds. It scores symmetric $\pm0.001$ normalized perturbations
+of each public source-power role. These responses estimate a loss slope and
+each power-element constraint slope. In a local model it seeks a direction $d$
+with lower predicted loss and predicted power ratios below one, with
+$\|d\|_\infty\leq0.02$.
+
+The model is only a proposal. H scores the full step and, if needed, a half
+step through the actual Objective. A child enters a weak nonparent chain only
+if it is \emph{actually} feasible and strictly better in sensitivity and loss.
+Its parent is not overwritten by that insertion. Moments and correction age
+reset only on coordinates changed in the child. Scheduled model/trial work is
+capped at 1,440 scored seconds; routine hooks also consume Objective time.
+
+The 2,400-second pilot asks only whether episode one produces a scored model.
+Accepted children establish mechanism activation. The four-hour contrast H425
+versus N425 establishes whether this entire action, including its cost, helps
+its parent; U425 is the harder known case frontier.
+
+\clearpage
+\section*{Why this is a meta-learning question}
+\begin{center}
+\includegraphics[width=\linewidth]{\figdir/followup-meta-loop.pdf}
+\note{The orange box is an internal check on reserved \emph{public} cases,
+not the competition evaluation. Official hidden H100 topologies are separate.
+Reserving a public seed alone does not prove donor/graph disjointness.}
+\end{center}
+
+The \emph{inner loop} searches parameters $\theta$ on one topology. The
+\emph{outer question} is which search action to take, given public topology
+context $c_\tau$, current search state $s_t$ and time left $B-t$:
+\[
+\pi(c_\tau,s_t,B-t)\;\longrightarrow\;
+\{\text{new start, donor birth, constrained move, continue}\}.
+\]
+Its useful reward is a lower best feasible endpoint \emph{after the action's
+time cost}, averaged across new topologies. An attractive donor, a feasible
+power child and an early lead are diagnostics, not this reward.
+
+The local cases 423/425/426, and possible later 427/428 checks, are generated
+by passing topology seeds to the public \texttt{UIFOProblem} API. The released
+\texttt{dataset.h5} is a separate public design corpus from which P/F can
+retrieve donors. Keeping 427/428 out of our policy tuning makes them useful
+internal checks, but does not by itself rule out exact or graph-equivalent
+overlap with the donor corpus.
+
+F tests a \emph{transfer operator}: does a retrieved cross-task donor retain
+value when transplanted exactly? H tests a possible \emph{action primitive}:
+does a measured power-edge move have positive value when headroom is tight?
+N, P and U account for what these actions displaced. These are hand-designed
+policy components, not an already trained end-to-end meta-optimizer. A future
+selector might learn when to invoke them from power headroom, donor-return
+history, population diversity, recent improvements and remaining time. A
+stronger internal transfer test would reserve entire topology families and
+verify donor/lineage separation. The organizer's ten new hidden H100 cases
+provide a distinct external evaluation. Multiple seeds on 423/425/426 are not
+independent meta-test tasks.
+
+\clearpage
+\section*{What the matched runs can decide}
+\small
+\begin{tabular}{@{}p{.10\linewidth}p{.22\linewidth}p{.22\linewidth}p{.38\linewidth}@{}}
+\toprule
+Case & New / parent & Strong alternative & Decision at 14,400 seconds \\
+\midrule
+425 & H / contemporary N & contemporary U & Did actual feasible children occur, and did H beat N and then U? \\
+423 & F / contemporary P & contemporary U & Did faithful births help P? Historical P423 already beat U423. \\
+426 & F / contemporary P & contemporary N & Did F beat P despite large historical P repeat spread, and reach N? \\
+\bottomrule
+\end{tabular}
+\normalsize
+
+\begin{center}
+\includegraphics[width=\linewidth]{\figdir/2026-09-25-overnight-wave-curves.pdf}
+\note{Measured, validated \emph{older} four-hour A100 results on reused
+423/425/426. Each step is a new best feasible point. These are not outcomes
+from FOLLOWUP-WAVE-001.}
+\end{center}
+
+On 423, historical P reached about $-0.253$ and U about $-0.207$. On 425, U
+reached about $-0.033$ and beat P. On 426, N reached about $0.159$, while P's
+same-seed repeats previously ranged about $0.154$--$0.405$. Thus a tiny one-run
+F lead is a replication target, not a general transfer result.
+
+The morning audit should first verify mechanism records and complete Objective
+curves, then compute absolute paired endpoint differences F$-$P on 423/426 and
+H$-$N on 425. Negative differences are improvements. Compare each result with
+the strongest case frontier, account for action time, and keep the three reused
+cases separate from untouched 427/428 and the official hidden ten-topology H100
+mean. The registered pilot cannot reject a four-hour method family on early
+loss.
+
+\vspace{5pt}
+\note{Evidence and reproducibility: see the linked Markdown companion, the
+FOLLOWUP-WAVE-001 preregistration, September 25 raw synthesis, and the figure
+script in \texttt{docs/research/figures}. This note changed no active experiment
+or Codabench artifact.}
+
+\end{document}

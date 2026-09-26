@@ -81,3 +81,11 @@ The [guided concept lab](../docs/concept-lab/) and its
 bounded search, feasibility, Adam memory, reset fork, and evidence hierarchy. The
 generated `figures/concept-*` SVG/PDF/PNG files are schematic teaching figures,
 not measured UIFO landscape reconstructions.
+
+The [September 25 visual field note](../docs/research/2026-09-25-followup-visual-explainer.md)
+uses the paper's search picture, two new schematic landscapes and a meta-learning
+diagram to explain the running F/P and H/N contrasts. It is a companion draft, not a new result
+section in this four-page report.
+Its [LaTeX source](followup_explainer.tex) and [five-page PDF](followup_explainer.pdf)
+also explain the outer meta-learning policy question. Rebuild that note with
+`latexmk -pdf -interaction=nonstopmode -halt-on-error followup_explainer.tex`.
