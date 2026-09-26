@@ -4,6 +4,14 @@
 Its status strings are not live scheduler observations or permanent restrictions
 on which algorithms may be researched. `STATUS.md` is the current entry point.
 
+`current_campaigns.json` is the living overlay for post-snapshot campaigns. Each
+record binds its state and decision to a source fingerprint, protocol, result or
+status record, local receipt paths, and reproduction scope. Add lineage edges
+only when the preregistration or result record supports them. Run
+`make campaign-audit` to check repository links and available local receipts;
+run `make current-graph` to render the overlay with the historical catalog. The
+frozen EXP-076 exploration tree remains an immutable snapshot.
+
 In particular, `rejected`, `stop_*_family`, or `failed gate` preserves the
 decision made by that campaign under its own budget and rules. Before carrying
 that decision into a new design, inspect the executed candidate's actual scored

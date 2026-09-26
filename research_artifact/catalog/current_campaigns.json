@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "updated": "2026-09-26",
+  "campaigns": [
+    {
+      "id": "FLIGHT-SEARCH-001",
+      "title": "Three complete search policies and reserved controls",
+      "state": "completed",
+      "decision": "Completed 18 full-budget arms; none displaced the native reference across both measured cases.",
+      "source_sha256": "e504ed0a68daee2c5b399a361634ba9785e8e724ec28bde913d9a3d4ba95b24d",
+      "protocol": "lab/flight_search/preregistration.md",
+      "report": "docs/research/2026-09-24-flight-final-results.md",
+      "local_receipts": ["run_data/flight-search/deployment.json", "run_data/flight-search/retention-progress.log"],
+      "reproduction": "local-raw-retention-partial"
+    },
+    {
+      "id": "OVERNIGHT-WAVE-001",
+      "title": "Portfolio mechanism and breadth on measured cases",
+      "state": "completed",
+      "decision": "P/M/T three-case mean was 0.155080/0.089729/0.345452 versus fixed U at 0.055025; no method promoted.",
+      "source_sha256": "a367bd7c5afe3e731bdbc248e6f499dbfe8ff2ce2d1cbf0db30b7380c1e2d280",
+      "protocol": "lab/overnight_wave/preregistration.md",
+      "report": "docs/research/2026-09-25-overnight-wave-results.md",
+      "local_receipts": ["run_data/overnight-wave/deployment.json", {"glob": "run_data/overnight-wave/retention-arm-*.json", "count": 9}, {"glob": "run_data/overnight-wave/retention-pilot-*.json", "count": 2}],
+      "reproduction": "local-raw-retained"
+    },
+    {
+      "id": "NEXT-SEARCH-001",
+      "title": "Proposed fixed-proposal comparison on reserved public cases",
+      "state": "cancelled-before-scoring",
+      "decision": "The user pivoted to Q development after the mechanics pilot; all dependent full arms were cancelled before scoring.",
+      "source_sha256": "aa57a390a4d154ee8f3353ba8621dd6cb563699202bc4dd34d30a3be71aafe8f",
+      "protocol": "lab/next_search/preregistration.md",
+      "report": "STATUS.md",
+      "local_receipts": ["run_data/next-search/pivot-cancellation-20260924.json"],
+      "reproduction": "mechanics-pilot-only"
+    },
+    {
+      "id": "QUOTA-DEV-001",
+      "title": "Three measured-case Q arms",
+      "state": "completed",
+      "decision": "Completed the three full-budget Q arms; the measured-case results did not justify promotion.",
+      "source_sha256": "3013e342b961d82401eaa710dec3c66dbd9521f6b03a0e26e215f127223915ee",
+      "protocol": "lab/quota_dev/preregistration.md",
+      "report": "docs/research/2026-09-24-q-development-results.md",
+      "local_receipts": ["run_data/quota-dev/deployment.json"],
+      "reproduction": "result-report-and-local-deployment-record"
+    },
+    {
+      "id": "SECOND-WAVE-001",
+      "title": "Three complete methods on measured topology 426",
+      "state": "completed",
+      "decision": "REFINE, PORTFOLIO and DRIVE completed; the best wave result remained above retained native N426.",
+      "source_sha256": "b406a6f2cc72f9535dc251108c07dc908cd376990b0c2f4a7f4d9453179275a4",
+      "protocol": "lab/second_wave/preregistration.md",
+      "report": "docs/research/2026-09-24-second-wave-results.md",
+      "local_receipts": ["run_data/second-wave/deployment.json", "run_data/second-wave/retained-20260924/allocations/"],
+      "reproduction": "result-report-and-local-retention"
+    },
+    {
+      "id": "NEXT-WAVE-001",
+      "title": "Paired clock check and distinct-method screen",
+      "state": "completed",
+      "decision": "All six four-hour arms validated; the new C/L/R methods did not beat the strongest retained references.",
+      "source_sha256": "eba9faa3c2d3b5c0ba9f0c1e5b6cd289d78426ca9a00e7dae785f4a96c648639",
+      "protocol": "lab/next_wave/preregistration.md",
+      "report": "docs/research/2026-09-25-next-thread-handoff.md",
+      "local_receipts": ["run_data/next-wave/deployment.json", {"glob": "run_data/next-wave/retention-arm-*.json", "count": 6}, {"glob": "run_data/next-wave/retention-pilot-*.json", "count": 3}],
+      "reproduction": "local-raw-retained"
+    },
+    {
+      "id": "FOLLOWUP-WAVE-001",
+      "title": "Matched donors and constrained power",
+      "state": "completed",
+      "decision": "All nine full arms validated; H/F mechanisms activated but missed strongest-reference gates.",
+      "source_sha256": "ee30d2efb734690d30bdde5be690580292bf48a8e7de6928dc64182aec2d9b5c",
+      "protocol": "lab/followup_wave/preregistration.md",
+      "report": "docs/research/2026-09-26-followup-first-read.md",
+      "local_receipts": ["run_data/followup-wave/deployment.json", {"glob": "run_data/followup-wave/retention-arm-*.json", "count": 9}, "run_data/followup-wave/terminal-accounting-20260926.json"],
+      "reproduction": "local-raw-retained"
+    },
+    {
+      "id": "FRESH-PAIR-001",
+      "title": "One fresh public-case U/N comparison",
+      "state": "completed",
+      "decision": "U427 lost to N427 by 0.309511 on this one case; it is not a hidden-topology estimate.",
+      "source_sha256": "dd556160ea90ce07375fed0d69289d4b2df4d3b3c1a40506f83c5f758d08a795",
+      "protocol": "lab/fresh_pair/preregistration.md",
+      "report": "docs/research/2026-09-26-followup-first-read.md",
+      "local_receipts": ["run_data/fresh-pair/deployment.json", {"glob": "run_data/fresh-pair/retention-arm-*.json", "count": 2}, "run_data/fresh-pair/terminal-accounting-20260926.json"],
+      "reproduction": "local-raw-retained"
+    },
+    {
+      "id": "FRESH-PANEL-001",
+      "title": "Submission 213 versus H on new public topologies",
+      "state": "active",
+      "decision": null,
+      "source_sha256": "3af0ffbd50c741e40eb7c8f4cf253c8f0225eb4f5c315d8dc64b1d9c74b8f22b",
+      "protocol": "lab/fresh_panel/preregistration.md",
+      "report": "STATUS.md",
+      "local_receipts": ["run_data/fresh-panel/deployment.json", "run_data/fresh-panel/authorization.json"],
+      "reproduction": "active-no-scored-endpoints"
+    }
+  ],
+  "edges": [
+    {"source": "NEXT-SEARCH-001", "relation": "pivoted-to", "target": "QUOTA-DEV-001"},
+    {"source": "QUOTA-DEV-001", "relation": "followed-by", "target": "SECOND-WAVE-001"},
+    {"source": "EXP-112", "relation": "submitted-policy-reference-for", "target": "OVERNIGHT-WAVE-001"},
+    {"source": "SECOND-WAVE-001", "relation": "motivated", "target": "NEXT-WAVE-001"},
+    {"source": "NEXT-WAVE-001", "relation": "motivated", "target": "FOLLOWUP-WAVE-001"},
+    {"source": "FOLLOWUP-WAVE-001", "relation": "provides-H-reference-for", "target": "FRESH-PANEL-001"},
+    {"source": "EXP-112", "relation": "produced-submitted-policy-tested-by", "target": "FRESH-PANEL-001"}
+  ]
+}
