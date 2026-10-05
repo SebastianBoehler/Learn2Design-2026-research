@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drei Runden auf einem echten Landschaftsschnitt</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#1e293b;background:#f6f7f9}
+*{box-sizing:border-box}body{margin:0;padding:24px;max-width:1600px;margin:auto}
+h1{font-size:clamp(26px,3vw,40px);font-weight:650;letter-spacing:-1px;margin:0 0 12px}
+p{line-height:1.5;max-width:1100px;margin:10px 0}.intro{font-size:18px;color:#475569}
+.explanation{background:white;border:1px solid #dbe0e6;border-radius:9px;padding:14px 18px;margin:16px 0}
+.controls{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 0 18px}
+select,button,input{font:inherit}select,button{padding:9px 12px;border:1px solid #cbd5e1;border-radius:7px;background:white;color:#1e293b}
+button{cursor:pointer}input[type=range]{width:230px;max-width:55vw}label{display:flex;align-items:center;gap:8px}
+.panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.panel{background:white;border-radius:9px;border:1px solid #dbe0e6;border-top:4px solid var(--color);min-width:0;overflow:hidden}
+.panel[hidden]{display:none}.panel header{padding:16px 18px 0}.panel h2{font-size:21px;margin:0;color:var(--color)}
+.phase{font-size:14px;min-height:44px}.map{height:370px}.curve{height:230px}.panel footer{padding:0 18px 18px}
+.event{font-size:14px;color:#475569;min-height:44px}.score{font-size:23px;font-variant-numeric:tabular-nums}.caption{font-size:14px;color:#475569}
+.single{grid-template-columns:1fr}.single .panel{display:grid;grid-template-columns:2fr 1fr}.single header,.single footer{grid-column:1/-1}.single .map,.single .curve{height:500px}
+.scope{border-left:3px solid #94a3b8;padding-left:16px;color:#475569}#error{color:#b91c1c}
+summary{cursor:pointer;font-weight:600}details{margin-top:24px}code{overflow-wrap:anywhere}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}.flow section{padding:16px;background:white;border:1px solid #cbd5e1;border-radius:8px}.flow h3{margin:0;font-size:18px}.flow p{font-size:15px}.flow .lanes{font-size:22px;letter-spacing:6px;color:#0891b2;line-height:1.4}
+@media(max-width:1000px){.panels{grid-template-columns:1fr}.panel{display:grid;grid-template-columns:3fr 2fr}.panel header,.panel footer{grid-column:1/-1}.map,.curve{height:370px}}
+@media(max-width:600px){body{padding:14px}.panel,.single .panel{display:block}.map,.single .map{height:360px}.curve,.single .curve{height:230px}.controls{gap:12px}select{max-width:75vw}.flow{grid-template-columns:1fr}}
+</style></head><body>
+<h1>Drei Runden. Dieselbe Landschaft.</h1>
+<p class="intro">Jede Runde hat eine eigene Grafik. Die Achsen und Maßstäbe sind identisch, damit kein Suchweg einen anderen verdeckt.</p>
+<div class="explanation">
+<p><strong>Die 3D-Achsen:</strong> Spiegel A (mr32) und Spiegel B (ml22) sind zwei konkrete Spiegel im Detektor. Die Zahl von 0 bis 1 gibt den reflektierten Anteil des Lichts nach den Spiegelverlusten an: 0 bedeutet keine Reflexion, 1 bedeutet vollständige Reflexion des verbleibenden Lichts. Die Höhe ist der <strong>Loss</strong>: kleiner ist besser. Die anderen 192 Einstellungen bleiben fest.</p>
+<p><strong>Die Kurve darunter:</strong> Unten stehen Sekunden seit Messbeginn, links der bisher beste aufgezeichnete zulässige Loss. Der graue Zeitbereich endet beim ersten protokollierten Suchzustand. Runde 2 und 3 benötigen davor Donor-Vorbereitung und eine erste Batch-Auswertung.</p>
+<p><strong>Warum sahen Runde 2 und 3 gleich aus?</strong> Ihre ersten 16 Punkte sind exakt gleich. Danach unterscheiden sich die Wege nur wenig; beide finden hier denselben besten Loss. Dieser kurze Lauf enthält für beide nur zwei aufgezeichnete Batchs.</p>
+</div>
+<div class="controls">
+<label>Methode <select id="method"><option value="all">Alle drei Runden · getrennte Grafiken</option><option value="1">Runde 1 · Archiv und Reset</option><option value="2">Runde 2 · Gemischte Adam-Zähler</option><option value="3">Runde 3 · Durchlaufende Adam-Zähler</option></select></label>
+<button id="play">Abspielen</button>
+<label>Laufzeit <input id="time" type="range" min="0" max="180" step="1" value="180"><span id="clock">180 s</span></label>
+<label><input id="samples" type="checkbox" checked>Rasterpunkte</label>
+<label><input id="surface" type="checkbox" checked>Fläche</label>
+<label><input id="log" type="checkbox">Interne Koordinaten (Logit)</label>
+</div>
+<div id="panels" class="panels">
+<section id="panel1" class="panel" style="--color:#8b5cf6"><header><h2>Runde 1 · Ein Suchweg</h2><p id="phase1" class="phase"></p></header><div id="map1" class="map" role="img" aria-label="Runde 1: gemessene Lossfläche und Suchweg"></div><div id="curve1" class="curve" role="img" aria-label="Runde 1: bester aufgezeichneter Loss über Laufzeit"></div><footer><p id="event1" class="event"></p><div id="score1" class="score"></div><p class="caption">Bester aufgezeichneter zulässiger Loss.<br><span id="count1"></span></p><p>Zufälliger Start, dann Adam. Nach 20 % und 60 % der Zeit zurück zum besten zulässigen Punkt und Gedächtnis zurücksetzen.</p></footer></section>
+<section id="panel2" class="panel" style="--color:#0891b2"><header><h2>Runde 2 · 16 Suchwege</h2><p id="phase2" class="phase"></p></header><div id="map2" class="map" role="img" aria-label="Runde 2: gemessene Lossfläche und Suchwege"></div><div id="curve2" class="curve" role="img" aria-label="Runde 2: bester aufgezeichneter Loss über Laufzeit"></div><footer><p id="event2" class="event"></p><div id="score2" class="score"></div><p class="caption">Bester aufgezeichneter zulässiger Loss.<br><span id="count2"></span></p><p>Donor-Starts, Auswahl und neue Kandidaten. Nach einem Gedächtnis-Reset beginnt bei acht Wegen auch der Adam-Korrekturzähler neu.</p></footer></section>
+<section id="panel3" class="panel" style="--color:#ea580c"><header><h2>Runde 3 · 16 Suchwege</h2><p id="phase3" class="phase"></p></header><div id="map3" class="map" role="img" aria-label="Runde 3: gemessene Lossfläche und Suchwege"></div><div id="curve3" class="curve" role="img" aria-label="Runde 3: bester aufgezeichneter Loss über Laufzeit"></div><footer><p id="event3" class="event"></p><div id="score3" class="score"></div><p class="caption">Bester aufgezeichneter zulässiger Loss.<br><span id="count3"></span></p><p>Die gleiche Grundarchitektur. Alle Adam-Korrekturzähler laufen nach Gedächtnis-Resets weiter.</p></footer></section>
+</div>
+<p>Farbige Punkte sind ausgewertete Suchzustände; Linien verbinden sie. Gestrichelte Linien zeigen Ersetzungen oder Archiv-Rückkehr. Runde 2 und 3: Ein Batch enthält die 16 parallelen Suchwege. Grüne Rasterpunkte sind zulässig, graue unzulässig. Der schwarze Diamant ist der gespeicherte Donor; er ist nicht automatisch der Start jeder Suchkette.</p>
+<details open><summary>Wie Donors und parallele Suchwege zusammenarbeiten</summary>
+<div class="flow">
+<section><h3>1. Einstellungen übernehmen</h3><p>Ein Donor ist ein gespeicherter Detektor mit Parameterwerten. Passende Werte werden auf die neue Topologie übertragen.</p><p>Der gute Donor-Loss gilt für seinen eigenen Aufbau. Der neue Start muss erneut ausgewertet werden.</p></section>
+<section><h3>2. Mehrere Starts prüfen</h3><p>Die normale Vorauswahl prüft viele Kandidaten und wählt 16 Starts. Diese Vorschau beginnt direkt mit 16 Kandidaten.</p><p>Verschiedene Starts können im selben Tal liegen. Unterschiedliche Täler sind nicht garantiert.</p></section>
+<section><h3>3. Parallel verbessern</h3><div class="lanes" aria-label="16 parallele Suchwege">●●●●●●●●<br>●●●●●●●●</div><p>Jeder Suchweg hat einen eigenen Punkt und ein eigenes Adam-Gedächtnis. Die Auswertung erfolgt gemeinsam in Batchs.</p></section>
+<section><h3>4. Auswählen und ersetzen</h3><p>Gute Kandidaten bleiben. Andere werden durch neue Kandidaten aus gespeicherten Elternpunkten ersetzt oder erhalten neue Donor-Starts.</p><p>Ein neuer Kandidat ist ein neuer Suchweg. Sein Start wird in der neuen Landschaft wieder geprüft.</p></section>
+</div><p>Dieses Ablaufschema erklärt den Suchcode. Die Grafiken darüber enthalten die gemessenen Zustände. Für mehrere echte Täler brauchen wir einen passenden Landschaftsausschnitt und ausreichend aufgezeichnete Schritte. Mehr Rasterpunkte allein erzeugen keine zusätzlichen Täler.</p><p><a href="phase.html">Mehr Landschaftsstruktur: den echten Phasenausschnitt mit 324 Messpunkten öffnen</a>. Dieser Ausschnitt verändert zwei andere Parameter. Dort sind Flächenmessungen, noch keine Algorithmuspfade dargestellt.</p></details>
+<p class="scope">Lokale Lehr-Vorschau mit echten UIFO-Auswertungen. Eingereichter Suchcode auf einer Aufgabe mit nur zwei freien Parametern. Runde 2 und 3 beginnen direkt mit 16 Donor-Starts; die normale Vorauswahl aus 1.024 Kandidaten ist hier ausgelassen. Zielbudget: je 180 Sekunden; lange Batch-Auswertungen können darüber hinauslaufen. Der Zeitregler enthält den letzten aufgezeichneten Zustand. Die kurzen CPU-Läufe sind kein Vergleich der offiziellen Vierstunden-Leistung.</p>
+<p class="scope">Die Fläche verbindet grobe Messpunkte; Zwischenwerte sind interpoliert. Suchpunkte können unter der interpolierten Fläche liegen, wenn das Raster ein schmales Tal übersieht. Graue Bereiche enthalten unzulässige Rasterpunkte. Donor-Vorbereitung und nicht aufgezeichnete Auswertungen sind nicht in den Loss-Kurven enthalten. Runde 2 und 3 enthalten nur wenige Zustände; die langfristige Wirkung der Adam-Zähler ist hier nicht belegt.</p>
+<details><summary>Messung, Achsen und Reproduktion</summary><p id="provenance"></p><p>„Interne Koordinaten (Logit)“ zeigt dieselben physikalischen Einstellungen in den internen Adam-Koordinaten. Negative Werte sind keine negativen Lichtanteile. Physikalische Werte nahe 0 und 1 werden nur weiter auseinander dargestellt. Die Landschaft erhält dadurch keine zusätzlichen Parameter.</p><p><a href="surface.json">Flächenmessungen</a> · <a href="pilot.json">Donor-Prüfung</a> · <a href="manifest.json">Datei-Identität</a></p><p><a href="round1.jsonl">Runde 1: Rohpfad</a> · <a href="round2.jsonl">Runde 2: Rohpfad</a> · <a href="round3.jsonl">Runde 3: Rohpfad</a></p></details>
+<p id="error" role="alert"></p>
+<script>__PLOTLY__</script><script>const DATA=__DATA__;
+__TRACES__
+__VIEW__
+</script></body></html>
