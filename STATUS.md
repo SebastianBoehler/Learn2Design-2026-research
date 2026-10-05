@@ -1,27 +1,38 @@
 # Current Learn2Design status
 
-Updated October 5, 2026: new GADE fifth lane preparation and refreshed Overview;
+Updated October 5, 2026 at 22:20 Berlin: GADE fifth lane running and Overview refreshed;
 original W3 remains closed and retained. Submission 366 remains unchanged.
 
-## New GADE fifth lane: preparing for direct authorized launch
+## New GADE fifth lane: running, method qualification pending
 
-The human authorized one additional GPU through October 7 at20:00Berlin,
-with the last45minutes reserved for validation and retention. Three research
-personas reviewed the complete W1–W3 raw evidence. The fixed new method is
-gradient-assisted differential evolution: persistent independent gradient basins,
+The human authorized one additional GPU through October 7 at 20:00 Berlin,
+with the last 45 minutes reserved for validation and retention. Three research
+personas reviewed W1–W3 raw evidence. GADE uses persistent gradient basins,
 component differential proposals, local child refinement and measured full-state
-admission. Own600-second qualification precedes nine full14400-second science arms.
+admission. Its own 600-second qualification precedes nine full 14400-second arms.
 All nine runs use GADE; exact historical N anchors are reused instead of rerun.
 The first three frozen case indices from each completed wave form the panel.
-All outcomes were visible during method design; different allocation dates remain
-a comparison limitation. No fresh generalization, negative mean or benefit is established.
-Maximum153840GPU seconds, one additionalGPU, combined maximumfive. No automatic
-retry, replacement, released-job cancellation, truncation or extension.
-Source/package freeze and scheduler IDs are still pending; no GADE job is submitted yet.
-[Design and release gates](docs/research/review-20261003/gradient-de-lane-20261005.md).
+Known outcomes and different allocation dates limit comparison claims.
+No fresh generalization, negative mean or performance benefit is established.
+
+Frozen source f7180248127fe1ea55a619d48cbeb2f866f074880eccad1e55a1095b7f2f1d97
+and all 114 source files are retained. GADE was submitted exactly once.
+CPU manager 2944159 and GPU 2944161 are RUNNING. Infrastructure 2944160 completed
+0:0 and used 10 GPU seconds; own frozen infrastructure/runtime checks pass.
+GPU allocation actually started October 5 at 22:14:15 Berlin. GADE-Q scored-started
+22:17:30.844492 Berlin with zero entry evaluations. Qualification remains pending;
+no full GADE science endpoint exists. Fresh observer validates all three identities.
+Startup/runtime snapshots hash-match; isolated checks make zero Objective calls.
+Final repository audit passes 2226 tests, three expected warnings, in 161.63 seconds.
+
+Maximum 153840 GPU seconds, one additional GPU, combined maximum five.
+No automatic retry, replacement, released-job cancellation, truncation or extension.
+The existing heartbeat remains ACTIVE for GADE and original W4 independently.
+[Design](docs/research/review-20261003/gradient-de-lane-20261005.md),
+[launch, timetable and evidence](docs/research/review-20261003/gradient-de-launch-20261005.md).
 
 The [refreshed Overview](run_data/overview-20261005T2205/index.html) includes all
-230 complete local histories across51 bases, all16 W3 arms and allsix repeat pairs.
+230 complete local histories across 51 bases, all 16 W3 arms and six repeat pairs.
 Its raw reconstruction and output hashes pass with zero Objective calls.
 [PDF](run_data/overview-20261005T2205/Learn2Design-overview-20261005.pdf),
 [verification](run_data/overview-20261005T2205/verification.json).
