@@ -21,6 +21,7 @@ from lab.followup_wave.aux_capture import Capture
 from lab.followup_wave.protocol import feasible_best
 from lab.followup_wave.worker import curve
 from .protocol import assignment, require_base, SECONDS
+from .result_persistence import save_result
 
 
 def run(root, index):
@@ -108,7 +109,7 @@ def run(root, index):
         row['files'] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
             for p in directory.iterdir() if p.is_file()}
         row['ended_at'] = datetime.now(timezone.utc).isoformat()
-        frozen(directory / 'result.json', row)
+        save_result(directory, row)
     from .validate import validated
     validated(directory, source, index, receipt=False)
     frozen(directory / 'validated.json', dict(source=source, assignment=case,

@@ -9,6 +9,17 @@ from lab.followup_wave.aux_capture import verify as verify_aux
 from .protocol import HERE, assignment, require_base, SECONDS
 
 
+def validate_case(index, row):
+    require_base(index, row['identity'])
+    expected = json.loads((HERE / 'bases.json').read_text())['cases'][str(index // 2)]
+    # The base hash binds problem_spec, bounds and optimization pairs; the
+    # identity intentionally stores that digest rather than problem_spec.
+    if (row['identity']['base_hash'] != expected['base_hash'] or
+            row['corpus'] != dict(corpus_overlap=False, canonical_coverage=True,
+                                  objective_evaluations=0)):
+        raise ValueError('fresh-panel topology or donor exclusion differs')
+
+
 def validated(directory, source, index, receipt=True):
     blob = (directory / 'result.json').read_bytes()
     row = json.loads(blob)
@@ -17,13 +28,7 @@ def validated(directory, source, index, receipt=True):
             row['method'] != case['method'] or row['status'] != 'success' or
             row['horizon'] != 'full14400' or row['reused_development_case'] is not False):
         raise ValueError('fresh-panel result identity differs')
-    require_base(index, row['identity'])
-    expected = json.loads((HERE / 'bases.json').read_text())['cases'][str(index // 2)]
-    topology = row['identity']['problem_spec']['params']['topology']
-    if (topology != expected['topology_string'] or
-            row['corpus'] != dict(corpus_overlap=False, canonical_coverage=True,
-                                  objective_evaluations=0)):
-        raise ValueError('fresh-panel topology or donor exclusion differs')
+    validate_case(index, row)
     if receipt and json.loads((directory / 'validated.json').read_text()) != dict(
             source=source, assignment=case, result_sha256=hashlib.sha256(blob).hexdigest()):
         raise ValueError('validation receipt differs')

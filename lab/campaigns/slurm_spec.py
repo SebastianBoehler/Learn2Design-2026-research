@@ -143,8 +143,8 @@ class SlurmJobSpec:
             raise ValueError("job_name must equal submission_nonce for accounting reconciliation")
         if _SHA256.fullmatch(self.source_sha256) is None or _SHA256.fullmatch(self.script_sha256) is None:
             raise ValueError("source_sha256 and script_sha256 must be lowercase SHA-256")
-        if any(value <= 0 for value in (self.nodes, self.tasks, self.gpus, self.cpus)):
-            raise ValueError("nodes, tasks, gpus, and cpus must be positive")
+        if any(value <= 0 for value in (self.nodes, self.tasks, self.cpus)) or self.gpus < 0:
+            raise ValueError("nodes, tasks, and cpus must be positive; gpus must be nonnegative")
         if _MEMORY.fullmatch(self.memory) is None or _TIME.fullmatch(self.time_limit) is None:
             raise ValueError("memory or time_limit is not a supported Slurm value")
         days, clock = self.time_limit.split("-", 1) if "-" in self.time_limit else ("0", self.time_limit)

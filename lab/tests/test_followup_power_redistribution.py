@@ -150,6 +150,36 @@ def test_scored_model_accepts_only_actual_feasible_power_gain(tmp_path):
         assert data['trial_utilization'][0, 0] < 1
 
 
+def test_scored_model_without_gain_has_serializable_audit(tmp_path):
+    profile = PowerProfiles(tmp_path, {})
+    profile.ctx = dict(power=[0], thresholds={k: 1. for k in ('hard', 'soft', 'detector')})
+    parent = dict(slot=0, x=np.zeros(3), m=np.ones(3), v=np.ones(3),
+                  age=np.ones(3, int), loss=.5, sensitivity=.5,
+                  utilization=np.array([.5, .2, .2]), step=10, seconds=1799.)
+
+    class Objective:
+        time_elapsed = 1800.
+        eval_count = 0
+        time_steps = []
+        budget_exceeded = False
+
+        def vmap_value_aux(self, x):
+            self.eval_count += len(x)
+            self.time_elapsed += 1.
+            self.time_steps.append(self.time_elapsed)
+            values = np.full(len(x), .5)
+            powers = {k: np.full((len(x), 1, 1), .2)
+                      for k in ('hard', 'soft', 'detector')}
+            return values, dict(is_feasible=np.ones(len(x), bool),
+                penalty=np.zeros(len(x)), sensitivity_loss=values, power_values=powers)
+
+    assert profile.stage(Objective(), parent, episode=0, started=1800.) is None
+    stage = profile.audit['stages'][0]
+    assert stage['reason'] == 'no_predicted_gain'
+    assert stage['predicted_gain'] is None
+    json.dumps(profile.audit, allow_nan=False)
+
+
 def test_pilot_requires_a_scored_model_stage(tmp_path):
     receipt_path = tmp_path/'starts.npz'
     np.savez_compressed(receipt_path, candidates=np.zeros((16, 3)))

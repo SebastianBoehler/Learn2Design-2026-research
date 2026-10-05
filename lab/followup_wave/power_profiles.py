@@ -132,9 +132,11 @@ class PowerProfiles:
                 delta, gradient, jacobian, reason = direction(
                     model['sensitivity'][:len(proposed)], model['utilization'][:len(proposed)],
                     unit, low, high)
-        trials, chosen, predicted = [], None, np.nan
+        trials, chosen, predicted = [], None, None
         if delta is not None:
             predicted = float(-gradient@delta)
+            if not np.isfinite(predicted):
+                raise ValueError('power profile predicted gain is nonfinite')
             for factor in (1., .5):
                 if not self._open(obj, started):
                     reason = 'profile_cap'

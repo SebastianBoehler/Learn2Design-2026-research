@@ -110,7 +110,7 @@ class SubprocessSlurmScheduler:
         if any(not fields.get(name) for name in required):
             raise RuntimeError("scontrol job identity is incomplete")
         tres = dict(item.split("=", 1) for item in fields["ReqTRES"].split(",") if "=" in item)
-        if not tres.get("gres/gpu") or not tres.get("mem"):
+        if not tres.get("mem"):
             raise RuntimeError("scontrol job resource identity is incomplete")
         return SlurmJob(
             job_id=fields["JobId"],
@@ -126,7 +126,7 @@ class SubprocessSlurmScheduler:
             nodes=_fixed_count(fields["NumNodes"], "NumNodes"),
             tasks=int(fields["NumTasks"]),
             cpus=int(fields["NumCPUs"]),
-            gpus=int(tres["gres/gpu"]),
+            gpus=int(tres.get("gres/gpu", "0")),
             memory=tres["mem"],
             time_limit=fields["TimeLimit"],
             stdout_path=fields["StdOut"],
@@ -278,7 +278,7 @@ class SubprocessSlurmScheduler:
                 f"--comment={spec.submission_nonce}",
                 f"--nodes={spec.nodes}",
                 f"--ntasks={spec.tasks}",
-                f"--gpus={spec.gpus}",
+                *([f"--gpus={spec.gpus}"] if spec.gpus else []),
                 f"--cpus-per-task={spec.cpus}",
                 f"--mem={spec.memory}",
                 f"--time={spec.time_limit}",

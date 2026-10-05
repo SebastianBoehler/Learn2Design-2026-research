@@ -58,7 +58,8 @@ def render_smoke_batch(
         f"#SBATCH --comment={spec.submission_nonce}\n"
         f"#SBATCH --nodes={spec.nodes}\n"
         f"#SBATCH --ntasks={spec.tasks}\n"
-        f"#SBATCH --gpus={spec.gpus}\n"
+        + (f"#SBATCH --gpus={spec.gpus}\n" if spec.gpus else "")
+        +
         f"#SBATCH --cpus-per-task={spec.cpus}\n"
         f"#SBATCH --mem={spec.memory}\n"
         f"#SBATCH --time={spec.time_limit}\n"

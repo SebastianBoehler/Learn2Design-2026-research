@@ -4,6 +4,7 @@ import pytest
 
 from lab.fresh_panel.protocol import HERE, ROOT, assignment, require_base
 from lab.fresh_panel.preparation import authorized, prior_check
+from lab.fresh_panel.validate import validate_case
 
 
 def test_exact_pairs_and_authorization():
@@ -35,6 +36,9 @@ def test_zero_evaluation_base_and_policy_build(tmp_path):
                             case['proposal_seed'], case['seconds'])
     require_base(0, base)
     require_base(1, base)
+    assert 'problem_spec' not in base
+    validate_case(1, dict(identity=base, corpus=dict(corpus_overlap=False,
+        canonical_coverage=True, objective_evaluations=0)))
     assert obj.eval_count == 0
     assert 1 <= len(context(obj)['power']) <= 8
     reference = ASSETS / 'rank4_compatible.py'
