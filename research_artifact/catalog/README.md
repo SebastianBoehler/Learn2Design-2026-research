@@ -31,3 +31,13 @@ Do not delete unfavorable measurements or change frozen gate outcomes. Apply the
 current interpretation above when deciding future work. Select relevant entries
 by research question rather than loading every historical conclusion as a prompt.
 See [research approach](../../docs/agents/research-approach.md).
+# Current overview and new fifth lane
+
+The [October5 refreshed Overview](../../run_data/overview-20261005T2205/index.html)
+contains230 complete local histories/51 bases, all16 W3 science arms and allsix
+repeat pairs. [Verification](../../run_data/overview-20261005T2205/verification.json)
+reconstructs retained raw with zero Objective calls; the earlier Overview remains preserved.
+The new [GADE lane preregistration](../../docs/research/review-20261003/gradient-de-lane-20261005.md)
+records the directly authorized one-GPU October7 20:00Berlin cutoff and nine
+outcome-exposed historical contexts using retained N anchors. Current operational
+state and exact scheduler identities are in [STATUS](../../STATUS.md).

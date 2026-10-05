@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-09-29T10:31:39.573586+00:00",
+  "purpose": "Proposed Round 3 confirmation contexts; no launch or upload authority",
+  "sampling": {
+    "generator": "numpy.random.default_rng",
+    "generator_seed": 2026092901,
+    "integer_low_inclusive": 0,
+    "integer_high_exclusive": 2147483647,
+    "draw_size": 3,
+    "raw_topology_draws": [
+      1447428338,
+      1759889150,
+      538265998
+    ],
+    "selected_draw_indices": [
+      0,
+      1
+    ],
+    "unused_draw_indices": [
+      2
+    ],
+    "selection": "First two draws, fixed before any scoring; no filtering or automatic reserve",
+    "optimizer_seeds": [
+      929101,
+      929102
+    ]
+  },
+  "cases": [
+    {
+      "case": "F1",
+      "topology_seed": 1447428338,
+      "optimizer_seed": 929101,
+      "base_hash": "23fe1c916394c64d803d27bb99efa8a7ac37f8efaa19a077312af8719ff1a5df",
+      "problem_spec": {
+        "type": "UIFOProblem",
+        "version": 1,
+        "params": {
+          "n_frequencies": 50,
+          "power_penalty_fn": "squashed_relu_penalty",
+          "signal_floor": 1e-20,
+          "size": 3,
+          "topology": "EFEGBGCGB-SSLSLLSSLHLS"
+        }
+      },
+      "n_params": 188,
+      "source_power_count": 5,
+      "source_power_indices": [
+        126,
+        131,
+        148,
+        171,
+        176
+      ],
+      "objective_evaluations": 0
+    },
+    {
+      "case": "F2",
+      "topology_seed": 1759889150,
+      "optimizer_seed": 929102,
+      "base_hash": "4cf823838d86c27cd19de26ae8eb0a7e586d87c9f06a9f19887e4533f76d06db",
+      "problem_spec": {
+        "type": "UIFOProblem",
+        "version": 1,
+        "params": {
+          "n_frequencies": 50,
+          "power_penalty_fn": "squashed_relu_penalty",
+          "signal_floor": 1e-20,
+          "size": 3,
+          "topology": "BDCBDDBGD-SLSSDSSLSLLL"
+        }
+      },
+      "n_params": 201,
+      "source_power_count": 5,
+      "source_power_indices": [
+        157,
+        174,
+        179,
+        184,
+        195
+      ],
+      "objective_evaluations": 0
+    }
+  ],
+  "preparation": {
+    "objective_evaluations_total": 0,
+    "context_source": "lab/experiment_context.py",
+    "context_source_sha256": "297a436bb77f21827a19b5d1a689f4186a03b166311620165789fb3e427ab3a9",
+    "packages": {
+      "numpy": "2.5.2",
+      "dfbench": "0.3.3",
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1"
+    }
+  },
+  "overlap_description": {
+    "corpus": "Exact topology-string comparison against hash-verified submission213 dataset.h5",
+    "corpus_exact_matches": [],
+    "historical_inventory": "lab/night_refine/prior.json, created 2026-09-27T18:04:14.642154+00:00",
+    "historical_topology_or_base_matches": [],
+    "additional_metadata": "Four lab/**/bases.json files plus deadline-panel plan.json",
+    "additional_matches": [],
+    "limitations": "Not an exhaustive history or graph-equivalence audit; overlap was descriptive and no draw was replaced"
+  },
+  "authority": {
+    "cloud_authorized": false,
+    "upload_authorized": false
+  }
+}

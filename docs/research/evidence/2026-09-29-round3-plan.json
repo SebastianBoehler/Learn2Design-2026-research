@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "campaign": "ROUND3-A100-20260929",
+  "state": "approved_galvani_driver_fix_pending_qualification",
+  "planning_clock": "2026-09-29T13:07:47.168864+00:00",
+  "candidate_before_confirmation": "R",
+  "comparison_methods": [
+    "S",
+    "N",
+    "R"
+  ],
+  "context_receipt": "docs/research/evidence/2026-09-29-round3-contexts.json",
+  "context_receipt_sha256": "b6680942d477e91b2cddc9bf89878ce7a803069638d3ffde88755062d24939e9",
+  "cases": [
+    {
+      "case": "F1",
+      "topology_seed": 1447428338,
+      "optimizer_seed": 929101,
+      "base_hash": "23fe1c916394c64d803d27bb99efa8a7ac37f8efaa19a077312af8719ff1a5df",
+      "problem_spec": {
+        "type": "UIFOProblem",
+        "version": 1,
+        "params": {
+          "n_frequencies": 50,
+          "power_penalty_fn": "squashed_relu_penalty",
+          "signal_floor": 1e-20,
+          "size": 3,
+          "topology": "EFEGBGCGB-SSLSLLSSLHLS"
+        }
+      },
+      "n_params": 188,
+      "source_power_count": 5,
+      "source_power_indices": [
+        126,
+        131,
+        148,
+        171,
+        176
+      ],
+      "objective_evaluations": 0
+    },
+    {
+      "case": "F2",
+      "topology_seed": 1759889150,
+      "optimizer_seed": 929102,
+      "base_hash": "4cf823838d86c27cd19de26ae8eb0a7e586d87c9f06a9f19887e4533f76d06db",
+      "problem_spec": {
+        "type": "UIFOProblem",
+        "version": 1,
+        "params": {
+          "n_frequencies": 50,
+          "power_penalty_fn": "squashed_relu_penalty",
+          "signal_floor": 1e-20,
+          "size": 3,
+          "topology": "BDCBDDBGD-SLSSDSSLSLLL"
+        }
+      },
+      "n_params": 201,
+      "source_power_count": 5,
+      "source_power_indices": [
+        157,
+        174,
+        179,
+        184,
+        195
+      ],
+      "objective_evaluations": 0
+    }
+  ],
+  "arms": [
+    {
+      "arm": "F1-S",
+      "wave": 1,
+      "method": "S",
+      "case": "F1",
+      "topology_seed": 1447428338,
+      "optimizer_seed": 929101,
+      "base_hash": "23fe1c916394c64d803d27bb99efa8a7ac37f8efaa19a077312af8719ff1a5df",
+      "budget_seconds": 14400,
+      "participant_runtime_cap_seconds": 16200,
+      "stop_seconds": 14400
+    },
+    {
+      "arm": "F1-N",
+      "wave": 1,
+      "method": "N",
+      "case": "F1",
+      "topology_seed": 1447428338,
+      "optimizer_seed": 929101,
+      "base_hash": "23fe1c916394c64d803d27bb99efa8a7ac37f8efaa19a077312af8719ff1a5df",
+      "budget_seconds": 14400,
+      "participant_runtime_cap_seconds": 16200,
+      "stop_seconds": 14400
+    },
+    {
+      "arm": "F1-R",
+      "wave": 1,
+      "method": "R",
+      "case": "F1",
+      "topology_seed": 1447428338,
+      "optimizer_seed": 929101,
+      "base_hash": "23fe1c916394c64d803d27bb99efa8a7ac37f8efaa19a077312af8719ff1a5df",
+      "budget_seconds": 14400,
+      "participant_runtime_cap_seconds": 16200,
+      "stop_seconds": 14400
+    },
+    {
+      "arm": "F2-S",
+      "wave": 2,
+      "method": "S",
+      "case": "F2",
+      "topology_seed": 1759889150,
+      "optimizer_seed": 929102,
+      "base_hash": "4cf823838d86c27cd19de26ae8eb0a7e586d87c9f06a9f19887e4533f76d06db",
+      "budget_seconds": 14400,
+      "participant_runtime_cap_seconds": 16200,
+      "stop_seconds": 14400
+    },
+    {
+      "arm": "F2-N",
+      "wave": 2,
+      "method": "N",
+      "case": "F2",
+      "topology_seed": 1759889150,
+      "optimizer_seed": 929102,
+      "base_hash": "4cf823838d86c27cd19de26ae8eb0a7e586d87c9f06a9f19887e4533f76d06db",
+      "budget_seconds": 14400,
+      "participant_runtime_cap_seconds": 16200,
+      "stop_seconds": 14400
+    },
+    {
+      "arm": "F2-R",
+      "wave": 2,
+      "method": "R",
+      "case": "F2",
+      "topology_seed": 1759889150,
+      "optimizer_seed": 929102,
+      "base_hash": "4cf823838d86c27cd19de26ae8eb0a7e586d87c9f06a9f19887e4533f76d06db",
+      "budget_seconds": 14400,
+      "participant_runtime_cap_seconds": 16200,
+      "stop_seconds": 14400
+    }
+  ],
+  "mechanics": {
+    "case": "G1",
+    "topology_seed": 1276646315,
+    "optimizer_seed": 928101,
+    "methods": [
+      "S",
+      "N",
+      "R"
+    ],
+    "nominal_budget_seconds": 14400,
+    "prefix_seconds": 600,
+    "stage_cap_seconds": 1800,
+    "performance_gate": false,
+    "stage_cap_includes": [
+      "setup",
+      "three parallel prefixes",
+      "source/runtime/isolation validation",
+      "observer disconnect gate"
+    ],
+    "base_hash": "b82bdfd34e064e732409138b6d8a7d41342d7621687166651a6749364dfe961d",
+    "participant_runtime_cap_seconds": 1500,
+    "validation_cap_seconds": 300
+  },
+  "target": {
+    "ssh_alias": "mlcloud-galvani",
+    "cluster": "galvani",
+    "user": "gfh527",
+    "account": "gehler",
+    "partition": "a100-galvani",
+    "qos": "normal",
+    "identity_verified": true,
+    "capacity_booked": false,
+    "gpu_class": "NVIDIA A100-PCIE-40GB",
+    "preferred_cpu": null,
+    "node_list": "galvani-cn[201-214,218-222,225-227,229,232,240-241]",
+    "remote_root": "/mnt/lustre/work/gehler/gfh527/learn2design/round3-a100-20260929-1510",
+    "runtime_executable": "/mnt/lustre/work/gehler/gfh527/learn2design/exp123-gentle-refinement-20260916-235735-fecfe302/venv/bin/python",
+    "container_identity": "Existing Galvani virtualenv; no container. Exact live package versions match frozen runtime policy.",
+    "node_list_semantics": "Live partition membership inventory; scheduler chooses one node, actual hostname/GPU retained and qualified before scoring.",
+    "cgroup_policy": {
+      "source": "scontrol show config on galvani",
+      "receipt": "run_data/round3-preparation-20260929/galvani-preflight/cgroup-config.txt",
+      "allowed_ram_percent": 105,
+      "page_size_bytes": 4096,
+      "constrain_ram": true,
+      "constrain_cores": true,
+      "constrain_devices": true
+    }
+  },
+  "resources": {
+    "infrastructure": {
+      "gpus": 1,
+      "seconds": 240,
+      "objective_evaluations": 0,
+      "prior_spent_gpu_seconds": 32,
+      "original_allowance_gpu_seconds": 300,
+      "probe_seconds": 180,
+      "unused_allowance_gpu_seconds": 28
+    },
+    "science_bundle": {
+      "nodes": 1,
+      "tasks": 3,
+      "gpus": 3,
+      "cpus_per_task": 4,
+      "memory_gib_per_task": 32,
+      "memory_gib_total": 96,
+      "seconds": 35100,
+      "isolation_requirement": "Three separately bounded job steps/cgroups; aggregate allocation alone is insufficient."
+    },
+    "max_concurrent_gpus": 3,
+    "max_allocated_gpu_seconds": 105600,
+    "max_scored_gpu_seconds": 86400,
+    "retries": 0,
+    "replacement_arms": 0,
+    "prior_allocated_gpu_seconds": 38,
+    "projected_max_allocated_gpu_seconds": 105578
+  },
+  "stages": [
+    {
+      "id": "mechanics",
+      "seconds": 1800
+    },
+    {
+      "id": "F1",
+      "seconds": 16200
+    },
+    {
+      "id": "validation_barrier",
+      "seconds": 300
+    },
+    {
+      "id": "F2",
+      "seconds": 16200
+    },
+    {
+      "id": "finalization",
+      "seconds": 600
+    }
+  ],
+  "schedule": {
+    "timezone": "Europe/Berlin",
+    "bundle_target_start": "2026-09-29T15:00:00+02:00",
+    "bundle_latest_start": "2026-09-29T18:00:00+02:00",
+    "F2_latest_start": "2026-09-29T23:05:00+02:00",
+    "cluster_validation_latest": "2026-09-30T03:45:00+02:00",
+    "local_review_latest": "2026-09-30T07:30:00+02:00",
+    "candidate_freeze": "2026-09-30T08:00:00+02:00",
+    "upload_target": "2026-09-30T10:00:00+02:00",
+    "deadline_last_full_minute": "2026-09-30T13:59:00+02:00",
+    "F1_latest_start": "2026-09-29T18:30:00+02:00"
+  },
+  "decisions": {
+    "require_all_six_valid_cells_for_complete_panel": true,
+    "finite_feasible_endpoint_gate": "Campaign qualification requires a finite feasible endpoint in every cell; preserve failed or no-feasible cells and stop advancement without inventing an organizer score.",
+    "primary_comparisons": [
+      "R-S",
+      "N-S",
+      "R-N"
+    ],
+    "nominee": "lowest equal-case mean among R,N",
+    "exact_tie_order": [
+      "R",
+      "N"
+    ],
+    "if_both_changed_methods_lose_S_mean": "Human performance versus information-value checkpoint; no automatic S fallback or upload.",
+    "incomplete_panel": "Keep failures and missing cells; no drop, imputation, reserve or unapproved retry.",
+    "old_A100_pooling": false,
+    "short_loss_pruning": false,
+    "if_nominee_ties_S_mean": "No measured gain; changed-method nomination retained for explicit upload decision."
+  },
+  "authority": {
+    "cloud_preflight": true,
+    "cloud_launch": true,
+    "upload": false,
+    "remote_cleanup": false,
+    "cancel_released_jobs": false
+  },
+  "remaining_before_dispatch": [
+    "freeze and upload reviewed source and operational scripts",
+    "bounded infrastructure and three-way mechanics qualification; scheduler capacity not reserved"
+  ],
+  "review": "docs/research/2026-09-29-round3-decision-and-schedule.md",
+  "authority_basis": "User explicitly approved the reviewed controller-to-driver startup correction and Galvani relaunch: \"Oh man I missed that it failed yeah ofc fix and deploy\". Same S/N/R ZIPs, seeds and complete four-hour arms; original peak and total GPU cap retained. No upload or cleanup approval.",
+  "infrastructure_amendment": {
+    "historical_plan": "run_data/round3-preparation-20260929/campaign-galvani-cgroup/plan.json",
+    "historical_retention": "run_data/round3-preparation-20260929/campaign-galvani-cgroup/retention-bundle.json",
+    "prior_infrastructure_gpu_seconds": 32,
+    "prior_bundle_job_id": "2925682",
+    "prior_bundle_terminal": "FAILED 1:0",
+    "prior_bundle_gpu_seconds": 6,
+    "objective_evaluations": 0,
+    "fix": "Accept the controller-created empty private driver directory; reject stale evidence and retain atomic no-clobber start marker.",
+    "reviewed_proposal": "run_data/round3-preparation-20260929/driver-start-repair/proposal.json",
+    "scope": "One approved corrected infrastructure qualification and three-lane bundle, within the existing 105600 GPU-second cap. Preserve all previous sources and raw."
+  }
+}

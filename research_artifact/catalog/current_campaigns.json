@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-09-26",
+  "updated": "2026-10-05",
   "campaigns": [
     {
       "id": "FLIGHT-SEARCH-001",
@@ -10,7 +10,10 @@
       "source_sha256": "e504ed0a68daee2c5b399a361634ba9785e8e724ec28bde913d9a3d4ba95b24d",
       "protocol": "lab/flight_search/preregistration.md",
       "report": "docs/research/2026-09-24-flight-final-results.md",
-      "local_receipts": ["run_data/flight-search/deployment.json", "run_data/flight-search/retention-progress.log"],
+      "local_receipts": [
+        "run_data/flight-search/deployment.json",
+        "run_data/flight-search/retention-progress.log"
+      ],
       "reproduction": "local-raw-retention-partial"
     },
     {
@@ -21,7 +24,17 @@
       "source_sha256": "a367bd7c5afe3e731bdbc248e6f499dbfe8ff2ce2d1cbf0db30b7380c1e2d280",
       "protocol": "lab/overnight_wave/preregistration.md",
       "report": "docs/research/2026-09-25-overnight-wave-results.md",
-      "local_receipts": ["run_data/overnight-wave/deployment.json", {"glob": "run_data/overnight-wave/retention-arm-*.json", "count": 9}, {"glob": "run_data/overnight-wave/retention-pilot-*.json", "count": 2}],
+      "local_receipts": [
+        "run_data/overnight-wave/deployment.json",
+        {
+          "glob": "run_data/overnight-wave/retention-arm-*.json",
+          "count": 9
+        },
+        {
+          "glob": "run_data/overnight-wave/retention-pilot-*.json",
+          "count": 2
+        }
+      ],
       "reproduction": "local-raw-retained"
     },
     {
@@ -32,7 +45,9 @@
       "source_sha256": "aa57a390a4d154ee8f3353ba8621dd6cb563699202bc4dd34d30a3be71aafe8f",
       "protocol": "lab/next_search/preregistration.md",
       "report": "STATUS.md",
-      "local_receipts": ["run_data/next-search/pivot-cancellation-20260924.json"],
+      "local_receipts": [
+        "run_data/next-search/pivot-cancellation-20260924.json"
+      ],
       "reproduction": "mechanics-pilot-only"
     },
     {
@@ -43,7 +58,9 @@
       "source_sha256": "3013e342b961d82401eaa710dec3c66dbd9521f6b03a0e26e215f127223915ee",
       "protocol": "lab/quota_dev/preregistration.md",
       "report": "docs/research/2026-09-24-q-development-results.md",
-      "local_receipts": ["run_data/quota-dev/deployment.json"],
+      "local_receipts": [
+        "run_data/quota-dev/deployment.json"
+      ],
       "reproduction": "result-report-and-local-deployment-record"
     },
     {
@@ -54,7 +71,10 @@
       "source_sha256": "b406a6f2cc72f9535dc251108c07dc908cd376990b0c2f4a7f4d9453179275a4",
       "protocol": "lab/second_wave/preregistration.md",
       "report": "docs/research/2026-09-24-second-wave-results.md",
-      "local_receipts": ["run_data/second-wave/deployment.json", "run_data/second-wave/retained-20260924/allocations/"],
+      "local_receipts": [
+        "run_data/second-wave/deployment.json",
+        "run_data/second-wave/retained-20260924/allocations/"
+      ],
       "reproduction": "result-report-and-local-retention"
     },
     {
@@ -65,7 +85,17 @@
       "source_sha256": "eba9faa3c2d3b5c0ba9f0c1e5b6cd289d78426ca9a00e7dae785f4a96c648639",
       "protocol": "lab/next_wave/preregistration.md",
       "report": "docs/research/2026-09-25-next-thread-handoff.md",
-      "local_receipts": ["run_data/next-wave/deployment.json", {"glob": "run_data/next-wave/retention-arm-*.json", "count": 6}, {"glob": "run_data/next-wave/retention-pilot-*.json", "count": 3}],
+      "local_receipts": [
+        "run_data/next-wave/deployment.json",
+        {
+          "glob": "run_data/next-wave/retention-arm-*.json",
+          "count": 6
+        },
+        {
+          "glob": "run_data/next-wave/retention-pilot-*.json",
+          "count": 3
+        }
+      ],
       "reproduction": "local-raw-retained"
     },
     {
@@ -76,7 +106,14 @@
       "source_sha256": "ee30d2efb734690d30bdde5be690580292bf48a8e7de6928dc64182aec2d9b5c",
       "protocol": "lab/followup_wave/preregistration.md",
       "report": "docs/research/2026-09-26-followup-first-read.md",
-      "local_receipts": ["run_data/followup-wave/deployment.json", {"glob": "run_data/followup-wave/retention-arm-*.json", "count": 9}, "run_data/followup-wave/terminal-accounting-20260926.json"],
+      "local_receipts": [
+        "run_data/followup-wave/deployment.json",
+        {
+          "glob": "run_data/followup-wave/retention-arm-*.json",
+          "count": 9
+        },
+        "run_data/followup-wave/terminal-accounting-20260926.json"
+      ],
       "reproduction": "local-raw-retained"
     },
     {
@@ -87,28 +124,699 @@
       "source_sha256": "dd556160ea90ce07375fed0d69289d4b2df4d3b3c1a40506f83c5f758d08a795",
       "protocol": "lab/fresh_pair/preregistration.md",
       "report": "docs/research/2026-09-26-followup-first-read.md",
-      "local_receipts": ["run_data/fresh-pair/deployment.json", {"glob": "run_data/fresh-pair/retention-arm-*.json", "count": 2}, "run_data/fresh-pair/terminal-accounting-20260926.json"],
+      "local_receipts": [
+        "run_data/fresh-pair/deployment.json",
+        {
+          "glob": "run_data/fresh-pair/retention-arm-*.json",
+          "count": 2
+        },
+        "run_data/fresh-pair/terminal-accounting-20260926.json"
+      ],
       "reproduction": "local-raw-retained"
     },
     {
       "id": "FRESH-PANEL-001",
       "title": "Submission 213 versus H on new public topologies",
-      "state": "active",
-      "decision": null,
+      "state": "failed",
+      "decision": "Four controls completed scored curves but failed frozen post-run validation; H successors were cancelled, so no matched H-minus-S result exists.",
       "source_sha256": "3af0ffbd50c741e40eb7c8f4cf253c8f0225eb4f5c315d8dc64b1d9c74b8f22b",
       "protocol": "lab/fresh_panel/preregistration.md",
-      "report": "STATUS.md",
-      "local_receipts": ["run_data/fresh-panel/deployment.json", "run_data/fresh-panel/authorization.json"],
-      "reproduction": "active-no-scored-endpoints"
+      "report": "docs/research/2026-09-26-fresh-panel-validation-failure.md",
+      "local_receipts": [
+        "run_data/fresh-panel/deployment.json",
+        "run_data/fresh-panel/authorization.json",
+        "run_data/fresh-panel/failure-retention-20260926.json"
+      ],
+      "reproduction": "failed-job-raw-retained-independent-audit"
+    },
+    {
+      "id": "FRESH-PANEL-H-001",
+      "title": "Four H continuations matched to retained public controls",
+      "state": "failed",
+      "decision": "Three source-bound full H arms produced two gains and one material harm against S; H3 has a near-complete provisional curve but final JSON serialization failed. Do not promote H or claim a validated four-case result.",
+      "source_sha256": "fd2a77ee944c702a3d3a409a401e4dcf165eb10472634357084c7c5cf0107bd0",
+      "protocol": "lab/fresh_panel_h/preregistration.md",
+      "report": "docs/research/2026-09-27-fresh-panel-h-results.md",
+      "local_receipts": [
+        "run_data/fresh-panel-h/deployment.json",
+        "run_data/fresh-panel-h/authorization.json",
+        "lab/fresh_panel_h/controls.json",
+        "run_data/fresh-panel-h/terminal-retention-20260927.json",
+        "run_data/fresh-panel-h/retention-arm-1.json",
+        "run_data/fresh-panel-h/retention-arm-5.json",
+        "run_data/fresh-panel-h/retention-arm-7.json"
+      ],
+      "reproduction": "three-validated-pairs-one-provisional-curve-finalization-failure"
+    },
+    {
+      "id": "FRESH-PANEL-FU-001",
+      "title": "Four public cases with unchanged U and F challengers against retained S",
+      "state": "completed",
+      "decision": "All eight full arms validated; U won one of four cases narrowly versus S, F won none, and both harmed the four-case mean. Neither displaces S213.",
+      "source_sha256": "cc486a0a7f6a42bcd4752bb477a6a331ba9a896c0aa826912a7a695f6c7113a1",
+      "protocol": "lab/fresh_panel_fu/preregistration.md",
+      "report": "docs/research/2026-09-27-fresh-panel-fu-results.md",
+      "local_receipts": [
+        "run_data/fresh-panel-fu/preparation.json",
+        "run_data/fresh-panel-fu/deployment.json",
+        "lab/fresh_panel_fu/controls.json",
+        {
+          "glob": "run_data/fresh-panel-fu/retention-arm-*.json",
+          "count": 8
+        },
+        {
+          "glob": "run_data/fresh-panel-fu/retention-stage-*.json",
+          "count": 16
+        }
+      ],
+      "reproduction": "local-raw-retained-eight-validated-full-arms"
+    },
+    {
+      "id": "SUNDAY-POWER-001",
+      "title": "Submitted mixed-clock policy with bounded optical interventions",
+      "state": "completed",
+      "decision": "All15 allocations retained; eight full A outcomes, six locally validated and two provisional. Provisional mean delta +0.049872; both panels remain incompletely validated. Keep S213; no promotion.",
+      "source_sha256": "ffaf0930b9be31c43ecd73ebc80114e17f39d931e73c784b1472aff885b94438",
+      "protocol": "lab/sunday_power/preregistration.md",
+      "report": "docs/research/2026-09-27-sunday-final-review.md",
+      "local_receipts": [
+        "run_data/sunday-power/deployment.json",
+        "run_data/sunday-power/preparation.json",
+        "run_data/sunday-power/replacement-plan/deployment.json",
+        "run_data/sunday-power/monitoring/heartbeat-*.json",
+        "run_data/sunday-power/monitoring/final-checkpoint-20260927.json",
+        "run_data/sunday-power/monitoring/second-wave-checkpoint-20260927-1728.json",
+        "run_data/sunday-power/monitoring/first-wave-checkpoint-20260927.json",
+        "run_data/sunday-power/retention-arm-*.json",
+        "run_data/sunday-power/replacement-plan/retention-arm-*.json"
+      ],
+      "reproduction": "all-fifteen-retained-eight-full-outcomes-six-local-valid-two-reconstruction-discrepancies"
+    },
+    {
+      "id": "NIGHT-REFINE-001",
+      "title": "Independent incumbent refinement with matched controls and fresh cases",
+      "state": "completed",
+      "decision": "All 17 allocations retained; all 12 full endpoints validated. Mean S/P/Q .123748/.188206/.246278; P/Q deltas +.064457/+.122529, both fresh means also lose. Keep submission213; no promotion.",
+      "source_sha256": "eeae3efecbc5d9f9c83842a20868611f5c7bd542f8dacac8137f87801201c71e",
+      "protocol": "lab/night_refine/preregistration.md",
+      "report": "docs/research/2026-09-28-night-refine-final-results.md",
+      "local_receipts": [
+        "run_data/night-refine/preparation.json",
+        "run_data/night-refine/authorization.json",
+        "run_data/night-refine/authentication-block.json",
+        "run_data/night-refine/deployment.json",
+        "run_data/night-refine/retention-infra-smoke.json",
+        "run_data/night-refine/decision.json",
+        "run_data/night-refine/launch-confirmation.json",
+        "run_data/night-refine/monitoring/check-20260927-185646842818.json",
+        "run_data/night-refine/monitoring/check-20260927-192434297805.json",
+        "run_data/night-refine/mechanics-summary.json",
+        "run_data/night-refine/monitoring/first-wave-checkpoint-20260928.json",
+        "run_data/night-refine/derived/summary.json",
+        {
+          "glob": "run_data/night-refine/retention-arm-*.json",
+          "count": 12
+        },
+        {
+          "glob": "run_data/night-refine/retention-mechanics-*.json",
+          "count": 4
+        },
+        "run_data/night-refine/monitoring/second-wave-checkpoint-20260928.json",
+        "run_data/night-refine/monitoring/final-checkpoint-20260928.json",
+        "run_data/night-refine/monitoring/final-trajectory-diagnostic-20260928.json"
+      ],
+      "reproduction": "all-seventeen-retained-twelve-validated-full-endpoints"
+    },
+    {
+      "id": "DEADLINE-PANEL-20260928",
+      "title": "Fresh S/N panel and full-budget initial-refinement comparison",
+      "state": "completed",
+      "decision": "All 18 allocations retained and validated. W=R nominated; common G1/G2 mean .137055 versus S .158801, delta -.021746. Separate three-case N mean .155807 versus S .242983. No repeat or upload.",
+      "source_sha256": "ecf18801de6fdf56fea2e3689d7174c083f0851d97c0948b961ac81146b5688c",
+      "protocol": "docs/research/2026-09-28-deadline-campaign.md",
+      "report": "docs/research/2026-09-29-deadline-final-results.md",
+      "local_receipts": [
+        "run_data/deadline-panel/proposed-20260928-1000/proposal.json",
+        "run_data/deadline-panel/proposed-20260928-1000/source-manifest.json",
+        "run_data/deadline-panel/proposed-20260928-1000/plan.json",
+        "run_data/deadline-panel/proposed-20260928-1000/authorization.json",
+        "run_data/deadline-panel/proposed-20260928-1000/execution/reduced-schedule-authorization.json",
+        "run_data/deadline-panel/proposed-20260928-1000/execution/mechanics-3.json",
+        "run_data/deadline-panel/proposed-20260928-1000/execution/mechanics-4.json",
+        "run_data/deadline-panel/proposed-20260928-1000/derived/wave-1-summary.json",
+        "run_data/deadline-panel/proposed-20260928-1000/derived/sn-panel-summary.json",
+        "run_data/deadline-panel/proposed-20260928-1000/derived/wave-3-summary.json",
+        "run_data/deadline-panel/proposed-20260928-1000/preflight.json",
+        "run_data/deadline-panel/proposed-20260928-1000/uploaded.json",
+        "run_data/deadline-panel/proposed-20260928-1000/execution/intents/",
+        "run_data/deadline-panel/proposed-20260928-1000/execution/infra-smoke.json",
+        "run_data/deadline-panel/proposed-20260928-1000/first-mechanics-readback.json",
+        "run_data/deadline-panel/proposed-20260928-1000/execution/ops-source.zip",
+        "run_data/deadline-panel/proposed-20260928-1000/execution/control-uploads/",
+        "run_data/deadline-panel/proposed-20260928-1000/execution/registrations/",
+        "run_data/deadline-panel/proposed-20260928-1000/execution/validation.json",
+        "run_data/deadline-panel/proposed-20260928-1000/monitoring/",
+        "run_data/deadline-panel/proposed-20260928-1000/selection.json",
+        "run_data/deadline-panel/proposed-20260928-1000/derived/final-summary.json",
+        "run_data/deadline-panel/proposed-20260928-1000/monitoring/final-checkpoint-20260929.json"
+      ],
+      "reproduction": "all-eighteen-retained-twelve-validated-full-endpoints-nomination-only"
+    },
+    {
+      "id": "ROUND3-REPEAT-20260930",
+      "title": "Four second-seed N/R repeats on F1 and F3",
+      "state": "completed",
+      "decision": "Keep exact N submitted as 366; both repeated pairs and topology-averaged means favor N; H100 transfer unverified",
+      "source_sha256": "4f9cb34cdaa036a717e2e96bf37accbe3f8acdac8e3a702348138d21b9a5dd38",
+      "protocol": "docs/research/evidence/2026-09-30-round3-repeat-plan.json",
+      "report": "docs/research/2026-09-30-round3-repeat-final-results.md",
+      "local_receipts": [
+        "run_data/round3-repeat-20260930/launch-identities.json",
+        "run_data/round3-repeat-20260930/job-start-readback.txt",
+        "run_data/round3-repeat-20260930/retention-closed.json",
+        "run_data/round3-repeat-20260930/analysis/final/final-summary.json",
+        {
+          "glob": "run_data/round3-repeat-20260930/retained/terminal/*/closure.json",
+          "count": 4
+        }
+      ],
+      "reproduction": "all-four-retained-frozen-validated-full-endpoints-and-exact-terminal-accounting"
+    },
+    {
+      "id": "FINAL-FOUR-20261001",
+      "title": "Four fresh bases and predeclared N/SG seed replication",
+      "state": "completed",
+      "decision": "Original campaign terminal and fully retained: N wins three of four initial-seed cases and the mean, including all leave-one-base-out means. Original SG and R2 failed before full horizons; one N J1 repeat is separate. Separate SGR replacement is also completed and retained; no upload.",
+      "source_sha256": "83d4bfdcf25162d4de1dc16e8b18b8b6fca4ca6c24e3bc29a7e66cbdc6d5395e",
+      "protocol": "docs/research/final-round-20261001/schedule.md",
+      "report": "docs/research/final-round-20261001/four-base-results.md",
+      "local_receipts": [
+        "run_data/final-four-20261001/launch-v2/verified.json",
+        "run_data/final-four-20261001/frozen-v2/deployment.json",
+        "run_data/final-four-20261001/staging-v2/receipt.json",
+        "run_data/final-four-20261001/observations/20261001T075239.905913Z.json",
+        "run_data/final-four-20261001/observations/scheduler-20261001T080524.389703Z.json",
+        "run_data/final-four-20261001/observations/20261001T082847.142827Z.json",
+        "run_data/final-four-20261001/qualification-retention/20261001T082718.992305Z/receipt.json",
+        "run_data/final-four-20261001/stage-retention/20261001T085552.632568Z/receipt.json",
+        "run_data/final-four-20261001/observations/20261001T085441.005650Z.json",
+        "run_data/final-four-20261001/failed-stage-retention/20261001T122706.624165Z/receipt.json",
+        "run_data/final-four-20261001/stage-retention/20261001T122803.948334Z/receipt.json",
+        "run_data/final-four-20261001/observations/20261001T122753.508271Z.json",
+        "run_data/final-four-20261001/observations/20261001T123242.925180Z.json",
+        "run_data/final-four-20261001/stage-retention/20261001T125533.657055Z/receipt.json",
+        "run_data/final-four-20261001/analysis/J1-partial-20261001T125637.723139Z.json",
+        "run_data/final-four-20261001/observations/20261001T125459.126164Z.json",
+        "run_data/final-four-20261001/failed-stage-retention/20261001T163908.571226Z/receipt.json",
+        "run_data/final-four-20261001/failed-stage-retention/20261001T163908.571226Z/accounting.json",
+        "run_data/final-four-20261001/stage-retention/20261001T163922.480646Z/receipt.json",
+        "run_data/final-four-20261001/observations/20261001T163750.967299Z.json",
+        "run_data/final-four-20261001/stage-snapshots/20261001T163826.881593Z/receipt.json",
+        "run_data/final-four-20261001/stage-retention/20261001T171056.448718Z/receipt.json",
+        "run_data/final-four-20261001/analysis/J1-J2-partial-20261001T1711.json",
+        "run_data/final-four-20261001/observations/20261001T171017.621132Z.json",
+        "run_data/final-four-20261001/stage-snapshots/20261001T171033.162908Z/receipt.json",
+        "run_data/final-four-20261001/stage-retention/20261001T203828.259529Z/receipt.json",
+        "run_data/final-four-20261001/stage-snapshots/20261001T203803.018154Z/receipt.json",
+        "run_data/final-four-20261001/observations/20261001T203750.414031Z.json",
+        "run_data/final-four-20261001/stage-retention/20261001T210814.383114Z/receipt.json",
+        "run_data/final-four-20261001/analysis/J1-J3-partial-20261001T2109.json",
+        "run_data/final-four-20261001/stage-snapshots/20261001T210800.779024Z/receipt.json",
+        "run_data/final-four-20261001/observations/20261001T210749.441945Z.json",
+        "run_data/final-four-20261001/observation-gaps/20261001T220924.549236Z/receipt.json",
+        "run_data/final-four-20261001/observation-gaps/restored-20261001T225955.json",
+        "run_data/final-four-20261001/retention-closed-20261002T011621.788098Z.json",
+        "run_data/final-four-20261001/analysis/J1-J4-complete-20261002T011621.788098Z.json",
+        "run_data/final-four-20261001/terminal-retention/20261002T011421.936907Z/receipt.json",
+        "run_data/final-four-20261001/terminal-retention/20261002T011421.936907Z/accounting.json",
+        "run_data/final-four-20261001/stage-retention/20261002T011124.284656Z/receipt.json",
+        "run_data/final-four-20261001/observations/20261002T010749.717280Z.json",
+        "run_data/final-four-20261001/stage-snapshots/20261002T010800.193584Z/receipt.json"
+      ],
+      "reproduction": "nine-complete-science-arms-five-qualifications-frozen-validated-all-six-exact-jobs-terminal-451-files-retained-N-B-full-four-base-panel-SG-R2-failures-preserved"
+    },
+    {
+      "id": "FINAL-FOUR-SGR-20261001",
+      "title": "One repaired SG replacement on original J2/J3/J4",
+      "state": "completed",
+      "decision": "All three repaired SGR full horizons validated and retained; SGR wins two of three common cases and the mean against N/B, with every leave-one-base-out mean favorable. Zero accepted proposals, different CPU model and absent seed replication limit causal/transfer claims; no upload.",
+      "source_sha256": "ce2b229ecad53b071562812b9da36f92b2251263ed915c86446b8f9af01787b7",
+      "protocol": "docs/research/final-round-20261001/replacement.md",
+      "report": "docs/research/final-round-20261001/final-results.md",
+      "local_receipts": [
+        "run_data/final-four-sgr-20261001/frozen/plan.json",
+        "run_data/final-four-sgr-20261001/frozen/deployment.json",
+        "run_data/final-four-sgr-20261001/preflight/receipt.json",
+        "run_data/final-four-sgr-20261001/staging/receipt.json",
+        "run_data/final-four-sgr-20261001/verification/audit.json",
+        "run_data/final-four-sgr-20261001/launch/request.json",
+        "run_data/final-four-sgr-20261001/launch/acknowledgement.json",
+        "run_data/final-four-sgr-20261001/launch/verified.json",
+        "run_data/final-four-sgr-20261001/observations/20261001T133116.048227Z.json",
+        "run_data/final-four-sgr-20261001/observations/20261001T133852.026381Z.json",
+        "run_data/final-four-sgr-20261001/activation-retention/20261001T133852.026381Z/receipt.json",
+        "run_data/final-four-sgr-20261001/observations/20261001T140904.479587Z.json",
+        "run_data/final-four-sgr-20261001/stage-retention/20261001T140914.181706Z/receipt.json",
+        "run_data/final-four-sgr-20261001/stage-retention/20261001T180805.342056Z/receipt.json",
+        "run_data/final-four-sgr-20261001/analysis/J2-partial-20261001T1809.json",
+        "run_data/final-four-sgr-20261001/observations/20261001T180747.056395Z.json",
+        "run_data/final-four-20261001/observation-gaps/20261001T220924.549236Z/receipt.json",
+        "run_data/final-four-20261001/observation-gaps/restored-20261001T225955.json",
+        "run_data/final-four-sgr-20261001/stage-retention/20261001T230015.947700Z/receipt.json",
+        "run_data/final-four-sgr-20261001/analysis/J2-J3-partial-20261001T2301.json",
+        "run_data/final-four-sgr-20261001/observations/20261001T225955.105520Z.json",
+        "run_data/final-four-sgr-20261001/observations/20261002T012211.124412Z.json",
+        "run_data/final-four-sgr-20261001/retention-closed-20261002T021319.832130Z.json",
+        "run_data/final-four-sgr-20261001/analysis/J2-J4-complete-20261002T021319.832130Z.json",
+        "run_data/final-four-sgr-20261001/terminal-retention/20261002T021053.822684Z/receipt.json",
+        "run_data/final-four-sgr-20261001/terminal-retention/20261002T021053.822684Z/accounting.json",
+        "run_data/final-four-sgr-20261001/observations/20261002T020748.568783Z.json",
+        "run_data/final-four-sgr-20261001/stage-retention/20261002T020826.546251Z/receipt.json",
+        "run_data/final-four-sgr-20261001/analysis/complete-curves-20261002-v3.json"
+      ],
+      "reproduction": "all-seven-jobs-terminal-551-files-retained-twelve-full-science-six-separate-qualifications-frozen-validated-original-failures-preserved-common-J2-J3-J4-paired-and-seed-analysis-complete"
+    },
+    {
+      "id": "OCTOBER2-20261002",
+      "title": "Three-method full-budget replication on selected J2 and fresh K2/K3",
+      "state": "completed",
+      "decision": "Nine science arms and three qualifications independently frozen-validated and retained. Fresh equal-topology means SGR .0372242839, N .0565244128, NP .1179309155. Selected J2 separate. Zero insertions and pre-probe divergence prevent component causality. All15 exact jobs terminal;134952GPU seconds. Submitted366 unchanged.",
+      "source_sha256": "4ce73d8b8c8161b27876ecdf373e8fa6e1100a3a3bc391ffc3be7bd725694561",
+      "protocol": "docs/research/review-20261002/schedule.md",
+      "report": "docs/research/review-20261002/final-results.md",
+      "local_receipts": [
+        "run_data/october2-20261002/final-retention/closure.json",
+        "run_data/october2-20261002/final-retention/checks.json"
+      ],
+      "reproduction": "nine-full-science-three-own-qualifications-frozen-validated-four-executed-source-bundles-retained-all-fifteen-jobs-terminal-selected-replication-separate-two-fresh-topologies"
+    },
+    {
+      "id": "OCTOBER3-20261003",
+      "title": "Four-wave fresh-panel schedule through October 7",
+      "state": "failed",
+      "decision": "First CPU manager failed in2s before GPU admission; three pending managers individually cancelled after specific approval. Allfour old jobs terminal,0GPU seconds. Source/logs/accounting retained; fresh corrected campaign separately registered.",
+      "source_sha256": "1d484a5a6b1006a5ef7dceb23ff7916eb14ed3fbea35330f0c86e5b137009195",
+      "protocol": "docs/research/review-20261003/schedule.md",
+      "report": "docs/research/review-20261003/launch.md",
+      "local_receipts": [
+        "run_data/october3-20261003/frozen-v2/plan.json",
+        "run_data/october3-20261003/frozen-v2/deployment.json",
+        "run_data/october3-20261003/preflight.json",
+        "run_data/october3-20261003/launch/launch-result.json",
+        "run_data/october3-20261003/observations/confirmed-manager-failure.json",
+        "run_data/october3-20261003/failed-launch-retention/receipt.json",
+        "run_data/october3-20261003/approved-cancellation/complete.json",
+        "run_data/october3-20261003/observations/post-approved-cancel-20261003T0123.json"
+      ],
+      "reproduction": "all-four-original-CPU-jobs-terminal-first-startup-failure-plus-three-approved-cancellations-zero-GPU-work-original-source-and-accounting-retained"
+    },
+    {
+      "id": "OCTOBER3B-20261003",
+      "title": "Corrected four-wave fresh-panel schedule through October 7",
+      "state": "active",
+      "decision": null,
+      "source_sha256": "2c174791328f1f9dbf1a73d4b55821d6576754f3b46197d8547727e117b6efbc",
+      "protocol": "docs/research/review-20261003/schedule.md",
+      "report": "docs/research/review-20261003/wave3-results.md",
+      "local_receipts": [
+        "run_data/october3-20261003/corrected-v3/plan.json",
+        "run_data/october3-20261003/corrected-v3/deployment.json",
+        "run_data/october3-20261003/relaunch-preflight/receipt.json",
+        "run_data/october3-20261003/relaunch/launch-result.json",
+        "run_data/october3-20261003/observations/corrected-infra-20261003T0125.json",
+        "run_data/october3-20261003/observations/heartbeat-20261003T0748.json",
+        "run_data/october3-20261003/retention-20261003T0748/receipt.json",
+        "run_data/october3-20261003/morning-analysis-20261003T0748.json",
+        "run_data/october3-20261003/observations/heartbeat-20261003T1017.json",
+        "run_data/october3-20261003/retention-20261003T1017/receipt.json",
+        "run_data/october3-20261003/analysis-20261003T1017/analysis.json",
+        "run_data/october3-20261003/observations/heartbeat-20261003T1417.json",
+        "run_data/october3-20261003/retention-20261003T1417/receipt.json",
+        "run_data/october3-20261003/analysis-20261003T1417/analysis.json",
+        "run_data/october3-20261003/observations/heartbeat-20261003T1817.json",
+        "run_data/october3-20261003/retention-20261003T1817/receipt.json",
+        "run_data/october3-20261003/wave1-terminal-retention-20261003T1817/receipt.json",
+        "run_data/october3-20261003/analysis-20261003T1817/analysis.json",
+        "run_data/october3-20261003/wave1-audit-20261003T1818.json",
+        "run_data/october3-20261003/wave2-startup-retention-20261003T2206/receipt.json",
+        "run_data/october3-20261003/retention-20261003T2236/receipt.json",
+        "run_data/october3-20261003/wave2-runtime-retention-20261003T2236/receipt.json",
+        "run_data/october3-20261003/retention-20261003T2306/receipt.json",
+        "run_data/october3-20261003/observations/heartbeat-20261004T0236.json",
+        "run_data/october3-20261003/retention-20261004T0236/receipt.json",
+        "run_data/october3-20261003/analysis-20261004T0236/analysis.json",
+        "run_data/october3-20261003/observations/heartbeat-20261004T0306.json",
+        "run_data/october3-20261003/retention-20261004T0306/receipt.json",
+        "run_data/october3-20261003/analysis-20261004T0306/analysis.json",
+        "run_data/october3-20261003/wave2-panel-audit-20261004T0306.json",
+        "run_data/october3-20261003/observations/heartbeat-20261004T0648.json",
+        "run_data/october3-20261003/retention-20261004T0648/receipt.json",
+        "run_data/october3-20261003/analysis-20261004T0650/analysis.json",
+        "run_data/october3-20261003/wave2-runtime-retention-20261004T0650/receipt.json",
+        "run_data/october3-20261003/wave2-second-audit-20261004T0650.json",
+        "run_data/october3-20261003/observations/reauth-20261004T1203.json",
+        "run_data/october3-20261003/retention-20261004T1204/receipt.json",
+        "run_data/october3-20261003/wave2-runtime-retention-20261004T1204/receipt.json",
+        "run_data/october3-20261003/analysis-20261004T1204/analysis.json",
+        "run_data/october3-20261003/wave2-third-audit-20261004T1204.json",
+        "run_data/october3-20261003/observations/heartbeat-20261004T1437.json",
+        "run_data/october3-20261003/retention-20261004T1438/receipt.json",
+        "run_data/october3-20261003/wave2-n-terminal-retention-20261004T1438/receipt.json",
+        "run_data/october3-20261003/analysis-20261004T1438/analysis.json",
+        "run_data/october3-20261003/wave2-n-preservation-20261004T1441.json",
+        "run_data/october3-20261003/wave2-n-audit-20261004T1441.json",
+        "run_data/october3-20261003/observations/heartbeat-20261004T1507.json",
+        "run_data/october3-20261003/observations/heartbeat-20261004T1537.json",
+        "run_data/october3-20261003/retention-20261004T1508/receipt.json",
+        "run_data/october3-20261003/wave2-terminal-retention-20261004T1508/receipt.json",
+        "run_data/october3-20261003/analysis-20261004T1508/analysis.json",
+        "run_data/october3-20261003/wave2-preservation-20261004T1544.json",
+        "run_data/october3-20261003/wave2-audit-20261004T1544.json",
+        "run_data/october3-20261003/observations/heartbeat-20261004T2203.json",
+        "run_data/october3-20261003/wave3-startup-retention-20261004T2204/receipt.json",
+        "run_data/october3-20261003/retention-20261004T2234/receipt.json",
+        "run_data/october3-20261003/wave3-runtime-retention-20261004T2236/receipt.json",
+        "run_data/october3-20261003/observations/heartbeat-followup-20261004T2236.json",
+        "run_data/october3-20261003/observations/heartbeat-20261005T0233.json",
+        "run_data/october3-20261003/observations/heartbeat-followup-20261005T0236.json",
+        "run_data/october3-20261003/retention-20261005T0234/receipt.json",
+        "run_data/october3-20261003/retention-20261005T0236/receipt.json",
+        "run_data/october3-20261003/wave3-runtime-retention-20261005T0236/receipt.json",
+        "run_data/october3-20261003/analysis-20261005T0236/analysis.json",
+        "run_data/october3-20261003/observations/heartbeat-followup-20261005T0238.json",
+        "run_data/october3-20261003/wave3-runtime-retention-20261005T0238/receipt.json",
+        "run_data/october3-20261003/wave3-first-audit-20261005T0240.json",
+        "run_data/october3-20261003/observations/heartbeat-20261005T0303.json",
+        "run_data/october3-20261003/wave3-runtime-retention-20261005T0304/receipt.json",
+        "run_data/october3-20261003/observations/heartbeat-20261005T0650.json",
+        "run_data/october3-20261003/retention-20261005T0651/receipt.json",
+        "run_data/october3-20261003/wave3-runtime-retention-20261005T0652/receipt.json",
+        "run_data/october3-20261003/analysis-20261005T0653/analysis.json",
+        "run_data/october3-20261003/wave3-second-preservation-20261005T0655.json",
+        "run_data/october3-20261003/observations/heartbeat-20261005T1044.json",
+        "run_data/october3-20261003/observations/heartbeat-followup-20261005T1047.json",
+        "run_data/october3-20261003/observations/heartbeat-followup-20261005T1049.json",
+        "run_data/october3-20261003/retention-20261005T1045/receipt.json",
+        "run_data/october3-20261003/wave3-runtime-retention-20261005T1046/receipt.json",
+        "run_data/october3-20261003/analysis-20261005T1048/analysis.json",
+        "run_data/october3-20261003/wave3-third-preservation-20261005T1049.json",
+        "run_data/october3-20261003/observations/heartbeat-20261005T1444.json",
+        "run_data/october3-20261003/observations/heartbeat-followup-20261005T1447.json",
+        "run_data/october3-20261003/observations/heartbeat-followup-20261005T1448.json",
+        "run_data/october3-20261003/retention-20261005T1445/receipt.json",
+        "run_data/october3-20261003/retention-20261005T1448/receipt.json",
+        "run_data/october3-20261003/wave3-runtime-retention-20261005T1450/receipt.json",
+        "run_data/october3-20261003/wave3-np-terminal-retention-20261005T1445/receipt.json",
+        "run_data/october3-20261003/wave3-terminal-closure-20261005T1453.json",
+        "run_data/october3-20261003/wave3-terminal-local-replay-error-20261005T1452.json",
+        "run_data/october3-20261003/analysis-20261005T1449/analysis.json",
+        "run_data/october3-20261003/wave3-final-preservation-20261005T1452.json"
+      ],
+      "reproduction": "Original48/64 full arms; W3 CLOSED16/16 plus5 qualifications EXACT isolated own-frozen replay. Manager/infra/all4lanes COMPLETED0:0. Four initial panels favor SGR mean, NP wins2cases. Both repeat pairs favorSGR; two-topology two-seed mean favorsSGR while L1 alone favorsN. No NP repeat/population ranking/causality. All18SGRscience arms accept0; W3L4 executed4physicaltrials. New14+46science files,83runtime,184terminal hash-match;16exactcurves; predecessor gate passes. W3 actual239036GPU seconds; original closed total716991. W4managerPENDING/noGPU IDs; own future gates required. Prior bundles and submitted366 preserved.0Objective replay/0scheduler mutations; authorityunchanged."
+    },
+    {
+      "id": "FIFTH-20261003",
+      "title": "Additional overnight F5 feasible archive rescue pilot",
+      "state": "failed",
+      "decision": "validator_failed_before_science",
+      "source_sha256": "73902f65a16d1c3156cc41cf10e3465701793be385fc7e1566d2c2cd0212d969",
+      "protocol": "docs/research/review-20261003/fifth-lane.md",
+      "report": "docs/research/review-20261003/fifth-lane.md",
+      "local_receipts": [
+        "run_data/fifth-20261003/frozen-v1/plan.json",
+        "run_data/fifth-20261003/frozen-v1/deployment.json",
+        "run_data/fifth-20261003/freeze-verification.json",
+        "run_data/fifth-20261003/preflight-final.json",
+        "run_data/fifth-20261003/verification-summary.json",
+        "run_data/fifth-20261003/launch-receipt.json",
+        "run_data/fifth-20261003/observations/launch-20261003T2009.json",
+        "run_data/fifth-20261003/startup-retention-20261003T2010/receipt.json",
+        "run_data/fifth-20261003/observations/qualification-20261003T2024.json",
+        "run_data/fifth-20261003/terminal-retention-20261003T2026/receipt.json",
+        "run_data/fifth-20261003/repaired-qualification-validation-v3.json"
+      ],
+      "reproduction": "All three ownjobs terminal,871GPU seconds,zero fullscience;600-second qualification optimizer returned with100trials8improvingfeasiblechildren4verifiedupdates; originalvalidator TypeError encoded-infinity; ownsource/raw68fileshashretained; repairedisolatedreplay validateswithoutnewObjectivecalls"
+    },
+    {
+      "id": "FIFTH2-20261003",
+      "title": "Prepared F5 validator repair awaiting specific relaunch approval",
+      "state": "active",
+      "decision": null,
+      "source_sha256": "804176af1943eef95b03bfead4a869209703388ae9efaf8f0ef05100672c95fe",
+      "protocol": "docs/research/review-20261003/fifth-lane.md",
+      "report": "docs/research/review-20261003/fifth-lane.md",
+      "local_receipts": [
+        "run_data/fifth-20261003/corrected-v3/source-manifest.json",
+        "run_data/fifth-20261003/corrected-v3/plan.json",
+        "run_data/fifth-20261003/corrected-v3/authorization.json",
+        "run_data/fifth-20261003/relaunch-window-closure-20261003T2236.json"
+      ],
+      "reproduction": "prepared-only-source804176af-authorization-FALSE-no-jobs-admission-window-expired-October4-0035-Berlin-specific-relaunch-question-unanswered-no-automatic-extension"
+    },
+    {
+      "id": "FIFTH3-20261004",
+      "title": "October 4 authorized repaired fifth-lane relaunch",
+      "state": "completed",
+      "decision": "Three full arms and qualification own-frozen validated and retained. F5 loses all3 anchors on both selected W1 contexts; H10 endpoint0.3310533034481628 has no matching baseline. Mechanisms execute without established endpoint advantage or component causality. All3 jobs COMPLETED0:0;44872GPU seconds, cumulative pilot45743. Submitted366 unchanged.",
+      "source_sha256": "7f0b72f0dc7c24ba6c74573bcb70e4a15aab10631b35bf82696706af305a7dba",
+      "protocol": "docs/research/review-20261003/fifth-lane-relaunch-20261004.md",
+      "report": "docs/research/review-20261003/fifth-lane-results-20261004.md",
+      "local_receipts": [
+        "run_data/fifth-20261004/frozen-v1/plan.json",
+        "run_data/fifth-20261004/frozen-v1/deployment.json",
+        "run_data/fifth-20261004/freeze-verification.json",
+        "run_data/fifth-20261004/preflight/receipt.json",
+        "run_data/fifth-20261004/launch-receipt.json",
+        "run_data/fifth-20261004/observations/startup-20261004T0544.json",
+        "run_data/fifth-20261004/verification-summary.json",
+        "run_data/fifth-20261004/startup-retention-20261004T0546/receipt.json",
+        "run_data/fifth-20261004/observations/qualified-runtime-20261004T0547.json",
+        "run_data/fifth-20261004/qualification-retention-20261004T0618/receipt.json",
+        "run_data/fifth-20261004/science-runtime-retention-20261004T0618/receipt.json",
+        "run_data/fifth-20261004/observations/heartbeat-20261004T0618.json",
+        "run_data/fifth-20261004/qualification-audit-20261004T0618.json",
+        "run_data/fifth-20261004/observations/heartbeat-20261004T1000.json",
+        "run_data/fifth-20261004/science-retention-20261004T1014/receipt.json",
+        "run_data/fifth-20261004/science-runtime-retention-20261004T1014/receipt.json",
+        "run_data/fifth-20261004/analysis-20261004T1014/analysis.json",
+        "run_data/fifth-20261004/first-science-audit-20261004T1014.json",
+        "run_data/fifth-20261004/observation-block-20261004T1146.json",
+        "run_data/fifth-20261004/observations/reauth-20261004T1203.json",
+        "run_data/fifth-20261004/observations/heartbeat-20261004T1407.json",
+        "run_data/fifth-20261004/observations/heartbeat-followup-20261004T1409.json",
+        "run_data/fifth-20261004/science-retention-20261004T1408/receipt.json",
+        "run_data/fifth-20261004/science-runtime-retention-20261004T1412/receipt.json",
+        "run_data/fifth-20261004/analysis-20261004T1408/analysis.json",
+        "run_data/fifth-20261004/second-science-preservation-20261004T1416.json",
+        "run_data/fifth-20261004/second-science-audit-20261004T1416.json",
+        "run_data/fifth-20261004/observations/heartbeat-20261004T1837.json",
+        "run_data/fifth-20261004/science-retention-20261004T1838/receipt.json",
+        "run_data/fifth-20261004/terminal-retention-20261004T1841/receipt.json",
+        "run_data/fifth-20261004/analysis-20261004T1841/analysis.json",
+        "run_data/fifth-20261004/final-preservation-20261004T1845.json",
+        "run_data/fifth-20261004/final-audit-20261004T1845.json"
+      ],
+      "reproduction": "Three full14400-second science arms and600-second qualification own-frozen isolated replay exact;87 science files,29 qualification files,60 terminal allocation files with overlaps,90 source files. Nine complete curves exact endpoints;zero new Objective calls. All own jobs terminal, exact ownership/source/nonce/accounting/runtime/driver checks pass. H10 separate from selected matched historical contexts; original W3/W4 managers pending, heartbeat active. Full repository audit2149 passed,3 expected fixture warnings,154.22seconds;169 local document links and artifact/doctor/23-campaign graph/compile/diff/source/hash checks pass."
+    },
+    {
+      "id": "PBS-20261004",
+      "title": "Independent physical block basin search overnight October4\u20135",
+      "state": "completed",
+      "decision": "Both selected full14400-second cases lose all three matched historical anchors. No method promotion, population ranking or component causality.",
+      "source_sha256": "48ff85be6c85c63d7ea37a29cc5967095042f2ba18f533599d66d14c14f6c249",
+      "protocol": "docs/research/review-20261003/block-basin-overnight.md",
+      "report": "docs/research/review-20261003/block-basin-results-20261005.md",
+      "local_receipts": [
+        "run_data/pbs-20261004/frozen-v1/plan.json",
+        "run_data/pbs-20261004/frozen-v1/deployment.json",
+        "run_data/pbs-20261004/package-check.json",
+        "run_data/pbs-20261004/preflight/receipt.json",
+        "run_data/pbs-20261004/launch-verification.json",
+        "run_data/pbs-20261004/launch-receipt.json",
+        "run_data/pbs-20261004/staging-timeout.json",
+        "run_data/pbs-20261004/observations/startup-20261004T1926.json",
+        "run_data/pbs-20261004/startup-retention-20261004T1927/receipt.json",
+        "run_data/pbs-20261004/startup-verification.json",
+        "run_data/pbs-20261004/observations/followup-20261004T1932.json",
+        "run_data/pbs-20261004/startup-retention-20261004T1933/receipt.json",
+        "run_data/pbs-20261004/observations/heartbeat-20261004T2003.json",
+        "run_data/pbs-20261004/qualification-retention-20261004T2004/receipt.json",
+        "run_data/pbs-20261004/science-runtime-retention-20261004T2004/receipt.json",
+        "run_data/pbs-20261004/observations/heartbeat-20261005T0003.json",
+        "run_data/pbs-20261004/science-retention-20261005T0004/receipt.json",
+        "run_data/pbs-20261004/science-runtime-retention-20261005T0004/receipt.json",
+        "run_data/pbs-20261004/analysis-20261005T0004/analysis.json",
+        "run_data/pbs-20261004/observations/heartbeat-20261005T0403.json",
+        "run_data/pbs-20261004/science-retention-20261005T0404/receipt.json",
+        "run_data/pbs-20261004/terminal-retention-20261005T0406/receipt.json",
+        "run_data/pbs-20261004/analysis-20261005T0404/analysis.json",
+        "run_data/pbs-20261004/final-audit-20261005T0410.json"
+      ],
+      "reproduction": "Both full science arms and qualification EXACT own-frozen local replay; all3 jobs COMPLETED0:0. Selected W2L3/W2L4 endpoints0.44493178357691315/0.5494785409535149 lose all3 respective anchors;8complete matched curves exact. 290unique result/allocation files plus92source preserved; exact runtime/terminal/driver/source/nonce/accounting verified,0newObjectivecalls. Actual29698GPU seconds within36240cap; closed before09Berlin. 32267/27302accepted merit moves,72replayed transitions each,0gradients/0renewals; renewal unexercised. Original W3 running and W4 pending; heartbeat ACTIVE."
+    },
+    {
+      "id": "GHB-20261005",
+      "title": "Independent gradient-guided basin-hopping three-arm pilot October5",
+      "state": "failed",
+      "decision": "Implementation failure in first qualification value batch: read-only JAX feasibility output. No full science arm ran; four-hour quality unresolved. Failed evidence retained; local repair prepared; replacement requires new human authority.",
+      "source_sha256": "654d46e45164cfd59e4d5603b66444f2e00c5c18fcd97aca021da6ecfff50636",
+      "protocol": "docs/research/review-20261003/gradient-hop-pilot-20261005.md",
+      "report": "docs/research/review-20261003/gradient-hop-pilot-20261005.md",
+      "local_receipts": [
+        "run_data/ghb-20261005/frozen-v3/plan.json",
+        "run_data/ghb-20261005/frozen-v3/deployment.json",
+        "run_data/ghb-20261005/package-check-v3.json",
+        "run_data/ghb-20261005/preflight-20261005T0745/receipt.json",
+        "run_data/ghb-20261005/launch-verification-v3.json",
+        "run_data/ghb-20261005/launch-receipt-v3.json",
+        "run_data/ghb-20261005/observations/scored-start-followup-20261005T0754.json",
+        "run_data/ghb-20261005/startup-retention-20261005T0753/receipt.json",
+        "run_data/ghb-20261005/observations/scored-start-followup-20261005T0756.json",
+        "run_data/ghb-20261005/failure-retention-receipt-20261005T0810.json",
+        "run_data/ghb-20261005/repaired-package-check-20261005T0812.json",
+        "run_data/ghb-20261005/relaunch-proposal-20261005T0812.json",
+        "run_data/ghb-20261005/relaunch-window-expired-20261005T1457.json"
+      ],
+      "reproduction": "All3own jobs terminal: manager2941250/GPU2941259FAILED1:0;infra2941252COMPLETED0:0. Actual209GPU seconds. Own95source and51failure files hash-preserved; own frozen terminal/runtime checks and expected qualification rejection replay with zeroObjective calls. Q partial1.689seconds is not valid endpoint;0fullscience arms. Local writable-array repair passes2177tests/3warnings; corrected isolated package prepared. GHB2 proposal FALSE/unsubmitted, cumulative ceiling53249below54000. Original40/64 independently active. The unapproved GHB2 latest-start window October5 16:30Berlin expired unsubmitted; prepared package and FALSE proposal preserved, no extension."
+    },
+    {
+      "id": "GADE-20261005",
+      "title": "Independent gradient-assisted differential evolution on nine known contexts",
+      "state": "active",
+      "source_sha256": "f7180248127fe1ea55a619d48cbeb2f866f074880eccad1e55a1095b7f2f1d97",
+      "protocol": "docs/research/review-20261003/gradient-de-lane-20261005.md",
+      "report": "docs/research/review-20261003/gradient-de-launch-20261005.md",
+      "local_receipts": [
+        "run_data/gade-20261005/frozen-v1/source-manifest.json",
+        "run_data/gade-20261005/launch-receipt-20261005T2008.json",
+        "run_data/gade-20261005/observations/startup-followup-20261005T2014.json",
+        "run_data/gade-20261005/package-preflight-20261005T200717Z.json",
+        "run_data/gade-20261005/frozen-control-preflight-20261005T200754Z.json"
+      ],
+      "reproduction": "source-retained-independent-infrastructure-completed-method-qualification-pending",
+      "decision": null
     }
   ],
   "edges": [
-    {"source": "NEXT-SEARCH-001", "relation": "pivoted-to", "target": "QUOTA-DEV-001"},
-    {"source": "QUOTA-DEV-001", "relation": "followed-by", "target": "SECOND-WAVE-001"},
-    {"source": "EXP-112", "relation": "submitted-policy-reference-for", "target": "OVERNIGHT-WAVE-001"},
-    {"source": "SECOND-WAVE-001", "relation": "motivated", "target": "NEXT-WAVE-001"},
-    {"source": "NEXT-WAVE-001", "relation": "motivated", "target": "FOLLOWUP-WAVE-001"},
-    {"source": "FOLLOWUP-WAVE-001", "relation": "provides-H-reference-for", "target": "FRESH-PANEL-001"},
-    {"source": "EXP-112", "relation": "produced-submitted-policy-tested-by", "target": "FRESH-PANEL-001"}
+    {
+      "source": "NEXT-SEARCH-001",
+      "relation": "pivoted-to",
+      "target": "QUOTA-DEV-001"
+    },
+    {
+      "source": "QUOTA-DEV-001",
+      "relation": "followed-by",
+      "target": "SECOND-WAVE-001"
+    },
+    {
+      "source": "EXP-112",
+      "relation": "submitted-policy-reference-for",
+      "target": "OVERNIGHT-WAVE-001"
+    },
+    {
+      "source": "SECOND-WAVE-001",
+      "relation": "motivated",
+      "target": "NEXT-WAVE-001"
+    },
+    {
+      "source": "NEXT-WAVE-001",
+      "relation": "motivated",
+      "target": "FOLLOWUP-WAVE-001"
+    },
+    {
+      "source": "FOLLOWUP-WAVE-001",
+      "relation": "provides-H-reference-for",
+      "target": "FRESH-PANEL-001"
+    },
+    {
+      "source": "EXP-112",
+      "relation": "produced-submitted-policy-tested-by",
+      "target": "FRESH-PANEL-001"
+    },
+    {
+      "source": "FRESH-PANEL-001",
+      "relation": "retained-controls-for",
+      "target": "FRESH-PANEL-H-001"
+    },
+    {
+      "source": "FRESH-PANEL-001",
+      "relation": "retained-controls-for",
+      "target": "FRESH-PANEL-FU-001"
+    },
+    {
+      "source": "FRESH-PANEL-H-001",
+      "relation": "motivated",
+      "target": "FRESH-PANEL-FU-001"
+    },
+    {
+      "source": "FRESH-PANEL-001",
+      "relation": "retained-controls-for",
+      "target": "SUNDAY-POWER-001"
+    },
+    {
+      "source": "FRESH-PANEL-H-001",
+      "relation": "motivated",
+      "target": "SUNDAY-POWER-001"
+    },
+    {
+      "source": "SUNDAY-POWER-001",
+      "relation": "motivated-independent-refinement",
+      "target": "NIGHT-REFINE-001"
+    },
+    {
+      "source": "FINAL-FOUR-20261001",
+      "relation": "followed-by",
+      "target": "FINAL-FOUR-SGR-20261001"
+    },
+    {
+      "source": "FINAL-FOUR-SGR-20261001",
+      "relation": "motivated-replication",
+      "target": "OCTOBER2-20261002"
+    },
+    {
+      "source": "OCTOBER2-20261002",
+      "relation": "motivated-fresh-breadth-and-seed-replication",
+      "target": "OCTOBER3-20261003"
+    },
+    {
+      "source": "OCTOBER3-20261003",
+      "relation": "startup-corrected-with-new-approved-identities",
+      "target": "OCTOBER3B-20261003"
+    },
+    {
+      "source": "OCTOBER3B-20261003",
+      "relation": "separate-authorized-follow-up-mechanism-pilot",
+      "target": "FIFTH-20261003"
+    },
+    {
+      "source": "FIFTH-20261003",
+      "relation": "validator-repair-prepared-not-launched",
+      "target": "FIFTH2-20261003"
+    },
+    {
+      "source": "FIFTH2-20261003",
+      "relation": "expired-preparation-followed-by-new-human-authorized-relaunch",
+      "target": "FIFTH3-20261004"
+    },
+    {
+      "source": "FIFTH3-20261004",
+      "relation": "motivated-new-distinct-search",
+      "target": "PBS-20261004"
+    },
+    {
+      "source": "PBS-20261004",
+      "relation": "motivated-independent-gradient-hop-pilot",
+      "target": "GHB-20261005"
+    },
+    {
+      "source": "OCTOBER3B-20261003",
+      "relation": "retained-N-controls-and-raw-evidence-for-new-authorized-policy",
+      "target": "GADE-20261005"
+    },
+    {
+      "source": "PBS-20261004",
+      "relation": "mechanism-lessons-and-public-resource-helper-lineage",
+      "target": "GADE-20261005"
+    }
   ]
 }

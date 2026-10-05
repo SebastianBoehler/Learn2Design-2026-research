@@ -1,538 +1,831 @@
 # Current Learn2Design status
 
-Updated September 26, 2026 at 11:18 Berlin after FRESH-PANEL-001 dispatch.
-Its four new matched lanes are active; completed earlier results and their
-retention remain as recorded below. Cluster observations are timestamped,
-not continuous monitoring. Replace current summaries when facts change.
+Updated October 5, 2026: new GADE fifth lane preparation and refreshed Overview;
+original W3 remains closed and retained. Submission 366 remains unchanged.
 
-## Active fresh public-topology matched panel
+## New GADE fifth lane: preparing for direct authorized launch
 
-`FRESH-PANEL-001` tests frozen submitted policy 213 (`S`) against the existing
-source-power policy `H` on four newly sampled public 3×3 topologies. Each lane
-runs S then H for 14,400 scored seconds per arm, with the same topology,
-optimizer seed, proposal seed and base within its pair. The first three lanes
-were required; the fourth was admitted after the 11:17 Berlin aggregate A100
-partition check showed one idle node while all three required S controls were
-running. This is an exploratory public transfer test, not a hidden Round 3
-score. See the [frozen protocol](lab/fresh_panel/preregistration.md),
-[frozen base audit](lab/fresh_panel/bases.json), and exact
-[deployment](run_data/fresh-panel/deployment.json). Source hash:
-`3af0ffbd50c741e40eb7c8f4cf253c8f0225eb4f5c315d8dc64b1d9c74b8f22b`.
+The human authorized one additional GPU through October 7 at20:00Berlin,
+with the last45minutes reserved for validation and retention. Three research
+personas reviewed the complete W1–W3 raw evidence. The fixed new method is
+gradient-assisted differential evolution: persistent independent gradient basins,
+component differential proposals, local child refinement and measured full-state
+admission. Own600-second qualification precedes nine full14400-second science arms.
+All nine runs use GADE; exact historical N anchors are reused instead of rerun.
+The first three frozen case indices from each completed wave form the panel.
+All outcomes were visible during method design; different allocation dates remain
+a comparison limitation. No fresh generalization, negative mean or benefit is established.
+Maximum153840GPU seconds, one additionalGPU, combined maximumfive. No automatic
+retry, replacement, released-job cancellation, truncation or extension.
+Source/package freeze and scheduler IDs are still pending; no GADE job is submitted yet.
+[Design and release gates](docs/research/review-20261003/gradient-de-lane-20261005.md).
 
-At the 11:18 Berlin exact-ID `sacct` readback, zero-evaluation smokes
-2917670/2917674/2917678/2917682 were `COMPLETED 0:0`; S full jobs
-2917671/2917675/2917679/2917683 were `RUNNING`; the four H smokes and full
-jobs were `PENDING (Dependency)`. All 16 registered Galvani IDs are
-2917670–2917685 under user `gfh527`, account `gehler`. There are no scored
-endpoints yet. `afterok` dependencies and no-requeue policy block a failed
-lane; no retry or replacement is authorized. Retain and validate all
-successful raw with `lab.fresh_panel.retention` after terminal accounting.
+The [refreshed Overview](run_data/overview-20261005T2205/index.html) includes all
+230 complete local histories across51 bases, all16 W3 arms and allsix repeat pairs.
+Its raw reconstruction and output hashes pass with zero Objective calls.
+[PDF](run_data/overview-20261005T2205/Learn2Design-overview-20261005.pdf),
+[verification](run_data/overview-20261005T2205/verification.json).
 
-## Completed fresh public-case matched lane
+## October5 GHB fifth lane: failed qualification, evidence retained
 
-`FRESH-PAIR-001` is a separate fourth serial Galvani A100 lane, authorized
-September 25 for a full-budget public generalization check. Its
-[preregistration](lab/fresh_pair/preregistration.md) freezes U427 followed by
-N427 on the same public base and optimizer/proposal seeds, each for 14,400
-scored Objective seconds. Topology 427 had no prior scored development result
-in the recorded audit; graph-equivalence closure is unproved. Topology 428
-remains unused. This is not the competition's hidden evaluation.
-The frozen source is
-`dd556160ea90ce07375fed0d69289d4b2df4d3b3c1a40506f83c5f758d08a795`;
-[deployment.json](run_data/fresh-pair/deployment.json) records exactly four
-jobs, all `COMPLETED 0:0` by 07:06 Berlin. Both full raw directories passed
-source, base, clock, curve, method and auxiliary validation; the
-[U receipt](run_data/fresh-pair/retention-arm-0.json) and
-[N receipt](run_data/fresh-pair/retention-arm-1.json) retain 745 files together.
-U427 finished **0.305777** versus N427 **−0.003734**: preregistered U−N is
-**+0.309511**, a case-specific loss for U. Exact
-[terminal accounting](run_data/fresh-pair/terminal-accounting-20260926.json)
-and 43 downloaded [allocation/log files](run_data/fresh-pair/allocation-retention-20260926.json)
-complete the record. See the [short first read](docs/research/2026-09-26-followup-first-read.md).
+The approved independent gradient-guided basin-hopping pilot launched once.
+Manager2941250 and GPU2941259 ended FAILED1:0; infrastructure2941252 completed0:0.
+GHB-Q scored-started09:54:34.325343Berlin, then failed in its first value batch.
+JAX returned a read-only feasibility array; the method tried to modify that array
+in place. This is an implementation failure, not evidence about four-hour quality.
+No full science arm started. Actual use209GPU seconds:200lane+9infrastructure.
 
-## Read next
+Own failed source654d46e45164cfd59e4d5603b66444f2e00c5c18fcd97aca021da6ecfff50636
+and package8604f6ac53837d98bddfd250e3034d0eb5c5e0a319592c36bb43e4f4b2d3f7e9
+remain immutable in frozen-v3/retained-v3,95source files. Earlier two unlaunched
+preparations and the28-file startup snapshot remain preserved. Fresh failure
+retention verifies51result/allocation/launch files355259bytes, exact terminal
+identity/accounting/runtime checks and expected own-frozen qualification rejection.
+Partial raw has8admitted values/4feasible,1.689scored seconds; never use as full endpoint.
+Own isolated partial raw replay makes zero additional Objective calls.
 
-- [Current experiment evolution](docs/research/current-experiment-evolution.md):
-  combined typed graph from the frozen experiment catalog and current campaign
-  records. Update its source with `make current-graph`.
-- [ARA principles and current alignment](docs/research/2026-09-26-ara-alignment.md):
-  principle-level comparison and targeted documentation improvements; no schema
-  migration.
+The local repair copies the public feasibility array before combining masks.
+A regression reproduces the old error and passes after repair. All2177repository
+tests pass with3expected fixture warnings in151.60seconds. The corrected ZIP is
+prepared; a separate GHB2 replacement proposal remains authorizationFALSE and
+unsubmitted. It keeps the same three full14400-second arms,600-second own
+qualification, original deadlines and one extraGPU. Maximum new53040 plus prior
+209 equals53249GPU seconds, below the human54000ceiling. No automatic replacement.
+The unapproved proposal’s October5 16:30Berlin latest-start window has now expired;
+its package/proposal remain preserved and unsubmitted. No late launch or extension.
+[Window reconciliation](run_data/ghb-20261005/relaunch-window-expired-20261005T1457.json).
+OriginalW3manager/all4lanes RUNNING at10:08Berlin;W4managerPENDING;40/64full arms unchanged.
+Heartbeat stays ACTIVE for the original campaign; PBS/F5 are closed.
+[Pilot design and failure](docs/research/review-20261003/gradient-hop-pilot-20261005.md).
+[Failed-run retention](run_data/ghb-20261005/failure-retention-receipt-20261005T0810.json),
+[repaired-package checks](run_data/ghb-20261005/repaired-package-check-20261005T0812.json),
+[unapproved replacement proposal](run_data/ghb-20261005/relaunch-proposal-20261005T0812.json).
 
-- [September 26 first read](docs/research/2026-09-26-followup-first-read.md):
-  all retained follow-up and 427 endpoints, raw/log accounting, preregistered
-  comparisons and limits before specialist review.
-- [Latest raw synthesis](docs/research/2026-09-25-followup-synthesis.md):
-  complete C/P/U/L/R endpoints, physical geometry, disagreement boundaries,
-  telemetry limits and the next decision.
-- [FOLLOWUP-WAVE-001 preregistration](lab/followup_wave/preregistration.md):
-  exact three-lane full-budget design, measured controls, seeds, mechanism
-  gates, falsifiers and no-retry resource bound.
-- [Four independent September 25 reviews](docs/research/2026-09-25-followup-mathematics.md):
-  mathematics, [ML](docs/research/2026-09-25-followup-ml.md),
-  [physics](docs/research/2026-09-25-followup-physics.md), and
-  [systems](docs/research/2026-09-25-followup-systems.md) on the retained
-  NEXT-WAVE-001 raw.
-- [September 25 next-task handoff](docs/research/2026-09-25-next-thread-handoff.md):
-  validated next-wave results, profiling inventory, research lessons and the
-  requested three-lane follow-up through September 26 morning.
-- [Next three-lane development proposal](docs/research/2026-09-25-next-wave-proposal.md):
-  one limited contemporary clock/control wave and one distinct-method wave,
-  now deployed as NEXT-WAVE-001 after source validation.
-- [Completed overnight-wave results and plots](docs/research/2026-09-25-overnight-wave-results.md):
-  three-case P/M/T comparison, matched controls, raw mechanism findings and
-  updated figures.
-- [Overnight-wave provisional 426/425 comparison](docs/research/2026-09-25-overnight-wave-interim.md):
-  six validated full-budget arms, matched controls, and mechanism interpretation.
-- [P426 full-budget repeat](docs/research/2026-09-25-overnight-wave-426-repeat.md):
-  validated 0.405114 endpoint versus previous P0.154376, exact acquisition
-  agreement, early continuation divergence, and changed donor lineage.
-- [Overnight-wave raw review and methods](docs/research/2026-09-24-overnight-wave-review.md):
-  independent persona findings, pipeline gaps, exact P/M/T hypotheses and
-  validation limits. [Frozen protocol](lab/overnight_wave/preregistration.md),
-  [exact jobs](run_data/overnight-wave/deployment.json).
-- [Complete second-wave results](docs/research/2026-09-24-second-wave-results.md):
-  validated REFINE, PORTFOLIO and DRIVE endpoints, mechanisms and 426 plot.
-- [Second-wave raw retention receipt](docs/research/evidence/2026-09-24-second-wave-retention.json):
-  six validated raw directories, 338 files and 288 MB retained locally.
-- [Raw coverage and geometry explanation](docs/research/2026-09-24-raw-coverage-and-geometry.md):
-  33 earlier complete science-arm census, supported method findings and limits.
-- [Full-data review and method synthesis](docs/research/2026-09-24-next-synthesis.md):
-  measured bottlenecks, Q mechanism and the now-completed historical schedule.
-- [Original next-search preregistration](lab/next_search/preregistration.md):
-  Q/S/U comparison on 427/428, superseded before any science ran by the
-  user-directed pivot. [Exact submitted jobs](run_data/next-search/deployment.json)
-  and [cancellation receipt](run_data/next-search/pivot-cancellation-20260924.json).
-- [Completed Q development protocol](lab/quota_dev/preregistration.md): three full
-  Q arms on already measured 423/425/426, after the existing Q425 mechanics
-  pilot. [Exact new jobs](run_data/quota-dev/deployment.json).
-- [Completed second-wave protocol](lab/second_wave/preregistration.md): REFINE,
-  PORTFOLIO and DRIVE on measured426 after the Q jobs, with pilot and full
-  validation. [Exact submitted jobs](run_data/second-wave/deployment.json).
-- [Complete Q development results](docs/research/2026-09-24-q-development-results.md):
-  all three validated four-hour endpoints and updated comparison curves.
-- [September 24 specialist reviews](docs/research/2026-09-24-next-mathematics.md):
-  mathematics, [ML](docs/research/2026-09-24-next-ml.md),
-  [physics](docs/research/2026-09-24-next-physics.md), and
-  [systems](docs/research/2026-09-24-next-systems.md) inspections of the retained
-  raw data, challenge contract and candidate mechanisms.
-- [Full raw retention receipt](docs/research/evidence/2026-09-24-full-retention.json):
-  2,873 files, 8.22 GB, all local SHA and array checks, with replay limitations.
+## October 5 original W3: complete and retained
 
-- [Complete flight endpoints and comparison](docs/research/2026-09-24-flight-final-results.md):
-  all 18 scored arms and the fresh 425/426 panel.
+All16 full14400-second science arms and five separate qualifications reproduce
+EXACTLY in isolated own-frozen replay. Original progress is **48/64**, W3 **16/16**.
+Manager2937160, infra2940437 and all4 GPU lanes2940438/39/40/41 are
+COMPLETED0:0 at16:48:05Berlin. W3 manager ended16:47:52Berlin.
+W3 initial means N0.20396854608770004, SGR0.14584689403397844,
+NP0.19387169190537487 favor SGR descriptively; NP wins two initial cases.
+Both separate repeat pairs favor SGR. Complete two-topology two-seed means
+N0.18203265144653696/SGR−0.02644521683726578 favor SGR; W3L1 alone still favors N.
+No population ranking or component causality follows. NP has no repeat.
+All18 completed W1–W3 SGR science arms accepted0; the new W3L4 SGR arm
+executed4 physical trials. Preserve full horizons.
+New science14+46 files hash-match; runtime83 files and21 actual A100/4CPU/
+32GiB-request environment/source-clock/entry0 checks pass. Terminal184 files,
+exact accounting, own drivers and frozen W3 predecessor gate pass with no failed lanes.
+All prior snapshots and158 source files stay preserved.16 complete curves are exact.
+W3 actual239036GPU seconds; W1/W2/W3 closed total716991GPU seconds
+under original1120560 ceiling. W4manager2937161 remains PENDING eligible
+October6midnightBerlin; no W4GPU IDs. Own infrastructure/qualifications remain required.
+Original cutoffOctober7 23:59:59Berlin and all original authority unchanged.
+[Current W3 results and retained closure](docs/research/review-20261003/wave3-results.md).
+[Fresh preservation audit](run_data/october3-20261003/wave3-final-preservation-20261005T1452.json).
 
-- [425 control result receipt](docs/research/evidence/2026-09-23-flight-425-controls.json):
-  first matched fixed-proposal versus submission-213 result on a new case.
+## October5 PBS: closed and retained
 
-- [Completed flight development panel](docs/research/2026-09-23-flight-evening-results.md):
-  full 423/424 outcomes, updated plots and running 425 controls.
+Both full14400-second PBS selected historical contexts reproduce EXACTLY under
+own frozen remote/local validation. S1 W2L3 endpoint0.44493178357691315 and S2
+W2L4 endpoint0.5494785409535149 lose all3 matching N/SGR/NP anchors on each case.
+Selected cases and different allocation dates establish no population ranking
+or component causality. Recorded32267/27302 accepted merit moves are not distinct
+feasible endpoint gains; each has72 exact transitions,0gradients/0donor renewals.
+Renewal remains unexercised. Best0.898/10.261seconds before horizon; preserve full horizons.
+S2 actualreturnOctober5 05:40:21.882019Berlin. Manager2940345,infra2940347 and
+GPU2940348 all COMPLETED0:0; GPU ended05:40:27,manager05:40:30.
+Actual29698GPU seconds=8.249444GPUh including10 infrastructure, within own36240cap
+and human15hceiling. Own terminal/driver/runtime/accounting and source/nonce/ownership
+checks pass. Two science snapshots172files,qualification78 and terminal55 include
+290unique own evidence files;92ownsourcefiles preserved. Eight complete matched
+curves reproduce exact contexts/endpoints with0newObjectivecalls. All prior sources,
+failed/expired bundles and submitted366ZIP remain hash-verified.
+Source48ff85be6c85c63d7ea37a29cc5967095042f2ba18f533599d66d14c14f6c249 and
+package244d9cf73d368e9c12569be802f021ea6a428ca9de98b79a378dd9c8c946f629 unchanged.
+Science and local retention closed before08:15/09:00; no authority extension.
+[Complete results, comparisons, mechanisms and retained closure](docs/research/review-20261003/block-basin-results-20261005.md).
+[Full closure audit](run_data/pbs-20261004/final-audit-20261005T0410.json).
+2169 tests pass, three expected fixture warnings in157.42seconds; artifact,
+doctor,24-campaign graph,source/evidence/submission hashes and all eight curves pass.
+OriginalW3all4lanes/manager RUNNING,W4 PENDING; heartbeat stays ACTIVE through
+original terminal retained closure. No new scheduler submission or source edit.
 
-- [First flight results and updated plots](docs/research/2026-09-23-flight-afternoon-results.md):
-  full423outcomes and explicitly provisional424prefixes.
+## October 4 observations: W2 complete and retained
 
-- [Flight research synthesis](docs/research/2026-09-23-flight-synthesis.md): three
-  new policies, expected signatures, full-budget schedule and limitations.
-- [Complete overnight curves](docs/research/2026-09-23-overnight-curve-analysis.md):
-  scalar evidence extracted without downloading evaluation arrays.
+All six W2 jobs are COMPLETED0:0. All16 full14400-second science arms and
+five qualifications reproduce locally under their own frozen validator.
+Original32of64 full arms are validated and retained. W2 used238887GPU seconds
+(66.3575GPU hours); W1+W2 used477955seconds (132.765278GPU hours).
+SGR wins W2L4; NP leads the complete four-topology initial mean, influenced
+by L3. Omitting L3 favors SGR. Both separate W2 repeat pairs favor N.
+Keep initial, repeat-only and two-seed subset summaries separate; NP has no repeat.
+All12 completed SGR science arms across W1/W2 accepted zero proposals.
+Exact terminal/runtime/result/driver and own frozen W2 predecessor checks pass.
+W3 has started; W4 remains PENDING. Future admission remains conditional; see W3 startup above.
+FIFTH3 is now closed: all three jobs COMPLETED0:0, three full science arms
+and qualification exactly own-frozen validated and retained. H10 endpoint
+0.3310533034481628 has no matching baseline. Actual repaired pilot use44872GPU
+seconds; cumulative pilot45743seconds including the first failed871.
+[Complete F5 results and retention](docs/research/review-20261003/fifth-lane-results-20261004.md).
+Sources, schedules, ceilings and submission366 are unchanged; monitoring is active.
+[Complete W2 science, accounting and retained evidence](docs/research/review-20261003/wave2-results.md).
+[Full W2 audit](run_data/october3-20261003/wave2-audit-20261004T1544.json):2149 passed,
+three expected fixture warnings; source, hash,16-curve, artifact and runtime checks pass.
 
-- [Morning handoff](docs/research/2026-09-23-morning-handoff.md): exact jobs,
-  frozen sources, hypotheses, controls and retrieval/closure instructions.
-- [Evidence synthesis](docs/research/2026-09-22-evidence-synthesis-and-transfer.md):
-  completed results, competing explanations and related-field research.
-- [Six-perspective review](docs/research/2026-09-22-six-perspective-research-review.md):
-  independent physics, systems, mathematics, ML, waves and decision-theory proposals.
-- [Authenticated full-text follow-up](docs/research/2026-09-23-fulltext-review.md):
-  four persona reviews, central browser access and remaining literature gaps.
-- [Research approach](docs/agents/research-approach.md): current reasoning rules,
-  full-budget interpretation and authority boundaries.
-- [Catalog reading guide](research_artifact/catalog/README.md): historical
-  campaign statuses are not permanent algorithm-family verdicts.
+## October 4 fifth-lane repaired relaunch: closed and retained
 
-## Submission and objective
+The human explicitly approved fixing the validator and starting a fresh fifth
+lane now. FIFTH3-20261004 is frozen in `run_data/fifth-20261004/frozen-v1`, source
+7f0b72f0dc7c24ba6c74573bcb70e4a15aab10631b35bf82696706af305a7dba,
+authorization TRUE. Its remote root is
+`/mnt/lustre/work/gehler/gfh527/learn2design/fifth3-20261004`.
+The same F5 ZIP and three full four-hour cases remain unchanged. The repaired
+validator reproduces the old qualification in isolation:100 trials,8 improving
+feasible children and4 verified native continuations, with zero new Objective
+calls. All130 focused method/validator/campaign/controller checks and2,149 repository
+tests pass, with three expected fixture warnings.
+Live exact Galvani target, dependencies, capacity and source checks pass.
+Manager2939342 and GPU2939344 COMPLETED0:0; own infrastructure2939343 COMPLETED0:0 in10 GPU
+seconds and validated before GPU2939344 started October4 07:41:39 Berlin.
+The immutable ledgers and actual scheduler ownership/source/nonces match.
+F5-S1 and F5-S2 pass own remote frozen validation and exact isolated local
+replay at full 14400-second horizons: 0.24897519631742412 and
+0.41073863382079284. Each loses to all three matching historical anchors on
+its selected W1L1/W1L2 topology/base/optimizer context. Sources and allocation
+dates differ. Two selected contexts do not establish population ranking or
+component causality; H10 has no matching baseline.
+All three full science arms and the separate qualification reproduce exactly
+under their own frozen validator. F5-S3 H10, topology143798382/optimizer503003,
+finished at0.3310533034481628; no matching baseline exists. Each full case
+records100 direct trials,64 archive evaluations,8 new parent-improving feasible
+insertions,0 archive clones and4 verified age-one updates. Mechanism execution
+does not establish endpoint benefit or component causality.
+Three science snapshots hash-verify87 result/driver files; qualification29 files
+and terminal60 allocation files include prior overlaps. Nine complete curves
+reproduce exact endpoints, with zero new Objective calls. All90 own source files
+remain verified. Actual S3 return20:09:15.120186 Berlin; best52.990114seconds
+before horizon. GPU2939344 ended20:09:21, manager2939342 ended20:09:22.
+Actual repaired pilot44872GPU seconds=12.464444GPUh including10 infrastructure;
+first failed871 plus repaired44872 equals45743seconds=12.706389GPUh.
+Exact ownership/source/nonce/accounting, own terminal/driver/scientific closure,
+runtime/environment and full hash-matched transfers pass. The original W3/W4
+managers remain PENDING at20:37:24 Berlin; monitoring stays active.
+[Complete F5 results, mechanisms, comparisons and retained closure](docs/research/review-20261003/fifth-lane-results-20261004.md).
+[Full F5 closure audit](run_data/fifth-20261004/final-audit-20261004T1845.json):2,149 tests pass,
+three expected fixture warnings; sources, hashes, curves, runtime and artifact checks pass.
 
-Current submission is **213**, source/ZIP identity in
-`submissions/current/manifest.json`: donor-initialized parallel Adam with mixed
-native/reset-age correction clocks. Official Round 2: **0.178576, 10/60**; best
-score -0.210761. No submission change is authorized by this handoff.
+All results and terminal retention finished before the frozen science cutoff
+October5 02:15 and retention bound03:00. The repaired pilot reserved one extra
+GPU with a53040-second ceiling=14h44;
+including the first attempt, the pilot ceiling is53911seconds=14h58m31. The
+original four-wave campaign keeps its4-GPU/1120560-second ceiling, combined peak5.
+No automatic retry/replacement, released-job cancellation, upload, commit/push or
+cleanup is authorized. The existing October7 heartbeat stays active for pending original W3/W4 managers.
+[New authorization, frozen schedule and evidence](docs/research/review-20261003/fifth-lane-relaunch-20261004.md).
 
-Target: lowest legally logged **physically feasible** loss in 14,400 scored
-seconds, averaged over unseen topologies. Four-hour A100 development comparisons
-are not H100 transfer validation or a top-three forecast. See competition
-contracts in `docs/submission.md` and `docs/scoring.md`.
+The first attempt remains preserved: manager2939003 and GPU2939005 FAILED1:0 at
+October3 22:23:08 Berlin; infrastructure2939004 COMPLETED0:0. Total871GPU seconds,
+zero full science arms,68 hash-retained files. The original validator failed on
+an empty archive's JSON-encoded infinity. FIFTH2 corrected-v3 source804176af...
+remains unlaunched, authorization FALSE and its old00:35 window expired. This
+new human request authorizes a separately frozen revised plan, with fresh nonces.
+[Original failure and repaired replay](docs/research/review-20261003/fifth-lane.md).
 
-## Completed follow-up development wave
+## October 3 local landscape teaching preview: completed
 
-`FOLLOWUP-WAVE-001` uses three serial Galvani A100 lanes and nine full
-14,400-second arms on measured 425/423/426. The first lane tests charged
-headroom-constrained source-power redistribution against N425 and U425; the
-next two rows test alternating exact donor births against contemporary P and
-the strongest complete case reference. A 2,400-second mechanics pilot gates
-the power method. The [protocol](lab/followup_wave/preregistration.md) freezes
-methods, seeds, base hashes, source/validation expectations, lane dependencies
-and no-retry boundary. The exact source hash is
-`ee30d2efb734690d30bdde5be690580292bf48a8e7de6928dc64182aec2d9b5c`;
-[deployment.json](run_data/followup-wave/deployment.json) records all 20
-registered job IDs; all read back `COMPLETED 0:0` with no registered job queued
-by the September 26, 10:34 Berlin check. The H425 2,400-second pilot validated
-one scheduled power episode, two accepted trials, and zero power-cap overrun;
-its 0.406464 loss is mechanics evidence only. All nine four-hour full raw
-directories passed source, base, clock, curve, method and array validation.
-The pilot and full [retention receipts](run_data/followup-wave/) account for
-4,266 science files; exact [terminal accounting](run_data/followup-wave/terminal-accounting-20260926.json)
-and 217 downloaded [allocation/log files](run_data/followup-wave/allocation-retention-20260926.json)
-complete the local record. H425 local replay required a two-ULP bound only on
-cross-host `logit` power coordinates; scientific source/raw remain unchanged.
+A standalone viewer compares the three submitted policies on a real
+two-reflectivity restriction of public donor `a4486bd98582c3fb58f2b94b`.
+The CPU measured 169 grid points, 42 feasible, with 504.85 scored seconds.
+Recorded main-loop batches: round 1 130, round 2 2, round 3 2; candidate replacements
+retain evaluated parent identities. The 180-second teaching targets, fixed 192
+coordinates and omitted expanded screening in rounds 2/3 prevent official
+performance conclusions. Failed screening raw is retained. No cloud action or
+submission change occurred. The full audit passed 2,123 tests; browser controls
+and stopped playback were checked.
+[Scope, receipts and reproduction](docs/research/2026-10-03-rounds-visualization-preview.md).
+Viewer: `run_data/rounds-visualization-preview-20261003/index.html`.
+The corrected viewer separates each round's map and curve and explains the
+initial unrecorded interval. An additional bounded phase slice measured 324
+points, 197 feasible, in 313.70 scored CPU seconds; `phase.html` shows its narrower
+interference structure without borrowing the unrelated mirror-slice paths.
+Periodic low regions do not establish independent full-space basins. Invalid
+probe and interrupted source-drift attempt are retained separately.
 
-| Four-hour feasible best, lower better | New method | Contemporary controls | Strongest retained complete reference |
-|---|---:|---|---:|
-| 425 | H **−0.010639** | N 0.183048; U 0.391519 | U **−0.032796** |
-| 423 | F **−0.122714** | P 0.394510; U 0.414957 | P **−0.253365** |
-| 426 | F 0.279631 | P 0.367626; N **0.278762** | P **0.154376** |
+## October 3 corrected four-wave schedule: W1 and W2 complete
 
-H installed seven feasible improving power children and beat contemporary
-N/U425, but missed retained U425 by 0.022157. F executed the alternating
-exact-donor rule, beat contemporary P on 423/426, but missed the strongest
-retained references on both cases; F426 was 0.000869 worse than contemporary N.
-No new method passes its preregistered endpoint gate. See the
-[September 26 first read](docs/research/2026-09-26-followup-first-read.md)
-for paired deltas, curve timing, full raw paths and interpretation limits.
-Topology 428 and submission 213 remain untouched.
+W2 manager2937159, infrastructure2939071 and all four lanes2939072/73/74/75
+completed0:0; manager ended October4 16:54:51 Berlin. All16 full science arms
+and five qualifications reproduce locally; original campaign32of64.
+Complete initial equal-topology means:N0.3014246976529906,
+SGR0.27204130440865276,NP0.18609998357809618. SGR wins L1/L4, N L2, NP L3.
+Omitting L3 changes the mean winner from NP to SGR; keep influential-case sensitivity.
+Separate repeats favor N on both L1/L2. Repeat-only means:N0.26321552137203635,
+SGR0.3421270695085869. Average seeds within each topology then weight L1/L2
+equally: N0.2619362290350998, SGR0.302611612282923. NP has no repeat.
+Four fresh cases and two pairs do not establish stable population ranking or
+component causality. Both W1 repeats favored SGR; keep the approved schedule.
+All12 SGR full science arms across W1/W2 accepted zero proposals.
+N/SGR's L4 best arrived3.706/3.941seconds before horizon; preserve full horizons.
 
-<a id="active-next-development-wave"></a>
+Final47 science files and184 allocation files hash-match. Across six W2 science
+snapshots254 result/driver files cover16 full arms;16 complete curves reconstruct
+exact endpoints without new Objective calls. Actual W2 aggregate238887GPU seconds
+includes qualification, preparation and validation. W1+W2 total477955GPU seconds
+is within the independent1120560-second ceiling. Exact identity/nonce/source,
+terminal/runtime/result/driver and own frozen W2 predecessor checks pass locally.
+W2 passes W3's predecessor gate; admission still requires W3's own checks.
+W3/W4 managers remain PENDING at22:03 Berlin; no future GPU IDs are inferred.
+[Complete W2 results, sensitivity, evidence and accounting](docs/research/review-20261003/wave2-results.md).
 
-## Completed next development wave
+**W1 is complete and retained.** At October3 20:17:18 Berlin, infrastructure
+2937162, N2937163, SGR2937164, NP2937165, paired-repeat2937166 and CPU manager
+2937158 are all COMPLETED exit0:0. The manager ended at20:16:34. All16 full
+science arms and five qualifications reproduce locally under their own frozen
+validator. The413 unique result/allocation evidence files hash-match, alongside
+158 frozen execution-source files. Exact terminal accounting and own frozen
+succession/runtime checks pass, with no new Objective evaluations.
+[Complete W1 results, curves, accounting and timetable](docs/research/review-20261003/wave1-results.md).
+[October7 planning review: replication, mechanism gaps and addition costs](docs/research/review-20261003/october7-planning-review.md).
 
-`NEXT-WAVE-001` was submitted September 25 through the held-job controller on
-exact cluster `galvani`, user `gfh527`, account `gehler`, partition
-`a100-galvani`, QOS `normal`. The frozen source is
-`eba9faa3c2d3b5c0ba9f0c1e5b6cd289d78426ca9a00e7dae785f4a96c648639`;
-[deployment.json](run_data/next-wave/deployment.json) records all 18 exact job
-IDs and [preregistration](lab/next_wave/preregistration.md) records their gates.
-All 3 pilot smokes and all 3 mechanics pilots completed `0:0`. Their complete
-raw directories were retrieved, source/hash/curve/method validated, and retained
-under [run_data/next-wave/retained-20260925/pilots](run_data/next-wave/retained-20260925/pilots).
-C426 used 783 update-index cooling steps (`2915320`, 2,401s, loss 0.427654);
-L425 recorded 4,256 interpolated slots (`2915321`, 2,401s, loss 0.788886);
-R425 ran its first routing episode and installed 4 feasible children (`2915322`,
-2,400s, loss 0.635931). These are mechanics signatures, not four-hour
-performance conclusions. All 3 wave-0 smokes completed `0:0`; C/P/U full
-426 arms `2915327/28/29` started together at 11:58 Berlin and all completed
-`0:0` around 16:03. Their full raw directories were retrieved and passed
-source-specific hash, Objective-clock, curve, method and auxiliary-data
-validation at [run_data/next-wave/retained-20260925/arms](run_data/next-wave/retained-20260925/arms).
-The three wave-1 smokes then completed `0:0`; the 425 C/L/R arms
-`2915333/34/35` started at 16:03 Berlin and completed `0:0` around 20:08.
-Their full raw directories were retrieved and passed the same source-specific
-validators. All 18 registered job IDs now read back `COMPLETED 0:0` with no
-campaign jobs in `squeue`. The six full arms reached their 14,400-scored-second
-targets. Across three pilots and six full arms, 3,269 files totaling
-1,311,949,708 bytes are retained locally under
-[run_data/next-wave/retained-20260925](run_data/next-wave/retained-20260925/),
-with one per-arm SHA receipt at `run_data/next-wave/retention-{pilot,arm}-*.json`.
+Four-topology initial mean losses: N0.2627111392, SGR0.3159825185,
+NP0.2282958172. N wins L1/L4, NP wins L2, SGR wins L3. Removing L2 changes
+mean winner from NP to N. SGR wins both separate paired repeats, but averaging
+seeds within L1/L2 then equally weighting topologies still favors N0.1860492276
+against SGR0.1956598499. NP has no second-seed result. All six SGR science arms
+have zero insertions. **Keep broader coverage and the approved paired repeats.**
+Four topologies do not establish a stable population ranking or justify an upload.
 
-| Validated 426 four-hour endpoint | C update cooling | P contemporary repeat | U fixed proposals | Best retained 426 control, N |
-|---|---:|---:|---:|---:|
-| Best feasible loss, lower is better | 0.405152 | 0.375429 | **0.277578** | **0.159484** |
+Actual W1 aggregate allocation:239068 GPU seconds=66.407778 GPU hours, including
+infrastructure/qualification/validation; peak four GPUs. W2 manager2937159 began
+October4 00:00:02 Berlin. W3/W4 managers2937160/2937161 remain
+PENDING, eligible October5/6 midnight. These are submitted CPU managers, with
+conditional future GPU admission. W1 and W2 pass their own successor predecessor closure gates.
+The frozen science finish bounds are October5 10:00, October6 14:00 and October7
+23:14:59 Berlin. W2 GPU IDs are registered above; no W3/W4 GPU IDs exist yet.
+Eligibility is not a guaranteed start.
+[Exact deployment](docs/research/review-20261003/relaunch.md).
 
-All new endpoints remain above the retained native N426 control. C's cooling
-schedule activated and its first update reconstructed, but it did not improve
-the paired P endpoint here (C worse by 0.029723). U is the best of this wave
-and improves on its historical 426 result 0.404380 by 0.126802, yet remains
-0.118094 above retained N. The prior P426 endpoints 0.154376 and 0.405114
-already showed large same-seed spread; these one-case differences are not
-evidence of a reliable hidden-topology or H100 improvement. At 1/2/3/4 hours,
-U's feasible best was 0.413896/0.406891/0.307963/0.277578, so its gain
-arrived late rather than through a clearly superior initial basin.
+Corrected authorized source:
+2c174791328f1f9dbf1a73d4b55821d6576754f3b46197d8547727e117b6efbc.
+The launch occurred October3 03:23 Berlin. Original CPU manager2937147 failed
+before GPU work; specifically approved pending jobs2937148/2937149/2937150 were
+individually verified and cancelled. All four old jobs are terminal with zero GPU
+seconds; original frozen source, logs and exact accounting remain retained.
+[Initial failure and correction](docs/research/review-20261003/launch.md).
 
-| Validated 425 four-hour endpoint | C update cooling | L Lookahead | R routing |
+The approved four-wave schedule contains64 full science arms and16 outcome-blind
+fresh topologies, with method-slot rotation and separate paired N/SGR seed repeats.
+W1/W2 completed32 arms/eight topologies; remaining32 arms/eight topologies stay planned.
+Maximum reservation311.266667 GPUh; each wave reserves up to19h45 after allocation.
+Authority ends October7 23:59:59 Berlin, with45min final retention allowance.
+[Schedule and succession gates](docs/research/review-20261003/schedule.md).
+Healthy released siblings survive failures; incomplete waves prevent later GPU
+admission. Late starts never truncate full horizons. Allocated managers own
+succession and retain validation/accounting independently of desktop SSH.
+
+Forty-three focused correction regressions pass. Source/control/runtime checks
+pass; refreshed repository audit passes2123 tests with three expected fixture
+warnings. The30min heartbeat remains active through October7; prior October2
+heartbeat stays paused. Submission366 and all retained raw/source remain unchanged.
+Gdistinct is unqualified and excluded. No upload, commit/push or cleanup occurred.
+
+## October 2 three-method campaign: complete and retained
+
+**SGR wins both fresh cases.** Equal-topology K2/K3 mean feasible endpoint loss:
+SGR **0.0372242839**, N **0.0565244128**, NP **0.1179309155**.
+SGR minus N/NP is **−0.0193001289 / −0.0807066316**. Lower is better.
+All nine full science arms and three separate qualifications are hash-retained
+and reconstructed with each own frozen validator, without new Objective calls.
+[Final report, comparisons, curves and accounting](docs/research/review-20261002/final-results.md).
+
+| Case | N — current submission | SGR — repaired physics-guided candidate | NP — no-probe control |
 |---|---:|---:|---:|
-| Best feasible loss, lower is better | 0.174532 | 0.410890 | 0.181265 |
+| Selected J2, optimizer seed 301003 | 0.3466378844 | **0.3262221518** | 0.4102116863 |
+| Fresh K2, optimizer seed 302002 | 0.1875068478 | **0.1605645516** | 0.3180064028 |
+| Fresh K3, optimizer seed 302003 | −0.0744580222 | **−0.0861159839** | −0.0821445719 |
 
-These are retained measurements. The [four-review synthesis](docs/research/2026-09-25-followup-synthesis.md)
-found that both C and R narrowly beat the historical N425 but remain far
-behind U425; L also loses to U425. Their activation does not establish a
-frontier or H100 gain.
+J2 remains a selected-topology seed replication, excluded from the fresh mean.
+K2/K3 are two consecutive unfiltered draws, with one optimizer seed per topology.
+This supports SGR's complete policy on this small A100 panel. It does not establish
+hidden-case generalization, H100 transfer, insertion benefit or isolated probe causality.
+SGR has zero insertions across all three science cases. K2's four physical trials
+were feasible but worsening; K3's four model proposals were rejected before trial.
+K2/K3 probe events changed none of the captured optimizer-state arrays. All method
+pairs diverged before probes after 130 matching value/feasibility batches.
+[Full fresh-case evidence and updated curves](docs/research/review-20261002/fresh-progress.md).
+[Separate J2 seed comparison](docs/research/review-20261002/j2-progress.md).
 
-| Phase | Lane 1 | Lane 2 | Lane 3 | Conditional planning window, Berlin |
-|---|---|---|---|---|
-| Mechanics pilots | C426 `2915320` | L425 `2915321` | R425 `2915322` | Complete and raw-validated |
-| Wave 0, measured 426 | C `2915327` | P repeat `2915328` | U anchor `2915329` | Complete and raw-validated at about 16:03 |
-| Wave 1, measured 425 | C `2915333` | L `2915334` | R `2915335` | Complete and raw-validated at about 20:08 |
+**All 15 registered jobs are terminal; exact campaign queues are empty.** N2934118
+completed October 2 **22:59:33 Berlin**; SGR2934203 completed October 3 **00:01:45**;
+NP2934254 completed **00:10:50**. Their CPU managers completed at22:59:39,
+00:01:55 and00:10:55 respectively. No further run is scheduled under this campaign.
+Actual aggregate use: **134,952 GPU seconds =37.486667 GPU hours**, including
+54 seconds of historical failures/infrastructure. This is below the conservative
+43.328889-hour ceiling and approved60-hour budget. Peak science GPUs: three.
+[Actual timing and original bounds](docs/research/review-20261002/schedule.md).
 
-No automatic retry, extra lane, 427/428 experiment, or
-Codabench submission change is authorized by this deployment. The old
-`2905013/2905014` pending jobs are unrelated and untouched.
+Original source `4ce73d8b8c8161b27876ecdf373e8fa6e1100a3a3bc391ffc3be7bd725694561`;
+SGR source `b8756027857a5627f6cd64251c7d2ef67f9c0e9c86be97e1ef82aa1545f59bcb`;
+NP source `b67e00376d1571a612a3966502937d80197d443b31c2cb8a350f71a106330340`.
+All source files, exact method ZIPs, seeds and full14,400-second horizons remain
+preserved. Original SG2934119/NP2934120/R22934121 and binding gate2934135 failed
+CUDA before Objective; no scores exist for those failures. Device NP2934204
+expired DEADLINE without allocation/evaluations. Original/device/later NP
+infrastructure passed. Node exclusion restored visibility without proving CUDA's
+exact cause. No cancellation occurred; the separate late two-lane proposal was
+never authorized or launched. Submitted366 and prior closed campaigns remain unchanged.
+[Source-bound relaunch and terminal receipts](docs/research/review-20261002/relaunch.md).
+[Historical failures](docs/research/review-20261002/runtime-failure.md).
+[Updated supported research lessons](docs/agents/research-approach.md).
 
-## Completed overnight development wave
+Repository audit: **2075 passed**, with three expected fixture warnings; artifact,
+doctor, current campaign graph, compilation and diff checks passed. The
+[retained closure checks](run_data/october2-20261002/final-retention/checks.json)
+bind source, raw, figures, reports and terminal accounting. The heartbeat pauses
+after this all-terminal retained closure. No resource extension is authorized.
 
-`OVERNIGHT-WAVE-001` frozen source
-`a367bd7c5afe3e731bdbc248e6f499dbfe8ff2ce2d1cbf0db30b7380c1e2d280`
-ran unchanged. All 22 exact `galvani`/`gfh527`/`gehler` jobs in
-[deployment.json](run_data/overnight-wave/deployment.json) were rechecked
-`COMPLETED 0:0` on September 25. All nine full arms reached their 14,400s
-scored Objective horizon. Their 3,036 raw files (907,136,458 bytes) were
-retrieved and passed local source/hash/clock/curve/method/telemetry validation;
-individual receipts are under [run_data/overnight-wave](run_data/overnight-wave/).
-The M/T 2,400s pilots also passed raw validation; their losses are mechanics
-diagnostics, not four-hour evidence. No new jobs or submission changes were
-made.
+## Final four lanes and repaired SGR: both campaigns closed
 
-| Measured topology | P | M | T | N control | U control | S control |
-|---|---:|---:|---:|---:|---:|---:|
-| 423 | **-0.253365** | -0.209809 | 0.417290 | 0.356683 | -0.206510 | not measured |
-| 425 | 0.313491 | 0.074027 | 0.232773 | 0.185342 | **-0.032796** | 0.000662 |
-| 426 | 0.405114 | 0.404970 | 0.386294 | **0.159484** | 0.404380 | 0.282620 |
+**All seven exact jobs are terminal and retained.** SGR **2932864** completed
+`0:0` at **October 2 04:05:30 Berlin**, the final job. All **12 complete science
+arms** and **six separate qualifications** reproduce under their own frozen
+validators, with zero new Objective evaluations. Both original SG failures and
+five unstarted assignments remain preserved. Exact campaign queues are empty;
+no subsequent compute is scheduled under those closed campaigns. Submitted N366 stays unchanged.
+[Complete final report, curves, sensitivity and exact accounting](docs/research/final-round-20261001/final-results.md).
 
-Equal-topology means over **423/425/426**: P 0.155080, M 0.089729,
-T 0.345452, N 0.233836 and **U 0.055025**. S has no 423 result, so its
-425/426 mean cannot be placed in this three-case ranking. P's 423 win does not
-offset its 425/426 harms. M's large 425 lead appeared before its first moment
-retention event, though paired snapshots prove that the local state-retention
-mechanism later activated. The prior P426 0.154376 did not reproduce: its
-exact-seed repeat was 0.405114. These are A100 development measurements, not a
-hidden-round mean or H100 result. See the [complete result](docs/research/2026-09-25-overnight-wave-results.md)
-and [curves](docs/research/figures/2026-09-25-overnight-wave-curves.png).
+**N beats B on the complete four-base initial-seed panel:** means
+**0.2608297555 / 0.3402858353**, B minus N **+0.0794560798**. N wins three
+of four cases; every leave-one-base-out mean still favors N. B exercised all
+32 saved chains through eight epochs on every full case, with no recorded
+mechanism failures. This breadth/depth bundle did not improve the measured mean;
+component causality remains unresolved.
+[Complete original four-base panel](docs/research/final-round-20261001/four-base-results.md).
 
-| Lane | Wave 0: measured 426 | Wave 1: measured 425 | Wave 2: measured 423 |
-|---|---|---|---|
-| P: PORTFOLIO | smoke 2913780, full 2913782 | smoke 2913783, full 2913784 | smoke 2913785, full 2913786 |
-| M: MEMORY | pilot smoke 2913787, 2,400s pilot 2913788; full smoke 2913789, full 2913790 | smoke 2913791, full 2913792 | smoke 2913793, full 2913794 |
-| T: NATIVE_TWIN | pilot smoke 2913795, 2,400s pilot 2913796; full smoke 2913797, full 2913798 | smoke 2913799, full 2913800 | smoke 2913801, full 2913802 |
+**Repaired SGR is an exploratory challenger on its three common complete bases.**
 
-All full arms have a 14,400-scored-second Objective horizon, one A100 and a
-04:35 allocation. Pilot losses are mechanics only. The known 423/425/426 N/U
-controls, and S on 425/426, are reused rather than rerun. Untouched 427/428
-remain reserved for later generalization; no submission 213 replacement occurs.
+| Common base | N | B | SGR |
+|---|---:|---:|---:|
+| J2 | 0.3945462163 | 0.4008468009 | **0.3432410081** |
+| J3 | 0.1589104554 | **0.1324681250** | 0.1604290193 |
+| J4 | 0.1747569658 | 0.4140422373 | **0.1706303570** |
+| Three-base mean | 0.2427378792 | 0.3157857211 | **0.2247667948** |
 
-## Original next-search schedule, science cancelled
+SGR wins two cases against each comparator. Mean SGR minus N/B is
+**−0.0179710844 / −0.0910189263**; omitting any one common base preserves
+both mean orderings. Without J2 the lead over N shrinks to **0.0013040225**.
+Compare these matched three-base means; SGR has no J1 result.
+This is a failure-informed exploratory amendment, not untouched SG confirmation.
+SGR uses EPYC7742 versus N/B EPYC7302; CPU throughput, shared-node load,
+unmeasured SGR seed sensitivity and H100 transfer uncertainty remain distinct.
 
-At 11:01 Berlin on September 24, all 14 allocations for `NEXT-SEARCH-001` were
-accepted on exact cluster `galvani`, user `gfh527`, account `gehler`, partition
-`a100-galvani`, QOS `normal`. Frozen source is
-`aa57a390a4d154ee8f3353ba8621dd6cb563699202bc4dd34d30a3be71aafe8f`;
-the exact source archive, scripts, job identities and dependencies are recorded
-under `run_data/next-search/prepared-aa57a390a4d1/` and
-`run_data/next-search/deployment.json`. Pilot smoke 2912338 and Q425 mechanics
-pilot 2912339 both completed `0:0`. The pilot's 1,200 scored seconds, 8,192
-proposals and exact Q quota reconstruction passed; its 40.3 MB raw directory is
-retained locally at `run_data/next-search/pilot-retained-20260924/` and
-validated independently. Its loss is mechanics diagnostic, not performance
-evidence.
+**No geometry proposal entered the optimizer.** SGR recorded five models per
+case, with 5/1/4 physical trials on J2/J3/J4 and zero accepted proposals. J2
+trials were physically infeasible; J3/J4 trials were feasible but worsening.
+Four J4 trials represent two distinct physical points. J3's repair rejected
+four records of one unsafe chart candidate before physical trial and completed
+the horizon. This verifies that branch, not the exact original J1 failure whose
+candidate/Jacobian were unretained. Insertion and child-update paths remain
+unexercised. Favorable full-policy endpoints do not establish insertion benefit.
+SGR was already ahead of N on J2/J4 before its first sparse event. On J3,
+its lead at three hours reversed by four; retain the complete horizon.
 
-| Concurrent lane | Fresh 427 full arm / smoke | Fresh 428 full arm / smoke |
+The separate J1 N repeat **0.1701212265**, versus initial **0.3151053846**,
+differs by **−0.1449841581**. This shows seed sensitivity on one base without
+estimating a distribution; it remains outside initial-seed means. Original SG
+and repeated SG J1 both failed during the third LP guard before 14,400 seconds.
+Original SG J2–J4 and both J2 repeats never started; no prefix substitutes for
+an accepted endpoint, and original SG/SGR sources are not pooled.
+[SG failure](docs/research/final-round-20261001/sg-failure.md),
+[R2 failure and lost repeat coverage](docs/research/final-round-20261001/r2-failure.md).
+
+| Exact job | Terminal state | End, Berlin | Allocated GPU seconds |
+|---|---|---|---:|
+| Infrastructure 2932093 | COMPLETED 0:0 | October 1 10:03:33 | 11 |
+| Original SG 2932138 | FAILED 1:0 | October 1 14:05:15 | 14,091 |
+| Original R2 2932140 | FAILED 1:0 | October 1 18:28:45 | 28,966 |
+| N 2932137 | COMPLETED 0:0 | October 2 02:40:37 | 59,503 |
+| B 2932139 | COMPLETED 0:0 | October 2 02:54:50 | 59,633 |
+| CPU manager 2932092 | COMPLETED 0:0 | October 2 02:54:53 | 0 |
+| Repaired SGR 2932864 | COMPLETED 0:0 | October 2 04:05:30 | 44,884 |
+
+**Combined closure verifies 551 retained files**, including accepted raw,
+qualification, failures, runtime, validators, control/driver/dispatch and logs.
+Accepted science comprises **169 files / 12 arms**. Total settled allocation is
+**207,088 GPU seconds / 57.524444 hours**, including both failures, below the
+80-hour approval and frozen 76.4-hour maximum. Source, physical bounds, seeds
+and full 14,400-second science horizons stayed immutable. Peak was at most four
+GPUs. No retry, further replacement, cancellation, remote cleanup, upload, commit
+or push. Saved headroom grants no additional launch authority.
+[Combined retained closure](run_data/final-four-sgr-20261001/retention-closed-20261002T021319.832130Z.json),
+[paired calculations and mechanism receipts](run_data/final-four-sgr-20261001/analysis/J2-J4-complete-20261002T021319.832130Z.json),
+[complete curves and source-bound figure hashes](run_data/final-four-sgr-20261001/analysis/complete-curves-20261002-v3.json).
+
+[Final repository audit: 2,058 tests passed, three warnings](run_data/final-four-sgr-20261001/verification/20261002T022418.008453Z/audit.json).
+
+Original source: `83d4bfdcf25162d4de1dc16e8b18b8b6fca4ca6c24e3bc29a7e66cbdc6d5395e`.
+Replacement source: `ce2b229ecad53b071562812b9da36f92b2251263ed915c86446b8f9af01787b7`.
+[Original launch](docs/research/final-round-20261001/launch.md),
+[authorized replacement](docs/research/final-round-20261001/replacement.md).
+The 00:08–00:59 Berlin SSH gap remains retained; Slurm advanced without SSH,
+and observation resumed without resubmission. The campaign heartbeat is paused after final
+report delivery; this chat stays open. No further compute or submission action.
+
+## Current overnight N/NR campaign
+
+**All three lanes are complete and retained.** N **2930587** ended October 1
+**07:37:22 Berlin**, NR **2930588** at **07:37:09**, and zero-GPU CPU analysis
+**2930575** at **07:37:35**. All five corrected jobs are COMPLETED `0:0`.
+The independent cluster workers and validators completed through the SSH
+observation gap. No workstation connection or sibling progress was required.
+
+The final stable snapshot retains **241 files / 44,015,480 bytes**, with remote
+and local hashes agreeing. All six complete four-hour feasible endpoints
+reproduce under the retained frozen validator and match their own driver receipts.
+
+| Case | N | NR | NR minus N |
+|---|---:|---:|---:|
+| O1 | 0.1708508010 | **0.1645577563** | -0.0062930447 |
+| O2 | **0.1838760292** | 0.2162723717 | +0.0323963425 |
+| O3 | **0.1696224484** | 0.1722757850 | +0.0026533365 |
+| Equal-base mean | **0.1747830929** | 0.1843686377 | **+0.0095855448** |
+
+N wins two cases and the mean; keep N as the reference. Removing O2 reverses
+the mean to NR−N **-0.0018198541**. Removing O1/O3 favors N by **+0.0175248395**
+and **+0.0130516489**, respectively. Three single-seed bases do not establish a
+stable population effect or support promoting this NR policy. All NR arms
+activated 64×24 refinement with its cost inside the native scientific clock.
+N led O1 early but lost at four hours; NR led O2 at three but lost at four.
+
+CPU analysis preserves 33 existing labels with cohorts separate and evaluates
+**9/9 prospective N forecasts, zero gaps**, using three rules frozen before
+endpoints. Local prefix/timestamp/hash reconstruction passes. At three hours,
+recent-rate MAE is **0.0059256292** on these three cases. At O2's two-hour cutoff
+its preceding 15-minute gain was zero, yet later gain was **0.1706577155**.
+Continuation forecasts do not establish restart or branch-allocation value.
+
+[Final results, complete plots, sensitivity and forecast evidence](docs/research/overnight-20260930/final-results.md).
+[Closed final retention and terminal accounting](run_data/overnight-20260930/campaign-galvani-corrected/retained/20261001T053955.470099Z/retention-receipt.json).
+[Earlier two-pair snapshot](docs/research/overnight-20260930/O2-interim-results.md).
+[Verified launch receipt](run_data/overnight-20260930/launch-verified.json).
+Final repository audit: **1,959 passed**; artifact, doctor, current graph, compile
+and diff checks pass. [Audit receipt](run_data/overnight-20260930/paired-report/repository-audit.json).
+
+Lifetime allocation usage is **90,613 GPU seconds / 25.170278 GPU hours**,
+including all original failed GPU jobs and both corrected qualification jobs,
+below the approved **104,400 / 29h** cap; peak two GPUs. Six full scored science
+arms account for 86,400 seconds. Corrected infrastructure **2930576** used 2s
+and NR qualification **2930577** used 890s; settled qualification total is 2,526s.
+
+Initial mechanics **2930466** and **2930467** failed on GPU allocation before
+scoring; no scientific outcome follows from those failures. Their 54 terminal
+GPU evidence files are hash-verified locally. Initial GPU usage was **1,634s**;
+new infrastructure plus qualification adds **892s** (settled total **2,526s**). Exact old CPU **2930464** was cancelled with
+explicit approval and verified zeroelapsed accounting.
+
+[Failure evidence and approved corrected-source amendment](docs/research/overnight-20260930/qualification-failure.md).
+The new source is
+`4c1afdd7c78a102dbfbdc45a0eae61bf03a54c9f021a94f9a6cccbe4c249e7ef`.
+It restores the successful earlier runtime configuration and gates its identity
+before evaluation, referring to retained historical exact-N qualification.
+Both packages and six full science assignments stayed unchanged. No relaunch,
+retry, replacement, further cancellation, remote cleanup, cluster switch or
+upload occurred. Submitted N (366) remains unchanged; hidden-case ranking and
+H100 transfer remain unverified. The overnight report is complete before 10:00;
+the heartbeat stops after final delivery. No further compute is authorized.
+
+## Completed second-seed repeats (September 30)
+
+**All four authorized N/R repeats completed 0:0, are retained and validate
+against frozen source. Keep N, already submitted as 366.** The last science
+allocation ended at **13:53:33 Berlin**, before the 13:59 deadline. Final
+campaign closure and analysis finished after the deadline; no replacement upload.
+
+| Repeat | Exact job | Seed | Complete feasible endpoint | Completion, Berlin |
+|---|---|---:|---:|---|
+| F1 N | 2928374 | 930101 | **-0.0630782866** | 13:21:58 |
+| F1 R | 2928373 | 930101 | -0.0436343483 | 13:15:21 |
+| F3 N | 2928375 | 930103 | **0.0926970210** | 13:45:08 |
+| F3 R | 2928376 | 930103 | 0.1751702685 | 13:53:33 |
+
+N wins both repeated pairs. Repeat-only F1/F3 means: N **0.0148093672**,
+R **0.0657679601**, difference **-0.0509585929**. Average repeats within each
+topology, then weight F1/F2/F3 equally: N **0.0396932200**, R **0.1557772220**,
+difference **-0.1160840020**. Leaving any topology out still favors N.
+Keep initial-seed and repeat-only analyses separate; these repeats are not
+new topologies, and no F3-S or S repeat is imputed. R is the refinement
+challenger; S is the previous-submission comparator (213).
+
+[Final repeat comparison, complete curves, raw traces and lessons](docs/research/2026-09-30-round3-repeat-final-results.md).
+[Retention closure](run_data/round3-repeat-20260930/retention-closed.json)
+binds all four arm closures, 29 retained files per arm, exact accounting and
+support/dispatch/runtime-reuse receipts. Remote/local hashes match; the retained
+frozen validator reconstructs every endpoint and matches on-node validation.
+Driver completion and controller outcome/terminal hashes agree. Frozen source:
+`4f9cb34cdaa036a717e2e96bf37accbe3f8acdac8e3a702348138d21b9a5dd38`.
+
+All starts were admitted, with zero entry evaluations and complete 14,400-second
+scored horizons. Science allocations used 14,687 / 14,681 / 14,670 / 14,664
+seconds (F1 R/N, F3 N/R), each below 16,800. Infrastructure 2928369 completed
+0:0 and used 70 seconds; exact unchanged runtime boundaries were qualified.
+Total **58,772 allocated GPU-seconds** is below **67,440 authorized**;
+scored science usage is **57,600 seconds**. No retry, replacement, cancellation,
+shortening, remote cleanup or automatic upload. The four-repeat heartbeat was
+deleted after final retention and validation; the old campaign monitor remains closed.
+Final repository audit: **1,821 passed**; artifact, doctor, campaign graph and
+compile checks all pass. The complete curves and values render in the review page.
+
+F1's N-minus-R gap shrank from -0.401475 initially to -0.019444 in the repeat;
+R's final best discovery arrived nine seconds before its budget ended. Repeated
+ordering does not establish a stable margin. Preserve the dated
+[13:05 incomplete snapshot](docs/research/figures/round3-repeat-20260930/loss-so-far.png)
+separately from [complete curves](docs/research/figures/round3-repeat-20260930/loss-final.png).
+H100 transfer and hidden-case ranking remain unverified.
+[Exact prepared submission options](docs/research/2026-09-30-submission-options-and-repeat-reading.md)
+remain available; current upstream static validation passes N/R/adapted-S,
+while historical exact 213 is preserved and fails its direct-subclass check.
+
+## Submission and next decision
+
+**Submission 366 (N) was received for Public Round 3 at 02:51 Berlin:** portal
+status **Submitting**, no score yet; an organizer will run it soon. The user
+explicitly authorized this early submission of the strongest current candidate.
+[Exact artifact and policy](submissions/current/manifest.json),
+[upload and validation receipt](run_data/round3-submission-N-20260930/portal-submission-366.json),
+[decision and deployment limits](docs/research/2026-09-30-round3-N-submission.md).
+The unchanged tested N ZIP is `3a12230a9f149048fdf963b98a527f5e7787a808b8da8e7cba6f6b6b075c2e96`.
+Submission 213 remains preserved: Round 2 score **0.178576, rank 10/60**;
+[previous exact manifest](submissions/history/submission-213.json).
+The earlier deadline panel nominated R. The completed independent fresh panel
+now favors N on both cases and their mean. The completed F3 supplement also favors
+N; final scientific review supports keeping the exact N already submitted as 366.
+[Final comparison, sensitivity and retention](docs/research/2026-09-30-round3-final-results.md).
+H100 transfer remains unverified.
+The user's September 29 direction is to use Round 3 as a development checkpoint:
+target a different, credible method with plausible performance upside and useful
+hidden-evaluation information, then continue improving it before the final deadline.
+S (submission 213) remains the original-panel comparator; retaining it is not
+the default Round 3 recommendation merely because local superiority is uncertain.
+Novelty alone does not establish expected improvement. The approved panel is
+closed; distinguish candidate evidence, information value and deployment readiness.
+
+Round 3 closes September 29 AoE (September 30, **13:59 Europe/Berlin**);
+the final deadline is October 15 AoE. See the
+[official timeline](https://github.com/artificial-scientist-lab/Learn2Design-2026#timeline).
+H100 transfer remains unverified. N passed current upstream static validation and
+three complete local cases; these do not establish official-container success or
+hidden leaderboard rank. Only the last entry before the monthly deadline is
+evaluated. This authorization covered one N upload; further uploads require approval.
+
+## Approved Round 3 Galvani campaign
+
+**Three independent one-GPU lanes have completed on Galvani.** The user requested
+independent scheduling if the old bundle had not started. Exact bundle **2925981**
+was still pending with zero elapsed and no workers; it was cancelled at **16:25:13
+Berlin**. [All 25 mutable files and accounting are retained](run_data/round3-preparation-20260929/campaign-galvani-driver-fix/retention-cancelled-bundle.json),
+with zero additional GPU usage. Its source and raw remain immutable.
+
+The [current plan](docs/research/evidence/2026-09-29-round3-independent-plan.json)
+keeps the same S/N/R ZIPs, seeds, nine assignments and **six complete four-hour
+science arms**. Each lane independently runs mechanics, F1, validation, F2 and
+final validation on the compute node. It needs no SSH connection or cross-lane
+start barrier. Each allocation is **1 GPU / 4 CPUs / 32GiB / 09h45**. Latest
+admission is before **21:00 September 29 Berlin**, final validation **06:45
+September 30**, candidate freeze **08:00**. The prior 10:00 upload target was superseded by the user-authorized
+N upload at 02:51; no further upload is authorized. Scheduler admission is not guaranteed; full horizons are
+preserved for admitted lanes. No scientific retry or replacement is authorized.
+
+| Lane | Exact job | Terminal state, September 30 Berlin |
 |---|---|---|
-| 1 | Q 2912341 / 2912340 | U 2912347 / 2912346 |
-| 2 | submission 213 2912343 / 2912342 | Q 2912350 / 2912349 |
-| 3 | fixed proposals 2912345 / 2912344 | submission 213 2912352 / 2912351 |
+| S | 2926282 | COMPLETED 0:0 at 01:01:54 on galvani-cn221 |
+| N | 2926283 | COMPLETED 0:0 at 01:04:45 on galvani-cn226 |
+| R | 2926284 | COMPLETED 0:0 at 01:13:20 on galvani-cn213 |
 
-The user changed the experiment sequence before any of the six full arms began:
-first test Q against already measured controls on 423, 425 and 426, then reserve
-427/428 for a later generalization check if warranted. All twelve listed smoke
-and science jobs above were exact-ID cancelled on `galvani`/`gfh527` while still
-pending; [terminal accounting](run_data/next-search/pivot-cancellation-20260924.json)
-shows `CANCELLED` with 00:00:00 elapsed for each. The table is a cancelled
-historical schedule, not active science. No 427/428 scored outcome exists and no
-competition submission changed.
+**All six full science arms are complete and validated.** Complete raw,
+controller outcomes, driver receipts and exact terminal accounting are locally
+retained; all 147 files passed remote/local hash checks. The
+[original retention closure](run_data/round3-preparation-20260929/campaign-galvani-independent/retention-original-closed.json)
+closes this original panel. Supplemental retention is also closed separately.
 
-## Completed Q development three-lane schedule
-
-The separate frozen `QUOTA-DEV-001` campaign, source
-`3013e342b961d82401eaa710dec3c66dbd9521f6b03a0e26e215f127223915ee`,
-was accepted on Galvani at 11:21 Berlin. Its tested archive is
-`run_data/quota-dev/prepared-3013e342b961/`; all 131 local
-source/control-plane tests passed. Exact user `gfh527`, cluster `galvani`,
-partition `a100-galvani`, account `gehler`, QOS `normal` were checked again.
-
-| Q development case | Smoke job | Full 14,400-second science job |
-|---|---:|---:|
-| 423 | 2912374 | 2912375 |
-| 425 | 2912376 | 2912377 |
-| 426 | 2912378 | 2912379 |
-
-The three smokes completed `0:0` after pilot2912339; each science job started at
-**11:26:21 Berlin / 17:26:21 Shanghai** on September24 and completed `0:0`.
-All three full 14,400-second results passed local raw validation after 475 files
-were copied. Q losses: **423 0.011132, 425 0.128569, 426 0.388637**.
-[Complete comparison and curves](docs/research/2026-09-24-q-development-results.md):
-Q improves native on423/425 but loses to the strongest retained control on each
-case. This replaced repeated controls with three concurrent full-budget Q arms.
-Historical U/N controls match all three cases; S matches only425/426. These
-reused-case comparisons are development evidence, not fresh generalization.
-
-## Completed second wave after Q
-
-`SECOND-WAVE-001` source `b406a6f2cc72f9535dc251108c07dc908cd376990b0c2f4a7f4d9453179275a4`
-passed 134 local method/control-plane tests. On September24 at approximately
-12:01 Berlin, Galvani accepted the following exact `gfh527`/`gehler` jobs.
-Live `scontrol` confirmed all twelve dependencies and `Requeue=0` at dispatch.
-At20:37 Berlin all twelve exact jobs were `COMPLETED 0:0`, and none remained
-queued. All six pilot/full raw directories passed local validation and were
-retained: 338 files, 288,149,993 bytes. The complete 426 losses were REFINE
-0.287717, PORTFOLIO **0.154376**, DRIVE 0.327888. PORTFOLIO narrowly beat the
-best prior 426 control, native N=0.159484, by 0.005108. Its winning path came
-from the protected proposal half after a public-donor restart; this single
-development case does not establish cross-topology gain. See the
-[complete result and curves](docs/research/2026-09-24-second-wave-results.md).
-
-| Lane and method, topology426 | Q predecessor | Pilot smoke / 2,400-second pilot | Science smoke / 14,400-second full |
+| Feasible endpoint loss, lower is better | S | N | R |
 |---|---:|---:|---:|
-| 1 REFINE | 2912375 | 2912475 / 2912476 | 2912477 / 2912478 |
-| 2 PORTFOLIO | 2912377 | 2912479 / 2912480 | 2912481 / 2912482 |
-| 3 DRIVE | 2912379 | 2912483 / 2912484 | 2912485 / 2912486 |
+| F1 | −0.1642674522 | **−0.3980800109** | 0.0033944974 |
+| F2 | 0.3494340149 | **0.3210297116** | 0.3235969838 |
+| Two-case mean | 0.0925832814 | **−0.0385251497** | 0.1634957406 |
 
-Each pilot smoke used `afterany` on its exact Q job; every later own-lane step
-used `afterok`. Existing 426 N/S/U/Q results are the comparators; 427/428 remain
-untouched. The source,
-authorization, test receipt, scripts and allocation identities are frozen under
-`run_data/second-wave/prepared-b406a6f2cc72/`. No submission change is authorized.
+N wins both cases, improving the mean over S by **0.1311084310** and over R by
+**0.2020208903**. Leaving either case out preserves N's lead. R gains **0.0258370311**
+over S on F2, but its larger F1 loss leaves its mean **0.0709124592 worse than S**.
+This fresh panel does not confirm the earlier R nomination. The separately
+reported F3 supplement also favors N. Two topologies and one
+optimizer seed each do not establish hidden-score performance or repeatability.
+[Results, sensitivity and exact evidence](docs/research/2026-09-30-round3-original-results.md).
 
-## Eight already-submitted science arms
+F2 scored starts were September 29 **21:01:47 / 21:04:36 / 21:13:12 Berlin**.
+All nine runtime compatibility fingerprints match, with constant GPU identity
+within each lane. Cross-lane node/CPU/time differences remain possible confounders.
+Original allocated usage is **90,711 GPU-seconds**, including all 58 pre-science
+seconds, below the original **105,600** authorization. Hard allocation ends
+**02:23:21 / 02:25:52 / 02:34:53** were unused limits, not completion times.
 
-Exact cluster **galvani**, SSH **mlcloud-galvani**, user **gfh527**, account
-**gehler**. Each science job: one A100, 14,400 scored seconds, 04:35 allocation.
-Read `docs/operations/mlcloud.md` before any separately requested cluster action.
+The user also approved a **fourth independent lane**, exact job **2927241**.
+It **COMPLETED 0:0 at 06:05:19 September 30 Berlin on galvani-cn226**,
+allocation start **21:56:17 September 29 Berlin**.
+F3-N scored from **22:00:31** for its full four hours and completed successfully:
+feasible loss **−0.0354388265**. Its complete raw and driver validation receipt are
+retained, hash-verified and pass the frozen-source local validator.
+[Immutable F3-N validation](run_data/round3-preparation-20260929/campaign-galvani-fourth-device-fix/retained/pair/F3-N-local-validation.json).
 
-| Lane | First science / smoke | Second science / smoke | Extension science / smoke |
-|---|---|---|---|
-| 1 | RELAX423 2906302 /2906301 | RELAX424 2906320 /2906319 | MATURE423 2906444 /2906436 |
-| 2 | EXCHANGE424 2906318 /2906303 | EXCHANGE423 2906325 /2906322 | MATURE424 2906492 /2906446 |
-| 3 | SPG423 2906323 /2906321 | SPG424 2906326 /2906324 | none |
+F3-R began scoring at **02:05:11.935766 September 30 Berlin**, with zero entry
+evaluations, matched source/assignment/runtime hashes and a nonempty trace.
+[Immutable R start validation](run_data/round3-preparation-20260929/campaign-galvani-fourth-device-fix/retained/pair/F3-R-start-validation.json)
+confirms the same GPU as F3-N and the common runtime compatibility fingerprint.
+R completed its full four-hour arm with feasible loss **0.1525389467**;
+on-node and frozen-source local validation passed. Both arms used the same GPU
+and CPU affinity. All **38 supplemental files** are retained and their hashes
+reverified remotely and locally, including driver completion, controller outcome,
+logs, raw and exact terminal accounting. The
+[supplemental retention closure](run_data/round3-preparation-20260929/campaign-galvani-fourth-device-fix/retention-supplemental-closed.json)
+is complete. Hard allocation end **07:11:17** was an unused limit.
 
-All eight science arms and their infrastructure probes were **COMPLETED, exit0:0**
-at the08:51 Shanghai check on September23. The last allocations ended08:43:26
-(MATURE423) and08:45:38 (MATURE424). No jobs remain pending in this schedule.
-Exact job/source/script identities, full raw arrays, endpoints and terminal
-accounting are retained and checked. Four of eight source-specific strict local
-transition replays pass; four differ at platform-level floating precision.
-[Morning endpoint snapshot](docs/research/evidence/2026-09-23-overnight-endpoints.json).
-
-The user is back on home Wi-Fi. Full raw retrieval for the flight and eight-run
-overnight schedules completed into `run_data/full-retention-20260924/`:
-2,873 files, 8,215,167,537 bytes, all locally SHA verified; no remote data was
-removed. All 29 science/pilot arms pass source, clock, complete Objective curve,
-endpoint, evaluation-shard and retained-array checks locally. Eleven strict
-transition replays pass on the Mac; 18 fail equality on floating-point differences
-as small as one ULP. Flight candidate replay had passed on Galvani; equivalent
-on-cluster replay was not established for four older arms. All 58 exact flight
-and earlier science/probe allocations have terminal `COMPLETED 0:0` accounting.
-The earlier flight-search three-lane schedule ran through Thursday September24,
-10:00 Europe/Berlin (16:00 Asia/Shanghai), with full last-arm overrun allowed.
-Its frozen source is `e504ed0a68daee2c5b399a361634ba9785e8e724ec28bde913d9a3d4ba95b24d`;
-`run_data/flight-search/deployment.json` records exact jobs as they are accepted.
-Three mechanics pilots2908039/2908041/2908043 completed0:0 and passed replay.
-All42allocations were accepted. First full science jobs DE2908045,
-COUPLING2908048 and JOINT2908050 completed0:0 with mechanism replay passed.
-Topology423four-hour feasible losses: DE0.423113, COUPLING0.162523,
-JOINT0.106787. Native control0.356683; fixed control-0.206510. Two new policies
-beat native on this reused case; fixed remains best. No matched submission213
-comparison or new-topology confirmation is established yet.
-
-Successor 424 jobs DE2908052, COUPLING2908055 and JOINT2908057 completed 0:0
-and passed remote replay: four-hour losses 0.175260, 0.183139 and 0.406404.
-Native remains best on 424 at 0.151675. Across 423/424, COUPLING has the best
-new-policy mean (0.172831 versus native 0.254179), but its 424 harm is 0.031464.
-Fixed proposals retains the best panel mean (-0.009632). These are reused cases;
-no matched submission 213 comparison or fresh-case confirmation is complete.
-At the September 24 10:17 Berlin check, all 18 scored flight arms and all
-24 pilots/probes were COMPLETED 0:0, with remote mechanism replay passed.
-On new 425/426, two-case means were submission 213 0.141641, native 0.172413,
-fixed proposals 0.185792, COUPLING 0.345510, JOINT 0.372211, DE 0.424988.
-Fixed beat the submission on 425 by 0.033458 but lost by 0.121760 on 426.
-Full local arrays are retained and checked, with platform-sensitive transition
-replay qualified above. Exact terminal accounting for all 42 jobs is retained.
-Automatic requeue was disabled;
-no desktop heartbeat is required.
-[Exact schedule and verification](docs/research/2026-09-23-flight-schedule.md).
-The [preregistration](lab/flight_search/preregistration.md) freezes18science arms,
-three600second pilots, three concurrent GPUs and no automatic repair/retry.
-[New task handoff](docs/research/2026-09-23-flight-research-handoff.md).
-
-All successors use exact `afterok` dependencies through their own smoke jobs;
-MATURE runs on two independent successor lanes. All jobs are already submitted.
-Never rerun dispatch, edit frozen sources, automatically retry, replace, reassign,
-expand, cancel released jobs, remove remote data or modify competition submissions.
-For the completed schedule, **no heartbeat** was used: the user disabled it.
-Slurm owned continuation without the laptop; new travel work must also survive
-laptop disconnection through the scheduler, not depend on a desktop heartbeat.
-Authorization is per experiment/schedule, not a permanent cumulative GPU-hour cap.
-
-Receipts:
-`run_data/landscape-search/deployment.json` (RELAX/EXCHANGE),
-`run_data/projected-search/deployment.json` (SPG),
-`run_data/maturation-search/deployment.json` (MATURE).
-The handoff records their full immutable fingerprints and exact remote roots.
-
-## Completed four-hour development evidence
-
-These are reused cases, not fresh confirmation. Lower is better.
-
-| Method | 423 | 424 |
+| Supplemental common-case comparison, lower is better | N | R |
 |---|---:|---:|
-| Native Adam | 0.356683 | 0.151675 |
-| Fixed proposals + Adam | -0.206510 | 0.187245 |
-| BASIN | 0.332261 | 0.160931 |
-| QN | 0.667315 | 0.415228 |
-| RELAX* | 0.430631 | 0.158837 |
-| EXCHANGE* | 0.402978 | 0.318798 |
-| SPG* | 1.787041 | 0.547804 |
-| MATURE* | 0.431200 | 0.156864 |
+| F3 | **−0.0354388265** | 0.1525389467 |
+| Three-case F1/F2/F3 mean | **−0.0374963753** | 0.1598434760 |
 
-Fixed has a large 423 gain but harms 424; its mean gain does not erase the failed
-harm gate. BASIN's mean delta -0.007583 misses its -0.01 gate. QN loses both.
-Early ordering can reverse. These compare whole policies; they do not diagnose
-an Adam ceiling, a unique physical cause, or a universally winning replacement.
-*Full local array/evaluation checks now pass. All four new policies lose to
-native on both reused cases. Platform-exact transition replay is qualified above.
-Do not infer a unique cause, family-wide failure or an Adam performance ceiling.
+N wins all three common cases and their mean by **0.1973398513**; leaving any
+one case out preserves N's lead. F3 was added after F1 and has no S arm; no S
+value is imputed. Keep N (366). This is a small single-seed panel, with sequential
+N-then-R timing and cross-lane node/CPU differences; hidden rank and H100 transfer
+remain unverified. [Final evidence and candidate decision](docs/research/2026-09-30-round3-final-results.md).
+The [supplement plan](docs/research/evidence/2026-09-29-round3-fourth-plan.json)
+adds at most **36,000 allocated GPU-seconds** and peak **four GPUs**. Actual
+qualification usage is **13 seconds** (one failed device-visibility probe plus
+12 successful seconds), and its actual total is **29,355 GPU-seconds**;
+combined actual campaign usage is **120,066**, below **141,600** authorized.
+Its preregistered corrected ceiling is **33,541**, combined ceiling **139,129**
+under the combined **141,600** authorization. The original three-lane caps remain
+intact. No scientific retries or shortened arms occurred; no further upload is authorized.
 
-**Short screens remain short-horizon observations.** A 10/20/40/45-minute loss
-comparison cannot reject an idea's four-hour performance. Earlier ideas stopped
-solely by short-loss gates are eligible for prospective full-budget reconsideration.
-Keep frozen outcomes, mechanism failures and exact tested configurations visible;
-no old gate is rewritten and no new run is automatically authorized.
+The supplemental source is
+`2bbf3652be4ac8cd037d5bbe55f790b660e164cd16f81a90044b08a854bd1270`,
+prepared under `campaign-galvani-fourth-device-fix`; its [launch receipt](run_data/round3-preparation-20260929/campaign-galvani-fourth-device-fix/launch-receipt.json)
+and retained pair identity bind job **2927241**. Qualification **2927239** passed,
+13 retained files validated. Failed qualification **2927233** remains retained and
+hash-verified in `campaign-galvani-fourth`, with zero Objective evaluations.
+The new controls exclude its device-visibility failure node `galvani-cn213`;
+existing R on that node remains intact. The frozen 52-input/53-member source,
+eight focused pair tests and all **1,812 audit tests** passed. Report F3 N/R as
+additional evidence, separately from the frozen two-case S/N/R panel.
 
-## Retention, verification and remaining obligations
+The [launch receipt](run_data/round3-preparation-20260929/campaign-galvani-independent/launch-receipt.json)
+binds these exact identities and source
+`e99b44d6c8536e3e31c2fcbab31931a72eec484b20171774303ca233e3ab7024`
+to private remote root `.../round3-a 100-20260929-1630`.
+[Local and frozen-source checks](run_data/round3-preparation-20260929/campaign-galvani-independent/local-audit.json)
+pass **1,804 tests**, nine focused lane tests, archive/import/control checks and
+artifact/catalog audits. [Source comparison](run_data/round3-preparation-20260929/campaign-galvani-independent/source-review.json)
+confirms unchanged workers, validators, runtime policy, scientific ZIPs and assignments.
+[Fresh preflight](run_data/round3-preparation-20260929/galvani-preflight/independent-1630.json)
+and [staging readback](run_data/round3-preparation-20260929/campaign-galvani-independent/uploaded.json)
+passed. Infrastructure **2926281 COMPLETED 0:0**, ten GPU-seconds, and its
+[source-bound qualification](run_data/round3-preparation-20260929/campaign-galvani-independent/infrastructure-validation.json)
+validated all 13 retained files. Actual usage before the three lanes is **58
+GPU-seconds**. The prelaunch maximum was **58 + 3 × 35,100 = 105,358**; the approved
+ceiling **105,588** stays below the original **105,600** cap, peak three GPUs.
 
-QN/BASIN: all **352 files / 1,565,048,475 bytes** verified locally at
-2026-09-22 13:29:46 UTC, zero missing. Receipt:
-`run_data/architecture-search/complete-results-20260922/verification.json`.
-Full curves and source-specific replay validate. Native/fixed controls are under
-`run_data/fixed-replication/retained-20260922/arms/`. Fixed refinement coordinates
-were not recorded; its valid negative endpoint cannot supply a fabricated path.
+The [launch and retention record](docs/research/2026-09-29-round3-galvani-launch.md)
+preserves failed probes 2925626/2925662, held rollback 2925654, qualified gate
+2925680 and failed bundle 2925682. That bundle stopped before any worker or
+Objective evaluation; [all 26 files are retained](run_data/round3-preparation-20260929/campaign-galvani-cgroup/retention-bundle.json).
+Gate 2925966 used ten GPU-seconds and qualified the later cancelled 1510 source.
+Never recover or resubmit these terminal jobs. The local schedule-only
+`campaign-galvani-later-start` proposal is superseded and must not be dispatched.
 
-CMA001R, EXP124 and stalled-chain campaigns are closed. Older EXP118–123 have
-source-specific local retention/accounting limits; use their exact closure
-records before claiming completion. U420 job2904809 has no verified terminal
-result in this checkpoint and is excluded from the synthesis. These older items
-are not authority to inspect unrelated cloud resources during another task.
+The earlier [expert synthesis](docs/research/2026-09-29-round3-decision-and-schedule.md)
+nominated R before this fresh confirmation panel. N now leads the completed
+original panel and completed F3 supplement; final review supports keeping N (366).
+All campaign retention is closed; the heartbeat stops after delivery of this
+decision. Retained raw preserve node/runtime/time provenance. H100 transfer remains
+unverified. No cluster switch, further upload or remote cleanup is authorized. Submission 213 remains
+unchanged. Historical source bundles, including the unapproved H100 proposal,
+remain preserved.
 
-`research_artifact/evidence/overnight-20260922/manifest.json` binds 83 saved files:
-three frozen source bundles, receipts/scripts, startup observations, controls,
-curves and previous validation summaries. **Bulk raw arrays are not in GitHub**;
-they remain in ignored local run data and retained remote storage. Remote WORK
-is not a promised permanent backup. No data cleanup is authorized.
+## Completed overnight campaign
 
-## Paper and repository context
+**NIGHT-REFINE-001 is complete.** All 17 allocations finished COMPLETED 0:0 and
+are retained with raw, logs, controller outcomes and exact resource accounting.
+All twelve full 14,400-second endpoints validate against the frozen source.
+No failed or missing arms, or incomplete panels. Last allocation ended September
+28 at **09:22:47 Berlin**. The retention heartbeat was deleted after complete retention; no new compute
+or submission action is authorized by completion.
 
-Living four-page paper: `technical_report/main.tex` / `main.pdf`; publication
-PDF/SVG/PNG figures and provenance in `technical_report/figures/`. Styles use
-`tueplots` and a figures4papers-inspired palette. Static local reader:
-`run_data/architecture-search/search-view-20260922/index.html`.
-Measured curves are empirical evidence; the geometric schematic is illustrative.
-The prior 3D explorer is archived, not an inferred physical surface.
+| Case | S | P | Q |
+|---|---:|---:|---:|
+| C2 | .183628 | .186363 | .179338 |
+| C3 | .177397 | .412897 | .413447 |
+| N1 | .194079 | .183624 | .184480 |
+| N2 | −.060111 | −.030061 | .207845 |
+| Equal-case mean | .123748 | .188206 | .246278 |
 
-The historical source snapshot does not preserve exact executed source for EXP-056--062;
-its partial coverage must not be presented as full reproducibility. See
-`research_artifact/src/index.md` for the preserved membership.
+P/Q mean deltas versus matched S are **+.064457 / +.122529**. Stress deltas are
++.119117 / +.115880; fresh deltas are +.009797 / +.129178. Both methods win N1
+but lose N2. P wins one of four cases; Q wins two. Keep submission 213.
+Two stress cases and two fresh contexts filtered to 1–8 source powers, each with
+one optimizer seed, do not estimate the hidden score or establish repeatability.
 
-The default reading path now excludes the frozen EXP-076 `research_artifact/PAPER.md`
-and expired Round 2 execution plan. Old STATUS/guide text is preserved byte-for-byte
-under [context snapshots](archive/context-20260922/README.md), with hashes.
-Retrieve old notes only for a specific evidence question; historical instructions
-and family-stop labels do not become current constraints.
+- [Final results and interpretation](docs/research/2026-09-28-night-refine-final-results.md)
+- [Final checkpoint with all raw receipt links](run_data/night-refine/monitoring/final-checkpoint-20260928.json)
+  and [complete analysis](run_data/night-refine/derived/summary.json)
+- [Launch and exact registrations](docs/research/2026-09-27-night-refine-launch.md)
+- [Preparation](run_data/night-refine/preparation.json), [deployment](run_data/night-refine/deployment.json)
+  and [frozen source manifest](run_data/night-refine/prepared-eeae3efecbc5/manifest.json)
+- Source `eeae3efecbc5d9f9c83842a20868611f5c7bd542f8dacac8137f87801201c71e`;
+  archive `79ec7f5f3a30ca2469cf8aafecab9b19d677147c676be050dc91150843965748`.
 
-Private push destination: `SebastianBoehler/Learn2Design-2026-research`, branch
-`main`, remote `private`. Organizer `origin` is not the research push destination.
-System git/make are blocked by the unaccepted Xcode licence on this laptop;
-GitHub Desktop's bundled git and direct `.venv/bin/python` commands work.
+## Recent completed evidence
+
+| Campaign | Outcome | Detailed evidence |
+|---|---|---|
+| SUNDAY-POWER-001 | All 15 allocations retained; eight full A runs, six locally validated. Two 1–2 ULP reconstruction discrepancies remain provisional. Provisional equal-case mean .208957 versus S .159086; both replicate panels lose. | [Final review](docs/research/2026-09-27-sunday-final-review.md) and [closure](run_data/sunday-power/monitoring/final-checkpoint-20260927.json) |
+| FRESH-PANEL-FU-001 | Eight full arms validated. S/U/F means .159086/.239771/.237404. U and F are harmful on this panel. | [F/U results](docs/research/2026-09-27-fresh-panel-fu-results.md) |
+| FRESH-PANEL-H-001 | Three full arms validated; H lane 1 failed final serialization. Four-case H mean .150196 is provisional and concentrated in one large gain. | [H results](docs/research/2026-09-27-fresh-panel-h-results.md) |
+| FRESH-PANEL-001 | Four complete S curves survived a post-run validator failure; eight dependent H allocations were cancelled before scoring. | [Failure and retention](docs/research/2026-09-26-fresh-panel-validation-failure.md) |
+| FRESH-PAIR-001 | Seed 427: U .305777 versus native N −.003734. Seed 428 remains unused in this record. | [First read](docs/research/2026-09-26-followup-first-read.md) |
+
+Initial S/H arrays match; pre-intervention trajectories can diverge under wall-clock
+schedules. Local power gains do not establish a causal four-hour gain. Current
+interpretation and decision rules live in the [research guide](docs/agents/research-approach.md).
+Old F/U monitoring is paused; the completed Sunday heartbeat is stopped.
+
+## Future development
+
+The [fresh September 28 review](docs/research/2026-09-28-fresh-review.md) adds
+raw probe/cost/trajectory profiling, a measured
+[interactive explanation](docs/concept-lab/review-20260928/index.html), and an
+updated living paper. Q's initial radii fail 40/40 acceptance attempts; P's
+best probe point comes from model samples in 13/18 episodes. Those findings
+do not erase unfavorable full endpoints or identify a causal loss mechanism.
+
+**DEADLINE-PANEL-20260928 is complete; W = R nominated.** All 18 allocations
+(one infrastructure smoke, five mechanics and twelve four-hour science runs)
+finished COMPLETED 0:0 and are retained/validated. Final wave ended September 29
+at **12:06:21 Berlin**. No failed or missing approved arms remain.
+
+| Case | S | N | C | R | U |
+|---|---:|---:|---:|---:|---:|
+| G1 | .163749 | .184018 | .205537 | .192693 | .180642 |
+| G2 | .153853 | .278134 | .162795 | .081416 | .404785 |
+| Common mean | .158801 | .231076 | .184166 | **.137055** | .292714 |
+
+R's common-case mean delta versus S is **−.021746**: G1 loses by .028944,
+G2 wins by .072437. The frozen all-six selector durably nominated R. U's G1
+lead among challengers did not generalize to G2. This is one seed per case and
+selection on the same two cases, not independent confirmation or a rank forecast.
+
+The separate three-case S/N panel has G3 S .411347 versus N .005269; means
+S .242983 versus N .155807, delta **−.087176**. N's G3 gain drives that result;
+R has no G3 measurement. Do not compare R's two-case mean with N's three-case mean.
+R is a changed-method nominee for the user's Round 3 checkpoint objective;
+N remains relevant. H100 transfer and a submission change are separate work.
+
+Exact accounting totals **180,543 GPU-seconds (50h 09m 03s)** versus the approved
+203,700 cap; peak concurrency was three A100 GPUs. All science starts preceded
+10:30 Berlin. The exact campaign queue is empty and its observer exited.
+The continuation heartbeat was deleted after complete retention.
+Wave 5 / arms 12–14 were omitted as approved; no repeat, replacement, H100 run,
+Codabench upload or cleanup occurred. All original authorization, source,
+transport failures and mechanics recovery provenance remain preserved.
+
+- [Final results and interpretation](docs/research/2026-09-29-deadline-final-results.md)
+- [Raw-linked summary and all accounting](run_data/deadline-panel/proposed-20260928-1000/derived/final-summary.json)
+- [Final checkpoint and 18 validation receipts](run_data/deadline-panel/proposed-20260928-1000/monitoring/final-checkpoint-20260929.json)
+- [Immutable R nomination](run_data/deadline-panel/proposed-20260928-1000/selection.json)
+- [Launch and recovery record](docs/research/2026-09-28-deadline-launch.md)
+
+Use the small [local experiment harness](lab/README.md) for new methods. Its
+public context and endpoint scoring do not inherit old S architecture, source
+count, corpus novelty, precision, hardware, telemetry or advancement gates.
+Campaign-specific modules remain for their recorded protocols and reproduction;
+active frozen bytes, original validator outcomes and raw evidence stay unchanged.
+The [constraint audit](docs/research/2026-09-28-self-imposed-constraints-audit.md)
+explains the old boundaries; the [cleanup record](docs/research/2026-09-28-harness-cleanup.md)
+records implementation and verification. Cleanup alone establishes no performance gain.
+
+## Evidence navigation and limitations
+
+- [Catalog](research_artifact/catalog/README.md), [current campaigns](research_artifact/catalog/current_campaigns.json),
+  [experiment graph](docs/research/current-experiment-evolution.md)
+- [September 27 retrospective](docs/research/2026-09-27-astra-retrospective.md),
+  [night comparison audit](docs/research/2026-09-28-night-comparison-audit.md),
+  [Round 2 results](docs/research/2026-09-20-round2-results-review.md)
+- The living paper is `technical_report/main.tex`. `research_artifact/PAPER.md`
+  and source snapshots are historical; EXP056–062 executed-source coverage is partial.
+- Older EXP118–123 have source-specific retention limits. U420 job 2904809 lacks a
+  verified terminal result in this record. These gaps authorize no resource access.
+- Bulk raw arrays are ignored local data; remote WORK is not a backup guarantee.
+- Research remote is private `SebastianBoehler/Learn2Design-2026-research`, branch
+  `main`. No commit/push is part of this cleanup. System git/make hit an Xcode
+  license issue; GitHub Desktop's bundled git and `.venv/bin/python` work.

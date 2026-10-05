@@ -1,0 +1,670 @@
+{
+  "schema": "learn2design.fresh-panel-review.v1",
+  "date": "2026-09-27",
+  "command": ".venv/bin/python -m lab.analysis.fresh_panel_review",
+  "script": {
+    "path": "lab/analysis/fresh_panel_review.py",
+    "sha256": "0593cde49f086ed7ba9c7ebfc5c19c5dc1d9bc8a87074f51c72957a84a42ab92"
+  },
+  "controls": {
+    "path": "lab/fresh_panel_fu/controls.json",
+    "sha256": "ef09a9d0d6ebce16ca3dc7497d718352cbe6dc1d1500b5ab55c3d358f0f47709"
+  },
+  "score_definition": "Minimum finite physically feasible logged loss with 0 <= seconds <= 14400.",
+  "budget_seconds": 14400,
+  "scope": "Adaptive public A100 panel; not an official hidden score.",
+  "h_warning": "Lane 1 and every four-case H aggregate are provisional; final result was not written.",
+  "s_warning": "Complete S curves independently audited after post-run validator failure.",
+  "cases": [
+    {
+      "lane": 0,
+      "method": "S",
+      "provisional": false,
+      "evidence": "complete independently audited control",
+      "loss": 0.17790814187122592,
+      "delta_vs_s": 0.0,
+      "topology_seed": 1805214274,
+      "optimizer_seed": 1165433077,
+      "proposal_seed": 209419728,
+      "base_hash": "229d4d5c5c10b334717872bd230b5c68d4d42faadf3f81aaebe139b08f081972",
+      "source_sha256": "3af0ffbd50c741e40eb7c8f4cf253c8f0225eb4f5c315d8dc64b1d9c74b8f22b",
+      "allocation_job_id": "2917671",
+      "last_curve_seconds": 14399.262051582336,
+      "last_admissible_seconds": 14399.262051582336,
+      "time_to_best_seconds": 14325.226236343384,
+      "scored_seconds": 14401.27602481842,
+      "hourly_best_feasible_loss": {
+        "1": 0.3187075277139291,
+        "2": 0.2199987753802324,
+        "3": 0.19675866709945247,
+        "4": 0.17790814187122592
+      },
+      "sources": [
+        {
+          "path": "run_data/fresh-panel/failed-raw-20260926/arms/0/result.json",
+          "sha256": "88991feea11f4620c330538a33b3fd672c05253be128e0fabbf0f6a90727c3c9"
+        },
+        {
+          "path": "run_data/fresh-panel/failed-raw-20260926/arms/0/curve.json",
+          "sha256": "53d2184af9840e4556772bc03d9215f1ecf43d91527df9ef0aaa414a29b021b7"
+        }
+      ]
+    },
+    {
+      "lane": 0,
+      "method": "H",
+      "provisional": false,
+      "evidence": "validated complete arm",
+      "loss": 0.1222136228364285,
+      "delta_vs_s": -0.05569451903479741,
+      "topology_seed": 1805214274,
+      "optimizer_seed": 1165433077,
+      "proposal_seed": 209419728,
+      "base_hash": "229d4d5c5c10b334717872bd230b5c68d4d42faadf3f81aaebe139b08f081972",
+      "source_sha256": "fd2a77ee944c702a3d3a409a401e4dcf165eb10472634357084c7c5cf0107bd0",
+      "allocation_job_id": "2917911",
+      "last_curve_seconds": 14399.755094528198,
+      "last_admissible_seconds": 14399.755094528198,
+      "time_to_best_seconds": 14197.189305782318,
+      "scored_seconds": 14400.969176769257,
+      "hourly_best_feasible_loss": {
+        "1": 0.31926090633747506,
+        "2": 0.18328306289875826,
+        "3": 0.1472171124436417,
+        "4": 0.1222136228364285
+      },
+      "sources": [
+        {
+          "path": "run_data/fresh-panel-h/retained-20260926/arms/1/result.json",
+          "sha256": "20cdc8d487650fcf9605a0aa3b4d8b6898ed835f0a9b041240e305d1cc4e81d8"
+        },
+        {
+          "path": "run_data/fresh-panel-h/retained-20260926/arms/1/curve.json",
+          "sha256": "3a473f9b865d3fa196d28f903fb52ee2d6393073ac7c2f8119546d9aa7be4fc7"
+        }
+      ]
+    },
+    {
+      "lane": 0,
+      "method": "U",
+      "provisional": false,
+      "evidence": "validated complete arm",
+      "loss": 0.18591627170183186,
+      "delta_vs_s": 0.008008129830605948,
+      "topology_seed": 1805214274,
+      "optimizer_seed": 1165433077,
+      "proposal_seed": 209419728,
+      "base_hash": "229d4d5c5c10b334717872bd230b5c68d4d42faadf3f81aaebe139b08f081972",
+      "source_sha256": "cc486a0a7f6a42bcd4752bb477a6a331ba9a896c0aa826912a7a695f6c7113a1",
+      "allocation_job_id": "2919548",
+      "last_curve_seconds": 14399.715661287308,
+      "last_admissible_seconds": 14399.715661287308,
+      "time_to_best_seconds": 14366.01069521904,
+      "scored_seconds": 14401.731411457062,
+      "hourly_best_feasible_loss": {
+        "1": 0.4230032907367294,
+        "2": 0.4162403600546034,
+        "3": 0.21319401623058998,
+        "4": 0.18591627170183186
+      },
+      "sources": [
+        {
+          "path": "run_data/fresh-panel-fu/retained-20260927/arms/0/result.json",
+          "sha256": "a98bc023e04194a6f21f1f0219c00efc202458d4e9072bd65438fa859e148cd8"
+        },
+        {
+          "path": "run_data/fresh-panel-fu/retained-20260927/arms/0/curve.json",
+          "sha256": "45b35d35f7231a2546b92a0c467fb46590c027376790ee0600d223b8327ae6c4"
+        },
+        {
+          "path": "run_data/fresh-panel-fu/retention-arm-0.json",
+          "sha256": "b0161fd6250aa52403cacb6280a334bc4b1ea42cc44efde5d11294a3ac9bee5e"
+        }
+      ]
+    },
+    {
+      "lane": 0,
+      "method": "F",
+      "provisional": false,
+      "evidence": "validated complete arm",
+      "loss": 0.2163533207560645,
+      "delta_vs_s": 0.03844517888483859,
+      "topology_seed": 1805214274,
+      "optimizer_seed": 1165433077,
+      "proposal_seed": 209419728,
+      "base_hash": "229d4d5c5c10b334717872bd230b5c68d4d42faadf3f81aaebe139b08f081972",
+      "source_sha256": "cc486a0a7f6a42bcd4752bb477a6a331ba9a896c0aa826912a7a695f6c7113a1",
+      "allocation_job_id": "2919550",
+      "last_curve_seconds": 14399.97801065445,
+      "last_admissible_seconds": 14399.97801065445,
+      "time_to_best_seconds": 14326.672000646591,
+      "scored_seconds": 14401.09706568718,
+      "hourly_best_feasible_loss": {
+        "1": 0.3181328697571739,
+        "2": 0.29503978164899375,
+        "3": 0.27382065091039165,
+        "4": 0.2163533207560645
+      },
+      "sources": [
+        {
+          "path": "run_data/fresh-panel-fu/retained-20260927/arms/1/result.json",
+          "sha256": "daa152b1d55522c0e82f09e62897adadd574689a2039646578387490fc3bcce1"
+        },
+        {
+          "path": "run_data/fresh-panel-fu/retained-20260927/arms/1/curve.json",
+          "sha256": "44f8e67d4e6aad7a4605de738776b34e062e89ffa84e58d251ca344fe08825dc"
+        },
+        {
+          "path": "run_data/fresh-panel-fu/retention-arm-1.json",
+          "sha256": "9f5571a9c574088cd8c4cd67a489a9ff7b4ecf5f9f458836bed9b67e9d090803"
+        }
+      ]
+    },
+    {
+      "lane": 1,
+      "method": "S",
+      "provisional": false,
+      "evidence": "complete independently audited control",
+      "loss": 0.1073974703671949,
+      "delta_vs_s": 0.0,
+      "topology_seed": 1798703776,
+      "optimizer_seed": 874347752,
+      "proposal_seed": 860463608,
+      "base_hash": "e0906914f3cf62635ef655b8ac844dcbe350e03cc29d0c2a9fd5f6200596b083",
+      "source_sha256": "3af0ffbd50c741e40eb7c8f4cf253c8f0225eb4f5c315d8dc64b1d9c74b8f22b",
+      "allocation_job_id": "2917675",
+      "last_curve_seconds": 14399.477920532227,
+      "last_admissible_seconds": 14399.477920532227,
+      "time_to_best_seconds": 14305.310907840729,
+      "scored_seconds": 14401.490385770798,
+      "hourly_best_feasible_loss": {
+        "1": 0.41489949955465094,
+        "2": 0.18262999156721382,
+        "3": 0.16507211491612148,
+        "4": 0.1073974703671949
+      },
+      "sources": [
+        {
+          "path": "run_data/fresh-panel/failed-raw-20260926/arms/2/result.json",
+          "sha256": "7061b5d018ce417443c432f86c6aeb6a0f1d5879f12f5d6718be7a5e4183df9a"
+        },
+        {
+          "path": "run_data/fresh-panel/failed-raw-20260926/arms/2/curve.json",
+          "sha256": "ca2e4b2ae60af71164dd752dfd0dd54f7eb857fe4779b8953a42027b6bb19fda"
+        }
+      ]
+    },
+    {
+      "lane": 1,
+      "method": "H",
+      "provisional": true,
+      "evidence": "provisional curve; finalization failed",
+      "loss": 0.2255569518920671,
+      "delta_vs_s": 0.1181594815248722,
+      "topology_seed": 1798703776,
+      "optimizer_seed": 874347752,
+      "proposal_seed": 860463608,
+      "base_hash": "e0906914f3cf62635ef655b8ac844dcbe350e03cc29d0c2a9fd5f6200596b083",
+      "source_sha256": "fd2a77ee944c702a3d3a409a401e4dcf165eb10472634357084c7c5cf0107bd0",
+      "allocation_job_id": "2917916",
+      "last_curve_seconds": 14399.900595903397,
+      "last_admissible_seconds": 14399.900595903397,
+      "time_to_best_seconds": 14356.154439926147,
+      "scored_seconds": null,
+      "hourly_best_feasible_loss": {
+        "1": 0.4161811490302955,
+        "2": 0.35130452753307706,
+        "3": 0.3182271259061406,
+        "4": 0.2255569518920671
+      },
+      "sources": [
+        {
+          "path": "run_data/fresh-panel-h/retained-20260927/arms/3/pre-evaluation.json",
+          "sha256": "ca88cc36732ed2bda81f91c50142ba537ebd7b387b0f957921bb3ee53b945c49"
+        },
+        {
+          "path": "run_data/fresh-panel-h/retained-20260927/arms/3/curve.json",
+          "sha256": "e9423e10a6a915a91b94a44d2148d23454a461d145a1989f5142f73f9b822756"
+        }
+      ]
+    },
+    {
+      "lane": 1,
+      "method": "U",
+      "provisional": false,
+      "evidence": "validated complete arm",
+      "loss": 0.1814170809171415,
+      "delta_vs_s": 0.07401961054994662,
+      "topology_seed": 1798703776,
+      "optimizer_seed": 874347752,
+      "proposal_seed": 860463608,
+      "base_hash": "e0906914f3cf62635ef655b8ac844dcbe350e03cc29d0c2a9fd5f6200596b083",
+      "source_sha256": "cc486a0a7f6a42bcd4752bb477a6a331ba9a896c0aa826912a7a695f6c7113a1",
+      "allocation_job_id": "2919552",
+      "last_curve_seconds": 14399.734319210052,
+      "last_admissible_seconds": 14399.734319210052,
+      "time_to_best_seconds": 14388.683910369873,
+      "scored_seconds": 14401.741859197617,
+      "hourly_best_feasible_loss": {
+        "1": 0.4176932308868229,
+        "2": 0.2166830075467594,
+        "3": 0.19805618660826077,
+        "4": 0.1814170809171415
+      },
+      "sources": [
+        {
+          "path": "run_data/fresh-panel-fu/retained-20260927/arms/2/result.json",
+          "sha256": "7d58692d675cf162ace7e98ab73e7eb70d1c31446e3416fce18d007c86cb38a4"
+        },
+        {
+          "path": "run_data/fresh-panel-fu/retained-20260927/arms/2/curve.json",
+          "sha256": "ff24d841342d12e3163a54314b518e3deee6da5f69757cc1aa7cdd7ada28d1b9"
+        },
+        {
+          "path": "run_data/fresh-panel-fu/retention-arm-2.json",
+          "sha256": "94e80bd095bea064ce573ec43f42ce8bc7137a6211c2f06d3904479d2997590a"
+        }
+      ]
+    },
+    {
+      "lane": 1,
+      "method": "F",
+      "provisional": false,
+      "evidence": "validated complete arm",
+      "loss": 0.15729984127329366,
+      "delta_vs_s": 0.04990237090609877,
+      "topology_seed": 1798703776,
+      "optimizer_seed": 874347752,
+      "proposal_seed": 860463608,
+      "base_hash": "e0906914f3cf62635ef655b8ac844dcbe350e03cc29d0c2a9fd5f6200596b083",
+      "source_sha256": "cc486a0a7f6a42bcd4752bb477a6a331ba9a896c0aa826912a7a695f6c7113a1",
+      "allocation_job_id": "2919554",
+      "last_curve_seconds": 14399.526232242584,
+      "last_admissible_seconds": 14399.526232242584,
+      "time_to_best_seconds": 14141.482395887375,
+      "scored_seconds": 14402.401185512543,
+      "hourly_best_feasible_loss": {
+        "1": 0.41448118487000896,
+        "2": 0.17278233883140062,
+        "3": 0.16312101829620682,
+        "4": 0.15729984127329366
+      },
+      "sources": [
+        {
+          "path": "run_data/fresh-panel-fu/retained-20260927/arms/3/result.json",
+          "sha256": "aac124e65f32a757aba7698455017444f5de460efb92b3b059afb3c6462e3798"
+        },
+        {
+          "path": "run_data/fresh-panel-fu/retained-20260927/arms/3/curve.json",
+          "sha256": "fa94d4d7df81f444bf3453b548d2389e2deb88988cab2264275b47e445441551"
+        },
+        {
+          "path": "run_data/fresh-panel-fu/retention-arm-3.json",
+          "sha256": "b19de2c039a811bdfd57582e20c04cfbd90aae17ee8f86d86d23daf3bc77a77f"
+        }
+      ]
+    },
+    {
+      "lane": 2,
+      "method": "S",
+      "provisional": false,
+      "evidence": "complete independently audited control",
+      "loss": 0.1812634679745664,
+      "delta_vs_s": 0.0,
+      "topology_seed": 2066915355,
+      "optimizer_seed": 528124577,
+      "proposal_seed": 100408136,
+      "base_hash": "7183506f3e22d0d4cc9d36aa845d68154404741da91aaf606cd436f1647f10cd",
+      "source_sha256": "3af0ffbd50c741e40eb7c8f4cf253c8f0225eb4f5c315d8dc64b1d9c74b8f22b",
+      "allocation_job_id": "2917679",
+      "last_curve_seconds": 14399.250512599945,
+      "last_admissible_seconds": 14399.250512599945,
+      "time_to_best_seconds": 14333.192502498627,
+      "scored_seconds": 14402.226453065872,
+      "hourly_best_feasible_loss": {
+        "1": 0.2648534106945694,
+        "2": 0.20877106145718288,
+        "3": 0.1938658837635196,
+        "4": 0.1812634679745664
+      },
+      "sources": [
+        {
+          "path": "run_data/fresh-panel/failed-raw-20260926/arms/4/result.json",
+          "sha256": "97b95eebee74e5f06b510384e6f1e3521eff7d923d1d9ed2fcc1ae186f0e3a29"
+        },
+        {
+          "path": "run_data/fresh-panel/failed-raw-20260926/arms/4/curve.json",
+          "sha256": "4d1a44a6f214d6fb25135e4bf16c23c43f4f88b25d002e84c68bfae06d51815b"
+        }
+      ]
+    },
+    {
+      "lane": 2,
+      "method": "H",
+      "provisional": false,
+      "evidence": "validated complete arm",
+      "loss": -0.15838089887199167,
+      "delta_vs_s": -0.3396443668465581,
+      "topology_seed": 2066915355,
+      "optimizer_seed": 528124577,
+      "proposal_seed": 100408136,
+      "base_hash": "7183506f3e22d0d4cc9d36aa845d68154404741da91aaf606cd436f1647f10cd",
+      "source_sha256": "fd2a77ee944c702a3d3a409a401e4dcf165eb10472634357084c7c5cf0107bd0",
+      "allocation_job_id": "2917921",
+      "last_curve_seconds": 14399.594331026077,
+      "last_admissible_seconds": 14399.594331026077,
+      "time_to_best_seconds": 14341.513906240463,
+      "scored_seconds": 14400.681489229202,
+      "hourly_best_feasible_loss": {
+        "1": 0.3327289360550825,
+        "2": 0.2004667090646491,
+        "3": -0.12177012242444793,
+        "4": -0.15838089887199167
+      },
+      "sources": [
+        {
+          "path": "run_data/fresh-panel-h/retained-20260926/arms/5/result.json",
+          "sha256": "d6ea566ddf56068af37386669795536bdaaadef775b35e567f55ba2b10a26ff8"
+        },
+        {
+          "path": "run_data/fresh-panel-h/retained-20260926/arms/5/curve.json",
+          "sha256": "14ca39ab9bb9444bf7b6006a91e4467aaa6f0c516f6263fe5850f25266831d04"
+        }
+      ]
+    },
+    {
+      "lane": 2,
+      "method": "U",
+      "provisional": false,
+      "evidence": "validated complete arm",
+      "loss": 0.1785660884653653,
+      "delta_vs_s": -0.0026973795092010977,
+      "topology_seed": 2066915355,
+      "optimizer_seed": 528124577,
+      "proposal_seed": 100408136,
+      "base_hash": "7183506f3e22d0d4cc9d36aa845d68154404741da91aaf606cd436f1647f10cd",
+      "source_sha256": "cc486a0a7f6a42bcd4752bb477a6a331ba9a896c0aa826912a7a695f6c7113a1",
+      "allocation_job_id": "2919556",
+      "last_curve_seconds": 14399.37580871582,
+      "last_admissible_seconds": 14399.37580871582,
+      "time_to_best_seconds": 14371.343785524368,
+      "scored_seconds": 14402.372091531754,
+      "hourly_best_feasible_loss": {
+        "1": 0.31318267175542,
+        "2": 0.20551309769648277,
+        "3": 0.18904687256100236,
+        "4": 0.1785660884653653
+      },
+      "sources": [
+        {
+          "path": "run_data/fresh-panel-fu/retained-20260927/arms/4/result.json",
+          "sha256": "28fa793239dc33b13b6f6c80b07176b15c253bb62a5eb167a36579bd4a0a3b0e"
+        },
+        {
+          "path": "run_data/fresh-panel-fu/retained-20260927/arms/4/curve.json",
+          "sha256": "bfb4db43ea495f93ca030fff83ad85fd35dde55bafa9051af06a7e89cc50e35a"
+        },
+        {
+          "path": "run_data/fresh-panel-fu/retention-arm-4.json",
+          "sha256": "a8cac18af28afff53563a1033e2b76c249e81f280f2f77b0bca760df79bddf12"
+        }
+      ]
+    },
+    {
+      "lane": 2,
+      "method": "F",
+      "provisional": false,
+      "evidence": "validated complete arm",
+      "loss": 0.18385566873290174,
+      "delta_vs_s": 0.002592200758335328,
+      "topology_seed": 2066915355,
+      "optimizer_seed": 528124577,
+      "proposal_seed": 100408136,
+      "base_hash": "7183506f3e22d0d4cc9d36aa845d68154404741da91aaf606cd436f1647f10cd",
+      "source_sha256": "cc486a0a7f6a42bcd4752bb477a6a331ba9a896c0aa826912a7a695f6c7113a1",
+      "allocation_job_id": "2919558",
+      "last_curve_seconds": 14399.980770587921,
+      "last_admissible_seconds": 14399.980770587921,
+      "time_to_best_seconds": 14354.247354269028,
+      "scored_seconds": 14401.082453250885,
+      "hourly_best_feasible_loss": {
+        "1": 0.32033931022755696,
+        "2": 0.2576265954130562,
+        "3": 0.1980597229248177,
+        "4": 0.18385566873290174
+      },
+      "sources": [
+        {
+          "path": "run_data/fresh-panel-fu/retained-20260927/arms/5/result.json",
+          "sha256": "1bdcb1e916afad7a6fcf90b9ca6474f20447995a0d69db2114c47c1e02c5b198"
+        },
+        {
+          "path": "run_data/fresh-panel-fu/retained-20260927/arms/5/curve.json",
+          "sha256": "edebcbc86114baf478757ac20d23d52f9cc393e088e78a917e53acdd3bad526a"
+        },
+        {
+          "path": "run_data/fresh-panel-fu/retention-arm-5.json",
+          "sha256": "db89c4de5248bae6bc83604bb1b6bd424b49b7718e166f76d43f190d7e5e5f8e"
+        }
+      ]
+    },
+    {
+      "lane": 3,
+      "method": "S",
+      "provisional": false,
+      "evidence": "complete independently audited control",
+      "loss": 0.16977330905728205,
+      "delta_vs_s": 0.0,
+      "topology_seed": 1773210922,
+      "optimizer_seed": 2014637675,
+      "proposal_seed": 1929130604,
+      "base_hash": "bec23c9015193e5c317db942c57855b8d29902e37a077b95b16ad83176a2fea5",
+      "source_sha256": "3af0ffbd50c741e40eb7c8f4cf253c8f0225eb4f5c315d8dc64b1d9c74b8f22b",
+      "allocation_job_id": "2917683",
+      "last_curve_seconds": 14399.976127147675,
+      "last_admissible_seconds": 14399.976127147675,
+      "time_to_best_seconds": 14374.479061126709,
+      "scored_seconds": 14402.088812589645,
+      "hourly_best_feasible_loss": {
+        "1": 0.4319329774965577,
+        "2": 0.19149444722155978,
+        "3": 0.17945411510761689,
+        "4": 0.16977330905728205
+      },
+      "sources": [
+        {
+          "path": "run_data/fresh-panel/failed-raw-20260926/arms/6/result.json",
+          "sha256": "a755be7778f8c09b7eb417b88813f93380401ade0f57b1204ee4721bf92492e5"
+        },
+        {
+          "path": "run_data/fresh-panel/failed-raw-20260926/arms/6/curve.json",
+          "sha256": "9ebb2c4df95f847951e045537079a99cf94c87bb0fe54b38292f2c58b9298619"
+        }
+      ]
+    },
+    {
+      "lane": 3,
+      "method": "H",
+      "provisional": false,
+      "evidence": "validated complete arm",
+      "loss": 0.4113962471032578,
+      "delta_vs_s": 0.24162293804597573,
+      "topology_seed": 1773210922,
+      "optimizer_seed": 2014637675,
+      "proposal_seed": 1929130604,
+      "base_hash": "bec23c9015193e5c317db942c57855b8d29902e37a077b95b16ad83176a2fea5",
+      "source_sha256": "fd2a77ee944c702a3d3a409a401e4dcf165eb10472634357084c7c5cf0107bd0",
+      "allocation_job_id": "2917926",
+      "last_curve_seconds": 14399.184389352798,
+      "last_admissible_seconds": 14399.184389352798,
+      "time_to_best_seconds": 14318.934214353561,
+      "scored_seconds": 14401.178855657578,
+      "hourly_best_feasible_loss": {
+        "1": 0.4374102177738584,
+        "2": 0.42424038701214545,
+        "3": 0.41792749945547014,
+        "4": 0.4113962471032578
+      },
+      "sources": [
+        {
+          "path": "run_data/fresh-panel-h/retained-20260926/arms/7/result.json",
+          "sha256": "2ec76f13f8c5e6bd3a60ab8e977422eafbc9f20d2e348cf448ebf58e1764b789"
+        },
+        {
+          "path": "run_data/fresh-panel-h/retained-20260926/arms/7/curve.json",
+          "sha256": "baf3ea68a7a5808d4ae02d4621de153a63ee53b8ae7dd50c072ef083ff520962"
+        }
+      ]
+    },
+    {
+      "lane": 3,
+      "method": "U",
+      "provisional": false,
+      "evidence": "validated complete arm",
+      "loss": 0.41318400560605467,
+      "delta_vs_s": 0.24341069654877262,
+      "topology_seed": 1773210922,
+      "optimizer_seed": 2014637675,
+      "proposal_seed": 1929130604,
+      "base_hash": "bec23c9015193e5c317db942c57855b8d29902e37a077b95b16ad83176a2fea5",
+      "source_sha256": "cc486a0a7f6a42bcd4752bb477a6a331ba9a896c0aa826912a7a695f6c7113a1",
+      "allocation_job_id": "2919560",
+      "last_curve_seconds": 14399.397004842758,
+      "last_admissible_seconds": 14399.397004842758,
+      "time_to_best_seconds": 14060.012997150421,
+      "scored_seconds": 14402.602143287659,
+      "hourly_best_feasible_loss": {
+        "1": 0.433294896562919,
+        "2": 0.4234524240407324,
+        "3": 0.41629899981121155,
+        "4": 0.41318400560605467
+      },
+      "sources": [
+        {
+          "path": "run_data/fresh-panel-fu/retained-20260927/arms/6/result.json",
+          "sha256": "17a571003c348934b71d5e497c16010a55a2c6970a903a13df198dedfde73a02"
+        },
+        {
+          "path": "run_data/fresh-panel-fu/retained-20260927/arms/6/curve.json",
+          "sha256": "84cce570aaffd8ed4494bfd00e2977b07fe763e9da89a6bc647f70c47a642286"
+        },
+        {
+          "path": "run_data/fresh-panel-fu/retention-arm-6.json",
+          "sha256": "9b078a7fcb396b0ebd0fe2be30bfb1399d17ff9bd04480a9496077282df46f86"
+        }
+      ]
+    },
+    {
+      "lane": 3,
+      "method": "F",
+      "provisional": false,
+      "evidence": "validated complete arm",
+      "loss": 0.39210842648030814,
+      "delta_vs_s": 0.22233511742302609,
+      "topology_seed": 1773210922,
+      "optimizer_seed": 2014637675,
+      "proposal_seed": 1929130604,
+      "base_hash": "bec23c9015193e5c317db942c57855b8d29902e37a077b95b16ad83176a2fea5",
+      "source_sha256": "cc486a0a7f6a42bcd4752bb477a6a331ba9a896c0aa826912a7a695f6c7113a1",
+      "allocation_job_id": "2919562",
+      "last_curve_seconds": 14399.611474990845,
+      "last_admissible_seconds": 14399.611474990845,
+      "time_to_best_seconds": 13996.976737499237,
+      "scored_seconds": 14402.080123662949,
+      "hourly_best_feasible_loss": {
+        "1": 0.43435668567118824,
+        "2": 0.42045914974881704,
+        "3": 0.4162211580074808,
+        "4": 0.39210842648030814
+      },
+      "sources": [
+        {
+          "path": "run_data/fresh-panel-fu/retained-20260927/arms/7/result.json",
+          "sha256": "c94414dd0fb5fc20dd063c18cd6a13691d37efd6191168add7dd13a64935e84c"
+        },
+        {
+          "path": "run_data/fresh-panel-fu/retained-20260927/arms/7/curve.json",
+          "sha256": "8604a090828e4213d26ac6f330e218ff39091a402a0cca254383e61afe3736d3"
+        },
+        {
+          "path": "run_data/fresh-panel-fu/retention-arm-7.json",
+          "sha256": "d8724f46cfc199c11386be688ed6f50bd621cbfdb028634a909e5ab89b58756a"
+        }
+      ]
+    }
+  ],
+  "aggregate": {
+    "methods": {
+      "S": {
+        "provisional": false,
+        "case_count": 4,
+        "mean_loss": 0.15908559731756733,
+        "mean_delta_vs_s": 0.0,
+        "worst_harm": 0.0,
+        "wins": 0,
+        "paired_delta_sample_sd": 0.0,
+        "leave_one_lane_out_mean_delta": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "H": {
+        "provisional": true,
+        "case_count": 4,
+        "mean_loss": 0.15019648073994044,
+        "mean_delta_vs_s": -0.008889116577626893,
+        "worst_harm": 0.24162293804597573,
+        "wins": 2,
+        "paired_delta_sample_sd": 0.2519837409246809,
+        "leave_one_lane_out_mean_delta": [
+          0.006712684241429946,
+          -0.051238649278459926,
+          0.10136263351201684,
+          -0.09239313478549444
+        ]
+      },
+      "U": {
+        "provisional": false,
+        "case_count": 4,
+        "mean_loss": 0.23977086167259837,
+        "mean_delta_vs_s": 0.08068526435503103,
+        "worst_harm": 0.24341069654877262,
+        "wins": 1,
+        "paired_delta_sample_sd": 0.11366416674244054,
+        "leave_one_lane_out_mean_delta": [
+          0.10491097586317272,
+          0.08290714895672584,
+          0.10847947897644172,
+          0.026443453623783825
+        ]
+      },
+      "F": {
+        "provisional": false,
+        "case_count": 4,
+        "mean_loss": 0.23740431431064202,
+        "mean_delta_vs_s": 0.07831871699307469,
+        "worst_harm": 0.22233511742302609,
+        "wins": 0,
+        "paired_delta_sample_sd": 0.09810303532520302,
+        "leave_one_lane_out_mean_delta": [
+          0.09160989636248673,
+          0.08779083235539999,
+          0.10356088907132115,
+          0.03031325018309089
+        ]
+      }
+    },
+    "validated_h_subset": {
+      "case_count": 3,
+      "lanes": [
+        0,
+        2,
+        3
+      ],
+      "mean_delta_vs_s": -0.05123864927845991,
+      "scope": "Descriptive complete-case subset; not the four-case estimand."
+    }
+  }
+}

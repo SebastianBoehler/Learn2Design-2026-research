@@ -1,0 +1,85 @@
+{
+  "campaign": "ROUND3-REPEAT-20260930",
+  "target": {
+    "cluster": "galvani",
+    "user": "gfh527",
+    "account": "gehler",
+    "partition": "a100-galvani",
+    "qos": "normal",
+    "ssh_alias": "mlcloud-galvani"
+  },
+  "arms": [
+    "F1repeat-N",
+    "F1repeat-R",
+    "F3repeat-N",
+    "F3repeat-R"
+  ],
+  "assignments": {
+    "F1repeat-N": {
+      "arm": "F1repeat-N",
+      "case": "F1repeat",
+      "method": "N",
+      "topology_seed": 1447428338,
+      "optimizer_seed": 930101,
+      "base_hash": "23fe1c916394c64d803d27bb99efa8a7ac37f8efaa19a077312af8719ff1a5df",
+      "budget_seconds": 14400,
+      "stop_seconds": 14400,
+      "participant_runtime_cap_seconds": 16200,
+      "package_sha256": "3a12230a9f149048fdf963b98a527f5e7787a808b8da8e7cba6f6b6b075c2e96"
+    },
+    "F1repeat-R": {
+      "arm": "F1repeat-R",
+      "case": "F1repeat",
+      "method": "R",
+      "topology_seed": 1447428338,
+      "optimizer_seed": 930101,
+      "base_hash": "23fe1c916394c64d803d27bb99efa8a7ac37f8efaa19a077312af8719ff1a5df",
+      "budget_seconds": 14400,
+      "stop_seconds": 14400,
+      "participant_runtime_cap_seconds": 16200,
+      "package_sha256": "8969ec0bd2930097defef2e8e623b69aac1dc7e51bc785f5bda9509f28dc65c0"
+    },
+    "F3repeat-N": {
+      "arm": "F3repeat-N",
+      "case": "F3repeat",
+      "method": "N",
+      "topology_seed": 538265998,
+      "optimizer_seed": 930103,
+      "base_hash": "30b00e6682280419658dddc89b5fcf7bc98a53c6a06b10ec8083c66bc8c995f1",
+      "budget_seconds": 14400,
+      "stop_seconds": 14400,
+      "participant_runtime_cap_seconds": 16200,
+      "package_sha256": "3a12230a9f149048fdf963b98a527f5e7787a808b8da8e7cba6f6b6b075c2e96"
+    },
+    "F3repeat-R": {
+      "arm": "F3repeat-R",
+      "case": "F3repeat",
+      "method": "R",
+      "topology_seed": 538265998,
+      "optimizer_seed": 930103,
+      "base_hash": "30b00e6682280419658dddc89b5fcf7bc98a53c6a06b10ec8083c66bc8c995f1",
+      "budget_seconds": 14400,
+      "stop_seconds": 14400,
+      "participant_runtime_cap_seconds": 16200,
+      "package_sha256": "8969ec0bd2930097defef2e8e623b69aac1dc7e51bc785f5bda9509f28dc65c0"
+    }
+  },
+  "allocation_seconds": 16800,
+  "max_allocated_gpu_seconds": 67440,
+  "max_concurrent_gpus": 4,
+  "infrastructure_seconds": 240,
+  "retries": 0,
+  "replacement_arms": 0,
+  "latest_start": "2026-09-30T14:00:00+02:00",
+  "validation_latest": "2026-09-30T18:40:00+02:00",
+  "review_target": "2026-09-30T18:45:00+02:00",
+  "deadline": "2026-09-30T13:59:00+02:00",
+  "current_submission": 366,
+  "remote_root": "/mnt/lustre/work/gehler/gfh527/learn2design/round3-repeat-20260930-armed",
+  "runtime_executable": "/mnt/lustre/work/gehler/gfh527/learn2design/exp123-gentle-refinement-20260916-235735-fecfe302/venv/bin/python",
+  "selection": "Reuse outcome-selected F1/F3; one new optimizer seed per case shared across N/R. Replication, not new topologies.",
+  "decision": "Report repeated means within F1/F3 and three-case N/R means with F2 unchanged; keep first-seed and repeat-only analyses separate. No imputation or early pruning. An incomplete repeat panel cannot reverse the complete-panel decision automatically.",
+  "submission_authority": "Current submission request authorizes final Round3 decision; no duplicate upload. No final-round upload.",
+  "infrastructure_reuse": "Qualify shared runtime with exact predecessor2928369; verify worker/validator/runtime/PROBE/packages byte equality before science release. No second infrastructure allocation.",
+  "cloud_authority": "User explicitly selected F1/F3 N/R repeats and said start these4lanes rn; then explicitly approved the same four repeats after13:59. Cap four GPUs and one four-hour science arm per lane; no retry or remote cleanup."
+}

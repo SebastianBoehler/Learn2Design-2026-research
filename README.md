@@ -49,12 +49,13 @@ More Infos in the accepted proposal for [Learn2Design-2026](Learn2Design_details
 
 Start with [STATUS.md](STATUS.md) for the current evidence and exact submitted
 schedule, and [research approach](docs/agents/research-approach.md) for interpreting
-results. `make context` prints the current local briefing; it never observes the
-cluster. The [morning handoff](docs/research/2026-09-23-morning-handoff.md) records
-retrieval instructions and hypotheses for the eight overnight science arms.
+results. `make context` (or `.venv/bin/python -m lab.research_context`) prints
+the current local briefing; it never observes the cluster. Follow current
+campaigns through the [evidence catalog](research_artifact/catalog/README.md).
 
 Submission **213** scored **0.178576, rank 10/60** in Round 2. The living paper and
 publication figures are in [technical_report](technical_report/README.md).
+For new methods, use the [small local experiment harness](lab/README.md).
 Historical plans and the EXP-076 paper snapshot are evidence references, not
 current instructions. Short screens do not establish four-hour performance.
 

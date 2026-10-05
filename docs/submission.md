@@ -41,6 +41,14 @@ You may submit as often as you want. For each monthly evaluation, the organizers
 evaluate only the last submission received before that month's deadline. Earlier
 submissions are not evaluated or scored.
 
+### Local validation
+
+Upstream now provides a [submission ZIP validator](https://github.com/artificial-scientist-lab/Learn2Design-2026/blob/main/tools/validate_submission.py).
+Its default checks are static; optional local execution uses the local runtime
+and does not establish an official score or hardware qualification. This checkout
+has not vendored that tool. Our campaign-specific acceptance gates are separate
+research decisions, not additional submission rules. Rechecked September 28, 2026.
+
 ---
 
 ## Using the Differometor-30k dataset
@@ -65,7 +73,14 @@ Each participant run is allocated:
 - Ubuntu 22.04 LTS with CUDA 13
 
 This specification was synchronized from upstream commit
-`39c337214a5e8452578e4945296d40e3cf9a1fb9` on 2026-09-01.
+`39c337214a5e8452578e4945296d40e3cf9a1fb9` on 2026-09-01 and rechecked
+against current upstream on 2026-09-28.
+
+The [upstream batch-scaling measurements](https://github.com/artificial-scientist-lab/Learn2Design-2026/blob/main/docs/submission.md#batched-objective-scaling)
+are workload-specific observations, not fixed API limits. Batch size, population,
+precision and coordinate mapping are method choices within the Objective contract
+and available resources; neither batch eight nor our A100 allocation is a
+universal restriction.
 
 ---
 

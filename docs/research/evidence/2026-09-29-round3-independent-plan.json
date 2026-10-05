@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "campaign": "ROUND3-A100-20260929",
+  "state": "approved_independent_lanes_pending_qualification",
+  "planning_clock": "2026-09-29T14:33:28.059502+00:00",
+  "candidate_before_confirmation": "R",
+  "comparison_methods": [
+    "S",
+    "N",
+    "R"
+  ],
+  "context_receipt": "docs/research/evidence/2026-09-29-round3-contexts.json",
+  "context_receipt_sha256": "b6680942d477e91b2cddc9bf89878ce7a803069638d3ffde88755062d24939e9",
+  "cases": [
+    {
+      "case": "F1",
+      "topology_seed": 1447428338,
+      "optimizer_seed": 929101,
+      "base_hash": "23fe1c916394c64d803d27bb99efa8a7ac37f8efaa19a077312af8719ff1a5df",
+      "problem_spec": {
+        "type": "UIFOProblem",
+        "version": 1,
+        "params": {
+          "n_frequencies": 50,
+          "power_penalty_fn": "squashed_relu_penalty",
+          "signal_floor": 1e-20,
+          "size": 3,
+          "topology": "EFEGBGCGB-SSLSLLSSLHLS"
+        }
+      },
+      "n_params": 188,
+      "source_power_count": 5,
+      "source_power_indices": [
+        126,
+        131,
+        148,
+        171,
+        176
+      ],
+      "objective_evaluations": 0
+    },
+    {
+      "case": "F2",
+      "topology_seed": 1759889150,
+      "optimizer_seed": 929102,
+      "base_hash": "4cf823838d86c27cd19de26ae8eb0a7e586d87c9f06a9f19887e4533f76d06db",
+      "problem_spec": {
+        "type": "UIFOProblem",
+        "version": 1,
+        "params": {
+          "n_frequencies": 50,
+          "power_penalty_fn": "squashed_relu_penalty",
+          "signal_floor": 1e-20,
+          "size": 3,
+          "topology": "BDCBDDBGD-SLSSDSSLSLLL"
+        }
+      },
+      "n_params": 201,
+      "source_power_count": 5,
+      "source_power_indices": [
+        157,
+        174,
+        179,
+        184,
+        195
+      ],
+      "objective_evaluations": 0
+    }
+  ],
+  "arms": [
+    {
+      "arm": "F1-S",
+      "wave": 1,
+      "method": "S",
+      "case": "F1",
+      "topology_seed": 1447428338,
+      "optimizer_seed": 929101,
+      "base_hash": "23fe1c916394c64d803d27bb99efa8a7ac37f8efaa19a077312af8719ff1a5df",
+      "budget_seconds": 14400,
+      "participant_runtime_cap_seconds": 16200,
+      "stop_seconds": 14400
+    },
+    {
+      "arm": "F1-N",
+      "wave": 1,
+      "method": "N",
+      "case": "F1",
+      "topology_seed": 1447428338,
+      "optimizer_seed": 929101,
+      "base_hash": "23fe1c916394c64d803d27bb99efa8a7ac37f8efaa19a077312af8719ff1a5df",
+      "budget_seconds": 14400,
+      "participant_runtime_cap_seconds": 16200,
+      "stop_seconds": 14400
+    },
+    {
+      "arm": "F1-R",
+      "wave": 1,
+      "method": "R",
+      "case": "F1",
+      "topology_seed": 1447428338,
+      "optimizer_seed": 929101,
+      "base_hash": "23fe1c916394c64d803d27bb99efa8a7ac37f8efaa19a077312af8719ff1a5df",
+      "budget_seconds": 14400,
+      "participant_runtime_cap_seconds": 16200,
+      "stop_seconds": 14400
+    },
+    {
+      "arm": "F2-S",
+      "wave": 2,
+      "method": "S",
+      "case": "F2",
+      "topology_seed": 1759889150,
+      "optimizer_seed": 929102,
+      "base_hash": "4cf823838d86c27cd19de26ae8eb0a7e586d87c9f06a9f19887e4533f76d06db",
+      "budget_seconds": 14400,
+      "participant_runtime_cap_seconds": 16200,
+      "stop_seconds": 14400
+    },
+    {
+      "arm": "F2-N",
+      "wave": 2,
+      "method": "N",
+      "case": "F2",
+      "topology_seed": 1759889150,
+      "optimizer_seed": 929102,
+      "base_hash": "4cf823838d86c27cd19de26ae8eb0a7e586d87c9f06a9f19887e4533f76d06db",
+      "budget_seconds": 14400,
+      "participant_runtime_cap_seconds": 16200,
+      "stop_seconds": 14400
+    },
+    {
+      "arm": "F2-R",
+      "wave": 2,
+      "method": "R",
+      "case": "F2",
+      "topology_seed": 1759889150,
+      "optimizer_seed": 929102,
+      "base_hash": "4cf823838d86c27cd19de26ae8eb0a7e586d87c9f06a9f19887e4533f76d06db",
+      "budget_seconds": 14400,
+      "participant_runtime_cap_seconds": 16200,
+      "stop_seconds": 14400
+    }
+  ],
+  "mechanics": {
+    "case": "G1",
+    "topology_seed": 1276646315,
+    "optimizer_seed": 928101,
+    "methods": [
+      "S",
+      "N",
+      "R"
+    ],
+    "nominal_budget_seconds": 14400,
+    "prefix_seconds": 600,
+    "stage_cap_seconds": 1800,
+    "performance_gate": false,
+    "stage_cap_includes": [
+      "lane setup",
+      "one600-second prefix",
+      "source/runtime/scientific validation before that lane F1"
+    ],
+    "base_hash": "b82bdfd34e064e732409138b6d8a7d41342d7621687166651a6749364dfe961d",
+    "participant_runtime_cap_seconds": 1500,
+    "validation_cap_seconds": 300
+  },
+  "target": {
+    "ssh_alias": "mlcloud-galvani",
+    "cluster": "galvani",
+    "user": "gfh527",
+    "account": "gehler",
+    "partition": "a100-galvani",
+    "qos": "normal",
+    "identity_verified": true,
+    "capacity_booked": false,
+    "gpu_class": "NVIDIA A100-PCIE-40GB",
+    "preferred_cpu": null,
+    "node_list": "galvani-cn[201-214,218-222,225-227,229,232,240-241]",
+    "remote_root": "/mnt/lustre/work/gehler/gfh527/learn2design/round3-a100-20260929-1630",
+    "runtime_executable": "/mnt/lustre/work/gehler/gfh527/learn2design/exp123-gentle-refinement-20260916-235735-fecfe302/venv/bin/python",
+    "container_identity": "Existing Galvani virtualenv; no container. Exact live package versions match frozen runtime policy.",
+    "node_list_semantics": "Live partition membership inventory; scheduler chooses one node, actual hostname/GPU retained and qualified before scoring.",
+    "cgroup_policy": {
+      "source": "scontrol show config on galvani",
+      "receipt": "run_data/round3-preparation-20260929/galvani-preflight/cgroup-config.txt",
+      "allowed_ram_percent": 105,
+      "page_size_bytes": 4096,
+      "constrain_ram": true,
+      "constrain_cores": true,
+      "constrain_devices": true
+    }
+  },
+  "resources": {
+    "infrastructure": {
+      "gpus": 1,
+      "seconds": 240,
+      "objective_evaluations": 0,
+      "prior_spent_gpu_seconds": 42,
+      "original_allowance_gpu_seconds": 300,
+      "probe_seconds": 180,
+      "unused_allowance_gpu_seconds": 18
+    },
+    "max_concurrent_gpus": 3,
+    "max_allocated_gpu_seconds": 105600,
+    "max_scored_gpu_seconds": 86400,
+    "retries": 0,
+    "replacement_arms": 0,
+    "prior_allocated_gpu_seconds": 48,
+    "projected_max_allocated_gpu_seconds": 105588,
+    "independent_lanes": {
+      "count": 3,
+      "gpus_per_lane": 1,
+      "cpus_per_lane": 4,
+      "memory_gib_per_lane": 32,
+      "seconds_per_lane": 35100
+    }
+  },
+  "stages": [
+    {
+      "id": "mechanics",
+      "seconds": 1800
+    },
+    {
+      "id": "F1",
+      "seconds": 16200
+    },
+    {
+      "id": "validation_barrier",
+      "seconds": 300
+    },
+    {
+      "id": "F2",
+      "seconds": 16200
+    },
+    {
+      "id": "finalization",
+      "seconds": 600
+    }
+  ],
+  "schedule": {
+    "timezone": "Europe/Berlin",
+    "bundle_target_start": "2026-09-29T16:30:00+02:00",
+    "bundle_latest_start": "2026-09-29T21:00:00+02:00",
+    "cluster_validation_latest": "2026-09-30T06:45:00+02:00",
+    "local_review_latest": "2026-09-30T07:30:00+02:00",
+    "candidate_freeze": "2026-09-30T08:00:00+02:00",
+    "upload_target": "2026-09-30T10:00:00+02:00",
+    "deadline_last_full_minute": "2026-09-30T13:59:00+02:00",
+    "execution": "Three independently scheduled one-GPU allocations. Each advances mechanics, F1, validation, F2 and final validation locally, bounded by35100allocated seconds from its own entry. No SSH callback or cross-lane start barrier."
+  },
+  "decisions": {
+    "require_all_six_valid_cells_for_complete_panel": true,
+    "finite_feasible_endpoint_gate": "Campaign qualification requires a finite feasible endpoint in every cell; preserve failed or no-feasible cells and stop advancement without inventing an organizer score.",
+    "primary_comparisons": [
+      "R-S",
+      "N-S",
+      "R-N"
+    ],
+    "nominee": "lowest equal-case mean among R,N",
+    "exact_tie_order": [
+      "R",
+      "N"
+    ],
+    "if_both_changed_methods_lose_S_mean": "Human performance versus information-value checkpoint; no automatic S fallback or upload.",
+    "incomplete_panel": "Keep failures and missing cells; no drop, imputation, reserve or unapproved retry.",
+    "old_A100_pooling": false,
+    "short_loss_pruning": false,
+    "if_nominee_ties_S_mean": "No measured gain; changed-method nomination retained for explicit upload decision.",
+    "independent_runtime_comparison": "Every arm retains exact job/node/start/runtime/source. Validate per-lane runtime compatibility before progression; compare compatibility across all six science arms before candidate decision. Different nodes and non-overlapping CPU/GPU reuse are permitted; no same-node or simultaneous-start requirement."
+  },
+  "authority": {
+    "cloud_preflight": true,
+    "cloud_launch": true,
+    "upload": false,
+    "remote_cleanup": false,
+    "cancel_released_jobs": false
+  },
+  "remaining_before_dispatch": [
+    "complete current full audit",
+    "exact Galvani preflight/staging/readback",
+    "newsource qualification before independently releasing S,N,R lanes"
+  ],
+  "review": "docs/research/2026-09-29-round3-decision-and-schedule.md",
+  "authority_basis": "User: If they started already, that is fine. If not, submit them as different runs/lanes, each independently scheduled. Exact prior job2925981 was verified pending, held and cancelled at zeroelapsed with no workers. This authorizes one newsource infrastructure gate and three independent lanes, retaining sixfullfourhourarms, methods/seeds and original105600GPU-second/3GPUcap; no submission upload, further retries or cleanup.",
+  "infrastructure_amendment": {
+    "predecessor_job_id": "2925981",
+    "predecessor_source_sha256": "fb4f6186d5809cf8990571379813f1322930b211ed238b83da867d0811fa472f",
+    "predecessor_terminal": "CANCELLED by5394; zeroelapsed, no workers",
+    "retention": "run_data/round3-preparation-20260929/campaign-galvani-driver-fix/retention-cancelled-bundle.json",
+    "prior_infrastructure_gpu_seconds": 42,
+    "prior_failed_bundle_gpu_seconds": 6,
+    "total_prior_gpu_seconds": 48,
+    "scope": "Single-GPU independent lane controls and later admission window only; exact same science packages, seeds, assignments, workers and validators."
+  },
+  "execution_model": "independent_lanes"
+}

@@ -16,7 +16,24 @@ Campaign summaries link to their preregistration and result/status record.
 | `NEXT-WAVE-001` | completed | [protocol](../../lab/next_wave/preregistration.md) · [record](../../docs/research/2026-09-25-next-thread-handoff.md) | `eba9faa3c2d3` | local-raw-retained |
 | `FOLLOWUP-WAVE-001` | completed | [protocol](../../lab/followup_wave/preregistration.md) · [record](../../docs/research/2026-09-26-followup-first-read.md) | `ee30d2efb734` | local-raw-retained |
 | `FRESH-PAIR-001` | completed | [protocol](../../lab/fresh_pair/preregistration.md) · [record](../../docs/research/2026-09-26-followup-first-read.md) | `dd556160ea90` | local-raw-retained |
-| `FRESH-PANEL-001` | active | [protocol](../../lab/fresh_panel/preregistration.md) · [record](../../STATUS.md) | `3af0ffbd50c7` | active-no-scored-endpoints |
+| `FRESH-PANEL-001` | failed | [protocol](../../lab/fresh_panel/preregistration.md) · [record](../../docs/research/2026-09-26-fresh-panel-validation-failure.md) | `3af0ffbd50c7` | failed-job-raw-retained-independent-audit |
+| `FRESH-PANEL-H-001` | failed | [protocol](../../lab/fresh_panel_h/preregistration.md) · [record](../../docs/research/2026-09-27-fresh-panel-h-results.md) | `fd2a77ee944c` | three-validated-pairs-one-provisional-curve-finalization-failure |
+| `FRESH-PANEL-FU-001` | completed | [protocol](../../lab/fresh_panel_fu/preregistration.md) · [record](../../docs/research/2026-09-27-fresh-panel-fu-results.md) | `cc486a0a7f6a` | local-raw-retained-eight-validated-full-arms |
+| `SUNDAY-POWER-001` | completed | [protocol](../../lab/sunday_power/preregistration.md) · [record](../../docs/research/2026-09-27-sunday-final-review.md) | `ffaf0930b9be` | all-fifteen-retained-eight-full-outcomes-six-local-valid-two-reconstruction-discrepancies |
+| `NIGHT-REFINE-001` | completed | [protocol](../../lab/night_refine/preregistration.md) · [record](../../docs/research/2026-09-28-night-refine-final-results.md) | `eeae3efecbc5` | all-seventeen-retained-twelve-validated-full-endpoints |
+| `DEADLINE-PANEL-20260928` | completed | [protocol](../../docs/research/2026-09-28-deadline-campaign.md) · [record](../../docs/research/2026-09-29-deadline-final-results.md) | `ecf18801de6f` | all-eighteen-retained-twelve-validated-full-endpoints-nomination-only |
+| `ROUND3-REPEAT-20260930` | completed | [protocol](../../docs/research/evidence/2026-09-30-round3-repeat-plan.json) · [record](../../docs/research/2026-09-30-round3-repeat-final-results.md) | `4f9cb34cdaa0` | all-four-retained-frozen-validated-full-endpoints-and-exact-terminal-accounting |
+| `FINAL-FOUR-20261001` | completed | [protocol](../../docs/research/final-round-20261001/schedule.md) · [record](../../docs/research/final-round-20261001/four-base-results.md) | `83d4bfdcf251` | nine-complete-science-arms-five-qualifications-frozen-validated-all-six-exact-jobs-terminal-451-files-retained-N-B-full-four-base-panel-SG-R2-failures-preserved |
+| `FINAL-FOUR-SGR-20261001` | completed | [protocol](../../docs/research/final-round-20261001/replacement.md) · [record](../../docs/research/final-round-20261001/final-results.md) | `ce2b229ecad5` | all-seven-jobs-terminal-551-files-retained-twelve-full-science-six-separate-qualifications-frozen-validated-original-failures-preserved-common-J2-J3-J4-paired-and-seed-analysis-complete |
+| `OCTOBER2-20261002` | completed | [protocol](../../docs/research/review-20261002/schedule.md) · [record](../../docs/research/review-20261002/final-results.md) | `4ce73d8b8c81` | nine-full-science-three-own-qualifications-frozen-validated-four-executed-source-bundles-retained-all-fifteen-jobs-terminal-selected-replication-separate-two-fresh-topologies |
+| `OCTOBER3-20261003` | failed | [protocol](../../docs/research/review-20261003/schedule.md) · [record](../../docs/research/review-20261003/launch.md) | `1d484a5a6b10` | all-four-original-CPU-jobs-terminal-first-startup-failure-plus-three-approved-cancellations-zero-GPU-work-original-source-and-accounting-retained |
+| `OCTOBER3B-20261003` | active | [protocol](../../docs/research/review-20261003/schedule.md) · [record](../../docs/research/review-20261003/wave3-results.md) | `2c174791328f` | Original48/64 full arms; W3 CLOSED16/16 plus5 qualifications EXACT isolated own-frozen replay. Manager/infra/all4lanes COMPLETED0:0. Four initial panels favor SGR mean, NP wins2cases. Both repeat pairs favorSGR; two-topology two-seed mean favorsSGR while L1 alone favorsN. No NP repeat/population ranking/causality. All18SGRscience arms accept0; W3L4 executed4physicaltrials. New14+46science files,83runtime,184terminal hash-match;16exactcurves; predecessor gate passes. W3 actual239036GPU seconds; original closed total716991. W4managerPENDING/noGPU IDs; own future gates required. Prior bundles and submitted366 preserved.0Objective replay/0scheduler mutations; authorityunchanged. |
+| `FIFTH-20261003` | failed | [protocol](../../docs/research/review-20261003/fifth-lane.md) · [record](../../docs/research/review-20261003/fifth-lane.md) | `73902f65a16d` | All three ownjobs terminal,871GPU seconds,zero fullscience;600-second qualification optimizer returned with100trials8improvingfeasiblechildren4verifiedupdates; originalvalidator TypeError encoded-infinity; ownsource/raw68fileshashretained; repairedisolatedreplay validateswithoutnewObjectivecalls |
+| `FIFTH2-20261003` | active | [protocol](../../docs/research/review-20261003/fifth-lane.md) · [record](../../docs/research/review-20261003/fifth-lane.md) | `804176af1943` | prepared-only-source804176af-authorization-FALSE-no-jobs-admission-window-expired-October4-0035-Berlin-specific-relaunch-question-unanswered-no-automatic-extension |
+| `FIFTH3-20261004` | completed | [protocol](../../docs/research/review-20261003/fifth-lane-relaunch-20261004.md) · [record](../../docs/research/review-20261003/fifth-lane-results-20261004.md) | `7f0b72f0dc7c` | Three full14400-second science arms and600-second qualification own-frozen isolated replay exact;87 science files,29 qualification files,60 terminal allocation files with overlaps,90 source files. Nine complete curves exact endpoints;zero new Objective calls. All own jobs terminal, exact ownership/source/nonce/accounting/runtime/driver checks pass. H10 separate from selected matched historical contexts; original W3/W4 managers pending, heartbeat active. Full repository audit2149 passed,3 expected fixture warnings,154.22seconds;169 local document links and artifact/doctor/23-campaign graph/compile/diff/source/hash checks pass. |
+| `PBS-20261004` | completed | [protocol](../../docs/research/review-20261003/block-basin-overnight.md) · [record](../../docs/research/review-20261003/block-basin-results-20261005.md) | `48ff85be6c85` | Both full science arms and qualification EXACT own-frozen local replay; all3 jobs COMPLETED0:0. Selected W2L3/W2L4 endpoints0.44493178357691315/0.5494785409535149 lose all3 respective anchors;8complete matched curves exact. 290unique result/allocation files plus92source preserved; exact runtime/terminal/driver/source/nonce/accounting verified,0newObjectivecalls. Actual29698GPU seconds within36240cap; closed before09Berlin. 32267/27302accepted merit moves,72replayed transitions each,0gradients/0renewals; renewal unexercised. Original W3 running and W4 pending; heartbeat ACTIVE. |
+| `GHB-20261005` | failed | [protocol](../../docs/research/review-20261003/gradient-hop-pilot-20261005.md) · [record](../../docs/research/review-20261003/gradient-hop-pilot-20261005.md) | `654d46e45164` | All3own jobs terminal: manager2941250/GPU2941259FAILED1:0;infra2941252COMPLETED0:0. Actual209GPU seconds. Own95source and51failure files hash-preserved; own frozen terminal/runtime checks and expected qualification rejection replay with zeroObjective calls. Q partial1.689seconds is not valid endpoint;0fullscience arms. Local writable-array repair passes2177tests/3warnings; corrected isolated package prepared. GHB2 proposal FALSE/unsubmitted, cumulative ceiling53249below54000. Original40/64 independently active. The unapproved GHB2 latest-start window October5 16:30Berlin expired unsubmitted; prepared package and FALSE proposal preserved, no extension. |
+| `GADE-20261005` | active | [protocol](../../docs/research/review-20261003/gradient-de-lane-20261005.md) · [record](../../docs/research/review-20261003/gradient-de-launch-20261005.md) | `f7180248127f` | source-retained-independent-infrastructure-completed-method-qualification-pending |
 
 Exact local retention paths and counts are listed in `catalog/current_campaigns.json`; some retained bytes are intentionally local and are not present in a clean clone.
 
@@ -27,6 +44,7 @@ flowchart TD
   ARCHITECTURE_SEARCH_001R_QN["ARCHITECTURE-SEARCH-001R-QN: QN-only numerical initialization validation repair\nboth-arms-terminal-curves-verified-raw-retention-pending"]
   CMA_POPULATION_001["CMA-POPULATION-001: Adaptive CMA proposal populations before complete native refinement\nfailed-wrapper-contract-validated-followups-skipped"]
   CMA_POPULATION_001R["CMA-POPULATION-001R: Preserved-fingerprint repair of adaptive CMA proposal comparison\ncompleted-validated-retained-gate-rejected"]
+  DEADLINE_PANEL_20260928["DEADLINE-PANEL-20260928: Fresh S/N panel and full-budget initial-refinement comparison\ncompleted"]
   EXP_041["EXP-041: Fixed 20 and 60 percent state resets\npassed"]
   EXP_043["EXP-043: Remove the second reset\nrejected"]
   EXP_044["EXP-044: Add a third reset\nrejected-probe"]
@@ -98,26 +116,42 @@ flowchart TD
   EXP_122["EXP-122: Fixed refinement and native correction-clock interaction with repeat controls\ncompleted-development-gate-failed-local-closure-pending"]
   EXP_123["EXP-123: Conservative fixed refinement with numerical sensitivity gate and native repeats\ncompleted-development-gate-failed-local-closure-pending"]
   EXP_124["EXP-124: Correlated donor proposals before native refinement\ncompleted-validated-retained-gate-rejected"]
+  FIFTH_20261003["FIFTH-20261003: Additional overnight F5 feasible archive rescue pilot\nfailed"]
+  FIFTH2_20261003["FIFTH2-20261003: Prepared F5 validator repair awaiting specific relaunch approval\nactive"]
+  FIFTH3_20261004["FIFTH3-20261004: October 4 authorized repaired fifth-lane relaunch\ncompleted"]
+  FINAL_FOUR_20261001["FINAL-FOUR-20261001: Four fresh bases and predeclared N/SG seed replication\ncompleted"]
+  FINAL_FOUR_SGR_20261001["FINAL-FOUR-SGR-20261001: One repaired SG replacement on original J2/J3/J4\ncompleted"]
   FIXED_EXISTING_003["FIXED-EXISTING-003: Fixed proposals on420 using a verified historical native control\nrunning-scoring"]
   FIXED_REPLICATION_002["FIXED-REPLICATION-002: Two fresh matched fixed-proposal comparisons in a bounded second lane\nterminal-mixed-panel-harm-gate-failed-raw-retention-active"]
   FLIGHT_SEARCH_001["FLIGHT-SEARCH-001: Three complete search policies and reserved controls\ncompleted"]
   FOLLOWUP_WAVE_001["FOLLOWUP-WAVE-001: Matched donors and constrained power\ncompleted"]
   FRESH_PAIR_001["FRESH-PAIR-001: One fresh public-case U/N comparison\ncompleted"]
-  FRESH_PANEL_001["FRESH-PANEL-001: Submission 213 versus H on new public topologies\nactive"]
+  FRESH_PANEL_001["FRESH-PANEL-001: Submission 213 versus H on new public topologies\nfailed"]
+  FRESH_PANEL_FU_001["FRESH-PANEL-FU-001: Four public cases with unchanged U and F challengers against retained S\ncompleted"]
+  FRESH_PANEL_H_001["FRESH-PANEL-H-001: Four H continuations matched to retained public controls\nfailed"]
+  GADE_20261005["GADE-20261005: Independent gradient-assisted differential evolution on nine known contexts\nactive"]
+  GHB_20261005["GHB-20261005: Independent gradient-guided basin-hopping three-arm pilot October5\nfailed"]
   LANDSCAPE_SEARCH_002["LANDSCAPE-SEARCH-002: Post-relaxation basin transitions and persistent exploratory/quiet gradient exchange\nrunning-two-initial-arms-two-followups-queued"]
   MATURATION_SEARCH_004["MATURATION-SEARCH-004: Delayed admission of matured population offspring alongside continuing parents\nsubmitted-two-successor-arms-dependency-queued"]
   NEXT_SEARCH_001["NEXT-SEARCH-001: Proposed fixed-proposal comparison on reserved public cases\ncancelled-before-scoring"]
   NEXT_WAVE_001["NEXT-WAVE-001: Paired clock check and distinct-method screen\ncompleted"]
+  NIGHT_REFINE_001["NIGHT-REFINE-001: Independent incumbent refinement with matched controls and fresh cases\ncompleted"]
+  OCTOBER2_20261002["OCTOBER2-20261002: Three-method full-budget replication on selected J2 and fresh K2/K3\ncompleted"]
+  OCTOBER3_20261003["OCTOBER3-20261003: Four-wave fresh-panel schedule through October 7\nfailed"]
+  OCTOBER3B_20261003["OCTOBER3B-20261003: Corrected four-wave fresh-panel schedule through October 7\nactive"]
   OVERNIGHT_WAVE_001["OVERNIGHT-WAVE-001: Portfolio mechanism and breadth on measured cases\ncompleted"]
+  PBS_20261004["PBS-20261004: Independent physical block basin search overnight October4–5\ncompleted"]
   POL_ADAM02["POL-ADAM02: Clipped Adam 0.2 control\nretained-control"]
   PROJECTED_SEARCH_003["PROJECTED-SEARCH-003: Normalized-coordinate spectral projected population search on native423/424 controls\nrunning-first-arm-followup-queued"]
   PROPOSAL_FOLLOWUP_001["PROPOSAL-FOLLOWUP-001: Fresh fixed-proposal replication and differential evolution hybrid\nterminal-raw-retained-de-replay-closure-pending"]
   QUOTA_DEV_001["QUOTA-DEV-001: Three measured-case Q arms\ncompleted"]
+  ROUND3_REPEAT_20260930["ROUND3-REPEAT-20260930: Four second-seed N/R repeats on F1 and F3\ncompleted"]
   SECOND_WAVE_001["SECOND-WAVE-001: Three complete methods on measured topology 426\ncompleted"]
   STALLED_CHAINS_001["STALLED-CHAINS-001: Main-search stalled-chain reallocation pilot\ncompleted-validated-retained"]
   STALLED_CHAINS_002["STALLED-CHAINS-002: Conditional overnight full-budget stalled-chain pair\ncompleted-validated-retained"]
   SUB_42["SUB-42: Prefix20 current reset60\nsuperseded"]
   SUB_48["SUB-48: Archive20 archive60\nevaluated-organizer-email-0.885837-rank-31-of-43"]
+  SUNDAY_POWER_001["SUNDAY-POWER-001: Submitted mixed-clock policy with bounded optical interventions\ncompleted"]
   ARCHITECTURE_SEARCH_001 -->|redirected_to| ARCHITECTURE_SEARCH_001R_BASIN
   ARCHITECTURE_SEARCH_001 -->|redirected_to| ARCHITECTURE_SEARCH_001R_QN
   EXP_041 -->|motivated| EXP_043
@@ -187,15 +221,32 @@ flowchart TD
   EXP_112 -->|unchanged_submission_candidate_followup| EXP_114
   EXP_116 -->|reviewed_cross_backend_identity_validator_repair| EXP_116R
   EXP_116R -->|remaining_cases_after_validated_calibration| EXP_117
+  FIFTH_20261003 -->|validator-repair-prepared-not-launched| FIFTH2_20261003
+  FIFTH2_20261003 -->|expired-preparation-followed-by-new-human-authorized-relaunch| FIFTH3_20261004
+  FIFTH3_20261004 -->|motivated-new-distinct-search| PBS_20261004
+  FINAL_FOUR_20261001 -->|followed-by| FINAL_FOUR_SGR_20261001
+  FINAL_FOUR_SGR_20261001 -->|motivated-replication| OCTOBER2_20261002
   FIXED_REPLICATION_002 -->|motivated| ARCHITECTURE_SEARCH_001
   FOLLOWUP_WAVE_001 -->|provides-H-reference-for| FRESH_PANEL_001
+  FRESH_PANEL_001 -->|retained-controls-for| FRESH_PANEL_FU_001
+  FRESH_PANEL_001 -->|retained-controls-for| FRESH_PANEL_H_001
+  FRESH_PANEL_001 -->|retained-controls-for| SUNDAY_POWER_001
+  FRESH_PANEL_H_001 -->|motivated| FRESH_PANEL_FU_001
+  FRESH_PANEL_H_001 -->|motivated| SUNDAY_POWER_001
   NEXT_SEARCH_001 -->|pivoted-to| QUOTA_DEV_001
   NEXT_WAVE_001 -->|motivated| FOLLOWUP_WAVE_001
+  OCTOBER2_20261002 -->|motivated-fresh-breadth-and-seed-replication| OCTOBER3_20261003
+  OCTOBER3_20261003 -->|startup-corrected-with-new-approved-identities| OCTOBER3B_20261003
+  OCTOBER3B_20261003 -->|retained-N-controls-and-raw-evidence-for-new-authorized-policy| GADE_20261005
+  OCTOBER3B_20261003 -->|separate-authorized-follow-up-mechanism-pilot| FIFTH_20261003
+  PBS_20261004 -->|mechanism-lessons-and-public-resource-helper-lineage| GADE_20261005
+  PBS_20261004 -->|motivated-independent-gradient-hop-pilot| GHB_20261005
   POL_ADAM02 -->|control_for| EXP_041
   PROPOSAL_FOLLOWUP_001 -->|motivated| FIXED_EXISTING_003
   QUOTA_DEV_001 -->|followed-by| SECOND_WAVE_001
   SECOND_WAVE_001 -->|motivated| NEXT_WAVE_001
   SUB_42 -->|superseded_by| SUB_48
+  SUNDAY_POWER_001 -->|motivated-independent-refinement| NIGHT_REFINE_001
 ```
 
 Machine-readable current records: [`current_campaigns.json`](../../research_artifact/catalog/current_campaigns.json).

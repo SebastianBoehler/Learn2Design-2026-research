@@ -248,6 +248,20 @@ experiment adapter decides which result files are actually required, validates
 those files, and binds exact cleanup paths before cleanup can become permissible.
 There is no generic campaign-tree or evidence-bundle hashing requirement.
 
+## Overnight schedule autonomy
+
+User direction, September 29, 2026: deploy the whole approved overnight schedule
+before leaving it unattended. Validation and dependent-stage dispatch must run
+on the cluster and survive workstation disconnection, expired SSH authentication
+and login-node reboot. Plain Slurm success dependencies do not replace scientific
+validation. Preserve the approved order, concurrency/allocation caps, cutoff,
+exact job identities and failure-stop rules. Durably retain and validate stage
+outputs on the cluster before releasing its successor; off-cluster transfer can
+resume independently when SSH returns. Verify this control flow before launch.
+This is a requirement for future campaigns, not permission to edit frozen active
+controllers or expand an existing campaign. DEADLINE-PANEL's September 29 delay
+is recorded in [its launch record](../research/2026-09-28-deadline-launch.md).
+
 ## Runtime and terminal provenance
 
 Before the first Objective evaluation, persist an immutable runtime/identity

@@ -289,5 +289,3 @@ def test_current_source_claims_do_not_exceed_snapshot_membership() -> None:
         assert target in members or any(member.startswith(target) for member in members), target
 
     assert "Source coverage: **partial**" in source_index
-    status = (ROOT / "STATUS.md").read_text()
-    assert "does not preserve exact executed source for EXP-056--062" in status

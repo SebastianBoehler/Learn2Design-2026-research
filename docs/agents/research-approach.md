@@ -1,312 +1,495 @@
 # Research approach
 
-Current reasoning guide, updated September 26, 2026. `STATUS.md` contains current
-operational facts; frozen raw records establish what actually ran. This guide
-supersedes historical recommendations, not their measurements or gate receipts.
+Revised October 4, 2026. `STATUS.md` holds current operational state and
+submission decisions. This guide holds reusable reasoning; dated reports and
+original gate outcomes remain historical evidence.
 
-## Optimize the complete decision problem
+## Target and legal design space
 
-The target is best physically feasible loss after **14,400 scored seconds**,
-then mean performance on unseen topologies. Search includes proposals,
-coordinates, local updates, optimizer memory, population management, allocation
-and implementation cost. The method is free to be redesigned from first
-principles; neither Adam nor the latest architecture is mandatory.
+For an outcome-exposed development panel, exact retained N anchors can free the
+new allocation for candidate coverage. Match topology, starting design and
+optimizer seed; retain allocation-date differences and avoid fresh-generalization
+claims. The [GADE preregistration](../research/review-20261003/gradient-de-lane-20261005.md)
+uses nine fixed case indices from completed W1–W3, with no new N runs. Persistent
+trajectories and measured child admission are hypotheses awaiting qualification
+and full-horizon results, not conclusions from isolated large NP wins.
 
-Use the [contract/design-space map](../research/2026-09-22-contract-design-space.md)
-to distinguish official limits from our own experiment choices. Public-context
-initialization, pretrained models, custom coordinates/penalties and timed public
-JAX loops are available within their documented contracts. Do not promote a
-conservative implementation choice into a competition prohibition.
+Optimize minimum physically feasible logged loss within **14,400 scored seconds**,
+then the arithmetic mean across competition topologies. Negative losses are valid;
+use signed paired differences, not percentages across zero. A no-feasible case
+uses the organizer's same-topology random-search replacement; if unavailable
+locally, report the missing value and incomplete aggregate rather than drop it.
+See [scoring](../scoring.md) and [submission rules](../submission.md).
 
-Ask: from this state, with this much time left, which action is likely to improve
-the final result? Raw starting loss, surrogate fit, throughput, short progress and
-an attractive mathematical analogy are diagnostics, not the objective.
+Current official [submission](https://github.com/artificial-scientist-lab/Learn2Design-2026/blob/main/docs/submission.md),
+[scoring](https://github.com/artificial-scientist-lab/Learn2Design-2026/blob/main/docs/scoring.md)
+and [Objective API](https://github.com/artificial-scientist-lab/Learn2Design-2026/blob/main/docs/dfbench/Objective-API-Reference.md)
+were checked October 2. Use their lifecycle and resource contracts:
 
-Use first-principles physics, mathematics, ML and systems reasoning together.
-Check the actual public interface and observed bottleneck before importing an
-algorithm from another field. State assumptions and what would falsify them.
+- Public context, context-based initialization, pre-run setters and supplied
+  warmups are available before logging. Instance scoring, raw-callable acquisition
+  and custom evaluation compilation occur after `start_logging()`.
+- Use the supplied Objective; do not bypass it, import the simulator directly,
+  encode private topology knowledge or change the supplied topology.
+- Public donors, pretrained policies, alternate initializers, legal coordinate
+  mappings, penalties, gradients, Hessians and timed public JAX loops are available.
+  Box bounds and sigmoid mappings do not guarantee physical feasibility.
+- Precision, Adam, chain/batch counts, proposal budgets and observer modes are
+  method choices. The documented H100 batch measurements are not API caps.
+  Sparse-call and early-finishing policies can have legitimate endpoints.
+- Official H100/CPU/memory/container limits govern deployment. An A100 research
+  allocation is a measured runtime, not proof of H100 transfer.
+- Qualify resource identity against the live Slurm daemon: CUDA visible ordinal
+  zero supplies the allocated GPU PCI identity; Slurm global ordinals need not
+  match NVML indices. Freeze whole-minute wall times and distinguish requested
+  RAM from the exact cgroup hard cap (Galvani currently applies 105% with page
+  rounding). Reject differing limits while preserving the raw probe. See the
+  [Round 3 qualification receipts](../research/2026-09-29-round3-galvani-launch.md).
+  Test controller preparation and driver admission together: separate tests
+  missed their conflicting ownership of the result directory, aborting job
+  2925682 before any worker launch.
+  For an unattended campaign, put the initial queued infrastructure gate and
+  dependent controller dispatch inside an allocated CPU Slurm manager as well
+  as putting science workers/validators in their own GPU allocations. Preserve
+  healthy controller lifetimes when another lane cannot dispatch; an exception
+  in the CPU manager otherwise terminates its cgroup descendants. The new
+  manager's local failure tests and live four-lane bootstrap are recorded in the
+  [four-lane launch](../research/final-round-20261001/launch.md). The
+  [W3 scheduled startup](../research/review-20261003/wave3-startup.md) also
+  reproduces the own predecessor and infrastructure gates from retained evidence.
+  Infrastructure admission, method qualification and complete endpoint performance
+  are separate evidence.
+  A successful infrastructure gate on one node does not qualify another allocated
+  step. Capture GPU masks and cgroup identity before CUDA imports at every entry
+  boundary. October 2's binding-only amendment also failed before Objective;
+  device visibility cause remains unproven. Preserve healthy qualified lanes and
+  distinguish runtime failure from method evidence. A later explicitly requested
+  source excludedcn213 and passed new allocated CUDA captures on cn225/cn240;
+  that restores operation without identifying the exact cause. See the
+  [allocated CUDA failures](../research/review-20261002/runtime-failure.md).
 
-## Evidence horizons: short screens do not reject four-hour ideas
+Separate five kinds of constraint: **official/API**, **user resource authority**,
+**historical preregistration**, **method design**, and **research diagnostics**.
+Only apply each within its scope. A method's unsupported mode is an implementation
+limitation; fix or replace its wrapper rather than narrowing every experiment.
+The [restriction audit](../research/2026-09-28-self-imposed-constraints-audit.md)
+records concrete examples, including the inherited 1–8 source-power filter.
 
-User clarification September 22: ideas tried only for 10–45 minutes must not be
-labeled tested/rejected **at the competition horizon**. Their four-hour
-performance remains untested. The same principle applies to any truncated run.
+For loss-landscape teaching, separate a measured physical slice from a projection
+of a full-dimensional trajectory. Paths lie on a slice only when all other
+physical coordinates stay fixed during optimization. Display sampled feasibility
+and interpolation explicitly; retain evaluated parent identities for replacement
+connections. A short CPU population run can contain only two accepted batches,
+even with expanded screening omitted. That can illustrate candidate ancestry,
+but cannot establish the longer-horizon effect of Adam correction-counter resets.
+See the [three-round teaching preview](../research/2026-10-03-rounds-visualization-preview.md).
+Choose coordinates for the explanatory question: the preview's reflectivity
+raster has one sampled minimum, while an additional tuning slice reveals narrow
+interference structure. Increasing resolution alone does not reveal directions
+held fixed. Periodic copies can look like separate valleys without establishing
+distinct basins. Do not place trajectories from one slice on another measured
+surface; compatible paths require optimizer evaluations on that same slice.
 
-| Evidence | Legitimate conclusion |
+## Experiment decisions and controls
+
+Before compute, state the bottleneck, plausible alternatives, complete policy,
+charged work, comparator, panel, horizon and outcome that changes the next decision.
+Keep mechanics admission separate from the full-budget performance question.
+Architectural comparisons may change several components; attributing a gain to one
+component requires a suitable intervention, not just a plausible explanation.
+
+**S is submission 213**, identified by `submissions/history/submission-213.json`.
+The current submitted artifact is N (366), identified by
+`submissions/current/manifest.json`; method letters retain their original campaign identity.
+Qualify reused method letters by campaign/source. For a replacement decision,
+compare the complete candidate with S and any stronger complete reference relevant
+to the claim. Reproduce strong external baselines early, with attribution.
+
+Reuse comparable controls: same topology/base, seeds, horizon and materially
+comparable runtime. Rerun or replicate when it answers a variance or comparability
+question. A per-case historical best-of-method envelope is attainability evidence,
+not an executable baseline every challenger must beat. Official Round 2 controls
+remain useful, but the organizer-repaired S source was not released; exact official
+byte reproduction and A100-to-H100 transfer remain unverified.
+
+The official target has no mandatory win-count, harm, throughput or repeat-spread
+veto. Report these as risk diagnostics; a stricter advancement rule must be an
+explicit research decision. Preserve old gate outcomes without turning them into
+permanent family bans. Permission to upload remains separate from scientific merit.
+
+For Round 3, the user's September 29 objective is a different, credible method
+with plausible performance upside and useful development feedback. The public
+checkpoint and final submission are separate decisions: uncertain local superiority
+does not by itself justify defaulting to S. Evaluate expected performance,
+information value and deployment readiness separately; novelty alone is not evidence
+of improvement. The official final evaluation uses the last entry before October 15
+AoE, independently of intermediate rankings ([timeline](https://github.com/artificial-scientist-lab/Learn2Design-2026#timeline),
+[scoring](https://github.com/artificial-scientist-lab/Learn2Design-2026/blob/main/docs/scoring.md),
+rechecked September 29). New rounds use different cases, so changes in monthly
+scores do not isolate a method's effect. Preserve local matched comparisons.
+
+## Evidence horizon and sampling
+
+| Evidence | Supported claim |
 |---|---|
-| Local test / zero-evaluation probe | Implementation or infrastructure behavior only |
-| Short scoring run | Activation, feasibility, runtime and performance at its recorded cutoff |
-| Interrupted four-hour attempt | Observed prefix and failure; no complete four-hour comparison |
-| Complete valid four-hour pair | Whole-policy effect on that case/runtime/configuration |
-| Repeated, untouched full-budget panel | Broader evidence at the scope actually tested |
+| Unit test or unscored probe | Implementation or identity behavior |
+| Short scored prefix | Mechanics, cost and loss at that cutoff |
+| Interrupted run | Retained prefix and observed failure |
+| Complete four-hour comparison | Policy effect on that case/runtime |
+| Repeated representative panel | Broader evidence at that sampling scope |
 
-Keep every historical outcome and frozen gate. A gate stopping its campaign did
-not permanently disqualify a family. Reopen ideas excluded solely by short-loss
-screens without requiring a cosmetic algorithm change to justify reconsideration.
-Do not automatically rerun broken code: fix and verify the diagnosed defect first.
-Nor should a known full-budget loss be relabeled short or erased.
+A short loss does not reject a four-hour idea. Preserve the nominal policy schedule
+when taking a diagnostic prefix. Conversely, a working local mechanism does not
+erase a measured full-budget loss. Distinguish mechanism, whole-policy performance
+and causal explanation throughout the report.
 
-In new summaries always name **candidate horizon**, cases, comparator and validity.
-A campaign containing four-hour *reference* runs may still have only a short
-candidate test (EXP121 selection is such a case). If the executed horizon cannot
-be verified, say unknown rather than treating the idea as exhausted.
+Choose the cohort for the question. Freshness, corpus overlap, source count and
+curated stress selection are descriptors or deliberate inclusion choices, not
+universal legality gates. Record the sampling rule and selection history. A later
+outcome-blind cohort can reduce selection bias without discarding old controls.
 
-Short runs remain useful for detecting defects and measuring cost. Early loss
-alone cannot settle advancement/rejection for four-hour performance; any proposed
-triage rule must account for known rank reversals. An intended four-hour policy
-must retain its nominal schedule during a diagnostic prefix. Previously stopped
-jobs remain stopped; a new full-budget test needs a newly approved schedule.
+Predeclare repeat handling: average repeats within topology, then weight topologies
+equally. Retain missing and failed cases in the accounting. Report per-case deltas,
+mean, dispersion and influential-case sensitivity; separate stress and fresh groups.
+Repeated seeds add replication, not new topologies. Small adaptively reused panels
+do not establish the hidden sampling law or predict leaderboard rank.
 
-Evidence: fixed423 is behind at one hour and strongly ahead at four; BASIN424
-leads early and loses at four. See the complete curves linked from `STATUS.md`.
-This does not imply every slow starter will win or every experiment deserves a run.
-The [September23 complete scalar curves](../research/2026-09-23-overnight-curve-analysis.md)
-place fixed423's final crossover at74.8minutes and RELAX424's loss of its lead at102.5.
-All four new overnight policies lose native on both reused cases at four hours.
-MATURE's hour-long protection activated without benefit; SPG's low trial acceptance
-identifies a step/acceptance question, not a physical diagnosis. Full local raw
-replay remains pending. New algorithms must discriminate a different hypothesis
-or a supported correction rather than treating activation as effectiveness.
-The [first flight result](../research/2026-09-23-flight-afternoon-results.md) adds
-a stronger late-recovery example: COUPLING423 is at1.375526 after two hours but
-finishes0.162523, beating native0.356683. JOINT423 finishes0.106787; fixed remains
-best at-0.206510. These are single reused-case policy effects, not submission
-replacement evidence. A two-hour loss screen would misclassify COUPLING here.
-The [completed two-case flight panel](../research/2026-09-23-flight-evening-results.md)
-shows the complementary breadth risk: JOINT's 423 win is offset by a 0.254729
-harm versus native on 424, leaving its mean slightly worse than native.
-COUPLING improves the two-case mean by 0.081348 but harms 424 by 0.031464;
-fixed retains the best mean with its own 424 harm. A strong complete result on
-one case cannot substitute for a broader panel or the submission comparator.
-The first matched [425 controls](../research/evidence/2026-09-23-flight-425-controls.json)
-show fixed proposals finishing 0.033458 below submission 213 and 0.218138
-below native after four hours on one new case. This strengthens fixed proposals
-as a candidate for the prospective broader panel; it does not settle its
-cross-topology mean, worst-case harm or official H100 transfer.
-The subsequent [complete 425/426 panel](../research/2026-09-24-flight-final-results.md)
-resolves that tentative signal negatively for this pair: fixed loses 426 to
-submission 213 by 0.121760 and its two-case mean is 0.044151 worse. DE,
-COUPLING and JOINT also lose both new cases to the submitted policy. Keep the
-425 win visible as a real case-specific result while requiring wider evidence
-before policy replacement; do not automatically reject all proposal families.
-The full [September 24 retention receipt](../research/evidence/2026-09-24-full-retention.json)
-also separates exact file/array/Objective-curve validation from platform-exact
-transition replay: all 29 newly retained science/pilot arms pass the former;
-candidate transition equality can diverge at one ULP on macOS even when the
-same source passed replay on Galvani. Preserve both outcomes explicitly.
-The [September 24 specialist reviews](../research/2026-09-24-next-mathematics.md)
-and [Q development preregistration](../../lab/quota_dev/preregistration.md)
-turn this panel into a development test of origin-stratified fixed-proposal
-admission against previously measured controls. On 425/426, the
-fixed policy admitted zero original-screen starts; on 426 it chose all 16 from
-one proposal island. The strong 423 fixed result also chose one island, so
-concentration is a candidate bottleneck, not an established cause. The user
-cancelled the fresh Q/S/U schedule before its science arms began to first test
-Q at full horizon on known423/425/426 controls. This is development evidence;
-427/428 remain untouched for a later generalization gate. No hidden-topology
-rank follows from the reused-case panel.
-The [complete Q development results](../research/2026-09-24-q-development-results.md)
-now show that its validated origin-stratified quota improves native on 423/425
-but loses to the best retained full-budget control on all three measured cases.
-Do not promote Q on this panel. Preserve its activation as mechanism evidence;
-test a different proposal allocation or continuation mechanism against the
-strongest control rather than treating a native-only gain as frontier progress.
-Q and U acquired array-identical screen/proposal sets; only 2–3 of U's 16
-selected starts survived Q's final admission on each case. All U starts were
-still in Q's retained pool, so the quota chose different final starts rather
-than missing proposal information. Q's four native starts were only a subset
-of N's 16, and Q425's slight two-hour lead over U became a four-hour loss.
-Origin breadth at admission is therefore a costed hypothesis, not a free
-robustness guarantee; early continuation value is informative but still not
-the competition horizon.
-The subsequent [complete 426 second wave](../research/2026-09-24-second-wave-results.md)
-shows PORTFOLIO narrowly beating native by 0.005108 only after 3h41m. Its
-winning proposal-partition chain descended from a later public-donor restart,
-not demonstrably from its original fixed proposal. REFINE's early continuation
-reordered admissions but did not beat native or submission 213; DRIVE's accepted
-physical profiles did not improve the whole policy. Keep mechanism activation,
-lineage attribution and four-hour endpoint separate, and do not extrapolate
-one known-topology advantage to the hidden ten-topology mean.
-The [September 24 independent raw review](../research/2026-09-24-overnight-wave-review.md)
-reconciled 39 endpoints and the second-wave hashes. P's narrow 426 win arrived
-through a later donor restart and is not evidence that its initial fixed
-proposal was itself the winning source. Retaining survivor moments has a
-measurable one-step geometry effect, but EXP113 supplies a contrary full-budget
-precedent in a different policy. Preserve both facts until the registered
-P/M/T full-horizon panel on known426/425/423 resolves their interaction.
-The [exact-seed P426 full repeat](../research/2026-09-25-overnight-wave-426-repeat.md)
-then finished 0.405114 versus the prior 0.154376 despite identical acquisition,
-admitted starts, seeds and algorithm fork. The gradient first differed only at
-roughly 1e−13, but the loss trajectory diverged by step 2 and later donor
-decisions changed. Treat tiny one-run margins as fragile until replication;
-do not attribute this spread solely to GPU noise, telemetry or wall-clock
-timing without a controlled contrast. The frozen remaining panel subsequently
-completed.
-The [completed nine-arm overnight panel](../research/2026-09-25-overnight-wave-results.md)
-then found P/M/T three-case means .155080/.089729/.345452 versus fixed U
-.055025. P's 423 win does not offset 425/426 harm. M425's lead predates its
-first memory-retention event, though retained states verify the later local
-smoothing; T's early time advantage does not ensure a four-hour win. The
-[mathematics audit](../research/2026-09-25-next-mathematics.md) traced paired
-P/M initial coordinate drift almost entirely to the optimizer's continuous
-wall-clock learning-rate schedule. Treat elapsed time as part of the policy's
-state and control it in future comparisons; do not infer that this first
-perturbation alone explains endpoint differences.
-The complete [NEXT-WAVE-001 panel](../../STATUS.md#active-next-development-wave)
-and [independent reviews](../research/2026-09-25-followup-mathematics.md)
-separate mechanism activation from endpoint benefit. C's first update follows
-its registered update-index cooling exactly, but C426 finished .405152 versus
-contemporary P .375429 and retained N .159484; C425 .174532 still lost to U425
-−.032796. C also changed its starting step size, so the complete C/P contrast
-does not isolate timing as an endpoint cause. U426 repeated at .277578 versus
-its prior .404380, still behind N; continue to measure repeat variability.
-L425 executed Lookahead and R425 produced 16 feasible near-parent routing
-children, yet their endpoints .410890/.181265 both lost to U425. R's narrow
-.004077 lead over historical N425 lacks a contemporary parent and does not
-identify the routing child as the final winning cause. See the
-[ML](../research/2026-09-25-followup-ml.md),
-[physics](../research/2026-09-25-followup-physics.md), and
-[systems](../research/2026-09-25-followup-systems.md) reviews. The richer aux
-frames establish sampled power margins and feasible winners, but frames
-triggered by incumbent improvements are outcome-selected; analyze them apart
-from regular cadence frames. Current nested timing counters do not isolate aux
-overhead, GPU time or the cause of endpoint spread. Record narrow future-only
-timers without adding simulator calls.
-The [September 26 first read](../research/2026-09-26-followup-first-read.md)
-finds that H/F mechanisms activated but missed their strongest-reference gates;
-U427 lost to N427. Require repeatable complete-policy gains before promotion.
+## Supported lessons worth carrying forward
 
-## Compare fairly and preserve generalization
+- [October 3 complete W1 and paired repeats](../research/review-20261003/wave1-results.md):
+  N wins L1/L4, SGR wins L3 and NP wins L2. NP leads the four-topology initial
+  mean, but removing L2 changes the winner to N. Every leave-one-topology-out
+  initial mean favors N over SGR. SGR wins both separate second-seed pairs;
+  averaging seeds within L1/L2 then equally weighting topologies still favors N,
+  with a much smaller margin. Do not mix this two-seed subset with the initial
+  four-topology mean; NP has no repeat. Allocation differences remain, so these
+  four cases and two pairs do not isolate seed variance or establish a stable
+  population ranking. Keep broader predeclared coverage and paired repeats.
+  Exact SGR accepted no proposals in all six full science arms. Whole-policy
+  margins do not prove insertion or probe causality. SGR's initial L2 best arrived
+  0.831 seconds before budget end; N's L4 best arrived28.802 seconds before end.
+  Preserve full horizons rather than reject from prefixes.
+  The [complete four-case W2 panel and separate repeats](../research/review-20261003/wave2-results.md)
+  split initial winners: SGR wins L1/L4, N wins L2 and NP wins L3. NP leads
+  the initial mean; omitting influential L3 favors SGR. Every W2 initial
+  leave-one-topology-out mean favors SGR over N. Retain valid influential cases
+  and report the mean alongside sensitivity. N wins both separate W2 repeat
+  pairs, reversing L1's initial order. Average seeds within each topology before
+  equal topology weights; keep initial four-case, repeat-only two-case and
+  two-seed two-case subset summaries separate. NP has no repeat. Both W1
+  repeats favored SGR; seed/context stability remains unresolved. Allocation
+  differences and these small panels do not establish population ranking or
+  component causality. Keep broader predeclared coverage and paired repeats.
+  All12 completed SGR science arms across W1/W2 accepted zero proposals;
+  endpoint margins do not establish insertion benefit. N(L2)'s best arrived
+  1.527seconds before horizon; N/SGR(L4) improved until3.706/3.941seconds before
+  horizon. Preserve full four-hour horizons.
 
-- Reproduce the strongest complete reference, compare to the current submission,
-  and retain a strong alternative such as fixed+Adam where relevant. Beating a
-  weak comparator is not evidence of frontier progress.
-- Reused topologies with verified controls are efficient development anchors.
-  Match base, separate topology/optimizer seeds, runtime, horizon and source.
-  Repeats matter when small deltas or numerical variability affect the decision.
-- Repeatedly inspecting a public case adapts the human research policy to it,
-  even without training model weights. More inspected cases widen development
-  coverage but do not become fresh confirmation; freeze candidates before
-  drawing on an untouched topology group.
-- Equal seeds do not guarantee equal floating-point trajectories. Quantify
-  discrepancies relative to update scale; do not infer endpoint cause from byte
-  inequality, tiny sign flips or evaluation counts alone.
-- Reserve untouched topology groups before model/algorithm selection. Keep donor
-  retrieval, preprocessing, training and validation group-disjoint, including
-  known equivalent topologies and lineage links. Many correlated steps are not
-  many independent tasks. When graph-equivalence closure is unavailable, state that
-  explicitly and limit the claim to verified exact-topology/declared-lineage
-  exclusion; do not silently call that graph-disjoint confirmation.
-- Report per-case effects, equal-case means, worst harm and uncertainty. A large
-  win can coexist with a failed harm gate. Do not pool different panels/horizons
-  into a confirmation mean or turn two-case development into a rank forecast.
-- Loss can be negative. Prefer absolute paired deltas over percent reductions
-  across zero. A useful early curve and final endpoint answer different questions.
+- [October 3 independent raw and source review](../research/review-20261003/cross-review.md):
+  a rejected deterministic proposal can repeat once its radius reaches the floor
+  and its parent stays unchanged. K2's last three trials are one physical point;
+  two redundant iterations cost1.821956 scored seconds. End unchanged rejection
+  locally, but retain the exact old SGR ZIP as the replication reference and give
+  the correction a new source/qualification. Saved work does not prove endpoint
+  improvement. A matching frozen disk identity also cannot qualify a scheduler
+  observation: verify live cluster and exact live/accounting user/nonce fields
+  before treating numeric-job output as own campaign evidence. The local fixes
+  and independent regressions are source-safe; no frozen bytes were changed.
 
-## Separate architecture discovery from causal explanation
+- [October 1 mechanism qualification](../research/final-round-20261001/launch.md):
+  SG's allocated prefix passed its declared model/trial gate with five models,
+  five actual trials and zero accepted proposals. Report model evaluation,
+  accepted insertion and subsequent update as separate mechanism evidence;
+  a passing lifecycle gate does not establish the unexercised insertion path
+  or four-hour benefit. Keep its accelerated qualification events separate
+  from the full science schedule and preserve charged probe overruns. The
+  [first SG science failure](../research/final-round-20261001/sg-failure.md)
+  subsequently stopped at 12,964.870 seconds when its LP result failed a bounds
+  check. Qualification did not establish complete-policy reliability; preserve
+  that interrupted prefix without substituting it for a four-hour endpoint.
+  The [second-seed original SG J1 run](../research/final-round-20261001/r2-failure.md)
+  also failed at its third event after 12,963.943 seconds with the same guard.
+  This establishes recurrence on J1, not a universal physical-model failure.
+  Its lane stopped before both J2 repeats, so seed coverage is incomplete.
+  The compound exception does not identify which numerical bound failed. The
+  separately repaired [SGR qualification](../research/final-round-20261001/replacement.md)
+  also passed with five models/five trials and zero accepted proposals; its
+  unsafe-candidate rejection branch did not occur. Neither that safety branch
+  nor child insertion is established by this prefix gate. B's
+  allocated prefix entered all eight epochs and updated all 32 saved chains
+  with no recorded mechanism failures; this checks state exposure under its
+  short controller clock, not full-horizon endpoint benefit.
 
-Complete alternative policies may change multiple components coherently. That
-is a legitimate architecture comparison. A win establishes a policy effect;
-a later matched ablation is needed to identify the responsible mechanism.
+- [October 2 complete four-base N/B panel](../research/final-round-20261001/four-base-results.md):
+  B exposed all 32 saved chains through four complete horizons without recorded
+  mechanism failures, but N won three cases and the mean. B minus N +0.079456
+  stays positive when any one base is omitted; the three-base partial ordering
+  was more sensitive. State exposure alone is not endpoint benefit, and these
+  bundled policies do not isolate component causality. N's separate J1 repeat
+  differs by−0.144984, showing one-base seed sensitivity without a distribution
+  estimate. Four initial-seed development cases do not establish H100 transfer.
 
-For each proposed design record:
+- [October 2 complete repaired-SG comparison](../research/final-round-20261001/final-results.md):
+  SGR's common three-base mean improves over N by .017971 and B by .091019;
+  omitting J2 leaves only .001304 over N. No proposal entered the optimizer.
+  The [independent raw review](../research/review-20261002/physics.md) finds ten
+  trials but only five distinct physical points, all worsening sensitivity;
+  J2 violated already-modeled soft rows. Current-parent derivative correctness
+  was not independently checked. J2's first event changed slot archives despite
+  zero insertion: no accepted child does not mean no policy effect. J3 rejected
+  four records of one tiny numerical chart undershoot; original J1's candidate
+  remains unretained, so its precise cause is unresolved. CPU models differ and
+  SGR lacks seed replication. The [trajectory reconstruction](../research/review-20261002/optimization.md)
+  finds first value divergence around 114–119 seconds, before 7200-second probes,
+  after 130 matching value/feasibility rows. Matching seeds and early losses do
+  not prove matching coordinates or a common-state intervention. SGR's J3 lead
+  at three hours reversed at four. A no-probe twin tests the complete
+  probe/archive/time bundle; child insertion needs a separate intervention.
 
-1. Suspected bottleneck and evidence, including alternative explanations.
-2. Complete legal search policy and cost within the same four-hour clock.
-3. Predicted observable signature and a result that would change the next decision.
-4. Comparator, cases, repeats, learning split and source/runtime identity.
-5. Mechanism validation and full-budget performance evaluation separately.
-6. The decisive later component or interaction contrast, if the policy is promising.
+- [October 2 complete three-method comparison](../research/review-20261002/final-results.md):
+  SGR wins both outcome-blind fresh K2/K3 cases; equal-topology means are
+  SGR0.037224, N0.056524 and NP0.117931. This strengthens complete-policy
+  evidence beyond selected J2, whose two favorable seeds remain one topology.
+  There is one optimizer seed per fresh case; hidden-case breadth and H100
+  transfer remain untested. All nine science arms reproduce under own frozen
+  validators. No SGR proposal entered the optimizer in any case.
+  K2 made four feasible but worsening trials at two distinct points; K3 rejected
+  four tiny numerical chart undershoots before physical trial. K2/K3 events
+  changed none of the captured optimizer-state arrays; J2 refreshed archives.
+  All pairs match130initial value/feasibility batches, then diverge before
+  probes. These results do not isolate probe or insertion causality. The next
+  causal test needs an actual common complete state, including scheduling.
+  Cold derivative calls exceeded60-second probe targets on both fresh cases;
+  prediction fidelity, legal chart proposals and charged cost remain separate
+  requirements. NP led K2 at two hours and K3 at three hours but lost both
+  endpoints to SGR. N K2's best arrived6.12seconds before budget end.
+  Keep full horizons: early rankings and plateaus do not identify restart value.
 
-Do not assume separately attractive components add. Allocation, noise, learning
-rates, coordinates and memory interact and compete for time. Reserve effort for
-replication and broader testing as well as new architectures. Historical deferrals
-are revisable planning choices, not a fixed menu of allowed ideas.
+- [Fresh F/U/H evidence](../research/2026-09-27-astra-retrospective.md): complete
+  acquisition policies can lose despite attractive proposals; acquisition time
+  displaces refinement. Source-power probes can find immediate feasible gains
+  in both winning and losing full runs. Neither donor methods nor the power
+  family is categorically rejected by those particular policies.
+- [Sunday final review](../research/2026-09-27-sunday-final-review.md): identical
+  starts/seeds coexist with early trajectory divergence before intervention.
+  Wall-clock schedules, event-index randomness and small numerical changes
+  interact. Retaining a parent/archive does not preserve a displaced candidate's
+  counterfactual continuation. Late escape or missed escape alone proves no cause.
+- [Night comparison audit](../research/2026-09-28-night-comparison-audit.md):
+  selected stress cases plus filtered fresh cases form a descriptive panel.
+  Curves diverged before probes; local gains cannot be summed as causal endpoint
+  benefit. Richer observation cannot substitute for replication or matched
+  counterfactual continuations. Ongoing results belong in `STATUS.md`.
+- [Complete night refinement panel](../research/2026-09-28-night-refine-final-results.md):
+  P/Q lost both stress and fresh subgroup means despite direct feasible probe
+  improvements and zero live insertions. N2's P lead at two hours reversed by
+  four hours; intermediate ranking was insufficient. Neither charged cap was
+  exhausted. Greater unused allowances alone do not test deeper refinement;
+  changing activation, depth or continuation would constitute a new policy.
+- [Raw night profiling](../research/2026-09-28-night-mechanism-profile.md):
+  Q rejects all 40 trials at its two initial radii despite correct derivative
+  checks; it resets that scale at every probe and mostly pays startup cost.
+  P's best point is a model/finite-difference sample in 13/18 episodes. Count
+  every legal logged sample for score, but distinguish it from accepted-child
+  benefit. Saturation, wrapper time and event proximity are descriptive;
+  none by itself identifies the causal endpoint bottleneck.
+- [Complete method review](../research/2026-09-28-method-evidence-review.md):
+  N/S superiority changes across panels. Historical EXP121 C stopped at 2,700
+  seconds; the completed deadline panel below now supplies its four-hour comparison.
+  Initial refinement allocation is distinct from ongoing adaptive control.
+  Select later experiments from completed comparable evidence when useful,
+  but retain selection bias and compare methods on their common cases.
+- [Complete deadline S/N panel](../../run_data/deadline-panel/proposed-20260928-1000/derived/sn-panel-summary.json):
+  N wins the three-case mean by .087176 despite losing G1 and G2; its G3 gain
+  drives the aggregate, and excluding G3 reverses the ranking. Report the target
+  mean alongside influential-case sensitivity without inventing a win-count veto.
+  This single-seed panel does not establish repeatability or H100 transfer; compare
+  the subsequent C/R/U methods with S/N only on their common G1/G2 contexts.
+- [Complete deadline refinement panel](../research/2026-09-29-deadline-final-results.md):
+  R wins the C/R/U two-case selection and beats S's common-case mean by .021746,
+  losing G1 but gaining more on G2. U's G1 challenger lead reverses badly on G2.
+  Equal refinement evaluation counts do not make early candidate ranking a reliable
+  endpoint predictor. This nominates R, not a causal explanation or independent
+  confirmation. Keep the separate three-case N/S result separate; R has no G3.
+  The [independent raw-curve review](../research/2026-09-29-round3-evidence-review.md)
+  finds R still behind S on G2 at three hours before winning at four. R preserves
+  best-visited refinement points, not full optimizer trajectories; complete-state
+  continuation is a distinct intervention, not a conclusion from this result.
+- [Complete independent Round 3 fresh panel](../research/2026-09-30-round3-original-results.md):
+  N wins both full cases and their mean; R's gain over S on F2 does not offset
+  its larger F1 loss. The prior selected deadline panel's R nomination is not
+  independently confirmed. Method ranking is panel-dependent; use common-case
+  paired endpoints and influential-case sensitivity. Two single-seed cases do
+  not establish repeatability, hidden-score prediction or H100 transfer. The
+  [Completed F3 supplement](../research/2026-09-30-round3-final-results.md) also
+  favors N; N wins all three common N/R cases and every leave-one-case-out mean.
+  F3 was added after F1, runs N then R sequentially, and has no S arm. Keep its
+  three-case N/R analysis separate from the original S/N/R panel. Neither this
+  extension nor the agreement in ranking establishes hidden-score prediction. The
+  [complete second-seed F1 repeat](../../run_data/round3-repeat-20260930/retained/terminal/F1-comparison.json)
+  retains N’s win but reduces its N-minus-R advantage from -0.401475 to
+  -0.019444. The [complete second-seed F1/F3 repeats](../research/2026-09-30-round3-repeat-final-results.md)
+  both favor N, with a repeat-only mean difference of -0.050959 and a
+  topology-averaged F1/F2/F3 difference of -0.116084. Every leave-one-topology-out
+  mean favors N. R’s F1 best discovery arrived nine seconds before budget end.
+  Repeated ordering and a stable margin are separate claims; near-end prefixes
+  can misstate the final gap. Average repeats within topology, keep initial and
+  repeat-only analyses separate, and do not count optimizer seeds as new cases.
+- [Sunday mechanics](../research/2026-09-27-sunday-mechanics.md) and
+  [night mechanics](../research/2026-09-27-night-refine-mechanics.md): correct
+  autodiff does not ensure a finite step predicts well near saturated coordinates.
+  Measure local-model accuracy and cost at the intended representation and scale.
+- [Fresh-panel validation failure](../research/2026-09-26-fresh-panel-validation-failure.md)
+  and Sunday reconstruction discrepancies: science, diagnostics, finalization and
+  allocation status are distinct. A failed serializer or numerical audit does not
+  erase retained measurements, nor automatically validate the full experiment.
 
-## Learn across tasks, validate exact online utility
+- [September 30 overnight qualification failure](../research/overnight-20260930/qualification-failure.md):
+  exact algorithm ZIPs and matching package versions did not preserve runtime
+  behavior after launch exports changed. Keep a successful control's recorded
+  environment or preregister its change, and validate the measured settings
+  before Objective evaluation. Both new checks failed before scoring; these
+  failures do not estimate method performance. The introduced allocator setting
+  is a testable cause, not an established explanation.
 
-Learned proposals should predict distributions of useful regions or downstream
-refinement value, not average incompatible solutions or optimize predictor error
-alone. An allocator needs real continuation/action outcomes; observational traces
-do not reveal unchosen alternatives. Preserve uncertainty and delayed returns.
+- [Clean Round 3 execution review](../research/2026-09-30-clean-final-review.md):
+  all eight successful A100 arms recovered an oversized screen warmup through
+  batch 8. Exact source does not imply identical hardware execution paths.
+  R completed initial refinement but passed best-visited points into selection,
+  not complete optimizer-state continuations. Verify point/moments/age/RNG and
+  charged continuation semantics before attributing an effect to preservation.
 
-The public donor corpus has 29,650 rows but 12,437 exact topology strings; these
-are not automatically independent or canonically distinct tasks. Its endpoint
-records lack complete optimizer/action trajectories. See the
-[dataset audit](../research/2026-09-21-learning-data-readiness.md).
+- [Complete native-refinement panel](../research/overnight-20260930/final-results.md):
+  NR's 64×24 refinement cost 165.4–183.6 scored seconds and left fewer main
+  steps. It won O1, lost O2/O3 and worsened the equal-base mean by .009586.
+  Removing O2 reverses the mean: three single-seed bases do not establish a
+  stable population effect. Cost and step counts do not isolate the endpoint
+  cause. N led O1 at one hour but lost at four; NR led O2 at three but lost at
+  four. Preserve full-budget outcomes when evaluating pruning rules.
+  All nine N forecasts were created before endpoints and reconstruct from
+  frozen prefix-only rules. Recent-rate MAE improved to .005926 at three hours
+  on this panel, but at O2's two-hour cutoff the preceding 15-minute gain was
+  zero and the eventual additional gain was .170658. A short plateau is
+  insufficient evidence to stop. Forecast provenance and continuation accuracy
+  are separate from untested restart, method-switch or branch-allocation value.
 
-The public Objective supplies exact gradients. A surrogate's advantage against
-CPU finite differences does not demonstrate value against our batched evaluator.
-Charge online compilation, acquisition, inference, extra derivatives, recording
-and proposals. Measure useful work per scored second; padding fraction is not
-GPU-time fraction. Public aux autodiff may permit extra diagnostics, but their
-accuracy and cost need validation; do not invent access to optical field matrices.
+The donor corpus contains repeated topologies and optimized endpoints, not labels
+for unchosen actions. Complete observed histories can label unchanged-policy
+future gain, with source cohorts and topology-group validation kept explicit.
+Intervention values require supported action outcomes or controlled branches;
+forecasts alone do not label an unchosen restart or switch. See the
+[October 1 independent review](../research/final-round-20261001/optimization.md).
+Analogies and literature should supply a falsifiable mechanism, not another
+framework or untested router.
 
-## Operational and evidence discipline
+## Keep evidence and the harness economical
 
-Use only the supplied Objective and documented public context/lifecycle. Preserve
-actual feasible logging; box bounds do not enforce optical power feasibility.
-No instance scoring before logging, private simulator bypass, altered topology,
-or submission mutation without its explicit authority.
+The [observation implementation](../research/experiment-observation-20261005.md)
+distinguishes evidence used in method design from diagnostics exposed in reports,
+and campaign lineage from candidate ancestry inside a run. Future-only health
+and synchronized runtime helpers are available without modifying frozen methods.
+The offline GADE reader uses retained transition arrays and zero Objective calls;
+nonuniform event samples do not describe an unbiased time average. An analytic
+save/load continuation check validates one existing adapter's serialization,
+not universal campaign resumability or split-versus-uninterrupted equivalence.
 
-Frozen source/raw identities override derived text. Mechanism replay verifies
-execution, not improvement. Matching optimizer memory/age belongs to restored
-parameters, unless an explicit reset is the intervention. Distinguish recovered
-native warmup memory errors from scored failures using actual results and
-`lab/public_reference/phases.py`.
+Retain the executed source, configuration/seeds, topology/base identity, runtime
+and raw needed to reconstruct the claim. Hash immutable source/raw boundaries;
+do not require a new hash for every incidental summary. Exact byte identity is
+different from numerical reconstruction: use justified tolerances for recomputation
+without loosening source integrity or physical feasibility.
 
-Finish parallel edits and focused tests before freezing. Keep source fingerprints,
-archive hashes and script hashes distinct. Observe exact resource identities only
-within the requested campaign. Per-schedule authorization is not an indefinite
-GPU cap or a permit to expand; dependencies can continue without a laptop.
-Account allocations once, retain failures and raw hashes, and do not duplicate an
-active transfer. Current job details live in `STATUS.md` and source-bound receipts.
+Persist scientific records before optional analysis/telemetry. Report endpoint,
+mechanism checks, artifact integrity and allocation outcome separately. Missing
+provenance must stay explicit. Auxiliary samples may be sparse or outcome-selected;
+use Objective-admitted timely rows and each batch member's feasibility for scoring.
+W&B and optional observers never decide whether scientific evidence is retained.
+Charge submission-side diagnostics and extra work to the scored clock.
 
-## Literature access with parallel reviewers
+Template future deployment from the qualified executed environment, not a mutable
+file with the same module name. Qualify each lane's mechanics and successors
+independently; a shared all-mechanics barrier can block unrelated science. The
+[October 1 systems review](../research/final-round-20261001/evolution.md) records
+five live/frozen differences and the remaining dispatcher barrier. A local
+method-neutral runner does not establish isolated source closure, complete-state
+continuation or remote readiness.
 
-Personas identify exact primary papers and the question each would resolve.
-Brief each reviewer from current `STATUS.md`, the contracts and an exact raw
-receipt, rather than inheriting a dated action prompt. Require every proposed
-mechanism to name its measured horizon, competing explanation, predicted raw
-signature, full-budget comparator and accessed paper version. Distinguish a
-mechanics observation from an endpoint result in the final synthesis.
-The coordinating agent retrieves requested full texts through the user's
-university-authenticated in-app browser when needed, then shares locally retained
-text and source provenance with reviewers. Browser authentication does not
-transfer automatically to web search or sub-agents. Open primary manuscripts
-remain useful; distinguish them from the publisher version and record whether
-main text, methods or supplements were actually read.
+Preserve frozen artifacts and active retention dependencies. Build reusable future
+code in `lab/` without copying entire campaigns or imposing S-specific telemetry
+on unrelated methods. Tests should protect contracts and meaningful failure paths,
+not fossilize an old GPU cap, topology filter or advancement threshold.
 
-During China travel the connection can be very slow and some publishers may be
-unreachable. A timeout does not establish a paywall, missing entitlement or a
-regional block. Bound retries, record unresolved requests and revisit when access
-improves. Do not repeatedly ask for authentication merely because loading fails.
-Keep licensed article bodies in ignored local storage; commit citations, access
-metadata and original analysis, not full copyrighted texts. This browser-mediated
-workflow remains the default for later literature reviews after travel.
+Exercise real producer/consumer setup at deployment seams. The held-submit
+controller creates the result parent before releasing a manager; an empty parent
+is valid setup, while existing execution records deny duplicate work. The
+[October3 manager startup failure](../research/review-20261003/launch.md) passed
+static source and assignment checks but exposed a missing producer action in the
+fixture. Source closure and scientific qualification do not replace startup proof.
+The [GHB qualification failure](../research/review-20261003/gradient-hop-pilot-20261005.md)
+exposed another producer seam: JAX feasibility outputs can become read-only NumPy
+views. Copy public outputs before in-place mask updates. Analytic writable-array
+fixtures missed this; the regression now preserves the real read-only contract.
+No full GHB science ran, so the failure does not estimate optimizer quality.
+The [F5 pilot](../research/review-20261003/fifth-lane.md) completed its600-second
+ten-source qualification with8 improving feasible children and4 verified native
+continuations, then failed validation before any full science arm. Empty archive
+losses use typed infinity records; compare their retained numeric arrays and
+verify the encoding. Test the real empty-state producer, not only finite archive
+fixtures. Replay validators in their isolated frozen repository: dependencies
+inside a participant ZIP need not exist in the validator's repository closure.
+The [fresh repaired F5 qualification](../research/review-20261003/fifth-lane-relaunch-20261004.md)
+now passes its own frozen validator and isolated local replay:100 direct trials,
+8 feasible insertions and4 verified age-one updates. Its
+[three complete four-hour runs](../research/review-20261003/fifth-lane-results-20261004.md)
+also reproduce under the own frozen validator. Each records8 new
+parent-improving insertions,0 archive clones and4 verified continuations.
+F5 loses to all three matching historical W1L1/W1L2 anchors. Its separate
+full ten-source H10 endpoint0.3310533034 has no matching baseline and improved
+until52.990seconds before horizon. Mechanism execution and local parent
+improvement do not imply endpoint benefit. Keep selected matched contexts and
+H10 separate; none establishes population ranking or component causality.
+All own jobs are terminal and raw/source/runtime/driver/accounting retained;
+validation and retention require no additional Objective evaluations.
 
-## Keep the agent context current
+The [new physical block basin search](../research/review-20261003/block-basin-overnight.md)
+tests a separately designed value-only loop. Component-coupled polling, independent
+step adaptation and incumbent-protected donor renewal are hypotheses motivated by
+recorded mechanism gaps and seed/topology variation. Two deliberately selected
+historical cases provide contextual comparisons, not fresh-population evidence.
+Do not describe local tests, runtime qualification or a mechanism gate as endpoint
+superiority. The same complete horizons and preserved public/raw/source contracts apply.
 
-The [ARA alignment review](../research/2026-09-26-ara-alignment.md) records
-how the living workflow maps to agent-native research principles and which
-claim-to-evidence links to strengthen prospectively; it does not prescribe a
-new artifact schema.
+The [PBS qualification](../research/review-20261003/block-basin-overnight.md)
+replays64 measured proposal/selection/radius transitions and actual child
+continuation on one600-second context. Its1861 accepted merit improvements
+include the feasible-first constraint policy; do not label them distinct feasible
+endpoint gains. Donor renewal was not exercised. This qualifies the recorded
+mechanism, not the four-hour endpoint performance or every policy component.
+The [two full PBS cases](../research/review-20261003/block-basin-results-20261005.md)
+lose to all three matched historical W2L3/W2L4 anchors despite32267/27302 accepted
+merit moves and exactly replayed continuation. Acceptance counts do not measure
+final endpoint advantage. Donor renewal remains unexercised in qualification and
+both full runs. Best points arrived0.898/10.261seconds before horizon; preserve
+full horizons. These selected contexts do not establish population ranking or
+identify individual policy component effects. Own scientific/terminal closure,
+runtime and exact accounting reproduce locally without new Objective calls;
+29698GPU seconds closes this pilot within its independent36240-second cap.
 
-Append current campaign state, exact source identity, protocol/report links,
-lineage edges and local receipt paths to `research_artifact/catalog/current_campaigns.json`.
-Run `make campaign-audit` after updating it and `make current-graph` to refresh
-the combined historical/current view.
+The [complete W3 panel and retained closure](../research/review-20261003/wave3-results.md)
+favor SGR on the four-topology initial mean, while NP wins two initial cases.
+Both repeat pairs favor SGR. Averaging initial/repeat seeds within topology still
+favors N on W3L1, but favors SGR on W3L2 and their equal-topology two-seed mean.
+W1 repeats favored SGR; W2 repeats favored N; W3 repeats favor SGR. Keep initial
+panels, repeat-only pairs and complete two-seed subsets separate. NP has no repeat.
+These small panels do not establish population ranking or component causality.
+All18 completed W1–W3 SGR science arms accepted zero proposals. Several W3 arms
+executed physical trials, including four on W3L4. Trial execution and proposal
+acceptance must stay separate; neither count explains endpoint differences.
+Late improvements support preserving full horizons. W3 scientific/terminal closure
+and its successor gate reproduce locally with zero Objective calls;239036GPU
+seconds closes W3. Future W4 still needs its own infrastructure and qualifications.
 
-Default context should be compact: current state, contracts, this guide, and
-question-relevant evidence. Dated handoffs, old persona proposals, expired budgets,
-`stop_*_family` labels and the EXP-076 paper snapshot are historical material.
-Read them to investigate a claim; do not inherit their actions as instructions.
-
-Measured curves and raw trajectories are evidence. A projected/interpolated 3D
-surface is not the true high-dimensional loss landscape. Keep illustrative
-geometry labeled and never fabricate missing coordinates from loss histories.
-
-After meaningful results, revise supported lessons rather than accumulating
-contradictory notes. Preserve historical bytes and link the relevant record.
-The previous 511-line guide and long STATUS chronology are hash-preserved under
-[context snapshots](../../archive/context-20260922/README.md).
+Read the [catalog](../../research_artifact/catalog/README.md) by question. Update
+this guide after decision-changing evidence; replace superseded advice and leave
+chronology in linked reports. Delegate experts concrete questions and raw receipts,
+reconcile disagreements, and end reviews with a decision or bounded uncertainty.
