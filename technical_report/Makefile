@@ -25,7 +25,7 @@ current-figures:
 figures/architecture_anytime.pdf figures/search_reasoning.pdf tables/architecture_endpoints.tex: $(CURRENT_INPUTS)
 	$(PYTHON) scripts/plot_current_results.py
 
-main.pdf: main.tex references.bib sections/problem_geometry.tex sections/current_evidence.tex sections/reasoning.tex figures/architecture_anytime.pdf figures/search_reasoning.pdf tables/architecture_endpoints.tex
+main.pdf: main.tex references.bib sections/problem_geometry.tex sections/night_evidence.tex sections/review_discussion.tex figures/search_reasoning.pdf ../docs/research/figures/night-profile/curves.pdf ../docs/research/figures/night-profile/mechanism-resources.pdf
 	$(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error main.tex
 
 clean:

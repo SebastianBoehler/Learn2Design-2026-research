@@ -1,0 +1,94 @@
+\section{Completed power refinement: local gains, unfavorable endpoints}
+NIGHT-REFINE-001 completed twelve $14{,}400$-second A100 runs, with every
+endpoint reconstructed exactly from timely feasible logged rows. S is the
+submitted mixed-clock recipe. P adds source-power finite-difference/model
+probes; Q adds coupled tangent refinement. Both retain feasible discoveries
+without inserting probe children into the live population. C2/C3 are
+outcome-selected stress cases; N1/N2 are fresh generator contexts filtered to
+1--8 source-power coordinates. There is one optimizer seed per case.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=.98\linewidth]{../docs/research/figures/night-profile/curves.pdf}
+\caption{\textbf{Measured four-hour curves.} Main panels zoom to losses below
+$0.65$; insets show the full first ten minutes. Triangles mark probe finishes;
+gray lines mark native population selections. N2's P lead after two hours
+reverses before three hours. Event proximity does not establish causation.}
+\label{fig:night}
+\end{figure}
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Case & S & P & Q\\
+\midrule
+C2 & .183628 & .186363 & .179338\\
+C3 & .177397 & .412897 & .413447\\
+N1 & .194079 & .183624 & .184480\\
+N2 & $-.060111$ & $-.030061$ & .207845\\
+\midrule
+Equal-case mean & .123748 & .188206 & .246278\\
+\bottomrule
+\end{tabular}
+\end{center}
+P--S and Q--S mean differences are $+.064457$ and $+.122529$;
+both stress and filtered-fresh subgroup means are unfavorable. Omitting any
+single case leaves both challenger mean differences positive. These are
+descriptive sensitivity checks, not a representative hidden-score estimate.
+
+\clearpage
+\section{Profiling separates activation from benefit}
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{../docs/research/figures/night-profile/mechanism-resources.pdf}
+\caption{\textbf{Measured work and local outcomes.} Q's startup dominates its
+charged probe time, and all forty trials at its two initial radii fail
+acceptance. Useful logged probe gains coexist with unfavorable complete-policy
+endpoints. Radius groups are conditional on preceding shrink decisions.}
+\label{fig:nightmechanism}
+\end{figure}
+
+P improves the feasible archive in 17 of 18 probe episodes, but only five
+episodes return an accepted trial child. In 13 episodes the best logged point
+comes from the model/finite-difference batch; twelve of these improve the
+incumbent. Thus useful coordinate samples do not necessarily validate the
+predicted proposal. Q passes all 80 derivative checks, yet accepts zero of
+forty trials at radii $.02$ and $.005$. Smaller subsequent radii yield 28
+accepted trials. Every episode resets to $.02$, spending half its four-step
+depth rediscovering an unsuitable finite scale on these parents.
+
+Q spends 69.64--79.44 seconds on derivative compilation and 23.24--26.03 on
+its first base call; together these account for roughly 81--84\% of its
+113.62--122.42 probe seconds. Later four-step episodes take about four seconds.
+P spends 11.04--19.07 seconds. Neither the 100-second P allowance nor the
+240-second Q allowance is exhausted. A larger unused cap alone changes neither
+activation nor depth; a smaller-radius/deeper continuation is an untested policy.
+
+\paragraph{Causal limits of matching starts.}
+Selected start arrays match exactly. Across every pair, loss rows first differ
+at zero-based row 130, the first batch after the first native Adam update,
+long before the first probe at one hour. The reference reads elapsed-budget
+fraction for learning-rate decay, so time differences provide a concrete route
+to early divergence. No matched counterfactual continuation was executed.
+On C3, S's sharp improvement begins before its nearby kick and selection;
+neither event can simply be credited for initiating it.
+
+\paragraph{What the cleanup changes.}
+The general experiment boundary now admits public contexts without the old
+source-count filter, lets the method own its search architecture, and separates
+endpoint scoring from execution and optional diagnostics. It does not demonstrate
+a performance gain. Newly drawn unscored contexts include nine-power cases
+excluded by the old sampler. Native-versus-S comparisons remain important
+because later complete panels disagree about mixed-clock superiority.
+
+EXP121's initial allocation policy C refines 64 starts for 12 steps and the
+best 32 for 24 more. Equal-work R uses $64\times24$ steps; U uses C's depth
+with random survivors. At 45 minutes, C--R is $+.004169$ and C--U $-.003174$;
+C was never run for four hours in that campaign. This is a missing-horizon
+question, not a proven promising method. A proposed three-lane comparison of
+S/N and C/R/U, with a predeclared selected-policy repeat, remains unlaunched.
+
+Raw identities and the reproducible generator are retained in
+\texttt{lab/analysis/night\_profile.py}; the detailed September 28 mechanism
+and method reviews link the underlying curves, arrays and executed source.
+Submission 213 and all original campaign verdicts remain unchanged.

@@ -13,30 +13,32 @@
 \newcommand{\loss}{\mathcal{L}}
 \title{Stateful Search and Feasible Archives for\\Learn2Design 2026}
 \author{Sebastian B\"ohler\\University of T\"ubingen}
-\date{Working draft --- selected verified evidence through 22 September 2026}
+\date{Working draft --- selected verified evidence through 28 September 2026}
 \begin{document}
 \begin{center}
 {\Large\bfseries Stateful Search and Feasible Archives for Learn2Design 2026\par}
 \vspace{5pt}
 Sebastian B\"ohler \quad University of T\"ubingen\par
-{\small Working draft --- selected verified evidence through 22 September 2026}
+{\small Working draft --- selected verified evidence through 28 September 2026}
 \end{center}
 \vspace{-0.6em}
 \begin{abstract}
 We study interferometer design as constrained, stateful search under a four-hour
 budget. Historical reset experiments motivate separating discovery, refinement,
-optimizer memory and population allocation. Recent verified comparisons on two
-development topologies show a large fixed-proposal/Adam gain on one case but a
-regression on the other; early scout-portfolio gains need not survive to the
-endpoint, and the tested quasi-Newton policy loses both cases. We distinguish
-geometric intuition, mechanism activation, endpoint benefit and generalization.
+optimizer memory and population allocation. Complete architecture comparisons
+show case-sensitive gains and failures. A subsequent twelve-run power-refinement
+panel produces local feasible improvements but unfavorable four-hour mean
+differences of $+0.064457$ and $+0.122529$ against the submitted policy.
+Raw profiling identifies repeated rejected step scales and expensive derivative
+setup, while trajectories already differ before intervention. We distinguish
+mechanism activation, endpoint benefit and generalization; these small A100
+panels do not establish hidden-score or H100-transfer gains.
 \end{abstract}
 \input{sections/problem_geometry}
 \clearpage
-\input{sections/current_evidence}
+\input{sections/night_evidence}
 \clearpage
-\input{sections/reasoning}
-\clearpage
+\input{sections/review_discussion}
 \bibliographystyle{plainnat}
 \begingroup\small\setlength{\bibsep}{2pt}
 \bibliography{references}
