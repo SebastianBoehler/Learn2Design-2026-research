@@ -1,41 +1,125 @@
 # Current Learn2Design status
 
-Updated October 5, 2026 at 22:20 Berlin: GADE fifth lane running and Overview refreshed;
-original W3 remains closed and retained. Submission 366 remains unchanged.
+Updated October6, 2026 at13:00Berlin after the independent seven-persona review. Our competitive
+standing regressed from10th/60 in Round2 to17th/67 in Round3. Mean loss changed
+from0.178575800 to0.179214134; disjoint topology seeds prevent a causal method-
+regression claim, but do not erase worse rank. On common Round3 cases, own mean
+trails rank10 by0.243292787; every one-case omission preserves that deficit.
+The winner mean is−0.540301049. Reported evaluation counts do not identify methods.
 
-## New GADE fifth lane: running, method qualification pending
+[Seven-persona discussion and recommendations](docs/research/review-20261006/synthesis.md)
+reconcile optics, numerics, statistics, runtime, history, compute and contrarian
+reviews. [Detailed personas](docs/research/review-20261006/reviewer-charters.md) are
+explicitly fictional disciplinary lenses. [Official Round3 review](docs/research/review-20261006/round3-review.md)
+verifies all409 published files,67 participants,670 runs and4020 checkpoints at
+upstream1dc4d6e7d0ff656555f48bcf3c22a4d284779386. Intermediate checkpoints are
+mostly conservative bounds, not exact anytime histories. The organizer-repaired
+executed module is unavailable; preserve its provenance separately from N366.
+For the final round, include an ordinary final module and only the supplied
+Objective's documented interface. Submission N366 remains unchanged.
 
-The human authorized one additional GPU through October 7 at 20:00 Berlin,
-with the last 45 minutes reserved for validation and retention. Three research
-personas reviewed W1–W3 raw evidence. GADE uses persistent gradient basins,
-component differential proposals, local child refinement and measured full-state
-admission. Its own 600-second qualification precedes nine full 14400-second arms.
-All nine runs use GADE; exact historical N anchors are reused instead of rerun.
-The first three frozen case indices from each completed wave form the panel.
-Known outcomes and different allocation dates limit comparison claims.
-No fresh generalization, negative mean or performance benefit is established.
+Original60/64 full arms are locally retained; W4 has12/16. Fresh W4L3 endpoints
+N0.1927105024721141/SGR0.2731042268040555/NP0.36214678490107355 favor N.
+All four newly retained full endpoints pass isolated own-frozen EXACT local replay
+and hash-verified retention. W4L2 repeat SGR0.16525822442585417 is complete; its
+matched N repeat is unfinished, so no repeated-pair delta is imputed. W4L1 repeat SGR0.1671699578500521 loses narrowly to
+N0.16240131661957008. Original W4 remains RUNNING in exact observations;
+GADE has3/9 complete full arms retained and its next arm remains unfinished.
+GADE raw scoring is exact; independent local bitwise method replay remains
+unvalidated. No imputation or full campaign mean is made.
+[Fresh W4SG/NP retention](run_data/october3-20261003/retention-20261006T1038/receipt.json),
+[N retention](run_data/october3-20261003/retention-20261006T1042/receipt.json),
+[SGR repeat retention](run_data/october3-20261003/retention-20261006T1050/receipt.json).
 
-Frozen source f7180248127fe1ea55a619d48cbeb2f866f074880eccad1e55a1095b7f2f1d97
-and all 114 source files are retained. GADE was submitted exactly once.
-CPU manager 2944159 and GPU 2944161 are RUNNING. Infrastructure 2944160 completed
-0:0 and used 10 GPU seconds; own frozen infrastructure/runtime checks pass.
-GPU allocation actually started October 5 at 22:14:15 Berlin. GADE-Q scored-started
-22:17:30.844492 Berlin with zero entry evaluations. Qualification remains pending;
-no full GADE science endpoint exists. Fresh observer validates all three identities.
-Startup/runtime snapshots hash-match; isolated checks make zero Objective calls.
-Final repository audit passes 2226 tests, three expected warnings, in 161.63 seconds.
+The corrected MTB additional lane has a frozen four-case plan L1,L2,L3,W2L3,
+separate public-only module, productive600-second qualification and four complete
+14400-second horizons. Earlier losing QN already had several safeguards; the new
+hypothesis is the whole batched continuation/recovery policy, not curvature efficacy.
+[Protocol](docs/research/review-20261006/sixth-lane-protocol.md),
+[launch preparation/state](docs/research/review-20261006/sixth-lane-launch.md).
+One extra GPU and69840GPU-second total cap; retention endsOctober7 20:00Berlin.
+Durable CPUmanager2945017 and GPU2945027 areRUNNING. Infrastructure2945019
+completed0:0 using13GPU seconds. MTB-Q scored-started12:57:22Berlin; productive
+qualification is underway and unvalidated. Four full science arms remain unstarted. Actualmanagerlifetime
+tightens latestcompleteGPUstart toOctober6 23:25:02Berlin andsciencefinish to
+October7 18:45:02. Retention20:00 remains unchanged. Queueacceptance does not establish
+GPUavailability or qualification. All2276tests/3expectedwarnings andartifact,doctor,
+27campaigngraph,compilation anddiff checks pass.
+Original W4/GADE budgets and frozen sources are unchanged. All15 older source
+bundles and N366 rehash unchanged; both new preparations and unfinished draft
+remain preserved. The human-deleted heartbeat remains off.
 
-Maximum 153840 GPU seconds, one additional GPU, combined maximum five.
-No automatic retry, replacement, released-job cancellation, truncation or extension.
-The existing heartbeat remains ACTIVE for GADE and original W4 independently.
-[Design](docs/research/review-20261003/gradient-de-lane-20261005.md),
-[launch, timetable and evidence](docs/research/review-20261003/gradient-de-launch-20261005.md).
+[Updated eight-page Overview](docs/research/review-20261006/overview.pdf)
+and[four-page living paper](technical_report/main.pdf) include Round3, verified
+complete histories and explicit lane status as of their12:49 observation.
+Fresh13:00 observers confirm original W4, GADE and MTB managers/GPU jobs running.
+Stage dispatch, validation and failure stops run on-cluster without an open SSH
+connection. Local downloads and off-cluster retention remain separate work.
+[Research guide](docs/agents/research-approach.md) contains supported active lessons;
+old dated sections below remain historical records with their original dates.
 
-The [refreshed Overview](run_data/overview-20261005T2205/index.html) includes all
-230 complete local histories across 51 bases, all 16 W3 arms and six repeat pairs.
-Its raw reconstruction and output hashes pass with zero Objective calls.
-[PDF](run_data/overview-20261005T2205/Learn2Design-overview-20261005.pdf),
-[verification](run_data/overview-20261005T2205/verification.json).
+## Earlier GADE milestone: two full results retained at October 6, 07:05 Berlin
+
+GADE-S2 loss **2.026586007193709** loses to matched historical N **0.3959430272077731**,
+SGR **0.3848623296759931** and NP **-0.029275408001528485** on selected W1L2.
+GADE-minus-N is **+1.630642979985936**. S1 remains3.165057931772409 and loses its three anchors.
+Two of nine full candidate arms are retained; no nine-case mean or population
+ranking/component causality is established. Known outcomes, initializer differences
+and allocation dates limit comparison.
+[Second full result and evidence](docs/research/review-20261003/gradient-de-second-results-20261006.md).
+
+Remote frozen method validation passes. Own frozen raw scoring exactly reconstructs
+both endpoints; strict isolated local bitwise method replay remains unvalidated.
+No tolerance replaces the frozen exact gate. Fresh S2 retention verifies
+2946files/308763537bytes, including2909completed science/driver files.
+Own runtime replay passes Q/S1/S2/S3 actual environments/source clocks/entry0;
+all114source files and every earlier snapshot remain preserved. Zero Objective calls.
+
+Manager2944159/GPU2944161 RUNNING;infra2944160 COMPLETED0:0/10GPU seconds.
+S2 actualreturnOctober6 06:34:34.727312Berlin; S3 actualscoredstart06:38:25.636441.
+Projected fullhorizon10:38:25.636441 precedes actualreturn/validation. S4–S9unstarted;
+lane bill open. GPUhardendOctober7 16:54:15Berlin; supervisor18:08:23.457545;
+absolute science/retention19:15/20:00 unchanged. Monitoring stays ACTIVE independently
+for GADE and original W4. No retry/replacement/cancel/truncation/extension/newspend.
+Prior2226tests/3expectedwarnings/161.63seconds audit remains unchanged.
+[Fresh preservation audit](run_data/gade-20261005/second-science-preservation-20261006T0510.json)
+verifies15source bundles,56snapshots, exact raw curves and artifact/doctor/26graph/compile/diff checks.
+
+The [refreshed Overview](run_data/overview-20261006T0835/index.html) includes
+239complete local histories across53bases, allW1–W3/complete repeat pairs,
+seven W4arms, including two complete initial panels and an unfinished repeat pair and GADE-S1/S2 with explicit remote/local replay status.
+Every previous Overview file remains hash-preserved.
+[PDF](run_data/overview-20261006T0835/Learn2Design-overview-20261006.pdf),
+[verification](run_data/overview-20261006T0835/verification.json).
+
+## October6 original W4: seven full arms retained
+
+W4L1 initial N0.15987668656403003/SGR0.24972503922265973/NP0.28581885735184315
+favors N. W4L2 N0.15738892774954613/SGR0.04125033574110765/NP0.09719370163261597
+favors SGR. All six initial arms plus separate N L1repeat0.16240131661957008
+complete14400scored seconds and EXACT isolated own-frozen replay. Original55/64,
+W4seven/16; two of four planned initial topologies complete. The matched SGR
+repeat remains unfinished. No imputation, population ranking or component causality.
+[Current panels, ongoing runs and retention](docs/research/review-20261003/overnight-update-20261006.md).
+[Morning preservation audit](run_data/october3-20261003/overnight-preservation-20261006T0638.json).
+
+New13science/driver files7318077bytes bring W4 science to107files103304017bytes;
+all158source files and prior snapshots preserved. Fresh72runtime/control files
+pass16actual environments and15entry0 clocks. SGR/NP L3 actualscoredstarts
+08:29:21.518137/08:31:06.908292Berlin; N L3 preparing without scored clock.
+Seven full raw curves reconstruct exactly with zero Objective calls.
+All20completed original SGR science arms accepted0; this is not causality.
+
+Manager2937161/all4lanes2944277/78/79/80 RUNNING; infra2944275COMPLETED0:0/10GPU.
+All five qualifications retained EXACT. Source/nonces/ownership/accounting pass;
+W1–W3 closed716991GPU seconds; running W4 bill open. All completed remotely
+validated stages in the fresh original/GADE observations are downloaded and
+hash-verified. Running science and final allocation records remain pending;
+GADE local bitwise method closure remains unvalidated. Original science/retention
+October7 23:14:59/23:59:59 unchanged; monitoring independently ACTIVE for GADE.
+[Historical first panel](docs/research/review-20261003/wave4-first-results.md),
+[historical second-panel progress](docs/research/review-20261003/wave4-second-progress.md),
+[historical startup qualifications](docs/research/review-20261003/wave4-startup.md).
 
 ## October5 GHB fifth lane: failed qualification, evidence retained
 

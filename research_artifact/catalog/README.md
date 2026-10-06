@@ -31,13 +31,23 @@ Do not delete unfavorable measurements or change frozen gate outcomes. Apply the
 current interpretation above when deciding future work. Select relevant entries
 by research question rather than loading every historical conclusion as a prompt.
 See [research approach](../../docs/agents/research-approach.md).
-# Current overview and new fifth lane
+# October6 independent review and current experiments
 
-The [October5 refreshed Overview](../../run_data/overview-20261005T2205/index.html)
-contains230 complete local histories/51 bases, all16 W3 science arms and allsix
-repeat pairs. [Verification](../../run_data/overview-20261005T2205/verification.json)
-reconstructs retained raw with zero Objective calls; the earlier Overview remains preserved.
-The new [GADE lane preregistration](../../docs/research/review-20261003/gradient-de-lane-20261005.md)
-records the directly authorized one-GPU October7 20:00Berlin cutoff and nine
-outcome-exposed historical contexts using retained N anchors. Current operational
-state and exact scheduler identities are in [STATUS](../../STATUS.md).
+[Seven-persona synthesis](../../docs/research/review-20261006/synthesis.md) reconciles
+method history, failures, official Round3 and meta-learning opportunities. The
+[complete Round3 analysis](../../docs/research/review-20261006/round3-review.md)
+verifies all409 published files and acknowledges the competitive rank regression
+from10/60 to17/67. Checkpoint bounds and missing executed module limit inference.
+
+The [updated eight-page Overview](../../docs/research/review-20261006/overview.pdf) covers
+245 complete local histories across54 bases and1700 official endpoints. Original
+W4 has12/16 complete retained arms, original60/64; three initial W4 comparisons
+favor N on their equal-case mean. GADE has3/9 complete arms and an unresolved
+independent local exact method replay. Running stages are not imputed.
+
+[MTB protocol](../../docs/research/review-20261006/sixth-lane-protocol.md) fixes four
+complete exposed contexts, productive qualification and the separate one-GPU
+October7 20:00Berlin retention scope. [Source and launch state](../../docs/research/review-20261006/sixth-lane-launch.md)
+distinguishes local preparation, queue acceptance, GPU start and scientific gates.
+Existing W4/GADE sources and budgets remain protected; no replacement heartbeat.
+Current operational evidence and exact identities live in[STATUS](../../STATUS.md).

@@ -1,18 +1,47 @@
 # Research approach
 
-Revised October 4, 2026. `STATUS.md` holds current operational state and
+Revised October 6, 2026. `STATUS.md` holds current operational state and
 submission decisions. This guide holds reusable reasoning; dated reports and
 original gate outcomes remain historical evidence.
 
 ## Target and legal design space
 
 For an outcome-exposed development panel, exact retained N anchors can free the
-new allocation for candidate coverage. Match topology, starting design and
-optimizer seed; retain allocation-date differences and avoid fresh-generalization
+new allocation for candidate coverage. Match topology, public problem base and
+optimizer seed; retain initializer and allocation-date differences and avoid fresh-generalization
 claims. The [GADE preregistration](../research/review-20261003/gradient-de-lane-20261005.md)
 uses nine fixed case indices from completed W1–W3, with no new N runs. Persistent
-trajectories and measured child admission are hypotheses awaiting qualification
-and full-horizon results, not conclusions from isolated large NP wins.
+trajectories and measured child admission remain performance hypotheses. GADE
+exercised them in remote qualification. Its first three full selected W1L1/L2/L3
+endpoints lose all three respective historical anchors: GADE 3.16506/2.02659/1.42746
+versus N −0.03041/0.39594/0.41024. Merit admissions do not establish endpoint benefit.
+S1 improves late; S2's best appears at 2.13793 seconds. Preserve full horizons
+and the remaining predeclared coverage. Three exposed cases establish no population
+ranking, component causality or nine-case mean.
+See the [S3 retained evidence](../research/review-20261003/auth-restored-results-20261006.md).
+The [retained local-search diagnosis](../research/review-20261003/gradient-de-diagnosis-20261006.md)
+finds S2/S3 return their initial donor exactly, with about84% nonfinite update
+gradient entries. After one hour, retained parent snapshots have median14/13
+unchanged positions out of16. All three runs push many coordinates onto bounds
+in their first update; no retained child best beats the preceding incumbent.
+Check local chart displacement, finite derivatives and productive continuation
+before interpreting population admissions as successful search. Gradient norm
+clipping does not itself bound Adam coordinate displacement. The unsuitable
+chart/update and missing recovery are leading explanations, not an isolated
+causal result; S1 does not exhibit the same entirely invalid-parent collapse.
+Its retained raw endpoint is exact, while strict local floating-state replay differs
+on Mac and a local Linux container. A bounded diagnostic reproduces decisions;
+keep numerical agreement distinct from bitwise identity and never relax a frozen
+gate silently. See the [qualification replay record](../research/review-20261003/gradient-de-qualification-20261005.md).
+
+When one lane finishes before its matched peers, retain that full arm but keep
+the incomplete panel explicit; never impute the missing endpoint. W4 now has two
+complete initial topologies: N wins L1 and SGR wins L2. These two of four planned
+cases give a partial descriptive mean, not the final W4 mean or population ranking.
+Its first repeat pair is complete and favors N, including the two-seed comparison.
+The second repeat pair remains incomplete. Keep initial panels,
+repeat-only pairs and seed-averaged subsets separate. See the
+[October6 restored-access evidence](../research/review-20261003/auth-restored-results-20261006.md).
 
 Optimize minimum physically feasible logged loss within **14,400 scored seconds**,
 then the arithmetic mean across competition topologies. Negative losses are valid;
@@ -117,16 +146,20 @@ veto. Report these as risk diagnostics; a stricter advancement rule must be an
 explicit research decision. Preserve old gate outcomes without turning them into
 permanent family bans. Permission to upload remains separate from scientific merit.
 
-For Round 3, the user's September 29 objective is a different, credible method
-with plausible performance upside and useful development feedback. The public
-checkpoint and final submission are separate decisions: uncertain local superiority
-does not by itself justify defaulting to S. Evaluate expected performance,
-information value and deployment readiness separately; novelty alone is not evidence
-of improvement. The official final evaluation uses the last entry before October 15
-AoE, independently of intermediate rankings ([timeline](https://github.com/artificial-scientist-lab/Learn2Design-2026#timeline),
-[scoring](https://github.com/artificial-scientist-lab/Learn2Design-2026/blob/main/docs/scoring.md),
-rechecked September 29). New rounds use different cases, so changes in monthly
-scores do not isolate a method's effect. Preserve local matched comparisons.
+Evaluate expected performance, information value and deployment readiness separately;
+novelty alone is not improvement. An exploratory method choice and permission to
+replace the submitted artifact are separate decisions. The
+[complete official Round3 review](../research/review-20261006/round3-review.md)
+reconstructs organizer-repaired N's mean0.1792141337/rank17 of67. The exact repaired
+module is unavailable: preserve uploaded ZIP identity separately from official
+execution provenance. Published intermediate checkpoints are conservative upper
+bounds unless explicitly exact. Do not infer instantaneous method ordering, exact
+remaining gain or restart value from those bounds. All ten own exact final-best
+times exceed228minutes; preserve full horizons. The broad common-case top-ten
+deficit motivates research, not a hidden-rank prediction. Competitive standing
+regressed from10th of60 in Round2 to17th of67 in Round3; the nearly unchanged own
+mean does not negate this relative weakness. Monthly case sets share no topology
+seeds, so that worse rank does not isolate a causal method effect.
 
 ## Evidence horizon and sampling
 
@@ -156,6 +189,19 @@ do not establish the hidden sampling law or predict leaderboard rank.
 
 ## Supported lessons worth carrying forward
 
+- [Independent review and adversarial synthesis](../research/review-20261006/synthesis.md):
+  earlier losing architecture QN already had capped logit L-BFGS, normalized
+  secant tests, memory clearing, Armijo backtracking and donor restarts. Restoring
+  those safeguards is a necessary repair, not new efficacy evidence. A revised
+  batched basin policy must identify its actual throughput/recovery differences,
+  then measure healthy displacement, useful accepted-state continuation and
+  exercised recovery. Qualification counts do not establish a four-hour gain or
+  isolate curvature. Feasible finite loss can coexist with unusable derivatives;
+  a finite zero gradient can indicate sigmoid attenuation rather than convergence.
+  Preserve globally scored feasible visits separately from productive live states.
+  A normal isolated package invocation must work without research-only setters.
+  Sparse transition replay is not whole-run bitwise closure; justify arithmetic
+  gates before freeze and never relax older frozen validators silently.
 - [October 3 complete W1 and paired repeats](../research/review-20261003/wave1-results.md):
   N wins L1/L4, SGR wins L3 and NP wins L2. NP leads the four-topology initial
   mean, but removing L2 changes the winner to N. Every leave-one-topology-out
@@ -482,12 +528,18 @@ favors N on W3L1, but favors SGR on W3L2 and their equal-topology two-seed mean.
 W1 repeats favored SGR; W2 repeats favored N; W3 repeats favor SGR. Keep initial
 panels, repeat-only pairs and complete two-seed subsets separate. NP has no repeat.
 These small panels do not establish population ranking or component causality.
-All18 completed W1–W3 SGR science arms accepted zero proposals. Several W3 arms
+All 18 completed W1–W3 SGR science arms accepted zero proposals. Several W3 arms
 executed physical trials, including four on W3L4. Trial execution and proposal
 acceptance must stay separate; neither count explains endpoint differences.
 Late improvements support preserving full horizons. W3 scientific/terminal closure
-and its successor gate reproduce locally with zero Objective calls;239036GPU
-seconds closes W3. Future W4 still needs its own infrastructure and qualifications.
+and its successor gate reproduce locally with zero Objective calls; 239036 GPU
+seconds closes W3. W4 own infrastructure and all five method qualifications now reproduce exactly.
+The first full W4L1 initial panel exactly replays locally and favors N. Its best
+point arrived 0.764046 seconds before the horizon; preserve full horizons.
+The complete L1 repeat pair exactly replays: N 0.16240131661957008 beats
+SGR 0.1671699578500521. Its two-seed comparison also favors N; the second
+repeat pair remains incomplete.
+[Retained W4 repeat pair](../research/review-20261003/auth-restored-results-20261006.md).
 
 Read the [catalog](../../research_artifact/catalog/README.md) by question. Update
 this guide after decision-changing evidence; replace superseded advice and leave

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-10-05",
+  "updated": "2026-10-06",
   "campaigns": [
     {
       "id": "FLIGHT-SEARCH-001",
@@ -437,7 +437,7 @@
       "decision": null,
       "source_sha256": "2c174791328f1f9dbf1a73d4b55821d6576754f3b46197d8547727e117b6efbc",
       "protocol": "docs/research/review-20261003/schedule.md",
-      "report": "docs/research/review-20261003/wave3-results.md",
+      "report": "docs/research/review-20261003/auth-restored-results-20261006.md",
       "local_receipts": [
         "run_data/october3-20261003/corrected-v3/plan.json",
         "run_data/october3-20261003/corrected-v3/deployment.json",
@@ -530,9 +530,47 @@
         "run_data/october3-20261003/wave3-terminal-closure-20261005T1453.json",
         "run_data/october3-20261003/wave3-terminal-local-replay-error-20261005T1452.json",
         "run_data/october3-20261003/analysis-20261005T1449/analysis.json",
-        "run_data/october3-20261003/wave3-final-preservation-20261005T1452.json"
+        "run_data/october3-20261003/wave3-final-preservation-20261005T1452.json",
+        "run_data/october3-20261003/corrected-v3/observations/heartbeat-20261005T2225.json",
+        "run_data/october3-20261003/corrected-v3/observations/heartbeat-followup-20261005T2227.json",
+        "run_data/october3-20261003/retention-20261005T2226/receipt.json",
+        "run_data/october3-20261003/wave4-startup-retention-20261005T2227/receipt.json",
+        "run_data/october3-20261003/corrected-v3/observations/heartbeat-20261005T2255.json",
+        "run_data/october3-20261003/retention-20261005T2256/receipt.json",
+        "run_data/october3-20261003/wave4-runtime-retention-20261005T2257/receipt.json",
+        "run_data/october3-20261003/wave4-qualification-preservation-20261005T2258.json",
+        "run_data/october3-20261003/retention-20261006T0228/receipt.json",
+        "run_data/october3-20261003/retention-20261006T0232/receipt.json",
+        "run_data/october3-20261003/analysis-20261006T0233/analysis.json",
+        "run_data/october3-20261003/wave4-runtime-retention-20261006T0229/receipt.json",
+        "run_data/october3-20261003/corrected-v3/observations/heartbeat-followup-20261006T0230.json",
+        "run_data/october3-20261003/wave4-runtime-retention-20261006T0235/receipt.json",
+        "run_data/october3-20261003/wave4-first-preservation-20261006T0236.json",
+        "run_data/october3-20261003/retention-20261006T0256/receipt.json",
+        "run_data/october3-20261003/wave4-runtime-retention-20261006T0257/receipt.json",
+        "run_data/october3-20261003/analysis-20261006T0258/analysis.json",
+        "run_data/october3-20261003/corrected-v3/observations/heartbeat-20261006T0255.json",
+        "run_data/october3-20261003/wave4-repeat-preservation-20261006T0300.json",
+        "run_data/october3-20261003/retention-20261006T0626/receipt.json",
+        "run_data/october3-20261003/retention-20261006T0628/receipt.json",
+        "run_data/october3-20261003/wave4-runtime-retention-20261006T0628/receipt.json",
+        "run_data/october3-20261003/analysis-20261006T0629/analysis.json",
+        "run_data/overview-20261006T0829/verification.json",
+        "run_data/october3-20261003/wave4-second-progress-preservation-20261006T0630.json",
+        "run_data/october3-20261003/corrected-v3/observations/user-update-followup-20261006T0632.json",
+        "run_data/october3-20261003/retention-20261006T0633/receipt.json",
+        "run_data/october3-20261003/wave4-runtime-retention-20261006T0633/receipt.json",
+        "run_data/october3-20261003/analysis-20261006T0634/analysis.json",
+        "run_data/overview-20261006T0835/verification.json",
+        "run_data/october3-20261003/overnight-preservation-20261006T0638.json",
+        "run_data/october3-20261003/heartbeat-access-failure-20261006T0655.json",
+        "run_data/october3-20261003/corrected-v3/observations/auth-restored-20261006T-user.json",
+        "run_data/october3-20261003/retention-20261006T0847/receipt.json",
+        "run_data/october3-20261003/wave4-runtime-retention-20261006T0847/receipt.json",
+        "run_data/overview-20261006T1059/verification.json",
+        "run_data/october3-20261003/auth-restored-preservation-20261006T0858.json"
       ],
-      "reproduction": "Original48/64 full arms; W3 CLOSED16/16 plus5 qualifications EXACT isolated own-frozen replay. Manager/infra/all4lanes COMPLETED0:0. Four initial panels favor SGR mean, NP wins2cases. Both repeat pairs favorSGR; two-topology two-seed mean favorsSGR while L1 alone favorsN. No NP repeat/population ranking/causality. All18SGRscience arms accept0; W3L4 executed4physicaltrials. New14+46science files,83runtime,184terminal hash-match;16exactcurves; predecessor gate passes. W3 actual239036GPU seconds; original closed total716991. W4managerPENDING/noGPU IDs; own future gates required. Prior bundles and submitted366 preserved.0Objective replay/0scheduler mutations; authorityunchanged."
+      "reproduction": "SSH restored atOctober6 10:47Berlin; exact source/nonce/target/ownership/accounting pass. Original56/64; W4eight full arms and allfive qualifications EXACT isolated local replay. L1repeat N0.16240131661957008 beats SGR0.1671699578500521; two-seed means N0.16113900159180006/SGR0.2084474985363559. GADE3/9 remote validated, allraw hash-downloaded and endpoints exact; strictlocalbitwise method replay unvalidated. GADE-S3 1.4274570652033471 loses allthree W1L3anchors; S4 actualstarted10:42:23.042355. Allfive GPUlanes RUNNING; noallocation closure. Running raw/final accounting pending. Allprotected sources/N366 preserved; budgets/cutoffs/fullhorizons unchanged; heartbeat ACTIVE."
     },
     {
       "id": "FIFTH-20261003",
@@ -685,7 +723,7 @@
       "state": "active",
       "source_sha256": "f7180248127fe1ea55a619d48cbeb2f866f074880eccad1e55a1095b7f2f1d97",
       "protocol": "docs/research/review-20261003/gradient-de-lane-20261005.md",
-      "report": "docs/research/review-20261003/gradient-de-launch-20261005.md",
+      "report": "docs/research/review-20261003/auth-restored-results-20261006.md",
       "local_receipts": [
         "run_data/gade-20261005/frozen-v1/source-manifest.json",
         "run_data/gade-20261005/launch-receipt-20261005T2008.json",
@@ -695,10 +733,53 @@
         "run_data/gade-20261005/observations/startup-final-20261005T2020.json",
         "run_data/gade-20261005/startup-retention-20261005T201450/receipt.json",
         "run_data/gade-20261005/runtime-retention-20261005T2016/receipt.json",
-        "run_data/gade-20261005/runtime-retention-20261005T2021/receipt.json"
+        "run_data/gade-20261005/runtime-retention-20261005T2021/receipt.json",
+        "run_data/gade-20261005/observations/heartbeat-20261005T2055.json",
+        "run_data/gade-20261005/qualification-transfer-verification-20261005T2058.json",
+        "run_data/gade-20261005/science-runtime-retention-20261005T2059/receipt.json",
+        "run_data/gade-20261005/qualification-frozen-validator-diagnostic-20261005T2057.json",
+        "run_data/gade-20261005/qualification-linux-replay-20261005T2059.json",
+        "run_data/gade-20261005/qualification-numerical-portability-epsilon-20261005T2101.json",
+        "run_data/gade-20261005/observations/heartbeat-20261006T0055.json",
+        "run_data/gade-20261005/science-inventory-20261006T0056.json",
+        "run_data/gade-20261005/science-local-replay-attempt-20261006T0056.json",
+        "run_data/gade-20261005/science-retention-completion-20261006T0100/receipt.json",
+        "run_data/gade-20261005/science-retention-completion-20261006T0100/strict-local-replay.json",
+        "run_data/gade-20261005/science-runtime-retention-20261006T0058/receipt.json",
+        "run_data/gade-20261005/first-science-analysis-20261006T0059.json",
+        "run_data/overview-20261006T0300/verification.json",
+        "run_data/gade-20261005/first-science-preservation-20261006T0110.json",
+        "run_data/gade-20261005/observations/heartbeat-20261006T0455.json",
+        "run_data/gade-20261005/science-inventory-20261006T0456.json",
+        "run_data/gade-20261005/science-retention-20261006T0456/receipt.json",
+        "run_data/gade-20261005/second-science-analysis-20261006T0459.json",
+        "run_data/overview-20261006T0657/verification.json",
+        "run_data/gade-20261005/second-science-preservation-20261006T0510.json",
+        "run_data/gade-20261005/observations/auth-restored-20261006T-user.json",
+        "run_data/gade-20261005/science-retention-20261006T0850/receipt.json",
+        "run_data/gade-20261005/third-science-analysis-20261006T0852.json",
+        "run_data/overview-20261006T1059/verification.json",
+        "run_data/october3-20261003/auth-restored-preservation-20261006T0858.json"
       ],
-      "reproduction": "Source/retained114 files agree; manager2944159 and GPU2944161 RUNNING; infra2944160 COMPLETED0:0/10GPU seconds. Q actual scored start October5 22:17:30.844492Berlin entry0, qualification pending;0full endpoints. Own isolated startup/runtime checks0Objective calls;28/32/33file snapshots hash-match. All9full science arms GADE, historicalN reused, known outcome-exposed contexts. Full2226tests3expectedwarnings161.63seconds. Human cutoff October7 20:00Berlin; originalW4 independent.",
+      "reproduction": "SSH restored atOctober6 10:47Berlin; exact source/nonce/target/ownership/accounting pass. Original56/64; W4eight full arms and allfive qualifications EXACT isolated local replay. L1repeat N0.16240131661957008 beats SGR0.1671699578500521; two-seed means N0.16113900159180006/SGR0.2084474985363559. GADE3/9 remote validated, allraw hash-downloaded and endpoints exact; strictlocalbitwise method replay unvalidated. GADE-S3 1.4274570652033471 loses allthree W1L3anchors; S4 actualstarted10:42:23.042355. Allfive GPUlanes RUNNING; noallocation closure. Running raw/final accounting pending. Allprotected sources/N366 preserved; budgets/cutoffs/fullhorizons unchanged; heartbeat ACTIVE.",
       "decision": null
+    },
+    {
+      "id": "MTB-20261006",
+      "title": "Four complete contexts for measured batched L-BFGS basin recovery",
+      "state": "active",
+      "decision": null,
+      "source_sha256": "ac1d86656534bed11ec7d43b65e4335e2b9ae92d90ef56dd7c6784618e2cad4b",
+      "protocol": "docs/research/review-20261006/sixth-lane-protocol.md",
+      "report": "docs/research/review-20261006/sixth-lane-launch.md",
+      "local_receipts": [
+        "run_data/mtb-20261006/frozen-review-v2/source-manifest.json",
+        "run_data/mtb-20261006/review-v2/preflight-live.json",
+        "run_data/mtb-20261006/review-v2/launch-result.json",
+        "run_data/mtb-20261006/review-v2/observation-20261006T1051.json",
+        "run_data/mtb-20261006/review-v2/observation-push-check.json"
+      ],
+      "reproduction": "source-frozen-and-durable-manager/GPU-running; infrastructure-passed; optical-qualification-underway"
     }
   ],
   "edges": [
@@ -821,6 +902,16 @@
       "source": "PBS-20261004",
       "relation": "mechanism-lessons-and-public-resource-helper-lineage",
       "target": "GADE-20261005"
+    },
+    {
+      "source": "GADE-20261005",
+      "relation": "controller-lineage-and-finite-gradient-review-for-independent-policy",
+      "target": "MTB-20261006"
+    },
+    {
+      "source": "OCTOBER3B-20261003",
+      "relation": "retained-historical-N-anchors-for-four-exposed-complete-contexts",
+      "target": "MTB-20261006"
     }
   ]
 }

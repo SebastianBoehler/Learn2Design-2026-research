@@ -1,6 +1,7 @@
 # GADE launch and operational record — October 5, 2026
 
-As of October 5 at 22:20:13 Berlin, GADE is running. CPU manager 2944159 and
+As of October 6 at 06:55Berlin, GADE-S1 and S2 have full retained remote-validated
+endpoints and GADE-S3 is running. Strict local bitwise method replay is unresolved. CPU manager 2944159 and
 GPU 2944161 are RUNNING; infrastructure 2944160 is COMPLETED 0:0.
 The fresh source-bound observer validates source, nonces, target, ownership and
 exact scheduler identities. Infrastructure used 10 GPU seconds and passes
@@ -23,13 +24,16 @@ All times use Europe/Berlin. Scheduled bounds are not completion evidence.
 | GADE CPU manager 2944159 | Started October 5, 22:12:22; RUNNING |
 | GADE infrastructure 2944160 | October 5, 22:14:02–22:14:12; COMPLETED 0:0 |
 | GADE GPU 2944161 | Started October 5, 22:14:15; RUNNING |
-| GADE-Q, separate 600-second qualification | Scored-started October 5, 22:17:30.844492; validation pending |
-| GADE-S1 through GADE-S9 | Not yet started; sequential full four-hour horizons after own qualification |
+| GADE-Q, separate 600-second qualification | Scored-started October 5, 22:17:30.844492; remote validated, local bitwise replay unresolved |
+| GADE-S1 | Returned October 6, 02:30:48.850884; loss3.165057931772409; remote validated/local bitwise unresolved |
+| GADE-S2 | Returned October6 06:34:34.727312; loss2.026586007193709; remote validated/local bitwise unresolved |
+| GADE-S3 | Actual scored-start October6 06:38:25.636441; projected full horizon10:38:25.636441, before return/validation |
+| GADE-S4 through GADE-S9 | Not yet started; sequential full four-hour horizons |
 | GADE GPU Slurm hard end | October 7, 16:54:15 |
 | Actual CPU supervisor admission bound | October 7, 18:08:23.457545 |
 | GADE absolute science/validation bound | October 7, 19:15 |
 | GADE retention and human authority end | October 7, 20:00 |
-| Original W4 CPU manager 2937161 | PENDING; eligible October 6, 00:00; no W4 GPU IDs yet |
+| Original W4 CPU manager 2937161 | RUNNING; four lanes2944277/78/79/80; five qualifications exact, four full endpoints exact; original52/64 |
 | Original W4 science / retention bounds | October 7, 23:14:59 / 23:59:59 |
 
 GADE's running GPU allocation has an earlier hard end than the human cutoff.
@@ -55,7 +59,13 @@ of five with original W4. Execution source remains immutable.
 
 GADE-Q has an actual scored clock and zero entry evaluations. Own runtime binds
 the exact package/source and A100, four-CPU, 32GiB-request environment.
-Qualification has no validated result yet. No full GADE endpoint or gain is established.
+Remote qualification passed. Local raw endpoint is exact; strict bitwise method
+replay differs. The bounded numerical diagnostic reproduces all recorded decisions,
+but does not replace the exact gate. S1 loses all three historical W1L1 anchors.
+S2 also loses its three W1L2 anchors. Two of nine full endpoints exist; no nine-case mean or benefit is established.
+[Second full science and retention](gradient-de-second-results-20261006.md).
+[First full science and retention](gradient-de-first-results-20261006.md).
+[Qualification and first science evidence](gradient-de-qualification-20261005.md).
 Startup retention verifies 28 files; the next runtime snapshot verifies 32 files.
 Fresh runtime retention verifies 33 files and additionally preserves the actual GADE-Q scored clock.
 All transfers hash-match, and isolated checks make zero additional Objective calls.
@@ -70,7 +80,7 @@ All 13 prior preserved sources and submitted N366 ZIP remain hash-verified.
 - [Scored-clock runtime retention](../../../run_data/gade-20261005/runtime-retention-20261005T2021/receipt.json)
 - [Final repository test log](../../../run_data/gade-20261005/full-audit-tests-frozen-20261005T2014.log)
 - [Persona review decision](../../../run_data/gade-20261005/persona-review-20261005T2010.md)
-- [Refreshed Overview](../../../run_data/overview-20261005T2205/index.html)
+- [Refreshed Overview](../../../run_data/overview-20261006T0300/index.html)
 
 ## Comparison interpretation
 
