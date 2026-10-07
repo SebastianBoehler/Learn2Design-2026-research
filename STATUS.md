@@ -5,6 +5,17 @@ directions](docs/research/2026-10-07-handoff-geometry.md) (October 7, 13:45 Berl
 Measured mid190 gap at tip `402217f3`: N plateau ≈ +0.45 vs case-6 ≈ −0.57
 (gap ≈ 1.02) — [basin package](docs/research/basin-gap-20261007/README.md).
 
+October 7, 18:20 Berlin: Task 0 done up to upload. `lab/submission_clean/build.py`
+builds N366 as one regular `submission.py` (no runtime exec, documented Objective
+only, no donor `UIFOProblem` fallback; zip sha256 `083b0acb…72b6b6`). Upstream static
+validator: VALID, 0 warnings; official `--run-local` on GPU (job 2947157): exit 0,
+2592 evaluations. Bitwise equivalence with the original archive on Round 3 case 1:
+first 1040 evaluations (the whole donor screen) identical, then timing-driven
+divergence in the 3rd–4th digit. Upload pending: the browser extension caps files at
+10 MB, so the user uploads `run_data/final-clean-20261007/package.zip` manually
+([receipt](run_data/final-clean-20261007/upload-preparation.json)). Running: start-
+potential probes 2947159–63 (128 N starts × 200 Adam steps, cases 1/3/5/6/9).
+
 October 7, ~17:30 Berlin: G1, G2 and the restart portfolio are complete and retained
 (`run_data/geometry-20261007/raw/`, `run_data/r3diag-20261006/raw/r3diag-w8-20261007/`).
 G1: no single-coordinate global move or squeezer reroute gains more than 0.0096 on

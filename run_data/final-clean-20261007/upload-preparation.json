@@ -1,0 +1,31 @@
+{
+ "schema_version": 1,
+ "prepared_at": "2026-10-07T18:20:00+02:00",
+ "zip_path": "run_data/final-clean-20261007/package.zip",
+ "zip_sha256": "083b0acb5011209230e423fff29a2a1da8c2b0cf0b2d415f9942bebab872b6b6",
+ "zip_bytes": 94538479,
+ "policy": "N366 unchanged (public-dataset donor initialization, diverse screening, native-clock parallel Adam) as one regular module",
+ "build": "lab/submission_clean/build.py",
+ "build_manifest": "run_data/final-clean-20261007/build-manifest.json",
+ "static_validation": "upstream tools/validate_submission.py: VALID, 0 warnings",
+ "run_local": {
+  "job": 2947157,
+  "returncode": 0,
+  "evaluations": 2592,
+  "feasible": 1963,
+  "best": 0.851153382605,
+  "seconds": 300
+ },
+ "equivalence": {
+  "job": 2947157,
+  "case": 1,
+  "identical_prefix_evals": 1040,
+  "identical_prefix_batches": 130,
+  "phase_logs_equal_first_n": 98,
+  "divergence": "first at batch 131, 3rd-4th significant digit, where the wall-clock learning-rate schedule begins"
+ },
+ "uses_pretrained_assets": true,
+ "metadata_summary": "Public-dataset donor initialization with diverse screening and native-clock parallel Adam refinement (N366, regular single-module package).",
+ "user_authorization": "October 7 user explicitly authorized an actual submission of the clean package to test acceptance.",
+ "upload": "pending: browser extension upload limit is 10 MB; the user uploads manually"
+}
