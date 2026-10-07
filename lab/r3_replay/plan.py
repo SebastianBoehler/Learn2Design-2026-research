@@ -22,6 +22,8 @@ SOURCES = ('lab/__init__.py', 'lab/r3_replay/__init__.py', 'lab/r3_replay/seeds.
            'lab/nls/__init__.py', 'lab/nls/phase.py', 'lab/nls/ils.py', 'lab/nls/arm.py', 'lab/nls/lane.py', 'lab/nls/portfolio.py',
            'lab/geometry/__init__.py', 'lab/geometry/coord_scan.py', 'lab/geometry/hessian_probe.py',
            'lab/geometry/second_phase.py', 'lab/geometry/geo_arm.py',
+           'lab/submission_clean/__init__.py', 'lab/submission_clean/equivalence.py',
+           'lab/basins/__init__.py', 'lab/basins/start_potential.py',
            'lab/reset_age/algorithm.py', 'lab/reset_age/patch.py', 'lab/reset_age/state.py')
 
 
@@ -64,6 +66,15 @@ def command_for(spec: SlurmJobSpec, root: Path, kind: str, case: int, variant: s
         return shlex.join([PYTHON, '-m', 'lab.geometry.geo_arm', '--case', str(case), '--method', variant,
                            '--split', '0.25', '--seconds', str(seconds), '--assets', str(root / 'assets'),
                            '--out', str(spec.result_path)])
+    if kind == 'equiv':  # clean package vs original N366 on case `case`, `seconds` per arm
+        return shlex.join([PYTHON, '-m', 'lab.submission_clean.equivalence', '--n366', str(root / 'n366'),
+                           '--clean', str(root / 'clean'), '--zip', str(root / 'package.zip'),
+                           '--validator', str(root / 'tools' / 'validate_submission.py'),
+                           '--case', str(case), '--seconds', str(seconds), '--out', str(spec.result_path)])
+    if kind == 'basin':  # variant 'p128' = pool size; seconds carries the Adam steps per start
+        return shlex.join([PYTHON, '-m', 'lab.basins.start_potential', '--clean', str(root / 'clean'),
+                           '--case', str(case), '--pool', variant.lstrip('p'), '--steps', str(seconds),
+                           '--out', str(spec.result_path)])
     raise ValueError(kind)
 
 
@@ -97,7 +108,8 @@ def plan(out: Path, root: Path, repo: Path, assets: Path, jobs, time_limit: str,
         task = {'diag': f'{wave}-c{case}-{variant}', 'polish': f'{wave}-{variant}',
                 'portfolio': f'{wave}-c{case}-pf{variant}',
                 'nlsq': f'{wave}-c{case}-nls', 'nlslane': f'{wave}-nls-lane',
-                'cscan': f'{wave}-cscan-{variant}', 'geo': f'{wave}-c{case}-{variant}'}[kind]
+                'cscan': f'{wave}-cscan-{variant}', 'geo': f'{wave}-c{case}-{variant}',
+                'equiv': f'{wave}-equiv-c{case}', 'basin': f'{wave}-basin-c{case}-{variant}'}[kind]
         nonce = f'r3d-{task}-{secrets.token_hex(4)}'
         campaign = root / 'tasks' / task
         draft = SlurmJobSpec(

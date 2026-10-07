@@ -1,0 +1,45 @@
+import ast
+from pathlib import Path
+
+import pytest
+
+N366 = Path('run_data/round3-preparation-20260929/campaign-galvani-independent/packages/N.zip')
+
+
+@pytest.mark.skipif(not N366.exists(), reason='frozen N366 archive not present')
+def test_clean_source_is_one_regular_documented_module(tmp_path):
+    import zipfile
+    from lab.submission_clean.build import build_source
+    original = zipfile.ZipFile(N366).read('assets/rank4_compatible.py').decode()
+    text = build_source(original)
+    compile(text, 'submission.py', 'exec')  # full byte-compile, not just ast.parse
+    tree = ast.parse(text)
+    subclasses = [n for n in tree.body if isinstance(n, ast.ClassDef)
+                  and any(getattr(b, 'id', None) == 'OptimizationAlgorithm' for b in n.bases)]
+    assert [c.name for c in subclasses] == ['ParallelAdamSubmission']
+    methods = {f.name for f in subclasses[0].body if isinstance(f, ast.FunctionDef)}
+    assert {'optimize', '_optimize_once', '__init__'} <= methods
+    for banned in ('exec(', 'compile(', 'import differometor', 'UIFOProblem(', '_optimization_pairs', 'lab.'):
+        assert banned not in text
+    assert 'class CorrectionAge' in text and '_HERE = Path(__file__).resolve().parent / "assets"' in text
+
+
+def test_plan_renders_equivalence_job(tmp_path):
+    from lab.r3_replay import plan
+    repo = Path(__file__).resolve().parents[2]
+    assets = tmp_path / 'assets'; assets.mkdir()
+    (assets / 'rank4_compatible.py').write_text('# stub\n')
+    rows = plan.plan(tmp_path / 'out', Path('/mnt/x/root'), repo, assets, [('equiv', 0, 'N', 300)], '01:00:00', 'f1')
+    batch = (tmp_path / 'out/tasks/f1-equiv-c0/control/job.sbatch').read_text()
+    assert rows[0]['task'] == 'f1-equiv-c0' and '--n366 /mnt/x/root/n366 --clean /mnt/x/root/clean' in batch
+
+
+def test_plan_renders_basin_job(tmp_path):
+    from lab.r3_replay import plan
+    repo = Path(__file__).resolve().parents[2]
+    assets = tmp_path / 'assets'; assets.mkdir()
+    (assets / 'rank4_compatible.py').write_text('# stub\n')
+    rows = plan.plan(tmp_path / 'out', Path('/mnt/x/root'), repo, assets, [('basin', 8, 'p128', 200)], '01:30:00', 'b1')
+    batch = (tmp_path / 'out/tasks/b1-basin-c8-p128/control/job.sbatch').read_text()
+    assert rows[0]['task'] == 'b1-basin-c8-p128'
+    assert 'lab.basins.start_potential --clean /mnt/x/root/clean --case 8 --pool 128 --steps 200' in batch
