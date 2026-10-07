@@ -1,4 +1,5 @@
 import { element } from "./components.js";
+import { onFirstView, sweepSlider } from "./autoplay.js";
 import { attachCamera } from "./landscape-interaction.js";
 import { drawTerrainScene } from "./landscape-renderer.js";
 import { surfaceHeight, isFeasible } from "./landscape-model.js";
@@ -85,5 +86,6 @@ export function createResetLandscape() {
   ]);
   new ResizeObserver(paint).observe(canvas);
   update();
+  onFirstView(canvas, () => sweepSlider(slider, [0, RESET_STEPS], 7000));
   return root;
 }

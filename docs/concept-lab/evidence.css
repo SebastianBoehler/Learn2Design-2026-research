@@ -35,3 +35,18 @@
   .argument-step { grid-template-columns: 2rem 1fr; }
   .argument-step p { grid-column: 2; }
 }
+
+.static-figure { margin: 2rem 0; }
+.static-figure img { display: block; width: 100%; max-width: 760px; height: auto; background: var(--surface); }
+.static-figure figcaption { margin-top: 0.5rem; color: var(--muted); font-size: 0.9rem; }
+.round-table, .operator-matrix { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.95rem; }
+.round-table th, .round-table td, .operator-matrix th, .operator-matrix td { padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--line); text-align: left; }
+.operator-matrix caption { text-align: left; color: var(--muted); padding-bottom: 0.4rem; }
+.operator-matrix td { text-align: center; font-family: var(--mono); font-size: 0.8rem; }
+.state-keep { background: var(--teal-soft); color: var(--teal); }
+.state-replace { background: #f7ebda; color: #a66216; }
+.operator-name { width: 100%; padding: 0.3rem 0; border: 0; background: none; font: inherit; font-weight: 650; text-align: left; cursor: pointer; }
+.operator-name[aria-pressed="true"] { color: var(--teal); text-decoration: underline; text-underline-offset: 0.25em; }
+.operator-name:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.operator-detail { min-height: 3rem; }
+@media (max-width: 640px) { .operator-matrix th, .operator-matrix td { padding: 0.35rem 0.25rem; font-size: 0.72rem; } }

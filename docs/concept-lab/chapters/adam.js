@@ -1,5 +1,8 @@
 import { element, evidenceBadge, explanation, metric } from "../components.js";
 import { adamStep, forkReset } from "../optimizer.js";
+import { createStateOperators } from "./state-operators.js";
+import { createAdamLab } from "./adam-lab.js";
+import { onFirstView } from "../autoplay.js";
 
 
 function snapshotFromState(state) {
@@ -59,6 +62,7 @@ export function renderAdam(root, state) {
     reveal.disabled = true;
   });
 
+  onFirstView(reveal, () => { if (!reveal.disabled) reveal.click(); }, { delay: 1200 });
   root.replaceChildren(element("article", { className: "chapter" }, [
     element("h2", { text: "Resetting Adam changes the search—even when θ does not move." }),
     element("p", { className: "lede", text: "Adam does not choose its next step from the current parameters and gradient alone. Its first moment, second moment, and bias-correction counter are part of the causal search state." }),
@@ -70,6 +74,8 @@ export function renderAdam(root, state) {
     cards,
     reveal,
     diagnostics,
+    createAdamLab(),
+    createStateOperators(),
     element("section", { className: "equation-block" }, [
       element("p", { className: "equation", text: "mₜ = β₁mₜ₋₁ + (1−β₁)gₜ       vₜ = β₂vₜ₋₁ + (1−β₂)gₜ²" }),
       element("p", { className: "equation-sub", text: "updateₜ = learning_rate · m̂ₜ / (√v̂ₜ + ε)" }),

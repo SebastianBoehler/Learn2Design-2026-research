@@ -18,6 +18,16 @@ page; each figure supports the explanation around it.
 - **Feasible corridor:** compare a direct route toward low loss with one staying
   inside a hypothetical feasible corridor. This picture is an interpretation,
   not reconstructed detector geometry.
+- **State operators (chapter 8):** a keep/replace matrix over point, Adam memory,
+  archive and clock. Pick an intervention to see its state transition. No row
+  touches the archive. Mirrors `technical_report/figures/tikz/fig-state-operators.tex`.
+- **Submission object (chapter 2) and evidence ladder (chapter 11):** static SVGs
+  in `figures/`, built from the TikZ sources with
+  `technical_report/figures/tikz/build.sh`. Regenerate and copy them after editing
+  the `.tex`; quoted numbers must stay in step with the technical report.
+- **Official Round 3 (chapter 11):** rank 10/60 to 17/67 with a nearly flat mean,
+  scoped as non-causal because topologies and entrants differ between rounds.
+
 - **Meta-learning approaches:** compare learning an initialization, selecting a
   search method, and learning search decisions. Each explanation names the
   information consumed, the output, and what transfers to an unseen graph.

@@ -2,6 +2,7 @@ import { element, evidenceBadge, explanation, metric } from "../components.js";
 import { sigmoidMap } from "../plots.js";
 import { coordinateGeometry, coordinateStep } from "../coordinate-geometry.js";
 import { updateState } from "../state.js";
+import { onFirstView, sweepSlider } from "../autoplay.js";
 
 
 export function renderBounds(root, state) {
@@ -29,6 +30,7 @@ export function renderBounds(root, state) {
     updateState({ coordinateZ: z, physicalTheta: theta });
   };
   slider.addEventListener("input", update);
+  onFirstView(slider, () => sweepSlider(slider, [0, 6, -6, 0], 8000));
 
   root.replaceChildren(element("article", { className: "chapter" }, [
     element("h2", { text: "Adam searches an unbounded space. The instrument never leaves its box." }),

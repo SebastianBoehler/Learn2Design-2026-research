@@ -1,5 +1,6 @@
 import { element, evidenceBadge } from "../components.js";
 import { svgElement } from "../plots.js";
+import { onFirstView, sweepSlider } from "../autoplay.js";
 
 
 function interferometerDemo() {
@@ -55,6 +56,7 @@ function interferometerDemo() {
     interference.querySelector(".interference-fill").style.width = `${Math.abs(amount)}%`;
     interference.querySelector("span").textContent = Math.abs(amount) < 4 ? "dark output" : "light reaches detector";
   });
+  onFirstView(svg, () => sweepSlider(slider, [0, 100, -100, 0], 7000));
   wrapper.append(heading, explanation, svg, element("div", { className: "control-stack" }, [label, slider, readout]), interference);
   return wrapper;
 }
@@ -81,6 +83,10 @@ export function renderPurpose(root) {
         element("span", { className: "task-number", text: String(index + 1) }),
         element("div", {}, [element("h4", { text: title }), element("p", { text: copy })]),
       ]))),
+      element("figure", { className: "static-figure" }, [
+        element("img", { attributes: { src: "./figures/fig-submission-object.svg", alt: "One search rule runs unchanged on every hidden topology under one four-hour clock; the score is the mean of each topology's best feasible loss." } }),
+        element("figcaption", { text: "Schematic. What we submit is the rule, not a parameter vector." }),
+      ]),
       element("p", { text: "This is the meta-level question: can we find a search strategy that works well across a family of instruments? Learning that strategy is one possible approach; a trained controller is not required to enter the competition." }),
     ]),
   ]));

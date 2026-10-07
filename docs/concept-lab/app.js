@@ -10,11 +10,13 @@ import { renderMetaSearch } from "./chapters/meta-search.js";
 import { renderPurpose } from "./chapters/purpose.js";
 import { renderReconstruction } from "./chapters/reconstruct.js";
 import { renderReset } from "./chapters/reset.js";
+import { renderRound3 } from "./chapters/round3.js";
 import { renderSearchPlane } from "./chapters/search-plane.js";
 import { renderTopology } from "./chapters/topology.js";
 
 
 let evidenceBundle = null;
+let anytimeData = null;
 const SECTIONS = [
   {
     id: "orientation", step: "1", label: "One design attempt", render: renderOrientation,
@@ -54,10 +56,14 @@ const SECTIONS = [
   },
   {
     id: "evidence", step: "10", label: "Evidence and transfer", render: renderEvidence,
-    bridge: "The evidence supports a specific, bounded claim. The conclusion now assembles the physical model, search state, and empirical limits into one argument.",
+    bridge: "The evidence supports a specific, bounded claim. The official Round 3 result tests how far that claim travels.",
   },
-  { id: "measured", step: "11", label: "Measured experiment replay", render: renderMeasured },
-  { id: "reconstruct", step: "12", label: "Conclusion", render: renderReconstruction },
+  {
+    id: "round3", step: "11", label: "Official Round 3", render: renderRound3,
+    bridge: "The bounded claim above now meets the official result. The replay below shows what one measured experiment actually saved.",
+  },
+  { id: "measured", step: "12", label: "Measured experiment replay", render: renderMeasured },
+  { id: "reconstruct", step: "13", label: "Conclusion", render: renderReconstruction },
 ];
 
 function renderNavigation() {
@@ -75,7 +81,7 @@ function renderNavigation() {
 
 function renderSection(section) {
   const root = document.getElementById(section.id);
-  section.render(root, getState(), evidenceBundle);
+  section.render(root, getState(), evidenceBundle, anytimeData);
   const heading = root.querySelector("h2");
   if (heading) {
     heading.id = `${section.id}-title`;
@@ -121,6 +127,17 @@ async function loadEvidence() {
   }
 }
 
+async function loadAnytime() {
+  try {
+    const response = await fetch("./data/anytime.json");
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    anytimeData = await response.json();
+  } catch {
+    anytimeData = null;
+  }
+  renderSection(SECTIONS.find(({ id }) => id === "round3"));
+}
+
 export function getEvidenceBundle() {
   return evidenceBundle;
 }
@@ -129,6 +146,7 @@ function mount() {
   renderNavigation();
   renderAllSections();
   loadEvidence();
+  loadAnytime();
   const requested = window.location.hash.slice(1);
   if (requested) requestAnimationFrame(() => document.getElementById(requested)?.scrollIntoView());
 }
