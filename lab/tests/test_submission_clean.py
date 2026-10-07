@@ -43,3 +43,25 @@ def test_plan_renders_basin_job(tmp_path):
     batch = (tmp_path / 'out/tasks/b1-basin-c8-p128/control/job.sbatch').read_text()
     assert rows[0]['task'] == 'b1-basin-c8-p128'
     assert 'lab.basins.start_potential --clean /mnt/x/root/clean --case 8 --pool 128 --steps 200' in batch
+
+
+@pytest.mark.skipif(not N366.exists(), reason='frozen N366 archive not present')
+def test_sh_variant_replaces_only_the_initial_screen():
+    import zipfile
+    from lab.submission_clean.build import build_source
+    original = zipfile.ZipFile(N366).read('assets/rank4_compatible.py').decode()
+    n, sh = build_source(original, 'N'), build_source(original, 'SH')
+    compile(sh, 'submission.py', 'exec')
+    assert 'def _sh_select' in sh and 'self.sh_rungs = ((96, 50), (32, 50))' in sh
+    assert sh.count('X = self._sh_select(') == 1 and 'sh_rungs' not in n
+
+
+def test_plan_renders_package_arm(tmp_path):
+    from lab.r3_replay import plan
+    repo = Path(__file__).resolve().parents[2]
+    assets = tmp_path / 'assets'; assets.mkdir()
+    (assets / 'rank4_compatible.py').write_text('# stub\n')
+    rows = plan.plan(tmp_path / 'out', Path('/mnt/x/root'), repo, assets, [('pkg', 4, 'sh.s1', 14400)], '04:45:00', 's1')
+    batch = (tmp_path / 'out/tasks/s1-c4-sh.s1/control/job.sbatch').read_text()
+    assert rows[0]['task'] == 's1-c4-sh.s1'
+    assert 'lab.submission_clean.arm --package /mnt/x/root/sh --case 4 --seconds 14400 --seed-offset 1' in batch

@@ -142,7 +142,7 @@ def _replace(text, before, after, count=1):
     return text.replace(before, after)
 
 
-def build_source(original: str) -> str:
+def build_source(original: str, variant: str = 'N') -> str:
     from lab.reset_age.patch import source_text
     text = source_text(original, False)  # the five N366 patches, applied once
     text = _replace(text, 'from __future__ import annotations\n', '')  # hoisted into HEADER
@@ -156,17 +156,81 @@ def build_source(original: str) -> str:
     for banned in ('exec(', 'compile(', 'differometor', 'UIFOProblem(', 'import UIFOProblem', '_optimization_pairs', 'lab.'):
         if banned in text:
             raise ValueError(f'clean source still contains {banned!r}')
+    if variant == 'SH':
+        text = _sh_edits(text)
+    elif variant != 'N':
+        raise ValueError(f'unknown variant {variant!r}')
     return HEADER + text + CORRECTION_AGE + WRAPPER
+
+
+SH_METHOD = '''    def _sh_select(self, obj, key, ws, to_unbounded, B, cs):
+        """N-SH: Adam bursts on every transplanted donor, successive halving on the
+        best merit reached, the survivors become the chains (replaces the initial-
+        loss screen, which ranks basins poorly: rank correlation 0.0-0.45)."""
+        t0 = time.perf_counter()
+        keep_chains = self.n_chains
+        self.n_chains = self.n_transplant  # all donors, no random fill
+        try:
+            starts = self._build_starts(obj, key, ws=ws)
+        finally:
+            self.n_chains = keep_chains
+        Z = np.array(to_unbounded(starts), dtype=np.float64)  # writable copy
+        m1, m2 = np.zeros_like(Z), np.zeros_like(Z)
+        best_m = np.full(len(Z), np.inf)
+        best_z = Z.copy()
+        alive = np.arange(len(Z))
+        total = sum(steps for _, steps in self.sh_rungs)
+        step = 0
+        for keep, steps in self.sh_rungs:
+            if step:
+                alive = alive[np.argsort(best_m[alive], kind="stable")[:keep]]
+            for _ in range(steps):
+                if obj.budget_exceeded:
+                    break
+                losses, g, feas, pen = self._chunked_vg_aux(obj, jnp.asarray(Z[alive]), cs)
+                merit = np.where(np.asarray(feas), np.asarray(losses), 1000.0 + np.asarray(pen))
+                merit = np.where(np.isfinite(merit), merit, np.inf)
+                better = merit < best_m[alive]
+                best_m[alive[better]] = merit[better]
+                best_z[alive[better]] = Z[alive[better]]
+                g = np.asarray(g, dtype=np.float64)
+                g = np.where(np.isfinite(g), g, 0.0)
+                g = g * np.minimum(1.0, self.grad_clip / (np.linalg.norm(g, axis=1, keepdims=True) + 1e-12))
+                step += 1
+                m1[alive] = self.b1 * m1[alive] + (1 - self.b1) * g
+                m2[alive] = self.b2 * m2[alive] + (1 - self.b2) * g * g
+                rate = self.lr * (self.lr_final_frac + (1 - self.lr_final_frac) * (1 - step / total))
+                Z[alive] = Z[alive] - rate * (m1[alive] / (1 - self.b1 ** step)) / (
+                    np.sqrt(m2[alive] / (1 - self.b2 ** step)) + self.eps)
+        sel = alive[np.argsort(best_m[alive], kind="stable")[:B]]
+        self.phase_log.append(
+            f"sh: donors={len(Z)} rungs={list(self.sh_rungs)} steps={step} in {time.perf_counter()-t0:.0f}s, "
+            f"best {best_m[sel[0]]:.3f} kept={sel.tolist()}")
+        return jnp.asarray(best_z[sel])
+
+'''
+
+
+def _sh_edits(text):
+    text = _replace(text, '    def _build_starts(self, obj: Objective, key, ws=None) -> np.ndarray:',
+                    SH_METHOD + '    def _build_starts(self, obj: Objective, key, ws=None) -> np.ndarray:')
+    text = _replace(text, '        if resume_state is None and self.screen_pool > B:\n',
+                    '        if resume_state is None and self.sh_rungs and ws_index is not None:\n'
+                    '            X = self._sh_select(obj, sub, ws_index, _to_unbounded, B, cs)\n'
+                    '        elif resume_state is None and self.screen_pool > B:\n')
+    text = _replace(text, '        self.screen_pool = screen_pool\n',
+                    '        self.screen_pool = screen_pool\n        self.sh_rungs = ((96, 50), (32, 50))\n')
+    return text
 
 
 MEMBERS = ('submission.py', 'requirements.txt', 'assets/dataset.h5', 'assets/canonical_index.npz')
 
 
-def build(n366_dir: Path, out_dir: Path) -> dict:
+def build(n366_dir: Path, out_dir: Path, variant: str = 'N') -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / 'assets').mkdir(exist_ok=True)
     original = (n366_dir / 'assets/rank4_compatible.py').read_text()
-    (out_dir / 'submission.py').write_text(build_source(original))
+    (out_dir / 'submission.py').write_text(build_source(original, variant))
     managed = ('jax', 'dfbench', 'differometor')  # organizer-managed; the validator ignores them
     lines = [ln for ln in (n366_dir / 'requirements.txt').read_text().splitlines()
              if ln.strip() and not ln.split('[')[0].split('=')[0].strip().lower() in managed]
@@ -181,9 +245,9 @@ def build(n366_dir: Path, out_dir: Path) -> dict:
             info.external_attr = 0o644 << 16
             z.writestr(info, (out_dir / member).read_bytes())
     sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
-    manifest = dict(source_n366_rank4_sha256=sha(n366_dir / 'assets/rank4_compatible.py'),
+    manifest = dict(variant=variant, source_n366_rank4_sha256=sha(n366_dir / 'assets/rank4_compatible.py'),
                     members={m: sha(out_dir / m) for m in MEMBERS}, zip=str(zip_path), zip_sha256=sha(zip_path))
-    (out_dir.parent / 'build-manifest.json').write_text(json.dumps(manifest, indent=1))
+    (out_dir.parent / f'build-manifest{"" if variant == "N" else "-" + variant}.json').write_text(json.dumps(manifest, indent=1))
     return manifest
 
 
@@ -191,8 +255,9 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--n366', type=Path, required=True, help='extracted N366 archive')
     parser.add_argument('--out', type=Path, required=True, help='package directory (zip written beside it)')
+    parser.add_argument('--variant', choices=('N', 'SH'), default='N')
     args = parser.parse_args()
-    print(json.dumps(build(args.n366, args.out), indent=1))
+    print(json.dumps(build(args.n366, args.out, args.variant), indent=1))
 
 
 if __name__ == '__main__':
