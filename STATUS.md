@@ -5,6 +5,17 @@ directions](docs/research/2026-10-07-handoff-geometry.md) (October 7, 13:45 Berl
 Measured mid190 gap at tip `402217f3`: N plateau ≈ +0.45 vs case-6 ≈ −0.57
 (gap ≈ 1.02) — [basin package](docs/research/basin-gap-20261007/README.md).
 
+October 7, ~16:30 Berlin: user-approved G2 launched: Grok's not-yet-covered bets 1–3
+as 60-minute arms on Round 3 cases 1/3/5/9, 16 jobs (2947047–62), root
+`/mnt/lustre/work/gehler/gfh527/learn2design/r3diag-g2-20261007` (141 staged files
+hash-verified), limit 1:30. Each arm runs N unchanged for 15 min (same seed), then on
+N's 8 best chains: `newton` (HVP Newton-CG trust region), `linewidth` (Hutchinson
+diagonal curvature sets per-coordinate step radii), `pwall` (Adam projected onto the
+power limit by laser rescaling) or `adam` (paired control). Code
+`lab/geometry/second_phase.py`, `geo_arm.py`; local real-Objective check passed.
+Kill rule: arm not clearly below the `adam` control and still above +0.2 at 60 min.
+G1 (2947029–36) all running since ~15:30–16:15.
+
 October 7, 15:45 Berlin: user-approved G1 launched: 8 one-GPU coordinate-scan and
 squeezer-routing jobs (2947029–36) at the retained 4-hour N designs of Round 3 cases
 1–7 and 9 (`lab/geometry/coord_scan.py`, kind `cscan`), root

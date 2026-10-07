@@ -111,3 +111,13 @@ def test_review_pairs_average_seeds_within_case():
     rows = [dict(method='A', case=1, final=0.1), dict(method='A', case=1, final=0.3),
             dict(method='N', case=1, final=0.25), dict(method='A', case=2, final=0.5)]
     assert paired(rows, 'A', 'N') == [(1, pytest.approx(-0.05))]  # case 2 has no N, so it is skipped
+
+
+def test_plan_renders_geometry_arm(tmp_path):
+    repo = Path(__file__).resolve().parents[2]
+    assets = tmp_path / 'assets'; assets.mkdir()
+    (assets / 'rank4_compatible.py').write_text('# stub\n')
+    rows = plan.plan(tmp_path / 'out', Path('/mnt/x/root'), repo, assets, [('geo', 8, 'newton', 3600)], '01:30:00', 'g2')
+    assert rows[0]['task'] == 'g2-c8-newton'
+    batch = (tmp_path / 'out/tasks/g2-c8-newton/control/job.sbatch').read_text()
+    assert 'lab.geometry.geo_arm --case 8 --method newton --split 0.25 --seconds 3600' in batch
