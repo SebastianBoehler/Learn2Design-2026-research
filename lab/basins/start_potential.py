@@ -39,6 +39,34 @@ def merits(loss, aux):
     return np.where(np.isfinite(m), m, np.inf)
 
 
+def adam_bursts(obj, Z, steps, chunk=8, lr=0.2, lr_final=0.1, on_rung=None):
+    """Same batched Adam burst from every row of Z (N's clip, betas and lr decay shape).
+    Returns per-rung merits and each row's best merit."""
+    t0 = time.time()
+    m1 = np.zeros_like(Z); m2 = np.zeros_like(Z)
+    best = np.full(len(Z), np.inf)
+    history = {}
+    for step in range(steps + 1):
+        mer, grads = [], []
+        for i in range(0, len(Z), chunk):
+            loss, g, aux = obj.vmap_value_and_grad_aux(Z[i:i + chunk])
+            mer.append(merits(loss, aux)); grads.append(np.asarray(g, float))
+        mer, g = np.concatenate(mer), np.concatenate(grads)
+        best = np.minimum(best, mer)
+        if step in RUNGS or step == steps:
+            history[step] = dict(merit=mer.tolist(), best=best.tolist(), seconds=time.time() - t0)
+            if on_rung is not None:
+                on_rung(history)
+        if step == steps:
+            break
+        g = np.where(np.isfinite(g), g, 0.0)
+        g *= np.minimum(1.0, 1.0 / (np.linalg.norm(g, axis=1, keepdims=True) + 1e-12))  # N's grad clip
+        m1 = 0.9 * m1 + 0.1 * g; m2 = 0.99 * m2 + 0.01 * g * g
+        rate = lr * (lr_final + (1 - lr_final) * (1 - step / steps))  # N's linear decay shape
+        Z = Z - rate * (m1 / (1 - 0.9 ** (step + 1))) / (np.sqrt(m2 / (1 - 0.99 ** (step + 1))) + 1e-8)
+    return history, best
+
+
 def run(clean_root, case, pool, steps, out, chunk=8, lr=0.2, lr_final=0.1):
     import jax
     import jax.numpy as jnp
@@ -65,27 +93,12 @@ def run(clean_root, case, pool, steps, out, chunk=8, lr=0.2, lr_final=0.1):
     Z = np.asarray(tight_inv((starts - lb) / (ub - lb)), float)
     obj.start_logging()
     t0 = time.time()
-    m1 = np.zeros_like(Z); m2 = np.zeros_like(Z)
-    best = np.full(len(Z), np.inf)
-    history = {}
-    for step in range(steps + 1):
-        mer, grads = [], []
-        for i in range(0, len(Z), chunk):
-            loss, g, aux = obj.vmap_value_and_grad_aux(Z[i:i + chunk])
-            mer.append(merits(loss, aux)); grads.append(np.asarray(g, float))
-        mer, g = np.concatenate(mer), np.concatenate(grads)
-        best = np.minimum(best, mer)
-        if step in RUNGS:
-            history[step] = dict(merit=mer.tolist(), best=best.tolist(), seconds=time.time() - t0)
-            out.write_text(json.dumps(dict(case=case + 1, pool=pool, steps=steps, n_donors=len(donor_lines),
-                                           donors=donor_lines, history=history), indent=1))
-        if step == steps:
-            break
-        g = np.where(np.isfinite(g), g, 0.0)
-        g *= np.minimum(1.0, 1.0 / (np.linalg.norm(g, axis=1, keepdims=True) + 1e-12))  # N's grad clip
-        m1 = 0.9 * m1 + 0.1 * g; m2 = 0.99 * m2 + 0.01 * g * g
-        rate = lr * (lr_final + (1 - lr_final) * (1 - step / steps))  # N's linear decay shape
-        Z = Z - rate * (m1 / (1 - 0.9 ** (step + 1))) / (np.sqrt(m2 / (1 - 0.99 ** (step + 1))) + 1e-8)
+
+    def save(history):
+        out.write_text(json.dumps(dict(case=case + 1, pool=pool, steps=steps, n_donors=len(donor_lines),
+                                       donors=donor_lines, history=history), indent=1))
+
+    history, best = adam_bursts(obj, Z, steps, chunk, lr, lr_final, on_rung=save)
     init, final = np.asarray(history[0]['merit']), best
     ok = np.isfinite(init) & np.isfinite(final) & (init < 1e3) & (final < 1e3)
     rank_corr = float(np.corrcoef(np.argsort(np.argsort(init[ok])), np.argsort(np.argsort(final[ok])))[0, 1]) if ok.sum() > 3 else None
