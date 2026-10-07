@@ -179,14 +179,17 @@ PT_HANDOVER = '''        m = jnp.zeros_like(X)
 '''
 
 
-def _pt_edits(text, corpus=False):
+def _pt_edits(text, corpus=False, big=False):
     text = _replace(text, '    def _build_starts(self, obj: Objective, key, ws=None) -> np.ndarray:',
                     PT_METHOD + '    def _build_starts(self, obj: Objective, key, ws=None) -> np.ndarray:')
     text = _replace(text, PT_HANDOVER,
                     '        if resume_state is None and ws_index is not None:\n'
                     '            X = self._protected_tournament(obj, jax.random.fold_in(sub, 7919), ws_index,\n'
                     '                                           _to_unbounded, X, cs)\n' + PT_HANDOVER)
-    settings = ('        self.pt_native, self.pt_seconds = 8, 1200.0\n'
+    settings = ('        self.pt_native, self.pt_seconds = 8, 1800.0\n'
+                '        self.pt_rungs = ((160, 50), (48, 50))\n'
+                '        self.pt_corpus_screen, self.pt_corpus_top = 4096, 64\n' if big else
+                '        self.pt_native, self.pt_seconds = 8, 1200.0\n'
                 '        self.pt_rungs = ((128, 40), (32, 40))\n'
                 '        self.pt_corpus_screen, self.pt_corpus_top = 2048, 32\n' if corpus else
                 '        self.pt_native, self.pt_seconds = 8, 900.0\n'

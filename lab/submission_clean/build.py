@@ -153,8 +153,8 @@ def build_source(original: str, variant: str = 'N') -> str:
             raise ValueError(f'clean source still contains {banned!r}')
     if variant in ('SH', 'SH2'):
         text = _sh_edits(text, corpus=variant == 'SH2')
-    elif variant in ('PT', 'PTC'):
-        text = _pt_edits(text, corpus=variant == 'PTC')
+    elif variant in ('PT', 'PTC', 'PTC2'):
+        text = _pt_edits(text, corpus=variant in ('PTC', 'PTC2'), big=variant == 'PTC2')
     elif variant != 'N':
         raise ValueError(f'unknown variant {variant!r}')
     return HEADER + text + CORRECTION_AGE + WRAPPER
@@ -192,7 +192,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--n366', type=Path, required=True, help='extracted N366 archive')
     parser.add_argument('--out', type=Path, required=True, help='package directory (zip written beside it)')
-    parser.add_argument('--variant', choices=('N', 'SH', 'SH2', 'PT', 'PTC'), default='N')
+    parser.add_argument('--variant', choices=('N', 'SH', 'SH2', 'PT', 'PTC', 'PTC2'), default='N')
     args = parser.parse_args()
     print(json.dumps(build(args.n366, args.out, args.variant), indent=1))
 

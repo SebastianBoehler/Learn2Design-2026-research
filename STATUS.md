@@ -5,6 +5,13 @@ directions](docs/research/2026-10-07-handoff-geometry.md) (October 7, 13:45 Berl
 Measured mid190 gap at tip `402217f3`: N plateau ≈ +0.45 vs case-6 ≈ −0.57
 (gap ≈ 1.02) — [basin package](docs/research/basin-gap-20261007/README.md).
 
+October 8, ~00:15 Berlin: N-SH2 (s2) complete, 8 cases, 4 h: mean loss 0.055 vs
+same-A100 N 0.254 (−0.199; leave-one-out −0.11 to −0.29), 6/8 better; case 2 −0.432
+(rank 2 there: −0.447), case 4 −0.134; case 6 still loses N's basin (+0.473). Launched
+p3 PTC2 (8 jobs, cases 1–7/9, official seed): N-SH2's audition (96 near + 64 of 4096
+corpus, 160 → 48) for chains 9–16 with 8 native N chains protected; compared with the
+fresh 449 controls from p1/p2.
+
 October 7, ~23:30 Berlin: N-SH (s1) complete, 8 cases, 4 h, vs same-A100 N (older
 runs, seed-averaged): mean −0.094, 6/8 better; case 3 −0.032 (N 0.365), case 5
 −0.033 (N 0.407), case 9 0.212 (N 0.401); losses case 1 +0.081 and case 6 +0.473

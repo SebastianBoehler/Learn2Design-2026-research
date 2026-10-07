@@ -76,7 +76,7 @@ def test_protected_tournament_keeps_native_screen():
     from lab.submission_clean.build import build_source
     original = zipfile.ZipFile(N366).read('assets/rank4_compatible.py').decode()
     n = build_source(original, 'N')
-    for variant, cap in (('PT', '900.0'), ('PTC', '1200.0')):
+    for variant, cap in (('PT', '900.0'), ('PTC', '1200.0'), ('PTC2', '1800.0')):
         text = build_source(original, variant)
         compile(text, 'submission.py', 'exec')
         assert text.count('X = self._protected_tournament(') == 1
