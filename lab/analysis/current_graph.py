@@ -54,7 +54,7 @@ def validate_records(records: dict, catalog: dict, root: Path) -> tuple[list[str
         if re.fullmatch(r"[0-9a-f]{64}", str(campaign.get("source_sha256", ""))) is None:
             issues.append(f"{identifier} source_sha256 must be lowercase SHA-256")
         state = campaign.get("state")
-        if state not in {"active", "completed", "cancelled-before-scoring", "failed"}:
+        if state not in {"active", "completed", "cancelled", "cancelled-before-scoring", "failed"}:
             issues.append(f"{identifier} has unsupported state {state!r}")
         decision = campaign.get("decision")
         if state == "active" and decision is not None:

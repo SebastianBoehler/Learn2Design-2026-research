@@ -6,6 +6,18 @@ original gate outcomes remain historical evidence.
 
 ## Target and legal design space
 
+Give independent method implementations a bounded development allocation before
+using incumbent superiority as a selection gate. A strong incumbent is a control,
+not the definition of the search space. Evaluate the absolute public competitor
+gap as well as paired differences to N. Inspect saved physical designs and
+component behavior; coordinate saturation, local polish and ideal squeezing
+gains do not by themselves identify a structural cause. The completed Claude
+Round3 diagnostics show a mixed squeezing/routing response across four selected
+cases. See the [new independent four-policy experiment](../research/2026-10-06-layout-overnight.md)
+and its linked raw. Use short screens to improve mechanisms and track early
+competitiveness, while retaining full-budget confirmation and hardware limits.
+Do not require a first-attempt four-hour win to permit further development.
+
 For an outcome-exposed development panel, exact retained N anchors can free the
 new allocation for candidate coverage. Match topology, public problem base and
 optimizer seed; retain initializer and allocation-date differences and avoid fresh-generalization
@@ -15,8 +27,10 @@ trajectories and measured child admission remain performance hypotheses. GADE
 exercised them in remote qualification. Its first three full selected W1L1/L2/L3
 endpoints lose all three respective historical anchors: GADE 3.16506/2.02659/1.42746
 versus N −0.03041/0.39594/0.41024. Merit admissions do not establish endpoint benefit.
-S1 improves late; S2's best appears at 2.13793 seconds. Preserve full horizons
-and the remaining predeclared coverage. Three exposed cases establish no population
+S1 improves late; S2's best appears at 2.13793 seconds. GADE ended by explicit user
+cancellation on October6 after the poor partial outcomes and unusable-gradient
+diagnosis. Preserve completed full horizons; the remaining schedule is uncompleted.
+Three exposed cases establish no population
 ranking, component causality or nine-case mean.
 See the [S3 retained evidence](../research/review-20261003/auth-restored-results-20261006.md).
 The [retained local-search diagnosis](../research/review-20261003/gradient-de-diagnosis-20261006.md)
@@ -189,6 +203,14 @@ do not establish the hidden sampling law or predict leaderboard rank.
 
 ## Supported lessons worth carrying forward
 
+- [October 7 four-hour replays on retired Round 3 cases](../research/2026-10-06-strategic-review.md):
+  benchmark against published per-case competitor scores, and repeat seeds before
+  reading a paired difference. N's A100 seed repeats agree within 0.02, so its noise
+  is small; unfrozen-coordinate variants scatter up to 0.24 and lose N's donor basin
+  on some cases (case 6). Four selected single-seed cases suggested a gain that eight
+  cases with repeats did not confirm. A100 and official H100 finals for the same seed
+  agree on average but differ per case (0.11–0.15, once 0.60): compare methods on
+  the same hardware and do not read A100 finals as official per-case predictions.
 - [Independent review and adversarial synthesis](../research/review-20261006/synthesis.md):
   earlier losing architecture QN already had capped logit L-BFGS, normalized
   secant tests, memory clearing, Armijo backtracking and donor restarts. Restoring

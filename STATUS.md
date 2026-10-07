@@ -1,5 +1,85 @@
 # Current Learn2Design status
 
+**New thread start here:** [handoff for design-space geometry and new search
+directions](docs/research/2026-10-07-handoff-geometry.md) (October 7, 13:45 Berlin).
+
+October 7, 13:45 Berlin: all 32 four-hour A100 replays retained and reviewed
+(`run_data/r3diag-20261006/raw/`, hash-verified). Over 8 Round 3 cases neither
+sqzloose (+0.052, 3/8) nor loose (+0.064, 4/8) beats N; N's seed repeats agree
+within 0.02 while the variants scatter up to 0.24. NLS and the Codex layout lanes
+are closed. Keep N366. Running: N.4 portfolio 2946626–29 until ~17:15.
+[Review](docs/research/2026-10-06-strategic-review.md).
+
+October 7, 12:50 Berlin: portfolio qualification 2946009 actually succeeded (both
+segments ran), but the dispatcher gate wrongly required each segment to set a new
+global best, so w7 was never submitted. Per-segment best now uses its own time
+window (`lab/nls/portfolio.py`, tested). Four 4-hour N.4 portfolio runs submitted
+as w9 (2946626–29, cases 1/3/5/9). Completed: w6 (8), w8 N.s1 (4), w8 sqzloose.s1
+cases 1/3, NLS lane, Codex lanes. Running until ~13:20: w8 loose 2/4/6/7 and
+sqzloose.s1 5/9. Design-space geometry direction recorded in the strategic review.
+
+October 7, ~08:15 Berlin: twelve more user-requested 4-hour runs queued in root
+`r3diag-w8-20261007`: second-seed N (2946022–25) and sqzloose (2946026–29) on cases
+1/3/5/9 to measure same-hardware seed noise, and `loose` on cases 2/4/6/7
+(2946030–33). Portfolio runs (`r3diag-w4-20261006/tasks/w7-*`) are submitted by an
+on-cluster dispatcher only if qualification 2946009 passes.
+
+October 7, ~08:00 Berlin: all 12 overnight 4-hour runs completed. Paired A100:
+sqzloose beats N on 3/4 (mean −0.08), but an angle oracle shows no squeezer couples
+to the detector in those designs, so the gain is not squeezing (likely unfreezing).
+Running: `loose` 4 h on cases 1/3/5/9 (2946001/03/05/08), N A100 controls on cases
+2/4/6/7 (2946002/04/06/07); restart-portfolio qualification 2946009 queued.
+Details: `docs/research/2026-10-06-strategic-review.md`.
+
+October 6, 23:20 Berlin: four user-approved 4-hour **sqzloose** runs (N with
+squeezing pinned at 10 dB and saturated coordinates unfrozen) on Round 3 cases
+1/3/5/9, jobs 2945823–2945826, all running; expected finish ~03:30. Added 23:35:
+matched A100 N controls on cases 1/3/5/9 (2945832/34/36/39) and sqzloose on
+new cases 2/4/6/7 (2945833/35/37/38); two were queued at submission. Compare with
+official N finals 0.332/0.343/0.410/−0.198 (H100; A100 runs get fewer steps).
+Separate root `/mnt/lustre/work/gehler/gfh527/learn2design/r3diag-w4-20261006`
+keeps the running NLS lane's source untouched. NLS case-1 screen: 0.428, with
+structural moves accepted no more often than the no-move control.
+
+October 6, 22:00 Berlin: one additional user-approved Galvani lane, **NLS**
+(job 2945747, controller-verified, running). NLS runs N's unchanged code for part
+of the scored clock, then a structural iterated local search on the eight best
+chains: squeezer to 10 dB with an eight-angle scan, mirror open/close flips,
+perturbations, and a no-move control, each followed by short Adam and accepted
+only if better. Schedule: one-hour screens at splits 0.4 and 0.15 on Round 3
+cases 1/3/5/9, then the better split's longest arm (4h, else 3h/2h) on case 9,
+all ending before October 7 12:00 Berlin. Qualification 2945734 passed (case 1:
+N phase 0.558, then 0.470 after four minutes of ILS). Root
+`/mnt/lustre/work/gehler/gfh527/learn2design/r3diag-20261006/tasks/l1-nls-lane`;
+code `lab/nls/`; review `docs/research/2026-10-06-strategic-review.md`.
+
+October 6, 20:58 Berlin operational update: original W4 completed and remotely
+validated. GADEmanager2944159/GPU2944161 were cancelled at the user's explicit
+request; remote raw remain preserved. MTB2945027 continues. Corrected independent
+layout-search allocations were dispatched: fresh-adam2945704, fresh-qn2945705,
+layout-adam2945706, layout-qn2945707. The first three started20:45:55; the fourth
+started20:49:55. Current concurrency is five running GPUs.
+All four150-second qualifications validated with zero invalid-gradient rows;
+all four first screens started. Infrastructure2945703 completed0:0.
+The four lanes cross fresh/layout initialization with bounded Adam/L-BFGS-B;
+each schedules four one-hour public Round3 screens and two complete four-hour
+arms. CutoffOctober7 12:00Berlin. With explicit approval, initial jobs2945697–2945700
+were cancelled and their records retained. Frozen-v3 repairs clock admission,
+keeps derivative paths inside physical bounds and rejects qualifications with
+mostly unusable gradients. All2295tests, artifact/doctor/campaign/compilation
+checks pass. Earlier frozen sources are preserved. Three original qualifications
+replayed their endpoints, but fresh-adam recorded1325invalid gradients among1368
+evaluations; numerical validity did not establish productive search.
+[Protocol and reasoning correction](docs/research/2026-10-06-layout-overnight.md),
+source/identity receipts under `run_data/layout-20261006/`.
+Claude's diagnostic jobs completed; retained raw are under
+`run_data/r3diag-20261006/results/`. Pinned squeezing alone gives small gains;
+squeezing plus loose routing improves selected case9 but worsens case3.
+Those results motivate structural search without establishing a universal cause.
+N366 is unchanged. GADE ended by authorized cancellation, not completion of its
+nine-case schedule. The dated status below records
+earlier observations, not the current number of running allocations.
+
 Updated October6, 2026 at13:00Berlin after the independent seven-persona review. Our competitive
 standing regressed from10th/60 in Round2 to17th/67 in Round3. Mean loss changed
 from0.178575800 to0.179214134; disjoint topology seeds prevent a causal method-
