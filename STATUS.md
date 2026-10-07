@@ -5,6 +5,14 @@ directions](docs/research/2026-10-07-handoff-geometry.md) (October 7, 13:45 Berl
 Measured mid190 gap at tip `402217f3`: N plateau ≈ +0.45 vs case-6 ≈ −0.57
 (gap ≈ 1.02) — [basin package](docs/research/basin-gap-20261007/README.md).
 
+October 7, ~23:30 Berlin: N-SH (s1) complete, 8 cases, 4 h, vs same-A100 N (older
+runs, seed-averaged): mean −0.094, 6/8 better; case 3 −0.032 (N 0.365), case 5
+−0.033 (N 0.407), case 9 0.212 (N 0.401); losses case 1 +0.081 and case 6 +0.473
+(N-SH loses N's donor basin there: dropping the native screen is risky). Without case
+6: −0.176 over 7. Not a submission yet: no same-time 449 control. Launched p2
+(2947807–22): exact-449 control vs PT on cases 1/2/4/7 × 2 seeds, completing the
+eight-case PT panel with p1. Running: s2 (to ~00:05), p1 (to ~03:20), p2 (to ~04:30).
+
 October 7, ~21:15 Berlin: external review (ChatGPT Pro) incorporated. Fixed the
 `make audit` failure (449 manifest lacked `source_path`/`requirements_path`); audit
 valid. Narrowed claims: G2 used compressed-N prefixes, not native four-hour prefixes;
