@@ -5,6 +5,14 @@ directions](docs/research/2026-10-07-handoff-geometry.md) (October 7, 13:45 Berl
 Measured mid190 gap at tip `402217f3`: N plateau ≈ +0.45 vs case-6 ≈ −0.57
 (gap ≈ 1.02) — [basin package](docs/research/basin-gap-20261007/README.md).
 
+October 7, ~20:30 Berlin: start-selection probes complete. N's initial-loss screen
+discards its best starts, and corpus designs from unrelated topologies transfer
+better than N's nearest donors: best of both pools reaches mean 0.330 after only 200
+Adam steps on cases 1/3/5/6/9 (N's own 16: 0.538; N 4 h A100: 0.394). Running 4-hour
+tests of two submittable variants: N-SH (s1, 2947221–28, successive halving over all
+96 donors) and N-SH2 (s2, 2947256–63, plus the 64 best of a 4096-design corpus
+screen), cases 1–7 and 9. [Basin-start findings](docs/research/2026-10-07-basin-starts.md).
+
 October 7, 18:20 Berlin: Task 0 done up to upload. `lab/submission_clean/build.py`
 builds N366 as one regular `submission.py` (no runtime exec, documented Objective
 only, no donor `UIFOProblem` fallback; zip sha256 `083b0acb…72b6b6`). Upstream static

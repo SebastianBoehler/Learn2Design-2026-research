@@ -203,6 +203,11 @@ do not establish the hidden sampling law or predict leaderboard rank.
 
 ## Supported lessons worth carrying forward
 
+- [October 7 start-selection probes](../research/2026-10-07-basin-starts.md): an
+  initial-loss screen does not rank basin potential (rank correlation ≤ 0.57), and
+  topology distance does not predict donor transfer. Rank starts by short Adam
+  bursts (50–100 steps find the eventual best) and screen corpus designs on the
+  target topology instead of choosing donors by Hamming distance.
 - [October 7 local geometry of N's endpoints](../research/2026-10-07-geometry-findings.md)
   and [measured band package](../research/basin-gap-20261007/README.md): measure what
   local moves can buy at retained endpoints before proposing a refinement method.
