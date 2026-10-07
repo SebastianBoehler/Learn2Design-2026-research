@@ -203,6 +203,10 @@ do not establish the hidden sampling law or predict leaderboard rank.
 
 ## Supported lessons worth carrying forward
 
+- [External review, October 7](../research/2026-10-07-basin-starts.md): a phase
+  wrapper that reports progress against a shorter budget compresses the incumbent's
+  whole schedule; compare against native-clock prefixes and an exact fresh control
+  of the submitted module, and keep full live state when claiming continuation.
 - [October 7 start-selection probes](../research/2026-10-07-basin-starts.md): an
   initial-loss screen does not rank basin potential (rank correlation ≤ 0.57), and
   topology distance does not predict donor transfer. Rank starts by short Adam

@@ -26,8 +26,12 @@ Raw: `run_data/basins-20261007/raw/` (b1 = N pool, d1 = corpus screen).
 | 9 | 0.561 | 0.561 (#0) | **0.360** (15 of 22) | 0.401 |
 
 - Initial loss barely ranks basin potential (rank correlation −0.00 to 0.57). On
-  cases 3 and 5 N's best starts sit at donor ranks 25 and 85; N starts only from its
-  top 16 (the 1024-point screen jitters those 16).
+  cases 3 and 5 the best starts sit at donor ranks 25 and 85. Established by code:
+  N initializes only from its top-16 donor bases (`_build_starts` returns
+  `starts[:n_chains]`; the 1024-point screen jitters those 16); other donors enter
+  only through later kicks. Caveat (external review): the column "N's 16 by initial
+  loss" is this probe's top 16 by initial merit, not N's actual jittered, diversity-
+  selected 16, so it does not show that exact N discarded these winners.
 - After 50 steps the eventual best start is in the top 32 on all five cases; after
   100 steps in the top 16 on all five.
 - Topology distance does not predict transfer: designs from unrelated topologies
@@ -46,6 +50,20 @@ Two submittable variants of the clean package (`lab/submission_clean/build.py`):
 - **N-SH2** (s2, jobs 2947256–63): additionally screens the 4096 best corpus designs
   by value and adds the best 64 (successive halving 160 → 48 → 16).
 
-Both run 4 hours on cases 1–7 and 9 against the same-A100 N baselines. A burst win
+Both run 4 hours on cases 1–7 and 9 against the same-A100 N baselines. N-SH bundles
+several changes (coverage, ranking, refinement, no native screen/jitter/diversity,
+reset moments), so it is a whole-policy test, not a causal test of ranking; the
+earlier native-refinement policy R (64 × 24 steps, top-64 by initial loss) averaged
++0.0096 versus N, so a win needs the distinction of full donor coverage.
+
+Following the external review, wave p1 (jobs 2947279–302) runs the protected donor-
+maturation tournament against a fresh control of the exact 449 module (`clean`,
+source f9838fc7b3ea): **PT** keeps N's ordinary screen for chains 1–8 and fills
+chains 9–16 from a 96-donor audition (50 steps, keep 32, 50 steps; capped at 900
+scored seconds; fallback to N's starts if no rung completes); **PTC** adds the best
+32 of a 2048-design corpus value screen (rungs 128 → 32 at 40 steps; cap 1200 s).
+Cases 3/5/6/9, optimizer seeds official and +1000003, 4 hours: 24 jobs. Advance only
+on a favorable topology-weighted mean; the review's replacement bar is ≥ 0.02 on the
+eight-case panel plus a negative mean on a prospective panel. A burst win
 is not yet a 4-hour win: case 6 shows N reaching −0.31 from a start that looked like
 0.33 after 200 steps, so only full runs decide.

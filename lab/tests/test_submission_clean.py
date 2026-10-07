@@ -68,3 +68,20 @@ def test_plan_renders_package_arm(tmp_path):
     batch = (tmp_path / 'out/tasks/s1-c4-sh.s1/control/job.sbatch').read_text()
     assert rows[0]['task'] == 's1-c4-sh.s1'
     assert 'lab.submission_clean.arm --package /mnt/x/root/sh --case 4 --seconds 14400 --seed-offset 1' in batch
+
+
+@pytest.mark.skipif(not N366.exists(), reason='frozen N366 archive not present')
+def test_protected_tournament_keeps_native_screen():
+    import zipfile
+    from lab.submission_clean.build import build_source
+    original = zipfile.ZipFile(N366).read('assets/rank4_compatible.py').decode()
+    n = build_source(original, 'N')
+    for variant, cap in (('PT', '900.0'), ('PTC', '1200.0')):
+        text = build_source(original, variant)
+        compile(text, 'submission.py', 'exec')
+        assert text.count('X = self._protected_tournament(') == 1
+        assert f'self.pt_native, self.pt_seconds = 8, {cap}' in text
+        # the ordinary screen is untouched: every line of N's screen block survives
+        start = n.index('        if resume_state is None and self.screen_pool > B:')
+        end = n.index('        m = jnp.zeros_like(X)\n        v = jnp.zeros_like(X)')
+        assert n[start:end] in text

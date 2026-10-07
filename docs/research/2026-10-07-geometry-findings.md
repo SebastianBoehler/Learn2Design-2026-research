@@ -10,7 +10,7 @@ All measurements are local CPU research runs on the public problem function at t
 retained 4-hour A100 N designs (`best_bounded`, `run_data/r3diag-20261006/raw/`).
 No cloud resource was used. Raw: `run_data/geometry-20261007/hessian/*.json|npz`.
 
-## 1. N's endpoints are local optima in every local sense
+## 1. At N's endpoints the tested local moves buy little
 
 `lab/geometry/hessian_probe.py`: unit-box coordinates; box-active coordinates held
 fixed; powers above 97 % of their limit linearised as constraints; NNLS multipliers;
@@ -36,6 +36,11 @@ eigenvectors, the modified-Newton step and bound-releasing coordinates).
 - Hard-power boundary: pushing case 6's lasers to the limit (×1.014, ratio 0.995)
   gains nothing (−0.305 → −0.303). Case 1 is power-limited at the expected
   shot-noise shadow price (λ ≈ 0.19 per unit ratio): 1 % more allowed power ≈ 0.002.
+
+Wording (external review, October 7): these are not local minima in every local
+sense; they are states with 2–8 negative-curvature directions where the tested local
+moves gain at most 0.005. Finite one-coordinate grids (§4) do not exclude narrow
+unsampled resonances or coupled multi-coordinate moves.
 
 Consequence: handoff experiments 1–3 (curvature-scaled local search, linewidth
 coordinates as a refinement device, boundary projection) cannot close a 0.4–0.8 gap
@@ -117,6 +122,12 @@ Raw: `run_data/geometry-20261007/raw/r3diag-g2-20261007/`. Values: 60-min loss
 - The "shared" 15-min N phase is not reproducible across reruns of one seed (case 3:
   0.338–0.442), so 60-min differences below ~0.05 between arms are start noise;
   `linewidth`'s lower case-3/5 finals come from luckier starts, not the method.
+- Scope (external review): `PhaseObjective` reports progress against the 900-second
+  phase, so phase 1 is N's whole schedule compressed into 15 minutes (selection at
+  ~450 s), not a native four-hour N prefix; and phase 2 starts from per-chain best
+  positions without N's moments or clocks. G2 therefore compares second phases after
+  a compressed-N prefix. It is unfavorable to the tested alternatives, not a
+  same-state causal comparison and not a test of native four-hour continuation.
 
 ## 6. Restart portfolio (4 × 1 h N in a 4 h budget, w9, 2946626–29)
 

@@ -5,6 +5,14 @@ directions](docs/research/2026-10-07-handoff-geometry.md) (October 7, 13:45 Berl
 Measured mid190 gap at tip `402217f3`: N plateau ≈ +0.45 vs case-6 ≈ −0.57
 (gap ≈ 1.02) — [basin package](docs/research/basin-gap-20261007/README.md).
 
+October 7, ~21:15 Berlin: external review (ChatGPT Pro) incorporated. Fixed the
+`make audit` failure (449 manifest lacked `source_path`/`requirements_path`); audit
+valid. Narrowed claims: G2 used compressed-N prefixes, not native four-hour prefixes;
+start probes show coverage limits, not that exact N discarded the winners. Launched
+p1 (2947279–302, 24 × 4 h): exact-449 control vs protected tournament PT (8 native N
+chains + 8 from a charged 96-donor audition) vs PTC (plus corpus donors), Round 3
+cases 3/5/6/9 × 2 seeds. s1/s2 (N-SH/N-SH2) still running.
+
 October 7, ~20:30 Berlin: start-selection probes complete. N's initial-loss screen
 discards its best starts, and corpus designs from unrelated topologies transfer
 better than N's nearest donors: best of both pools reaches mean 0.330 after only 200
