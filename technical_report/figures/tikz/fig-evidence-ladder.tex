@@ -1,0 +1,34 @@
+\documentclass[border=4pt]{standalone}
+\input{l2d-style}
+\begin{document}
+% Each rung is a stronger claim than the one above it. Red cells are retained
+% results that cleared the rung above but not this one. Numbers are quoted from
+% technical_report/sections/review_discussion.tex and the dated research notes.
+\begin{tikzpicture}[x=1cm,y=1cm]
+\def\bw{4.1}\def\bh{1.0}\def\sp{1.75}
+\tikzset{cell/.style={box,anchor=west,minimum width=7.4cm,minimum height=1.0cm,align=left,
+  font=\sffamily\scriptsize,draw=rule}, cellbad/.style={cell,draw=red,fill=redsoft}}
+\foreach \i/\ttl/\qa/\qb in {
+ 1/{Mechanism runs}/{Is the reset, insertion or}/{restart code actually exercised?},
+ 2/{Search accepts it}/{Do proposals or children}/{pass the merit test?},
+ 3/{Incumbent improves}/{Does a child beat the}/{best feasible so far?},
+ 4/{Endpoint wins}/{Better at 4 h, matched}/{topology and seed?}}{
+  \pgfmathsetmacro\y{-(\i-1)*\sp}
+  \node[box,draw=teal,fill=tealsoft,minimum width=\bw cm,minimum height=\bh cm,anchor=west]
+    (R\i) at (0,\y) {\textbf{\i\ \ttl}\\ \scriptsize\color{mute}\qa\\ \scriptsize\color{mute}\qb};}
+\foreach \a/\b in {1/2,2/3,3/4}{\draw[flow,teal] (R\a.south) -- (R\b.north);}
+\node[cell]    at (4.6,0)
+  {F5 insertions and GADE persistent trajectories are verified in retained runs;\\ PBS renewal remains unexercised.};
+\node[cell]    at (4.6,-\sp)
+  {PBS accepts 32{,}267 / 27{,}302 merit moves;\\ GADE admits children into its population.};
+\node[cellbad] at (4.6,-2*\sp)
+  {GADE: no retained child best beats its preceding incumbent; S2/S3\\ return their initial donor (about 84\% nonfinite update gradients).};
+\node[cellbad] at (4.6,-3*\sp)
+  {PBS loses both selected full pairs; GADE S1/S2/S3 lose all\\ three historical anchors; QN loses to native by $+0.31$ / $+0.26$.};
+% where the supported claim ends
+\draw[red,line width=1.1pt,dashed] (-.2,-1.5*\sp) -- (12.1,-1.5*\sp);
+\node[font=\sffamily\bfseries\scriptsize,text=red,anchor=south east,inner sep=2pt]
+  at (12.1,-1.5*\sp) {above: supported \quad below: not shown};
+\node[tag,anchor=north east] at (12.1,-3*\sp-.7) {SCHEMATIC OF EVIDENCE CLASSES};
+\end{tikzpicture}
+\end{document}

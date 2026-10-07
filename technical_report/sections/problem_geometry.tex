@@ -33,11 +33,12 @@ We infer no convexity or physical basin boundaries from a projected picture.
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=0.96\linewidth]{figures/search_reasoning.pdf}
-\caption{\textbf{Conceptual reasoning, not measured detector geometry.}
-An analytic toy surface illustrates refinement, proposal branches and retained
-discoveries. Paths are hypothetical. The right panel separates region discovery from local
-refinement, with feedback through optimizer state and a feasible archive; all
-actions share the scored clock.}
-\label{fig:reasoning}
+\includegraphics[width=\linewidth]{figures/tikz/fig-state-operators.pdf}
+\caption{\textbf{Reset is an operator on part of the state in Eq.~\eqref{eq:state}.}
+Each row names an intervention; each column is a state component it keeps or
+replaces. Continuing and resetting memory leave the point alone; re-anchoring
+and a fresh point replace it. No row touches the feasible archive. Schematic,
+not measured.}
+\label{fig:operators}
 \end{figure}
+

@@ -1,0 +1,30 @@
+\documentclass[border=4pt]{standalone}
+\input{l2d-style}
+\begin{document}
+% Operator x state-component matrix. teal = kept, amber = cleared or replaced.
+\begin{tikzpicture}[x=1cm,y=1cm]
+\def\cw{2.1}\def\rh{.85}\def\x0{6.4}
+\node[font=\sffamily\bfseries\scriptsize,anchor=south west] at (0,.1) {what happens at a stall};
+\foreach \c/\n in {0/{point $\theta$},1/{Adam memory},2/{archive $\mathcal A$},3/{clock $t$}}{
+  \node[font=\sffamily\bfseries\scriptsize,anchor=south] at (\x0+\c*\cw,.1) {\n};}
+\node[font=\sffamily\bfseries\scriptsize,anchor=south west] at (\x0+3.75*\cw,.1) {tested in};
+\tikzset{st0/.style={keep,minimum width=1.8cm,minimum height=.55cm},st1/.style={clear,minimum width=1.8cm,minimum height=.55cm}}
+\foreach \r/\name/\pa/\pb/\note in {
+ 0/{Continue}/0/0/{control},
+ 1/{Reset memory}/0/1/{reset arms},
+ 2/{Re-anchor to archive, reset memory}/1/1/{EXP051, 20\,min},
+ 3/{Fresh point, reset memory}/1/1/{fork arm}}{
+  \pgfmathsetmacro\y{-\r*\rh-.4}
+  \node[anchor=west,font=\sffamily\small\bfseries] at (0,\y) {\name};
+  \node[st\pa] at (\x0,\y) {\ifcase\pa keep\or replace\fi};
+  \node[st\pb] at (\x0+\cw,\y) {\ifcase\pb keep\or clear\fi};
+  \node[st0] at (\x0+2*\cw,\y) {keep};
+  \node[st0] at (\x0+3*\cw,\y) {keep};
+  \node[lab,anchor=west] at (\x0+3.75*\cw,\y) {\note};}
+\draw[line width=.8pt,teal,rounded corners=2pt]
+  ($(\x0+2*\cw,0)+(-.97,.04)$) rectangle ($(\x0+2*\cw,-3.4)+(.97,0)$);
+\node[lab,anchor=west] at (0,-3.95)
+ {Reset acts on the search state, never on the archive: the archive is the one component that must stay feasible.};
+\node[tag,anchor=east] at (\x0+3.75*\cw+2.6,-3.95) {SCHEMATIC};
+\end{tikzpicture}
+\end{document}

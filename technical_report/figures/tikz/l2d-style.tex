@@ -1,0 +1,23 @@
+% Shared palette and styles. Same hex values as docs/concept-lab/styles.css so
+% paper (PDF) and blog (SVG) read as one system.
+\usepackage{tikz,amsmath}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,decorations.pathreplacing}
+\definecolor{ink}{HTML}{151714}
+\definecolor{mute}{HTML}{5F625C}
+\definecolor{rule}{HTML}{D4D6CF}
+\definecolor{teal}{HTML}{006F68}
+\definecolor{tealsoft}{HTML}{E7F1EF}
+\definecolor{amber}{HTML}{A66216}
+\definecolor{ambersoft}{HTML}{F7EBDA}
+\definecolor{red}{HTML}{A02C25}
+\definecolor{redsoft}{HTML}{F8EAE7}
+\tikzset{
+  every node/.style={font=\sffamily\small,text=ink},
+  box/.style={draw=ink,rounded corners=2pt,line width=.6pt,fill=white,align=center,inner sep=4pt},
+  keep/.style={box,draw=teal,fill=tealsoft},
+  clear/.style={box,draw=amber,fill=ambersoft},
+  bad/.style={box,draw=red,fill=redsoft},
+  lab/.style={font=\sffamily\scriptsize,text=mute,align=center},
+  flow/.style={-{Stealth[length=4pt]},line width=.7pt,draw=ink},
+  tag/.style={font=\sffamily\bfseries\scriptsize,text=amber,draw=amber,rounded corners=1pt,inner sep=2pt},
+}
