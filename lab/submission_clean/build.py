@@ -156,8 +156,8 @@ def build_source(original: str, variant: str = 'N') -> str:
     for banned in ('exec(', 'compile(', 'differometor', 'UIFOProblem(', 'import UIFOProblem', '_optimization_pairs', 'lab.'):
         if banned in text:
             raise ValueError(f'clean source still contains {banned!r}')
-    if variant == 'SH':
-        text = _sh_edits(text)
+    if variant in ('SH', 'SH2'):
+        text = _sh_edits(text, corpus=variant == 'SH2')
     elif variant != 'N':
         raise ValueError(f'unknown variant {variant!r}')
     return HEADER + text + CORRECTION_AGE + WRAPPER
@@ -175,6 +175,23 @@ SH_METHOD = '''    def _sh_select(self, obj, key, ws, to_unbounded, B, cs):
         finally:
             self.n_chains = keep_chains
         Z = np.array(to_unbounded(starts), dtype=np.float64)  # writable copy
+        n_near = len(Z)
+        if self.sh_corpus_top > 0:
+            # Corpus-wide donors: nearness in topology space does not predict basin
+            # quality, so screen the best corpus designs on this topology by value.
+            ctx = _public_context(obj)
+            order = [j for j in np.argsort(ws.best_losses, kind="stable")
+                     if len(ws.topo_list[j]) == len(ctx.topology_string)][: self.sh_corpus_screen]
+            extra = []
+            for j in order:
+                try:
+                    extra.append(ws.transplant(ctx, ws.topo_list[j], int(ws.best_entry_idx[j])))
+                except Exception:
+                    continue
+            if extra:
+                Zc = np.array(to_unbounded(np.asarray(extra)), dtype=np.float64)
+                Mc = self._merit_chunked(obj, jnp.asarray(Zc))
+                Z = np.concatenate([Z, Zc[np.argsort(Mc, kind="stable")[: self.sh_corpus_top]]])
         m1, m2 = np.zeros_like(Z), np.zeros_like(Z)
         best_m = np.full(len(Z), np.inf)
         best_z = Z.copy()
@@ -204,14 +221,14 @@ SH_METHOD = '''    def _sh_select(self, obj, key, ws, to_unbounded, B, cs):
                     np.sqrt(m2[alive] / (1 - self.b2 ** step)) + self.eps)
         sel = alive[np.argsort(best_m[alive], kind="stable")[:B]]
         self.phase_log.append(
-            f"sh: donors={len(Z)} rungs={list(self.sh_rungs)} steps={step} in {time.perf_counter()-t0:.0f}s, "
+            f"sh: near={n_near} corpus={len(Z) - n_near} rungs={list(self.sh_rungs)} steps={step} in {time.perf_counter()-t0:.0f}s, "
             f"best {best_m[sel[0]]:.3f} kept={sel.tolist()}")
         return jnp.asarray(best_z[sel])
 
 '''
 
 
-def _sh_edits(text):
+def _sh_edits(text, corpus=False):
     text = _replace(text, '    def _build_starts(self, obj: Objective, key, ws=None) -> np.ndarray:',
                     SH_METHOD + '    def _build_starts(self, obj: Objective, key, ws=None) -> np.ndarray:')
     text = _replace(text, '        if resume_state is None and self.screen_pool > B:\n',
@@ -219,7 +236,11 @@ def _sh_edits(text):
                     '            X = self._sh_select(obj, sub, ws_index, _to_unbounded, B, cs)\n'
                     '        elif resume_state is None and self.screen_pool > B:\n')
     text = _replace(text, '        self.screen_pool = screen_pool\n',
-                    '        self.screen_pool = screen_pool\n        self.sh_rungs = ((96, 50), (32, 50))\n')
+                    '        self.screen_pool = screen_pool\n'
+                    + ('        self.sh_rungs = ((160, 50), (48, 50))\n'
+                       '        self.sh_corpus_screen, self.sh_corpus_top = 4096, 64\n' if corpus else
+                       '        self.sh_rungs = ((96, 50), (32, 50))\n'
+                       '        self.sh_corpus_screen, self.sh_corpus_top = 0, 0\n'))
     return text
 
 
@@ -255,7 +276,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--n366', type=Path, required=True, help='extracted N366 archive')
     parser.add_argument('--out', type=Path, required=True, help='package directory (zip written beside it)')
-    parser.add_argument('--variant', choices=('N', 'SH'), default='N')
+    parser.add_argument('--variant', choices=('N', 'SH', 'SH2'), default='N')
     args = parser.parse_args()
     print(json.dumps(build(args.n366, args.out, args.variant), indent=1))
 

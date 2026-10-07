@@ -53,6 +53,9 @@ def test_sh_variant_replaces_only_the_initial_screen():
     n, sh = build_source(original, 'N'), build_source(original, 'SH')
     compile(sh, 'submission.py', 'exec')
     assert 'def _sh_select' in sh and 'self.sh_rungs = ((96, 50), (32, 50))' in sh
+    sh2 = build_source(original, 'SH2')
+    compile(sh2, 'submission.py', 'exec')
+    assert 'self.sh_corpus_screen, self.sh_corpus_top = 4096, 64' in sh2 and 'self.sh_rungs = ((160, 50), (48, 50))' in sh2
     assert sh.count('X = self._sh_select(') == 1 and 'sh_rungs' not in n
 
 
