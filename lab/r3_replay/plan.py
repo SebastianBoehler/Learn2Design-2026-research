@@ -85,6 +85,11 @@ def command_for(spec: SlurmJobSpec, root: Path, kind: str, case: int, variant: s
         return shlex.join([PYTHON, '-m', 'lab.submission_clean.arm', '--package', str(root / name),
                            '--case', str(case), '--seconds', str(seconds), '--seed-offset', repeat or '0',
                            '--out', str(spec.result_path)])
+    if kind == 'pkgx':  # variant '<package>@<topology seed>@<optimizer seed>' (prospective topologies)
+        name, topo, opt = variant.split('@')
+        return shlex.join([PYTHON, '-m', 'lab.submission_clean.arm', '--package', str(root / name),
+                           '--topology-seed', topo, '--optimizer-seed', opt, '--seconds', str(seconds),
+                           '--out', str(spec.result_path)])
     raise ValueError(kind)
 
 
@@ -120,7 +125,8 @@ def plan(out: Path, root: Path, repo: Path, assets: Path, jobs, time_limit: str,
                 'nlsq': f'{wave}-c{case}-nls', 'nlslane': f'{wave}-nls-lane',
                 'cscan': f'{wave}-cscan-{variant}', 'geo': f'{wave}-c{case}-{variant}',
                 'equiv': f'{wave}-equiv-c{case}', 'basin': f'{wave}-basin-c{case}-{variant}',
-                'dscreen': f'{wave}-dscreen-c{case}-{variant}', 'pkg': f'{wave}-c{case}-{variant}'}[kind]
+                'dscreen': f'{wave}-dscreen-c{case}-{variant}', 'pkg': f'{wave}-c{case}-{variant}',
+                'pkgx': f"{wave}-{variant.replace('@', '-')}"}[kind]
         nonce = f'r3d-{task}-{secrets.token_hex(4)}'
         campaign = root / 'tasks' / task
         draft = SlurmJobSpec(

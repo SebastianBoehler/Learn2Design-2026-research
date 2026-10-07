@@ -5,6 +5,14 @@ directions](docs/research/2026-10-07-handoff-geometry.md) (October 7, 13:45 Berl
 Measured mid190 gap at tip `402217f3`: N plateau ≈ +0.45 vs case-6 ≈ −0.57
 (gap ≈ 1.02) — [basin package](docs/research/basin-gap-20261007/README.md).
 
+October 8, ~00:45 Berlin: x1 launched (24 jobs, root `r3diag-x1-20261008`) to use
+lanes freed after p1: PTC2 second optimizer seed on Round 3 cases 1–7/9 (8), and the
+external review's prospective panel, exact 449 vs PTC2 on four fresh topologies
+(796244237, 1251622676, 1431800903, 2029672185) × optimizer seeds 20261007/21261010
+(16). Runner now records `key_phases` (selection lines). Expected through ~08:00–09:30.
+First p1 results: PT case 5 −0.032, PT case 9 −0.068 (449 seed 2: 0.411), PTC case 6
+seed 2 −0.276 (native basin kept).
+
 October 8, ~00:15 Berlin: N-SH2 (s2) complete, 8 cases, 4 h: mean loss 0.055 vs
 same-A100 N 0.254 (−0.199; leave-one-out −0.11 to −0.29), 6/8 better; case 2 −0.432
 (rank 2 there: −0.447), case 4 −0.134; case 6 still loses N's basin (+0.473). Launched

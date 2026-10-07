@@ -85,3 +85,15 @@ def test_protected_tournament_keeps_native_screen():
         start = n.index('        if resume_state is None and self.screen_pool > B:')
         end = n.index('        m = jnp.zeros_like(X)\n        v = jnp.zeros_like(X)')
         assert n[start:end] in text
+
+
+def test_plan_renders_prospective_arm(tmp_path):
+    from lab.r3_replay import plan
+    repo = Path(__file__).resolve().parents[2]
+    assets = tmp_path / 'assets'; assets.mkdir()
+    (assets / 'rank4_compatible.py').write_text('# stub\n')
+    rows = plan.plan(tmp_path / 'out', Path('/mnt/x/root'), repo, assets,
+                     [('pkgx', -1, 'clean@796244237@20261007', 14400)], '04:45:00', 'x1')
+    batch = (tmp_path / 'out/tasks/x1-clean-796244237-20261007/control/job.sbatch').read_text()
+    assert rows[0]['task'] == 'x1-clean-796244237-20261007'
+    assert '--package /mnt/x/root/clean --topology-seed 796244237 --optimizer-seed 20261007' in batch
