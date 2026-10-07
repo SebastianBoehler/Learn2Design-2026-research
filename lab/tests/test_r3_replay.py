@@ -72,6 +72,17 @@ def test_plan_renders_controller_specs(tmp_path):
     assert '/mnt/x/root/tasks/w1-c0-N/result.json' in batch and batch.count('--method') == 2
 
 
+def test_plan_renders_coordinate_scan(tmp_path):
+    repo = Path(__file__).resolve().parents[2]
+    assets = tmp_path / 'assets'; assets.mkdir()
+    (assets / 'rank4_compatible.py').write_text('# stub\n')
+    rows = plan.plan(tmp_path / 'out', Path('/mnt/x/root'), repo, assets, [('cscan', 0, 'w5-c0-N', 0)], '01:30:00', 'g1')
+    assert rows[0]['task'] == 'g1-cscan-w5-c0-N'
+    batch = (tmp_path / 'out/tasks/g1-cscan-w5-c0-N/control/job.sbatch').read_text()
+    assert 'lab.geometry.coord_scan /mnt/x/root/starts/w5-c0-N.json' in batch
+    assert '--result /mnt/x/root/tasks/g1-cscan-w5-c0-N/result.json' in batch
+
+
 def test_sqz10_pins_squeezing_and_otherwise_matches_n():
     import jax
     import jax.numpy as jnp

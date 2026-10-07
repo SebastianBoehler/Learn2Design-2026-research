@@ -60,3 +60,27 @@ def test_coord_scan_finds_distant_resonance():
     top = rep['rows'][0]
     assert top['property'] == 'tuning' and top['gain'] < -0.7
     assert abs(((top['best_value'] - 37.0 + 90) % 180) - 90) < 1.0
+
+
+class Route:
+    """Squeezing helps only when mirror m1 is opened (routing) and the angle is right."""
+    bounds = (np.array([1e-12, 0.0, -360.0]), np.array([1 - 1e-12, 10.0, 360.0]))
+    optimization_pairs = [['m1', 'reflectivity'], ['sq', 'db'], ['sq', 'angle']]
+
+    @staticmethod
+    def objective_function(x):
+        coupling = 1.0 - x[0]
+        return 0.5 - 0.05 * x[1] * coupling * jnp.cos(jnp.deg2rad(2 * (x[2] - 30.0)))
+
+    @classmethod
+    def objective_function_aux(cls, x):
+        return cls.objective_function(x), dict(is_feasible=jnp.asarray(True))
+
+
+def test_squeeze_route_needs_routing_and_angle():
+    from lab.geometry.coord_scan import squeeze_route
+    rep = squeeze_route(Route(), np.array([1 - 1e-12, 0.0, 0.0]), chunk=4)
+    row = rep['rows'][0]
+    assert row['alone'] > -1e-6  # closed mirror: no coupling, squeezing cannot help
+    assert row['mirror'] == 'm1' and row['level'] < 1e-6 and row['best_gain'] < -0.45
+    assert abs(row['angle'] - 30.0) < 8.0

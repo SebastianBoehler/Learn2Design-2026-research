@@ -203,11 +203,14 @@ do not establish the hidden sampling law or predict leaderboard rank.
 
 ## Supported lessons worth carrying forward
 
-- [Measured N plateau vs case-6 midband](../research/basin-gap-20261007/README.md):
-  at tip `402217f3`, eleven N arms with loss > 0.35 sit at mid190 (190 Hz–5 kHz)
-  ≈ +0.447, while case-6 reaches ≈ −0.569 (overall loss −0.3046). The gap ≈ 1.02
-  exceeds a perfect 10 dB squeezer shift (`log10(√10) ≈ 0.5`). Local Adam / L-BFGS
-  polish of 0.001–0.005 does not leave that plateau.
+- [October 7 local geometry of N's endpoints](../research/2026-10-07-geometry-findings.md)
+  and [measured band package](../research/basin-gap-20261007/README.md): measure what
+  local moves can buy at retained endpoints before proposing a refinement method.
+  Exact reduced Hessians (HVPs, active box and power constraints, verified line
+  searches) at four 4-hour N designs find stiff saddles but at most 0.005 verified
+  gain; bound release and power-limit projection add ~0. Eleven N arms with loss
+  > 0.35 sit at +0.447 in 190 Hz–5 kHz while case 6 reaches −0.569, a gap (~1.02)
+  beyond a perfect 10 dB squeezer (0.5). Target basin selection, not polish.
 - [October 7 four-hour replays on retired Round 3 cases](../research/2026-10-06-strategic-review.md):
   benchmark against published per-case competitor scores, and repeat seeds before
   reading a paired difference. N's A100 seed repeats agree within 0.02, so its noise

@@ -20,6 +20,7 @@ PYTHON = ('/mnt/lustre/work/gehler/gfh527/learn2design/'
 SOURCES = ('lab/__init__.py', 'lab/r3_replay/__init__.py', 'lab/r3_replay/seeds.py',
            'lab/r3_replay/variants.py', 'lab/r3_replay/diag.py', 'lab/r3_replay/polish.py',
            'lab/nls/__init__.py', 'lab/nls/phase.py', 'lab/nls/ils.py', 'lab/nls/arm.py', 'lab/nls/lane.py', 'lab/nls/portfolio.py',
+           'lab/geometry/__init__.py', 'lab/geometry/coord_scan.py', 'lab/geometry/hessian_probe.py',
            'lab/reset_age/algorithm.py', 'lab/reset_age/patch.py', 'lab/reset_age/state.py')
 
 
@@ -54,6 +55,10 @@ def command_for(spec: SlurmJobSpec, root: Path, kind: str, case: int, variant: s
         return shlex.join([PYTHON, '-m', 'lab.nls.lane', '--root', str(spec.campaign_dir),
                            '--assets', str(root / 'assets'), '--cutoff', str(seconds),
                            '--out', str(spec.result_path)])
+    if kind == 'cscan':  # variant names a retained design copied to <root>/starts/<variant>.json
+        return shlex.join([PYTHON, '-m', 'lab.geometry.coord_scan', str(root / 'starts' / f'{variant}.json'),
+                           '--out', str(spec.campaign_dir / 'scan'), '--chunk', '8', '--mode', 'both',
+                           '--result', str(spec.result_path)])
     raise ValueError(kind)
 
 
@@ -86,7 +91,8 @@ def plan(out: Path, root: Path, repo: Path, assets: Path, jobs, time_limit: str,
     for kind, case, variant, seconds in jobs:
         task = {'diag': f'{wave}-c{case}-{variant}', 'polish': f'{wave}-{variant}',
                 'portfolio': f'{wave}-c{case}-pf{variant}',
-                'nlsq': f'{wave}-c{case}-nls', 'nlslane': f'{wave}-nls-lane'}[kind]
+                'nlsq': f'{wave}-c{case}-nls', 'nlslane': f'{wave}-nls-lane',
+                'cscan': f'{wave}-cscan-{variant}'}[kind]
         nonce = f'r3d-{task}-{secrets.token_hex(4)}'
         campaign = root / 'tasks' / task
         draft = SlurmJobSpec(

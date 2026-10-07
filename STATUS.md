@@ -5,6 +5,23 @@ directions](docs/research/2026-10-07-handoff-geometry.md) (October 7, 13:45 Berl
 Measured mid190 gap at tip `402217f3`: N plateau ≈ +0.45 vs case-6 ≈ −0.57
 (gap ≈ 1.02) — [basin package](docs/research/basin-gap-20261007/README.md).
 
+October 7, 15:45 Berlin: user-approved G1 launched: 8 one-GPU coordinate-scan and
+squeezer-routing jobs (2947029–36) at the retained 4-hour N designs of Round 3 cases
+1–7 and 9 (`lab/geometry/coord_scan.py`, kind `cscan`), root
+`/mnt/lustre/work/gehler/gfh527/learn2design/r3diag-g1-20261007` (131 staged files
+hash-verified), time limit 2:30. Queued on priority; Slurm start estimates 16:40–18:00,
+expected finish ~18:00–19:30 Berlin. Decision rule in the
+[findings](docs/research/2026-10-07-geometry-findings.md). Portfolio 2946626–29
+running normally (100 % GPU), ending ~16:45–17:00.
+
+October 7, 15:20 Berlin: local geometry probes (CPU only, no cloud) at four 4-hour
+N endpoints: saddles with Hessian eigenvalues up to 1e13, but verified local moves
+gain at most 0.005, and power-limit projection gains nothing, so curvature/boundary
+refinement cannot close the gap. Most N runs end on one flat +0.45 per-band plateau;
+good designs are ~1.0 lower above 190 Hz. D4 donor symmetry closed offline. Proposed,
+not launched: G1 one-coordinate global scans plus a squeezer-routing oracle (5 A100
+jobs). [Findings and plan](docs/research/2026-10-07-geometry-findings.md).
+
 October 7, 13:45 Berlin: all 32 four-hour A100 replays retained and reviewed
 (`run_data/r3diag-20261006/raw/`, hash-verified). Over 8 Round 3 cases neither
 sqzloose (+0.052, 3/8) nor loose (+0.064, 4/8) beats N; N's seed repeats agree
