@@ -11,9 +11,8 @@ only, no donor `UIFOProblem` fallback; zip sha256 `083b0acb…72b6b6`). Upstream
 validator: VALID, 0 warnings; official `--run-local` on GPU (job 2947157): exit 0,
 2592 evaluations. Bitwise equivalence with the original archive on Round 3 case 1:
 first 1040 evaluations (the whole donor screen) identical, then timing-driven
-divergence in the 3rd–4th digit. Upload pending: the browser extension caps files at
-10 MB, so the user uploads `run_data/final-clean-20261007/package.zip` manually
-([receipt](run_data/final-clean-20261007/upload-preparation.json)). Running: start-
+divergence in the 3rd–4th digit. Uploaded by the user as Codabench submission 449
+(18:24, status "Submitting"; now the scored entry, superseding 366) ([receipt](run_data/final-clean-20261007/upload-preparation.json)). Running: start-
 potential probes 2947159–63 (128 N starts × 200 Adam steps, cases 1/3/5/6/9).
 
 October 7, ~17:30 Berlin: G1, G2 and the restart portfolio are complete and retained
