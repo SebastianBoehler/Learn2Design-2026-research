@@ -67,25 +67,68 @@ beamsplitter orientations) lowers the nearest corpus distance by only one charac
 (7–8 → 6–7 of 22; case 8: 5), and the nearer donors are not better (best within
 distance ≤6: +0.41 to +4.0). No GPU needed to close it.
 
-## 4. Next runs (proposal; not launched)
+## 4. G1: one-move global scans (8 A100 jobs, 2947029–36, all complete)
 
-**G1, decisive diagnostic (5 A100 jobs, ≤2.5 h limit, ~1 h each).**
-`lab/geometry/coord_scan.py` (planner kind `cscan`) at the plateau designs of cases
-1/3/5/9 (`w5-c{0,2,4,8}-N`) and the case-6 good basin (`w6-c5-N`, control):
+`lab/geometry/coord_scan.py` at the retained 4-hour N designs of cases 1–7 and 9:
+every present mirror tuning over its full range (2° grid plus fine refinement), each
+reflectivity on a log-transmission grid including open/closed, lengths, masses and
+laser powers; and a squeezer-routing oracle (each squeezer at 10 dB × one mirror
+open/half/closed × 12 angles). Raw: `run_data/geometry-20261007/raw/r3diag-g1-20261007/`.
 
-- one-coordinate global moves no local method can make: every present mirror tuning
-  over its full range at 2° plus fine refinement (resonance acquisition), each
-  reflectivity on a log-transmission grid including open/closed, lengths, masses and
-  laser powers on log grids;
-- squeezer routing oracle: each squeezer at 10 dB jointly with one mirror set to
-  open/half/closed and a 12-angle scan (tests idea 4's premise: does one routing change
-  let squeezed light help once the angle is optimised?).
+| Case | Loss | Best single move | Squeezer alone | Squeezer + one routing change |
+|---:|---:|---:|---:|---:|
+| 1 | 0.297 | −0.0013 (tuning) | 0.0000 | −0.0002 |
+| 2 | 0.413 | −0.0005 (tuning) | 0.0000 | −0.0002 |
+| 3 | 0.375 | −0.0001 (power) | 0.0000 | −0.0000 |
+| 4 | 0.185 | −0.0005 (length) | 0.0000 | −0.0000 |
+| 5 | 0.402 | −0.0003 (reflectivity) | 0.0000 | −0.0000 |
+| 6 | −0.305 | −0.0004 (tuning) | 0.0000 | −0.0001 |
+| 7 | 0.274 | −0.0096 (tuning, saturated at 360°) | 0.0000 | −0.0031 |
+| 9 | 0.407 | −0.0013 (length) | 0.0000 | −0.0001 |
 
-Decision rule: a single move worth ≤−0.05 on a plateau design → build that operator
-(resonance scan or route+angle) into N and screen at 60 min on cases 1/3/5/9 against
-published winner/rank-2 checkpoints (G2). All gains above −0.02 → the plateau is a
-multi-coordinate basin; one-move geometry is closed, and the remaining lever is start
-selection (which basin the first 15 minutes enter), not refinement.
+Decision rule (≤ −0.05 opens G2-operator screens) fails everywhere: N's endpoints are
+optimal against every single-coordinate global change, so resonance-scan and
+squeezer-reroute operators are closed. The one coupled squeezer (case 7, `boundary02`)
+worsens the loss by ≥ 0.047 at all 12 fixed angles: a frequency-independent squeeze
+angle trades high-frequency gain for low-frequency radiation-pressure loss, so useful
+squeezing needs a filter-cavity-like structure, not routing. Even the good case-6
+design uses no squeezing.
 
-**Task 0 stays first in parallel**: a clean, regular `submission.py` for N366
-(no GPU science; one short equivalence run). Upload still needs explicit approval.
+## 5. G2: Grok bets 1–3 as 60-minute arms (16 A100 jobs, 2947047–62)
+
+`lab/geometry/geo_arm.py`: N unchanged for 15 min, then on N's 8 best chains
+`newton` (HVP Newton-CG trust region), `linewidth` (Hutchinson diagonal curvature
+sets step radii), `pwall` (Adam projected onto the power limit) or `adam` (control).
+Raw: `run_data/geometry-20261007/raw/r3diag-g2-20261007/`. Values: 60-min loss
+(own phase-2 gain over its 15-min N state).
+
+| Case | `adam` control | `newton` | `linewidth` | `pwall` | Winner@60 | N@60 (H100) |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 0.414 (−0.044) | 0.468 (−0.002) | 0.464 (−0.008) | 0.451 (−0.014) | −0.443 | 0.480 |
+| 3 | 0.351 (−0.045) | 0.426 (−0.016) | 0.337 (−0.001) | 0.401 (0.000) | −0.187 | 0.423 |
+| 5 | 0.415 (−0.029) | 0.455 (−0.001) | 0.411 (−0.002) | 0.489 (−0.004) | −0.189 | 0.447 |
+| 9 | 0.462 (−0.082) | 0.545 (−0.000) | 0.545 (−0.000) | 0.544 (−0.002) | −0.550 | 0.517 |
+
+- All three bets fail their kill rule: no arm beats the control on its own phase-2
+  gain (control 0.03–0.08; geometry arms 0.000–0.016) and none reaches +0.2 at 60 min.
+- Newton and linewidth accept only ~1–1.6 % of steps: the curvature model is valid
+  only in tiny regions of this stiff landscape (eigenvalues to 1e13), so curvature-
+  sized steps are timid. `pwall` pinned to the limit stalls (case 3: gain 0.000).
+- The "shared" 15-min N phase is not reproducible across reruns of one seed (case 3:
+  0.338–0.442), so 60-min differences below ~0.05 between arms are start noise;
+  `linewidth`'s lower case-3/5 finals come from luckier starts, not the method.
+
+## 6. Restart portfolio (4 × 1 h N in a 4 h budget, w9, 2946626–29)
+
+Versus same-A100 single 4-hour N (seed mean): case 1 0.348 vs 0.290, case 3 0.343
+vs 0.365, case 5 0.409 vs 0.407, case 9 0.318 vs 0.401. Mean −0.011, 2/4 better; a
+basin lottery without a mean shift. Closed.
+
+## 7. What is left
+
+Local, one-move global, curvature-scaled, power-boundary and restart variants of N
+are all exhausted with retained raw. The gap is which basin the first ~15 minutes
+enter (winner −0.08 at 15 min vs N +0.50). Remaining levers: the start generator
+(what N screens and transplants) and multi-coordinate structural moves; useful
+squeezing would need filter-cavity-like structures. N366 stays the fallback; Task 0
+(clean `submission.py`) remains open.

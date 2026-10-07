@@ -211,6 +211,11 @@ do not establish the hidden sampling law or predict leaderboard rank.
   gain; bound release and power-limit projection add ~0. Eleven N arms with loss
   > 0.35 sit at +0.447 in 190 Hz–5 kHz while case 6 reaches −0.569, a gap (~1.02)
   beyond a perfect 10 dB squeezer (0.5). Target basin selection, not polish.
+  Confirmed at scale: one-coordinate global scans and squeezer reroutes gain ≤ 0.01
+  on 8 cases, and HVP Newton, curvature-sized steps and power-wall projection lose
+  to plain Adam from N's 15-minute states (curvature models hold only in tiny
+  regions). Judge second phases by their own gain: N's 15-minute state varies by up
+  to 0.1 between reruns of one seed.
 - [October 7 four-hour replays on retired Round 3 cases](../research/2026-10-06-strategic-review.md):
   benchmark against published per-case competitor scores, and repeat seeds before
   reading a paired difference. N's A100 seed repeats agree within 0.02, so its noise

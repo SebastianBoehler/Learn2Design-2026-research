@@ -5,6 +5,16 @@ directions](docs/research/2026-10-07-handoff-geometry.md) (October 7, 13:45 Berl
 Measured mid190 gap at tip `402217f3`: N plateau ≈ +0.45 vs case-6 ≈ −0.57
 (gap ≈ 1.02) — [basin package](docs/research/basin-gap-20261007/README.md).
 
+October 7, ~17:30 Berlin: G1, G2 and the restart portfolio are complete and retained
+(`run_data/geometry-20261007/raw/`, `run_data/r3diag-20261006/raw/r3diag-w8-20261007/`).
+G1: no single-coordinate global move or squeezer reroute gains more than 0.0096 on
+any of 8 cases (threshold 0.05); squeezing never helps, even in case 6. G2: Grok's
+bets 1–3 (HVP Newton, linewidth steps, power-wall projection) each gain 0.000–0.016
+after the 15-min N phase while the paired Adam control gains 0.03–0.08; none reaches
++0.2 at 60 min, so all three are closed. Portfolio: mean −0.011 vs single 4-hour N,
+a wash; closed. Nothing of ours is running. Keep N366.
+[Findings §4–7](docs/research/2026-10-07-geometry-findings.md).
+
 October 7, 15:45 Berlin: user-approved G2 launched: Grok's not-yet-covered bets 1–3
 as 60-minute arms on Round 3 cases 1/3/5/9, 16 jobs (2947047–62), root
 `/mnt/lustre/work/gehler/gfh527/learn2design/r3diag-g2-20261007` (141 staged files
