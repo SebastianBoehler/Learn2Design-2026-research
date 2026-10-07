@@ -6,6 +6,7 @@ case-6 basin. Shipped master:
 [`v1/learn2design-explainer-16x9-narrated.mp4`](v1/learn2design-explainer-16x9-narrated.mp4).
 Contact sheet (one frame per beat): [`contact-wide-final.png`](contact-wide-final.png).
 Audio check: [`audio-review-waveform.png`](audio-review-waveform.png).
+The five-minute long-form film is in [longform](longform/README.md).
 
 The picture carries the argument. A gravitational wave is a stretch of space. An
 L-shaped interferometer turns that stretch into a flicker of light. Each design
