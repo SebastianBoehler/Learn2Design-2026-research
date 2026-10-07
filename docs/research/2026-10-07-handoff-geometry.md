@@ -4,6 +4,9 @@ October 7, 2026, 13:45 Berlin. Written for a fresh thread. Final deadline: Octob
 AoE (last upload before it is scored on 10 private topologies). Submission N366 is
 unchanged and remains the fallback.
 
+Measured frequency gap (tip `402217f3`): typical N mid190 ≈ +0.45 vs case-6 ≈ −0.57,
+gap ≈ 1.02. Package: [basin-gap-20261007](basin-gap-20261007/README.md).
+
 Read in this order: this file → `docs/research/2026-10-06-strategic-review.md`
 (full evidence trail of October 6–7) → `STATUS.md` top entries → the official
 rules in `docs/submission.md` / `docs/scoring.md`.

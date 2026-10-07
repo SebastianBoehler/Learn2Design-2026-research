@@ -2,6 +2,8 @@
 
 **New thread start here:** [handoff for design-space geometry and new search
 directions](docs/research/2026-10-07-handoff-geometry.md) (October 7, 13:45 Berlin).
+Measured mid190 gap at tip `402217f3`: N plateau ≈ +0.45 vs case-6 ≈ −0.57
+(gap ≈ 1.02) — [basin package](docs/research/basin-gap-20261007/README.md).
 
 October 7, 13:45 Berlin: all 32 four-hour A100 replays retained and reviewed
 (`run_data/r3diag-20261006/raw/`, hash-verified). Over 8 Round 3 cases neither
