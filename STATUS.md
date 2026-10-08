@@ -1,16 +1,28 @@
 # Current Learn2Design status
 
-**October 8 overview:** [eight-page report](output/pdf/Learn2Design-overview-20261008.pdf)
-and [editable source](docs/research/overview-20261008.md), using locally retained evidence
-through 01:03 Berlin. Includes Claude's review, 72 recent four-hour endpoint records,
-N-SH2's eight-case mean delta −0.198538, and 11/24 completed p1 arms. Three complete
-matched p1 comparisons favor PT/PTC; the panel and prospective results remain incomplete.
-No fresh cloud or portal observation was made for this report. Submission 449 stays current.
+**October 8 morning overview:** [updated report](output/pdf/Learn2Design-overview-20261008-morning.pdf)
+and [editable source](docs/research/overview-20261008-morning.md), using locally retained
+evidence through 07:18 Berlin: 120 recent four-hour endpoints, 48 more than the 01:03
+snapshot. PT's complete eight-case, two-seed delta is −0.074566 vs exact 449 (5/8 cases
+better). PTC2's complete official-seed delta is −0.093597 after including case 6
+(+0.349924); four second-seed pairs improve by −0.253119, but the repeat panel is partial.
+The first prospective pair loses by +0.173133; only 1/8 contexts is matched. No MA final
+is retained. No fresh cloud or portal observation was made. Submission 449 stays current.
+The [01:03 report](docs/research/overview-20261008.md) preserves its earlier cutoff.
 
 **New thread start here:** [handoff for design-space geometry and new search
 directions](docs/research/2026-10-07-handoff-geometry.md) (October 7, 13:45 Berlin).
 Measured mid190 gap at tip `402217f3`: N plateau ≈ +0.45 vs case-6 ≈ −0.57
 (gap ≈ 1.02) — [basin package](docs/research/basin-gap-20261007/README.md).
+
+October 8, ~08:30 Berlin: PTC2 Round 3 panel complete (8 cases × 2 seeds vs fresh
+exact 449): −0.151, 7/8 cases better (case 4 −0.479, case 5 −0.409; case 6 +0.085).
+Prospective panel complete (4 fresh topologies × 2 optimizer seeds): PTC2 − 449 =
++0.012 (449 0.252, PTC2 0.263; per topology +0.199/−0.067/−0.044/−0.042;
+leave-one-out −0.05 to +0.04). PTC2 fails the prospective bar: the Round 3 gain
+does not transfer; it loses where plain N finds a strong basin (topology 1251622676,
+like case 6). Keep 449. Remaining candidate MA (p4 ~09:15, x2 incl. the same four
+prospective topologies ~11:15).
 
 October 8, ~05:15 Berlin: PTC2 official seed, 7 of 8 cases vs fresh exact 449:
 −0.157 case-weighted (case 4 −0.439, case 7 −0.332, case 5 −0.308, case 3 −0.194;
