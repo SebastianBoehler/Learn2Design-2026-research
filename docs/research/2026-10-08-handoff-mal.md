@@ -15,6 +15,16 @@ For the next thread (Codex). Read `STATUS.md` (October 8 entries), then
 
 Closed today: light-mass mutants (x8), Urania zoo templates (−0.137 on our metric).
 
+## Update October 9, ~01:05: x10/x11 queued (see STATUS)
+
+MAL v2 ≈ MAL v1 (paired +0.018 over 10 topologies); the 1800 s audition cap and the
+initial-merit library screen are the suspects. MAL3 (fewer near donors, whole library)
+and MAL4 (+ exact C4 rotations of deep designs, three rungs) are being tested on fresh
+panels 5 and 6 with exact-449 and MAL v1 controls. Compare with
+`lab.submission_clean.compare ... --sync r3diag-x9-20261008 r3diag-x10-20261009 r3diag-x11-20261009 --table`.
+Decision: the arm with the best fresh mean over panels 5+6 (paired, robust to dropping a
+topology) becomes the candidate; ties go to the simpler MAL v1.
+
 ## Running: x9 (jobs 2949784–2949815, root `r3diag-x9-20261008`), ends ~00:00–02:00
 
 - Fresh panel 4 = Random(20261010).randint(1, 2**31−1) × 6: 752030431, 500702941,

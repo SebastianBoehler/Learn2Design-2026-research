@@ -72,8 +72,16 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--max-loss', type=float, default=0.25)
     parser.add_argument('--per-topology', type=int, default=4)
+    parser.add_argument('--rotate-max-loss', type=float, default=None,
+                        help='add C4 quarter turns of entries at or below this loss (lab.structgen.symmetry)')
     args = parser.parse_args()
     entries = build(select(collect(), args.max_loss, args.per_topology))
+    if args.rotate_max_loss is not None:
+        from functools import lru_cache
+        from dfbench.problems import UIFOProblem
+        from .symmetry import augment
+        pairs = lru_cache(None)(lambda t: UIFOProblem(size=3, topology=t).optimization_pairs)
+        entries = augment(entries, pairs, args.rotate_max_loss)
     text = json.dumps(dict(entries=entries), sort_keys=True, separators=(',', ':'))
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(text)

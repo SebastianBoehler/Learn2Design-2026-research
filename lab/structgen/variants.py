@@ -80,3 +80,25 @@ def lm_edits(text, count=32, mass=0.05):
                     'corpus={len(Z) - B - n_near - n_lib - n_lm} lib={n_lib} lm={n_lm} rungs_done')
     return _replace(text, '        self.mal_top = 48\n',
                     f'        self.mal_top = 48\n        self.lm_count, self.lm_mass = {int(count)}, {float(mass)!r}\n')
+
+
+def mal3_edits(text, near=32, top=512):
+    """MAL3 (after _ma_edits): the audition budget (1800 s cap, binding in 13/33 MAL runs)
+    moves from near donors (best slot in 3/33) to the library: only the `near` nearest
+    donors join, and every library design is auditioned (no initial-merit screen)."""
+    text = mal_edits(text, top=top)
+    text = _replace(text, '            starts = self._build_starts(obj, key, ws=ws)\n        finally:\n'
+                    '            self.n_chains = keep_chains\n        natives = np.array(X, dtype=np.float64)\n',
+                    '            starts = self._build_starts(obj, key, ws=ws)[: self.ma_near]\n        finally:\n'
+                    '            self.n_chains = keep_chains\n        natives = np.array(X, dtype=np.float64)\n')
+    return _replace(text, f'        self.mal_top = {int(top)}\n',
+                    f'        self.mal_top = {int(top)}\n        self.ma_near = {int(near)}\n')
+
+
+def mal4_edits(text, near=32, top=512):
+    """MAL4 (after _ma_edits): MAL3 plus a three-rung audition (20/30/40 Adam steps, cut
+    to 96 then 32) so a C4-augmented library fits the 1800 s cap: 238 × 20 + 96 × 30 +
+    32 × 40 ≈ 8.9k chain-steps vs MAL's 200 × 40 + 64 × 40 ≈ 10.6k."""
+    text = mal3_edits(text, near=near, top=top)
+    return _replace(text, '        self.ma_rungs = ((176, 40), (64, 40))\n',
+                    '        self.ma_rungs = ((512, 20), (96, 30), (32, 40))\n')

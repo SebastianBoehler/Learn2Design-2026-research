@@ -160,6 +160,12 @@ def build_source(original: str, variant: str = 'N') -> str:
     elif variant == 'MAL':
         from lab.structgen.variants import mal_edits
         text = mal_edits(_ma_edits(text))
+    elif variant == 'MAL3':
+        from lab.structgen.variants import mal3_edits
+        text = mal3_edits(_ma_edits(text))
+    elif variant == 'MAL4':
+        from lab.structgen.variants import mal4_edits
+        text = mal4_edits(_ma_edits(text))
     elif variant == 'MALM':
         from lab.structgen.variants import lm_edits, mal_edits
         text = lm_edits(mal_edits(_ma_edits(text)))
@@ -172,7 +178,7 @@ MEMBERS = ('submission.py', 'requirements.txt', 'assets/dataset.h5', 'assets/can
 
 
 LIBRARY = 'assets/endpoint_library.json'
-LIBRARY_VARIANTS = ('MAL', 'MALM')
+LIBRARY_VARIANTS = ('MAL', 'MALM', 'MAL3', 'MAL4')
 
 
 def build(n366_dir: Path, out_dir: Path, variant: str = 'N', library: Path | None = None) -> dict:
@@ -210,7 +216,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--n366', type=Path, required=True, help='extracted N366 archive')
     parser.add_argument('--out', type=Path, required=True, help='package directory (zip written beside it)')
-    parser.add_argument('--variant', choices=('N', 'SH', 'SH2', 'PT', 'PTC', 'PTC2', 'MA', 'MAL', 'MALM'), default='N')
+    parser.add_argument('--variant', choices=('N', 'SH', 'SH2', 'PT', 'PTC', 'PTC2', 'MA', 'MAL', 'MALM', 'MAL3', 'MAL4'), default='N')
     parser.add_argument('--library', type=Path, help='endpoint library JSON (lab.structgen.library) for MAL')
     args = parser.parse_args()
     print(json.dumps(build(args.n366, args.out, args.variant, args.library), indent=1))

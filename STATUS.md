@@ -26,6 +26,22 @@ October 8, ~09:45 Berlin: MA official-seed Round 3 panel complete vs fresh exact
 Decision gate unchanged: MA on fresh panel 1 (x2, ~11:20). Handoff for the next thread:
 [structure generation](docs/research/2026-10-08-handoff-structure-generation.md).
 
+October 9, ~01:05 Berlin: night schedule x10/x11 launched (70 jobs; queue runs to ~midday).
+x9 interim (20/32): MAL v1 fresh −0.205 over 15 topologies (14/15); MAL v2 −0.193 over 10,
+paired v2 − v1 +0.018 (gains −0.22/−0.19 on 1251622676/1432657155, loss +0.60 on
+1999849204). Audition logs of 33 MAL runs: the 1800 s cap cut rung 2 in 13 runs (3/10 for
+v2); best admitted slot came from corpus 24×, library 6× (the largest gains), near donors
+3×. New variants (`lab/structgen/variants.py`, tests pass, static VALID, CPU audition
+smokes pass): MAL3 = 32 instead of 96 near donors + every library entry auditioned
+(library v3: 67 entries, 22 topologies); MAL4 = MAL3 + C4-augmented library (quarter
+turns of deep entries are exact symmetries: −0.4434 → −0.4434 at 90°/270°, within 0.01 at
+180°; v3c4: 145 entries, 58 topologies) + three-rung audition (20/30/40 steps).
+x10 (2950628–57): fresh panel 5 = Random(20261011) 1056243202, 744345666, 1064623205,
+725864695, 599004658, 117787757, 85910194, 769116511 × 20261011: 449 vs MAL v1 vs MAL3;
+MAL3 on panel 4. x11 (2950703–42): fresh panel 6 = Random(20261012) 873232460, 16967307,
+1694500185, 108316487, 3055352, 2085325119, 92636797, 1206648117 × 20261012: 449 vs MAL
+v1 vs MAL3 vs MAL4; MAL4 on panel 5. Upload candidate remains MAL v1 until these land.
+
 October 8, ~21:50 Berlin: first-principles pass ([note](docs/research/2026-10-08-first-principles.md)).
 Measured: each mirror tuning is exactly 180°-periodic; deep designs park most tunings at
 ±360° ≡ 0 (mod 180°); ~75 % of deep-design parameters sit at canonical values, and snapping

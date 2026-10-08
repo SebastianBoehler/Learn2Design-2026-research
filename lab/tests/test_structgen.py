@@ -121,3 +121,37 @@ def test_plan_renders_validator_run_local(tmp_path):
     assert rows[0]['task'] == 'f1-runlocal-ma'
     assert ('lab.submission_clean.runlocal --validator /mnt/x/root/tools/validate_submission.py '
             '--zip /mnt/x/root/ma.zip --seconds 14400') in batch
+
+
+@needs_n366
+def test_mal3_trims_near_donors_and_auditions_whole_library():
+    from lab.submission_clean.build import build_source
+    mal, mal3 = build_source(_original(), 'MAL'), build_source(_original(), 'MAL3')
+    compile(mal3, 'submission.py', 'exec')
+    assert 'self.mal_top = 512\n        self.ma_near = 32\n' in mal3
+    assert mal3.count('starts = self._build_starts(obj, key, ws=ws)[: self.ma_near]') == 1
+    assert mal.replace('self.mal_top = 48\n', '') == mal3.replace('self.mal_top = 512\n        self.ma_near = 32\n', '').replace(
+        '_build_starts(obj, key, ws=ws)[: self.ma_near]', '_build_starts(obj, key, ws=ws)')
+
+
+def test_quarter_turns_are_a_group_action():
+    from lab.structgen.symmetry import turn_component, turn_pos, turn_topology
+    topo = 'FDHBBHADF-SSSSSLLSLDLS'
+    t = topo
+    for _ in range(4):
+        t = turn_topology(t)
+    assert t == topo and turn_topology(topo) != topo
+    assert turn_pos('10') == '03' and turn_pos('01') == '14'  # clockwise: left -> top, top -> right
+    assert turn_component('ml11sus') == 'mt13sus' and turn_component('boundary20bhbs') == 'boundary02bhbs'
+    name = 'mr11'
+    for _ in range(4):
+        name = turn_component(name)
+    assert name == 'mr11'
+
+
+@needs_n366
+def test_mal4_uses_three_rungs():
+    from lab.submission_clean.build import build_source
+    mal4 = build_source(_original(), 'MAL4')
+    compile(mal4, 'submission.py', 'exec')
+    assert 'self.ma_rungs = ((512, 20), (96, 30), (32, 40))' in mal4 and 'self.ma_near = 32' in mal4
