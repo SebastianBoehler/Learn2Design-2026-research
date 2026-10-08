@@ -12,6 +12,14 @@ directions](docs/research/2026-10-07-handoff-geometry.md) (October 7, 13:45 Berl
 Measured mid190 gap at tip `402217f3`: N plateau ≈ +0.45 vs case-6 ≈ −0.57
 (gap ≈ 1.02) — [basin package](docs/research/basin-gap-20261007/README.md).
 
+October 8, ~05:00 Berlin: PT full panel complete (p1+p2: 8 Round 3 cases × 2 seeds,
+seed-matched vs fresh exact 449, A100): case-weighted −0.075 (449 0.222 → PT 0.147),
+5/8 cases better, leave-one-case-out −0.04 to −0.11; per case 1 +0.107, 2 −0.240,
+3 −0.106, 4 −0.099, 5 −0.340, 6 +0.194, 7 +0.125, 9 −0.239. PT loses where N's own
+chains are strong (1/6/7). N's own repeat variance is larger than assumed (case 1:
+0.090 vs 0.298). PT meets the 0.02 development bar but has no prospective run; x1
+tests PTC2 prospectively; MA (p4) targets the losses.
+
 October 8, ~03:30 Berlin: p1 complete (24 × 4 h, A100, seed-matched vs fresh exact
 449): PT −0.123 case-weighted over cases 3/5/6/9 (6/8 pairs better; leave-one-case-
 out −0.05 to −0.23); PTC −0.114 (case 5 −0.47, ≈0 without it). Both lose ≈ +0.19 on
