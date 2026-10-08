@@ -16,7 +16,7 @@ from lab.r3_replay.seeds import R3_SEEDS
 from .equivalence import archive_root, load_class
 
 
-KEY_PHASES = ('pt:', 'sh:', 'screen:', 'warmstart_built_in', 'chunk_size=')
+KEY_PHASES = ('pt:', 'sh:', 'ma:', 'screen:', 'warmstart_built_in', 'chunk_size=')
 
 
 def run(package, case, seconds, out, seed_offset=0, topology_seed=None, optimizer_seed=None):
