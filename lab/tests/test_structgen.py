@@ -94,3 +94,17 @@ def test_mutant_arms_intervene_on_masses_only():
     deep = dict(arms_for(-0.2, x, prop, rng))
     assert deep['heavy'].tolist() == [HEAVY, 50.0, 0.9, HEAVY] and list(deep) == ['control', 'heavy', 'light']
     assert list(dict(arms_for(0.2, x, prop, rng))) == ['control']
+
+
+def test_hr_arms_touch_only_high_reflectivity_masses():
+    import numpy as np
+    from lab.structgen.mutant_test import FLOOR, HEAVY, arms_hr, hr_masses
+    keys = ["'ml11'|'reflectivity'", "'ml11sus'|'mass'", "'mr11'|'reflectivity'", "'mr11sus'|'mass'",
+            "'boundary10'|'power'"]
+    prop = np.array(['reflectivity', 'mass', 'reflectivity', 'mass', 'power'])
+    x = np.array([0.9999, 100.0, 0.5, 80.0, 10.0])
+    assert hr_masses(keys, x).tolist() == [1]
+    plateau = dict(arms_hr(0.5, x, keys, prop))
+    assert plateau['light_hr'].tolist() == [0.9999, FLOOR, 0.5, 80.0, 10.0]
+    assert plateau['light_hr_power'][4] == 25.0
+    assert dict(arms_hr(-0.1, x, keys, prop))['heavy_hr'][1] == HEAVY

@@ -18,7 +18,38 @@ from pathlib import Path
 
 import numpy as np
 
-LIGHT, HEAVY = 0.05, 150.0
+LIGHT, HEAVY, FLOOR = 0.05, 150.0, 0.01
+
+
+def hr_masses(keys, x, threshold=0.99):
+    """Indices of suspension masses whose mirror reflectivity exceeds threshold."""
+    index = {k: i for i, k in enumerate(keys)}
+    out = []
+    for i, k in enumerate(keys):
+        if k.endswith("|'mass'") and k.split('|')[0].strip("'").endswith('sus'):
+            r = index.get(f"'{k.split('|')[0].strip(chr(39))[:-3]}'|'reflectivity'")
+            if r is not None and x[r] > threshold:
+                out.append(i)
+    return np.array(out, dtype=int)
+
+
+def arms_hr(loss, x, keys, prop):
+    """v2 arms: only high-reflectivity mirrors go to the 0.01 kg floor (deep designs pin
+    exactly those); deep endpoints get the reverse intervention on the same mirrors."""
+    hr = hr_masses(keys, x)
+    pi = np.flatnonzero(prop == 'power')
+    out = [('control', x)]
+    if loss > 0.35:
+        light = x.copy()
+        light[hr] = FLOOR
+        power = light.copy()
+        power[pi] = np.minimum(200.0, 2 * power[pi] + 5)
+        out += [('light_hr', light), ('light_hr_power', power)]
+    elif loss < 0:
+        heavy = x.copy()
+        heavy[hr] = HEAVY
+        out += [('heavy_hr', heavy)]
+    return out
 
 
 def arms_for(loss, x, prop, rng):
@@ -40,7 +71,7 @@ def arms_for(loss, x, prop, rng):
     return out
 
 
-def run_topology(topology, entries, steps, rng, lr=0.2):
+def run_topology(topology, entries, steps, rng, lr=0.2, arm_set='v1'):
     import jax
     import jax.numpy as jnp
     from dfbench.problems import UIFOProblem
@@ -51,7 +82,8 @@ def run_topology(topology, entries, steps, rng, lr=0.2):
     labels, X = [], []
     for e in entries:
         x = np.clip(np.array([e['kv'][k] for k in keys], float), lo, hi)
-        for name, v in arms_for(e['loss'], x, prop, rng):
+        arms = arms_for(e['loss'], x, prop, rng) if arm_set == 'v1' else arms_hr(e['loss'], x, keys, prop)
+        for name, v in arms:
             labels.append(dict(source=e['source'], start_loss=e['loss'], arm=name))
             u = np.clip((v - lo) / (hi - lo), 1e-12, 1 - 1e-12)
             X.append(np.log(u / (1 - u)))
@@ -90,6 +122,7 @@ def main():
     parser.add_argument('--library', type=Path, required=True)
     parser.add_argument('--steps', type=int, default=1500)
     parser.add_argument('--per-topology', type=int, default=3)
+    parser.add_argument('--arms', choices=('v1', 'hr'), default='v1')
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
     entries = json.loads(args.library.read_text())['entries']
@@ -103,7 +136,7 @@ def main():
     rows = []
     for topology, groups in sorted(by.items()):
         chosen = groups['deep'][: args.per_topology] + groups['plateau'][-args.per_topology:]
-        rows += run_topology(topology, chosen, args.steps, rng)
+        rows += run_topology(topology, chosen, args.steps, rng, arm_set=args.arms)
         args.out.write_text(json.dumps(dict(rows=rows), indent=1))
 
 

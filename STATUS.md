@@ -22,6 +22,19 @@ October 8, ~09:45 Berlin: MA official-seed Round 3 panel complete vs fresh exact
 Decision gate unchanged: MA on fresh panel 1 (x2, ~11:20). Handoff for the next thread:
 [structure generation](docs/research/2026-10-08-handoff-structure-generation.md).
 
+October 8, ~11:00 Berlin: MA on fresh panel 1, 7 of 8 pairs vs x1 exact 449: −0.096
+over 4 topologies (3/4 better; 796244237 −0.128, 1431800903 −0.382, 2029672185 −0.098,
+1251622676 +0.222 — the strong-N topology, where MA and PTC2 both admit the same 0.328
+design); leave-one-out −0.202 to −0.001, so not yet robust. Decision waits for panel 2
+(x3, ~12:45–14:00) and panel 3 (x4). MA and MAL zips pass the upstream static validator.
+Launched x5 (2948374–93): MAL on Round 3 cases 1–7/9 (official seed) and on all three
+fresh panels (first optimizer seed; controls from x1/x3/x4), library v1 = 35 endpoints
+from 11 topologies. Light-mass causal tests: x6 (2948394, all masses light/heavy) and
+x7 (2948395, only R > 0.99 mirrors to the 0.01 kg floor — deep designs pin exactly
+those; making a deep design's masses heavy moves −0.432 to +1.32 before re-optimising).
+Targeted smoke of MAL/MALM on the real simulator passed (library 35, own topology 4
+excluded, rungs complete). Full CPU runs of the optimizer need >36 GB RAM locally.
+
 October 8, ~09:50 Berlin (structure-generation thread): audition
 variants are nearly seed-deterministic (MA case 1 0.189/0.189, case 7 −0.040/−0.041;
 PTC2 likewise): second optimizer seeds add little, topologies do. First fresh MA pair:
