@@ -22,6 +22,16 @@ October 8, ~09:45 Berlin: MA official-seed Round 3 panel complete vs fresh exact
 Decision gate unchanged: MA on fresh panel 1 (x2, ~11:20). Handoff for the next thread:
 [structure generation](docs/research/2026-10-08-handoff-structure-generation.md).
 
+October 8, ~14:30 Berlin: **MA passes the fresh-panel bar.** Fresh panels 1+2 complete
+(8 topologies × 2 optimizer seeds vs exact 449): −0.077, 7/8 topologies better,
+leave-one-out −0.120 to −0.047. Panel 2 alone −0.081 (4/4: 515617822 −0.081,
+627469391 −0.058, 941857851 −0.042, 97400153 −0.143); panel 1 −0.073 (1251622676
++0.222 remains the one loss). Round 3 −0.251 (7/8). MA frozen as the upload candidate
+(zip aa6e82b2…, static validator VALID); official `--run-local` launched as f1
+(2949189, root `r3diag-f1-20261008`). Replacement still needs the user's approval.
+x6/x7 failed (A100 OOM, 18-design batch); fixed with chunking and relaunched as x8
+(2948840/41, running). x4 (panel 3) and x5 (MAL) running/pending.
+
 October 8, ~11:00 Berlin: MA on fresh panel 1, 7 of 8 pairs vs x1 exact 449: −0.096
 over 4 topologies (3/4 better; 796244237 −0.128, 1431800903 −0.382, 2029672185 −0.098,
 1251622676 +0.222 — the strong-N topology, where MA and PTC2 both admit the same 0.328

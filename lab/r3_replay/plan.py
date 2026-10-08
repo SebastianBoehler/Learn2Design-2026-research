@@ -23,7 +23,7 @@ SOURCES = ('lab/__init__.py', 'lab/r3_replay/__init__.py', 'lab/r3_replay/seeds.
            'lab/geometry/__init__.py', 'lab/geometry/coord_scan.py', 'lab/geometry/hessian_probe.py',
            'lab/geometry/second_phase.py', 'lab/geometry/geo_arm.py',
            'lab/submission_clean/__init__.py', 'lab/submission_clean/equivalence.py',
-           'lab/submission_clean/arm.py',
+           'lab/submission_clean/arm.py', 'lab/submission_clean/runlocal.py',
            'lab/basins/__init__.py', 'lab/basins/start_potential.py', 'lab/basins/donor_screen.py',
            'lab/reset_age/algorithm.py', 'lab/reset_age/patch.py', 'lab/reset_age/state.py',
            'lab/structgen/__init__.py', 'lab/structgen/mutant_test.py')
@@ -86,6 +86,10 @@ def command_for(spec: SlurmJobSpec, root: Path, kind: str, case: int, variant: s
         return shlex.join([PYTHON, '-m', 'lab.submission_clean.arm', '--package', str(root / name),
                            '--case', str(case), '--seconds', str(seconds), '--seed-offset', repeat or '0',
                            '--out', str(spec.result_path)])
+    if kind == 'runlocal':  # variant: ZIP under the root; official validator --run-local
+        return shlex.join([PYTHON, '-m', 'lab.submission_clean.runlocal', '--validator',
+                           str(root / 'tools' / 'validate_submission.py'), '--zip', str(root / variant),
+                           '--seconds', str(seconds), '--out', str(spec.result_path)])
     if kind == 'lmtest':  # variant: library JSON under the root [+ '+hr' for v2 arms], seconds: Adam steps
         lib, _, arms = variant.partition('+')
         return shlex.join([PYTHON, '-m', 'lab.structgen.mutant_test', '--library', str(root / lib),
@@ -132,6 +136,7 @@ def plan(out: Path, root: Path, repo: Path, assets: Path, jobs, time_limit: str,
                 'equiv': f'{wave}-equiv-c{case}', 'basin': f'{wave}-basin-c{case}-{variant}',
                 'dscreen': f'{wave}-dscreen-c{case}-{variant}', 'pkg': f'{wave}-c{case}-{variant}',
                 'pkgx': f"{wave}-{variant.replace('@', '-')}",
+                'runlocal': f"{wave}-runlocal-{variant.replace('.zip', '')}",
                 'lmtest': f"{wave}-lmtest-{variant.replace('.json', '').replace('+', '-')}"}[kind]
         nonce = f'r3d-{task}-{secrets.token_hex(4)}'
         campaign = root / 'tasks' / task

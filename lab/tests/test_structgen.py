@@ -108,3 +108,16 @@ def test_hr_arms_touch_only_high_reflectivity_masses():
     assert plateau['light_hr'].tolist() == [0.9999, FLOOR, 0.5, 80.0, 10.0]
     assert plateau['light_hr_power'][4] == 25.0
     assert dict(arms_hr(-0.1, x, keys, prop))['heavy_hr'][1] == HEAVY
+
+
+def test_plan_renders_validator_run_local(tmp_path):
+    from lab.r3_replay import plan
+    repo = Path(__file__).resolve().parents[2]
+    assets = tmp_path / 'assets'; assets.mkdir()
+    (assets / 'rank4_compatible.py').write_text('# stub\n')
+    rows = plan.plan(tmp_path / 'out', Path('/mnt/x/root'), repo, assets, [('runlocal', -1, 'ma.zip', 14400)],
+                     '05:00:00', 'f1')
+    batch = (tmp_path / 'out/tasks/f1-runlocal-ma/control/job.sbatch').read_text()
+    assert rows[0]['task'] == 'f1-runlocal-ma'
+    assert ('lab.submission_clean.runlocal --validator /mnt/x/root/tools/validate_submission.py '
+            '--zip /mnt/x/root/ma.zip --seconds 14400') in batch
