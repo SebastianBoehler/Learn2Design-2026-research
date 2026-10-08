@@ -1,6 +1,6 @@
 # Research approach
 
-Revised October 6, 2026. `STATUS.md` holds current operational state and
+Revised October 8, 2026. `STATUS.md` holds current operational state and
 submission decisions. This guide holds reusable reasoning; dated reports and
 original gate outcomes remain historical evidence.
 
@@ -49,8 +49,8 @@ keep numerical agreement distinct from bitwise identity and never relax a frozen
 gate silently. See the [qualification replay record](../research/review-20261003/gradient-de-qualification-20261005.md).
 
 When one lane finishes before its matched peers, retain that full arm but keep
-the incomplete panel explicit; never impute the missing endpoint. W4 now has two
-complete initial topologies: N wins L1 and SGR wins L2. These two of four planned
+the incomplete panel explicit; never impute the missing endpoint. W4 has three
+complete initial topologies: N wins L1/L3 and SGR wins L2. These three of four planned
 cases give a partial descriptive mean, not the final W4 mean or population ranking.
 Its first repeat pair is complete and favors N, including the two-seed comparison.
 The second repeat pair remains incomplete. Keep initial panels,
@@ -142,7 +142,7 @@ Architectural comparisons may change several components; attributing a gain to o
 component requires a suitable intervention, not just a plausible explanation.
 
 **S is submission 213**, identified by `submissions/history/submission-213.json`.
-The current submitted artifact is N (366), identified by
+The current submitted artifact is N (449, the regular-module rebuild of 366), identified by
 `submissions/current/manifest.json`; method letters retain their original campaign identity.
 Qualify reused method letters by campaign/source. For a replacement decision,
 compare the complete candidate with S and any stronger complete reference relevant
@@ -203,15 +203,31 @@ do not establish the hidden sampling law or predict leaderboard rank.
 
 ## Supported lessons worth carrying forward
 
+- [October 8 full donor-policy overview](../research/overview-20261008-full.md):
+  PT's complete eight-case, two-seed panel improves mean loss by 0.074566 vs exact
+  449; all one-case omissions preserve a gain, but cases 1/6/7 lose. PTC2's complete
+  two-seed development panel gains 0.150482, but its complete fresh panel loses
+  0.011453. MA's complete 12-topology, two-seed fresh panel gains 0.073244.
+  MAL gains 0.197432 over 12 first-seed contexts, including exposed panel 1;
+  new panels 2–3 gain 0.232615. Compare MA on identical MAL contexts (gain 0.084533),
+  not its two-seed mean. Library topology exclusion alone does not make an already
+  observed evaluation panel prospective. MAL has no optimizer-seed repeat.
+  PT has no prospective result. Start protection does not preserve full trajectories:
+  auditions consume scored time and alter later schedules. Track cost and actual
+  admission; N-SH2 case 3 spends 8,314 seconds auditioning after a memory failure.
+  MA's merit admission has favorable full outcomes, but local runtime success
+  does not establish H100 transfer or official rank. Compare common cohorts;
+  partial repeat means cannot rank policies against full panels.
 - [External review, October 7](../research/2026-10-07-basin-starts.md): a phase
   wrapper that reports progress against a shorter budget compresses the incumbent's
   whole schedule; compare against native-clock prefixes and an exact fresh control
   of the submitted module, and keep full live state when claiming continuation.
 - [October 7 start-selection probes](../research/2026-10-07-basin-starts.md): an
-  initial-loss screen does not rank basin potential (rank correlation ≤ 0.57), and
-  topology distance does not predict donor transfer. Rank starts by short Adam
-  bursts (50–100 steps find the eventual best) and screen corpus designs on the
-  target topology instead of choosing donors by Hamming distance.
+  initial-loss screen weakly ranks measured basin potential (five initial/final
+  rank correlations −0.002 to 0.446). Distant corpus donors can transfer well.
+  The probe's top 16 are not N's actual jittered, diversity-selected starts.
+  Broader coverage and short Adam auditions merit complete-policy tests;
+  the five probes do not establish a universal pruning rule.
 - [October 7 local geometry of N's endpoints](../research/2026-10-07-geometry-findings.md)
   and [measured band package](../research/basin-gap-20261007/README.md): measure what
   local moves can buy at retained endpoints before proposing a refinement method.
@@ -220,15 +236,19 @@ do not establish the hidden sampling law or predict leaderboard rank.
   gain; bound release and power-limit projection add ~0. Eleven N arms with loss
   > 0.35 sit at +0.447 in 190 Hz–5 kHz while case 6 reaches −0.569, a gap (~1.02)
   beyond a perfect 10 dB squeezer (0.5). Target basin selection, not polish.
-  Confirmed at scale: one-coordinate global scans and squeezer reroutes gain ≤ 0.01
-  on 8 cases, and HVP Newton, curvature-sized steps and power-wall projection lose
-  to plain Adam from N's 15-minute states (curvature models hold only in tiny
-  regions). Judge second phases by their own gain: N's 15-minute state varies by up
-  to 0.1 between reruns of one seed.
+  Tested finite one-coordinate grids and squeezer reroutes gain ≤ 0.01 on 8 cases;
+  unsampled resonances and coupled moves remain unresolved. The 60-minute G2
+  implementations add less own-phase gain than Adam after compressed 15-minute N
+  schedules, with reset moments and differing rerun states. These are unfavorable
+  implementation screens, not common-state causal comparisons or native four-hour
+  family tests. Keep their measured horizon and prefix semantics explicit.
 - [October 7 four-hour replays on retired Round 3 cases](../research/2026-10-06-strategic-review.md):
   benchmark against published per-case competitor scores, and repeat seeds before
-  reading a paired difference. N's A100 seed repeats agree within 0.02, so its noise
-  is small; unfrozen-coordinate variants scatter up to 0.24 and lose N's donor basin
+  reading a paired difference. Original N A100 repeats agreed within 0.02, but the
+  [new exact-449 panel](../research/overview-20261008-morning.md) has two-seed differences
+  up to 0.208350. These observations combine seed and timing/allocation effects;
+  they do not isolate pure seed variance. Unfrozen-coordinate variants scatter
+  up to 0.24 and lose N's donor basin
   on some cases (case 6). Four selected single-seed cases suggested a gain that eight
   cases with repeats did not confirm. A100 and official H100 finals for the same seed
   agree on average but differ per case (0.11–0.15, once 0.60): compare methods on
