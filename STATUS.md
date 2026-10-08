@@ -1,16 +1,20 @@
 # Current Learn2Design status
 
-**October 8 morning overview:** [updated report](output/pdf/Learn2Design-overview-20261008-morning.pdf)
-and [editable source](docs/research/overview-20261008-morning.md), using locally retained
-evidence through 07:18 Berlin: 120 recent four-hour endpoints, 48 more than the 01:03
-snapshot. PT's complete eight-case, two-seed delta is −0.074566 vs exact 449 (5/8 cases
-better). PTC2's complete official-seed delta is −0.093597 after including case 6
-(+0.349924); four second-seed pairs improve by −0.253119, but the repeat panel is partial.
-The first prospective pair loses by +0.173133; only 1/8 contexts is matched. No MA final
-is retained. No fresh cloud or portal observation was made. Submission 449 stays current.
-The [01:03 report](docs/research/overview-20261008.md) preserves its earlier cutoff.
+**October 8 full overview:** [25-page chart report](output/pdf/Learn2Design-overview-20261008-full.pdf)
+and [evidence summary](docs/research/overview-20261008-full.md), frozen at 20:06 Berlin
+in the annotated October 5 design. Includes 209 recent four-hour endpoints, 89 added
+since the [morning report](docs/research/overview-20261008-morning.md), full case panels,
+historical raw, official rounds, diagnostics and a searchable file inventory.
+MAL gains −0.197432 over 12 first-seed contexts (11/12 better); the newly sampled
+panels 2–3 gain −0.232615 (7/8). MA gains −0.073244 on 12 topologies × two seeds,
+but −0.084533 on MAL's identical 12 seed contexts (9/12): this corrects the 19:15
+summary's seed-count comparison. PTC2's complete fresh panel loses +0.011453.
+No x9 final is locally retained. No cloud or portal readback was made. Submission
+449 stays current. The [01:03 report](docs/research/overview-20261008.md) and morning
+snapshot preserve their earlier cutoffs.
 
-**New thread start here:** [handoff: from borrowing donor basins to generating
+**New thread start here (October 8, ~21:50):** [handoff: MAL lead, x9 running](docs/research/2026-10-08-handoff-mal.md),
+then [first principles](docs/research/2026-10-08-first-principles.md). Earlier: [handoff: from borrowing donor basins to generating
 structures](docs/research/2026-10-08-handoff-structure-generation.md) (October 8,
 09:30 Berlin; includes the prompt). Previous: [geometry handoff](docs/research/2026-10-07-handoff-geometry.md).
 Measured mid190 gap at tip `402217f3`: N plateau ≈ +0.45 vs case-6 ≈ −0.57
@@ -21,6 +25,14 @@ October 8, ~09:45 Berlin: MA official-seed Round 3 panel complete vs fresh exact
 +0.099 against a lucky 449 control 0.090); absolute A100 mean MA −0.032 vs 449 +0.202.
 Decision gate unchanged: MA on fresh panel 1 (x2, ~11:20). Handoff for the next thread:
 [structure generation](docs/research/2026-10-08-handoff-structure-generation.md).
+
+October 8, ~21:50 Berlin: first-principles pass ([note](docs/research/2026-10-08-first-principles.md)).
+Measured: each mirror tuning is exactly 180°-periodic; deep designs park most tunings at
+±360° ≡ 0 (mod 180°); ~75 % of deep-design parameters sit at canonical values, and snapping
+the remaining tunings destroys them (−0.44 → +2…+8): a deep design is a discrete skeleton
+plus a few linewidth-precise operating-point phases. Ranked next: library flywheel,
+D4-augmented transfer, operating-point re-lock, finesse continuation. x9 running
+(18 running / 14 pending at 21:12, no failures).
 
 October 8, ~19:15 Berlin: **MAL is the new lead.** Complete x5 (single optimizer
 seed, vs exact 449 on the same seed): fresh panels 1–3, 12 topologies: MAL −0.197,
