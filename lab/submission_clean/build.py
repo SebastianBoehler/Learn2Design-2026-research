@@ -157,6 +157,12 @@ def build_source(original: str, variant: str = 'N') -> str:
         text = _pt_edits(text, corpus=variant in ('PTC', 'PTC2'), big=variant == 'PTC2')
     elif variant == 'MA':
         text = _ma_edits(text)
+    elif variant == 'MAL':
+        from lab.structgen.variants import mal_edits
+        text = mal_edits(_ma_edits(text))
+    elif variant == 'MALM':
+        from lab.structgen.variants import lm_edits, mal_edits
+        text = lm_edits(mal_edits(_ma_edits(text)))
     elif variant != 'N':
         raise ValueError(f'unknown variant {variant!r}')
     return HEADER + text + CORRECTION_AGE + WRAPPER
@@ -165,7 +171,11 @@ def build_source(original: str, variant: str = 'N') -> str:
 MEMBERS = ('submission.py', 'requirements.txt', 'assets/dataset.h5', 'assets/canonical_index.npz')
 
 
-def build(n366_dir: Path, out_dir: Path, variant: str = 'N') -> dict:
+LIBRARY = 'assets/endpoint_library.json'
+LIBRARY_VARIANTS = ('MAL', 'MALM')
+
+
+def build(n366_dir: Path, out_dir: Path, variant: str = 'N', library: Path | None = None) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / 'assets').mkdir(exist_ok=True)
     original = (n366_dir / 'assets/rank4_compatible.py').read_text()
@@ -176,16 +186,22 @@ def build(n366_dir: Path, out_dir: Path, variant: str = 'N') -> dict:
     (out_dir / 'requirements.txt').write_text('\n'.join(lines) + '\n')
     for name in ('dataset.h5', 'canonical_index.npz'):
         (out_dir / 'assets' / name).write_bytes((n366_dir / 'assets' / name).read_bytes())
+    members = MEMBERS
+    if variant in LIBRARY_VARIANTS:
+        if library is None:
+            raise ValueError(f'variant {variant} needs --library')
+        (out_dir / LIBRARY).write_bytes(library.read_bytes())
+        members = MEMBERS + (LIBRARY,)
     zip_path = out_dir.with_suffix('.zip')
     with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as z:
-        for member in MEMBERS:
+        for member in members:
             info = zipfile.ZipInfo(member, date_time=(2026, 10, 7, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16
             z.writestr(info, (out_dir / member).read_bytes())
     sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
     manifest = dict(variant=variant, source_n366_rank4_sha256=sha(n366_dir / 'assets/rank4_compatible.py'),
-                    members={m: sha(out_dir / m) for m in MEMBERS}, zip=str(zip_path), zip_sha256=sha(zip_path))
+                    members={m: sha(out_dir / m) for m in members}, zip=str(zip_path), zip_sha256=sha(zip_path))
     (out_dir.parent / f'build-manifest{"" if variant == "N" else "-" + variant}.json').write_text(json.dumps(manifest, indent=1))
     return manifest
 
@@ -194,9 +210,10 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--n366', type=Path, required=True, help='extracted N366 archive')
     parser.add_argument('--out', type=Path, required=True, help='package directory (zip written beside it)')
-    parser.add_argument('--variant', choices=('N', 'SH', 'SH2', 'PT', 'PTC', 'PTC2', 'MA'), default='N')
+    parser.add_argument('--variant', choices=('N', 'SH', 'SH2', 'PT', 'PTC', 'PTC2', 'MA', 'MAL', 'MALM'), default='N')
+    parser.add_argument('--library', type=Path, help='endpoint library JSON (lab.structgen.library) for MAL')
     args = parser.parse_args()
-    print(json.dumps(build(args.n366, args.out, args.variant), indent=1))
+    print(json.dumps(build(args.n366, args.out, args.variant, args.library), indent=1))
 
 
 if __name__ == '__main__':

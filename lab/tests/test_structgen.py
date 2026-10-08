@@ -1,0 +1,96 @@
+import hashlib
+import json
+import zipfile
+from pathlib import Path
+
+import pytest
+
+N366 = Path('run_data/round3-preparation-20260929/campaign-galvani-independent/packages/N.zip')
+needs_n366 = pytest.mark.skipif(not N366.exists(), reason='frozen N366 archive not present')
+
+
+def _original():
+    return zipfile.ZipFile(N366).read('assets/rank4_compatible.py').decode()
+
+
+@needs_n366
+def test_existing_builds_stay_byte_identical():
+    from lab.submission_clean.build import build_source
+    sha = lambda s: hashlib.sha256(s.encode()).hexdigest()
+    assert sha(build_source(_original(), 'N')).startswith('f9838fc7b3ea')
+    assert sha(build_source(_original(), 'MA')).startswith('b0521a621d4b')
+
+
+@needs_n366
+def test_mal_adds_library_to_the_ma_audition_only():
+    from lab.submission_clean.build import build_source
+    ma, mal = build_source(_original(), 'MA'), build_source(_original(), 'MAL')
+    compile(mal, 'submission.py', 'exec')
+    assert mal.count('def _endpoint_library():') == 1 and mal.count('_endpoint_library()') == 2
+    assert 'if topo == ctx.topology_string:' in mal and 'self.mal_top = 48' in mal
+    # everything MA does before the audition pool is closed stays verbatim
+    head = ma[ma.index('    def _merit_admission('):ma.index('        is_native = np.arange(len(Z)) < B\n')]
+    assert head in mal
+
+
+def test_library_select_keeps_best_distinct_per_topology():
+    from lab.structgen.library import select
+    rows = [(-0.3, 1, 'a', [0]), (-0.295, 1, 'b', [0]), (-0.1, 1, 'c', [0]), (0.2, 1, 'd', [0]),
+            (0.4, 2, 'e', [0]), (0.1, 2, 'f', [0])]
+    picked = select(sorted(rows), max_loss=0.25, per_topology=2)
+    assert [r[2] for r in picked] == ['a', 'c', 'f']
+
+
+def _load_mal(tmp_path, entries):
+    """Exec the MAL module with its assets dir pointed at tmp_path."""
+    from lab.submission_clean.build import build_source
+    (tmp_path / 'endpoint_library.json').write_text(json.dumps(dict(entries=entries)))
+    text = build_source(_original(), 'MAL').replace(
+        '_HERE = Path(__file__).resolve().parent / "assets"\n', f'_HERE = Path({str(tmp_path)!r})\n')
+    scope = {'__name__': 'mal_test', '__file__': str(tmp_path / 'submission.py')}
+    exec(compile(text, 'submission.py', 'exec'), scope)
+    return scope
+
+
+@needs_n366
+def test_library_loader_reads_assets(tmp_path):
+    scope = _load_mal(tmp_path, [dict(topology='T', kv={"'center11'|'reflectivity'": 0.9})])
+    assert scope['_endpoint_library']() == [('T', {"'center11'|'reflectivity'": 0.9})]
+
+
+@needs_n366
+def test_malm_adds_light_mass_mutants_after_the_library():
+    from lab.submission_clean.build import build_source
+    mal, malm = build_source(_original(), 'MAL'), build_source(_original(), 'MALM')
+    compile(malm, 'submission.py', 'exec')
+    assert 'self.lm_count, self.lm_mass = 32, 0.05' in malm and 'lm={n_lm}' in malm
+    assert malm.index('n_lib = 0') < malm.index('n_lm = 0') < malm.index('is_native = np.arange(len(Z)) < B')
+    from lab.structgen.variants import LIBRARY_BLOCK
+    assert LIBRARY_BLOCK in mal and LIBRARY_BLOCK in malm
+
+
+def test_plan_renders_mutant_test(tmp_path):
+    from lab.r3_replay import plan
+    repo = Path(__file__).resolve().parents[2]
+    assets = tmp_path / 'assets'; assets.mkdir()
+    (assets / 'rank4_compatible.py').write_text('# stub\n')
+    rows = plan.plan(tmp_path / 'out', Path('/mnt/x/root'), repo, assets,
+                     [('lmtest', -1, 'endpoints-all-v1.json', 1500)], '01:30:00', 'x6')
+    assert rows[0]['task'] == 'x6-lmtest-endpoints-all-v1'
+    batch = (tmp_path / 'out/tasks/x6-lmtest-endpoints-all-v1/control/job.sbatch').read_text()
+    assert 'lab.structgen.mutant_test --library /mnt/x/root/endpoints-all-v1.json --steps 1500' in batch
+
+
+def test_mutant_arms_intervene_on_masses_only():
+    import numpy as np
+    from lab.structgen.mutant_test import HEAVY, LIGHT, arms_for
+    prop = np.array(['mass', 'power', 'reflectivity', 'mass'])
+    x = np.array([100.0, 50.0, 0.9, 20.0])
+    rng = np.random.default_rng(0)
+    plateau = dict(arms_for(0.5, x, prop, rng))
+    assert list(plateau) == ['control', 'light', 'half', 'light_power']
+    assert plateau['light'].tolist() == [LIGHT, 50.0, 0.9, LIGHT]
+    assert plateau['light_power'][1] == 105.0 and (plateau['half'][[0, 3]] == LIGHT).sum() == 1
+    deep = dict(arms_for(-0.2, x, prop, rng))
+    assert deep['heavy'].tolist() == [HEAVY, 50.0, 0.9, HEAVY] and list(deep) == ['control', 'heavy', 'light']
+    assert list(dict(arms_for(0.2, x, prop, rng))) == ['control']

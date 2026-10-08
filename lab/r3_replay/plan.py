@@ -25,7 +25,8 @@ SOURCES = ('lab/__init__.py', 'lab/r3_replay/__init__.py', 'lab/r3_replay/seeds.
            'lab/submission_clean/__init__.py', 'lab/submission_clean/equivalence.py',
            'lab/submission_clean/arm.py',
            'lab/basins/__init__.py', 'lab/basins/start_potential.py', 'lab/basins/donor_screen.py',
-           'lab/reset_age/algorithm.py', 'lab/reset_age/patch.py', 'lab/reset_age/state.py')
+           'lab/reset_age/algorithm.py', 'lab/reset_age/patch.py', 'lab/reset_age/state.py',
+           'lab/structgen/__init__.py', 'lab/structgen/mutant_test.py')
 
 
 def source_sha256(repo: Path, assets: Path) -> str:
@@ -85,6 +86,9 @@ def command_for(spec: SlurmJobSpec, root: Path, kind: str, case: int, variant: s
         return shlex.join([PYTHON, '-m', 'lab.submission_clean.arm', '--package', str(root / name),
                            '--case', str(case), '--seconds', str(seconds), '--seed-offset', repeat or '0',
                            '--out', str(spec.result_path)])
+    if kind == 'lmtest':  # variant: library JSON under the root, seconds: Adam steps
+        return shlex.join([PYTHON, '-m', 'lab.structgen.mutant_test', '--library', str(root / variant),
+                           '--steps', str(seconds), '--out', str(spec.result_path)])
     if kind == 'pkgx':  # variant '<package>@<topology seed>@<optimizer seed>' (prospective topologies)
         name, topo, opt = variant.split('@')
         return shlex.join([PYTHON, '-m', 'lab.submission_clean.arm', '--package', str(root / name),
@@ -126,7 +130,8 @@ def plan(out: Path, root: Path, repo: Path, assets: Path, jobs, time_limit: str,
                 'cscan': f'{wave}-cscan-{variant}', 'geo': f'{wave}-c{case}-{variant}',
                 'equiv': f'{wave}-equiv-c{case}', 'basin': f'{wave}-basin-c{case}-{variant}',
                 'dscreen': f'{wave}-dscreen-c{case}-{variant}', 'pkg': f'{wave}-c{case}-{variant}',
-                'pkgx': f"{wave}-{variant.replace('@', '-')}"}[kind]
+                'pkgx': f"{wave}-{variant.replace('@', '-')}",
+                'lmtest': f"{wave}-lmtest-{Path(variant).stem}"}[kind]
         nonce = f'r3d-{task}-{secrets.token_hex(4)}'
         campaign = root / 'tasks' / task
         draft = SlurmJobSpec(

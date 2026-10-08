@@ -22,6 +22,21 @@ October 8, ~09:45 Berlin: MA official-seed Round 3 panel complete vs fresh exact
 Decision gate unchanged: MA on fresh panel 1 (x2, ~11:20). Handoff for the next thread:
 [structure generation](docs/research/2026-10-08-handoff-structure-generation.md).
 
+October 8, ~09:50 Berlin (structure-generation thread): audition
+variants are nearly seed-deterministic (MA case 1 0.189/0.189, case 7 −0.040/−0.041;
+PTC2 likewise): second optimizer seeds add little, topologies do. First fresh MA pair:
+T2029672185 −0.129. Launched x4 (2948140–53, 2948155–56): exact 449 vs MA on fresh
+panel 3 (Random(20261009).randint(1, 2**31−1): 1432657155, 1999849204, 1678688902,
+428918064 × 20261009/21261012), controls reusable for new arms. Literature and
+mechanism checks ([review](docs/research/2026-10-08-literature.md)): Urania zoo
+designs map exactly onto our UIFO (`lab/structgen/zoo.py`) but score only −0.137 on our
+metric — closed. Across 329 retained endpoints, deep designs use many more sub-0.1 kg
+mirrors (within-topology Spearman with loss −0.50 in all 8 tested topologies), more
+R > 0.999 mirrors and more laser power (energetic quantum limit / ponderomotive
+mechanism). New variant MAL (MA + library of our own deep endpoints in the charged
+audition, own topology excluded; `lab/structgen/`), tests pass, N/MA builds
+byte-identical.
+
 October 8, ~08:50 Berlin: MA official seed, 6 of 8 Round 3 cases vs fresh exact 449:
 −0.250 (case 2 −0.684, case 3 −0.317, case 5 −0.277, case 7 −0.333, case 9 −0.016;
 case 6 +0.131, the smallest strong-N loss of any variant). Launched x3 (16 jobs):
