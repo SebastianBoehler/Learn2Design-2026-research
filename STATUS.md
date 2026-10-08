@@ -10,8 +10,9 @@ The first prospective pair loses by +0.173133; only 1/8 contexts is matched. No 
 is retained. No fresh cloud or portal observation was made. Submission 449 stays current.
 The [01:03 report](docs/research/overview-20261008.md) preserves its earlier cutoff.
 
-**New thread start here:** [handoff for design-space geometry and new search
-directions](docs/research/2026-10-07-handoff-geometry.md) (October 7, 13:45 Berlin).
+**New thread start here:** [handoff: from borrowing donor basins to generating
+structures](docs/research/2026-10-08-handoff-structure-generation.md) (October 8,
+09:30 Berlin; includes the prompt). Previous: [geometry handoff](docs/research/2026-10-07-handoff-geometry.md).
 Measured mid190 gap at tip `402217f3`: N plateau ≈ +0.45 vs case-6 ≈ −0.57
 (gap ≈ 1.02) — [basin package](docs/research/basin-gap-20261007/README.md).
 

@@ -110,3 +110,17 @@ def test_merit_admission_keeps_native_screen():
     start = n.index('        if resume_state is None and self.screen_pool > B:')
     end = n.index('        m = jnp.zeros_like(X)\n        v = jnp.zeros_like(X)')
     assert n[start:end] in ma
+
+
+def test_compare_pairs_by_topology_and_seed(tmp_path):
+    import json
+    from lab.submission_clean.compare import load, summarize
+    def put(name, **r):
+        d = tmp_path / 'root' / 'tasks' / name; d.mkdir(parents=True)
+        (d / 'result.json').write_text(json.dumps(r))
+    put('a', case=1, seed_offset=0, variant='clean', best_feasible_loss=0.3)
+    put('b', case=1, seed_offset=0, variant='ma', best_feasible_loss=0.1)
+    put('c', case=None, topology_seed=7, optimizer_seed=5, variant='clean', best_feasible_loss=0.2)
+    put('d', case=None, topology_seed=7, optimizer_seed=5, variant='ma', best_feasible_loss=0.25)
+    s = summarize(load(tmp_path))
+    assert s[('ma', 'R3')]['mean'] == pytest.approx(-0.2) and s[('ma', 'fresh')]['mean'] == pytest.approx(0.05)
