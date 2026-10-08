@@ -15,6 +15,14 @@ directions](docs/research/2026-10-07-handoff-geometry.md) (October 7, 13:45 Berl
 Measured mid190 gap at tip `402217f3`: N plateau ≈ +0.45 vs case-6 ≈ −0.57
 (gap ≈ 1.02) — [basin package](docs/research/basin-gap-20261007/README.md).
 
+October 8, ~08:50 Berlin: MA official seed, 6 of 8 Round 3 cases vs fresh exact 449:
+−0.250 (case 2 −0.684, case 3 −0.317, case 5 −0.277, case 7 −0.333, case 9 −0.016;
+case 6 +0.131, the smallest strong-N loss of any variant). Launched x3 (16 jobs):
+second prospective panel, exact 449 vs MA on four new topology seeds drawn from
+Random(20261008) without generating them (627469391, 97400153, 941857851, 515617822)
+× optimizer seeds 20261008/21261011, ~12:45. Decision gate: MA on the first fresh
+panel (x2, ~11:20).
+
 October 8, ~08:30 Berlin: PTC2 Round 3 panel complete (8 cases × 2 seeds vs fresh
 exact 449): −0.151, 7/8 cases better (case 4 −0.479, case 5 −0.409; case 6 +0.085).
 Prospective panel complete (4 fresh topologies × 2 optimizer seeds): PTC2 − 449 =
