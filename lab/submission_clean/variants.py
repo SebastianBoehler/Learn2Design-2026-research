@@ -197,3 +197,105 @@ def _pt_edits(text, corpus=False, big=False):
                 '        self.pt_corpus_screen, self.pt_corpus_top = 0, 0\n')
     return _replace(text, '        self.screen_pool = screen_pool\n', '        self.screen_pool = screen_pool\n' + settings)
 
+MA_METHOD = '''    def _merit_admission(self, obj, key, ws, to_unbounded, X, cs):
+        """Merit-based admission: N's screened chains join an audition pool with all
+        transplanted donors and the best value-screened corpus designs. Everyone gets
+        the same charged Adam bursts; natives are never eliminated during the rungs.
+        The best chains by burst merit are admitted, with at least ma_native_min
+        natives guaranteed. Falls back to N's starts if no rung completes."""
+        t0, clock0 = time.perf_counter(), float(obj.time_elapsed)
+        B = X.shape[0]
+        keep_chains = self.n_chains
+        self.n_chains = self.n_transplant  # all donors, no random fill
+        try:
+            starts = self._build_starts(obj, key, ws=ws)
+        finally:
+            self.n_chains = keep_chains
+        natives = np.array(X, dtype=np.float64)
+        Z = np.concatenate([natives, np.array(to_unbounded(starts), dtype=np.float64)])
+        n_near = len(Z) - B
+        if self.ma_corpus_top > 0:
+            ctx = _public_context(obj)
+            order = [j for j in np.argsort(ws.best_losses, kind="stable")
+                     if len(ws.topo_list[j]) == len(ctx.topology_string)][: self.ma_corpus_screen]
+            extra = []
+            for j in order:
+                try:
+                    extra.append(ws.transplant(ctx, ws.topo_list[j], int(ws.best_entry_idx[j])))
+                except Exception:
+                    continue
+            if extra:
+                Zc = np.array(to_unbounded(np.asarray(extra)), dtype=np.float64)
+                Mc = self._merit_chunked(obj, jnp.asarray(Zc))
+                Z = np.concatenate([Z, Zc[np.argsort(Mc, kind="stable")[: self.ma_corpus_top]]])
+        is_native = np.arange(len(Z)) < B
+        m1, m2 = np.zeros_like(Z), np.zeros_like(Z)
+        best_m = np.full(len(Z), np.inf)
+        best_z = Z.copy()
+        alive = np.arange(len(Z))
+        total = sum(steps for _, steps in self.ma_rungs)
+        step, completed = 0, 0
+        for keep, steps in self.ma_rungs:
+            if completed:
+                others = alive[~is_native[alive]]
+                others = others[np.argsort(best_m[others], kind="stable")[: max(0, keep - B)]]
+                alive = np.concatenate([alive[is_native[alive]], others])
+            done = 0
+            for _ in range(steps):
+                if obj.budget_exceeded or float(obj.time_elapsed) - clock0 > self.ma_seconds:
+                    break
+                losses, g, feas, pen = self._chunked_vg_aux(obj, jnp.asarray(Z[alive]), cs)
+                merit = np.where(np.asarray(feas), np.asarray(losses), 1000.0 + np.asarray(pen))
+                merit = np.where(np.isfinite(merit), merit, np.inf)
+                f_ok = np.asarray(feas) & np.isfinite(np.asarray(losses))
+                if np.any(f_ok):
+                    self.best_feasible_loss_algo = min(self.best_feasible_loss_algo,
+                                                       float(np.min(np.asarray(losses)[f_ok])))
+                better = merit < best_m[alive]
+                best_m[alive[better]] = merit[better]
+                best_z[alive[better]] = Z[alive[better]]
+                g = np.asarray(g, dtype=np.float64)
+                g = np.where(np.isfinite(g), g, 0.0)
+                g = g * np.minimum(1.0, self.grad_clip / (np.linalg.norm(g, axis=1, keepdims=True) + 1e-12))
+                step += 1
+                done += 1
+                m1[alive] = self.b1 * m1[alive] + (1 - self.b1) * g
+                m2[alive] = self.b2 * m2[alive] + (1 - self.b2) * g * g
+                rate = self.lr * (self.lr_final_frac + (1 - self.lr_final_frac) * (1 - step / total))
+                Z[alive] = Z[alive] - rate * (m1[alive] / (1 - self.b1 ** step)) / (
+                    np.sqrt(m2[alive] / (1 - self.b2 ** step)) + self.eps)
+            if done < steps:
+                break
+            completed += 1
+        spent = float(obj.time_elapsed) - clock0
+        if not completed:
+            self.phase_log.append(f"ma: no rung completed in {spent:.0f}s, keeping N starts")
+            return X
+        nat = np.flatnonzero(is_native)
+        nat = nat[np.argsort(best_m[nat], kind="stable")]
+        guaranteed = nat[: self.ma_native_min]
+        rest = np.setdiff1d(alive, guaranteed)
+        rest = rest[np.argsort(best_m[rest], kind="stable")][: B - len(guaranteed)]
+        sel = np.concatenate([guaranteed, rest])
+        sel = sel[np.argsort(best_m[sel], kind="stable")]
+        n_nat = int(is_native[sel].sum())
+        self.phase_log.append(
+            f"ma: natives={B} near={n_near} corpus={len(Z) - B - n_near} rungs_done={completed}/{len(self.ma_rungs)} "
+            f"steps={step} spent={spent:.0f}s admitted_natives={n_nat} best {best_m[sel[0]]:.3f} "
+            f"native_best {best_m[nat[0]]:.3f} slots={sel.tolist()}")
+        return jnp.asarray(best_z[sel])  # admitted chains start with zeroed Adam moments
+
+'''
+
+
+def _ma_edits(text):
+    text = _replace(text, '    def _build_starts(self, obj: Objective, key, ws=None) -> np.ndarray:',
+                    MA_METHOD + '    def _build_starts(self, obj: Objective, key, ws=None) -> np.ndarray:')
+    text = _replace(text, PT_HANDOVER,
+                    '        if resume_state is None and ws_index is not None:\n'
+                    '            X = self._merit_admission(obj, jax.random.fold_in(sub, 7919), ws_index,\n'
+                    '                                      _to_unbounded, X, cs)\n' + PT_HANDOVER)
+    settings = ('        self.ma_native_min, self.ma_seconds = 4, 1800.0\n'
+                '        self.ma_rungs = ((176, 40), (64, 40))\n'
+                '        self.ma_corpus_screen, self.ma_corpus_top = 4096, 64\n')
+    return _replace(text, '        self.screen_pool = screen_pool\n', '        self.screen_pool = screen_pool\n' + settings)

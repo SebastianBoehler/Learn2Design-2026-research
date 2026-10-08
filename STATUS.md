@@ -1,9 +1,23 @@
 # Current Learn2Design status
 
+**October 8 overview:** [eight-page report](output/pdf/Learn2Design-overview-20261008.pdf)
+and [editable source](docs/research/overview-20261008.md), using locally retained evidence
+through 01:03 Berlin. Includes Claude's review, 72 recent four-hour endpoint records,
+N-SH2's eight-case mean delta −0.198538, and 11/24 completed p1 arms. Three complete
+matched p1 comparisons favor PT/PTC; the panel and prospective results remain incomplete.
+No fresh cloud or portal observation was made for this report. Submission 449 stays current.
+
 **New thread start here:** [handoff for design-space geometry and new search
 directions](docs/research/2026-10-07-handoff-geometry.md) (October 7, 13:45 Berlin).
 Measured mid190 gap at tip `402217f3`: N plateau ≈ +0.45 vs case-6 ≈ −0.57
 (gap ≈ 1.02) — [basin package](docs/research/basin-gap-20261007/README.md).
+
+October 8, ~02:30 Berlin: matched p1 pairs vs fresh exact 449 so far: PT −0.096 over
+4 cases (3: −0.087, 5: −0.297/−0.382, 9: −0.148, 6: +0.189), PTC −0.003 over 2 (5:
+−0.454, 6: +0.449). Case 6 with the official seed: 449 −0.311 keeps its basin and
+eight fixed native slots are not enough. Launched p4 (8 jobs, official seed, cases
+1–7/9): MA merit admission — N's 16 screened chains join the audition (96 near + 64
+corpus), equal bursts, best 16 admitted with ≥ 4 natives guaranteed.
 
 October 8, ~00:45 Berlin: x1 launched (24 jobs, root `r3diag-x1-20261008`) to use
 lanes freed after p1: PTC2 second optimizer seed on Round 3 cases 1–7/9 (8), and the

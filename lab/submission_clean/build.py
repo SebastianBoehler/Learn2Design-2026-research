@@ -27,7 +27,7 @@ import json
 import zipfile
 from pathlib import Path
 
-from .variants import _pt_edits, _replace, _sh_edits
+from .variants import _ma_edits, _pt_edits, _replace, _sh_edits
 
 HEADER = '''"""Learn2Design 2026 submission (team s_boehler): N366 as one regular module.
 
@@ -155,6 +155,8 @@ def build_source(original: str, variant: str = 'N') -> str:
         text = _sh_edits(text, corpus=variant == 'SH2')
     elif variant in ('PT', 'PTC', 'PTC2'):
         text = _pt_edits(text, corpus=variant in ('PTC', 'PTC2'), big=variant == 'PTC2')
+    elif variant == 'MA':
+        text = _ma_edits(text)
     elif variant != 'N':
         raise ValueError(f'unknown variant {variant!r}')
     return HEADER + text + CORRECTION_AGE + WRAPPER
@@ -192,7 +194,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--n366', type=Path, required=True, help='extracted N366 archive')
     parser.add_argument('--out', type=Path, required=True, help='package directory (zip written beside it)')
-    parser.add_argument('--variant', choices=('N', 'SH', 'SH2', 'PT', 'PTC', 'PTC2'), default='N')
+    parser.add_argument('--variant', choices=('N', 'SH', 'SH2', 'PT', 'PTC', 'PTC2', 'MA'), default='N')
     args = parser.parse_args()
     print(json.dumps(build(args.n366, args.out, args.variant), indent=1))
 

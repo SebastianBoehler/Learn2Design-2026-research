@@ -97,3 +97,16 @@ def test_plan_renders_prospective_arm(tmp_path):
     batch = (tmp_path / 'out/tasks/x1-clean-796244237-20261007/control/job.sbatch').read_text()
     assert rows[0]['task'] == 'x1-clean-796244237-20261007'
     assert '--package /mnt/x/root/clean --topology-seed 796244237 --optimizer-seed 20261007' in batch
+
+
+@pytest.mark.skipif(not N366.exists(), reason='frozen N366 archive not present')
+def test_merit_admission_keeps_native_screen():
+    import zipfile
+    from lab.submission_clean.build import build_source
+    original = zipfile.ZipFile(N366).read('assets/rank4_compatible.py').decode()
+    n, ma = build_source(original, 'N'), build_source(original, 'MA')
+    compile(ma, 'submission.py', 'exec')
+    assert ma.count('X = self._merit_admission(') == 1 and 'self.ma_native_min, self.ma_seconds = 4, 1800.0' in ma
+    start = n.index('        if resume_state is None and self.screen_pool > B:')
+    end = n.index('        m = jnp.zeros_like(X)\n        v = jnp.zeros_like(X)')
+    assert n[start:end] in ma
