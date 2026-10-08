@@ -16,6 +16,12 @@ structures](docs/research/2026-10-08-handoff-structure-generation.md) (October 8
 Measured mid190 gap at tip `402217f3`: N plateau ≈ +0.45 vs case-6 ≈ −0.57
 (gap ≈ 1.02) — [basin package](docs/research/basin-gap-20261007/README.md).
 
+October 8, ~09:45 Berlin: MA official-seed Round 3 panel complete vs fresh exact 449:
+−0.233 over 8 cases (6/8 better, leave-one-out −0.29 to −0.17; case 4 −0.467, case 1
++0.099 against a lucky 449 control 0.090); absolute A100 mean MA −0.032 vs 449 +0.202.
+Decision gate unchanged: MA on fresh panel 1 (x2, ~11:20). Handoff for the next thread:
+[structure generation](docs/research/2026-10-08-handoff-structure-generation.md).
+
 October 8, ~08:50 Berlin: MA official seed, 6 of 8 Round 3 cases vs fresh exact 449:
 −0.250 (case 2 −0.684, case 3 −0.317, case 5 −0.277, case 7 −0.333, case 9 −0.016;
 case 6 +0.131, the smallest strong-N loss of any variant). Launched x3 (16 jobs):
