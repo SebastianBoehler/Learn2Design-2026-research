@@ -130,8 +130,8 @@ Vyatchanin, PRD 65, 022002 (2001).
 
 | Id | Variant | Mechanism | Status |
 |---|---|---|---|
-| MAL | MA + deep-endpoint library in the charged audition | amortised transfer of our deepest designs (−0.43…) by key; excludes the target's own topology | built, tested, smoke on simulator; validation on R3 + fresh panels |
-| LM | light-mass mutants of the best audition candidates | ponderomotive / energetic-limit mechanism; deep designs use many < 0.1 kg mirrors | causal pre-test on plateau endpoints, then variant |
+| MAL | MA + deep-endpoint library in the charged audition | amortised transfer of our deepest designs (−0.43…) by key; excludes the target's own topology | **measured: fresh panels 1–3 (12 topologies) −0.197 vs exact 449 (MA −0.073), R3 −0.236**; v2 library on panel 4 running (x9) |
+| LM | light-mass mutants of the best audition candidates | ponderomotive / energetic-limit mechanism; deep designs use many < 0.1 kg mirrors | **closed (x8):** lightening masses of plateau designs ends worse than the control; heavy masses break deep designs — light masses mark deep basins but do not lead into them |
 | QD | descriptor-stratified admission | MAP-Elites over (#light, #high-R, power) | after LM |
 | FC | filter-cavity squeezing routes | Kimble 2001 | deferred (ceiling ≤ 0.5, routing rare) |
 | ZOO | Urania zoo templates | — | closed (−0.137 on our metric) |

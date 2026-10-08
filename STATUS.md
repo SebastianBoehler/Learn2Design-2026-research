@@ -22,6 +22,23 @@ October 8, ~09:45 Berlin: MA official-seed Round 3 panel complete vs fresh exact
 Decision gate unchanged: MA on fresh panel 1 (x2, ~11:20). Handoff for the next thread:
 [structure generation](docs/research/2026-10-08-handoff-structure-generation.md).
 
+October 8, ~19:15 Berlin: **MAL is the new lead.** Complete x5 (single optimizer
+seed, vs exact 449 on the same seed): fresh panels 1–3, 12 topologies: MAL −0.197,
+11/12 better, leave-one-out −0.216 to −0.151; MA on the same 12 topologies −0.073
+(11/12, LOO −0.100 to −0.053). Largest MAL gains 941857851 −0.711, 1999849204 −0.582;
+MAL also fixes the strong-N topology 1251622676 (−0.083 where MA lost +0.221). Round 3:
+MAL −0.236 (7/8), MA −0.251. Library v1 contained no panel 2/3 endpoints, so panels 2/3
+are fully prospective for MAL. Official `--run-local` of the frozen MA zip (f1, 2949189):
+exit 0, 135,888 evaluations, best feasible 0.1446. Light-mass causal tests (x8,
+2948840/41, timed out at 3 h after 3 and 5 topologies): on real plateau starts both
+all-light and HR-only light masses end worse than the unmutated Adam control
+(+0.01 to +0.07); light masses are a property of deep basins, not a way into them —
+LM/MALM closed. Launched x9 (2949784–815): fresh panel 4 (Random(20261010):
+752030431, 500702941, 1421832150, 1720468559, 90581388, 1576346417 × 20261010) exact 449
+vs MAL v1 vs MAL v2 (library v2: 58 endpoints, 18 topologies, includes today's deep
+MAL/MA endpoints), MAL v2 on panels 1–3, and `--run-local` for both MAL zips (both
+static-VALID). Ends ~23:30. Upload decision (MA vs MAL v1/v2) is the user's.
+
 October 8, ~14:30 Berlin: **MA passes the fresh-panel bar.** Fresh panels 1+2 complete
 (8 topologies × 2 optimizer seeds vs exact 449): −0.077, 7/8 topologies better,
 leave-one-out −0.120 to −0.047. Panel 2 alone −0.081 (4/4: 515617822 −0.081,
