@@ -71,7 +71,7 @@ def arms_for(loss, x, prop, rng):
     return out
 
 
-def run_topology(topology, entries, steps, rng, lr=0.2, arm_set='v1'):
+def run_topology(topology, entries, steps, rng, lr=0.2, arm_set='v1', chunk=6):
     import jax
     import jax.numpy as jnp
     from dfbench.problems import UIFOProblem
@@ -101,8 +101,10 @@ def run_topology(topology, entries, steps, rng, lr=0.2, arm_set='v1'):
     trace = defaultdict(dict)
     t0 = time.time()
     for k in range(1, steps + 1):
-        (_, (sl, feas)), g = vg(jnp.asarray(Z))
-        sl, feas = np.asarray(sl), np.asarray(feas) > 0
+        parts = [vg(jnp.asarray(Z[i:i + chunk])) for i in range(0, len(Z), chunk)]  # 40 GB A100: <= 6
+        sl = np.concatenate([np.asarray(q[0][1][0]) for q in parts])
+        feas = np.concatenate([np.asarray(q[0][1][1]) for q in parts]) > 0
+        g = np.concatenate([np.asarray(q[1]) for q in parts])
         best = np.where(feas & np.isfinite(sl) & (sl < best), sl, best)
         g = np.nan_to_num(np.asarray(g, float))
         g *= np.minimum(1.0, 1.0 / (np.linalg.norm(g, axis=1, keepdims=True) + 1e-12))
