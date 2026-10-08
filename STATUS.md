@@ -12,6 +12,12 @@ directions](docs/research/2026-10-07-handoff-geometry.md) (October 7, 13:45 Berl
 Measured mid190 gap at tip `402217f3`: N plateau ≈ +0.45 vs case-6 ≈ −0.57
 (gap ≈ 1.02) — [basin package](docs/research/basin-gap-20261007/README.md).
 
+October 8, ~03:30 Berlin: p1 complete (24 × 4 h, A100, seed-matched vs fresh exact
+449): PT −0.123 case-weighted over cases 3/5/6/9 (6/8 pairs better; leave-one-case-
+out −0.05 to −0.23); PTC −0.114 (case 5 −0.47, ≈0 without it). Both lose ≈ +0.19 on
+case 6, where N's own chains are best. Pending: p2 (PT cases 1/2/4/7), p3/x1 (PTC2),
+prospective panel, p4 (MA). Running through ~09:45.
+
 October 8, ~02:30 Berlin: matched p1 pairs vs fresh exact 449 so far: PT −0.096 over
 4 cases (3: −0.087, 5: −0.297/−0.382, 9: −0.148, 6: +0.189), PTC −0.003 over 2 (5:
 −0.454, 6: +0.449). Case 6 with the official seed: 449 −0.311 keeps its basin and
