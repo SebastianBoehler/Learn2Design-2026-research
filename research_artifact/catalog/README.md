@@ -31,7 +31,22 @@ Do not delete unfavorable measurements or change frozen gate outcomes. Apply the
 current interpretation above when deciding future work. Select relevant entries
 by research question rather than loading every historical conclusion as a prompt.
 See [research approach](../../docs/agents/research-approach.md).
-# October6 independent review and current experiments
+# October 8 updated overview
+
+The [full chart report](../../output/pdf/Learn2Design-overview-20261008-full.pdf) and
+[evidence summary](../../docs/research/overview-20261008-full.md) use local evidence
+through 20:06 Berlin. They follow the annotated October 5 design, with full case
+panels and 209 recent four-hour endpoints, 89 added since the morning snapshot.
+MAL's 12-context difference is −0.197432; on eight newly sampled panel-2/3 contexts
+it is −0.232615. MA's two-seed mean is −0.073244; its identical 12 single-seed contexts
+give −0.084533. PTC2's complete fresh panel loses +0.011453. Claude-era diagnostics,
+all official rounds, historical raw, source hashes and a physical file inventory
+are retained in `run_data/overview-20261008-full/`. No x9 final is locally retained.
+Recorded plans are dated observations, not live scheduler state. The
+[morning snapshot](../../docs/research/overview-20261008-morning.md) and
+[01:03 snapshot](../../docs/research/overview-20261008.md) preserve the earlier cutoffs.
+
+# October6 independent review and historical snapshot
 
 [Seven-persona synthesis](../../docs/research/review-20261006/synthesis.md) reconciles
 method history, failures, official Round3 and meta-learning opportunities. The
@@ -39,7 +54,7 @@ method history, failures, official Round3 and meta-learning opportunities. The
 verifies all409 published files and acknowledges the competitive rank regression
 from10/60 to17/67. Checkpoint bounds and missing executed module limit inference.
 
-The [updated eight-page Overview](../../docs/research/review-20261006/overview.pdf) covers
+The [October 6 eight-page Overview](../../docs/research/review-20261006/overview.pdf) covers
 245 complete local histories across54 bases and1700 official endpoints. Original
 W4 has12/16 complete retained arms, original60/64; three initial W4 comparisons
 favor N on their equal-case mean. GADE has3/9 complete arms and an unresolved
