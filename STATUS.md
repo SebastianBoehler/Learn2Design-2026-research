@@ -26,6 +26,12 @@ October 8, ~09:45 Berlin: MA official-seed Round 3 panel complete vs fresh exact
 Decision gate unchanged: MA on fresh panel 1 (x2, ~11:20). Handoff for the next thread:
 [structure generation](docs/research/2026-10-08-handoff-structure-generation.md).
 
+October 9, ~07:20 Berlin: run-local retries pass: MAL v1 zip (299d7d0d…) exit 0, 124,168
+evaluations; MAL4 zip (00c17cac…) exit 0, 134,204 evaluations (x12; each run-local draws
+its own random topology, so best losses are not comparable). The earlier MAL v1 SIGBUS was
+transient. Upload-ready: MA, MAL v1, MAL v2, MAL4; MAL3 run-local still running. MAL3 on
+8 fresh topologies −0.231 vs exact 449 (7/8), paired vs MAL v1 on 7 ≈ +0.01 (no gain).
+
 October 9, ~04:40 Berlin: x9 complete. Fresh panel 4 (prospective for both libraries):
 MAL v1 −0.111, MAL v2 −0.134 (6 topologies; v1 loses +0.133 on 752030431). All fresh
 topologies: MAL v1 −0.169 over 18 (16/18, LOO −0.186…−0.137), MAL v2 −0.173 over 18 (15/18).
