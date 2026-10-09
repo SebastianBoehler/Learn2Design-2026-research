@@ -26,6 +26,13 @@ October 8, ~09:45 Berlin: MA official-seed Round 3 panel complete vs fresh exact
 Decision gate unchanged: MA on fresh panel 1 (x2, ~11:20). Handoff for the next thread:
 [structure generation](docs/research/2026-10-08-handoff-structure-generation.md).
 
+October 9, ~04:40 Berlin: x9 complete. Fresh panel 4 (prospective for both libraries):
+MAL v1 −0.111, MAL v2 −0.134 (6 topologies; v1 loses +0.133 on 752030431). All fresh
+topologies: MAL v1 −0.169 over 18 (16/18, LOO −0.186…−0.137), MAL v2 −0.173 over 18 (15/18).
+**MAL v2 zip (5417d3cf…) passes the official `--run-local`:** exit 0, 133,970 evaluations,
+best feasible −0.269 (x9, 2949815). MAL v1/MAL3/MAL4 run-local retries (x12) running past
+the point where v1 crashed; due ~07:20–07:45.
+
 October 9, ~02:45 Berlin: Galvani gives us 20 GPUs (FIFO among our jobs). Run-local retries
 x12 (2950788–90) moved to the front of our queue with `scontrol top` (user-allowed,
 enable_user_top). Projection: x9 done ~04:10; x12 run-locals ~07:40–08:15; x10 (panel 5,
