@@ -155,3 +155,16 @@ def test_mal4_uses_three_rungs():
     mal4 = build_source(_original(), 'MAL4')
     compile(mal4, 'submission.py', 'exec')
     assert 'self.ma_rungs = ((512, 20), (96, 30), (32, 40))' in mal4 and 'self.ma_near = 32' in mal4
+
+
+@needs_n366
+def test_mal5_adds_adaptive_batches_after_the_mal4_audition():
+    from lab.submission_clean.build import build_source
+    mal4, mal5 = build_source(_original(), 'MAL4'), build_source(_original(), 'MAL5')
+    compile(mal5, 'submission.py', 'exec')
+    assert mal5.count('def _ma5_rungs(') == 1 and mal5.count('self._ma5_rungs(obj, Zb, cs, clock0)') == 1
+    assert 'self.ma5_seconds, self.ma5_hit, self.ma5_batch = 3600.0, 0.35, 128' in mal5
+    assert 'corpus_rest = Zc[np.argsort(Mc, kind="stable")][self.ma_corpus_top:]' in mal5
+    # the first audition round is MAL4's, unchanged
+    head = mal4[mal4.index('        is_native = np.arange(len(Z)) < B\n'):mal4.index('        spent = float(obj.time_elapsed) - clock0\n')]
+    assert head in mal5

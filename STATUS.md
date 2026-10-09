@@ -26,6 +26,23 @@ October 8, ~09:45 Berlin: MA official-seed Round 3 panel complete vs fresh exact
 Decision gate unchanged: MA on fresh panel 1 (x2, ~11:20). Handoff for the next thread:
 [structure generation](docs/research/2026-10-08-handoff-structure-generation.md).
 
+October 9, ~13:45 Berlin: **bottleneck diagnosed: audition breadth.** Over 98 MAL-family fresh
+runs, an audition best merit < 0.35 always ends deep (22/22, final mean −0.24); ≥ 0.35 ends
+deep in 30 % (mean +0.11); 60-min loss predicts the final (Spearman 0.87). Library winners
+are not topologically closer to the target (Hamming 14.4 vs 14.8 of 21) but deeper (75 %
+of admitted donors < 0 vs 52 % in the library); a few hub donors recur; rotated copies won
+4 of 9 MAL4 library slots. Correction: earlier slot-origin counts misparsed
+`admitted_natives` as `natives` (B is 16, not 4); recount: near donors still rarely give the
+best slot (MA 2/16, MAL 2/42, MAL3 2/22, MAL4 1/16), library best slot MAL4 9/16. Oracle
+(best of all our runs per topology): Round 3 −0.19 (10–15 runs/case), fresh −0.06 (2–5 runs):
+deep basins exist, finding them in one run is the limit. New variant MAL5
+(`lab/structgen/adaptive.py`): MAL4 round, then on a miss further batches of 128 fresh
+candidates (unused near donors, corpus ranks 65+) until a candidate < 0.35 or 3600 s of
+audition; forced-miss CPU smoke passes (4 extra batches), zip 44b6bd48… static VALID.
+Launched x15 (2951775–807): MAL5 on panel 8 (pairs with x14 MAL4-v4), fresh panel 9 =
+Random(20261015) 1963535913, 453644889, 426142796, 945456998, 1032896791, 22491953,
+1760850142, 1768802637 × 20261015 (449 vs MAL4-v4 vs MAL5), run-local of mal5.zip (front).
+
 October 9, ~13:00 Berlin: **x11 complete; MAL4 leads.** Fresh vs exact 449: MAL4 −0.282 over
 16 topologies (13/16, LOO −0.309…−0.253); MAL3 −0.189 over 22 (17/22); MAL v1 −0.168 over
 34 (26/34). Paired: MAL4 − MAL3 −0.070 ± 0.054 (n=16, 7 better / 6 worse); MAL4 − MAL v1
