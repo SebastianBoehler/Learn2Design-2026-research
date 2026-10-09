@@ -26,6 +26,19 @@ October 8, ~09:45 Berlin: MA official-seed Round 3 panel complete vs fresh exact
 Decision gate unchanged: MA on fresh panel 1 (x2, ~11:20). Handoff for the next thread:
 [structure generation](docs/research/2026-10-08-handoff-structure-generation.md).
 
+October 9, ~10:50 Berlin: panel 5 complete, panel 6 partial. Fresh vs exact 449: MAL v1
+−0.149 ± 0.046 over 32 topologies (24/32; median −0.080; per panel 1–6: −0.127, −0.198,
+−0.267, −0.110, −0.182, −0.047 on 6/8) — consistent with one true effect ≈ −0.15; the first
+−0.197 carried a winner's-curse share. MAL3 −0.194 ± 0.074 over 18 (13/18); paired MAL3 −
+MAL v1 −0.052 ± 0.041 (better 8, worse 5, tie 5). Split by the 449 control: on topologies
+where 449 is already deep (control < 0.12) MAL v1 +0.022 (n=7), MAL3 +0.054 (n=5); on
+plateau topologies MAL v1 −0.197 (n=25), MAL3 −0.289 (n=13): library growth is the lever.
+All MAL zips pass `--run-local` (MAL3 cc941079…: exit 0, 119,072 evaluations).
+Launched x13 (2951333–58): fresh panel 7 = Random(20261013) 1310678489, 981693574,
+415253520, 1234557636, 1887827596, 2058859115, 1956651044, 1515647314 × 20261013: exact
+449 vs MAL3 (library v3) vs MAL3-v4 (library v4: 101 entries, 35 topologies, static VALID),
+plus run-local of the v4 zip (moved to the front). MAL4 (x11) lands 11:20–12:50.
+
 October 9, ~07:20 Berlin: run-local retries pass: MAL v1 zip (299d7d0d…) exit 0, 124,168
 evaluations; MAL4 zip (00c17cac…) exit 0, 134,204 evaluations (x12; each run-local draws
 its own random topology, so best losses are not comparable). The earlier MAL v1 SIGBUS was
