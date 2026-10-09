@@ -1,0 +1,17 @@
+{
+ "returncode": -7,
+ "seconds": 389.2195518016815,
+ "tail": [
+  "E1009 00:02:13.641319 4157022 gpu_hlo_schedule.cc:815] The byte size of input/output arguments (47859968016) exceeds the base limit (33923845324). This indicates an error in the calculation!",
+  "W1009 00:02:17.965233 4156974 hlo_rematerialization.cc:3204] Can't reduce memory use below 28.14GiB (30213383006 bytes) by rematerialization; only reduced to 67.90GiB (72904635217 bytes), down from 70.37GiB (75564372865 bytes) originally",
+  "W1009 00:02:52.219329 4156974 bfc_allocator.cc:502] Allocator (GPU_0_bfc) ran out of memory trying to allocate 53.87GiB (rounded to 57844306688)requested by op ",
+  "If the cause is memory fragmentation maybe the environment variable 'TF_GPU_ALLOCATOR=cuda_malloc_async' will improve the situation. ",
+  "Current allocation summary follows.",
+  "Current allocation summary follows.",
+  "W1009 00:02:52.219840 4156974 bfc_allocator.cc:513] *___________________________________________________________________________________________________",
+  "E1009 00:02:52.219858 4156974 pjrt_stream_executor_client.cc:2111] Execution of replica 0 failed: RESOURCE_EXHAUSTED: Out of memory while trying to allocate 53.87GiB. [tf-allocator-allocation-error='']"
+ ],
+ "zip": "/mnt/lustre/work/gehler/gfh527/learn2design/r3diag-x9-20261008/mal.zip",
+ "zip_sha256": "299d7d0d78251c829b5a5610d4e0b7a96af1e46d24d800e21ce53e2f26f87fe8",
+ "validator_sha256": "fdc0ae8d4c341b6c493cd1559638246585517f38e171a5c9778fd23f926342e5"
+}

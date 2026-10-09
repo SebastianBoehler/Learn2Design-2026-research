@@ -26,6 +26,15 @@ October 8, ~09:45 Berlin: MA official-seed Round 3 panel complete vs fresh exact
 Decision gate unchanged: MA on fresh panel 1 (x2, ~11:20). Handoff for the next thread:
 [structure generation](docs/research/2026-10-08-handoff-structure-generation.md).
 
+October 9, ~02:10 Berlin: MAL v2 now −0.138 over 14 fresh topologies (11/14), below MAL v1
+(−0.205 over 15): panel 4 pairs so far mal2 −0.062/−0.182/−0.486/+0.015/+0.062. **The
+official `--run-local` of the MAL v1 zip (x9, 2949814) died after 389 s with signal 7
+(SIGBUS)**; the validator keeps only the output tail, no traceback. The MAL v2 run-local
+on the same code was still running after 1 h 50 min and 35+ four-hour MAL arms ran clean
+through `lab.submission_clean.arm`, so a node/temp-file fault is likely but not proven.
+Retries launched as x12: run-local of mal.zip (2950788), mal3.zip (2950789), mal4.zip
+(2950790). No MAL zip is upload-ready until one run-local exits 0.
+
 October 9, ~01:05 Berlin: night schedule x10/x11 launched (70 jobs; queue runs to ~midday).
 x9 interim (20/32): MAL v1 fresh −0.205 over 15 topologies (14/15); MAL v2 −0.193 over 10,
 paired v2 − v1 +0.018 (gains −0.22/−0.19 on 1251622676/1432657155, loss +0.60 on
