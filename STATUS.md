@@ -26,6 +26,18 @@ October 8, ~09:45 Berlin: MA official-seed Round 3 panel complete vs fresh exact
 Decision gate unchanged: MA on fresh panel 1 (x2, ~11:20). Handoff for the next thread:
 [structure generation](docs/research/2026-10-08-handoff-structure-generation.md).
 
+October 9, ~12:50 Berlin: MAL4 (C4 library + three rungs) on 13 fresh topologies −0.202 vs
+exact 449 (10/13); paired MAL4 − MAL3 −0.037 ± 0.057 (n=13, 5 better / 6 worse), MAL4 −
+MAL v1 −0.120 ± 0.064; MAL3 − MAL v1 −0.059 ± 0.038 (n=20). On topologies where 449 is
+already deep (control < 0.12): MAL v1 +0.022 (n=7), MAL3 +0.054 (n=5), MAL4 −0.061 (n=4,
+e.g. 16967307: MAL4 −0.099 where MAL v1/MAL3 lost +0.31); on plateau topologies MAL3 −0.261
+(n=17), MAL4 −0.264 (n=9). All audition rounds complete within the cap (MAL3 1524–1784 s,
+MAL4 1437–1743 s). Launched x14 (2951683–716): MAL4-v4 (library v4c4: 166 entries, 70
+topologies incl. quarter turns of entries ≤ −0.25; zip 9811a0e2…, static VALID) on panel 7
+(beside x13) and fresh panel 8 = Random(20261014) 1562310386, 1171731913, 375474331,
+1454940269, 1649665822, 321114008, 1733771593, 1034181845 × 20261014 (449 vs MAL4 vs
+MAL4-v4); run-local of the v4c4 zip at the front.
+
 October 9, ~10:50 Berlin: panel 5 complete, panel 6 partial. Fresh vs exact 449: MAL v1
 −0.149 ± 0.046 over 32 topologies (24/32; median −0.080; per panel 1–6: −0.127, −0.198,
 −0.267, −0.110, −0.182, −0.047 on 6/8) — consistent with one true effect ≈ −0.15; the first
