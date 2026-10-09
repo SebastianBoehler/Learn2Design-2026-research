@@ -26,6 +26,14 @@ October 8, ~09:45 Berlin: MA official-seed Round 3 panel complete vs fresh exact
 Decision gate unchanged: MA on fresh panel 1 (x2, ~11:20). Handoff for the next thread:
 [structure generation](docs/research/2026-10-08-handoff-structure-generation.md).
 
+October 9, ~13:00 Berlin: **x11 complete; MAL4 leads.** Fresh vs exact 449: MAL4 −0.282 over
+16 topologies (13/16, LOO −0.309…−0.253); MAL3 −0.189 over 22 (17/22); MAL v1 −0.168 over
+34 (26/34). Paired: MAL4 − MAL3 −0.070 ± 0.054 (n=16, 7 better / 6 worse); MAL4 − MAL v1
+−0.115 ± 0.052 (n=16, 9/4); MAL3 − MAL v1 −0.037 ± 0.040 (n=22). Panel 6 (all arms on the
+same 8 topologies): MAL v1 −0.152, MAL3 −0.203, MAL4 −0.360. Upload recommendation: MAL4
+zip `run_data/structgen-20261008/mal4-v3c4/package.zip` (00c17cac…, run-local exit 0).
+Pending: x13 (library v4 with MAL3), x14 (MAL4 + library v4c4).
+
 October 9, ~12:50 Berlin: MAL4 (C4 library + three rungs) on 13 fresh topologies −0.202 vs
 exact 449 (10/13); paired MAL4 − MAL3 −0.037 ± 0.057 (n=13, 5 better / 6 worse), MAL4 −
 MAL v1 −0.120 ± 0.064; MAL3 − MAL v1 −0.059 ± 0.038 (n=20). On topologies where 449 is
