@@ -168,3 +168,12 @@ def test_mal5_adds_adaptive_batches_after_the_mal4_audition():
     # the first audition round is MAL4's, unchanged
     head = mal4[mal4.index('        is_native = np.arange(len(Z)) < B\n'):mal4.index('        spent = float(obj.time_elapsed) - clock0\n')]
     assert head in mal5
+
+
+@needs_n366
+def test_mal5x_is_exhaustive_and_traced():
+    from lab.submission_clean.build import build_source
+    text = build_source(_original(), 'MAL5X')
+    compile(text, 'submission.py', 'exec')
+    assert 'self.ma5_seconds, self.ma5_hit, self.ma5_batch = 14400.0, -1000000000.0, 128' in text
+    assert text.count('self.phase_log.append(f"ma5: batch') == 1

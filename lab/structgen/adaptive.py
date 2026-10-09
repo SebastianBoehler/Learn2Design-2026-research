@@ -91,3 +91,14 @@ def mal5_edits(text, seconds=3600.0, hit=0.35, batch=128):
                     '        self.ma_rungs = ((512, 20), (96, 30), (32, 40))\n'
                     f'        self.ma5_seconds, self.ma5_hit, self.ma5_batch = {float(seconds)!r}, {float(hit)!r}, {int(batch)}\n'
                     '        self.ma5_rungs, self.ma5_keep = ((512, 15), (48, 30), (16, 40)), 16\n')
+
+
+def mal5x_edits(text):
+    """Diagnostic MAL5X (not a submission): exhaustive audition for 4 h of charged time
+    (never stops on a hit) and logs the running best merit after every batch, to measure
+    whether a fitting start exists in corpus + library and how much search finds it."""
+    text = mal5_edits(text, seconds=14400.0, hit=-1e9)
+    return _replace(text, '                extra_batches += 1\n',
+                    '                extra_batches += 1\n'
+                    '                self.phase_log.append(f"ma5: batch {extra_batches} cand {pos} best {float(np.min(best_m)):.3f} '
+                    'at {float(obj.time_elapsed) - clock0:.0f}s")\n')

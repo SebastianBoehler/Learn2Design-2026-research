@@ -26,6 +26,13 @@ October 8, ~09:45 Berlin: MA official-seed Round 3 panel complete vs fresh exact
 Decision gate unchanged: MA on fresh panel 1 (x2, ~11:20). Handoff for the next thread:
 [structure generation](docs/research/2026-10-08-handoff-structure-generation.md).
 
+October 9, ~14:15 Berlin: long-run diagnostics queued normally (no reprioritisation), root
+`r3diag-x16-20261009`: x16 (2951815/16) MAL5X = exhaustive traced audition (4 h of audition,
+no early stop, best merit logged per 128-candidate batch; zip d59214b8…, diagnostic only) as
+8-h runs on two topologies where MAL stayed shallow (3055352 @20261012, 1421832150
+@20261010); x17 (2951817/18) MAL4-v4 12-h harvest on Random(20261016) 286471430, 1563879840
+@20261016 (basin depth beyond 4 h, deeper library donors). Queue: 28 running, 69 pending.
+
 October 9, ~13:45 Berlin: **bottleneck diagnosed: audition breadth.** Over 98 MAL-family fresh
 runs, an audition best merit < 0.35 always ends deep (22/22, final mean −0.24); ≥ 0.35 ends
 deep in 30 % (mean +0.11); 60-min loss predicts the final (Spearman 0.87). Library winners
