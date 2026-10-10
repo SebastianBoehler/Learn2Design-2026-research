@@ -1,6 +1,6 @@
 # Research approach
 
-Revised October 8, 2026. `STATUS.md` holds current operational state and
+Revised October 10, 2026. `STATUS.md` holds current operational state and
 submission decisions. This guide holds reusable reasoning; dated reports and
 original gate outcomes remain historical evidence.
 
@@ -102,6 +102,53 @@ were checked October 2. Use their lifecycle and resource contracts:
   reproduces the own predecessor and infrastructure gates from retained evidence.
   Infrastructure admission, method qualification and complete endpoint performance
   are separate evidence.
+  Slurm validation-only success does not prove batch admission: it skips the
+  controller's script/environment persistence. The [October10 submission diagnosis](../../.journal/day-review-20261010/fresh-submission-diagnosis.md)
+  retains identical pre-ack I/O rejections with inherited and explicitly minimal
+  environments. Such failures measure infrastructure, not optimizer performance.
+  The generic client message does not establish disk exhaustion or permissions;
+  controller logs and the actual errno distinguish the failed operation. Preserve
+  rejected nonces and distinguish a local missing-environment-key failure from
+  an actual scheduler rejection. Keep required controller `WORK` in any explicit
+  submission environment.
+  Check live user/account/QOS counters and storage quotas before assigning cause.
+  [CPU-only and tiny-GPU controls](../../.journal/day-review-20261010/our-side-diagnosis/REPORT.md)
+  reproduce rejection below visible limits. Hidden ancestor limits and the
+  actual server errno remain unverified; do not infer a cluster-wide outage.
+  A bounded [interactive CPU probe](../../.journal/day-review-20261010/alternative-submission/REPORT.md)
+  completed while batch requests failed; an interactive GPU request was accepted
+  but reached its allocation wait limit without executing. This narrows the
+  failure to the batch path. Admission, allocation, payload execution and durable
+  unattended operation require separate evidence. A successful interactive
+  diagnostic does not qualify an alternate scientific campaign control plane.
+  The later explicitly authorized [individual srun campaign](../research/review-20261010/individual-srun-launch.md)
+  passed a fresh allocated CUDA gate and durably registered six qualifications
+  plus sixty held science requests. Its first gate exposed a local batch-only
+  GPU-variable assumption: validate the live scheduler identity and select
+  `SLURM_STEP_GPUS` or `SLURM_JOB_GPUS` from the actual allocation kind.
+  Preserve cgroup and allocated CUDA-to-PCI checks. The human accepted SSH
+  logout survival for this campaign; detached login-host clients do not establish
+  reboot survival. A running qualification remains distinct from a validated
+  semantic gate or a four-hour endpoint.
+  The [October10 trace-matching failure](../research/review-20261010/qualification-order-failure.md)
+  shows why repeated exact evaluations need ordered occurrence matching. Taking
+  the earliest identical batch independently can falsely report reversed order.
+  Verify unchanged parameters, losses, feasibility and scored-time bounds while
+  selecting strictly increasing retained positions. Local diagnostic replay does
+  not replace a frozen unqualified verdict or authorize released science.
+  The [fresh corrected deployment](../research/review-20261010/corrected-cr-qualification-launch.md)
+  retains failed parents, reruns qualification on a new source and gates exact
+  replacements independently. An authorized later-start policy changes queue
+  eligibility, not the four-hour Objective budget or earlier raw.
+  At17:36 Berlin, its three fresh qualifications validate and all30 releases
+  match exact gates, despite observer SSH authentication expiring at15:29.
+  Detached controllers can continue qualification and release during observer
+  disconnection. A missing live observation is not an execution failure; restore
+  access and reconcile actual accounting, raw and registered controller identity.
+  The [first-wave closure](../research/review-20261010/first-wave-closure.md)
+  records the next boundary: all30 workers completed and queued replacements
+  started automatically, but large raw transfers still require endpoint validation.
+  Scheduler success and a result export do not replace full-history verification.
   A successful infrastructure gate on one node does not qualify another allocated
   step. Capture GPU masks and cgroup identity before CUDA imports at every entry
   boundary. October 2's binding-only amendment also failed before Objective;
@@ -203,6 +250,150 @@ do not establish the hidden sampling law or predict leaderboard rank.
 
 ## Supported lessons worth carrying forward
 
+- The [October 10 optics review](../research/review-20261010/physics-geometry.md)
+  narrows the skeleton interpretation. One mirror retained rounded loss after
+  180°/360° shifts, but joint tuning shifts worsened it. This does not establish
+  universal broadband phase periodicity. C4 is an exact coordinate/topology group;
+  optical loss invariance and transfer onto a fixed target require separate checks.
+  Heavy-mass interventions can initially damage a deep design and later recover
+  through descent. Immediate perturbation loss does not establish a necessary
+  mass-floor rule or a full-budget method verdict. Test coordinated optical blocks
+  against intact parents and equal-cost refinement before assigning mechanism.
+
+- [October 9 Claude continuation](../research/2026-10-09-claude-continuation.md):
+  compare library and audition variants on common topology/optimizer-seed contexts;
+  MAL4's retained 16-context difference is −0.2822 versus exact 449, −0.070326 versus
+  MAL3. These are complete-policy A100 comparisons, not component attribution or
+  hidden-rank forecasts. The [additional fresh MAL4 panel8](../research/2026-10-09-mal4-panel8.md)
+  improves by −0.173088 versus exact449 on all eight matched contexts (6/8 better;
+  one-topology-omission means −0.202524 to −0.107554; no missing/failed baseline
+  arms). This supports retaining MAL4; the complete library-v4 and MAL5 comparisons
+  below must be judged against this direct baseline. The [first two matched MAL4-v4 endpoints](../research/2026-10-09-mal4-v4-partial.md)
+  both lose by about 0.38–0.39. The [complete primary comparisons](../research/2026-10-10-primary-comparisons-complete.md)
+  show v4−MAL4 worsening+0.098213 on8/8,4/8better; all one-topology-omission
+  means favor MAL4. The earlier partial means changed as missing arms returned.
+  The asset change helped MAL3 on x13 but harmed MAL4 on this complete panel.
+  The [October 10 source audit](../research/review-20261010/research-history.md)
+  shows neither update is strictly nested. MAL4's 145→166 change retains only
+  95 exact designs, removes 50 and adds 71; tightening rotation eligibility from
+  loss≤0 to loss≤−0.25 removes 48 rotations. MAL3's 67→101 change also replaces
+  two originals. These comparisons do not isolate library size: lost coverage,
+  candidate competition, pruning and charged cost remain alternatives.
+  Do not transfer an asset effect across policies or infer benefit from size.
+  The [October 10 gap-fill audition diagnostics](../research/review-20261010/gap-fill-diagnostics.md)
+  show that the 216-entry union re-admits the old-only starts that four-hour MAL4
+  used on 6/6 predicted contexts. All three rungs finish under the 1800 s cap, but
+  T375474331 needs 1784 s. A 2100 s MAL4-old screen admits the same 16-entry set as
+  its four-hour run on one context. Use such short screens for admission questions,
+  not for endpoint claims. Before reusing a qualification verifier for diagnostic
+  contexts, check its hard-coded context. The engineering-seed assertion failed
+  nine successful payloads after they finished. The [02:17 panel9 results
+  and first MAL5 comparison](../research/2026-10-10-first-mal5-comparison.md) show
+  v4 gaining against exact449 on a different cohort. With registered controls,
+  complete panel9 gains−0.338595 on8/8,6/8better. MAL5−exact449 completes16/16,
+  mean−0.269617,14/16better; these different controls and topology cohorts cannot
+  resolve the panel8 library contrast. The [complete MAL5 panel8](../research/2026-10-10-mal5-panel8-complete.md)
+  gains−0.020665 versus MAL4 (6/8 better,zero missing arms), but omitting one
+  influential topology reverses the mean. It gains−0.193753 versus exact449
+  (7/8 better,all omission means negative). This changes both library and search,
+  not an isolated component. The [complete MAL5 panel9](../research/2026-10-10-mal5-panel9-complete.md)
+  gains only−0.006888 versus v4 (4/8 better,zero missing arms); one-topology
+  omission can reverse the mean. Combined primary evidence is complete16/16,
+  mean−0.062883,12/16better; all omission means favor MAL5 versus v4.
+  Complete panel8 MAL5−v4 gains−0.118878,8/8better, but v4−MAL4 loses+0.098213:
+  the net direct MAL5−MAL4 gain remains only−0.020665 and omission-sensitive.
+  Much of this gain against v4 repairs a weaker reference; it does not establish
+  robust superiority over MAL4. On T1733771593, most of the measured
+  MAL5−MAL4 gain is already present in v4; arithmetic does not identify a
+  winning donor or isolate a causal mechanism. Preserve complete-panel differences;
+  a combined mean can mask a nearly tied panel. Always compare an improvement over a weak control with the
+  recommended candidate on identical contexts before treating it as promotion.
+  The [separate daytime fresh panel](../research/review-20261010/first-primary-results.md)
+  validates all24 primary four-hour endpoints at one optimizer seed. MAL5-new
+  gains−0.021824 versus MAL4-old,5/8better, but a one-topology omission can reverse
+  the mean. Bounded phase relocking L loses+0.030726 versus MAL5-new,2/8better,
+  with every omission mean positive. L wins5/8 against MAL4-old yet loses on mean
+  because a large regression outweighs smaller gains. Judge the charged complete
+  policy by mean feasible endpoint loss, not win count or short repair merit;
+  this panel does not isolate a relocking mechanism. Keep the two optimizer
+  repeats separate and retain incomplete C/R/CR arms until their raw validates.
+  The [complete second-seed repeats](../research/review-20261010/first-wave-closure.md)
+  favor L over MAL5-new on both reused topologies, despite the primary ordering.
+  This subset measures seed sensitivity; it does not establish broader L superiority.
+  T375474331's one-extra-batch audition improves merit0.426 to−0.011 and beats
+  both controls; T321114008's five-extra-batch run beats v4 but loses to MAL4.
+  These policy-selected branches do not isolate a causal search effect.
+  Two other five-batch runs spend about32minutes more without better
+  rounded audition merit, yet have opposite endpoint outcomes. Count search cost
+  and evaluate mean full-budget loss, not only win count or admission merit.
+  The first case loses+0.046213 after spending1920seconds more on audition.
+  These cases measure the complete policy; different slots and subsequent
+  optimization prevent attributing endpoint differences solely to search duration.
+  The [independent raw review](../research/review-20261010/history-statistics.md)
+  finds six no-extra-batch MAL5 pairs still improve by −0.028427 on average.
+  One five-batch run admits no extra main-start candidate yet improves.
+  Shared seeds do not ensure identical auditions; preserve exact pre-burst
+  arrays, returned derivatives and associated best states before causal claims.
+  Retained feasible curves cannot recover missing per-batch merit history.
+  All eight MAL4 best times exceed 235 minutes, including a best about
+  2.576 seconds before the horizon; preserve full-budget confirmation.
+  The complete fresh x13 MAL3 panel improves by −0.084518
+  against exact 449 on eight matched contexts (7/8 better, all one-topology-omission
+  means negative). The complete v4 library panel improves over v3 by −0.054601
+  (5/8 better; all one-topology-omission means negative), but about 92% of the net
+  gain comes from one case. Without it, the mean gain is only −0.005248. Keep
+  MAL4-v4's complete matched panel separate: its different policy shows a regression.
+  Several later x14 allocations on galvani-cn213 fail GPU initialization and then
+  Slurm memory limits. Successful
+  random-topology run-local validation does not prove GPU visibility on a later
+  allocation. Preserve these runtime failures and missing endpoints separately
+  from method performance; do not replace or impute them automatically.
+  When the human explicitly requests recovery, preserve each failed attempt and
+  register a fresh source-bound identity with the same scientific policy and seeds.
+  Excluding the repeatedly failing node and requiring allocated CUDA admission
+  can restore operation without proving the root cause. Use one replacement
+  endpoint per missing context, with lineage and no best-of-attempt selection.
+  The [October 9 recovery](../research/2026-10-09-cn213-recovery.md) protects the
+  exact pending queue and gates 14 prepared replacements through cluster-side
+  dispatch; submission and completion remain distinct states.
+  The [October10 controller wait timeouts](../research/2026-10-10-controller-wait-timeouts.md)
+  show that a terminal-wait deadline includes queue residence after release.
+  A controller timeout does not itself cancel or invalidate the worker. Preserve
+  the failed controller outcome; any later read-only accounting closure must bind
+  the previously verified released identity and retained result hashes, separately
+  from scientific budget/curve validation. Future waiting limits must account for
+  queue residence as well as allocated runtime. The first two affected workers
+  subsequently completed0:0 and passed those separate observer closures and full
+  scientific checks; their controller failures remain explicit.
+  Both eight-hour x16 controllers later reach their14hour45minute waits while
+  their workers still run. A larger runtime allowance alone does not cover
+  queue residence. Keep long-budget scientific validation separate from the
+  four-hour checker when closing these original workers through observation.
+  Two v4 auditions hit the cap: one loses and one wins. Admission merit and round
+  completion do not alone predict the endpoint or identify the winning donor.
+  The fresh x13 T1310678489 run has audition merit 0.308
+  (<0.35) but ends at feasible loss +0.241977. This contradicts a guaranteed-deep
+  interpretation of the earlier 22/22 fitting-cohort relationship. Treat the
+  threshold as a fallible search heuristic and evaluate MAL5's complete policy.
+  The original 98-row calculation includes eight retired Round 3 rows despite its
+  “fresh runs” label; keep that mixed fitting cohort separate from fresh tests. Extended-budget donor search can identify a cost or
+  coverage miss under its finite candidate/pruning procedure; absence of a hit
+  does not prove physical impossibility. Keep 8–12-hour diagnostic/harvest runs
+  outside four-hour aggregates. A longer requested horizon changes the optimizer
+  schedule, so its four-hour prefix is not an unchanged four-hour control.
+  Check diagnostic serialization as well as log production: the frozen x16
+  runner's last-80 phase-log truncation and exclusion of `ma5:` from key phases
+  can discard its advertised batch trace. A retained feasible-loss curve remains
+  useful, but cannot replace missing candidate-batch merit records.
+  User direction, October 9: future research runs should retain the complete
+  batch history. Persist candidate identities/origins, measured loss/merit and
+  feasibility, selection/survivor decisions and scored elapsed time as batches
+  finish. Use append-only durable records; presentation truncation must not
+  truncate retained evidence. Save parameter/state arrays where reconstruction
+  needs them, and measure recording cost within the scored budget. Complete
+  history retention is distinct from an unchanged-policy loss curve or full
+  gradient-tensor storage. Qualify the producer and serializer together before
+  launching a new source; preserve already submitted frozen jobs.
 - [October 8 full donor-policy overview](../research/overview-20261008-full.md):
   PT's complete eight-case, two-seed panel improves mean loss by 0.074566 vs exact
   449; all one-case omissions preserve a gain, but cases 1/6/7 lose. PTC2's complete
@@ -480,7 +671,11 @@ do not establish the hidden sampling law or predict leaderboard rank.
   frozen prefix-only rules. Recent-rate MAE improved to .005926 at three hours
   on this panel, but at O2's two-hour cutoff the preceding 15-minute gain was
   zero and the eventual additional gain was .170658. A short plateau is
-  insufficient evidence to stop. Forecast provenance and continuation accuracy
+  insufficient evidence to stop. The two [October10 eight-hour diagnostics](../research/review-20261010/long-diagnostics.md)
+  likewise show heterogeneous late progress: endpoint gains after their own
+  four-hour checkpoints are .346735 and .032067. Their horizon-dependent
+  schedules prevent treating those checkpoints as matched four-hour controls.
+  Forecast provenance and continuation accuracy
   are separate from untested restart, method-switch or branch-allocation value.
 
 The donor corpus contains repeated topologies and optimized endpoints, not labels

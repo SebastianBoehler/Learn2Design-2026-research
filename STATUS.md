@@ -26,6 +26,467 @@ October 8, ~09:45 Berlin: MA official-seed Round 3 panel complete vs fresh exact
 Decision gate unchanged: MA on fresh panel 1 (x2, ~11:20). Handoff for the next thread:
 [structure generation](docs/research/2026-10-08-handoff-structure-generation.md).
 
+October 10, **22:40 Berlin**: **all60 registered four-hour science workers
+completed0:0; no workers remain running or queued in these two deployments.**
+The last24 corrected C/R/CR workers ended22:33:15–22:36:32. All30 original
+endpoints and six early corrected endpoints validate. Complete raw histories
+for the last24 are being downloaded and checked in one owned local retainer;
+full C/R/CR performance remains pending. Keep Claude’s separate gap-fill
+diagnostics outside this four-hour panel. Submission449 stays current.
+[Terminal accounting and retention](docs/research/review-20261010/first-wave-closure.md).
+
+October 10, **22:34 Berlin**: **all11 gap-fill diagnostics are retained and
+hash-verified; preregistered readout complete.** Slurm: jobs01–02 COMPLETED0:0
+with qualified frozen verdicts. Jobs03–11 are FAILED1:0, after `status: success`
+payloads with full histories. Their in-allocation verifier hard-codes the
+engineering seeds, so it rejected all other contexts. A separate local diagnostic
+skips only that assertion and requires the registered seeds. All11 pass, and the
+controls reproduce their frozen verdicts. R1: the union re-admits predicted
+old-only entries on6/6 contexts. R2: all three rungs finish under1800 s on all10
+union runs; T375 takes1780/1784 s. R3: both new packages run end-to-end.
+R4: the exact ordered list differs, but the 2100 s MAL4-old admitted set equals
+the four-hour set on T1171731913 (16/16). Preregistered decision:
+`coverage_restored`; union four-hour arms test a live mechanism. No endpoint
+inference. The24 corrected science exports remain due ~22:34–22:40. Submission449
+stays current. [Results, failure cause and receipts](docs/research/review-20261010/gap-fill-diagnostics.md).
+
+October 10, **21:38 Berlin**: **gap-fill diagnostics RUN on the11 free GPU
+slots** while the24 corrected C/R/CR science workers finish. Human request
+~21:12 (Cowork handoff, "De-risk Option A"). Fresh deployment
+`day-review-20261010-gapfill-82d36382`: worker repo byte-identical to
+corrected-99c758f6; only its validator copy registers MAL4-union216/MAL5-old.
+Infra gate2954558 COMPLETED0:0, zero Objective calls. Eleven2100-scored-second
+qualification-kind jobs2954562–2954564 and2954566–2954573 all actually started
+21:37:09 (cutoff22:15) and pass runtime admission; ends expected ~22:15–22:20.
+Job12 (MAL4-old T321114008) stays unsubmitted: no slot under the36 cap
+(24 science +1 other-thread pending CPU job2953807). No existing job touched.
+These are audition/engineering diagnostics for Option A (preregistered R1–R4),
+not four-hour evidence. Submission449 stays current.
+[Portfolio, predictions and launch receipt](.journal/day-review-20261010/gap-fill/LAUNCH.json).
+
+October 10, **20:55 Berlin**: **all30 original four-hour science endpoints now
+validate**, including24 primary arms and six separate optimizer repeats. The
+original retainer finished0; its former active ownership guard is historical.
+Both deployments revalidate exact source/registration identities. The24 later
+corrected C/R/CR workers remain RUN healthy, none queued; estimated exports
+22:34–22:40 plus overhead. Six early corrected science endpoints remain validated.
+On the two repeated topologies at optimizer2026101002, mean loss is MAL4-old
+−0.09768033, MAL5-new−0.11262778, L−0.13875778. L beats MAL5-new on both repeats;
+this differs from the eight-topology primary ordering and does not establish
+broader superiority. Keep repeat and primary means separate. Submission449 stays
+current. [Complete original retention and separate repeats](docs/research/review-20261010/first-wave-closure.md).
+
+October 10, **20:40 Berlin**: **the full eight-topology MAL4-old/MAL5-new/L
+primary comparison now validates** from all24 retained four-hour histories.
+Mean loss: MAL5-new−0.17495566, MAL4-old−0.15313193, L−0.14422969.
+MAL5-new gains−0.02182374 against MAL4-old,5/8better, but one-topology omission
+can reverse that small mean. L loses+0.03072598 against MAL5-new,2/8better;
+all omission means favor MAL5-new. Two optimizer repeats remain separate and
+their raw retention is incomplete. All six early corrected C/CR endpoints
+validate;24 later corrected workers RUN healthy, none queued, estimated exports
+22:34–22:40 plus overhead. No full C/R/CR comparison yet. Submission449 stays
+current. [Validated panel, paired differences and limits](docs/research/review-20261010/first-primary-results.md).
+
+October 10, **20:25 Berlin**: **all six early corrected C/CR four-hour endpoints
+validate from complete retained histories**. Their read-only retainer finished
+successfully; exact closures preserve source, package, runtime and seed identity.
+All24 later corrected workers RUN, none queued, with healthy controllers; exports
+remain estimated22:34–22:40 plus overhead. The original wave has23 validated
+histories and its existing download continues. The eight-topology comparison is
+not yet complete; the two optimizer repeats remain separate. Submission449 stays
+current. [Validated early-six receipts](docs/research/review-20261010/first-wave-closure.md).
+
+October 10, **19:40 Berlin**: **six early corrected C/CR science workers
+completed0:0;24 corrected workers RUN, none queued**. Their exact terminal
+exports match registrations; full-history verification is now active in a
+separate corrected cache. All24 remaining controllers validate. The original
+wave remains30 completed;15 full histories already validate and its existing
+read-only download continues. Comparative performance remains pending until
+matched raw validation. The later24 endpoints remain estimated22:34–22:40 plus
+overhead. [Terminal evidence and independent retention](docs/research/review-20261010/first-wave-closure.md).
+
+October 10, **18:34 Berlin**: **30 original daytime science workers completed0:0;
+all30 corrected C/R/CR science workers RUN, none queued**. Original result exports
+match registered identities; full raw histories are being fetched and verified,
+so comparative four-hour performance is not yet validated. Original terminal
+times18:28:10–18:32:54 freed capacity; the24 later replacements actually started
+18:28:31–18:31:01 and pass runtime. All30 active controllers validate. Six early
+replacement endpoints are expected around19:35–19:40; later24 around22:34–22:40
+plus overhead. Full budgets remain exact. The read-only local retainer is active;
+future monitors must check its exact ownership before duplicating downloads.
+[Exact completions, timetable and retention](docs/research/review-20261010/first-wave-closure.md).
+
+October 10, **17:36 Berlin**: SSH access is restored. **36 experiments RUN and24
+are eligible PENDING**, all waiting for `QOSMaxJobsPerUserLimit`; none remain
+held. The30 healthy original experiments continue. Fresh C/R/CR qualifications
+2953849/2953850/2953851 completed0:0 at15:29:59/15:30:00/15:30:51; retained raw
+histories and semantic checks validate all three. All30 fresh replacement release
+proofs match frozen sources, packages and qualification identities. Three C and
+three CR replacements actually started15:30:23–15:32:53 and pass allocated
+runtime. All60 active controllers match their registered owner/commands. No new
+four-hour endpoint yet. Estimated endpoints: original30 around18:23–18:30;
+running replacements around19:30–19:40, remaining24 around22:30 or later if
+allocation begins after the first wave. Full budgets remain unchanged; later
+starts are authorized. [Verified resumption and exact timetable](docs/research/review-20261010/corrected-cr-qualification-launch.md).
+
+October 10, **15:29 Berlin**, before reauthentication: live observation was blocked
+by SSH `Permission denied (keyboard-interactive)`. The last verified live state
+is15:14 Berlin:30 existing science RUN, three fresh qualifications RUN and30
+fresh science held; all63 active controllers validate. Authentication loss does
+not terminate the detached clients or their pre-authorized release checks.
+Qualification/completion state was unknown until the17:36 live readback above.
+[Exact access failure and retained cutoffs](.journal/day-review-20261010/individual-dispatch/access-expiry-1529.json).
+
+October 10, **14:56 Berlin**: **30 existing experiments RUN and all30 corrected
+C/R/CR replacements are admitted, held behind fresh qualifications**. C2953849
+and CR2953850 and R2953851 RUN with passing allocated runtime.
+Fresh infra2953846 validates COMPLETED0:0. All33 new numeric
+registrations and controller owner/commands validate. The correction passes all
+three retained histories and2381 tests. No fresh qualification has completed yet.
+Numerical packages/seeds/four-hour budgets are unchanged. The human authorized
+later science starts for these30 replacements; they have no actual-start cutoff
+and may finish after the21:00 review. Original failures and zero-evaluation
+closures remain. [Corrected source, registrations and timetable](docs/research/review-20261010/corrected-cr-qualification-launch.md).
+
+October 10, **14:31 Berlin**, before correction deployment: **30 new four-hour experiments RUN; none queued**.
+All20 MAL4-old/MAL5-new controls and ten L arms run.29 actual allocations began
+14:23:19–14:23:49; the final L request2953769 began14:27:50. L and both controls
+have validated successful semantic qualifications. C/R/CR qualifications failed
+their frozen trace check after successful optimization; their30 held science
+requests closed unreleased with zero Objective calls. A local exact-history
+replay proves a verifier bug: repeated batches matched to earlier occurrences
+instead of their next ordered occurrence. All remaining checks pass under a
+local diagnostic matcher; original FAILED outcomes remain unchanged. All30
+active controllers have verified ownership/commands. No four-hour endpoint yet.
+[Qualification failures, proven cause and retained evidence](docs/research/review-20261010/qualification-order-failure.md).
+
+All60 experiments had numeric admission by13:43. Qualification IDs2953703–
+2953708;60 science IDs2953709–2953769 **excluding2953758**. Infrastructure
+gate2953697 completed0:0. The first individual gate2953668 failed our batch-only
+GPU-variable check before CUDA; a fresh step-aware source fixes that check.
+All66 detached controllers match their exact registered user/command and survive
+SSH logout. The human explicitly accepted logout survival; login-host restart
+survival is unqualified. SSH authentication is restored. The earlier seven
+pre-ack sbatch I/O failures and V5 local failure remain preserved.
+
+All six qualifications are terminal. Healthy four-hour endpoints are estimated
+around18:23–18:28 plus initialization/export overhead. The monitor cannot patch
+frozen gates or retry failed
+requests. The later explicitly authorized fresh replacements are recorded above.
+Normal Slurm policy allows36 concurrent jobs/GPUs and300 submitted; no own
+four-lane restriction. The original deployment had16:15 zero-evaluation skips;
+the separately authorized corrected replacements have no actual-start cutoff.
+The portfolio is40 new C/R/CR/L methods plus20 MAL4-old/MAL5-new controls,
+eight fresh topologies plus two separately reported optimizer repeats.
+[Actual registrations, source fix and timetable](docs/research/review-20261010/individual-srun-launch.md).
+
+At13:18 Berlin all original long workers also validate complete. Twelve-hour
+2951817/2951818 endpoints are−0.3572605024 and−0.2414330879, separate from
+eight-hour diagnostics and four-hour science. Original95 now81complete/
+14worker failures/0running/0queued; all14 replacements and CPU3manager close.
+All88 four-hour endpoints validate;21 original controller timeouts remain real
+failures beside distinct observer closures. Submission449 stays current.
+[Final long diagnostics](docs/research/review-20261010/long-diagnostics.md).
+
+The12:28 authentication expiry is historical; the human reauthenticated before
+the new launch. [Preserved access failure](.journal/day-review-20261010/alternative-submission/access-expiry-1228.json).
+
+October 10, **12:15 Berlin**: **interactive CPU execution succeeds, and interactive
+GPU admission succeeds**. Fresh CPU job2953611 completes0:0 oncn057 with a
+two-second payload and verified durable identity/result. One-A100 job2953612
+is accepted and queued, then ends at the15-second allocation wait limit with no
+allocated node or GPU execution. The client reports requested nodes busy;
+terminal accounting is CANCELLED0:0. First interactive job2953609 reachedcn057
+but failed our CPU-count assertion: Slurm allocated two CPUs for one requested.
+That local probe failure is retained separately. These three numeric diagnostic
+admissions narrow the seven pre-ack sbatch I/O failures to the batch path; they
+do not establish its exact errno or qualify an unattended alternative launcher.
+**All60 science jobs, six qualifications and manager remain unqueued.**
+[Interactive-versus-batch evidence and exact registrations](.journal/day-review-20261010/alternative-submission/REPORT.md).
+
+October 10, **11:55 Berlin**: **three authorized tiny scheduler tests also fail
+before admission**, including two CPU-only requests and one single-GPU request.
+Each requested one CPU,1GiB and one minute, with a two-second, zero-Objective
+payload. A CPU variant explicitly exports three named, nonsecret settings.
+All receive the same script/environment I/O rejection; exact nonce reconciliation
+finds no queue/accounting matches or numeric job IDs. Own normal counters are
+2/36 running jobs/GPUs and2/300 submitted jobs. Account normal has2/1225 running
+jobs; exposed GPU/time-minute caps are unset. Lustre user quotas are unset;
+group block use is about43% of its limit. Ancestor association rows are not
+visible to this user, so hidden limits remain unverified. Five controller and
+adapter modules match the previously successful recovery source exactly.
+These checks find no exhausted visible quota or demonstrated local fix; they
+do not establish a cluster-wide outage or the exact controller errno.
+**All60 science jobs and six qualifications remain unqueued.** Seven actual
+Slurm rejections are retained; V5 remains a separate pre-sbatch local failure.
+[Own-side diagnosis and exact test receipts](.journal/day-review-20261010/our-side-diagnosis/REPORT.md).
+
+October 10, **11:33 Berlin**: **the newly authorized deployment attempts still
+fail before Slurm admission**. SSH remains authenticated. Fresh V4 and the
+corrected V6 diagnostic both receive the same controller script/environment
+I/O rejection, without numeric job IDs. V6 clears inherited environment and
+explicitly supplies the eight required settings, making a launcher setting
+unlikely. V5 stopped locally because the diagnostic omitted `WORK`; it never
+called `sbatch`, and that failure is retained separately. Exact V4/V6 nonce
+reconciliation finds no admitted jobs. All45 copied source bytes match the
+previous frozen source; all104 focused control-plane tests pass. Controller
+logs remain inaccessible through the current SSH setup; the exact failing
+operation and errno require operator diagnosis. The updated support request
+is prepared and unsent. **No qualification, manager or science job is queued**;
+the60-row portfolio remains blocked/unreleased. Original long workers2951817/
+2951818 continue independently. [Fresh attempts and diagnostic evidence](.journal/day-review-20261010/fresh-submission-diagnosis.md).
+
+October 10, **09:37 Berlin**: **four new candidates are prepared; Slurm submission
+is blocked by a controller I/O rejection**. The human authorized independent
+Slurm admission, removed the four-lane limit, and prioritized information before
+tonight. The frozen portfolio has60 four-hour jobs:40 C/R/CR/L new-method runs
+and20 matched MAL4-old/MAL5-new controls. Eight fresh topologies form the primary
+panel; two fixed topology repeats remain separate. Static validation passes;
+no new package qualification or science job has been submitted. The failed
+infrastructure attempt returned no numeric ID. The human approved one fresh V3
+probe; it was also rejected with the same controller I/O error. Exact nonce
+queue/accounting checks find no admitted job for either attempt. No new GPU
+worker executed. Both failures and permanent nonce reservations remain preserved;
+there was no automatic retry. At09:35 the exact frozen request passes Slurm's
+validation-only mode and Bash syntax checks. Current submission environment has
+no `SBATCH_*` overrides. Validation skips controller script/environment writes;
+the actual controller error and errno require operator logs. This points to
+controller persistence rather than an invalid resource request. No job was
+submitted by validation. [Diagnosis and receipts](.journal/day-review-20261010/submission-diagnosis.md).
+Local static checks and `make audit` pass,including2374 tests. Runtime source45
+files remain frozen and verified; engineering/performance qualification is pending.
+[Review, new mechanisms and exact schedule](docs/research/review-20261010/SYNTHESIS.md).
+
+Both eight-hour diagnostic endpoints2951815/2951816 validate complete:
+−0.3402191022 and+0.4109683832. All four long workers are now validated, as
+reported above; changed-horizon schedules and checkpoints remain separate from
+four-hour science. The existing21:00 review and read-only monitoring continue.
+Submission449 stays current.
+[Long diagnostic evidence](docs/research/review-20261010/long-diagnostics.md).
+
+October 10, **06:39 Berlin**: **all14 replacements and their manager completed**.
+Both primary comparisons validate: MAL4-v4−MAL4 is8/8,mean+0.0982133820 worse,
+4/8better; all one-topology omission means favor MAL4. MAL5−v4 is16/16,
+mean−0.0628828142,12/16better; panel8 improves while panel9 remains nearly tied.
+Direct MAL5−MAL4 remains−0.0206646717 on8/8,6/8better,with omission-sign reversal.
+Keep MAL4 recommendation; a gain over weaker v4 does not establish robust superiority.
+MAL5−449 now complete16/16,mean−0.2696174791,14/16better,zero missing controls.
+All88 four-hour science endpoints validate; parent failures and retry lineage retained.
+Original95 remains77complete/4running/14worker failures;19 known controller
+failures unchanged. Real controller/terminal receipts and14-child manager result
+validate. Only four long workers remain RUNNING,nonequeued; no new failure or retry.
+Submission449 stays current. Estimated results09:05 diagnostics,13:14–13:19
+harvest Berlin,October10; long science remains separate from four-hour performance.
+[Complete primary comparisons, lineage and reasoning](docs/research/2026-10-10-primary-comparisons-complete.md).
+
+October 10, **05:17 Berlin**: **five registered replacements completed and validated**.
+Three recovered panel8 v4 arms all beat MAL4; the library contrast now5/8,
+mean+0.0620235005 worse,3/5better,three missing. Earlier two-survivor mean+0.3877
+did not describe every case. MAL5−v4 now13/16,mean−0.0622226027,9/13better,
+three missing; complete panel9 remains nearly tied. MAL5−449 unchanged13/16,
+three missing failed controls. All79 four-hour science endpoints validate;
+registered retries preserve parents/package/source/seeds/budget and are used once.
+Original95:77complete/4running/14worker failures. Replacements:5complete/9running;
+all four long workers and CPU-only manager run,nonequeued.19 known controller
+timeouts unchanged,no new failure;four active original exclusions verified.
+Keep MAL4 recommendation and submission449 pending complete primary evidence.
+[First replacement results, provenance and remaining timetable](docs/research/2026-10-10-first-replacement-results.md).
+
+October 10, **05:09 Berlin**: **all16 MAL5 science workers are complete**.
+Complete panel9 MAL5−v4 gains only−0.0068875747,4/8better,zero missing arms;
+one-topology omission can reverse the mean. Combined primary contrast10/16
+gains−0.0755001769,6/10better,six failed v4 arms awaiting replacements.
+The large gain on two available panel8 pairs must not stand in for the missing six.
+MAL5−449 now13/16,mean−0.1945683983,11/13better,three failed controls awaiting
+replacements. Primary library contrast remains2/8. All74 completed four-hour
+science endpoints and17 separate observer closures validate. Original95:
+77complete/4running/14worker failures,nonequeued. All14 replacements and four
+long workers run;four active original exclusions verified.19 known controller
+timeouts unchanged,no new failure. Keep MAL4 recommendation and submission449.
+[Complete panel9 comparison and remaining timetable](docs/research/2026-10-10-mal5-panel9-complete.md).
+
+October 10, **04:47 Berlin**: **MAL5 panel8 is complete versus matching MAL4/449**.
+MAL5−MAL4 gains−0.0206646717,6/8better,zero missing/failed arms; omitting one
+influential topology reverses the mean. MAL5−449 gains−0.1937527294,7/8better.
+Two new MAL5-v4 wins bring that primary contrast to7/16,mean−0.0944902276,
+5/7better,nine incomplete. Those two v4 controls previously lost badly to MAL4;
+keep the direct comparison distinct from library/search attribution. Primary
+v4-versus-MAL4 remains2/8. All71 completed four-hour endpoints and14 separate
+observer closures validate. Original95:74complete/7running/14worker failures,
+nonequeued. Three MAL5,all four long jobs and all14 replacements run;seven active
+original exclusions verified.19 known controller timeouts unchanged,no new failure.
+Keep MAL4 recommendation and submission449 while the primary cohorts resolve.
+[Complete panel8 comparison and seven primary pairs](docs/research/2026-10-10-mal5-panel8-complete.md).
+
+October 10, **04:32 Berlin**: both eight-hour diagnostic controllers2951815/
+2951816 reached their terminal-wait deadlines; their original GPU workers remain
+RUNNING on cn208/cn221, estimated finishes around09:05. No new worker failure or
+scientific result. Exact failed outcomes and pretimeout witnesses are retained;
+premature accounting closures are rejected.19 controller timeouts now comprise
+17 x15 and two x16;12 affected x15 workers have validated separate closures.
+Both harvest controllers still have no observed failure. Original95 remains
+72complete/9running/14worker failures; all14 replacements run,nonequeued.
+Nine active original exclusions verified. MAL5-v4 remains5/16; keep MAL4
+recommendation and submission449.
+[Diagnostic controller failures and separate worker validation](docs/research/2026-10-10-controller-wait-timeouts.md#eight-hour-diagnostic-controllers0432-berlin).
+
+October 10, **03:47 Berlin**: **MAL5-versus-MAL4-v4 now5/16 matched pairs**:
+mean+0.0076939158 worse,3/5 better,11 incomplete. New loss+0.1594512721 and
+gain−0.0379653414 both use five extra audition batches, costing about32minutes
+more search without better rounded audition merit. Expanded search has no
+consistent endpoint benefit yet. All five pairs belong to panel9; primary
+v4-versus-MAL4 remains2/8, with six missing replacement endpoints. All69 completed
+science endpoints validate, including12 separate observer closures after known
+controller timeouts. Original95:72 complete/9 running/14 failed,none queued.
+Five MAL5,all four long jobs and all14 replacements run. Nine active original
+exclusions and unchanged CUDA admission receipts verified; no new failures.
+Keep MAL4 recommendation and submission449.
+[Five matched pairs, search cost and running timetable](docs/research/2026-10-10-mal5-five-pairs.md).
+
+October 10, **03:02 Berlin**: **MAL5-versus-MAL4-v4 now3/16 matched pairs**:
+mean−0.0276721173,2/3 better,13 incomplete. New gains−0.0496213681 and
+−0.0796078128 both come from runs with zero extra audition batches; they do not
+establish a benefit from expanded search. All three pairs are on panel9; their
+exact449 controls await running replacements. Primary v4-versus-MAL4 remains2/8;
+the separate panel9 v4-versus449 reference remains5/8. All67 completed science
+endpoints validate, including ten separate observer closures after known controller
+timeouts; failures remain explicit. Original95:70 complete/11 running/14 failed,
+none queued. Seven MAL5,all four long jobs and all14 replacements run; successful
+CUDA admissions and11 active original exclusions verified. No new failure. Keep
+MAL4 recommendation and submission449.
+[Three matched pairs, branch attribution and timetable](docs/research/2026-10-10-mal5-three-pairs.md).
+
+October 10, **02:17 Berlin**: **first MAL5-versus-MAL4-v4 result validated**:
+T1032896791@20261015 loses+0.0462128291 (MAL5+0.2278231434, v4+0.1816103144).
+One of16 comparisons is complete;15 remain missing/running. All eight original
+panel9 v4 arms now complete; five matched exact449 pairs gain−0.2014566193,
+3/5 better, with three failed controls awaiting registered replacements. This
+different control cannot resolve panel8's2/8 v4-versus-MAL4 warning. Jobs2951790
+and2951791 completed0:0 after their known controller timeouts: separate read-only
+observer accounting closures and full curve/budget checks pass; controller failures
+remain explicit. All59 completed four-hour science endpoints validate. Original95:
+62 complete/19 running/14 failed,none queued. Fifteen MAL5 and all four long jobs
+run; seven replacements run with successful CUDA admission,seven queue; CPU3
+manager runs. All19 active original exclusions verified. No new failure; keep
+MAL4 recommendation and submission449.
+[First MAL5 comparison, missing batch history and timetable](docs/research/2026-10-10-first-mal5-comparison.md).
+
+October 10, **01:47 Berlin**: **17 original x15 controllers reached their12-hour
+terminal-accounting waiting deadline**, but all17 exact Slurm workers still run:
+last MAL4-v4 job2951790 and all16 MAL5 jobs2951791–2951806. Queue residence consumed
+the controller wait; no new worker failure or cancellation is observed. Preserve
+the failed controller outcomes. Local read-only validation now retains pretimeout
+identities and can close eventual completed0:0 worker accounting separately, with
+full result/curve checks and explicit controller failure. No timed-out worker has
+completed yet. Five replacements run with successful CUDA admission; nine remain
+queued. All four long workers run. Original95:60 complete/21 running/14 failed,
+none queued;21 active original exclusions verified. MAL4 recommendation and
+submission449 remain current.
+[Cause, retained failures and observation checks](docs/research/2026-10-10-controller-wait-timeouts.md).
+
+October 10, **01:02 Berlin**: fresh panel9 has its first **2/8 matched MAL4-v4
+versus exact449** comparisons: −0.4588007455 (T1963535913) and +0.0174339691
+(T22491953), mean **−0.2206833882**, 1/2 better. Six pairs remain incomplete:
+three control originals failed with replacements queued; three v4 arms still run.
+This comparison does not isolate library benefit or resolve panel8's v4-versus-MAL4
+warning. MAL5 remains0/16 completed pairs; all16 workers now run. Both eight-hour
+diagnostics also run, separately from four-hour performance. Original95 counts:
+58 complete/21 running/14 failed/two queued; no new failures. All14 replacements
+remain queued; CPU-only manager2952629 runs;23 active original exclusions verified.
+Keep MAL4 recommendation and submission449.
+[Matched endpoints and missing-arm accounting](docs/research/2026-10-10-v4-panel9-partial.md).
+
+October 9, **22:32 Berlin**: the first **2/8 matched MAL4-v4 versus MAL4**
+panel-8 contexts are validated. Both lose: **+0.3821583402** (T321114008) and
+**+0.3931899531** (T375474331), mean **+0.3876741466**. Six v4 arms remain
+missing after cn213 failures, with registered replacements queued. This partial,
+availability-selected cohort warns against assuming library enlargement helps;
+it does not decide the full panel. All five surviving original v4 workers completed;
+three panel-7 references stay separate. MAL5-versus-v4 remains 0/16 pairs.
+Original counts: 48 complete/20 running/14 failed/13 queued; no new failure.
+All 14 replacements queued, CPU-only manager2952629 running, 33 active original
+exclusions verified. Keep MAL4 recommendation and submission449.
+[Matched endpoints and limitations](docs/research/2026-10-09-mal4-v4-partial.md).
+
+October 9, **21:30 Berlin**: fresh panel 8's **MAL4-versus-exact449 comparison is
+complete**, all 16 four-hour science receipts validated, eight matched topology/seed
+contexts, zero missing/failed arms. MAL4 minus449 **−0.1730880577**, better on 6/8;
+mean losses: MAL4 −0.1242037748 and449 +0.0488842830. All one-topology-omission
+means favor MAL4 (−0.202524 to −0.107554). Every MAL4 best appears after 235 minutes;
+T321114008 improves about 2.576 seconds before the horizon. This additional fresh
+panel supports retaining MAL4; v4-versus-MAL4 (0/8 pairs) and MAL5-versus-v4
+(0/16) remain incomplete. Original counts: 43 complete/17 running/14 failed/21 queued;
+no new failures. Submission449 stays current.
+[Full matched panel and receipt identities](docs/research/2026-10-09-mal4-panel8.md).
+
+October 9, **20:23 Berlin**: the human requested immediate submission of the
+14 frozen replacements. **All 14 are now submitted and queued**, exact registered
+IDs **2952630–2952643**, normal A100 priority, excluding cn213. Each preserves its
+original scientific source, package, topology/optimizer seeds and four-hour budget.
+CPU-only manager **2952629 runs on cn059** in `v100-galvani`, requesting zero GPUs;
+all scientific workers remain in `a100-galvani`. The queued A100 manager 2952572
+and queued CPU manager 2952627 were individually verified and cancelled to retain
+one dispatch owner. A first CPU-manager submission was rejected for an expired
+scheduler dependency; its failed attempt is retained, without a science launch.
+Exact saved gate and predecessor receipts now guard admission inside the manager.
+Current replacement start forecasts: **Saturday October 10, 07:51–13:28 CEST**;
+results approximately **12:01–17:38**, if runtime succeeds. Forecasts are volatile.
+MAL4 recommendation and submission449 unchanged.
+[Submission receipt and lineage](docs/research/2026-10-09-cn213-recovery.md#fourteen-replacements-submitted-2023-berlin).
+
+October 9, **19:59 Berlin**: CUDA gate **2952571 passed** on cn208, actual
+19:44:27–19:44:36, exit 0:0. Retrieved runtime, result and terminal/controller
+receipts validate against frozen identity and hashes; JAX sees one A100 GPU.
+CPU manager **2952572 remains queued for Priority**, with its dependency satisfied.
+Slurm currently estimates **Saturday October 10, 11:09 CEST**; this is volatile.
+The **14 replacements remain prepared, without science job IDs**. No new failures.
+Original counts: **35 complete,15 running,14 failed,31 queued**. All eight x14
+exact449 controls and the MAL5 package validator have completed; no new matched
+method comparison is complete. All 33 protected originals still exclude cn213.
+MAL4 recommendation and submission449 unchanged.
+[Gate receipt and recovery state](docs/research/2026-10-09-cn213-recovery.md#cuda-gate-completed-1959-berlin-observation).
+
+October 9, **18:43 Berlin**: the human explicitly authorized failure recovery.
+**14 originals failed on cn213**: eleven x14 MAL4-v4 and three x15 exact449
+controls. All have GPU initialization failure, CPU fallback and memory kills;
+no saved endpoints. Failed receipts are retained and checked. Allocation cost:
+44 GPU-minutes. All **33 still-queued originals now exclude cn213** individually;
+normal priority, resources, scientific source and four long horizons are preserved.
+A fresh five-minute CUDA gate **2952571** and CPU-only dependent manager
+**2952572** are submitted and identity verified. Gate forecast: about **20:52
+Berlin Friday**. The manager dispatches **14 prepared replacements** after exact
+gate success; science IDs do not yet exist. Each preserves original package,
+seeds, source and four-hour budget, with fresh identity and CUDA-only runtime
+admission. The old hold question is superseded; do not request or infer a hold.
+Original counts: 28 complete,20 running,14 failed,33 queued. Running x14 controls
+finish approximately19:12–20:02, MAL4 20:06–21:28, surviving v4 22:22–22:26 Friday.
+Remaining original x15 forecasts extend into Sunday; long originals forecast
+Sunday evening. These are volatile scheduler estimates. No cancellation, requeue,
+priority change, frozen scientific edit, upload or push. MAL4 recommendation and
+submission449 unchanged. [Recovery protocol and timetable](docs/research/2026-10-09-cn213-recovery.md).
+Exact recovery specs and observer: `.journal/claude-continuation-20261009/recovery/`.
+
+October 9, **17:24 Berlin**: **x13 complete, all 25 jobs successful and fetched.**
+Fresh panel 7 (eight topologies, optimizer 20261013): MAL3-v4 minus MAL3-v3
+**−0.0546011254**, 5/8 better; one-topology-omission means −0.091320 to −0.005248.
+Against exact 449, MAL3-v3 gains −0.0845184386 and MAL3-v4 gains −0.1391195641,
+each better on 7/8. All 24 matched four-hour science receipts validate; no missing
+or failed arm. The v4 mean gain is concentrated: T981693574 gains −0.400071,
+about 92% of the net panel gain. Without it, the mean gain is only −0.005248.
+Library enlargement helps this tested MAL3 panel, but its effect on MAL4 remains
+pending. Two v4 auditions hit the cap; one loses and one wins, so cap status alone
+cannot diagnose endpoint quality. Both MAL3-v4 and MAL4-v4 package run-local
+validators completed exit 0, with ZIP/validator identities and terminal hashes checked.
+Their independent random-topology losses are not paired performance comparisons.
+MAL4 remains the recommendation; submission 449 stays current.
+x14:3completed/14 running/16 pending (two controls and validator complete);
+x15:validator running/32 science pending; x16/x17:2 pending each. No scheduler failure.
+All 95 ledgers and 42 lightweight package/runner hashes reverified.
+[Continuation report](docs/research/2026-10-09-claude-continuation.md); local scope,
+snapshots and observer: `.journal/claude-continuation-20261009/`.
+Four long jobs retain normal priority; long receipts stay outside four-hour aggregates.
+No new launches, scheduler changes, upload or push.
+
 October 9, ~14:15 Berlin: long-run diagnostics queued normally (no reprioritisation), root
 `r3diag-x16-20261009`: x16 (2951815/16) MAL5X = exhaustive traced audition (4 h of audition,
 no early stop, best merit logged per 128-candidate batch; zip d59214b8…, diagnostic only) as
