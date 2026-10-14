@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Edits CLI: trailer | loops | chapters | stills.
 Trailers and loops are rendered from the film's own frames (studio/cuts.py); chapters are cut from the muxed master."""
-import sys, os, argparse, subprocess, json
+import sys, os, argparse, subprocess, json, functools
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'studio'))
 import skia
 import cuts
@@ -22,8 +22,7 @@ def encode(out, fn, n, size, workers, crf=18):
 
 def raw(img): return img.toarray(colorType=skia.kRGBA_8888_ColorType).tobytes()
 def f_trailer(i): return raw(cuts.trailer_frame(i / FPS))
-_LOOP = None
-def f_loop(i): return raw(cuts.loop_frame(_LOOP, i / FPS))
+def f_loop(name, i): return raw(cuts.loop_frame(name, i / FPS))   # name bound via partial (spawned workers)
 
 def mux(video, audio, out, extra=()):
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', video, '-i', audio, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
@@ -31,7 +30,6 @@ def mux(video, audio, out, extra=()):
     print(out)
 
 def main():
-    global _LOOP
     ap = argparse.ArgumentParser(); ap.add_argument('cmd'); ap.add_argument('--workers', type=int, default=8)
     ap.add_argument('--only', default=None); a = ap.parse_args()
     os.makedirs('out/edits', exist_ok=True); os.makedirs('out/blog', exist_ok=True)
@@ -40,8 +38,7 @@ def main():
     elif a.cmd == 'loops':
         for name, (cue, off, dur) in cuts.LOOPS.items():
             if a.only and a.only not in name: continue
-            _LOOP = name
-            encode(f'out/blog/loop-{name}.mp4', f_loop, int(dur * FPS), (1920, 1080), a.workers, crf=20)
+            encode(f'out/blog/loop-{name}.mp4', functools.partial(f_loop, name), int(dur * FPS), (1920, 1080), a.workers, crf=20)
             cuts.loop_frame(name, dur * 0.8).save(f'out/blog/loop-{name}.jpg', skia.kJPEG)
     elif a.cmd == 'chapters':
         master = 'out/learn2design-lesson-16x9.mp4'
