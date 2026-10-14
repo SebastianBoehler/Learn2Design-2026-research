@@ -33,6 +33,33 @@ weights, in the archive.
 The evaluation script runs from the root of the extracted archive, so your code
 can access these files using relative paths.
 
+### Local validation
+
+Run the repository's validator before uploading:
+
+```bash
+python tools/validate_submission.py submission.zip
+```
+
+By default, this performs static checks only and does not install dependencies
+or execute the optimizer. It checks the archive layout, Python syntax,
+`OptimizationAlgorithm` subclass, dependency declarations, unsafe archive
+entries, and prohibited simulator imports.
+
+The optional local run executes the submission on one newly generated UIFO
+topology using the current Python environment and local hardware:
+
+```bash
+python tools/validate_submission.py submission.zip \
+  --run-local --max-time-seconds 300
+```
+
+Omit `--max-time-seconds` to use the official four-hour Objective budget. The
+local run reports evaluation and feasibility statistics together with the best
+feasible loss. It does not install submission dependencies automatically and
+does not reproduce an official leaderboard score. Because `--run-local`
+executes code from the archive, use it only with submissions you trust.
+
 Competition entries are not submitted as public pull requests. This keeps
 unreleased methods private until the organizers evaluate them, which reduces
 copying between participants.
@@ -41,13 +68,9 @@ You may submit as often as you want. For each monthly evaluation, the organizers
 evaluate only the last submission received before that month's deadline. Earlier
 submissions are not evaluated or scored.
 
-### Local validation
-
-Upstream now provides a [submission ZIP validator](https://github.com/artificial-scientist-lab/Learn2Design-2026/blob/main/tools/validate_submission.py).
-Its default checks are static; optional local execution uses the local runtime
-and does not establish an official score or hardware qualification. This checkout
-has not vendored that tool. Our campaign-specific acceptance gates are separate
-research decisions, not additional submission rules. Rechecked September 28, 2026.
+The validator is vendored at `tools/validate_submission.py` since the
+2026-10-14 upstream merge. Our campaign-specific acceptance gates are separate
+research decisions, not additional submission rules.
 
 ---
 
@@ -70,17 +93,36 @@ Each participant run is allocated:
 - 16 vCPUs on an Intel Xeon Platinum 8468 host
 - 128 GiB RAM
 - 40 GiB SSD
-- Ubuntu 22.04 LTS with CUDA 13
+- Ubuntu 24.04.3 LTS with CUDA 13
+
+Each submission uses a separate Python 3.12.3 environment. See the
+[evaluation environment reference](evaluation-environment.md) for the current
+NVIDIA driver, fixed core packages, and reference CUDA library versions.
+
+### Batched Objective scaling
+
+The benchmark below shows representative scaling of every batched UIFO
+Objective path on one H100. It uses size-3 UIFO problems with 50 frequencies
+and reports the mean and SEM across ten topology seeds. The columns show call
+latency, throughput relative to batch size 1, and remaining GPU-memory
+headroom. The red dotted line marks the first batch size that ran out of GPU
+memory.
+
+<p align="left">
+  <img src="../media/uifo_batch_scaling_all_operations.png" alt="UIFO batch scaling for all Objective functions" width="720">
+</p>
+
+For this representative workload, value-only calls reached batch size 36,
+gradient-bearing calls reached 19, and the two Hessian-bearing calls reached 4;
+the respective next batch sizes ran out of GPU memory. These are measurements,
+not fixed API limits: memory use depends on the topology, problem dimensions,
+frequency count, requested outputs, and submission code. Test the exact path
+and batch size used by your algorithm against the official resource limits.
 
 This specification was synchronized from upstream commit
-`39c337214a5e8452578e4945296d40e3cf9a1fb9` on 2026-09-01 and rechecked
-against current upstream on 2026-09-28.
-
-The [upstream batch-scaling measurements](https://github.com/artificial-scientist-lab/Learn2Design-2026/blob/main/docs/submission.md#batched-objective-scaling)
-are workload-specific observations, not fixed API limits. Batch size, population,
-precision and coordinate mapping are method choices within the Objective contract
-and available resources; neither batch eight nor our A100 allocation is a
-universal restriction.
+`9ebce9b` (2026-10-13) on 2026-10-14. Neither batch eight nor our A100
+allocation is a universal restriction; batch size, population, precision and
+coordinate mapping are method choices within the Objective contract.
 
 ---
 
@@ -90,7 +132,7 @@ Official budget per topology: exactly 4 hours of wall-clock time after
 `objective.start_logging()`. Objective-provided JIT warmup before
 `objective.start_logging()` does not count.
 
-The full per-topology container runtime is capped at 4 h 30 min from the start
+The full per-topology run is capped at 4 h 30 min from the start
 of the participant run. This includes any work before `objective.start_logging()`
 and after the Objective budget is exhausted.
 
@@ -131,17 +173,27 @@ The evaluation environment ships with a common base (`dfbench`, `differometor`,
 `botorch`, `nevergrad`, `evosax`). The evaluator installs the packages listed in
 the mandatory root-level `requirements.txt` before running your algorithm.
 
+The simulator and JAX package versions are fixed: declarations for `dfbench`,
+`differometor`, `jax`, `jaxlib`, and the JAX CUDA plugins are ignored. Other
+requirements, including `nvidia-*` library pins, are honored when compatible
+with the fixed core. These NVIDIA libraries are not globally pinned; see the
+[evaluation environment reference](evaluation-environment.md#dependency-policy)
+for the exact policy and reference versions. Dependency installation finishes
+before the timed optimization starts.
+
 ---
 
 ## Evaluation procedure
 
-1. Your ZIP archive is extracted into an isolated Docker container. The
-   evaluator verifies the two mandatory root files and installs the packages
-   listed in `requirements.txt`.
-2. The evaluator runs from the extracted archive root with no network access
-   and loads the algorithm class from `submission.py`. The filesystem is
-   writable; the container is ephemeral and discarded after the run, so
-   anything you write is gone afterwards.
+1. The evaluator verifies the two mandatory root files and prepares a separate
+   Python environment for your submission, installing its dependencies under
+   the policy above. The current evaluation setup does not specify a common
+   Docker base image.
+2. For each run, the archive is extracted into a writable temporary working
+   directory. The evaluator runs from that directory and loads the algorithm
+   class from `submission.py`. Your algorithm must be able to run without
+   network access. Do not rely on files written during one run being available
+   in another.
 3. For each evaluation, your submission is run on 10 new hidden topologies. For
    each topology, your `optimize()` is called once with a fresh
    [`Objective`](dfbench/Objective-API-Reference.md), a fixed random seed, and

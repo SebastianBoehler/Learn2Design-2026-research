@@ -5,6 +5,14 @@
 [![GitHub](https://img.shields.io/badge/GitHub-dfbench-3232c8?logo=github&logoColor=white)](https://github.com/artificial-scientist-lab/Differometor-Benchmark)
 [![Static Badge](https://img.shields.io/badge/Codabench-Submit-4CB2AD)](https://submit.learn2design2026.com/competitions/4/)
 
+> [!IMPORTANT]
+> **The Round 3 leaderboard and detailed evaluation data have now been
+> released.** See the [Round 3 leaderboard](#round-3-leaderboard) and the
+> [Round 3 data release](competition_data/round3/) with all ten run scores,
+> uncertainty, convergence checkpoints, efficiency, and feasibility statistics
+> for every listed participant. The corresponding
+> [Round 2 data](competition_data/round2/) and
+> [Round 1 data](competition_data/round1/) remain available as well.
 
 ## A physics experiment design competition for gravitational-wave detectors
 
@@ -43,7 +51,21 @@ Algorithms will be ranked by their hidden-evaluation performance, with **EUR 25,
 Beyond gravitational-wave detection, Learn2Design-2026 asks a broader scientific question:
 **Can AI systems discover scientific instruments that go beyond human intuition while remaining physically meaningful and experimentally constrained?**
 
-More Infos in the accepted proposal for [Learn2Design-2026](Learn2Design_details.pdf).
+More information is available in the accepted proposal for [Learn2Design-2026](Learn2Design_details.pdf).
+
+## Round 3 leaderboard
+
+The Round 3 leaderboard includes 67 participant submissions evaluated on the
+same ten hidden UIFO topologies. The figure compares their mean best feasible
+loss (lower is better) with the seven organizer baselines; error bars show one
+standard error of the mean across the ten runs.
+
+<p align="left">
+  <img src="media/round3_leaderboard.png" alt="Learn2Design 2026 Round 3 leaderboard with participant and organizer-baseline scores" width="720">
+</p>
+
+Exact per-run results, convergence checkpoints, efficiency statistics, and
+participant reports are available in the [Round 3 evaluation data](competition_data/round3/).
 
 ## Current optimizer evidence
 
@@ -109,7 +131,7 @@ as the starting point for describing each team's method in this joint analysis.
 - You submit a ZIP archive containing your optimization algorithm, dependency
   requirements, and any supporting files through the [submission portal](https://submit.learn2design2026.com/).
 - You can submit as often as you want; for each monthly evaluation we use the last submission before that month's deadline.
-- Each evaluation runs it on 10 new held-out hidden topologies; see the current [evaluation hardware contract](docs/submission.md#evaluation-hardware).
+- Each evaluation runs it on 10 new held-out hidden topologies using the [standard H100 evaluation VM](docs/submission.md#evaluation-hardware).
 - Time budget per topology: exactly 4 hours of wall-clock time after `objective.start_logging()`.
 - The best loss among setups [satisfying all constraints](docs/dfbench_overview.md#power-constraints-and-aux-diagnostics) will be recorded for each of the 10 runs.
 - If a run has no constraint-satisfying setup, we use the best constraint-satisfying loss from random search on that topology instead.
@@ -228,7 +250,8 @@ cd Learn2Design-2026
 pip install -e .
 ```
 
-If you want GPU support, make sure you have CUDA 12 or 13 installed:
+For GPU support matching the official evaluation environment, use CUDA 13.
+CUDA 12 remains available as an optional local-development extra:
 ```bash
 pip install -e ".[cuda13]" # or ".[cuda12]"
 ```
@@ -258,6 +281,14 @@ Each component has parameters that can be optimized within certain
 
 For the topology string format, component-code mapping, and ways to instantiate
 UIFO topologies directly, see [Explanation of "Topology"](docs/dfbench_overview.md#explanation-of-topology).
+
+A [worked Voyager embedding](examples/voyager_uifo/README.md) supplies a 3×3 UIFO
+topology, full physical parameters, executable reference checks, and a custom
+`VoyagerUIFOProblem` usable through the normal `Objective` API. It also documents
+the overrides needed beyond the competition's bounded parameter vector.
+For a self-contained file to share, use [voyager_uifo_standalone.py](examples/voyager_uifo_standalone.py).
+The companion [random-initialization example](examples/evaluate_random_initializations.py)
+evaluates many parameter vectors in parallel batches through `Objective.vmap_value_aux`.
 
 The goal is to find algorithms that work well on any UIFO topology sampled from this search space; two example topologies are visualized in the figure below. Each evaluation runs on its own 10 hidden topologies.
 
@@ -356,9 +387,14 @@ dataset/
 
 ## Baselines
 
-In the plots below, we provide comparisons between baselines from different classes of algorithms.
+The plot shows the mean raw best-so-far loss and its SEM over the four-hour
+budget for the seven organizer baselines rerun under the standardized Round 1
+evaluation procedure. The table reports the corresponding official mean best
+feasible loss used for scoring.
 
-![Baseline category overview](media/category_algorithms_loss_mean_sem.png)
+<p align="left">
+  <img src="media/round1_baseline_loss_histories.png" alt="Round 1 organizer baseline loss histories" width="720">
+</p>
 
 The table below summarizes the example baselines included in [`learn2design/example_algorithms`](learn2design/example_algorithms).
 
@@ -367,6 +403,11 @@ The table below summarizes the example baselines included in [`learn2design/exam
 
 Rows are ordered by displayed mean loss; ties in the rounded values are broken
 by displayed SEM and then alphabetically.
+
+**Benchmark setup for all results below:** four hours per topology on the same
+ten Round 1 topologies, using 1× NVIDIA H100 SXM5 GPU (80 GB HBM3), 16 vCPUs,
+and 128 GiB RAM per run. All baselines use the same evaluation, logging, and
+physical-feasibility checks as participant submissions.
 
 Because this repository depends on `dfbench` as an external package, it does
 not contain the `dfbench` source tree itself. The links below therefore open
@@ -377,13 +418,13 @@ A loss of zero means that the optimizer has discovered the best known human desi
 
 | Rank & name | General type* | Detailed implementation | Average loss ± SEM | Link to example |
 |---|---|---|---|---|
-| 1. `AdamGD` | Gradient-based | Standard Adam optimizer utilizing gradient clipping for stability | 1.1 ± 0.3 | [AdamGD](learn2design/example_algorithms/adam_gd.py) |
-| 2. `NAAdamGD` | Gradient-based | Adam optimizer enhanced with decaying Gaussian noise to escape local optima | 1.2 ± 0.4 | [NAAdamGD](learn2design/example_algorithms/na_adam_gd.py) |
-| 3. `OptaxSGDM` | Gradient-based | Stochastic Gradient Descent (SGD) with momentum, implemented via Optax | 1.2 ± 0.4 | [OptaxSGDM](learn2design/example_algorithms/optax_sgdm.py) |
-| 4. `BFGS` | Gradient-based | BFGS quasi-Newton method (SciPy) for gradient-based optimization | 1.8 ± 0.2 | [BFGS](learn2design/example_algorithms/scipy_bfgs.py) |
-| 5. `LBFGSGD` | Gradient-based | Limited-memory BFGS (Optax) featuring a custom JIT-compiled logging loop | 2.9 ± 0.2 | [LBFGSGD](learn2design/example_algorithms/lbfgs_gd.py) |
-| 6. `PyCMACMAES` | Evolutionary | Vanilla CMA-ES (pycma) searching in the unit cube, mapped to physical bounds at evaluation | 4.1 ± 0.1 | [PyCMACMAES](learn2design/example_algorithms/pycma_cmaes.py) |
-| 7. `RandomSearch` | Global Search | Uniform random sampling baseline evaluated in batches within bounds | 4.8 ± 0.03 | [RandomSearch](learn2design/example_algorithms/random_search.py) |
+| 1. `NAAdamGD` | Gradient-based | Adam optimizer enhanced with decaying Gaussian noise to escape local optima | 0.504 ± 0.091 | [NAAdamGD](learn2design/example_algorithms/na_adam_gd.py) |
+| 2. `OptaxSGDM` | Gradient-based | Stochastic Gradient Descent (SGD) with momentum, implemented via Optax | 0.540 ± 0.054 | [OptaxSGDM](learn2design/example_algorithms/optax_sgdm.py) |
+| 3. `AdamGD` | Gradient-based | Standard Adam optimizer utilizing gradient clipping for stability | 0.639 ± 0.124 | [AdamGD](learn2design/example_algorithms/adam_gd.py) |
+| 4. `BFGS` | Gradient-based | BFGS quasi-Newton method (SciPy) for gradient-based optimization | 1.777 ± 0.089 | [BFGS](learn2design/example_algorithms/scipy_bfgs.py) |
+| 5. `LBFGSGD` | Gradient-based | Limited-memory BFGS (Optax) featuring a custom JIT-compiled logging loop | 2.918 ± 0.140 | [LBFGSGD](learn2design/example_algorithms/lbfgs_gd.py) |
+| 6. `PyCMACMAES` | Evolutionary | Vanilla CMA-ES (pycma) searching in the unit cube, mapped to physical bounds at evaluation | 3.554 ± 0.242 | [PyCMACMAES](learn2design/example_algorithms/pycma_cmaes.py) |
+| 7. `RandomSearch` | Global Search | Uniform random sampling baseline evaluated in batches within bounds | 4.749 ± 0.038 | [RandomSearch](learn2design/example_algorithms/random_search.py) |
 
 
 *General types follow `dfbench`'s coarse `AlgorithmType` system:
@@ -424,15 +465,14 @@ archive, so access bundled files using relative paths. See the
 [submission rules](docs/submission.md) for the complete format, dependency
 policy, time budget, and evaluation procedure.
 
-
 ## Timeline
 
 | Date | Event |
 |---|---|
 | 09.07.2026 | Start of competition |
 | 10.08.2026, 12:00 UTC | [Submission platform](https://submit.learn2design2026.com/) opens |
-| 26.08.2026, AoE | First submission deadline |
-| 12.09.2026, AoE | Second submission deadline |
+| 26.08.2026, AoE | First submission deadline -- [Round 1 data release](competition_data/round1/) |
+| 12.09.2026, AoE | Second submission deadline -- [Round 2 data release](competition_data/round2/) |
 | 29.09.2026, AoE | Third submission deadline |
 | 15.10.2026, AoE | Final submission deadline |
 | Before workshop | Private leaderboard announced |
@@ -445,6 +485,32 @@ The competition winners will be determined **only based on submissions received 
 ## Contact
 
 Whenever possible, we recommend communicating with the organizers via GitHub issues so that other participants with similar questions can also see the solutions. If your question cannot be discussed publicly, please contact [Jonathan](mailto:jonathan@feyer.ai), [Laurin](mailto:laurin.sefa@student.uni-tuebingen.de), [Priya](mailto:shanmugapriya.kanagasabapathi@uni-tuebingen.de), [Soham](mailto:soham.basu@uni-tuebingen.de), or [Mario](mailto:mario.krenn@uni-tuebingen.de).
+
+## Scientific Advisory Board
+
+The Scientific Advisory Board (SAB) provides independent advice on unexpected or disputed situations during the competition, including suspected cheating and questions about submission validity. It also reviews entries to identify creative, surprising, or technically innovative approaches that may not rank among the top-scoring solutions, and recommends the recipients of two special prizes of €3,000 each.
+
+![Scientific Advisory Board: Max Dax, Anna Green, Haixing Miao, Stephen Wright, and Rose Yu.](media/01_warm_editorial.png)
+
+- **Max Dax**  
+  ELLIS Institute Tübingen & Max Planck Institute for Intelligent Systems · [Website](https://max-dax.github.io/)  
+  Max develops probabilistic machine-learning methods for scientific discovery, including generative models and simulation-based inference. His work includes rapid and reliable analysis of gravitational-wave signals.
+
+- **Anna Green**  
+  Maastricht University & Nikhef · [Website](https://cris.maastrichtuniversity.nl/en/persons/anna-green/)  
+  Anna works on precision interferometry and optical modelling for gravitational-wave detectors. She is a scientific co-lead of Finesse 3, a simulation tool for understanding and designing interferometers.
+
+- **Haixing Miao**  
+  Tsinghua University · [Website](https://www.phys.tsinghua.edu.cn/phyen/info/1069/1544.htm)  
+  Haixing studies gravitational-wave instrumentation and high-precision quantum measurement. His research explores ways to reduce quantum noise and improve the sensitivity of future detectors.
+
+- **Stephen Wright**  
+  University of Wisconsin–Madison · [Website](https://pages.cs.wisc.edu/~swright/)  
+  Stephen develops the theory, algorithms, and software of numerical optimization, particularly for problems with continuous variables. His work connects optimization with machine learning and data analysis.
+
+- **Rose Yu**  
+  University of California San Diego · [Website](https://roseyu.com/)  
+  Rose develops machine-learning methods for complex spatiotemporal systems and scientific discovery. Her research includes physics-guided deep learning, Bayesian optimization, and active learning.
 
 ## Resources
 
