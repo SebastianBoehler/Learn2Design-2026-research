@@ -1,99 +1,78 @@
-# Learn2Design challenge explainer
+# Learn2Design — a lesson from zero (film, trailers, blog clips)
 
-Narrated 75-second film (1920×1080, 30 fps, H.264 + AAC) of the NeurIPS 2026
-Learn2Design challenge and of the measured gap between the N366 plateau and the
-case-6 basin. Shipped master:
-[`v1/learn2design-explainer-16x9-narrated.mp4`](v1/learn2design-explainer-16x9-narrated.mp4).
-Contact sheet (one frame per beat): [`contact-wide-final.png`](contact-wide-final.png).
-Audio check: [`audio-review-waveform.png`](audio-review-waveform.png).
-The five-minute long-form film is in [longform](longform/README.md).
-A lesson rebuild (design locked, render not yet made) is in [lesson](lesson/README.md).
+One studio renders everything: a 13-chapter explainer (≈11:50, 1920×1080, 30 fps), a 63 s trailer, chapter
+clips and silent concept loops for the blog. The look started from the October 14 lesson rebuild
+(Skia, own 3D engine, Instrument Serif / Inter / IBM Plex Mono). Changes since that rebuild:
 
-The picture carries the argument. A gravitational wave is a stretch of space. An
-L-shaped interferometer turns that stretch into a flicker of light. Each design
-has a noise floor; the score is how far that floor sits above the Voyager
-reference (lower is better). Contestants submit a search algorithm over about
-200 continuous parameters, run for about four hours, not a frozen design. On the
-retained Round 3 diagnostics the typical N366-family mid-band (190 Hz–5 kHz)
-sits at **+0.447** (11 arms) while case-6 sits at **−0.569**. The gap is about
-**1.02**. A perfect 10 dB squeezer can move a shot-noise-limited band by at most
-`log10(√10) ≈ 0.5`, so squeezing cannot close it. The winning designs live in a
-different valley. Numbers are the October 7 retention at tip `402217f3`
-([basin package](../../docs/research/basin-gap-20261007/README.md)).
+- **Readable type.** Labels below 30 px are scaled up (`core.ts`, 14 px → ≈19 px), so they hold at a 720p embed.
+- **Captions.** The cut is silent apart from the score, so every content cue is shown as a caption.
+- **Accent colour.** A second accent (`OURS`, pale blue) marks our methods in charts. SIGNAL orange stays reserved for loss < 0 and deep basins.
+- **Vignette.** A soft vignette sits behind every frame.
+- **No badges.** Provenance badges are off in the published cut (`L2D_BADGES=1` turns them on). The table below is the record instead.
+- **Four new chapters.** Chapters 10–13 add the October work: the donor library, the first-hour race, which donors travel, and where we stand.
+
+The older 75 s and long-form films and their studios were removed on Oct 14. They remain in git history
+(before `research_artifact/explainer_video` was restructured).
+
+## Chapters
+
+| # | Chapter | Takeaway |
+|---|---|---|
+| 1–4 | Ripple, circuit of light, “better”, one number | a design is ~200 knobs; one score, lower is better |
+| 5–7 | Landscape, walls, walking downhill | settings form a landscape; limits are walls; the start decides the basin |
+| 8–9 | Methods we tried, what the data said (Sept) | local polish only; a plateau vs a deep basin |
+| 10 | A library of deep starts | the biggest gains came from better starts, not better walking |
+| 11 | The first hour | the race is decided in the first hour: lock early, lock deep |
+| 12 | Designs that travel | lean, deep designs travel; the library decides who locks |
+| 13 | Where we stand | next: deeper starts, caught in the first hour |
 
 ## Measured and schematic
 
-On-screen badges follow [`SHOTS.md`](SHOTS.md).
-
-| Beat | What you see | Kind |
+| Picture | Kind | Source |
 |---|---|---|
-| Ripple, detector, knobs | Lattice, L-interferometer, ~200 parameter ticks, budget bar | Schematic |
-| Noise floor (shot 3) | Absolute Voyager and design curves on 20 Hz–5 kHz | Schematic. The design curve is that Voyager sketch scaled by the measured ratio of run `w1-c0-N`, so the next division is exact |
-| Score | Elevation after dividing by Voyager; case-1 loss +0.438 (`w1-c0-N`) | Measured |
-| Two designs | 11 plateau curves and case-6 (`w6-c5-N`); +0.447, −0.569, gap ≈ 1.02 | Measured |
-| Squeeze | Gap rule beside the 0.5 physics ceiling | Measured gap, physics bound |
-| Landscape | Ridge-line terrain with pins at the two depths | Schematic surface. The depths +0.447 and −0.569 are the measured mid190 means |
-| End card | Round 2 submission 213, score 0.1786, rank 10/60, deadline 15 Oct 2026 AoE | Official |
+| Noise-curve shapes (ch 3), terrains and method paths (ch 7, 8, 10) | Schematic | drawn; depths pinned to measured +0.447 / −0.569 |
+| Per-frequency ratio, loss +0.438 (ch 4) | Measured | run `w1-c0-N`, `run_data/r3diag-20261006/raw` |
+| 2-D slice and laser-scale cuts (ch 5, 6) | Measured | `sim/grid.jsonl` (154 sims), 12 r3diag designs × 9 scales |
+| Plateau vs case-6 waterfall, gap 1.02 (ch 9) | Measured | r3diag mid-band means (`build_cache.py`) |
+| Library size 800 / 237 layouts; ladder +0.886 → −0.372 (ch 10) | Measured, mixed panels | official R1–R3; C2 local re-run of the 10 R3 layouts; LC16 vs L on 22 paired fresh layouts |
+| Race curves (ch 11) | Measured | official R3 checkpoints (upper bounds before 240 min) + C2 local A100 re-run |
+| Lock-time bars, post-lock slide (ch 11) | Measured | 156 local 4 h runs (`.journal/day-review-20261011/debate4/first-principles.md`) |
+| 1,834 transplants, 342 locks, top-25 share 57 % (ch 12) | Measured | `adm_records.json` |
+| Lean 15–33 % vs busy 3–16 %, depth AUC 0.69 (ch 12) | Measured, quoted | fable-log Oct 13 23:20 |
+| Sealed-circuit glyph (ch 12) | Schematic | — |
+| Leaderboard of 67 (ch 13) | Measured | `competition_data/round3/leaderboard.csv` |
+| C2 “would place 3rd” (ch 13) | Measured, local | A100 re-run, not an official score |
+| Physics band −0.75 … −0.95 (ch 13) | Estimate | `handoff-research/physics-limits.md` |
 
-## Rebuild
+`sim/oct14.json` holds every October number the film plots. It is written by `sim/extract_oct14.py` from
+the official round-3 CSVs and the local run receipts.
 
-Studio docs, in order: [`BRIEF.md`](BRIEF.md), [`STYLE.md`](STYLE.md),
-[`SHOTS.md`](SHOTS.md), [`NARRATION.md`](NARRATION.md),
-[`RENDER_CONTRACT.md`](RENDER_CONTRACT.md), [`REVIEW.md`](REVIEW.md).
-Frames are pure functions in `studio/film.py` (Skia). Timing is only in
-`studio/timeline.py`. Voice is Kokoro-82M (`audio_tts.py`); the mix is
-`audio_mix.py`.
+## Render
 
-From this directory, with the repository `.venv` (skia-python, numpy, scipy,
-soundfile, pyloudnorm, kokoro-onnx) and ffmpeg:
-
-```sh
-../../.venv/bin/python render.py sheet --fmt wide -o out/contact-wide.png
-PY=../../.venv/bin/python ./make_all.sh
-```
-
-`make_all.sh` writes silent and narrated masters under `out/`. Copy a new
-master over `v1/` when that render should become the shipped film. A fresh
-voice track needs the Kokoro weights at
-`/workspace/artifacts/video-studio/models/kokoro-v1.0.onnx` and
-`voices-v1.0.bin`. Drawing text needs Instrument Serif, Inter, and IBM Plex Mono
-under `/usr/share/fonts/truetype/sand-box/google/` (`studio/core.py`). Weights
-and fonts stay on the render machine. `audio/vo/meta.json` and
-`audio/mix-report.json` are the receipts from the shipped mix; wav stems stay
-local.
-
-## Curve cache
-
-`studio/data.py` reads a local cache. Curves stay in the retained result
-files. The loader is fixed at `A = '/workspace/artifacts/'`:
-
-- `/workspace/artifacts/learn2design-basin-deep-summary.json` with `plateau_ids`,
-  `mid_n`, and `mid_c6` (the film asserts `mid_n ≈ +0.447` and `mid_c6 ≈ −0.569`).
-- `/workspace/artifacts/r3diag-cache/<task-id>.json` for every id in
-  `plateau_ids`, plus `w6-c5-N` and `w1-c0-N`.
-
-Each cache file is the task `result.json`: `diagnostics.log10_ratio_by_frequency`
-(50 samples, 20 Hz–5 kHz) and `best_feasible_loss`. Those files are the tracked
-retention under `run_data/r3diag-20261006/raw/`, not a second copy. Point the
-cache at them with symlinks (run from the repository root):
+The studio venv is outside the repo:
 
 ```sh
-CACHE=/workspace/artifacts/r3diag-cache
-mkdir -p "$CACHE"
-RAW=run_data/r3diag-20261006/raw
-link() { ln -sfn "$PWD/$1" "$CACHE/$2.json"; }
-for id in w1-c0-N w1-c2-N w1-c4-N w1-c8-N; do
-  link "$RAW/r3diag-20261006/tasks/$id/result.json" "$id"
-done
-for id in w5-c2-N w5-c4-N w5-c8-N w6-c1-N w6-c5-N; do
-  link "$RAW/r3diag-w4-20261006/tasks/$id/result.json" "$id"
-done
-for id in w8-c2-N.s1 w8-c4-N.s1 w8-c8-N.s1; do
-  link "$RAW/r3diag-w8-20261007/tasks/$id/result.json" "$id"
-done
+uv venv ~/.cache/l2d-studio/venv --python 3.12
+VIRTUAL_ENV=~/.cache/l2d-studio/venv uv pip install skia-python numpy scipy pillow soundfile pyloudnorm
 ```
 
-Place the summary JSON beside that cache at
-`/workspace/artifacts/learn2design-basin-deep-summary.json`. To use another
-directory, change `A` in `studio/data.py`. Importing `studio.data` loads the
-cache immediately, so a frame render needs those paths in place.
+It needs the Google Fonts TTFs (Instrument Serif, Inter variable, IBM Plex Mono Light/Regular/Medium) in
+`~/.cache/l2d-studio/fonts` (or set `L2D_FONTS`), plus ffmpeg. From this directory:
+
+```sh
+PY=~/.cache/l2d-studio/venv/bin/python
+$PY build_cache.py                     # link retained r3diag results into .cache/
+$PY sim/extract_oct14.py               # refresh October numbers (needs the local .journal receipts)
+$PY review.py out/rv.png 0.8 k1 k6     # review stills by cue id
+./make_all.sh                          # film + score, trailer, chapters, loops
+```
+
+Outputs land in `out/` (gitignored): `learn2design-lesson-16x9.mp4` (master), `…-720p.mp4`,
+`edits/trailer-16x9.mp4`, `blog/chapter-NN-*.mp4`, `blog/loop-*.mp4` with poster JPGs, and
+`blog/index.html` (a local gallery). Voice is optional. If `audio/vo/meta.json` exists (Kokoro cues),
+`timeline.py` and `audio_mix.py` use it. Otherwise cue timing follows reading speed.
+
+Studio map: `studio/narration.py` (cues and takeaways), `timeline.py` (timing), `ch2d.py` (ch 1–4),
+`ch3d.py` (5–6), `ch3d_b.py` (7–9), `ch_lib.py` (10–11), `ch_now.py` (12–13), `parts.py` (glyphs, chart
+helpers), `cuts.py` (trailer, loops). Older planning notes: `LESSON.md`, `BEATS.md`, `RESEARCH.md`
+(claims C01–C91 for chapters 1–9), `REVIEW.md`.

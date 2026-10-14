@@ -7,7 +7,8 @@ import skia
 def hexc(h):
     h = h.lstrip('#'); return tuple(int(h[i:i+2], 16) for i in (0, 2, 4))
 INK, PAPER, STONE, HAIR, SIGNAL, GRID = (hexc(x) for x in
-    ('#0E0E0C', '#ECE6D8', '#8C887E', '#3A3934', '#FF5A26', '#1B1B18'))
+    ('#0E0E0C', '#ECE6D8', '#9A968B', '#3A3934', '#FF5A26', '#1B1B18'))
+OURS = hexc('#8EC5D6')   # second accent: our methods in charts (SIGNAL stays reserved for loss < 0 / deep basins)
 
 def argb(rgb, a=1.0):
     a = max(0.0, min(1.0, a))
@@ -17,22 +18,30 @@ def mix(c1, c2, k):
     return tuple(int(round(a + (b - a) * k)) for a, b in zip(c1, c2))
 
 # ---------------------------------------------------------------- fonts
-G = '/usr/share/fonts/truetype/sand-box/google/'
+import os
+G = os.environ.get('L2D_FONTS', os.path.expanduser('~/.cache/l2d-studio/fonts')) + '/'   # flat dir of Google Fonts TTFs
 FONT_FILES = {
-    'serif': G + 'Instrument Serif/InstrumentSerif-Regular.ttf',
-    'sans': G + 'Inter/Inter-VariableFont_opsz,wght.ttf',
-    'mono': G + 'IBM Plex Mono/IBMPlexMono-Medium.ttf',
-    'monor': G + 'IBM Plex Mono/IBMPlexMono-Regular.ttf',
-    'monol': G + 'IBM Plex Mono/IBMPlexMono-Light.ttf',
+    'serif': G + 'InstrumentSerif-Regular.ttf',
+    'serifi': G + 'InstrumentSerif-Italic.ttf',
+    'sans': G + 'Inter-VariableFont_opsz,wght.ttf',
+    'mono': G + 'IBMPlexMono-Medium.ttf',
+    'monor': G + 'IBMPlexMono-Regular.ttf',
+    'monol': G + 'IBMPlexMono-Light.ttf',
 }
+assert all(os.path.exists(p) for p in FONT_FILES.values()), f'fonts missing under {G}'
 _provider = skia.textlayout.TypefaceFontProvider()
 for _alias, _p in FONT_FILES.items():
     _provider.registerTypeface(skia.Typeface.MakeFromFile(_p), _alias)
 _fc = skia.textlayout.FontCollection()
 _fc.setDefaultFontManager(_provider)
 
+def ts(size):
+    """Readability floor: small labels grow (14 px -> ~19 px at 1080p) so they survive a 720p blog embed."""
+    return size if size >= 30 else size * (1 + 0.38 * min(1.0, (30 - size) / 16))
+
 @functools.lru_cache(maxsize=4096)
 def para(text, family, size, rgb, alpha_q, tracking=0.0, width=4000.0):
+    size = ts(size); tracking = tracking * 0.8
     style = skia.textlayout.TextStyle()
     style.setFontFamilies([family])
     style.setFontSize(size)

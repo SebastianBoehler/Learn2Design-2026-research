@@ -80,8 +80,8 @@ publication figures are in [technical_report](technical_report/README.md).
 For new methods, use the [small local experiment harness](lab/README.md).
 Historical plans and the EXP-076 paper snapshot are evidence references, not
 current instructions. Short screens do not establish four-hour performance.
-A 75-second narrated explainer of the challenge and the measured plateau–basin
-gap is in [research_artifact/explainer_video](research_artifact/explainer_video/README.md).
+A 13-chapter explainer film (≈12 min), trailers and blog clips, rendered from measured run data, are in
+[research_artifact/explainer_video](research_artifact/explainer_video/README.md).
 
 ## Prize money
 
