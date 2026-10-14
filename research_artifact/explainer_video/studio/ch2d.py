@@ -63,7 +63,7 @@ def ch1(c, t):
         for xx in (cx - 6 * sp, cx + 6 * sp): line(c, xx, y - 10, xx, y + 10, PAPER, 2, a * k)
         label(c, 'DETECTOR ARM · KILOMETRES LONG', cx, y + 40, t, S('a3') + 1.2, None, size=LS, rgb=PAPER, align='center')
         label(c, 'CHANGE IN LENGTH · FAR SMALLER THAN AN ATOM', cx, y + 74, t, S('a3') + 1.6, None, size=LS, rgb=STONE, align='center')
-    badge(c, 'STD', a * (1 - takeaway(c, t, 1)))
+    badge(c, 'STD', a * (1 - takeaway(c, t)))
 
 # ======================================================================== CH 2
 L_LASER, L_BS, L_EX, L_EY, L_DET = (880, 470), (1160, 470), (1720, 470), (1160, 175), (1160, 690)
@@ -141,6 +141,7 @@ def ch2(c, t):
         else:
             cue_head(c, t, 'b4', ['Every setting', 'is a knob.'])
             term(c, t, 'knob', 'one adjustable number: a reflectivity, a tuning, a power, a length', S('b4') + 2.6, S('b5') - 0.3)
+        takeaway(c, t)          # v2: chapter 3 ends on this scene
         badge(c, 'STD' if t < S('b4') else 'RULE', a)
         return
     if t < S('b6') - 0.05:
@@ -196,7 +197,7 @@ def ch2(c, t):
         text(c, D.C6_NAMES[i], 1470, y + (1 - kk) * 10, 'mono', 15, STONE, alpha=a * kk * 0.8, tracking=1)
     text(c, f'…  {D.N_PARAMS} numbers in total  (case-6 design, measured)', 1050, 150 + 14 * 38 + 6, 'mono', 17, STONE,
          alpha=a * out_cubic(ph(t, S('t2') + 0.8, 0.4)), tracking=1)
-    ka = takeaway(c, t, 2)
+    ka = takeaway(c, t)
     badge(c, 'MEAS', a * (1 - ka))
 
 # ======================================================================== CH 3 / 4 shared chart
@@ -270,7 +271,7 @@ def ch3(c, t):
         term(c, t, 'Voyager', 'a strong reference design by human experts: the yardstick', S('c3') + 1.2, S('c4') - 0.3)
     else:
         cue_head(c, t, 'c4', ['Lower curve', '= quieter.'], hold_to=S('t3'))
-    ka = takeaway(c, t, 3)
+    ka = takeaway(c, t)
     badge(c, 'SCH', a * (1 - ka))
 
 def Yr(v): return lerp(CY1 - 30, CY0 + 30, (np.asarray(v) + 1.0) / 2.2)
@@ -324,5 +325,5 @@ def ch4(c, t):
     bignum(c, fmt_signed(v), MX, 470, t, S('d5'), None, size=150)
     sub(c, f'≈ {10 ** D.ONE_RUN_LOSS:.1f}× noisier than Voyager', MX, 540, t, S('d5') + 0.6, None, size=30)
     label(c, f'RUN {D.ONE_RUN_ID} · CASE 1 · MEASURED', MX, 600, t, S('d5') + 0.8, None, size=LS, rgb=STONE)
-    ka = takeaway(c, t, 4)
+    ka = takeaway(c, t)
     badge(c, 'MEAS', a * (1 - ka))

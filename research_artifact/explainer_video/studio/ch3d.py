@@ -82,7 +82,7 @@ def slice_keys():
         (S('f4') + 0.5, -320, 40, 5.9, 0, 0, 0.0),
         (S('f5') + 0.2, -340, 34, 6.3, 0, 0, 0.0),
         (S('t6') + 0.5, -385, 30, 6.6, 0, 0, 0.0),
-        (CH_END[6], -405, 30, 6.6, 0, 0, 0.0),
+        (CE('f1'), -405, 30, 6.6, 0, 0, 0.0),
     ]
 
 def slice_cam(t, kd=1.0, cy=560):
@@ -219,7 +219,7 @@ def ch5(c, t):
         cue_head(c, t, 'e7', ['Real knobs,', 'two at a time.'], hold_to=S('t5'))
         sub(c, 'no learned latent space  ·  no hidden map', MX, 470, t, S('e7') + 0.6, S('t5') - 0.3, size=24, rgb=STONE, family='mono')
         bkey = 'RULE'
-    ka = takeaway(c, t, 5)
+    ka = takeaway(c, t)
     badge(c, bkey if t < S('t5') else 'GRID', a * (1 - ka))
     legend(c, a * (1 - ka) * (out_cubic(ph(t, S('e1') + 1.0, 0.8)) if t >= S('e1') else 0) * (1 - hk))
 
@@ -359,6 +359,6 @@ def ch6(c, t):
     else:
         cue_head(c, t, 'f5', ['Every design', 'leans on it.'], hold_to=S('t6'))
         bkey = 'MEAS'
-    ka = takeaway(c, t, 6)
+    ka = takeaway(c, t)
     badge(c, bkey, a * (1 - ka))
     legend(c, a * (1 - ka))

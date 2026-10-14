@@ -91,13 +91,13 @@ def ch12(c, t):
     seg = {'m1': matrix, 'm2': concentration, 'm3': lean, 'm4': two_cards, 'm5': sealed}
     order = ['m1', 'm2', 'm3', 'm4', 'm5']
     for i, cid in enumerate(order):
-        t0 = S(cid); t1 = S(order[i + 1]) if i + 1 < len(order) else CH_END[12]
+        t0 = S(cid); t1 = S(order[i + 1]) if i + 1 < len(order) else CE('m1')
         if t0 - 0.2 <= t < t1: seg[cid](c, t, a * win(t, t0, t1 - 0.35))
     heads = {'m1': ['Every transplant,', 'logged.'], 'm2': ['A few donors', 'do the work.'], 'm3': ['Lean designs', 'travel.'],
              'm4': ['Depth matters.', 'Looks do not.'], 'm5': ['Compact,', 'sealed circuits.']}
     if cur in heads: cue_head(c, t, cur, heads[cur], size=60, hold_to=S('t12') if cur == 'm5' else None)
     bkey = {'m5': 'SCH'}.get(cur, 'ADM')
-    ka = takeaway(c, t, 12)
+    ka = takeaway(c, t)
     badge(c, bkey, a * (1 - ka))
 
 # ======================================================================== CH 13 · where we stand
@@ -185,7 +185,12 @@ def ch13(c, t):
         badge(c, 'RULE', a)
     else:
         headline(c, ['Next: deeper starts,', 'caught in the first hour.'], MX, 430, t, S('t13') - 0.05, None, size=84)
-        ladder(c, NCH, t, S('t13') + 0.4, x0=MX, y_base=990, step_w=STEP_W, step_h=30, a=a * out_cubic(ph(t, S('t13') + 0.4, 0.6)), size=17, anim=True)
+        for k in range(1, NCH + 1):   # every idea, in order: the whole film on one card
+            q, r_ = divmod(k - 1, 6)
+            kk = out_expo(ph(t, S('t13') + 0.6 + k * 0.08, 0.5))
+            x = MX + q * 570; y = 610 + r_ * 62
+            text(c, f'{k:02d}', x, y + (1 - kk) * 16, 'mono', 18, STONE, alpha=a * kk, tracking=2)
+            text(c, SHORT[k], x + 52, y + (1 - kk) * 16, 'sans', 26, PAPER if k == NCH else STONE, alpha=a * kk)
         text(c, 'LEARN2DESIGN · A LESSON FROM ZERO', W - MX, 1030, 'mono', 16, STONE, alpha=a * out_cubic(ph(t, S('t13') + 1.6, 0.6)), align='right', tracking=2)
 
 def skia_rect(x, y, w, h):

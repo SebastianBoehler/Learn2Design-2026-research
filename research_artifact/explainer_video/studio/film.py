@@ -8,7 +8,28 @@ from ch3d import ch5, ch6
 from ch3d_b import ch7, ch8, ch9
 from ch_lib import ch10, ch11
 from ch_now import ch12, ch13
-CH = {1: ch1, 2: ch2, 3: ch3, 4: ch4, 5: ch5, 6: ch6, 7: ch7, 8: ch8, 9: ch9, 10: ch10, 11: ch11, 12: ch12, 13: ch13}
+from ch_phys import cold, ligo, challenge, waves, grains, push, cavity, squeeze
+from ch_search import equation, huge, autodiff, magnifier, expectation, reveal, speedrun
+from timeline import S
+
+# v2 chapters -> segments (first cue, scene). A scene runs from its first cue until the next segment starts.
+SEG = {0: [('o1', cold)], 1: [('a1', ch1), ('x1a', ligo)], 2: [('x2a', challenge)],
+       3: [('x3a', waves), ('b1', ch2)], 4: [('x4a', grains)], 5: [('x5a', push)], 6: [('x6a', cavity)], 7: [('x7a', squeeze)],
+       8: [('b4', ch2)], 9: [('c1', ch3), ('d1', ch4), ('x9b', equation), ('d5', ch4)], 10: [('x10a', huge)],
+       11: [('e1', ch5), ('f1', ch6)],
+       12: [('g1', ch7), ('x12a', autodiff), ('g2', ch7), ('x12c', magnifier), ('g6', expectation), ('g7', ch7)],
+       13: [('h1', ch8)], 14: [('i1', ch9)], 15: [('x15a', reveal), ('k1', ch10)], 16: [('l1', ch11), ('x16a', speedrun)],
+       17: [('m1', ch12)], 18: [('n1', ch13)]}
+
+def scene(c, t):
+    ch = chapter_at(t)
+    if in_recap(t): recap_card(c, t); return
+    if in_title(t): title_card(c, t); return
+    fn = SEG[ch][0][1]
+    for cid, f in SEG[ch]:
+        if t >= S(cid) - 0.35: fn = f
+    fn(c, t)
+
 _VIG = None
 
 def vignette(c):
@@ -23,7 +44,7 @@ def frame(t, fmt='wide', chrome_on=True, captions_on=True):
     with surf as c:
         c.clear(argb(INK))
         vignette(c)
-        CH[chapter_at(t)](c, t)
+        scene(c, t)
         if chrome_on:
             chrome(c, t)
             question_tag(c, t)

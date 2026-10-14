@@ -217,3 +217,21 @@ Reading: reflectivity (+4.52) and tuning (+0.82) are cliffs; mass, length, power
 Reading: detuning a single mirror by 0.00001° already moves the loss from −0.305 to +0.223 (feasible). From 0.0001° to 10° the design violates a power limit (penalty ≈ 0.25–1.0). Shown as the right-hand panel of Ch4 d2 (dots = feasible, × = infeasible). This is a one-dimensional measured cut; it is not used to claim anything about the 2-D terrains, which stay SCHEMATIC.
 
 Compute: each call took 6–213 s on the shared CPU box (logged `t`), with the full case-6 problem (184 parameters) in JAX x64.
+
+## v2 additions (Oct 14) — sources for the new chapters
+
+| ID | Claim on screen | Kind | Source |
+|---|---|---|---|
+| GW150914 | LIGO detected two black holes merging ~1.3 billion light-years away (14 Sep 2015); 4 km arms | STANDARD | Abbott et al., PRL 116, 061102 (2016): luminosity distance ≈ 410 Mpc ≈ 1.3 Gly |
+| GW150914 | Arm change < 1/100 of a proton | STANDARD | peak strain ~1e-21 × 4 km ≈ 4e-18 m; proton diameter ≈ 1.7e-15 m → ≈ 1/400 |
+| GWTC | "~90 events by 2021" | STANDARD | GWTC-3 (LVK, 2021): 90 candidates with p_astro > 0.5 |
+| RANGE | Half the noise → 2× range → 8× volume | STANDARD | amplitude ∝ 1/distance; volume ∝ range³ |
+| C13 C14 | 3.5 MW per-mirror power limit, penalty beyond | RULE | v1 claims C13/C14 (dfbench docs) |
+| R3EVALS | 140,146 simulations in one 4 h run | MEASURED (official) | `competition_data/round3/leaderboard.csv`, `s_boehler` mean_evaluation_count 140145.6 |
+| MATH | 10^200 designs vs ~10^80 atoms; 1 guess per ~10^195 | MATH | 10^200 / 1.4e5 ≈ 7e194 |
+| AUTODIFF | All ~200 slopes for about one extra run | STANDARD | reverse-mode differentiation costs a small constant multiple of one forward evaluation |
+| PHYS-EST | Best designs squeeze their own light, ~17 dB | ESTIMATE | `.journal/day-review-20261011/handoff-research/physics-limits.md` L111 (internal ponderomotive squeezing) |
+| EST | Grid allows ~−0.75 … −0.95 | ESTIMATE | same file, L148 |
+
+Shot noise ∝ 1/√P and radiation-pressure noise ∝ √P (chapter 5), the cavity resonance curve (chapter 6) and the
+squeezing ellipse (chapter 7) are standard textbook shapes drawn in arbitrary units, not data.

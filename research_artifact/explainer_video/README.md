@@ -1,6 +1,6 @@
 # Learn2Design — a lesson from zero (film, trailers, blog clips)
 
-One studio renders everything: a 13-chapter explainer (≈11:50, 1920×1080, 30 fps), a 63 s trailer, chapter
+One studio renders everything: a 19-chapter explainer (≈17 min, 1920×1080, 30 fps), a 63 s trailer, chapter
 clips and silent concept loops for the blog. The look started from the October 14 lesson rebuild
 (Skia, own 3D engine, Instrument Serif / Inter / IBM Plex Mono). Changes since that rebuild:
 
@@ -14,17 +14,19 @@ clips and silent concept loops for the blog. The look started from the October 1
 The older 75 s and long-form films and their studios were removed on Oct 14. They remain in git history
 (before `research_artifact/explainer_video` was restructured).
 
-## Chapters
+## Chapters (v2, ≈17 min)
 
-| # | Chapter | Takeaway |
-|---|---|---|
-| 1–4 | Ripple, circuit of light, “better”, one number | a design is ~200 knobs; one score, lower is better |
-| 5–7 | Landscape, walls, walking downhill | settings form a landscape; limits are walls; the start decides the basin |
-| 8–9 | Methods we tried, what the data said (Sept) | local polish only; a plateau vs a deep basin |
-| 10 | A library of deep starts | the biggest gains came from better starts, not better walking |
-| 11 | The first hour | the race is decided in the first hour: lock early, lock deep |
-| 12 | Designs that travel | lean, deep designs travel; the library decides who locks |
-| 13 | Where we stand | next: deeper starts, caught in the first hour |
+The film follows [`OUTLINE_v2.md`](OUTLINE_v2.md) in five acts, with a cold open (chapter 0) before them:
+
+- **I — Why care:** 1 a ripple in space (LIGO 2015), 2 the challenge.
+- **II — How a detector works:** 3 waves that cancel, 4 light comes in grains, 5 light also pushes, 6 cavities, 7 squeezed light.
+- **III — The search:** 8 a design is a list of numbers, 9 one number, 10 ten to the two hundred, 11 a landscape with walls, 12 gradients for free.
+- **IV — What we tried:** 13 better walkers, 14 the gap, 15 recipes for a new kitchen, 16 the first hour, 17 designs that travel.
+- **V — Where we stand:** 18.
+
+Scenes are assigned per cue in `studio/film.py` (`SEG`). The v1 visuals are reused, and the new scenes live in
+`studio/ch_phys.py` (acts I–II) and `studio/ch_search.py` (inserts in acts III–IV). Sources for the new numbers
+are in the "v2 additions" table at the end of `RESEARCH.md`.
 
 ## Measured and schematic
 

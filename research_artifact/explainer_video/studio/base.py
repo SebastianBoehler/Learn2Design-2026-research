@@ -4,13 +4,13 @@ from os import environ as _os_env
 import numpy as np
 import skia
 from core import *
-from timeline import CUE, CH_START, CH_END, TOTAL, S, E, chapter_at, cue_at, RECAP_W, TITLE_W, CH_CUES, KIND, ORDER, take_start, body_start
-from narration import CHAPTERS, SHORT
+from timeline import CUE, CH_START, CH_END, CS, CE, TOTAL, S, E, chapter_at, cue_at, RECAP_W, TITLE_W, CH_CUES, KIND, ORDER, take_start, body_start
+from narration import CHAPTERS, SHORT, ACTS
 
 W, H = 1920, 1080
 MX, TOP, BOT = 110, 74, 1080 - 56
 LS = 21
-NCH = len(CHAPTERS)
+NCH = len(CHAPTERS) - 1          # chapter 0 is the cold open
 STEP_W = (W - 2 * MX) / NCH
 # provenance badges ----------------------------------------------------------
 BADGE = {
@@ -69,9 +69,11 @@ def in_title(t):
     a, b = TITLE_W[ch]
     return a <= t < b
 
+NOCHROME = {'x15a'}   # full-bleed moments (the keynote reveal)
+
 def chrome(c, t):
-    if t < 2.2: return
     ch = chapter_at(t)
+    if ch == 0 or cue_at(t) in NOCHROME: return
     if in_recap(t) or in_title(t): return
     num, title = CHAPTERS[ch][0], CHAPTERS[ch][1]
     s = LS * 0.92
@@ -87,13 +89,13 @@ def chrome(c, t):
         elif j == ch:
             f = clamp((t - CH_START[j]) / max(CH_END[j] - CH_START[j], 1e-3))
             rect(c, xx, TOP - 7, segw * f, 2, PAPER)
-    text(c, 'LEARN2DESIGN · A LESSON FROM ZERO', x0 - 28, TOP, 'mono', s, STONE, tracking=s * .08, align='right')
+    text(c, ACTS.get(ch, ''), x0 - 28, TOP, 'mono', s, STONE, tracking=s * .08, align='right')
 
 def question_tag(c, t):
     """Persistent small question under the chrome while the chapter body plays."""
     ch = chapter_at(t)
-    if in_recap(t) or in_title(t): return
-    ts = take_start(ch)
+    if ch == 0 or in_recap(t) or in_title(t) or cue_at(t) in NOCHROME: return
+    ts = take_start(ch) or CH_END[ch]
     a = min(out_cubic(ph(t, TITLE_W[ch][1], 0.5)), 1 - inout_cubic(ph(t, ts - 0.3, 0.3)))
     if a <= 0: return
     text(c, 'Q', MX, TOP + 52, 'mono', 18, PAPER, alpha=a, tracking=1)
@@ -121,13 +123,19 @@ def ladder(c, upto, t, t0, x0=MX, y_base=880, step_w=150, step_h=58, lit=None, a
         if l2: text(c, ' '.join(l2), x + 2, y + 24 + ts(size) * 1.12 + (1 - kk) * 30, 'sans', size, col, alpha=a * kk)
 
 def recap_card(c, t):
+    """Between chapters: the count so far and the last few takeaways, newest brightest."""
     ch = chapter_at(t)
     r0, r1 = RECAP_W[ch]
-    lt = t - r0
-    a = min(out_cubic(ph(lt, 0, 0.3)), 1 - inout_cubic(ph(t, r1 - 0.35, 0.35)))
-    label(c, 'THE LADDER SO FAR', MX, 220, t, r0 + 0.05, r1 - 0.3, size=LS, rgb=STONE)
-    headline(c, ['You now know', f'{ch - 1} of {NCH} ideas.'], MX, 330, t, r0 + 0.05, r1 - 0.35, size=64)
-    ladder(c, ch - 1, t, r0 + 0.1, x0=MX, y_base=960, step_w=STEP_W, step_h=46, a=a, size=17)
+    done = [k for k in range(1, ch) if CHAPTERS[k][3]]
+    label(c, ACTS.get(ch - 1, '') or 'SO FAR', MX, 230, t, r0 + 0.05, r1 - 0.3, size=LS, rgb=STONE)
+    headline(c, ['You now know', f'{len(done)} of {NCH} ideas.'], MX, 340, t, r0 + 0.05, r1 - 0.35, size=64)
+    show = done[-4:]
+    for i, k in enumerate(show):
+        newest = k == done[-1]
+        kk = out_expo(ph(t, r0 + 0.15 + i * 0.07, 0.45)) * (1 - inout_cubic(ph(t, r1 - 0.35, 0.35)))
+        y = 560 + i * 92
+        text(c, CHAPTERS[k][0], MX, y + (1 - kk) * 20, 'mono', 20, PAPER if newest else STONE, alpha=kk, tracking=2)
+        text(c, CHAPTERS[k][3], MX + 70, y + (1 - kk) * 20, 'serif', 46 if newest else 36, PAPER if newest else STONE, alpha=kk * (1 if newest else 0.7))
 
 def title_card(c, t):
     ch = chapter_at(t)
@@ -141,6 +149,7 @@ def title_card(c, t):
     off = (1 - out_expo(ph(lt, 0, 0.5))) * 260 + ko * -260
     text(c, num, MX - 8, 700 + off, 'serif', 380, PAPER)
     c.restore()
+    label(c, ACTS.get(ch, ''), 800, 350, t, t0 + 0.1, t1 - 0.3, size=LS, rgb=STONE)
     label(c, f'CHAPTER {num} / {NCH}', 800, 400, t, t0 + 0.15, t1 - 0.3, size=LS, rgb=STONE)
     headline(c, [title], 800, 500, t, t0 + 0.2, t1 - 0.35, size=88)
     # the question (spoken)
@@ -158,8 +167,10 @@ def wrap(s, family, size, maxw):
     return out
 
 # ---------------------------------------------------------------- takeaway band
-def takeaway(c, t, ch):
+def takeaway(c, t, ch=None):
+    ch = chapter_at(t)          # the band belongs to whichever chapter is playing
     ts = take_start(ch); te = CH_END[ch]
+    if ts is None: return 0.0
     if t < ts - 0.2: return 0.0
     k = out_cubic(ph(t, ts - 0.2, 0.5)); ko = inout_cubic(ph(t, te - 0.4, 0.4))
     a = k * (1 - ko)

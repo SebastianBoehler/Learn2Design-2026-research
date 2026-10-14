@@ -29,6 +29,9 @@ CH = {1: [38, 50, 57, 62, 64, 65],      # Dm9  (wonder)
       11: [43, 50, 55, 58, 62, 65],     # Gm9 (the race)
       12: [36, 48, 55, 59, 62, 64],     # Cmaj9 (designs that travel)
       13: [34, 46, 53, 55, 60, 62]}     # Bb6/9 -> resolves to D
+_CHORDS = [CH[k] for k in sorted(CH)]
+CH = {ch: _CHORDS[(ch + 9) % len(_CHORDS)] for ch in range(0, 19)}   # v2: 19 chapters cycle the palette; 18 ends on Bb6/9
+CH[18] = _CHORDS[-1]; CH[0] = _CHORDS[0]
 CH5B = [36, 48, 55, 58, 62, 63]         # Cm9 alternate inside chapter 5
 
 def pad_voice(f, tt, pan, bright=6):
@@ -77,7 +80,7 @@ air = sosfiltfilt(butter(2, [900, 6000], 'band', fs=SR, output='sos'), air, axis
 
 # ---------------------------------------------------------------- drone under landscape chapters (3, 5, 7)
 drone = np.zeros((N, 2))
-for ch, root in ((5, 27), (6, 24), (7, 33), (8, 27), (9, 31)):
+for ch, root in ((11, 27), (12, 33), (13, 27), (14, 31)):   # v2: under the landscape chapters
     a, b = CH_START[ch], CH_END[ch]
     i0, i1 = seg(a, b); tt = t[i0:i1]
     env = env_win(tt, a, b, 4.0, 3.0)
@@ -133,7 +136,7 @@ def boom(t0, gain):
     s = np.sin(2 * np.pi * np.cumsum(36 + 24 * np.exp(-tt * 7)) / SR) * np.exp(-tt * 2.0) * (1 - np.exp(-tt * 300))
     fx[i0:i1] += s[:, None] * gain
 for ch in sorted(CH_START):
-    if ch == 1: continue
+    if ch not in RECAP_W: continue
     tc = RECAP_W[ch][0]
     whoosh(tc + 0.05, 0.9, 0.35)
     bell(tc + 0.05, [CH[ch][-1] + 12, CH[ch][-3] + 12], 0.12)
@@ -147,7 +150,7 @@ bell(TITLE_W[1][0] + 0.05, [74, 69, 62], 0.2); boom(TITLE_W[1][0] + 0.05, 0.3)
 bell(0.6, [74, 69], 0.14); events.append(dict(kind='open-bell', t=0.6))
 # takeaway chime at each takeaway cue
 from timeline import take_start
-for ch in sorted(CH_START):
+for ch in [c for c in sorted(CH_START) if take_start(c) is not None]:
     bell(take_start(ch) - 0.15, [CH[ch][-1] + 24], 0.06); events.append(dict(kind='takeaway-chime', chapter=ch, t=round(take_start(ch) - 0.15, 3)))
 
 # ---------------------------------------------------------------- data ticks (sonified simulations / number reveals)

@@ -9,7 +9,7 @@ def read_time(txt):
     """Caption hold for a silent cut: ~2.7 words/s reading speed plus a settle, never under 2.4 s."""
     return max(2.4, len(txt.split()) / 2.7 + 0.9)
 META = json.load(open(_META)) if os.path.exists(_META) else {c[0]: {'dur': read_time(c[2])} for c in CUES}
-OPEN = 3.0        # cold-open title before the first card
+OPEN = 0.6        # black before the cold open (chapter 0 has no cards)
 RECAP = 2.3       # silent ladder card between chapters
 LEAD = 0.55       # title card shows this long before the question is spoken
 TAIL = 4.2
@@ -20,10 +20,12 @@ prev = None
 for i, (cid, ch, txt, gap, claims, kind) in enumerate(CUES):
     KIND[cid] = kind
     if ch != prev:
-        CH_START[ch] = t if ch > 1 else 0.0
-        if ch > 1:
+        CH_START[ch] = t if prev is not None else 0.0
+        if ch > 2:
             RECAP_W[ch] = (t, t + RECAP); t += RECAP
-        TITLE_W[ch] = [t, None]; t += LEAD
+        has_q = any(c[1] == ch and c[5] == 'q' for c in CUES)
+        TITLE_W[ch] = [t, None if has_q else t]
+        if has_q: t += LEAD
         prev = ch
     d = META[cid]['dur']
     CUE[cid] = (round(t, 3), round(t + d, 3), ch)
@@ -51,7 +53,10 @@ def cue_at(t):
 def body_start(ch):   # first content cue
     return S([c for c in CH_CUES[ch] if KIND[c] != 'q'][0])
 def take_start(ch):
-    return S([c for c in CH_CUES[ch] if KIND[c] == 't'][0])
+    ts = [c for c in CH_CUES[ch] if KIND[c] == 't']
+    return S(ts[0]) if ts else None
+def CS(cid): return CH_START[CUE[cid][2]]          # start / end of the chapter that holds a cue
+def CE(cid): return CH_END[CUE[cid][2]]
 
 if __name__ == '__main__':
     for c in chs: print(f'ch{c:2d} {CH_START[c]:7.2f} – {CH_END[c]:7.2f}  ({CH_END[c]-CH_START[c]:5.1f}s)  {CHAPTERS[c][1]}')

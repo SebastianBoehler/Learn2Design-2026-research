@@ -66,3 +66,39 @@ def spread(ys, gap=26):
                 m = (gap - d) / 2; out[a_] -= m; out[b_] += m; moved = True
         if not moved: break
     return out
+
+# ---------------------------------------------------------------- heavy type + stickers (Fireship beats)
+GOLD = hexc('#E8C468')   # third accent, only inside equations / two-curve comparisons
+_TF = skia.Typeface.MakeFromFile(FONT_FILES['sans'])
+
+def _weight(w):
+    VP = skia.FontArguments.VariationPosition
+    tag = (ord('w') << 24) | (ord('g') << 16) | (ord('h') << 8) | ord('t')
+    fa = skia.FontArguments(); fa.setVariationDesignPosition(VP(VP.Coordinates([VP.Coordinate(tag, float(w))])))
+    return _TF.makeClone(fa)
+HEAVY, SEMI = _weight(860), _weight(620)
+
+def heavy(c, s, x, y, size, rgb=PAPER, rot=0.0, tf=None, align='left', a=1.0, scale=1.0):
+    if a <= 0 or not s: return 0.0
+    f = skia.Font(tf or HEAVY, size); w = f.measureText(s)
+    ox = w if align == 'right' else w / 2 if align == 'center' else 0
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(scale, scale)
+    c.drawString(s, -ox, 0, f, fill(rgb, a)); c.restore()
+    return w
+
+def sticker(c, s, x, y, rot=-4, bg=SIGNAL, fg=INK, size=30, k=1.0):
+    """A slapped-on label: springs in with k (0..1)."""
+    if k <= 0: return
+    f = skia.Font(HEAVY, size); w = f.measureText(s)
+    sc = spring(k) if k < 1 else 1.0
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(sc, sc)
+    c.drawRoundRect(skia.Rect.MakeXYWH(-18, -size - 10, w + 36, size + 30), 10, 10, fill(bg))
+    c.drawString(s, 0, 0, f, fill(fg)); c.restore()
+
+def arrow(c, x0, y0, x1, y1, rgb=PAPER, w=2.4, a=1.0, head=12):
+    line(c, x0, y0, x1, y1, rgb, w, a)
+    d = np.array([x1 - x0, y1 - y0], float); n = np.linalg.norm(d)
+    if n < 1e-6 or a <= 0: return
+    d /= n; nr = np.array([-d[1], d[0]])
+    tip = np.array([x1, y1])
+    c.drawPath(path_of([tip, tip - d * head + nr * head * 0.55, tip - d * head - nr * head * 0.55], close=True), fill(rgb, a))

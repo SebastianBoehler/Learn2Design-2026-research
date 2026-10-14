@@ -29,7 +29,7 @@ def audition():
     return out
 
 def keys10():
-    return [(CH_START[10], 20, 46, 5.1, 0, 0, 0.05), (S('k2'), -5, 50, 5.0, 0, 0, 0.05),
+    return [(CS('k1'), 20, 46, 5.1, 0, 0, 0.05), (S('k2'), -5, 50, 5.0, 0, 0, 0.05),
             (S('k3'), -30, 42, 4.6, 0.2, -0.1, 0.05), (S('k4'), -55, 48, 5.0, 0, 0, 0.05), (S('k5'), -80, 46, 5.2, 0, 0, 0.05)]
 
 LIB_ROWS, LIB_COLS, LIB_P = 20, 40, 13
@@ -153,12 +153,12 @@ def ch10(c, t):
     if t >= S('k5') - 0.2 and t < S('k6'):
         rotations(c, t, a * win(t, S('k5'), S('k6') - 0.3))
     if t >= S('k6') - 0.2:
-        ladder_chart(c, t, a * win(t, S('k6'), CH_END[10] - 0.4))
+        ladder_chart(c, t, a * win(t, S('k6'), CE('k1') - 0.4))
     heads = {'k1': ['Deep runs leave', 'a map behind.'], 'k2': ['A library of', 'deep designs.'], 'k3': ['Transplant,', 'then re-tune.'],
              'k4': ['Audition:', 'keep what locks.'], 'k5': ['A quarter turn,', 'four for one.'], 'k6': ['Better starts,', 'better scores.']}
     if cur in heads: cue_head(c, t, cur, heads[cur], size=56, y=250, hold_to=S('t10') if cur == 'k6' else None)
     bkey = {'k1': 'SCHMAP', 'k2': 'LIB', 'k3': 'SCHMAP', 'k4': 'SCHMAP', 'k5': 'SYM', 'k6': 'LADDER'}.get(cur, 'LADDER')
-    ka_ = takeaway(c, t, 10)
+    ka_ = takeaway(c, t)
     badge(c, bkey, a * (1 - ka_))
 
 # ======================================================================== CH 11 · the first hour
@@ -242,11 +242,11 @@ def ch11(c, t):
         lock_bars(c, t, a * win(t, S('l3'), S('l4') - 0.3))
         sub(c, f'median first lock: {D.Q["median_first_lock_min"]:.0f} min after hand-over', MX, 470, t, S('l3') + 1.2, S('l4') - 0.3, size=24)
     else:
-        slide(c, t, a * win(t, S('l4'), CH_END[11] - 0.4))
+        slide(c, t, a * win(t, S('l4'), CE('l1') - 0.4))
     heads = {'l1': ['Thirty minutes', 'in.'], 'l2': ['Same layouts,', 'our library.'], 'l3': ['Lock early,', 'end deep.'], 'l4': ['Then progress', 'slows.']}
     if cur in heads: cue_head(c, t, cur, heads[cur], size=60, hold_to=S('t11') if cur == 'l4' else None)
     if cur == 'l2':
         sub(c, 'local A100 re-run · official evaluation is H100', MX, 470, t, S('l2') + 1.0, S('l3') - 0.3, size=22)
     bkey = {'l1': 'OFF', 'l2': 'R3LOCAL', 'l3': 'LOCKS', 'l4': 'LOCKS'}.get(cur, 'LOCKS')
-    ka = takeaway(c, t, 11)
+    ka = takeaway(c, t)
     badge(c, bkey, a * (1 - ka))

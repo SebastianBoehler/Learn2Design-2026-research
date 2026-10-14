@@ -53,13 +53,13 @@ def sub_path(path, k):
     return np.r_[path[:i + 1], [head(path, k)]]
 
 def ter_keys7():
-    return [(CH_START[7], -30, 40, 5.0, 0, 0, 0.05), (S('g3'), -55, 42, 5.0, 0, 0, 0.05),
+    return [(CS('g1'), -30, 40, 5.0, 0, 0, 0.05), (S('g3'), -55, 42, 5.0, 0, 0, 0.05),
             (S('g4') + 1.0, -110, 36, 4.9, 0, 0, 0.05), (S('g5') + 1.0, -150, 44, 5.0, 0, 0, 0.05),
-            (S('g6'), -175, 46, 5.4, 0, 0, 0.05), (CH_END[7], -230, 44, 5.4, 0, 0, 0.05)]
+            (S('g6'), -175, 46, 5.4, 0, 0, 0.05), (CE('g1'), -230, 44, 5.4, 0, 0, 0.05)]
 def ter_keys8():
-    return [(CH_START[8], -10, 46, 5.1, 0, 0, 0.05), (S('h3'), -30, 44, 5.1, 0, 0, 0.05),
+    return [(CS('h1'), -10, 46, 5.1, 0, 0, 0.05), (S('h3'), -30, 44, 5.1, 0, 0, 0.05),
             (S('h5'), -65, 40, 4.8, 0, 0, 0.05), (S('h6') + 2, -100, 40, 4.9, 0, 0, 0.05),
-            (S('t8'), -140, 42, 5.0, 0, 0, 0.05), (CH_END[8], -170, 42, 5.1, 0, 0, 0.05)]
+            (S('t8'), -140, 42, 5.0, 0, 0, 0.05), (CE('h1'), -170, 42, 5.1, 0, 0, 0.05)]
 def ter_cam(t, keys, cx=1280):
     az, el, dist, tgt = cam_spline(t, keys)
     return mkcam(az, el, dist * 1.40, tgt, cx=cx, cy=590)
@@ -208,7 +208,7 @@ def ch7(c, t):
     else:
         cue_head(c, t, 'g7', ['Ridges between', 'good designs.'], hold_to=S('t7'))
         bkey = 'LINE'
-    ka = takeaway(c, t, 7)
+    ka = takeaway(c, t)
     badge(c, bkey, a * (1 - ka))
 
 # ======================================================================== CH 8
@@ -319,7 +319,7 @@ def ch8(c, t):
     if cur in heads:
         cue_head(c, t, cur, heads[cur], size=56, y=250, hold_to=S('t8') if cur == 'h7' else None)
     if cur == 'h3': term(c, t, 'donor', 'a good design borrowed from a library of ~30,000, used as a start', S('h3') + 2.2, S('h4') - 0.3, y=790)
-    ka = takeaway(c, t, 8)
+    ka = takeaway(c, t)
     badge(c, 'MAPSC', a * (1 - ka))
 
 # ======================================================================== CH 9 (MEASURED waterfall)
@@ -328,7 +328,7 @@ def ch9(c, t):
     if in_title(t): title_card(c, t); return
     a = win(t, S('i1') - 0.4, None)
     keys = [(S('i1') - 1, -25, 26, 5.0, 0, 0, 0.0), (S('i2') + 1, -55, 30, 5.0, 0, 0, 0.0), (S('i3'), -75, 28, 5.1, 0, 0, 0.0),
-            (S('i4'), -95, 24, 5.2, 0, 0, 0.0), (CH_END[9], -140, 26, 5.2, 0, 0, 0.0)]
+            (S('i4'), -95, 24, 5.2, 0, 0, 0.0), (CE('i1'), -140, 26, 5.2, 0, 0, 0.0)]
     az, el, dist, tgt = cam_spline(t, keys)
     cam = mkcam(az, el, dist * 1.22, tgt, cx=1270, cy=560)
     dimk = out_cubic(ph(t, S('i3') + 0.2, 0.6))
@@ -436,5 +436,5 @@ def ch9(c, t):
     cur = cue_at(t)
     if cur in heads: cue_head(c, t, cur, heads[cur], size=60, hold_to=S('t9') if cur == 'i5' else None)
     bkey = {'i1': 'MEAS', 'i2': 'MEAS', 'i3': 'MEAS', 'i4': 'OFF', 'i5': 'OFF'}.get(cur, 'OFF')
-    ka = takeaway(c, t, 9)
+    ka = takeaway(c, t)
     badge(c, bkey, a * (1 - ka))

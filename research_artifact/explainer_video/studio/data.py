@@ -91,3 +91,8 @@ P2_LC16, P2_L = OCT['p2']['lc16'], OCT['p2']['l']       # 22 paired fresh layout
 ADM = OCT['admissions']; Q = OCT['quoted']
 OURS_R3 = [b for b in BOARD if b['id'] == 's_boehler'][0]
 assert OURS_R3['rank'] == R3['rank'] and abs(OURS_R3['loss'] - R3['score']) < 1e-3
+
+# official round-3 evaluation count for our N run (simulations per 4 h run), straight from the public CSV
+import csv as _csv
+_R3 = os.path.join(_HERE, '..', '..', '..', 'competition_data', 'round3', 'leaderboard.csv')
+R3_EVALS = int(round(float([r for r in _csv.DictReader(open(_R3)) if r['participant_id'] == 's_boehler'][0]['mean_evaluation_count'])))
