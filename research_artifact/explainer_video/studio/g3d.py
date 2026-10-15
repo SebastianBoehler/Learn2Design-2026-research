@@ -34,6 +34,7 @@ class Camera:
         return float(sx[0]), float(sy[0])
 
 LIGHT = np.array([-0.45, -0.55, 0.70]); LIGHT /= np.linalg.norm(LIGHT)
+GRIDLINE = np.array([0.40, 0.39, 0.36]) if DAYMODE else np.array([0.75, 0.73, 0.68])
 
 def shade_normals(N, amb=0.50, diff=0.62):
     lam = np.clip(N @ LIGHT, 0, 1)
@@ -100,10 +101,12 @@ def height_texture(H, zlo, zhi, step, major, tint_below_zero=True, base_lo=(0.20
     Low ground is BRIGHTER (the eye reads bright = good); below zero turns SIGNAL orange (colour rule)."""
     TH, TW = H.shape
     q = np.clip((H - zlo) / (zhi - zlo), 0, 1)[..., None]
-    lo = np.array([0.62, 0.60, 0.56]); hi = np.array([0.20, 0.20, 0.19])
+    lo, hi = (np.array([0.99, 0.97, 0.93]), np.array([0.72, 0.70, 0.65])) if DAYMODE else (np.array([0.62, 0.60, 0.56]), np.array([0.20, 0.20, 0.19]))
+    if DAYMODE: line_rgb = (0.22, 0.21, 0.19)
     rgb = lo * (1 - q) + hi * q
     sig = np.array(SIGNAL) / 255.0
     if tint_below_zero:
+        if DAYMODE: tint_max = min(1.0, tint_max * 1.2)
         b = (np.clip(-H / tint_full, 0, 1) ** 0.9)[..., None] * (H < 0)[..., None]
         rgb = rgb * (1 - tint_max * b) + sig * tint_max * b
     gy, gx = np.gradient(H)
@@ -115,16 +118,16 @@ def height_texture(H, zlo, zhi, step, major, tint_below_zero=True, base_lo=(0.20
     a1 = lines(step, line_w, 0.55); a2 = lines(major, line_w * 1.6, 0.9)
     al = np.maximum(a1, a2)[..., None]
     lc = np.array(line_rgb)
-    lc_img = np.where((H < 0)[..., None], np.array([1.0, 0.80, 0.68]), lc)
+    lc_img = np.where((H < 0)[..., None], np.array([0.86, 0.30, 0.10]) if DAYMODE else np.array([1.0, 0.80, 0.68]), lc)
     rgb = rgb * (1 - al) + lc_img * al
     if grid_u is not None:
         for u in grid_u:
             ui = int(round(u));
-            if 0 <= ui < TW: rgb[:, max(ui - 1, 0):ui + 1] = rgb[:, max(ui - 1, 0):ui + 1] * 0.55 + 0.45 * np.array([0.75, 0.73, 0.68])
+            if 0 <= ui < TW: rgb[:, max(ui - 1, 0):ui + 1] = rgb[:, max(ui - 1, 0):ui + 1] * 0.55 + 0.45 * GRIDLINE
     if grid_v is not None:
         for v in grid_v:
             vi = int(round(v))
-            if 0 <= vi < TH: rgb[max(vi - 1, 0):vi + 1, :] = rgb[max(vi - 1, 0):vi + 1, :] * 0.55 + 0.45 * np.array([0.75, 0.73, 0.68])
+            if 0 <= vi < TH: rgb[max(vi - 1, 0):vi + 1, :] = rgb[max(vi - 1, 0):vi + 1, :] * 0.55 + 0.45 * GRIDLINE
     out = np.concatenate([rgb, np.ones_like(rgb[..., :1])], -1)
     return (np.clip(out, 0, 1) * 255 + 0.5).astype(np.uint8)
 

@@ -68,7 +68,7 @@ def spread(ys, gap=26):
     return out
 
 # ---------------------------------------------------------------- heavy type + stickers (Fireship beats)
-GOLD = hexc('#E8C468')   # third accent, only inside equations / two-curve comparisons
+GOLD = hexc('#B7861A' if DAYMODE else '#E8C468')   # third accent, only inside equations / two-curve comparisons
 _TF = skia.Typeface.MakeFromFile(FONT_FILES['sans'])
 
 def _weight(w):

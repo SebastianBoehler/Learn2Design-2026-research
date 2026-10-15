@@ -8,6 +8,8 @@ clips and silent concept loops for the blog. The look started from the October 1
 - **Captions.** The cut is silent apart from the score, so every content cue is shown as a caption.
 - **Accent colour.** A second accent (`OURS`, pale blue) marks our methods in charts. SIGNAL orange stays reserved for loss < 0 and deep basins.
 - **Vignette.** A soft vignette sits behind every frame.
+- **Light theme by default** (`L2D_THEME=dark` restores the dark look). Display type is Inter; there are no eyebrows or chrome.
+- **Sound and voice.** `sound_design.py` replaces the music with synthesized UI sound design. `tts_maya.py` narrates with Maya1 (Apache-2.0) on PyTorch MPS, and cue timing follows the voice.
 - **No badges.** Provenance badges are off in the published cut (`L2D_BADGES=1` turns them on). The table below is the record instead.
 - **Four new chapters.** Chapters 10–13 add the October work: the donor library, the first-hour race, which donors travel, and where we stand.
 

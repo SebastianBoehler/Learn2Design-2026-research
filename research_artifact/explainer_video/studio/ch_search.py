@@ -182,10 +182,11 @@ def slab(c, cx, cy, sz, cells, a=1.0, lift=0.0):
     def iso(x, y, z): return (cx + (x - y) * sz * 0.87, cy + (x + y) * sz * 0.5 - z * sz)
     top = [iso(-1.5, -1.5, lift), iso(1.5, -1.5, lift), iso(1.5, 1.5, lift), iso(-1.5, 1.5, lift)]
     th = 0.22
-    for face, col in (([iso(1.5, -1.5, lift), iso(1.5, 1.5, lift), iso(1.5, 1.5, lift - th), iso(1.5, -1.5, lift - th)], (46, 45, 41)),
-                      ([iso(-1.5, 1.5, lift), iso(1.5, 1.5, lift), iso(1.5, 1.5, lift - th), iso(-1.5, 1.5, lift - th)], (30, 30, 27))):
+    s1, s2, g1, g2 = ((206, 202, 193), (186, 182, 173), (248, 246, 241), (226, 222, 213)) if DAYMODE else ((46, 45, 41), (30, 30, 27), (74, 72, 66), (40, 39, 35))
+    for face, col in (([iso(1.5, -1.5, lift), iso(1.5, 1.5, lift), iso(1.5, 1.5, lift - th), iso(1.5, -1.5, lift - th)], s1),
+                      ([iso(-1.5, 1.5, lift), iso(1.5, 1.5, lift), iso(1.5, 1.5, lift - th), iso(-1.5, 1.5, lift - th)], s2)):
         c.drawPath(path_of(face, close=True), fill(col, a))
-    g = skia.GradientShader.MakeLinear([skia.Point(*top[0]), skia.Point(*top[2])], [argb((74, 72, 66), a), argb((40, 39, 35), a)])
+    g = skia.GradientShader.MakeLinear([skia.Point(*top[0]), skia.Point(*top[2])], [argb(g1, a), argb(g2, a)])
     c.drawPath(path_of(top, close=True), skia.Paint(Shader=g, AntiAlias=True))
     for k, typ in enumerate(cells):
         i, j = divmod(k, 3)
@@ -196,8 +197,9 @@ def slab(c, cx, cy, sz, cells, a=1.0, lift=0.0):
 
 def reveal(c, t):
     a = win(t, S('x15a') - 0.2, S('k1') - 0.2)
-    rect(c, 0, 0, W, H, (6, 6, 5), a=a)
-    g = skia.GradientShader.MakeRadial(skia.Point(W / 2, 420), 620, [argb((40, 38, 33), a), argb((6, 6, 5), 0.0)])
+    bg, glow = ((247, 245, 240), (255, 255, 255)) if DAYMODE else ((6, 6, 5), (40, 38, 33))
+    rect(c, 0, 0, W, H, bg, a=a)
+    g = skia.GradientShader.MakeRadial(skia.Point(W / 2, 420), 620, [argb(glow, a), argb(bg, 0.0)])
     c.drawRect(skia.Rect.MakeWH(W, H), skia.Paint(Shader=g))
     text(c, 'One more thing.', W / 2, 160, 'serif', 46, STONE, alpha=a * out_cubic(ph(t, S('x15a'), 0.6)), align='center')
     for k in range(5):

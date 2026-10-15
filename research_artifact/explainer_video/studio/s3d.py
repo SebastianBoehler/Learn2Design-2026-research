@@ -142,7 +142,8 @@ def hatch_uv(shape, u, v):   # u, v in 0..1 along wall length / height
     return np.c_[np.asarray(u) * (W_ - 1), tex_h + 2 + np.asarray(v) * 92]
 
 _ATLAS_SHAPE = {}
-def add_skirt(b, xs, ys, zt, zfloor, alpha, xform=None, shade=0.30):
+def add_skirt(b, xs, ys, zt, zfloor, alpha, xform=None, shade=None):
+    shade = (0.86 if DAYMODE else 0.30) if shade is None else shade
     n = len(xs)
     V = np.r_[np.c_[xs, ys, zt], np.c_[xs, ys, np.full(n, zfloor)]]
     i = np.arange(n - 1)
@@ -157,8 +158,9 @@ def fix_white(b, shape):
     for k in range(len(b.UV)):
         if b.UV[k] is None: b.UV[k] = white_uv(shape, len(b.P[k]))
 
-def add_wall(b, shape, xs, ys, zb, zt, alpha=0.35, tint=(0.93, 0.90, 0.85)):
+def add_wall(b, shape, xs, ys, zb, zt, alpha=0.35, tint=None):
     """Vertical translucent hatched wall along the polyline (xs, ys) from zb to zt (arrays)."""
+    tint = ((0.30, 0.29, 0.27) if DAYMODE else (0.93, 0.90, 0.85)) if tint is None else tint
     n = len(xs)
     V = np.r_[np.c_[xs, ys, zb], np.c_[xs, ys, zt]]
     i = np.arange(n - 1)

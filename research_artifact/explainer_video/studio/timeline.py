@@ -27,7 +27,7 @@ for i, (cid, ch, txt, gap, claims, kind) in enumerate(CUES):
         TITLE_W[ch] = [t, None if has_q else t]
         if has_q: t += LEAD
         prev = ch
-    d = META[cid]['dur']
+    d = META[cid]['dur'] if cid in META else read_time(txt)    # voice length when narrated, reading speed otherwise
     CUE[cid] = (round(t, 3), round(t + d, 3), ch)
     t += d
     if kind == 'q':

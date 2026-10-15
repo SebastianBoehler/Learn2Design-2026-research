@@ -6,9 +6,13 @@ import skia
 # ---------------------------------------------------------------- palette
 def hexc(h):
     h = h.lstrip('#'); return tuple(int(h[i:i+2], 16) for i in (0, 2, 4))
+import os as _os
+DAYMODE = _os.environ.get('L2D_THEME', 'light') == 'light'   # light is the house look; L2D_THEME=dark for the old one
+# INK = background, PAPER = primary ink. Light mode swaps them and deepens the accents for contrast on paper.
 INK, PAPER, STONE, HAIR, SIGNAL, GRID = (hexc(x) for x in
-    ('#0E0E0C', '#ECE6D8', '#9A968B', '#3A3934', '#FF5A26', '#1B1B18'))
-OURS = hexc('#8EC5D6')   # second accent: our methods in charts (SIGNAL stays reserved for loss < 0 / deep basins)
+    (('#F4F1EA', '#17160F', '#6F6B61', '#D3CDBF', '#EA4A16', '#E6E1D5') if DAYMODE else
+     ('#0E0E0C', '#ECE6D8', '#9A968B', '#3A3934', '#FF5A26', '#1B1B18')))
+OURS = hexc('#2B7A92' if DAYMODE else '#8EC5D6')   # second accent: our methods in charts (SIGNAL stays reserved for loss < 0 / deep basins)
 
 def argb(rgb, a=1.0):
     a = max(0.0, min(1.0, a))

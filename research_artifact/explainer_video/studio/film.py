@@ -36,7 +36,7 @@ def vignette(c):
     global _VIG
     if _VIG is None:
         _VIG = skia.Paint(Shader=skia.GradientShader.MakeRadial(skia.Point(W * 0.56, H * 0.46), W * 0.72,
-                          [argb((24, 24, 21)), argb(INK), argb((5, 5, 4))], [0.0, 0.55, 1.0]))
+                          [argb((252, 250, 245) if DAYMODE else (24, 24, 21)), argb(INK), argb((231, 226, 214) if DAYMODE else (5, 5, 4))], [0.0, 0.55, 1.0]))
     c.drawRect(skia.Rect.MakeWH(W, H), _VIG)
 
 def frame(t, fmt='wide', chrome_on=True, captions_on=True):
