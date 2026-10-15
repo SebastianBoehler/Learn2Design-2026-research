@@ -28,9 +28,9 @@ def equation(c, t):
     text(c, 'S', X(1) + 18, Y(voy[-1] * 0.45) + 52, 'serifi', 40, GOLD, alpha=a)
     text(c, 'Voyager', X(1) + 42, Y(voy[-1] * 0.45) + 62, 'serifi', 24, GOLD, alpha=a)
     y = 620; x = 380
-    parts = [('L', 'serifi', PAPER, 96), (' = ', 'serif', STONE, 96), ('<', None, PAPER, 96), (' log', 'serif', PAPER, 96),
-             ('10', 'serif', PAPER, 52), (' ( ', 'serif', STONE, 96), ('S(f)', 'serifi', OURS, 96), (' / ', 'serif', STONE, 96),
-             ('S', 'serifi', GOLD, 96), ('V', 'serifi', GOLD, 52), ('(f)', 'serifi', GOLD, 96), (' )', 'serif', STONE, 96),
+    parts = [('L', 'serifi', PAPER, 96), (' = ', 'serifm', STONE, 96), ('<', None, PAPER, 96), (' log', 'serifm', PAPER, 96),
+             ('10', 'serifm', PAPER, 52), (' ( ', 'serifm', STONE, 96), ('S(f)', 'serifi', OURS, 96), (' / ', 'serifm', STONE, 96),
+             ('S', 'serifi', GOLD, 96), ('V', 'serifi', GOLD, 52), ('(f)', 'serifi', GOLD, 96), (' )', 'serifm', STONE, 96),
              ('>', None, PAPER, 96), ('f', 'serifi', PAPER, 52), (' + P', 'serifi', SIGNAL, 96)]
     xs = {}
     for i, (s_, fam, col, size) in enumerate(parts):

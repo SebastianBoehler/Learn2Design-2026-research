@@ -72,6 +72,7 @@ def in_title(t):
 NOCHROME = {'x15a'}   # full-bleed moments (the keynote reveal)
 
 def chrome(c, t):
+    return                       # v3: no top bar (chapter, act, progress)
     ch = chapter_at(t)
     if ch == 0 or cue_at(t) in NOCHROME: return
     if in_recap(t) or in_title(t): return
@@ -93,6 +94,7 @@ def chrome(c, t):
 
 def question_tag(c, t):
     """Persistent small question under the chrome while the chapter body plays."""
+    return                       # v3: the question is asked once, on the title card
     ch = chapter_at(t)
     if ch == 0 or in_recap(t) or in_title(t) or cue_at(t) in NOCHROME: return
     ts = take_start(ch) or CH_END[ch]
@@ -127,7 +129,6 @@ def recap_card(c, t):
     ch = chapter_at(t)
     r0, r1 = RECAP_W[ch]
     done = [k for k in range(1, ch) if CHAPTERS[k][3]]
-    label(c, ACTS.get(ch - 1, '') or 'SO FAR', MX, 230, t, r0 + 0.05, r1 - 0.3, size=LS, rgb=STONE)
     headline(c, ['You now know', f'{len(done)} of {NCH} ideas.'], MX, 340, t, r0 + 0.05, r1 - 0.35, size=64)
     show = done[-4:]
     for i, k in enumerate(show):
@@ -149,8 +150,6 @@ def title_card(c, t):
     off = (1 - out_expo(ph(lt, 0, 0.5))) * 260 + ko * -260
     text(c, num, MX - 8, 700 + off, 'serif', 380, PAPER)
     c.restore()
-    label(c, ACTS.get(ch, ''), 800, 350, t, t0 + 0.1, t1 - 0.3, size=LS, rgb=STONE)
-    label(c, f'CHAPTER {num} / {NCH}', 800, 400, t, t0 + 0.15, t1 - 0.3, size=LS, rgb=STONE)
     headline(c, [title], 800, 500, t, t0 + 0.2, t1 - 0.35, size=88)
     # the question (spoken)
     qs = [cid for cid in CH_CUES[ch] if KIND[cid] == 'q'][0]
@@ -178,13 +177,15 @@ def takeaway(c, t, ch=None):
     y0 = 760
     rect(c, 0, y0 - 40, W, 300, INK, a=0.88 * a)
     line(c, MX, y0, MX + (W - 2 * MX) * out_cubic(ph(t, ts - 0.1, 0.7)), y0, PAPER, 1.4, a)
-    label(c, f'TAKEAWAY {CHAPTERS[ch][0]}', MX, y0 + 44, t, ts, te - 0.3, size=LS, rgb=PAPER)
     lines = wrap(CHAPTERS[ch][3], 'serif', 66, W - 2 * MX - 300)
-    headline(c, lines, MX, y0 + 124, t, ts + 0.05, te - 0.4, size=66)
+    headline(c, lines, MX, y0 + 96, t, ts + 0.05, te - 0.4, size=66)
     return a
 
 # ---------------------------------------------------------------- term tag
+SHOW_TERMS = False   # v3: definitions live in the narration/captions
+
 def term(c, t, word, definition, tin, tout, x=MX, y=None):
+    if not SHOW_TERMS: return
     y = y if y is not None else 690
     k = out_cubic(ph(t, tin, 0.4))
     if tout is not None: k = min(k, 1 - inout_cubic(ph(t, tout, 0.3)))

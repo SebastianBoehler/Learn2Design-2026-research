@@ -32,7 +32,8 @@ CUES = [
  ('x3b', 3, "Add two waves in step, and they build up. Shift one by half a wavelength, and they cancel. Darkness.", 0.4, 'STD', 'c'),
  ('b1', 3, "So: a beam splitter sends a laser beam down two arms.", 0.3, 'STD', 'c'),
  ('b2', 3, "Mirrors send the beams back, and they meet, set up to cancel: darkness.", 0.3, 'STD', 'c'),
- ('b3', 3, "Stretch one arm, squeeze the other, and they stop cancelling. A flicker reaches the detector.", 0.45, 'STD', 'c'),
+ ('b3', 3, "Stretch one arm, squeeze the other, and they stop cancelling. A flicker reaches the detector.", 0.4, 'STD', 'c'),
+ ('x3c', 3, "Why? The stretched arm makes its light travel a hair further, so it comes back a hair late. Slightly out of step, the waves no longer fully cancel: a little light leaks through.", 0.45, 'STD', 'c'),
  ('x3t', 3, "So an interferometer turns a change in length into light.", 0.9, '', 't'),
  # ---- 4 LIGHT COMES IN GRAINS
  ('x4q', 4, "So why not just measure the flicker?", 0.4, '', 'q'),
@@ -57,7 +58,8 @@ CUES = [
  ('x7q', 7, "Can you beat the noise trade-off?", 0.4, '', 'q'),
  ('x7a', 7, "Picture the quantum jitter of light as a fuzzy circle: some uncertainty in brightness, some in timing.", 0.3, 'STD', 'c'),
  ('x7b', 7, "You can't shrink the circle. But you can squeeze it: quieter in the direction you measure, noisier in the one you don't.", 0.35, 'STD', 'c'),
- ('x7c', 7, "The best designs squeeze their own light, with light mirrors that move with it. By our estimate, about seventeen decibels.", 0.45, 'PHYS-EST', 'c'),
+ ('x7d', 7, "How do you squeeze? Remember, light pushes mirrors. A very light mirror moves with the brightness, and that motion shifts the timing. Brightness jitter turns into timing jitter: the circle tilts and stretches.", 0.4, 'STD', 'c'),
+ ('x7c', 7, "The best designs we found do exactly this to their own light. By our estimate, about seventeen decibels.", 0.45, 'PHYS-EST', 'c'),
  ('x7t', 7, "So clever optics can bend the trade-off, not just live with it.", 0.9, '', 't'),
  # ---- ACT III · 8 A DESIGN IS A LIST OF NUMBERS
  ('x8q', 8, "So what exactly does the algorithm control?", 0.4, '', 'q'),

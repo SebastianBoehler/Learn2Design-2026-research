@@ -54,7 +54,6 @@ def lean(c, t, a):
     x0, x1 = 1120, 1700
     def X(v): return lerp(x0, x1, v / 0.4)
     panel(c, 850, 230, 1800, 720, a)
-    text(c, 'LOCK RATE ON EACH KIND OF TARGET LAYOUT (RANGE)', 900, 280, 'mono', 15, STONE, alpha=a, tracking=1)
     for v in (0.0, 0.1, 0.2, 0.3, 0.4):
         line(c, X(v), 320, X(v), 660, HAIR, 1, a)
         text(c, f'{v:.0%}', X(v), 690, 'mono', 15, STONE, alpha=a, align='center', tracking=1)
@@ -108,7 +107,6 @@ def Xb(rank): return lerp(X0, X1, (rank - 0.5) / len(D.BOARD))
 def board(c, t, a):
     panel(c, X0 - 70, 130, X1 + 300, 720, a)
     bw = (X1 - X0) / len(D.BOARD)
-    text(c, 'OFFICIAL ROUND 3 · 67 TEAMS · MEAN LOSS', X0, 170, 'mono', 15, STONE, alpha=a, tracking=1)
     line(c, X0, Yb(0), X1, Yb(0), STONE, 1.2, a, dash=(6, 6))
     text(c, '0 = VOYAGER', X1 + 12, Yb(0) + 5, 'mono', 14, STONE, alpha=a, tracking=1)
     k = out_cubic(ph(t, S('n1') + 0.3, 1.6))
@@ -191,7 +189,6 @@ def ch13(c, t):
             x = MX + q * 570; y = 610 + r_ * 62
             text(c, f'{k:02d}', x, y + (1 - kk) * 16, 'mono', 18, STONE, alpha=a * kk, tracking=2)
             text(c, SHORT[k], x + 52, y + (1 - kk) * 16, 'sans', 26, PAPER if k == NCH else STONE, alpha=a * kk)
-        text(c, 'LEARN2DESIGN · A LESSON FROM ZERO', W - MX, 1030, 'mono', 16, STONE, alpha=a * out_cubic(ph(t, S('t13') + 1.6, 0.6)), align='right', tracking=2)
 
 def skia_rect(x, y, w, h):
     import skia

@@ -41,7 +41,6 @@ def cold(c, t):
             circle(c, 1380, 470, r, STONE, a=0.25 * (1 - r / 700) * (1 - out), w=1.2)
     if t >= S('o3') - 0.1:
         k = out_expo(ph(t, S('o3') + 0.2, 0.8))
-        text(c, 'LEARN2DESIGN', W / 2, 400, 'mono', 30, STONE, alpha=k, tracking=10, align='center')
         text(c, 'A lesson from zero', W / 2, 540 + (1 - k) * 30, 'serif', 140, PAPER, alpha=k, align='center')
         text(c, 'designing gravitational-wave detectors by search', W / 2, 610, 'sans', 30, STONE, alpha=out_cubic(ph(t, S('o3') + 0.8, 0.6)), align='center')
 
@@ -63,7 +62,7 @@ def ligo(c, t):
         k = out_cubic(ph(t, S('x1a') + 0.2, 2.6))
         x0, x1, yc = 860, 1780, 470
         poly(c, np.c_[lerp(x0, x1, u), yc - h * 170], PAPER, 2.4, ka, upto=k)
-        text(c, 'GW150914  ·  14 SEP 2015  ·  SHAPE DRAWN, NOT DATA', x0, 280, 'mono', 18, STONE, alpha=ka, tracking=2)
+        text(c, 'GW150914, 14 Sep 2015 · shape drawn, not data', x0, 720, 'sans', 20, STONE, alpha=ka * 0.8)
         text(c, 'two black holes → one', x1, 700, 'sans', 26, STONE, alpha=ka * k, align='right')
         bignum(c, '1.3 billion', MX, 560, t, S('x1a') + 1.0, S('x1b') - 0.3, size=90)
         sub(c, 'light-years away', MX, 610, t, S('x1a') + 1.2, S('x1b') - 0.3, size=30)
@@ -114,7 +113,6 @@ def challenge(c, t):
     cur = cue_at(t)
     if t < S('x2b'):
         ka = a * win(t, S('x2a'), S('x2b') - 0.3)
-        text(c, 'NEURIPS 2026 · LEARN2DESIGN', 900, 300, 'mono', 20, STONE, alpha=ka, tracking=3)
         headline(c, ['Can an algorithm', 'invent an instrument?'], 900, 420, t, S('x2a') + 0.3, S('x2b') - 0.3, size=84)
         glyph(c, 1300, 650, 56, layout_cells(7, lasers=2), ka * out_cubic(ph(t, S('x2a') + 1.6, 0.6)))
     elif t < S('x2c'):
@@ -152,6 +150,7 @@ def challenge(c, t):
 
 # ======================================================================== 3 · waves that cancel (before the v1 interferometer)
 def waves(c, t):
+    if t >= S('x3c') - 0.4: return delay(c, t)
     a = win(t, S('x3a') - 0.3, S('b1') - 0.3)
     cur = cue_at(t)
     x0, x1 = 880, 1780
@@ -182,6 +181,24 @@ def waves(c, t):
         text(c, f'{phi / (2 * math.pi):.2f} wavelength', cx + 110, cy + 22, 'mono', 22, PAPER, alpha=a * kb)
     heads = {'x3a': ['Light is', 'a wave.'], 'x3b': ['Waves add.', 'Or cancel.']}
     if cur in heads: cue_head(c, t, cur, heads[cur], size=60)
+
+def delay(c, t):
+    """x3c: a stretched arm returns its light a little late -> two waves slightly out of step -> a little light."""
+    a = win(t, S('x3c') - 0.3, None)
+    x0, x1 = 880, 1780
+    u = np.linspace(0, 1, 400); drift = t * 1.6
+    phi = math.pi * 0.22 * out_cubic(ph(t, S('x3c') + 1.2, 2.2))
+    w1 = np.sin(2 * np.pi * 3 * u - drift); w2 = -np.sin(2 * np.pi * 3 * u - drift + phi)
+    poly(c, np.c_[lerp(x0, x1, u), 290 - w1 * 70], OURS, 3, a)
+    poly(c, np.c_[lerp(x0, x1, u), 470 - w2 * 70], GOLD, 3, a)
+    text(c, 'short arm', x0 - 20, 296, 'sans', 24, OURS, alpha=a, align='right')
+    text(c, 'stretched arm, late', x0 - 20, 476, 'sans', 24, GOLD, alpha=a, align='right')
+    line(c, x0, 560, x1, 560, HAIR, 1, a)
+    poly(c, np.c_[lerp(x0, x1, u), 680 - (w1 + w2) * 70], PAPER, 4, a)
+    text(c, 'at the detector', x0 - 20, 686, 'sans', 24, PAPER, alpha=a, align='right')
+    sticker(c, 'a tiny delay → a little light', 1220, 840, rot=-3, k=ph(t, S('x3c') + 3.4, 0.6) * a * (1 - out_cubic(ph(t, S('x3t') - 0.4, 0.3))))
+    cue_head(c, t, 'x3c', ['Late by', 'a hair.'], size=60, hold_to=S('x3t'))
+    takeaway(c, t)
 
 # ======================================================================== 4 · light comes in grains
 def grains(c, t):
@@ -345,17 +362,26 @@ def squeeze(c, t):
     line(c, cx - 380, cy, cx + 380, cy, STONE, 1.4, a); line(c, cx, cy - 300, cx, cy + 300, STONE, 1.4, a)
     text(c, 'BRIGHTNESS', cx + 380, cy + 36, 'mono', 18, STONE, alpha=a, align='right', tracking=2)
     text(c, 'TIMING', cx - 14, cy - 280, 'mono', 18, STONE, alpha=a, tracking=2, align='right')
-    r_db = 0.0
+    r_db = 0.0; tilt = 0.0
     if t >= S('x7b'): r_db = 9.0 * out_cubic(ph(t, S('x7b') + 0.5, 1.6))
+    if t >= S('x7d'):                     # radiation pressure couples brightness into timing: the blob tilts
+        tilt = 32 * out_cubic(ph(t, S('x7d') + 1.5, 2.0)) * (1 - out_cubic(ph(t, S('x7c'), 1.2)))
+        kd = win(t, S('x7d') + 0.3, S('x7c') - 0.2)
+        mxx, myy = 1000, 640; wob = 10 * math.sin(t * 9)
+        rect(c, mxx + wob, myy - 60, 14, 120, PAPER, a=a * kd)
+        arrow(c, mxx - 120, myy, mxx - 10 + wob, myy, GOLD, 3, a * kd)
+        text(c, 'light mirror, pushed', mxx + 7, myy + 100, 'sans', 24, STONE, alpha=a * kd, align='center')
     if t >= S('x7c'): r_db = 9.0 + 8.0 * out_cubic(ph(t, S('x7c') + 0.5, 1.6))
     ratio = 10 ** (r_db / 20)
     sx, sy = 140 / ratio ** 0.6, 140 * ratio ** 0.4           # quieter in brightness (what we measure), louder in timing
+    c.save(); c.rotate(-tilt, cx, cy)
     rng = np.random.default_rng(7)
     pts = rng.normal(0, 1, (500, 2))
     for p in pts[np.hypot(pts[:, 0], pts[:, 1]) < 2.0]:
         circle(c, cx + p[0] * sx * 0.5, cy + p[1] * sy * 0.5, 2.2, GOLD, a=a * 0.55)
     path = [(cx + sx * math.cos(q), cy + sy * math.sin(q)) for q in np.linspace(0, 2 * math.pi, 120)]
     poly(c, path, PAPER, 2.6, a)
+    c.restore()
     if r_db > 0.5:
         arrow(c, cx - sx - 60, cy, cx - sx - 6, cy, OURS, 3, a); arrow(c, cx + sx + 60, cy, cx + sx + 6, cy, OURS, 3, a)
         text(c, 'quieter where we measure', cx - sx - 70, cy + 150, 'sans', 26, OURS, alpha=a, align='right')
@@ -364,6 +390,7 @@ def squeeze(c, t):
     if t >= S('x7c'):
         sticker(c, 'by our estimate', 1520, 820, rot=-3, size=26, k=ph(t, S('x7c') + 2.0, 0.6) * a)
     if cur == 'x7b': term(c, t, 'squeezed light', 'quantum noise moved out of the direction you measure', S('x7b') + 0.6, S('x7c') - 0.3, y=560)
-    heads = {'x7a': ['Noise is', 'a fuzzy circle.'], 'x7b': ['Squeeze', 'the circle.'], 'x7c': ['The best designs', 'squeeze themselves.']}
+    heads = {'x7a': ['Noise is', 'a fuzzy circle.'], 'x7b': ['Squeeze', 'the circle.'], 'x7d': ['Light pushes,', 'noise tilts.'],
+             'x7c': ['The best designs', 'squeeze themselves.']}
     if cur in heads: cue_head(c, t, cur, heads[cur], size=60, hold_to=S('x7t') if cur == 'x7c' else None)
     takeaway(c, t)

@@ -86,7 +86,6 @@ def ladder_chart(c, t, a):
     r1 = D.BOARD[0]['loss']
     line(c, x0, Y(r1), x1, Y(r1), PAPER, 1.2, a * out_cubic(ph(t, S('k6') + 0.4, 0.5)), dash=(3, 6))
     text(c, f'ROUND 3 RANK 1  {r1:+.3f}', x0 + 4, Y(r1) + 26, 'mono', 14, PAPER, alpha=a, tracking=1)
-    text(c, 'MEAN LOSS PER STAGE  ·  LOWER IS BETTER', x0, y0 - 34, 'mono', 14, STONE, alpha=a, tracking=1)
     shown = count(t, S('k6') + 0.5, 3.6, len(L))
     for i, (nm, when, what, v, panel_) in enumerate(L):
         k = clamp(shown - i)
@@ -172,7 +171,6 @@ def race(c, t, a, with_c2):
     axis_y(c, x0, x1, Y, (1.0, 0.5, -0.5), a, zero_label=None)
     text(c, '0 = VOYAGER', x1 - 4, Y(0) - 10, 'mono', 14, STONE, alpha=a, tracking=1, align='right')
     for m in TICKS: text(c, f'{m} min', X(m), y1 + 32, 'mono', 14, STONE, alpha=a, align='center', tracking=1)
-    text(c, 'MEAN BEST LOSS SO FAR  ·  EACH DOUBLING OF TIME = SAME WIDTH', x0, y0 - 28, 'mono', 14, STONE, alpha=a, tracking=1)
     text(c, 'official checkpoints before 240 min are upper bounds', x0, y1 + 66, 'mono', 13, STONE, alpha=a * 0.85, tracking=0.5)
     sweep = 15 * 16 ** out_cubic(ph(t, S('l1') + 0.4, 3.2))
     series = [('judewallis', 'RANK 1', PAPER, None, 2.4), ('giannischalk', 'RANK 2', STONE, None, 1.6),
@@ -203,7 +201,6 @@ def lock_bars(c, t, a):
     def Y(v): return lerp(y0, y1, -v / 0.45)
     panel(c, x0 - 90, y0 - 80, x1 + 120, y1 + 120, a)
     axis_y(c, x0, x1, Y, (-0.1, -0.2, -0.3, -0.4), a, fmt='{:+.1f}')
-    text(c, 'FINAL LOSS AT 4 H, BY WHEN THE RUN FIRST LOCKED', x0, y0 - 44, 'mono', 14, STONE, alpha=a, tracking=1)
     for i, (lab, n, v) in enumerate(D.Q['lock_buckets']):
         k = out_cubic(ph(t, S('l3') + 0.6 + i * 0.5, 0.8))
         x = lerp(x0 + 90, x1 - 90, i / 2)
@@ -218,7 +215,6 @@ def slide(c, t, a):
     def Y(v): return lerp(y0, y1, -v / 0.36)
     panel(c, x0 - 90, y0 - 80, x1 + 160, y1 + 110, a)
     axis_y(c, x0, x1, Y, (-0.1, -0.2, -0.3), a, fmt='{:+.1f}')
-    text(c, 'MEDIAN BEST LOSS AFTER THE LOCK  ·  LOG-TIME AXIS', x0, y0 - 44, 'mono', 14, STONE, alpha=a, tracking=1)
     pts = D.Q['post_lock']
     for i, (m, _) in enumerate(pts): text(c, f'+{m} min' if i == 0 else f'+{m}', X(m), y1 + 34, 'mono', 14, STONE, alpha=a, align='center', tracking=1)
     k = out_cubic(ph(t, S('l4') + 0.4, 2.2))

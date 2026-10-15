@@ -21,7 +21,8 @@ def mix(c1, c2, k):
 import os
 G = os.environ.get('L2D_FONTS', os.path.expanduser('~/.cache/l2d-studio/fonts')) + '/'   # flat dir of Google Fonts TTFs
 FONT_FILES = {
-    'serif': G + 'InstrumentSerif-Regular.ttf',
+    'serif': G + 'Inter-VariableFont_opsz,wght.ttf',      # display face: Inter SemiBold (registered below at wght 620)
+    'serifm': G + 'InstrumentSerif-Regular.ttf',           # math only (equation symbols)
     'serifi': G + 'InstrumentSerif-Italic.ttf',
     'sans': G + 'Inter-VariableFont_opsz,wght.ttf',
     'mono': G + 'IBMPlexMono-Medium.ttf',
@@ -30,8 +31,14 @@ FONT_FILES = {
 }
 assert all(os.path.exists(p) for p in FONT_FILES.values()), f'fonts missing under {G}'
 _provider = skia.textlayout.TypefaceFontProvider()
+def _wght(tf, w):
+    VP = skia.FontArguments.VariationPosition
+    tag = (ord('w') << 24) | (ord('g') << 16) | (ord('h') << 8) | ord('t')
+    fa = skia.FontArguments(); fa.setVariationDesignPosition(VP(VP.Coordinates([VP.Coordinate(tag, float(w))])))
+    return tf.makeClone(fa)
 for _alias, _p in FONT_FILES.items():
-    _provider.registerTypeface(skia.Typeface.MakeFromFile(_p), _alias)
+    _tf = skia.Typeface.MakeFromFile(_p)
+    _provider.registerTypeface(_wght(_tf, 620) if _alias == 'serif' else _tf, _alias)
 _fc = skia.textlayout.FontCollection()
 _fc.setDefaultFontManager(_provider)
 
@@ -41,6 +48,8 @@ def ts(size):
 
 @functools.lru_cache(maxsize=4096)
 def para(text, family, size, rgb, alpha_q, tracking=0.0, width=4000.0):
+    if family == 'serif':                       # display: Inter is wider than the old serif; tighten like Apple keynote type
+        size = size * 0.80; tracking = -0.018 * size
     size = ts(size); tracking = tracking * 0.8
     style = skia.textlayout.TextStyle()
     style.setFontFamilies([family])
@@ -57,8 +66,33 @@ def para(text, family, size, rgb, alpha_q, tracking=0.0, width=4000.0):
     p.layout(width)
     return p
 
+_KEEP = {'N', 'L', 'C', 'C2', 'LC16', 'MW', 'A100', 'H100', 'AUC', 'LIGO', 'GWTC-3', 'R3', 'GW150914', '×', 'II', 'III', 'IV', 'V'}
+_MAP = {'VOYAGER': 'Voyager', 'DB': 'dB', 'SEPT': 'Sept', 'ADAM': 'Adam', 'NEURIPS': 'NeurIPS', 'H': 'h', 'MIN': 'min', 'HZ': 'Hz', 'KHZ': 'kHz'}
+
+def quiet(s):
+    """'MEAN BEST LOSS · LOWER IS BETTER' -> 'Mean best loss · lower is better' (keeps acronyms and numbers)."""
+    out = []
+    for i, w in enumerate(s.split(' ')):
+        core_ = w.strip('(),:;.')
+        if core_ in _KEEP or any(ch.isdigit() for ch in core_) and core_.upper() == core_ and any(ch.isalpha() for ch in core_) and len(core_) > 2:
+            out.append(w)
+        elif core_ in _MAP:
+            out.append(w.replace(core_, _MAP[core_]))
+        else:
+            out.append(w.lower())
+    r_ = ' '.join(out)
+    for i, ch in enumerate(r_):
+        if ch.isalpha(): return r_[:i] + ch.upper() + r_[i + 1:]
+    return r_
+
+def _is_shout(s):
+    letters = [ch for ch in s if ch.isalpha()]
+    return len(letters) >= 3 and all(ch.isupper() for ch in letters)
+
 def text(c, s, x, y, family='sans', size=30, rgb=PAPER, alpha=1.0, tracking=0.0, align='left'):
     """Draw single-line text with its *baseline* at y. Returns advance width."""
+    if family in ('mono', 'monor') and s and _is_shout(s):
+        s, family, tracking = quiet(s), 'sans', 0.0
     if alpha <= 0.004 or not s:
         return text_width(s, family, size, tracking)
     p = para(s, family, float(size), rgb, int(round(max(0, min(1, alpha)) * 64)), float(tracking))
@@ -70,6 +104,8 @@ def text(c, s, x, y, family='sans', size=30, rgb=PAPER, alpha=1.0, tracking=0.0,
 
 def text_width(s, family='sans', size=30, tracking=0.0):
     if not s: return 0.0
+    if family in ('mono', 'monor') and _is_shout(s):
+        s, family, tracking = quiet(s), 'sans', 0.0
     return para(s, family, float(size), PAPER, 64, float(tracking)).LongestLine
 
 # ---------------------------------------------------------------- easing

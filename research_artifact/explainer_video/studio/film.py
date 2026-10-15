@@ -14,7 +14,7 @@ from timeline import S
 
 # v2 chapters -> segments (first cue, scene). A scene runs from its first cue until the next segment starts.
 SEG = {0: [('o1', cold)], 1: [('a1', ch1), ('x1a', ligo)], 2: [('x2a', challenge)],
-       3: [('x3a', waves), ('b1', ch2)], 4: [('x4a', grains)], 5: [('x5a', push)], 6: [('x6a', cavity)], 7: [('x7a', squeeze)],
+       3: [('x3a', waves), ('b1', ch2), ('x3c', waves)], 4: [('x4a', grains)], 5: [('x5a', push)], 6: [('x6a', cavity)], 7: [('x7a', squeeze)],
        8: [('b4', ch2)], 9: [('c1', ch3), ('d1', ch4), ('x9b', equation), ('d5', ch4)], 10: [('x10a', huge)],
        11: [('e1', ch5), ('f1', ch6)],
        12: [('g1', ch7), ('x12a', autodiff), ('g2', ch7), ('x12c', magnifier), ('g6', expectation), ('g7', ch7)],

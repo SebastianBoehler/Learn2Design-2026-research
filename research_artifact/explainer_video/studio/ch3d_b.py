@@ -125,8 +125,6 @@ def ch7(c, t):
             pth = skia.Path(); pth.addOval(skia.Rect.MakeXYWH(ctr[0] - 330, ctr[1] - 290, 660, 580))
             cc.drawPath(pth, stroke(PAPER, 4, 0.8 * k, dash=(18, 14)))
     te = draw_terrain(c, t, cam, ov, rise=rise, a=a * (1 - 0.7 * dim))
-    if rise > 0.98:
-        lab3(c, cam, (0.95, -0.98, te.zfloor), 'SCHEMATIC TERRAIN · MADE-UP SURFACE', a * (1 - dim) * 0.9, size=13, rgb=STONE, align='right', knock=False)
     wa = a * (1 - dim)
     if t < S('g3'):
         xy = head(P_('g_main'), km)
@@ -170,7 +168,6 @@ def ch7(c, t):
             def X(v): return lerp(bx0 + 40, bx1 - 40, (v - ts.min()) / (ts.max() - ts.min()))
             def Y(v): return lerp(by1 - 30, by0 + 60, (v - lo) / (hi - lo))
             line(c, bx0 + 40, by1 - 30, bx1 - 40, by1 - 30, STONE, 1.2, oa)
-            text(c, 'STRAIGHT LINE BETWEEN TWO REAL DESIGNS · SAME LAYOUT (CASE 5) · EACH DOT = 1 SIMULATION', bx0, by0, 'mono', 15, STONE, alpha=oa, tracking=1)
             k = out_cubic(ph(t, S('g7') + 0.4, 2.0))
             poly(c, np.c_[X(ts), Y(ls)], PAPER, 2.4, oa, upto=k)
             for tv, lv, fz in L_:
@@ -222,7 +219,6 @@ LEDGER = [
 ]
 def ledger(c, t, a):
     y0 = 450
-    text(c, 'MEASURED SCORES  ·  LOWER IS BETTER', MX, y0 - 34, 'mono', 15, STONE, alpha=a * out_cubic(ph(t, S('h1'), 0.4)), tracking=1)
     cur = cue_at(t)
     for k, (cid, nm, v, note) in enumerate(LEDGER):
         kk = out_cubic(ph(t, S(cid) + 0.3, 0.4))
@@ -421,7 +417,6 @@ def ch9(c, t):
             for (xx, yy), v in zip(pts, vals):
                 circle(c, xx, yy, 5, SIGNAL if v < 0 else col, a=ra * kk)
             text(c, f'{nm.upper()}  {vals[-1]:+.2f}', pts[-1][0] + 14, pts[-1][1] + {'Rank 2': 26, 'Winner': 8}.get(nm, 5), 'mono', 15, col, alpha=ra * kk, tracking=1)
-        text(c, 'MEAN BEST LOSS AFTER 15 / 30 / 60 MIN (OFFICIAL CHECKPOINTS)', x0, y0 - 30, 'mono', 14, STONE, alpha=ra, tracking=1)
     if t >= S('i5'):
         ra = a * win(t, S('i5') + 0.1, None)
         for k, (rd, sc, rk, of) in enumerate((('ROUND 2', f'{D.R2["score"]:.6f}', D.R2['rank'], D.R2['of']), ('ROUND 3', f'{D.R3["score"]:.3f}', D.R3['rank'], D.R3['of']))):
