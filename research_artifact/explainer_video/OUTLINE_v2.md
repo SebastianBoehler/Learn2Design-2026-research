@@ -35,13 +35,13 @@ trade-off, cavities, squeezed light, 10²⁰⁰, gradients for free, and the lib
 | 9 | One number | Divide by Voyager, take the log (an earthquake-scale analogy), average, add the penalty: the loss, lower is better | **B** equation, measured w1-c0-N → +0.438 | — |
 | 10 | 10²⁰⁰ | Ten settings per knob gives 10²⁰⁰ designs, against ~10⁸⁰ atoms in the universe. We get ~140,000 guesses in 4 h (R3: 140,146) | Counter racing past the atoms; one guess as a grain of sand | "one guess per 10¹⁹⁵ designs" |
 | 11 | A landscape with walls | Settings and scores form a landscape; we see it in measured 2-D slices; limits are walls | Measured slice and walls (ch 5–6 of v1, condensed) | — |
-| 12 | Gradients for free | The simulator is differentiable: one evaluation also gives the slope in all ~200 directions. But real ground has cliffs and plateaus | Walker and slope arrows; **C** cliffs; **G** plateau magnifier | **C** expectation vs reality; "which way is down?" |
+| 12 | Gradients for free | A blindfolded optimizer feels one slope per knob (nudge, compare); stacked, they form one arrow; random directions are ~1/√N useful; the simulator gives all slopes for ~one extra run. Step size, momentum, cliffs, plateaus, and a measured case where the slope broke (84 % NaN) | Spotlight nudge, contour arrow, alignment histograms, learning-rate panels, canyon zigzag vs momentum, walker and slope arrows; **C** cliffs; **G** plateau magnifier; NaN bars | **C** expectation vs reality; "which way is down?" |
 
 ## Act IV — What we tried and learned
 
 | # | Chapter | The one idea | Visual / beat | Joke beat |
 |---|---|---|---|---|
-| 13 | Better walkers | Every walker we tried polished the basin it started in | Terrain + measured ledger (v1 ch 8, condensed) | "polishing the wrong hill" |
+| 13 | Better walkers | Every walker needs a direction: calculate it, try-and-keep, or estimate it (RL). Every walker we tried polished the basin it started in | Terrain + measured ledger (v1 ch 8, condensed) | "polishing the wrong hill" |
 | 14 | The gap | Plateau +0.447 vs deep −0.569. Squeezing (ch 7) could give 0.5 at most: a different basin, not polish | Measured waterfall, gap bracket | — |
 | 15 | Recipes for a new kitchen | The library: proven deep designs are recipes. Cook one in a new kitchen layout (transplant), taste-test many (audition), keep what works (lock); rotate the kitchen for free (×4) | **D** "One more thing": the library; recipe-card glyphs; measured ladder +0.886 → −0.372 | "same dish, different counter" |
 | 16 | The first hour | The race is decided early: lock in <30 min → −0.37, after 60 min → −0.24; progress after the lock slows to ~0.05 per doubling | Official race + C2 re-run; **F** speedrun with footnote; **E** Figure 3 | **F** "please don't @ us" |

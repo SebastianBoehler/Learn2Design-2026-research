@@ -22,12 +22,12 @@ The film follows [`OUTLINE_v2.md`](OUTLINE_v2.md) in five acts, with a cold open
 
 - **I — Why care:** 1 a ripple in space (LIGO 2015), 2 the challenge.
 - **II — How a detector works:** 3 waves that cancel, 4 light comes in grains, 5 light also pushes, 6 cavities, 7 squeezed light.
-- **III — The search:** 8 a design is a list of numbers, 9 one number, 10 ten to the two hundred, 11 a landscape with walls, 12 gradients for free.
+- **III — The search:** 8 a design is a list of numbers, 9 one number, 10 ten to the two hundred, 11 a landscape with walls, 12 gradients for free (now also: where the direction comes from — one nudge, one slope, one arrow, why not guess, step size, the canyon, a broken slope).
 - **IV — What we tried:** 13 better walkers, 14 the gap, 15 recipes for a new kitchen, 16 the first hour, 17 designs that travel.
 - **V — Where we stand:** 18.
 
 Scenes are assigned per cue in `studio/film.py` (`SEG`). The v1 visuals are reused, and the new scenes live in
-`studio/ch_phys.py` (acts I–II) and `studio/ch_search.py` (inserts in acts III–IV). Sources for the new numbers
+`studio/ch_phys.py` (acts I–II) and `studio/ch_search.py` and `studio/ch_descent.py` / `ch_descent2.py` (inserts in acts III–IV; the direction scenes take their numbers from `descent_math.py`, all worked toys except the measured NaN bars). Sources for the new numbers
 are in the "v2 additions" table at the end of `RESEARCH.md`.
 
 ## Measured and schematic
@@ -44,6 +44,8 @@ are in the "v2 additions" table at the end of `RESEARCH.md`.
 | 1,834 transplants, 342 locks, top-25 share 57 % (ch 12) | Measured | `adm_records.json` |
 | Lean 15–33 % vs busy 3–16 %, depth AUC 0.69 (ch 12) | Measured, quoted | fable-log Oct 13 23:20 |
 | Sealed-circuit glyph (ch 12) | Schematic | — |
+| Slope, arrow, step size, canyon, alignment histograms (ch 12) | Worked toys / math | `studio/descent_math.py` |
+| 84 % nonfinite gradient entries (ch 12) | Measured | `docs/research/review-20261003/gradient-de-diagnosis-20261006.md` |
 | Leaderboard of 67 (ch 13) | Measured | `competition_data/round3/leaderboard.csv` |
 | C2 “would place 3rd” (ch 13) | Measured, local | A100 re-run, not an official score |
 | Physics band −0.75 … −0.95 (ch 13) | Estimate | `handoff-research/physics-limits.md` |

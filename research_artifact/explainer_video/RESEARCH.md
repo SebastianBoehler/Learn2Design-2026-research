@@ -232,6 +232,10 @@ Compute: each call took 6–213 s on the shared CPU box (logged `t`), with the f
 | AUTODIFF | All ~200 slopes for about one extra run | STANDARD | reverse-mode differentiation costs a small constant multiple of one forward evaluation |
 | PHYS-EST | Best designs squeeze their own light, ~17 dB | ESTIMATE | `.journal/day-review-20261011/handoff-research/physics-limits.md` L111 (internal ponderomotive squeezing) |
 | EST | Grid allows ~−0.75 … −0.95 | ESTIMATE | same file, L148 |
+| MATH | Slope = change in loss / change in knob; the stacked slopes form the gradient, perpendicular to the contours; step = rate × slope | MATH | worked toys in `studio/descent_math.py` (1-D curve, 2-D quadratic bowl, 1-D parabola, narrow canyon); drawn, not campaign data |
+| MATH-RAND | A random step in N dimensions lines up with downhill by ~1/√N (0.71 / 0.22 / 0.07 for N = 2 / 20 / 200); "about 1 in 14" | MATH | 30,000 seeded random unit vectors per N (`descent_math.ALIGN`); typical alignment = std of the cosine = 1/√N |
+| GADE-NAN | ~84 % of counted update-gradient entries nonfinite; median 14 of 16 walkers unchanged after one hour (gradient-DE S2/S3) | MEASURED | `docs/research/review-20261003/gradient-de-diagnosis-20261006.md` (84.00 % / 83.53 %; median unchanged 14 / 13 of 16) |
+| STD | Adam = momentum + per-knob step size; RL estimates the slope from sampled rewards; evolution selects among trial steps | STANDARD | general optimization background, no numbers on screen |
 
 Shot noise ∝ 1/√P and radiation-pressure noise ∝ √P (chapter 5), the cavity resonance curve (chapter 6) and the
 squeezing ellipse (chapter 7) are standard textbook shapes drawn in arbitrary units, not data.
