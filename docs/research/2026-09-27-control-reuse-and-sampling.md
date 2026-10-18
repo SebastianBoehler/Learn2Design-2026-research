@@ -44,7 +44,7 @@ and the organizer repaired submission 213's package interface for evaluation.
 Check runtime/evaluator comparability before treating cross-hardware endpoint
 deltas as method effects. A small matched S replay can calibrate this gap if
 the challenger is run on A100; it need not be repeated for every challenger.
-See the [pinned release](../research/2026-09-20-round2-results-review.md) and
+See the [pinned release](2026-09-20-round2-results-review.md) and
 its retained [seed pairs](../../run_data/official_round2/53c672eca12d/competition_data/round2/seeds.csv)
 and [submitted-policy runs](../../run_data/official_round2/53c672eca12d/competition_data/round2/participants/s_boehler/runs.csv).
 For example, extending the present four-case bank to 10 paired cases for one

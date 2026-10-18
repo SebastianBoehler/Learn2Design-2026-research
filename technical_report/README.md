@@ -76,8 +76,8 @@ for current operational state rather than assume this paper includes newer runs.
 
 ## Teaching supplement
 
-The [guided concept lab](../docs/concept-lab/) and its
-[standalone narrative](../docs/concept-lab/README.md) explain the physical task,
+The [guided concept lab](../docs/explainer/concept-lab/) and its
+[standalone narrative](../docs/explainer/concept-lab/README.md) explain the physical task,
 bounded search, feasibility, Adam memory, reset fork, and evidence hierarchy. The
 generated `figures/concept-*` SVG/PDF/PNG files are schematic teaching figures,
 not measured UIFO landscape reconstructions.

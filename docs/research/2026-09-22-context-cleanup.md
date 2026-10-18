@@ -17,7 +17,7 @@ This changes active interpretation/navigation, not past observations or authorit
 | Round 2 plan described itself as current | Clearly marked historical and removed from default onboarding |
 | AGENTS required all prelogging work to be instance-independent | Corrected to permit initialization from documented public topology context, as the official contract allows |
 
-The archived text is preserved under `archive/context-20260922/`, with source
+The archived text is preserved under `docs/history/archive/context-20260922/`, with source
 paths, byte sizes and hashes in its manifest. `.snapshot` suffixes prevent an old
 AGENTS file from becoming active instructions. No raw data, frozen experiment
 source, submitted artifact or source-bound gate has been deleted or rewritten.

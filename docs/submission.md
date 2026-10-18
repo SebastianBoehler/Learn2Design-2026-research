@@ -222,4 +222,4 @@ used. Prize money is withheld until review is complete.
 - Bypassing the `Objective` limitations to evaluate, obtain raw evaluation
   callables early, or record results before `objective.start_logging()`.
 - Submitting work that is not your own without attribution.
-- Violations of the [Code of Conduct](../CODE_OF_CONDUCT.md).
+- Violations of the [Code of Conduct](../upstream/CODE_OF_CONDUCT.md).

@@ -136,7 +136,7 @@ commit or push occurred in this review.
 
 ## Delivered and verified
 
-- [Visual review](../concept-lab/review-20260928/index.html): actual cutoff data,
+- [Visual review](../explainer/concept-lab/review-20260928/index.html): actual cutoff data,
   complete curves, paired endpoint graphics, mechanism costs and the schedule.
   Local browser checks confirmed all three figures load, two-/four-hour N2
   ordering, no console errors and no body overflow at narrow width.

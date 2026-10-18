@@ -141,5 +141,5 @@ def test_tracked_bundle_matches_the_snapshot_backed_builder(tmp_path: Path) -> N
     write_bundle(ROOT, generated)
 
     assert generated.read_bytes() == (
-        ROOT / "docs/concept-lab/data/evidence.json"
+        ROOT / "docs/explainer/concept-lab/data/evidence.json"
     ).read_bytes()

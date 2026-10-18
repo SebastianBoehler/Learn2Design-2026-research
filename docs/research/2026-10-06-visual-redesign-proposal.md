@@ -10,7 +10,7 @@ scatter (claim 4) is still unbuilt.
 
 **The paper and the blog argue different things.**
 
-| | Blog (`docs/concept-lab`) | Paper (`technical_report/`) |
+| | Blog (`docs/explainer/concept-lab`) | Paper (`technical_report/`) |
 |---|---|---|
 | Headline | "evidence for resetting an optimizer" | mechanism activation is not endpoint benefit; N366 fell from rank 10/60 to 17/67 |
 | Mentions Round 3 | never (checked: no match in `chapters/`, `*.js`) | central |

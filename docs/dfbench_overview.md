@@ -194,7 +194,7 @@ A topology fixes which optical components are placed where, and how they are wir
 
 The UIFO is built on a grid. For `size=3` (used in the competition) you get a 3x3 interior of unit cells, each one a beamsplitter-like element in the center surrounded by four mirrors. Around that interior sits a ring of boundary cells, each holding a source or a readout.
 
-![UIFO topology](../media/UIFO.png)
+![UIFO topology](../upstream/media/UIFO.png)
 
 The figure shows the UIFO grid. The components you can swap when picking a topology are color-coded: the center of each interior cell can be either a `beamsplitter` or a `directional_beamsplitter`, in one of four orientations (left/right/top/bottom), and each boundary cell can be a `laser`, `squeezer`, `detector`, or `balanced_homodyne`. Everything else (the surrounding mirrors, the suspensions, the spaces, the signal nodes) is implied by the grid structure and is the same across topologies of the same size.
 
@@ -248,7 +248,7 @@ The problem you are scored on is `UIFOProblem` which has ~200 parameters (depend
 
 For development there is a smaller problem that uses the same loss computation: `ConstrainedVoyagerProblem`. It is the aLIGO Voyager design, roughly 25 components, and it uses the same three noise sources and the same power-constraint penalty (i.e. the same loss function) as the UIFO. There are just fewer components, so it is much faster to evaluate and can help you iterate on your algorithm before benchmarking representative UIFO topologies.
 
-![Voyager layout](../media/voyager.png)
+![Voyager layout](../upstream/media/voyager.png)
 
 The figure shows the Voyager components. You can think of the UIFO as a grid-shaped generalization of Voyager. From `ConstrainedVoyagerProblem`, the only thing that changes when you move to `UIFOProblem` is the parameter count and the per-eval cost; the Objective, the penalty contract, the aux diagnostics, and the loss semantics are identical. This of course changes the the loss-landscape significantly but `ConstrainedVoyagerProblem` can nevertheless give you a feel for your algorithm:
 

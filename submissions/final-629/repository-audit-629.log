@@ -1,0 +1,239 @@
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q -o addopts='' lab/tests research_artifact/tests
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+........................................................................ [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 38%]
+........................................................................ [ 41%]
+........................................................................ [ 44%]
+........................................................................ [ 47%]
+........................................................................ [ 50%]
+........................................................................ [ 53%]
+........................................................................ [ 56%]
+........................................................................ [ 59%]
+........................................................................ [ 62%]
+........................................................................ [ 65%]
+........................................................................ [ 68%]
+........................................................................ [ 71%]
+........................................................................ [ 74%]
+........................................................................ [ 76%]
+........................................................................ [ 79%]
+.....................................................................F.. [ 82%]
+........................................................................ [ 85%]
+........................................................................ [ 88%]
+........................................................................ [ 91%]
+........................................................................ [ 94%]
+........................................................................ [ 97%]
+........................F...............................                 [100%]
+=================================== FAILURES ===================================
+___________________ test_actual_child_is_bounded_and_reaped ____________________
+
+commands = [(['/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/.venv/bin/python', '-c', 'import time;time.sleep(20)'],...lders/n4/d1s6w7jn7jg1x7dnv_c53jd40000gn/T/pytest-of-sebastianboehler/pytest-136/test_actual_child_is_bounded_a0/err'))]
+deadline = 138308.318723458, absolute = 1792150625.2815201, cleanup = None
+
+    def run_commands(commands, deadline, absolute, cleanup=None):
+        """Bound only this driver's child srun groups; never signal other jobs."""
+        processes, streams = [], []
+        try:
+            for argv, stdout, stderr in commands:
+                if time.monotonic() >= deadline or time.time() >= absolute:
+                    raise TimeoutError('phase deadline before child start')
+                out = stdout.open('xb')
+                streams.append(out)
+                err = stderr.open('xb')
+                streams.append(err)
+                processes.append(subprocess.Popen(argv, stdout=out, stderr=err,
+                                                  start_new_session=True))
+            while True:
+                codes = [process.poll() for process in processes]
+                if any(code is not None and code != 0 for code in codes):
+                    raise RuntimeError('phase child failed: ' + repr(codes))
+                if time.monotonic() >= deadline or time.time() >= absolute:
+>                   raise TimeoutError('phase child exceeded deadline')
+E                   TimeoutError: phase child exceeded deadline
+
+lab/round3_campaign/driver.py:117: TimeoutError
+
+During handling of the above exception, another exception occurred:
+
+commands = [(['/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/.venv/bin/python', '-c', 'import time;time.sleep(20)'],...lders/n4/d1s6w7jn7jg1x7dnv_c53jd40000gn/T/pytest-of-sebastianboehler/pytest-136/test_actual_child_is_bounded_a0/err'))]
+deadline = 138308.318723458, absolute = 1792150625.2815201, cleanup = None
+
+    def run_commands(commands, deadline, absolute, cleanup=None):
+        """Bound only this driver's child srun groups; never signal other jobs."""
+        processes, streams = [], []
+        try:
+            for argv, stdout, stderr in commands:
+                if time.monotonic() >= deadline or time.time() >= absolute:
+                    raise TimeoutError('phase deadline before child start')
+                out = stdout.open('xb')
+                streams.append(out)
+                err = stderr.open('xb')
+                streams.append(err)
+                processes.append(subprocess.Popen(argv, stdout=out, stderr=err,
+                                                  start_new_session=True))
+            while True:
+                codes = [process.poll() for process in processes]
+                if any(code is not None and code != 0 for code in codes):
+                    raise RuntimeError('phase child failed: ' + repr(codes))
+                if time.monotonic() >= deadline or time.time() >= absolute:
+                    raise TimeoutError('phase child exceeded deadline')
+                if all(code is not None for code in codes):
+                    return
+                time.sleep(min(.1, max(0, deadline - time.monotonic())))
+        finally:
+            for process in processes:
+                if process.poll() is None:
+                    try:
+                        os.killpg(process.pid, signal.SIGINT)
+                    except ProcessLookupError:
+                        pass
+            retention_mono, retention_wall = cleanup or (deadline, absolute)
+            grace_end = time.monotonic() + min(30, max(0, retention_mono - time.monotonic()),
+                                              max(0, retention_wall - time.time()))
+            for process in processes:
+                try:
+>                   process.wait(timeout=max(0, grace_end - time.monotonic()))
+
+lab/round3_campaign/driver.py:133: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../../.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/subprocess.py:1264: in wait
+    return self._wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: None args: ['/Users/sebastianboehler/Documents/GitHub/Le...>
+timeout = 0
+
+    def _wait(self, timeout):
+        """Internal implementation of wait() on POSIX."""
+        if self.returncode is not None:
+            return self.returncode
+    
+        if timeout is not None:
+            endtime = _time() + timeout
+            # Enter a busy loop if we have a timeout.  This busy loop was
+            # cribbed from Lib/threading.py in Thread.wait() at r71065.
+            delay = 0.0005 # 500 us -> initial delay of 1 ms
+            while True:
+                if self._waitpid_lock.acquire(False):
+                    try:
+                        if self.returncode is not None:
+                            break  # Another thread waited.
+                        (pid, sts) = self._try_wait(os.WNOHANG)
+                        assert pid == self.pid or pid == 0
+                        if pid == self.pid:
+                            self._handle_exitstatus(sts)
+                            break
+                    finally:
+                        self._waitpid_lock.release()
+                remaining = self._remaining_time(endtime)
+                if remaining <= 0:
+>                   raise TimeoutExpired(self.args, timeout)
+E                   subprocess.TimeoutExpired: Command '['/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/.venv/bin/python', '-c', 'import time;time.sleep(20)']' timed out after 0 seconds
+
+../../../.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/subprocess.py:2045: TimeoutExpired
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = PosixPath('/private/var/folders/n4/d1s6w7jn7jg1x7dnv_c53jd40000gn/T/pytest-of-sebastianboehler/pytest-136/test_actual_child_is_bounded_a0')
+
+    def test_actual_child_is_bounded_and_reaped(tmp_path):
+        argv = [sys.executable, '-c', 'import time;time.sleep(20)']
+        started = time.monotonic()
+        with pytest.raises(TimeoutError):
+>           run_commands([(argv, tmp_path / 'out', tmp_path / 'err')], started + .2, time.time() + 10)
+
+lab/tests/test_round3_driver.py:184: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+commands = [(['/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/.venv/bin/python', '-c', 'import time;time.sleep(20)'],...lders/n4/d1s6w7jn7jg1x7dnv_c53jd40000gn/T/pytest-of-sebastianboehler/pytest-136/test_actual_child_is_bounded_a0/err'))]
+deadline = 138308.318723458, absolute = 1792150625.2815201, cleanup = None
+
+    def run_commands(commands, deadline, absolute, cleanup=None):
+        """Bound only this driver's child srun groups; never signal other jobs."""
+        processes, streams = [], []
+        try:
+            for argv, stdout, stderr in commands:
+                if time.monotonic() >= deadline or time.time() >= absolute:
+                    raise TimeoutError('phase deadline before child start')
+                out = stdout.open('xb')
+                streams.append(out)
+                err = stderr.open('xb')
+                streams.append(err)
+                processes.append(subprocess.Popen(argv, stdout=out, stderr=err,
+                                                  start_new_session=True))
+            while True:
+                codes = [process.poll() for process in processes]
+                if any(code is not None and code != 0 for code in codes):
+                    raise RuntimeError('phase child failed: ' + repr(codes))
+                if time.monotonic() >= deadline or time.time() >= absolute:
+                    raise TimeoutError('phase child exceeded deadline')
+                if all(code is not None for code in codes):
+                    return
+                time.sleep(min(.1, max(0, deadline - time.monotonic())))
+        finally:
+            for process in processes:
+                if process.poll() is None:
+                    try:
+                        os.killpg(process.pid, signal.SIGINT)
+                    except ProcessLookupError:
+                        pass
+            retention_mono, retention_wall = cleanup or (deadline, absolute)
+            grace_end = time.monotonic() + min(30, max(0, retention_mono - time.monotonic()),
+                                              max(0, retention_wall - time.time()))
+            for process in processes:
+                try:
+                    process.wait(timeout=max(0, grace_end - time.monotonic()))
+                except subprocess.TimeoutExpired:
+                    try:
+>                       os.killpg(process.pid, signal.SIGKILL)
+E                       PermissionError: [Errno 1] Operation not permitted
+
+lab/round3_campaign/driver.py:136: PermissionError
+_________________ test_submission_report_is_at_most_four_pages _________________
+
+    def test_submission_report_is_at_most_four_pages() -> None:
+        result = subprocess.run(
+            ["pdfinfo", str(ROOT / "technical_report/main.pdf")],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        match = re.search(r"^Pages:\s+(\d+)$", result.stdout, re.MULTILINE)
+    
+        assert match is not None
+>       assert int(match.group(1)) <= 4
+E       AssertionError: assert 5 <= 4
+E        +  where 5 = int('5')
+E        +    where '5' = <built-in method group of re.Match object at 0x13d7a51b0>(1)
+E        +      where <built-in method group of re.Match object at 0x13d7a51b0> = <re.Match object; span=(378, 396), match='Pages:           5'>.group
+
+research_artifact/tests/test_report.py:21: AssertionError
+=============================== warnings summary ===============================
+lab/tests/test_experiment_context.py::test_prepare_does_not_require_float64
+  /Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/.venv/lib/python3.12/site-packages/differometor/components.py:122: UserWarning: Explicitly requested dtype complex128 requested in array is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+    return jnp.array(output, dtype=jnp.complex128)
+
+lab/tests/test_experiment_context.py::test_prepare_does_not_require_float64
+  /Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/.venv/lib/python3.12/site-packages/jax/_src/numpy/array_methods.py:125: UserWarning: Explicitly requested dtype complex128 requested in astype is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+    return lax_numpy.astype(self, dtype, copy=copy, device=device)
+
+research_artifact/tests/test_validation.py::test_rejects_duplicate_archive_member
+  /Users/sebastianboehler/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/zipfile/__init__.py:1624: UserWarning: Duplicate name: '.weco/overnight_a100/exp046_archive_reanchor/results/gate_report.json'
+    return self._open_to_write(zinfo, force_zip64=force_zip64)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED lab/tests/test_round3_driver.py::test_actual_child_is_bounded_and_reaped
+FAILED research_artifact/tests/test_report.py::test_submission_report_is_at_most_four_pages
+2 failed, 2430 passed, 3 warnings in 1042.93s (0:17:22)
+make: *** [test] Error 1

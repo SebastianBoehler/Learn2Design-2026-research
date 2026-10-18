@@ -138,7 +138,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--canonical', type=Path, required=True)
     parser.add_argument('--topology', type=Path, required=True)
-    parser.add_argument('--output', type=Path, default=Path('docs/concept-lab/data'))
+    parser.add_argument('--output', type=Path, default=Path('docs/explainer/concept-lab/data'))
     args = parser.parse_args()
     bundle = build(args.canonical, args.topology, args.output)
     print('Exported verified EXP091 snapshots and EXP092 captured progress:', args.output/'measured.json')

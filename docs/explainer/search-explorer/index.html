@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Search explorer · Learn2Design</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header><a href="../concept-lab/">Learn2Design / Research</a><nav><a href="../../research/2026-09-07-search-geometry.md">Search geometry note ↗</a><a href="./README.md">How to read this ↗</a></nav></header>
+  <main>
+    <div class="heading"><div><h1>Search explorer</h1><p>Where we looked. What we found. How long it took.</p></div><button id="refresh">Refresh local evidence</button></div>
+    <p id="status" role="status">Loading local evidence…</p>
+    <p id="error" role="alert" hidden></p>
+    <section class="geometry-panel" id="recorded-panel">
+      <div class="section-heading"><h2>Follow a run through design space</h2><span>Recorded positions and branch ancestry</span></div>
+      <p>The topology tells us which optical components connect. Each point here is a different set of their parameters; height is its measured loss. The dataset contains evaluated designs, not a complete map of the loss at every possible setting.</p>
+      <p id="recorded-status" role="status">Checking for a recorded run…</p>
+      <div id="recorded-content" hidden>
+        <div class="toolbar"><label>Highlight path<select id="recorded-candidate"></select></label><button id="recorded-reset">Reset camera</button></div>
+        <canvas id="recorded-canvas" role="img" aria-label="Recorded parallel search trajectories and archive-parent branches in projected design space"></canvas>
+        <div class="camera-help">Drag to orbit · Shift-drag to pan · Scroll to zoom · Arrow keys rotate</div>
+        <div class="transport"><button id="recorded-play">Play run</button><label>Run time<input id="recorded-time" type="range" min="0" max="1000" value="1000"></label><output id="recorded-clock"></output></div>
+        <p id="recorded-note" class="readout"></p>
+        <p>Large dots show the latest measured population; small dots mark its history. Solid trails connect states of the same candidate. Dashed links start at the exact saved parent used for a replacement. These links show ancestry; the optimizer did not evaluate every point along them. Hollow points are infeasible.</p>
+        <p class="explanation">The space between trails is unknown. A nearby point in this projection can be far away in the remaining dimensions. We would need a separately evaluated, defined slice to draw measured terrain underneath these paths. Dataset examples alone do not reveal that terrain.</p>
+        <details><summary>Branch events and recording evidence</summary><p id="recorded-projection"></p><ol id="recorded-events"></ol><p id="recorded-identity"></p><a id="recorded-source">Raw trajectory ↗</a></details>
+      </div>
+    </section>
+    <div id="evidence-panels" hidden>
+      <div class="view-tabs" role="group" aria-label="Evidence view">
+        <button data-panel="paths-panel" aria-pressed="true">Parallel paths · EXP122</button>
+        <button data-panel="slices-panel" aria-pressed="false">Landscape slices · EXP078</button>
+        <button data-panel="workspace" aria-pressed="false">Screen &amp; progress · EXP118</button>
+      </div>
+      <section id="paths-panel" class="geometry-panel">
+        <div class="section-heading"><h2>64 parallel candidates, one recorded optimizer step</h2><span>Measured movement · topology 402</span></div>
+        <p>These colored paths show different candidates within <strong>one run</strong>. Each connects the candidate before and after its first Adam update. This is a short real trajectory excerpt: the remaining four-hour paths were not retained locally.</p>
+        <div class="toolbar"><label>Recorded run<select id="path-run"></select></label><label>Highlight candidate<select id="path-branch"></select></label></div>
+        <canvas id="path-canvas" role="img" aria-label="64 measured parallel candidate paths before and after their first optimizer update"></canvas>
+        <div class="camera-help"><span>Drag to orbit · Shift-drag to pan · Scroll to zoom · Arrow keys rotate; Home resets</span><button id="path-reset">Reset path camera</button></div>
+        <div class="transport"><button id="path-advance">Toggle recorded step</button><label>Recorded optimizer step<input id="path-step" type="range" min="0" max="1" step="1" value="1"></label><output id="path-clock"></output></div>
+        <p id="path-note" class="readout"></p><p id="path-projection"></p>
+        <p class="explanation">The complete view you described would extend these paths over time and show new branches at recorded replacements or restarts. Those events need candidate identities and successive parameter snapshots. They cannot be inferred from loss curves alone.</p>
+        <details><summary>Path evidence</summary><div id="path-sources" class="source-links"></div><p id="path-identity"></p></details>
+      </section>
+      <section id="slices-panel" class="geometry-panel" hidden>
+        <div class="section-heading"><h2>A measured slice of the landscape</h2><span>EXP078 · a separate experiment</span></div>
+        <p>We evaluated mixtures of three actual search states: <strong>C</strong>, the current setting; <strong>A</strong>, the saved best feasible setting; and <strong>R</strong>, a proposed rescue setting. This triangle is a defined slice through parameter space, rather than a PCA projection.</p>
+        <div class="toolbar"><label>Slice topology<select id="slice-topology"></select></label><label class="checkbox"><input id="slice-surface" type="checkbox" checked>Show interpolated terrain between measurements</label></div>
+        <canvas id="slice-canvas" role="img" aria-label="Fifteen measured points on a current archive rescue landscape slice; facets between them are interpolated"></canvas>
+        <div class="camera-help"><span>Drag to orbit · Shift-drag to pan · Scroll to zoom · Double-click to reset</span><button id="slice-reset">Reset slice camera</button></div>
+        <p class="readout">● Filled point: measured, feasible · ○ Hollow point: measured, infeasible · Translucent facets: interpolation, unmeasured interiors · Outside the triangle: unknown</p>
+        <label>Inspect slice measurement<input id="slice-point" type="range" min="0" max="14" value="14"></label>
+        <p id="slice-note"></p><p id="slice-coverage"></p>
+        <p class="explanation">Only the 15 dots have measured heights and feasibility. The translucent terrain joins those heights for orientation; hidden peaks or valleys may exist between them. It is not the full topology landscape, a known global optimum, or a map under the EXP122 paths. We cannot overlay different topologies’ geometry.</p>
+        <details><summary>Slice evidence and coordinate meaning</summary><p>Coordinates are C/A/R mixture weights in normalized bounded parameter space; the triangle is drawn schematically. Interpolation facets join displayed transformed heights. They are not additional simulator evaluations, measured feasible regions, or confidence bounds.</p><div id="slice-sources" class="source-links"></div><p id="slice-identity"></p></details>
+      </section>
+      <div id="workspace" hidden>
+      <div class="toolbar">
+        <label>Topology<select id="topology"></select></label>
+        <label>Run<select id="run"></select></label>
+        <label>Replay window<select id="window"><option value="screen">Initial screen</option><option value="full">Full four hours</option></select></label>
+        <label>View<select id="view"><option value="3d">Loss in 3D</option><option value="map">Parameter map</option></select></label>
+      </div>
+      <div class="workspace">
+        <section class="scene">
+          <div class="scene-heading"><h2>Initial screening candidates</h2><span id="coverage"></span></div>
+          <p>One dot = one candidate setting evaluated in this run’s initial screen. These are independent screening samples, not successive steps of an optimizer path.</p>
+          <canvas id="landscape" role="img" aria-label="Measured initial candidates projected onto two parameter axes; height shows transformed loss"></canvas>
+          <div class="legend"><span class="feasible">● Feasible</span><span>○ Infeasible</span><span>+ Selected evaluation</span></div>
+          <div class="camera-help"><span>Drag to orbit · Shift-drag to pan · Scroll to zoom · Double-click to reset</span><button id="reset-camera">Reset camera</button></div>
+          <p id="geometry-note"></p>
+        </section>
+        <aside>
+          <h2>At this time</h2><output id="time"></output>
+          <dl><dt>Best feasible loss</dt><dd id="best"></dd><dt>Evaluations at last retained observation</dt><dd id="evaluations"></dd><dt>Geometry coverage</dt><dd>Initial screen only</dd></dl>
+          <h3>Inspect a measured point</h3>
+          <label>Screen candidate<input id="point" type="range" min="0" max="1023" value="0"></label>
+          <p id="point-info"></p>
+          <p class="boundary">Full-run parameter paths were not recorded. Later improvements appear in the timeline; their locations in this map are unknown.</p>
+        </aside>
+      </div>
+      <div class="transport"><button id="play">Play replay</button><label>Scored time<input id="scrub" type="range" min="0" max="1000" step="any" value="1000"></label><output id="position"></output></div>
+      <section class="timeline"><div class="section-heading"><h2>Progress toward better designs</h2><span>Best feasible loss ↓ · full recorded budget</span></div><div id="curve"></div><p id="comparison"></p></section>
+      <section class="targets"><div><h2>Time to target</h2><p>First-passage time: the first recorded feasible evaluation at or below a chosen loss. This table uses the complete four-hour record, independently of the replay cursor. Thresholds are descriptive.</p></div><div class="table-wrap"><table><thead><tr><th>Loss target</th><th id="target-a"></th><th id="target-b"></th></tr></thead><tbody id="targets"></tbody></table></div></section>
+      <details><summary>Evidence and projection</summary><p id="identity"></p><p id="variance"></p><div id="sources"></div><p>Each topology has its own fixed PCA basis. Nearby projected points can be far apart in omitted dimensions. Empty regions are unobserved; no surface or basin boundaries are inferred. Point order is evaluation order, not ancestry.</p></details>
+    </div>
+    </div>
+  </main>
+  <footer>Local evidence viewer · no cluster connection · <a href="../concept-lab/#measured">Earlier measured replay</a></footer>
+  <script type="module" src="./app.mjs"></script>
+  <script type="module" src="./recorded.mjs"></script>
+</body>
+</html>

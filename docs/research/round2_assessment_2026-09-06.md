@@ -77,7 +77,7 @@ produce top-ten performance.
 
 ## Measured visualization outcome
 
-See [the measured replay guide](../concept-lab/MEASURED.md). Actual topology376
+See [the measured replay guide](../explainer/concept-lab/MEASURED.md). Actual topology376
 was reconstructed with zero Objective evaluations and an exact base-hash match.
 EXP091 provides measured loss curves and12sparse vectors across three phases.
 PCA retains77.08% of their variance; it does not reconstruct a path or surface.

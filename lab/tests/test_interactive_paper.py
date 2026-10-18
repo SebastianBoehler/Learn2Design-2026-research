@@ -2,7 +2,7 @@
 import importlib.util
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parents[2] / 'docs/interactive-paper'
+HERE = Path(__file__).resolve().parents[2] / 'docs/explainer/interactive-paper'
 
 
 def load(name):

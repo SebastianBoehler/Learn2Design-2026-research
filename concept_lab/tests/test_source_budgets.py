@@ -12,10 +12,10 @@ def _source_files() -> list[Path]:
     patterns = (
         "concept_lab/*.py",
         "concept_lab/tests/*.py",
-        "docs/concept-lab/*.js",
-        "docs/concept-lab/*.css",
-        "docs/concept-lab/*.html",
-        "docs/concept-lab/chapters/*.js",
+        "docs/explainer/concept-lab/*.js",
+        "docs/explainer/concept-lab/*.css",
+        "docs/explainer/concept-lab/*.html",
+        "docs/explainer/concept-lab/chapters/*.js",
     )
     return sorted({path for pattern in patterns for path in ROOT.glob(pattern)})
 
@@ -27,13 +27,13 @@ def test_new_source_modules_stay_within_soft_line_budget() -> None:
 
 
 def test_tracked_evidence_bundle_matches_authoritative_sources() -> None:
-    tracked = json.loads((ROOT / "docs/concept-lab/data/evidence.json").read_text())
+    tracked = json.loads((ROOT / "docs/explainer/concept-lab/data/evidence.json").read_text())
 
     assert tracked == build_bundle(ROOT)
 
 
 def test_browser_sources_declare_all_evidence_classes() -> None:
-    browser_source = "\n".join(path.read_text() for path in (ROOT / "docs/concept-lab").rglob("*.js"))
+    browser_source = "\n".join(path.read_text() for path in (ROOT / "docs/explainer/concept-lab").rglob("*.js"))
 
     assert 'evidenceBadge("schematic"' in browser_source
     assert 'evidenceBadge("measured"' in browser_source
@@ -55,16 +55,16 @@ def test_legacy_explorer_points_to_the_verified_loss_chapter() -> None:
 
 
 def test_controls_use_native_keyboard_semantics_and_reduced_motion() -> None:
-    browser_source = "\n".join(path.read_text() for path in (ROOT / "docs/concept-lab").rglob("*.js"))
-    styles = (ROOT / "docs/concept-lab/styles.css").read_text()
+    browser_source = "\n".join(path.read_text() for path in (ROOT / "docs/explainer/concept-lab").rglob("*.js"))
+    styles = (ROOT / "docs/explainer/concept-lab/styles.css").read_text()
 
     assert 'type: "range"' in browser_source
     assert "prefers-reduced-motion: reduce" in styles
 
 
 def test_article_shell_is_static_reading_not_a_tutor_interface() -> None:
-    html = (ROOT / "docs/concept-lab/index.html").read_text()
-    browser_source = "\n".join(path.read_text() for path in (ROOT / "docs/concept-lab").rglob("*.js"))
+    html = (ROOT / "docs/explainer/concept-lab/index.html").read_text()
+    browser_source = "\n".join(path.read_text() for path in (ROOT / "docs/explainer/concept-lab").rglob("*.js"))
 
     assert '<nav class="article-contents"' in html
     assert '<aside class="document-toc"' not in html
@@ -79,7 +79,7 @@ def test_article_shell_is_static_reading_not_a_tutor_interface() -> None:
 
 
 def test_article_explains_configuration_power_checks_and_human_reference() -> None:
-    browser_source = "\n".join(path.read_text() for path in (ROOT / "docs/concept-lab").rglob("*.js"))
+    browser_source = "\n".join(path.read_text() for path in (ROOT / "docs/explainer/concept-lab").rglob("*.js"))
 
     for required in (
         "fixed experiment structure",
@@ -104,7 +104,7 @@ def test_article_explains_configuration_power_checks_and_human_reference() -> No
 
 
 def test_swiss_visual_system_avoids_serifs_and_decorative_left_rules() -> None:
-    styles = "\n".join(path.read_text() for path in (ROOT / "docs/concept-lab").glob("*.css"))
+    styles = "\n".join(path.read_text() for path in (ROOT / "docs/explainer/concept-lab").glob("*.css"))
 
     assert "--serif" not in styles
     assert "border-left" not in styles
@@ -113,7 +113,7 @@ def test_swiss_visual_system_avoids_serifs_and_decorative_left_rules() -> None:
 
 def test_learning_article_has_no_eyebrow_labels() -> None:
     browser_source = "\n".join(
-        path.read_text() for path in (ROOT / "docs/concept-lab").rglob("*")
+        path.read_text() for path in (ROOT / "docs/explainer/concept-lab").rglob("*")
         if path.suffix in {".html", ".js", ".css"}
     )
 
@@ -124,8 +124,8 @@ def test_learning_article_has_no_eyebrow_labels() -> None:
 
 
 def test_browser_renders_one_continuous_learning_article() -> None:
-    html = (ROOT / "docs/concept-lab/index.html").read_text()
-    app = (ROOT / "docs/concept-lab/app.js").read_text()
+    html = (ROOT / "docs/explainer/concept-lab/index.html").read_text()
+    app = (ROOT / "docs/explainer/concept-lab/app.js").read_text()
 
     assert '<article id="article-root"' in html
     assert "renderAllSections" in app

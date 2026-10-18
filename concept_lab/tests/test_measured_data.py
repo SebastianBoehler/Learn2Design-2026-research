@@ -49,7 +49,7 @@ def test_reject_modified_source(tmp_path):
 
 
 def test_real_export_reconstructs_local_and_wide_scores():
-    root = Path(__file__).resolve().parents[2]/'docs/concept-lab/data'
+    root = Path(__file__).resolve().parents[2]/'docs/explainer/concept-lab/data'
     row = json.loads((root/'measured-sources/exp091-376-result.json').read_text())
     bundle = json.loads((root/'measured.json').read_text())
     for name, p in row['phases'].items():

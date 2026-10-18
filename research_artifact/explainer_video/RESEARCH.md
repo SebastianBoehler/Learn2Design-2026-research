@@ -28,7 +28,7 @@ Abbreviations for sources:
 | STATUS | repo `STATUS.md` (copy: `research/STATUS.md.txt`) |
 | EVOL | repo `docs/research/current-experiment-evolution.md` |
 | GADE | repo `docs/research/review-20261003/gradient-de-diagnosis-20261006.md` |
-| MEAS | repo `docs/concept-lab/MEASURED.md` |
+| MEAS | repo `docs/explainer/concept-lab/MEASURED.md` |
 | L3D | repo `technical_report/scripts/plot_loss_landscape_3d.py` |
 | DEEP | local `learn2design-basin-deep-dive.md` + `learn2design-basin-deep-summary.json` |
 | BAND | local `learn2design-band-basin-explain.md` |

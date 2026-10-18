@@ -85,7 +85,7 @@ laptop. The focused tests and catalog audit/build were invoked directly through
 ## Simplification and outstanding work
 
 STATUS shrank from620 to130lines; the guide from373 to200. Exact originals and
-hashes are [archived](../../archive/context-20260927/README.md). Current guidance
+hashes are [archived](../history/archive/context-20260927/README.md). Current guidance
 corrects stale427 status, comparator selection, official-versus-discretionary
 gates and the false S/H initialization explanation. A dated correction annotates
 the historical pre-F/U reasoning rather than hiding it.

@@ -98,7 +98,7 @@ which may allow event-only hashes without an additional parameter transfer.
 Neither fact proves negligible overhead: serialization, synchronization and
 shared-filesystem writes still count against the wall-clock budget.
 
-Existing [host snapshot benchmark](../concept-lab/MEASURED.md) measured median
+Existing [host snapshot benchmark](../explainer/concept-lab/MEASURED.md) measured median
 0.257ms and p95 0.374ms for real4×192 host vectors, including local durable write.
 It did not measure GPU transfers or Lustre contention and cannot certify this
 proposed telemetry. Benchmark the precise future schema and then measure its

@@ -33,10 +33,10 @@ checkpoints/
 .worktrees/
 
 # Reviewable local concept-lab evidence exports (no source archives).
-!docs/concept-lab/data/
-!docs/concept-lab/data/measured.json
-!docs/concept-lab/data/measured-sources/
-!docs/concept-lab/data/measured-sources/*.json
+!docs/explainer/concept-lab/data/
+!docs/explainer/concept-lab/data/measured.json
+!docs/explainer/concept-lab/data/measured-sources/
+!docs/explainer/concept-lab/data/measured-sources/*.json
 
 # Local test coverage database.
 .coverage
@@ -48,3 +48,8 @@ checkpoints/
 # Organizer-only submission evaluation tooling
 /tools/submission_evaluation/
 /tests/test_submission_evaluation.py
+
+# Local agent settings and worktree links
+.claude/
+.journal
+!submissions/checkpoints/

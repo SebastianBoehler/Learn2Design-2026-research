@@ -171,7 +171,7 @@ Do not reset, discard, mass-format or overwrite them. No commit/push requested.
 Keep new modules focused, roughly≤300LOC; use existing shared lifecycle pieces
 instead of copying another whole optimizer stack. `.weco/`, deployed bundles and
 raw are historical immutable evidence. Status/guide originals were hash-archived
-under `archive/context-20260927/` before current-context compaction.
+under `docs/history/archive/context-20260927/` before current-context compaction.
 
 System git/make are blocked by Xcode licence acceptance. Working Git executable:
 `/Applications/GitHub Desktop.app/Contents/Resources/app/git/bin/git`.

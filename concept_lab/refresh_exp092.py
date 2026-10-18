@@ -65,4 +65,4 @@ if __name__ == '__main__':
     parser.add_argument('--topology', type=Path, required=True)
     args = parser.parse_args()
     print(json.dumps(refresh(args.canonical)))
-    build(args.canonical, args.topology, Path('docs/concept-lab/data'))
+    build(args.canonical, args.topology, Path('docs/explainer/concept-lab/data'))
