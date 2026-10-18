@@ -31,6 +31,11 @@ Do not delete unfavorable measurements or change frozen gate outcomes. Apply the
 current interpretation above when deciding future work. Select relevant entries
 by research question rather than loading every historical conclusion as a prompt.
 See [research approach](../../docs/agents/research-approach.md).
+
+For the connection to living scientific records and agentic reproducibility,
+see the [Wang et al. citation note](../../docs/research/2026-10-17-living-scientific-records.md).
+It maps the paper's accessible abstract to our artifact structure and distinguishes
+local retention from a verified complete public release.
 # October 8 updated overview
 
 The [full chart report](../../output/pdf/Learn2Design-overview-20261008-full.pdf) and

@@ -250,6 +250,21 @@ do not establish the hidden sampling law or predict leaderboard rank.
 
 ## Supported lessons worth carrying forward
 
+- [October 11 Fable review](../research/2026-10-11-handoff-fable.md) (evidence under
+  `.journal/day-review-20261011/`, gitignored but kept in this checkout): per-chain lock
+  accounting over 59 retained four-hour histories shows that genuine locks (a chain's own
+  descent below 0) come almost only from library transplants (35/59 library-origin slots vs
+  3/218 corpus, 2/114 native, 1/368 kick donors) and are flat-hazard reconfiguration events
+  (10–20 min steps of 0.25–0.4 with mirrors swinging 0↔1), while MAL5-new admits ≈2 library
+  slots per run; prefer library-majority admission and library-sourced kicks, and judge
+  screens by lock-by-35-min rather than merit. Physically, deep designs are series-arm
+  circulator interferometers read out through a second circulator; injected squeezing is
+  decoupled for this class (20 dB changes <1e-6) and quantum noise is ≥85% of every band, so
+  do not spend runs on squeezing, Michelson templates or laser-noise symmetry. The official
+  H100 evaluates only ≈10% more than our A100 per 4 h (official Round 3 counts), so A100
+  results transfer directly. Statistically, a two-seed Round 3 contrast of −0.079 (SE 0.051)
+  replaced a one-seed −0.169; keep two seeds and an outcome-blind cohort before calling a jump.
+
 - The [October 10 optics review](../research/review-20261010/physics-geometry.md)
   narrows the skeleton interpretation. One mirror retained rounded loss after
   180°/360° shifts, but joint tuning shifts worsened it. This does not establish
@@ -287,7 +302,16 @@ do not establish the hidden sampling law or predict leaderboard rank.
   its four-hour run on one context. Use such short screens for admission questions,
   not for endpoint claims. Before reusing a qualification verifier for diagnostic
   contexts, check its hard-coded context. The engineering-seed assertion failed
-  nine successful payloads after they finished. The [02:17 panel9 results
+  nine successful payloads after they finished.
+  The [October 11 block](../research/review-20261010/overnight-block-20261011.md) measured
+  MAL5-new on the ten official Round 3 seed pairs: two seeds average −0.170 versus rank 1's
+  −0.540, with per-case seed SD ≈0.17. A single-seed paired win of −0.169 for the ground-up
+  SPRINGFIRST v2 shrank to −0.112 against two MAL5-new seeds and to −0.036 (SE 0.052) over 26
+  topologies. Confirm a jump with two seeds per case and an outcome-blind cohort before
+  calling it. From identical retained states, re-lock, tuning-step scaling and early
+  cooldown never moved the plateau median by 0.10; injecting the optical-spring motif into
+  finished designs, opening sealed squeezers and a raw unlogged loop also gave no gain.
+  Rank 1 still leads by about 0.30–0.47 within the first hour. The [02:17 panel9 results
   and first MAL5 comparison](../research/2026-10-10-first-mal5-comparison.md) show
   v4 gaining against exact449 on a different cohort. With registered controls,
   complete panel9 gains−0.338595 on8/8,6/8better. MAL5−exact449 completes16/16,

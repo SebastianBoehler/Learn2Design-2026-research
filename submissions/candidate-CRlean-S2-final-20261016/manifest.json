@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "competition": "Learn2Design 2026",
+  "round": "Final (October)",
+  "status": "FINAL PICK by predeclared rule A (Oct 16 09:15 Berlin read) — not uploaded; upload is the human action before 13:59:59",
+  "policy": "CR-lean (clean-room) + COMMIT S2: from progress 0.33, once any chain is locked, keep the 2 best distinct lineages (batch 2); from 0.75 the leader alone; selection and kicks stop.",
+  "zip_path": "run_data/submission-CRlean-S2-final-20261016/learn2design-submission-CRlean-S2-final.zip",
+  "zip_sha256": "846644862e89fda3bcf87c2f8da0b1b470725efb64c2ae4dec88968211bfd897",
+  "zip_bytes": 1361759,
+  "archive_members": [
+    "assets/endpoint_library.json",
+    "requirements.txt",
+    "submission.py"
+  ],
+  "source_sha256": "759c164af626ef38e8cfc0ed9ffa81f104103536024a9009a703752bf9681c5a",
+  "requirements_sha256": "086ad24a079c8dd2d8c0ed7dd1c671764f1c3418ea03fab8324f8ef4695c9cb1",
+  "library_sha256": "42d4af1f82337d4a4a6041dbf1784489cc3d74923467cdd0055bc0d152d51b33",
+  "tested_package": "run_data/day-review-20261011/crlean-s2/package.zip (9d792b42…), executed 4 h on 20 Galvani A100 + 9 Ferranti H100 topologies",
+  "difference_from_tested": "Module docstring only (attribution sentence removed; attribution in technical_report/sections/attribution.tex). AST without docstrings identical; requirements and library byte-identical; CPU stand-in run identical (302 log lines, 15,057 batches). Builder: .journal/day-review-20261011/debate7/build_s2f_final.py s2",
+  "validator": "tools/validate_submission.py (fdc0ae8d…): VALID, 0 warnings",
+  "decision": "Rule A (handoff 2026-10-15 §2): S2f replaces S2 iff mean(S2f−S2) ≤ 0 and P(better) ≥ 0.8 on ≥ 16 direct pairs. Full read 29 pairs (20 A100 + 9 H100): +0.0059 (SE 0.027), P 0.415, 62% better, median −0.014 → not met → S2 stays the final. Post-commit-only (CUPED, θ 1.02): +0.006 ± 0.017 → S2 and S2f equivalent in expectation.",
+  "evidence": "S2 vs controls: 20 P4 pairs −0.039 (CUPED SE 0.014, P 0.997, 65% better).",
+  "organizer_request_compliance": "Single regular module, one direct OptimizationAlgorithm subclass, only the documented Objective interface, no private attributes, no exec/compile/dynamic loading, no differometor import, assets under ./assets.",
+  "uses_pretrained_weights_or_external_data": true,
+  "previous": "submissions/current/manifest.json (598 = S2f checkpoint)"
+}

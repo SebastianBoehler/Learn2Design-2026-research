@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "competition": "Learn2Design 2026",
+  "round": "Final (October)",
+  "status": "CANDIDATE \u2014 ship rule met; package choice C vs C2 pending C2 stage 2 (\u224817:30); upload requires human approval",
+  "policy": "MAL5-new engine with library-majority admission (14 library transplants, \u22642 per donor topology, 2 natives; no corpus/near audition candidates; ma5 extension off) and library-sourced kicks; 166-entry endpoint library. Package 'malC-lib'.",
+  "zip_path": "run_data/submission-C-20261012/learn2design-submission-C.zip",
+  "zip_sha256": "67f27c9def9f0e247ef051d476f829b944f4247f3ecf713d21e07ac1f54381a7",
+  "zip_bytes": 94843698,
+  "archive_members": [
+    "assets/canonical_index.npz",
+    "assets/dataset.h5",
+    "assets/endpoint_library.json",
+    "requirements.txt",
+    "submission.py"
+  ],
+  "build": "run_data/day-review-20261011/variants/malC-lib/ (source patch on the frozen MAL5-new package 44b6bd48\u2026; see .journal/day-review-20261011/fable-log.md 15:00)",
+  "static_validation": {
+    "tool": "upstream tools/validate_submission.py (sha256 fdc0ae8d4c341b6c493cd1559638246585517f38e171a5c9778fd23f926342e5, fetched Oct 12 07:35)",
+    "result": "VALID (static checks): 0 warnings",
+    "run_local": "CPU run-local 300 s: run_data/day-review-20261011/validator/run-local-cpu-300s.log"
+  },
+  "organizer_request_compliance": "Single regular module, one direct OptimizationAlgorithm subclass, documented Objective API only, no runtime exec/compile, no lab imports, assets under ./assets (the form requested after the Round 2/3 hand repairs; same form as submission 449).",
+  "evidence": {
+    "screen": ".journal/day-review-20261011/fable-log.md (17:10: 5/8 locks by 35 min vs 2/8)",
+    "stage1": "25 committed topologies: C \u2212 MAL5-new \u22120.157 (SE 0.038, 21/25); fresh 15 \u22120.150 (12/15); C \u2212 v2 \u22120.033 (13/25); mean \u22120.241; R3 ten \u22120.282 (scratchpad malC-rows.jsonl; retained under deployments/day-review-20261011-malC-113c695e)",
+    "stage2": "25 pairs (17 second-seed contexts + 8 new default_rng(20261013) topologies): C \u2212 MAL5-new \u22120.106 (SE 0.046, t \u22122.31, p\u22480.015; sign 18/25, p\u22480.022); C \u2212 v2 \u22120.055 (17 pairs). Ship rule met 13:15 Oct 12."
+  },
+  "fallback": "SPRINGFIRST v2 package 74347fa4\u2026 (two-seed cohorts: \u22120.079 R3, \u22120.126 fresh-7 vs MAL5-new)",
+  "supersedes_submission_id": 449,
+  "previous_manifest": "submissions/current/manifest.json",
+  "H100_transfer_verified": false,
+  "notes": "Official H100 \u2248 A100 +10% for this workload (Round 3 evaluation counts). Upload requires explicit human approval; never regenerate submissions/current in place.",
+  "upload_ready": {
+    "prepared_utc": "2026-10-12T11:25Z",
+    "byte_identical_to_executed_runs": true,
+    "executed_runs": "8 screens (malCq-600fe427) + 25 stage-1 (malC-113c695e) + 25 stage-2 (malCs2-6fd97297), all status success with package_sha256 67f27c9d\u2026",
+    "static_validator": "upstream tools/validate_submission.py sha256 fdc0ae8d\u2026 : VALID, 0 warnings (copy beside the zip)",
+    "run_local": "CPU run-local stopped after 5.5 h (CPU too slow for the package's warmups); GPU evidence: 58 successful runs of these exact bytes through the same optimize(objective, random_seed=\u2026) call on fresh Objectives",
+    "portal": "https://submit.learn2design2026.com/competitions/4/#/participate-tab (manual upload by the human)"
+  }
+}

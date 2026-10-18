@@ -1,5 +1,135 @@
 # Current Learn2Design status
 
+**October 18, 11:00 Berlin — post-competition: donor-library chain queued (runs unattended).** Every S2fTX run starts all 16 chains from library donors, and the library is old-simulator depth (median −0.36). Queued with Slurm dependencies: A1 audition check (v1 vs v2 = v1 + Round 3 designs), E1 (S2fTX + v2 on R3), a clean donor factory on 48 non-R3 topologies (2 h, two rounds → libraries v3/v4) and E3/E4 on R3 with those libraries. Rules predeclared in `.journal/day-review-20261011/fable-log.md` (10:45); read with `python fused2/donor_read.py` in each cluster root. Also still running: 16 h S2fT/S2fTX, 8 h S2fTX, screens, polish and stacked xs runs.
+
+**October 17, 18:50 Berlin — post-competition: fast exact simulator.** Same S2fT package, same 10 R3 topologies and official seeds on H100: original simulator −0.419 vs fast exact simulator −0.497 (Δ −0.079, SE 0.022, 9/10 better; ≈5× evaluations); best of 4 fast runs per case −0.552 (rank 1 −0.540). The reference loses up to 1.5e-3 in loss near resonances. [Findings](docs/research/2026-10-17-fast-simulator-findings.md); code `.journal/day-review-20261011/fastsim3/` and `~/Documents/GitHub/differometor-fast`. Final submission 629 unchanged.
+
+**October 16, 13:20 Berlin — final S2fT uploaded:** Codabench submission **629**, account `s_boehler`, file `learn2design-submission-CRlean-S2fT-final.zip`, SHA-256 `9e811bf078dde078645a2d045609ad0c27f87e2208f9820f9385470128e812f3`. User explicitly authorized this upload. S2fT method summary filled and pretrained weights/external data checked **Yes**. Exact ZIP rerun through the official static validator: VALID, zero warnings. By 13:30 Berlin the portal table and official submission record both show **Submitted** after reload; no score or error. This confirms receipt, not completed hidden evaluation. Checkpoint 598 preserved in history. [Receipt](run_data/final-upload-20261016/receipt-629.json), [portal screenshot](run_data/final-upload-20261016/portal-629.png).
+
+**October 16, 13:15 Berlin — FINAL PICK S2fT (amended tail rule PASS: clone − leader −0.0068, 12/13 better, 14 runs, no failures).** Upload `run_data/final-upload-20261016/UPLOAD-THIS/learn2design-submission-CRlean-S2fT-final.zip` (9e811bf0…, VALID) before 13:59:59; the human uploads. Live until then: 598 (S2f).
+
+**October 16, 09:20 Berlin — final decision at 13:20, upload shortly before 13:59:59 (human):** live checkpoint Codabench 598 = S2f (df57d7f0…). Rule A full read (29 direct pairs): S2f − S2 +0.006 ± 0.027 → not met → **S2 is the pick** (S2 ≡ S2f post-commit). Amended rule (09:16, before data): **S2fT replaces S2 iff ≥6 runs, clone − leader ≤ −0.005, ≥70% better, no failures** (14 runs, done ≈13:20). Final zips (attribution moved out of code into technical_report/sections/attribution.tex; docstring-only, AST-identical, VALID) in run_data/final-upload-20261016/: S2-final 84664486…, S2fT-final 9e811bf0…, S2f-final 09ef136b….
+
+**October 16, 09:00 Berlin — S2f checkpoint uploaded:** Codabench submission **598**, account `s_boehler`, file `learn2design-submission-CRlean-S2f.zip`, SHA-256 `df57d7f0bef067ff48fbae2e5cdcd1ed8a978620769ddb12f904b5255f57c5a8`. One-sentence method summary filled; pretrained weights/external data checked **Yes** because the archive includes our optimized endpoint library. Portal status **Submitting** persisted after reload; no score. User explicitly authorized upload before the separate end-to-end validator and five-checker compliance review complete. Static validator rerun: VALID, zero warnings. Prior checkpoint 557 preserved in history. [Receipt](run_data/final-upload-20261016/receipt.json).
+
+**October 16, 07:30 Berlin — final pick S2f (by the predeclared rules), upload pending the human:** overnight variants did not beat S2f (S2fL +0.010, S2fH +0.027 on 21 direct pairs each). S2f vs S2: −0.046 on 10 direct pairs (80% better), S2f vs controls −0.063 on 21. Zip `run_data/submission-CRlean-S2f-20261015/learn2design-submission-CRlean-S2f.zip` (df57d7f0…, VALID). [Report](output/pdf/Learn2Design-final-pick-20261016.pdf).
+
+**October 15, 23:55 Berlin — overnight push for rank 1:** two new S2f variants run overnight, paired directly with S2f on identical topologies and seeds: **S2fL** (commit at progress 0.42) and **S2fH** (structured basin hops after the commit). Galvani: S2fL 2970560–71, S2fH 2970586–97, then s2fd/s2fe/s2fr (reniced, nothing cancelled). Ferranti H100: S2fH 477556–64, S2fL 477565–73. A variant replaces S2f only under the rule fixed in the fable-log at 23:30; read with `.journal/day-review-20261011/tools/night_read.py`. S2f stays the default final; the human uploads before 13:59.
+
+**October 15, 23:10 Berlin — start here: [handoff: commit wins; pick the final and upload](docs/research/2026-10-15-handoff.md).** Current upload 557 = CR-lean (clean-room). COMMIT (after a lock at progress 0.33 keep the 2 best lineages, then the leader) is the first post-lock change that improves 4 h results: S2 −0.039 vs controls (20 pairs, P 0.997); **S2f** (+ fresh Adam moments) −0.054 (12 pairs) and −0.096 vs CR-lean on H100 (6), beating S2 on 5/6 identical H100 contexts. S2f staged as the leading candidate (`submissions/candidate-CRlean-S2f-20261015/`, df57d7f0…). S4/S2fe/S2fr worse so far. Final pick Fri morning by predeclared rules; the human uploads before 13:59. Galvani now uses an sbatch chain only (srun gap-fill jobs were lost in the Oct 15 09:02 controller outage).
+
+**October 14, 23:28 Berlin — checkpoint uploaded:** **Codabench submission 557 = CR-lean + LC16 library**, explicitly selected and authorized by the human. Portal account `s_boehler`; file `learn2design-submission-CRlean-LC16.zip`; SHA-256 `40f047074849139f7b5ff95a020b0278d5f5ad70ba746b81e1b79b2a60509fad`. Observed status **Submitting**; validity check pending, no score. Current manifest updated; L (540), observed **Submitted**, preserved in `submissions/history/submission-540.json`. Current official static validator: VALID, zero warnings; 32 focused tests and all 2,419 repository tests pass. Artifact, doctor, campaign and compilation checks pass after completing required source/requirements hashes in the manifest. CR-lean simulated equivalence passes; exact four-hour GPU performance remains unconfirmed. [Receipt](run_data/submission-CRlean-LC16-20261014/receipt.json). No cloud action.
+
+**October 14, 00:30 Berlin — interactive paper (private artifact, not shared):** [docs/interactive-paper/](docs/interactive-paper/README.md). All 335 L-library designs rebuilt on CPU from stored parameters (333 within 1e-3 of stored loss; two older T650941223 entries differ by ≤0.009; all feasible). Library association, not a controlled test: median loss by arms ≥3 MW is −0.276 (0, n=14), −0.326 (1), −0.328 (2), −0.353 (3+, n=52); 322/335 have a circulator joining two arms >1 MW (median −0.337) vs 13 without (+0.16). No cloud, portal or submission change.
+
+**October 13 evening overview:** [eight-page report with updated plots](output/pdf/Learn2Design-overview-20261013-evening.pdf)
+and [evidence summary](docs/research/overview-20261013-evening.md), local cutoff 22:18 Berlin.
+Includes L's 46 matched pairs, complete R/J panels, fork5, H100 qualification and partial S screens.
+No cloud or portal readback was made for this report.
+
+**Start here (October 14, 07:50 Berlin):** [handoff: coverage is the lever](docs/research/2026-10-14-handoff.md).
+Submission 540 = L (attributed) is current; LC16 −0.051 vs L at 4 h (stage 2 running); clean-room rewrite under
+equivalence test; donor factory running. Deadline Fri 16 Oct 13:59:59 Berlin.
+Previous: [overview: where we stand](docs/research/2026-10-13-overview.md).
+C2 −0.309 on the Round 3 cases (≈3rd); H rejected, J null; candidates L (library harvest), R (LR ramp-in
+at handover) and K-share under predeclared rules; bench/fork5 diagnostics; freeze Oct 14 12:00.
+Previous: [handoff: from capture to depth](docs/research/2026-10-12-handoff-fable.md).
+
+October 12, **14:19 Berlin**: **candidate C uploaded as Codabench submission 509** with explicit user approval. Portal account `s_boehler`, file `learn2design-submission-C.zip`, SHA-256 `67f27c9def9f0e247ef051d476f829b944f4247f3ecf713d21e07ac1f54381a7`. Portal status **Submitting** after reload; no official score yet. Static validator rerun: VALID, 0 warnings. Current manifest updated; 449 preserved in `submissions/history/submission-449.json`. C2/E/F campaign decisions remain separate.
+
+October 11, **14:30 Berlin** (Fable thread): **three launches into free capacity, no upload.**
+(1) Second optimizer seed 2026101202 for the paired fresh-7 cohort (`default_rng(20261012)`):
+v2 `fr2v2s2-863cd412` (2956444–2956450) and MAL5-new `fr2m5s2-9ad6df23` (2956452–2956458),
+ends ≈16:20–17:50. (2) **8 h asymptote measurement** on the ten official Round 3 seed pairs,
+budget 28,800 s: MAL5-new `m5r3long-708ba2f0` (2956642–2956651, ends ≈22:40) and v2
+`sf2r3long-77f58bb6` (queued behind the 15:40 slots). Decision rule: 8 h means ≤ −0.45 →
+our class reaches rank-1 depth given time, work on lock time/capture; ≈ −0.3 → class ceiling
+binds. Official CSVs show our Round 3 package made 128k–147k evaluations on the H100 versus
+120k–135k for MAL5-new on A100: the official clock is only ≈10% faster, so A100 results
+transfer almost directly and the 8 h runs are not an H100 proxy. Offline physics on the
+deepest design (T460626202, −0.566): a grid-wide coupled multi-cavity network (two 3.49 MW
+4 km legs joined through a circulator, pumped via a 0.69 MW leg, ~20 critical mirrors;
+squeezers contribute nothing; light pair worth 0.16). Statistician review: G1 (capture) ≈0.08,
+G1+G2 fixed ≈ −0.30…−0.34, class ceiling G3 ≈0.2 is the largest term; rank 1 saturates by 2 h.
+Log: `.journal/day-review-20261011/fable-log.md`; reviews under
+`.journal/day-review-20261011/review-fable/`. Submission 449 stays current.
+
+October 11, **15:30 Berlin**: **two seeds on the official Round 3 cohort: v2 −0.248 vs MAL5-new
+−0.170 (v2−MAL5 −0.079, SE 0.051, 7/10; rank 1 −0.540).** v2's second seed missed cases 2/5/10
+(+0.06/−0.01/+0.12). [Table](.journal/day-review-20261011/paired-r3-two-seed-1530.md). Candidate
+builds queued behind the 15:40 slots: fork2 penalty-continuation probes, candidate C
+(library-majority admission; lock accounting shows 35/59 library-origin slots lock vs 3/218
+corpus and 2/114 native), candidates A (audition cap 1800 s) and B (A + later selection +
+post-lock LR cut) on a committed 25-topology cohort with frozen MAL5-new baselines. Physics
+review: deep designs are series-arm circulator interferometers; a third arm in series is the
+plausible 0.2–0.3 lever; injected squeezing is dead for this class (20 dB changes <1e-6).
+Submission 449 stays current. 16:00: one v2 8 h job (R3 case 3, 2956684) was cancelled at release by an srun transport
+error; the human authorized a single replacement (`sf2r3l03r`), failed attempt preserved.
+
+October 11, **16:35 Berlin**: **candidate C (library-majority admission) passes its screen gate
+early.** On Round 3 cases 1–3 (2100 s) admission finished in 943–1022 s with 14 library slots
+(MAL5-new: 1593–3605 s, ≈2 library slots) and two of three screens were below 0 at 35 min
+(MAL5-new lock-by-35 rate ≈0.2). C's 25-topology stage 1 is dispatched behind A and B.
+fork2 (penalty-continuation probes, 16 × 2100 s) is dispatched after a passing CPU smoke.
+Offline negatives today: arm-count census (depth does not track the number of 3.5 MW arms,
+n=75), detuned output-cavity readout scans on the deep and on the case 9 design, low-frequency
+reweighting continuation. Fresh-7 cohort seed 1: v2 − MAL5-new −0.127 (6/7). Log:
+`.journal/day-review-20261011/fable-log.md`. Submission 449 stays current.
+
+October 11, **17:10 Berlin**: **candidate C screen complete: below 0 at 35 min on 5/8 cases
+versus 2/8 for MAL5-new on identical seeds; better on 8/8 (means +0.02 vs +0.23).** Admission
+15–17 min with 14 library slots in every run. Kill-gate evidence only; C's 25-topology 4 h
+stage 1 is queued (behind A/B by age priority). Submission 449 stays current.
+
+October 11, **17:35 Berlin**: **fresh-7 outcome-blind cohort with two seeds: v2 −0.237 vs
+MAL5-new −0.098 (Δ −0.126, SE 0.085, 5/7).** Together with the two-seed Round 3 contrast
+(−0.079, SE 0.051) the pooled two-seed estimate over 17 topologies is ≈ −0.10 for v2, so by
+the predeclared rule v2 is the current safety-net candidate (not uploaded; validator run
+pending; human approval required). Submission 449 stays current.
+
+October 11, **22:35 Berlin**: **8 h asymptote measured: MAL5-new on the ten official Round 3
+seed pairs reaches −0.234 at 8 h (−0.142 at its 4 h mark; two-seed 4 h baseline −0.170; rank 1
+−0.540).** More time deepens already-locked runs (case 2 → −0.655, beating rank 1 there) and
+does nothing on the never-locking cases 4/8/9. The ceiling is basin discovery on hard
+topologies, not budget. v2 8 h (9 cases) ends ≈23:40. Submission 449 stays current.
+
+October 11, **23:55 Berlin**: **v2 8 h asymptote (9/10 R3 cases): −0.363 at 8 h versus −0.227
+at its 4 h mark (rank 1 −0.534 on the same cases); cases 2 and 6 beat rank 1 (−0.556, −0.619).**
+Stuck runs locked late (case 1 −0.065 → −0.498), so for v2 the 4 h ceiling is capture rate
+(chain-hours in the search state), not refinement. Overnight: C stage 1 (25 × 4 h, readout
+≈08:00), B (≈03:45), fork2 re-run (≈04:45), case-3 replacement (≈07:40). Submission 449 stays
+current; v2 remains the fallback candidate.
+
+October 12, **03:55 Berlin**: **A and B stage 1 complete on the committed 25-topology cohort: both ≈
+MAL5-new (A −0.030 ± 0.020, B −0.014 ± 0.022 vs paired MAL5-new; both ≈ +0.10 behind v2).** fork2
+penalty-continuation probes negative at both states (no new locks). C stage 1 (25 running) reads
+≈06:00; C2 screen (library 166 → 203) running. Submission 449 stays current; v2 remains the fallback.
+
+October 12, **07:25 Berlin**: **candidate C (library-majority admission) passes stage 1: −0.157
+versus paired MAL5-new over 25 committed topologies (SE 0.038, 21/25; fresh 15: −0.150, 12/15) and
+−0.033 versus v2 (13/25).** C mean −0.241; Round 3 ten-case mean −0.282 (rank 1 −0.540). Stage 2
+(second seed on 17 paired contexts + 8 new outcome-blind topologies with MAL5-new controls) is
+launching; C2 (library 203) stage 1 reads ≈08:30. A and B were null; fork2 negative; D screen 3/8.
+No upload yet; C is the leading candidate, v2 the fallback. Submission 449 stays current.
+
+October 12, **07:45 Berlin**: submission preparation started with the human's approval: upstream
+validator fetched; static checks VALID with 0 warnings for candidate C, C2, v2 and 449; C's package
+form matches the organizer-requested regular module (same form as 449). Draft manifest at
+`submissions/candidate-C-20261012/`. C stage 2 (33 jobs) running, readout ≈13:30; upload needs
+explicit approval. Submission 449 stays current.
+
+October 12, **13:15 Berlin**: **candidate C meets the predeclared ship rule.** Stage 2 alone (25 pairs:
+second seeds on 17 contexts + 8 new outcome-blind topologies) gives C − MAL5-new −0.106 (SE 0.046,
+t −2.31, one-sided p ≈ 0.015; sign test 18/25, p ≈ 0.022); pooled over 50 pairs ≈ −0.13. C − v2
+−0.033 (stage 1, 25) and −0.055 (stage 2, 17). Stage-2 mean −0.284 (new 8: −0.301 vs MAL5-new
+−0.182). C2 (C + library 203) stage 2 reads ≈17:30 and decides the package; candidates E/F (depth
+within 4 h) run stage 1 tonight. Upload needs explicit approval; submission 449 stays current.
+
+**New thread start here (October 11, 11:40 Berlin):** [handoff for review and next
+breakthrough](docs/research/2026-10-11-handoff-fable.md): the challenge, competition and
+bound, what moved the score, the last 24 h of experiments, live runs (34/36 GPUs) with free
+slots at 12:35/13:30/14:20/15:40, and the launch/retain/readout tooling.
+
 **October 8 full overview:** [25-page chart report](output/pdf/Learn2Design-overview-20261008-full.pdf)
 and [evidence summary](docs/research/overview-20261008-full.md), frozen at 20:06 Berlin
 in the annotated October 5 design. Includes 209 recent four-hour endpoints, 89 added
@@ -34,6 +164,120 @@ for the last24 are being downloaded and checked in one owned local retainer;
 full C/R/CR performance remains pending. Keep Claude’s separate gap-fill
 diagnostics outside this four-hour panel. Submission449 stays current.
 [Terminal accounting and retention](docs/research/review-20261010/first-wave-closure.md).
+
+October 11, **11:25 Berlin**: **v2 is not a robust breakthrough: pooled over 26 topologies
+it is −0.036 versus MAL5-new (SE 0.052; median −0.099; 16/26 better).** Confirmation jobs
+2955537–2955548 all COMPLETED0:0 with matching hashes. Eight outcome-blind new topologies:
+v2 −0.103 versus MAL5-new −0.038 (−0.065, 5/8, SE 0.055). Four further primaries: +0.188
+(1/4; T63579780 +0.198 versus −0.382). By cohort: Round 3 −0.112 (vs two-seed MAL5-new,
+7/10), new topologies −0.065 (5/8), primaries +0.087 (4/8). The 08:15 −0.169 was inflated
+by MAL5-new's weak first Round 3 seed. v2's second Round 3 seed (~12:35) and seven paired
+new topologies (~14:20) remain. No submission change is supported.
+
+October 11, **10:08 Berlin**: **correction: against a two-seed MAL5-new baseline, v2's
+Round 3 gain shrinks to −0.112 (7/10, SE 0.057).** The MAL5-new second seed (2955314–
+2955323, all COMPLETED0:0, hashes match) averages −0.227 versus −0.113 for seed 1; case 2
+alone moves +0.298 → −0.440. Per-case seed noise SD ≈0.17. Two-seed MAL5-new mean −0.170;
+v2 seed 1 −0.282. v2's second seed ends ~12:35. v3 screens (dataset donors) were equal or
+worse than v2 on Round 3 cases 2–5 at 30 min; v3 is dropped. Paired v2/MAL5-new runs on
+seven new topologies from `default_rng(20261012)` (fr2v2-3383fba6, fr2m5-9ca44b1e) end ~14:20.
+
+October 11, **08:37 Berlin**: v2 second optimizer seed (official +1000003) runs 4 h on
+all ten Round 3 cases (sf2seed2-a9408528, ends ~12:35), pairing with the MAL5-new second
+seed (ends ~10:05). SPRINGFIRST v3 (5f3b8df9…, dataset donors 7–9 characters away plus
+library and constructed families) screens 2100 s on Round 3 cases 2–5 (sf3screen-643f6c63).
+
+October 11, **08:15 Berlin**: **SPRINGFIRST v2 beats MAL5-new by −0.169 at 4 h on the
+ten official Round 3 cases (7/10 better).** Jobs 2955163–2955172 and 2955175–2955178 all
+COMPLETED0:0 with matching hashes. Round 3 means at 15/30/60/120/180/240 min: v2
++0.391/+0.190/−0.045/−0.184/−0.239/**−0.282**; MAL5-new +0.833/+0.286/+0.198/−0.024/
+−0.075/−0.113; rank 1 −0.54, rank 2 −0.44, rank 3 −0.238 at 4 h. Per case: median −0.127,
+one-case-omission −0.205 to −0.097, SE 0.089 (one seed each); case 2 swings +0.298 → −0.523.
+v2 loses on cases 1, 4, 5 (+0.07 to +0.16). Every survivor kept its protected motif; the
+library-routed family produced the best chain on 8/10. Four primaries: −0.014 versus
+MAL5-new (3/4). Confirmation on eight fresh topologies plus four primaries (2955537–
+2955548) ends ~11:20; the MAL5-new second seed on Round 3 ends ~10:05. A100, not H100.
+[Paired readout](.journal/day-review-20261011/paired-4h-0815.md). No upload.
+
+October 11, **07:20 Berlin**: **squeeze-on probe negative; SPRINGFIRST v2 screens lead
+early.** Twelve 2100 s probes (2955437–2955448, all COMPLETED0:0) scanned opening each
+squeezer, db and angle on finished MAL5-new designs (ten Round 3 cases, two primaries),
+then ran 800 Adam steps beside an unmodified control: best squeeze variant minus control
+mean −0.0016 (−0.0115 to +0.0025), better by >0.01 on 1/12. Sealed ports are dark or sealed
+by core mirrors; squeezing does not explain rank 2's 120–180 min drop for these designs.
+v2's nine screens (2955041–2955049) lead v1 on 6/9 and average +0.10 at 30 min on Round 3
+cases 1–5 (v1 +0.27, MAL5-new +0.26, rank 1 −0.14); its 4 h runs end ~08:10.
+
+October 11, **06:00 Berlin**: **SPRINGFIRST v1 four-hour result is negative.** All 16
+runs (2954993–2955008) COMPLETED0:0 with matching hashes. On the ten Round 3 cases v1
+means +0.538/+0.289/+0.171/+0.102/+0.043/−0.002 at 15/30/60/120/180/240 min versus
+MAL5-new +0.833/+0.286/+0.198/−0.024/−0.075/−0.113: an early lead that is gone by 30 min
+and a 4 h loss of +0.111 (4/10 better). Six primaries: +0.032 versus tonight's MAL5-new
+(3/6). Random wiring around a constructed spring does not reach good basins. v2 (14 runs)
+ends ~08:10. A squeeze-on probe is being built: rank 2 drops ~0.27 between 120 and 180 min
+on 10/10 cases, motif-less designs gain 0.32–0.34 from squeezing, and deep designs use none.
+MAL5-new second optimizer seed (official +1000003) runs on the Round 3 cases
+(2955314–2955323). [Paired readout](.journal/day-review-20261011/paired-4h-0610.md).
+
+October 11, **04:07 Berlin**: **same-cohort gap measured: MAL5-new −0.113 versus
+rank 1 −0.540 on the ten official Round 3 topology/optimizer seed pairs** (A100, 4 h,
+jobs 2954746–2954755, all COMPLETED0:0 with matching result hashes; full-history
+retention running). Means at 15/30/60/120/180/240 min: MAL5-new +0.83/+0.29/+0.20/
+−0.02/−0.08/−0.11; rank 1 −0.08/−0.24/−0.35/−0.49/−0.51/−0.54; rank 2 +0.11/+0.05/
+−0.05/−0.13/−0.40/−0.44; our official Round 3 entry +0.50/+0.45/+0.39/+0.31/+0.22/
++0.18. MAL5-new improves our entry by ≈0.29 on identical cases (about rank 6–7 on
+that board) but loses to rank 1 on 9/10 and to rank 2 on 10/10; our old entry still
+beats it on 3/10 cases. Caveats: A100 not H100; libraries hold
+R3-derived designs for other topologies. Eight new-topology controls average −0.039.
+[Paired readout script](.journal/day-review-20261011/paired_4h_readout.py).
+SPRINGFIRST v2 (protected motif, library-routed half; 74347fa4…) now runs 4 h on all
+ten Round 3 cases (2955163–2955172) and four primaries (2955175–2955178).
+
+October 11, **01:53 Berlin**: **ground-up SPRINGFIRST constructor screened; 16
+four-hour runs launched.** v1 (`run_data/day-review-20261011/springfirst/package.zip`,
+3401e6c0…) builds motif-containing skeletons from the topology string and skips the
+audition. Its eight completed 2100 s screens beat our Round 3 entry on 5/5 official
+cases at 15 and 30 min and beat MAL5-new at 15 min on all three primaries tested, but
+trail rank 1 by about 0.3–0.6 at 30 min; many survivors lose the constructed motif.
+The motif-injection probes (six jobs) were negative: injected finished designs end
+slightly worse than their own controls after 950 steps. Jobs 2954993–2955008 run v1
+for 4 h on all ten Round 3 cases (paired with wave-1 MAL5-new on identical seeds) and
+six primaries (paired with existing MAL5-new endpoints); endpoints ~06:05. A v2 with
+protected motif coordinates and library-based skeletons is being built.
+[Screen readout](.journal/day-review-20261011/springfirst/screen-readout.md).
+
+October 11, **01:25 Berlin**: **fork kill gates complete: all three descent operators
+fail.** 24 jobs (2954825–2954848) COMPLETED0:0, each running control, re-lock
+(tunings/powers/squeezing only for 100 steps), tuning steps ×0.1 and early cooldown
+for 280 steps from identical retained MAL5-new chain states at audition end, +40 min
+and 120 min on the primary eight. No operator lowers the median chain by ≥0.10 on any
+topology at any time point; mean effects are −0.03 to +0.013. The +0.4 plateau is
+not a step-size or annealing artifact. [Readout](.journal/day-review-20261011/forks/fork-readout.md).
+The eight 8 h runs 2954756–2954763 were cancelled at 01:01 on the human's explicit
+authorization to free slots for the ground-up SPRINGFIRST constructor; its nine 2100 s
+screens (2954925–2954933) and six motif-injection probes (2954917–2954923) run.
+
+October 11, **00:35 Berlin**: **all 60 daytime four-hour endpoints now validate**,
+including all 30 corrected C/R/CR science runs (retainer restarted 22:48 after the
+earlier one stopped mid-download; ownership in `qualification-repair/retention-active-2249.json`).
+Primary means are unchanged: CR −0.1825, MAL5-new −0.1750, MAL4-old −0.1531,
+R −0.1504, L −0.1442, C −0.1167. C/CR admitted 0/240 block children and L's
+repairs were never admitted. The C−MAL4-old near-replicate implies run noise
+≈0.10, so an 8-topology panel resolves only ≈0.135; no policy contrast is
+resolved. [Panel review](https://claude.ai/artifact/Wj9H9gJtcER1MSGMAV7QoV),
+[explainer](https://claude.ai/artifact/AfF3DPgbHeQBvLZS7DMdAf). 24 fork-test jobs
+(2954825–2954848) run operator kill gates from identical retained chain states.
+
+October 10, **23:55 Berlin**: **block wave 1 RUNS: 26 unchanged MAL5-new science
+jobs** (ZIP 44b6bd48…), human-approved launch of the [October 11 block plan](docs/research/review-20261010/overnight-block-20261011.md).
+Ten use the official Round 3 topology/optimizer seed pairs (4 h; same-cohort gap to
+rank 1), eight repeat the primary panel at 2026101001 with an 8 h budget (value of
+compute), eight use new topologies from `default_rng(20261011)` (4 h controls).
+Jobs 2954746–2954771 started 23:55; infra gate 2954739 COMPLETED0:0. Deployment
+copy admits 28,800 s science and releases without a qualification gate. Earlier a
+raw-callable probe (2954688–2954691) measured no throughput gain: logged and raw
+batch-8 paths both 8.3–9.2 evaluations/s, batch ≥16 out of memory on A100.
+No upload; submission449 stays current. [Launch receipt](.journal/day-review-20261011/wave1/LAUNCH.json).
 
 October 10, **22:34 Berlin**: **all11 gap-fill diagnostics are retained and
 hash-verified; preregistered readout complete.** Slurm: jobs01–02 COMPLETED0:0

@@ -1,0 +1,195 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Transplanted Interferometers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="paper.css">
+
+<div class="page">
+<header class="masthead">
+  <p class="kicker">Learn2Design 2026 · interactive paper · evidence cutoff 13 Oct 2026, 22:18 Berlin</p>
+  <h1>Deep detectors are found by transplanting, not by descent</h1>
+  <p class="lede">Every topology in this challenge is a random 3&times;3 grid of optics. Gradient descent from a random start stalls near Voyager-level sensitivity. Our best runs instead start from deep designs found on <em>other</em> grids, move them onto the new one, and re-lock them. This page lets you inspect the designs, the runs and the decisions behind that claim.</p>
+  <div class="hero">
+    <figure class="hero-grid">
+      <svg id="hero-svg" role="img" aria-label="Grid diagram of the deepest library design"></svg>
+      <figcaption id="hero-cap">Loading design T460626202 …</figcaption>
+    </figure>
+    <dl class="hero-facts" id="hero-facts">
+      <div><dt>Library designs recomputed</dt><dd id="f-designs">335</dd></div>
+      <div><dt>Grids, with rotations</dt><dd id="f-topos">108</dd></div>
+      <div><dt>C2 on the Round 3 cases</dt><dd>−0.309</dd></div>
+      <div><dt>Locks from library starts</dt><dd>35 / 59</dd></div>
+    </dl>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <ol>
+    <li><a href="#problem">The problem</a></li>
+    <li><a href="#gap">Where the gap opens</a></li>
+    <li><a href="#evolution">How the method evolved</a></li>
+    <li><a href="#atlas">Topology atlas</a></li>
+    <li><a href="#physics">What deep designs do</a></li>
+    <li><a href="#locks">Why transplants work</a></li>
+    <li><a href="#panels">Paired evidence</a></li>
+    <li><a href="#ruled-out">Ruled out</a></li>
+    <li><a href="#reproduce">Reproduce it</a></li>
+  </ol>
+</nav>
+
+<main>
+<section id="problem">
+  <h2><span class="sn">1</span> The problem: a detector on a 3&times;3 grid</h2>
+  <p>Each topology fixes which component sits in each cell. The nine interior cells hold beamsplitters or directional beamsplitters (circulators). The twelve boundary cells hold lasers, squeezers, detectors or balanced homodyne readouts. Every cell carries mirrors on its faces, and neighbouring mirrors are joined by free spaces up to 4&nbsp;km long. The optimizer tunes about 190 continuous parameters: reflectivities, tunings, masses, lengths, laser powers and squeezing.</p>
+  <div class="split">
+    <div class="split-main">
+      <div class="controls" role="group" aria-label="Choose a topology">
+        <label for="topo-input">Topology string</label>
+        <input id="topo-input" spellcheck="false" autocomplete="off" value="HAAFGDDHB-LLSSLHSLLSLL">
+        <div class="chips" id="topo-chips"></div>
+      </div>
+      <svg id="decoder-svg" role="img" aria-label="Decoded topology grid"></svg>
+    </div>
+    <aside class="split-side">
+      <h3>Reading a topology string</h3>
+      <p class="mono small" id="decoder-text"></p>
+      <ul class="legend-list">
+        <li><span class="g g-bs"></span><b>A–D</b> beamsplitter, facing left/right/top/bottom</li>
+        <li><span class="g g-dbs"></span><b>E–H</b> directional beamsplitter (circulator)</li>
+        <li><span class="g g-L">L</span> laser, up to 200 W</li>
+        <li><span class="g g-S">S</span> squeezer, up to 20 dB</li>
+        <li><span class="g g-D">D</span> detector</li>
+        <li><span class="g g-H">H</span> balanced homodyne readout</li>
+      </ul>
+    </aside>
+  </div>
+  <div class="eq">
+    <p><b>Loss.</b> Roughly the average over 50 frequencies from 20&nbsp;Hz to 5&nbsp;kHz of log<sub>10</sub>(design noise / Voyager noise). Zero is Voyager. −0.30 means half the strain noise at every frequency.</p>
+    <p><b>Score.</b> For each of ten hidden topologies, the lowest loss of any physically feasible design logged within 14,400&nbsp;s. The leaderboard averages the ten.</p>
+    <p><b>Feasibility.</b> Hard limits on optical power: about 3.5&nbsp;MW on arm mirrors and 2&nbsp;kW on soft-limited ports. A design that breaks one does not count, however sensitive.</p>
+  </div>
+</section>
+
+<section id="gap">
+  <h2><span class="sn">2</span> Where the gap opens</h2>
+  <p>On the ten official Round 3 topologies, rank 1 already averages −0.24 after 30 minutes. Our Round 3 submission was still at +0.45 then. Most of the remaining distance to rank 1 is decided in the first hour: after minute 60, C2 deepens about as fast as rank 1 does.</p>
+  <div class="controls" role="group" aria-label="Choose view">
+    <div class="seg" id="gap-seg"></div>
+  </div>
+  <div class="split">
+    <figure class="split-main fig"><svg id="gap-svg" role="img" aria-label="Best feasible loss over the scored clock"></svg>
+      <figcaption id="gap-cap"></figcaption></figure>
+    <aside class="split-side">
+      <svg id="gap-topo" role="img" aria-label="Topology for the selected case"></svg>
+      <table class="kv" id="gap-table"></table>
+    </aside>
+  </div>
+  <p class="note">Official curves: organizer H100 runs, one optimizer seed per case, checkpoints at 15–240 min. Local C and C2: our A100 runs, two optimizer seeds per case on the same topology seeds. Hardware and seed scope differ, so this diagnoses the gap and does not predict hidden-topology rank. Other teams are shown by rank only.</p>
+</section>
+
+<section id="evolution">
+  <h2><span class="sn">3</span> How the method evolved</h2>
+  <p>Twelve stages, from optimizer resets in September to library admission in October. Each stage was kept or dropped by a paired comparison against the previous one. Pick a stage to see what changed and what it scored.</p>
+  <div class="evo">
+    <ol class="evo-rail" id="evo-rail"></ol>
+    <article class="evo-card" id="evo-card" aria-live="polite"></article>
+  </div>
+  <figure class="fig"><svg id="evo-svg" role="img" aria-label="Score by stage"></svg>
+    <figcaption>Loss by stage. Filled marks are official leaderboard means; open marks are local means on the stated cohort, so cohorts differ between marks. Lower is better.</figcaption></figure>
+</section>
+
+<section id="atlas">
+  <h2><span class="sn">4</span> Topology atlas: every design in the library</h2>
+  <p>The submitted package carries an endpoint library: the deepest feasible designs our runs found, with all parameters. We rebuilt each one from those raw parameters, recomputed its loss, and traced the carrier power in every element. Hot 4&nbsp;km arms show in red. Click any point to inspect a design.</p>
+  <p class="note">Donors come from our own runs on topologies we generated from random seeds and on the ten retired Round 3 evaluation topologies the organizers published. Some entries are exact quarter-turn rotations of a donor design. No private topology information is used.</p>
+  <div class="controls atlas-controls" role="group" aria-label="Atlas filters">
+    <div class="seg" id="atlas-y"></div>
+    <label class="check"><input type="checkbox" id="atlas-series"> only designs where a circulator joins two hot arms</label>
+    <span class="mono small" id="atlas-count"></span>
+  </div>
+  <div class="split atlas-split">
+    <figure class="split-main fig"><svg id="atlas-svg" role="img" aria-label="Scatter plot of library designs"></svg>
+      <figcaption id="atlas-cap"></figcaption></figure>
+    <aside class="split-side inspector" id="inspector">
+      <svg id="insp-svg" role="img" aria-label="Selected design"></svg>
+      <div id="insp-body"></div>
+    </aside>
+  </div>
+  <figure class="fig"><svg id="arms-svg" role="img" aria-label="Loss by number of arms above 3 MW"></svg>
+    <figcaption id="arms-cap"></figcaption></figure>
+</section>
+
+<section id="physics">
+  <h2><span class="sn">5</span> What deep designs do</h2>
+  <p>The deepest designs share one mechanism. A single carrier runs through two 4&nbsp;km arms <em>in series</em>, both at the 3.5&nbsp;MW limit, joined by a circulator. A Michelson delivers √2 of one arm's signal to its dark port; two arms in series deliver twice that. A second circulator forms the signal-extraction cavity, and a resonant pair of 10&nbsp;g mirrors squeezes the light ponderomotively. Remove one piece and the design collapses. The ablations below were measured offline on two Round 3 case designs.</p>
+  <div class="controls"><div class="seg" id="abl-case"></div></div>
+  <div class="split">
+    <figure class="split-main fig"><svg id="abl-svg" role="img" aria-label="Loss by frequency band, before and after an ablation"></svg>
+      <figcaption id="abl-cap"></figcaption></figure>
+    <aside class="split-side"><ul class="abl-list" id="abl-list"></ul></aside>
+  </div>
+  <div class="callouts">
+    <div><b>Injected squeezing is dead for this class.</b> All four squeezers of T460626202 at 20&nbsp;dB, across a 30° angle scan, move the loss by less than 10<sup>−6</sup>. The readout port returns 99.98% of its own vacuum.</div>
+    <div><b>The "light pair" is a ponderomotive squeezer, not an optical spring.</b> In the deep design it sits on resonance; detuning by 0.03° costs +1.1 to +2.0.</div>
+    <div><b>Prediction, not yet measured:</b> a third arm in series is worth about −0.35 at shot-noise-limited frequencies. Rank 1's −0.68 best case is consistent with three arms. A naive third-arm edit jumped basins (+3.45) and needs a multi-tuning re-lock.</div>
+  </div>
+</section>
+
+<section id="locks">
+  <h2><span class="sn">6</span> Why transplants work: where locks come from</h2>
+  <p>A run "locks" when one chain captures a deep operating point and its loss drops below zero. We traced every lock back to the start it came from. Locks behave like rare reconfiguration events, and they come almost only from library transplants.</p>
+  <div class="split">
+    <figure class="split-main fig"><svg id="locks-svg" role="img" aria-label="Lock rate by start origin"></svg>
+      <figcaption>Lock accounting by start origin (Oct 11, per-chain). Bars show the share of admitted slots that locked; labels give counts.</figcaption></figure>
+    <aside class="split-side">
+      <table class="kv">
+        <tr><th>Library start carried the best design at 60 min</th><td>136 / 136 histories</td></tr>
+        <tr><th>Native starts that locked</th><td>3 / 288 slots</td></tr>
+        <tr><th>Quarter-turn entries that locked</th><td>136 / 486</td></tr>
+        <tr><th>Deep originals that locked</th><td>47 / 166</td></tr>
+        <tr><th>Variance in best@60 explained by target topology</th><td>84%</td></tr>
+        <tr><th>Lock AUC: donor prior</th><td>0.74</td></tr>
+        <tr><th>Lock AUC: whole-grid similarity</th><td>0.51</td></tr>
+      </table>
+      <p class="note">Retrospective associations from the Oct 13 data-mining review, not randomized effects. Donor priors leave the target topology out.</p>
+    </aside>
+  </div>
+</section>
+
+<section id="panels">
+  <h2><span class="sn">7</span> Paired evidence: every candidate against its control</h2>
+  <p>Each candidate runs on the same topology and optimizer seeds as its control, for the full four hours. Negative differences favour the candidate. Each decision rule was written down before its data arrived.</p>
+  <div class="controls"><div class="seg" id="panel-seg"></div></div>
+  <div class="split">
+    <figure class="split-main fig"><svg id="panel-svg" role="img" aria-label="Paired difference over the scored clock"></svg>
+      <figcaption id="panel-cap"></figcaption></figure>
+    <figure class="split-side fig"><svg id="panel-dots" role="img" aria-label="Per-topology endpoint differences"></svg>
+      <figcaption>Endpoint difference per topology, sorted. Each dot averages that topology's seeds.</figcaption></figure>
+  </div>
+</section>
+
+<section id="ruled-out">
+  <h2><span class="sn">8</span> Ruled out by measurement</h2>
+  <p>Negative results that changed what we did next. Each one names its horizon: a short screen does not reject a four-hour method.</p>
+  <div class="ledger" id="ledger"></div>
+</section>
+
+<section id="reproduce">
+  <h2><span class="sn">9</span> Reproduce it</h2>
+  <p>The lab is run by agents under written rules. Frozen raw data and its source identity outrank any derived report, including this page. Topology seeds and optimizer seeds are kept separate. Every candidate ships as exact bytes with a SHA-256, and each comparison names its pairing keys. The data on this page was rebuilt from frozen exports with two scripts:</p>
+  <pre class="code"><code>.venv/bin/python docs/interactive-paper/build_atlas.py   # 335 designs, recomputed on CPU
+.venv/bin/python docs/interactive-paper/build_data.py    # official board, curves, paired panels</code></pre>
+  <div class="receipts" id="receipts"></div>
+  <p class="note">Limits. Local runs use A100s and two optimizer seeds; the official evaluator uses H100s, about 10% faster per evaluation. The final leaderboard uses ten new private topologies. Physics interpretations are measured on selected designs and are not universal ceilings. No private topology information is used anywhere.</p>
+</section>
+</main>
+<footer class="foot">Sebastian Böhler · University of Tübingen · Learn2Design 2026</footer>
+</div>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="grid.js"></script>
+<script src="content.js"></script>
+<script src="charts.js"></script>
+<script src="app.js"></script>

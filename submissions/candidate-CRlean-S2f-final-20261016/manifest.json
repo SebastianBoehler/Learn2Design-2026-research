@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "competition": "Learn2Design 2026",
+  "round": "Final (October)",
+  "status": "FINAL CANDIDATE (S2f) prepared Oct 16 ≈09:05 Berlin — not uploaded; upload is the human action before 13:59:59",
+  "policy": "CR-lean (clean-room) + COMMIT S2f: from progress 0.33, once any chain is locked, restart the 2 best distinct lineages from their best points with fresh Adam moments (batch 2); from 0.75 the leader alone.",
+  "zip_path": "run_data/submission-CRlean-S2f-final-20261016/learn2design-submission-CRlean-S2f-final.zip",
+  "zip_sha256": "09ef136b3bb0e614316d53bf02a7054f75dd3390b2528b6abb7119f7f9a6bfe5",
+  "zip_bytes": 1361746,
+  "archive_members": [
+    "assets/endpoint_library.json",
+    "requirements.txt",
+    "submission.py"
+  ],
+  "source_sha256": "bd257a8861fb6548714965ea802e30fe2f70efebed3dd1ab926f795c222b7dc5",
+  "requirements_sha256": "086ad24a079c8dd2d8c0ed7dd1c671764f1c3418ea03fab8324f8ef4695c9cb1",
+  "library_sha256": "42d4af1f82337d4a4a6041dbf1784489cc3d74923467cdd0055bc0d152d51b33",
+  "tested_package": "run_data/day-review-20261011/crlean-s2f/package.zip (df57d7f0…), executed 4 h on Galvani A100 and Ferranti H100",
+  "difference_from_tested": "Module docstring only: the attribution sentence was removed (human directive Oct 16: attribution goes in the technical report, technical_report/sections/attribution.tex). AST without docstrings identical; requirements and library byte-identical; CPU stand-in run gives identical logs and evaluated batches (302 lines, 15,057 batches). Builder: .journal/day-review-20261011/debate7/build_s2f_final.py",
+  "validator": "tools/validate_submission.py (fdc0ae8d…, = upstream copy): VALID, 0 warnings",
+  "organizer_request_compliance": "Single regular module, one direct OptimizationAlgorithm subclass, only the supplied Objective and its documented interface (set_space_mode, warmup_vmap_*, start_logging, problem_spec, optimization_pairs, bounds, vmap_value_and_grad_aux, vmap_value_aux, time_elapsed, budget_exceeded, budget_progress_fraction; base-class prepare), no private attributes, no exec/compile/dynamic loading, no differometor import, assets under ./assets (Round 3 organizer email).",
+  "evidence": "S2f vs controls −0.063 on 21 direct pairs; S2f vs S2: rule A read pending all s2fd (interim 16 pairs −0.020, P 0.86). Report output/pdf/Learn2Design-final-pick-20261016.pdf.",
+  "attribution": "technical_report/sections/attribution.tex (Imbernoulli/Learn2Design-2026 submission/parallel_adam_submission.py @8a9fa0f4, MIT); code is a clean-room reimplementation without copied code.",
+  "uses_pretrained_weights_or_external_data": true,
+  "previous": "submissions/current/manifest.json (557)"
+}

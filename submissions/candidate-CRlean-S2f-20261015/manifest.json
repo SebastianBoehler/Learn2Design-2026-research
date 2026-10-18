@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "competition": "Learn2Design 2026",
+  "round": "Final (October)",
+  "status": "FINAL PICK by the predeclared rules (Oct 16 07:30 Berlin) — not uploaded; awaiting the human's upload before 13:59:59. Rule A (S2f vs S2) re-read when the 19 running s2fd pairs land (≈09:15).",
+  "policy": "CR-lean (clean-room) + COMMIT S2f: from progress 0.33, once any chain is locked, restart the 2 best distinct lineages from their best points with fresh Adam moments (batch 2); from 0.75 the leader alone; selection and kicks stop after the commit.",
+  "zip_path": "run_data/submission-CRlean-S2f-20261015/learn2design-submission-CRlean-S2f.zip",
+  "zip_sha256": "df57d7f0bef067ff48fbae2e5cdcd1ed8a978620769ddb12f904b5255f57c5a8",
+  "zip_bytes": 1361803,
+  "archive_members": [
+    "assets/endpoint_library.json",
+    "requirements.txt",
+    "submission.py"
+  ],
+  "source_sha256": "dac972b31d8e9f74128849e10d52ea2d5693d7a09757378b0de0d5cd38c3b21f",
+  "library_sha256": "42d4af1f82337d4a4a6041dbf1784489cc3d74923467cdd0055bc0d152d51b33",
+  "base": "submission 557 (CR-lean 40f04707…); identical code until the commit point",
+  "evidence": "Direct pairs (identical topology + optimizer seed + hardware): S2f − S2 n 10 (9 H100 + 1 A100) mean −0.046 (SE 0.018), 80% better, P 0.995; S2f − controls n 21 (12 Galvani LC16 + 9 H100 CR-lean) mean −0.063 (SE 0.024), 81% better. Overnight variants vs S2f (21 pairs each): S2fL +0.010, S2fH +0.027 → neither replaces S2f (rule of fable-log Oct 15 23:30). H100 means (9 topologies): S2f −0.449, S2 −0.401, CR-lean −0.374.",
+  "tests": "lab/tests/test_crlean_s2_variants.py + test_crlean_s2.py: pass",
+  "validator": "official validate_submission.py fdc0ae8d… (= tools/validate_submission.py): VALID, 0 warnings (re-run Oct 16 07:28)",
+  "uses_pretrained_weights_or_external_data": true,
+  "report": "output/pdf/Learn2Design-final-pick-20261016.pdf"
+}
