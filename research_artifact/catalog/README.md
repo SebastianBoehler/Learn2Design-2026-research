@@ -36,6 +36,10 @@ For the connection to living scientific records and agentic reproducibility,
 see the [Wang et al. citation note](../../docs/research/2026-10-17-living-scientific-records.md).
 It maps the paper's accessible abstract to our artifact structure and distinguishes
 local retention from a verified complete public release.
+
+For agent evaluation on verifiable physics calculations, see the
+[TheoPhysEval reading note](../../docs/research/2026-10-18-theophyseval.md).
+It separates calculation success from research judgment and optimizer performance.
 # October 8 updated overview
 
 The [full chart report](../../output/pdf/Learn2Design-overview-20261008-full.pdf) and

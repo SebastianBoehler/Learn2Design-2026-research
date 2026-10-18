@@ -1,6 +1,6 @@
 # Current Learn2Design status
 
-**October 18, 11:00 Berlin — post-competition: donor-library chain queued (runs unattended).** Every S2fTX run starts all 16 chains from library donors, and the library is old-simulator depth (median −0.36). Queued with Slurm dependencies: A1 audition check (v1 vs v2 = v1 + Round 3 designs), E1 (S2fTX + v2 on R3), a clean donor factory on 48 non-R3 topologies (2 h, two rounds → libraries v3/v4) and E3/E4 on R3 with those libraries. Rules predeclared in `.journal/day-review-20261011/fable-log.md` (10:45); read with `python fused2/donor_read.py` in each cluster root. Also still running: 16 h S2fT/S2fTX, 8 h S2fTX, screens, polish and stacked xs runs.
+**October 18, 11:00 Berlin — post-competition: donor-library chain queued (runs unattended).** Every S2fTX run starts all 16 chains from library donors, and the library is old-simulator depth (median −0.36). Queued with Slurm dependencies: A1 audition check (v1 vs v2n = v1 + Round 3 designs at the neutral prior), E1 (S2fTX + v2 on R3), a clean donor factory on 48 non-R3 topologies (2 h, two rounds → libraries v3/v4) and E3/E4 on R3 with those libraries. Rules predeclared in `.journal/day-review-20261011/fable-log.md` (10:45); read with `python fused2/donor_read.py` in each cluster root. Also still running: 16 h S2fT/S2fTX, 8 h S2fTX, screens, polish and stacked xs runs.
 
 **October 17, 18:50 Berlin — post-competition: fast exact simulator.** Same S2fT package, same 10 R3 topologies and official seeds on H100: original simulator −0.419 vs fast exact simulator −0.497 (Δ −0.079, SE 0.022, 9/10 better; ≈5× evaluations); best of 4 fast runs per case −0.552 (rank 1 −0.540). The reference loses up to 1.5e-3 in loss near resonances. [Findings](docs/research/2026-10-17-fast-simulator-findings.md); code `.journal/day-review-20261011/fastsim3/` and `~/Documents/GitHub/differometor-fast`. Final submission 629 unchanged.
 
@@ -20,7 +20,7 @@
 
 **October 14, 23:28 Berlin — checkpoint uploaded:** **Codabench submission 557 = CR-lean + LC16 library**, explicitly selected and authorized by the human. Portal account `s_boehler`; file `learn2design-submission-CRlean-LC16.zip`; SHA-256 `40f047074849139f7b5ff95a020b0278d5f5ad70ba746b81e1b79b2a60509fad`. Observed status **Submitting**; validity check pending, no score. Current manifest updated; L (540), observed **Submitted**, preserved in `submissions/history/submission-540.json`. Current official static validator: VALID, zero warnings; 32 focused tests and all 2,419 repository tests pass. Artifact, doctor, campaign and compilation checks pass after completing required source/requirements hashes in the manifest. CR-lean simulated equivalence passes; exact four-hour GPU performance remains unconfirmed. [Receipt](run_data/submission-CRlean-LC16-20261014/receipt.json). No cloud action.
 
-**October 14, 00:30 Berlin — interactive paper (private artifact, not shared):** [docs/interactive-paper/](docs/interactive-paper/README.md). All 335 L-library designs rebuilt on CPU from stored parameters (333 within 1e-3 of stored loss; two older T650941223 entries differ by ≤0.009; all feasible). Library association, not a controlled test: median loss by arms ≥3 MW is −0.276 (0, n=14), −0.326 (1), −0.328 (2), −0.353 (3+, n=52); 322/335 have a circulator joining two arms >1 MW (median −0.337) vs 13 without (+0.16). No cloud, portal or submission change.
+**October 14, 00:30 Berlin — interactive paper (private artifact, not shared):** [docs/explainer/interactive-paper/](docs/explainer/interactive-paper/README.md). All 335 L-library designs rebuilt on CPU from stored parameters (333 within 1e-3 of stored loss; two older T650941223 entries differ by ≤0.009; all feasible). Library association, not a controlled test: median loss by arms ≥3 MW is −0.276 (0, n=14), −0.326 (1), −0.328 (2), −0.353 (3+, n=52); 322/335 have a circulator joining two arms >1 MW (median −0.337) vs 13 without (+0.16). No cloud, portal or submission change.
 
 **October 13 evening overview:** [eight-page report with updated plots](output/pdf/Learn2Design-overview-20261013-evening.pdf)
 and [evidence summary](docs/research/overview-20261013-evening.md), local cutoff 22:18 Berlin.
@@ -1961,7 +1961,7 @@ Old F/U monitoring is paused; the completed Sunday heartbeat is stopped.
 
 The [fresh September 28 review](docs/research/2026-09-28-fresh-review.md) adds
 raw probe/cost/trajectory profiling, a measured
-[interactive explanation](docs/concept-lab/review-20260928/index.html), and an
+[interactive explanation](docs/explainer/concept-lab/review-20260928/index.html), and an
 updated living paper. Q's initial radii fail 40/40 acceptance attempts; P's
 best probe point comes from model samples in 13/18 episodes. Those findings
 do not erase unfavorable full endpoints or identify a causal loss mechanism.
