@@ -1255,3 +1255,6 @@
   other bands? report per band the median loss, the share below 0 (better than the band's Voyager reference) and, once
   re-scored, GraviTune's best for that band; (Q2) do broadband donors transfer across bands? A beats B on a band iff mean
   Δ ≤ −0.02 and ≥ 7/10 pairs better; report per band and pooled (30 pairs).
+  Queued 00:50 (Oct 20): T1 60 runs (`l2d-t1{A,B}-<band>-cN`, PYTHONPATH differometor-fast-bands) gated afterok on a 600 s
+  GPU smoke 2981641 (post_merger, empty library) checked by `fused2/check_result.py` (status success, finite best,
+  band recorded). The first smoke (2981580) had broken quoting in its inline check and was cancelled before it ran.
