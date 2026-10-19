@@ -1245,3 +1245,13 @@
   2981102. **Sensitivity 164/194 (partial):** static tolerance 1e-4 on 113, 1e-3 on 1, < 1e-4 on 50; phase tolerance 1e-6°
   on 57, < 1e-6° on 107; at 0.1 % static error the median design stays feasible in 50 % of draws. Exported results 372 rows.
   Pruning study committed (e3e7860): legitimate pruning +0.006–0.015 (loss removal); GraviTune physical pruned best −0.503.
+- 00:40 Berlin (Oct 20): **Transfer test T1, predeclared (human: schedule the first runs that validate whether the approach
+  transfers).** Target: other GraviTune frequency bands with the same 3×3 template (differometor-fast 6025ae7, band registry;
+  deployed to Galvani as `differometor-fast-bands/`, the running chain keeps its version). Bands (all verified for the
+  default engine): 29_166 (29–166 Hz), supernova (200–1000 Hz), post_merger (800–3000 Hz). Topologies: the 10 R3 cases.
+  Arms: **A** S2fTX defaults with library v1 (broadband-derived donors, transplanted across bands); **B** S2fTX with an empty
+  library (natives only). Seed 2026102001, budget 2 h, Galvani A100; 3 bands × 2 arms × 10 = 60 runs (`l2d-t1{A,B}-<band>-cN`).
+  `fused_runner.py --band` (result.json records band). Questions and rules: (Q1) does the pipeline reach deep designs on
+  other bands? report per band the median loss, the share below 0 (better than the band's Voyager reference) and, once
+  re-scored, GraviTune's best for that band; (Q2) do broadband donors transfer across bands? A beats B on a band iff mean
+  Δ ≤ −0.02 and ≥ 7/10 pairs better; report per band and pooled (30 pairs).

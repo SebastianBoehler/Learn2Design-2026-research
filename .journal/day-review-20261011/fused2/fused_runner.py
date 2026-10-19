@@ -14,6 +14,7 @@ evaluations_total = eval_count + fused_evals and evals_per_second uses evaluatio
         --optimizer-seed O --budget SECONDS --out DIR [--k-steps 32] [--commit-rows 4]
         [--commit-start 0.42] [--chart [--chart-index mirrors]] [--lr-final 0.02] [--tail-lr-end 0.002]
         [--library lib.json]   (donor library; default assets/endpoint_library.json)
+        [--band post_merger]  (GraviTune band objective; needs differometor-fast with the band registry)
         [--power-margin 0.5]   (robust track: every logged design is feasible at half the power limits)
 """
 import argparse, datetime as dt, hashlib, json, os, socket, sys, time
@@ -94,6 +95,8 @@ def main():
     ap.add_argument('--lr-final', type=float, default=None, help='main schedule end LR (S2fT: 0.02)')
     ap.add_argument('--tail-lr-end', type=float, default=None, help="annealing clone's end LR (S2fT: 0.002)")
     ap.add_argument('--library', default=None, help='donor library JSON (default: assets/endpoint_library.json)')
+    ap.add_argument('--band', default=None,
+                    help='GraviTune frequency band for the objective (differometor-fast >= 6025ae7); default: dfbench broadband')
     ap.add_argument('--power-margin', type=float, default=None,
                     help='robust track: scale the hard/soft/detector power limits by this factor (< 1) for the whole run')
     a = ap.parse_args()
@@ -107,6 +110,7 @@ def main():
                job_id=os.environ.get('SLURM_JOB_ID'), cluster=os.environ.get('SLURM_CLUSTER_NAME'),
                optimizer='s2ftx', k_steps=a.k_steps, commit_rows=a.commit_rows, commit_start=a.commit_start,
                chart=a.chart, chart_index=a.chart_index if a.chart else None, lr_final=a.lr_final, tail_lr_end=a.tail_lr_end,
+               band=a.band,
                package_sha256=sha_files(SOURCES), worker_start_utc=now())
     import jax, numpy as np
     import differometor_fast as dff
@@ -132,7 +136,7 @@ def main():
     res['objective_construct_start_utc'] = now()
     objective = dff.make_fast_objective(
         a.topology_seed, kind=a.kind, carrier_refine=a.carrier_refine, core_refine=a.core_refine, engine=a.engine,
-        jit_vmaps=True, max_time=a.budget, max_evals=a.max_evals, verbose=0,
+        jit_vmaps=True, max_time=a.budget, **({'band': a.band} if a.band else {}), max_evals=a.max_evals, verbose=0,
         save_batched_params_history=True, save=['is_feasible', 'batched_loss', 'batched_is_feasible'])
     problem = objective._problem
     core = dict(fast=True, kind=a.kind, engine=a.engine, differometor_fast_version=dff.__version__,
