@@ -1231,3 +1231,11 @@
   login node down (human). **Mac freeze wiped the session scratchpad** (local working copies, raw verification rows): data
   restored from Galvani into `.journal/day-review-20261011/fused2/data/`, verification re-run on Galvani (2980778), and the
   post-competition evidence is now tracked in git (a074579) and pushed to the private remote.
+- 19:35 Berlin (Oct 19): **Pruning study interim (session f3a35bf9): GraviTune's deep simplified designs (−1.135 … −0.77) are a
+  differometor artefact.** differometor 0.0.5 build.py injects vacuum noise at unused mirror/beamsplitter ports but not at
+  unused directional-beamsplitter (circulator) ports; GraviTune's simplification deletes neighbours of circulators and leaves
+  open, noiseless circulator ports. With vacuum added there (`fused2/vacfix.py`) the top designs re-score −1.135 → +0.610,
+  −1.096 → +0.547 (all worse than the reference); embedding a child in its parent template with deleted optics as absorbers
+  reproduces the vacuum-correct value exactly. The competition template has no open circulator ports, so our scores and the
+  corpus are unaffected; the defensible GraviTune best is the full-grid −0.407 (session reports −0.503 as the physically
+  valid best after the full re-score; to confirm). Note copied to `fused2/prune/interim-20261019.md`.
