@@ -1223,3 +1223,11 @@
   Queued 16:20: R1 robust track 2979950–2979969 (`l2d-rob{0.5,0.9}-cN-2026101701`). CPU smoke (300 s, M = 0.5): limits halved
   in result.json, endpoint feasible at the true limits. Sensitivity of R1 endpoints and of the paired S2fTX seed-01 endpoints
   runs on the Mac when R1 finishes.
+- 19:20 Berlin (Oct 19): **Factory 2 complete (48/48 feasible): paired vs factory 1 Δ +0.0007, 25/48 deeper (median −0.488 vs
+  −0.489)** → the 15:00 partial (−0.036 on 21) was an early-finisher artefact; a second donor round does not deepen factory
+  designs. Library v4 built on a 4 h job in 1 h 16 min (the original 45 min limit would have failed again). E3 c1/01, c2/02,
+  c10/02 FAILED with SIGBUS (exit 7:0), all on galvani-cn201 → node fault; resubmitted 2980774–2980776 excluding cn201, and
+  E4 (20 pending) now excludes cn201. Robust track R1 (20) running; sensitivity GPU job 2979970 at 78/194 rows. Ferranti
+  login node down (human). **Mac freeze wiped the session scratchpad** (local working copies, raw verification rows): data
+  restored from Galvani into `.journal/day-review-20261011/fused2/data/`, verification re-run on Galvani (2980778), and the
+  post-competition evidence is now tracked in git (a074579) and pushed to the private remote.
