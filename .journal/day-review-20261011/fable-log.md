@@ -1239,3 +1239,9 @@
   reproduces the vacuum-correct value exactly. The competition template has no open circulator ports, so our scores and the
   corpus are unaffected; the defensible GraviTune best is the full-grid −0.407 (session reports −0.503 as the physically
   valid best after the full re-score; to confirm). Note copied to `fused2/prune/interim-20261019.md`.
+- 21:40 Berlin (Oct 19): **Robust track R1 (10 R3 cases, S2fTX 4 h, seed 01): margin 0.9 → −0.512 vs −0.529 (Δ +0.018);
+  margin 0.5 → −0.140 (Δ +0.389).** Halving the power limits costs most of the depth (consistent with the pruning study:
+  depth is set by the 3.5 MW hard-side limit). Tolerances of the R1 endpoints vs the paired S2fTX endpoints: sensitivity job
+  2981102. **Sensitivity 164/194 (partial):** static tolerance 1e-4 on 113, 1e-3 on 1, < 1e-4 on 50; phase tolerance 1e-6°
+  on 57, < 1e-6° on 107; at 0.1 % static error the median design stays feasible in 50 % of draws. Exported results 372 rows.
+  Pruning study committed (e3e7860): legitimate pruning +0.006–0.015 (loss removal); GraviTune physical pruned best −0.503.
