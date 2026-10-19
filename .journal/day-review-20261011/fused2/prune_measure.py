@@ -75,7 +75,7 @@ def adam(f, lo, hi, x0, steps, lr0, lr1, keep=None):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--designs', nargs='+', required=True); ap.add_argument('--out', required=True)
-    ap.add_argument('--n-designs', type=int, default=4); ap.add_argument('--skip', type=int, default=0); ap.add_argument('--steps', type=int, default=300)
+    ap.add_argument('--n-designs', type=int, default=4); ap.add_argument('--skip', type=int, default=0); ap.add_argument('--tol', type=float, default=1e-11); ap.add_argument('--steps', type=int, default=300)
     ap.add_argument('--lr', type=float, nargs=2, default=(0.01, 0.001))
     ap.add_argument('--variants', default=','.join(VARIANTS))
     ap.add_argument('--save-x', default=None, help='JSONL of re-optimised designs (pruned variant)')
@@ -84,11 +84,11 @@ def main():
     for r in best_rows(a.designs, a.skip + a.n_designs)[a.skip:]:
         topo, x = int(r['topology_seed']), np.asarray(r['best_bounded'], float)
         p0 = UIFOProblem(size=3, topology_seed=topo)
-        merge = sorted(transparent_set(p0, x))
+        merge = sorted(transparent_set(p0, x, a.tol))
         rep = power_report(p0, x)
         trans = {n: rep[n] for n in merge}
-        row = dict(topology_seed=topo, stored=r['best'], n_merge=len(merge), merge=merge,
-                   trans_soft_max=max(s for h, s in trans.values()),
+        row = dict(topology_seed=topo, stored=r['best'], tol=a.tol, n_merge=len(merge), merge=merge,
+                   trans_soft_max=max((s for h, s in trans.values()), default=0.0),
                    trans_near_soft_limit=sum(s > 0.9 * SOFT for h, s in trans.values()),
                    all_near_soft_limit=sorted(n for n, (h, s) in rep.items() if s > 0.9 * SOFT),
                    max_hard=max(h for h, s in rep.values()))

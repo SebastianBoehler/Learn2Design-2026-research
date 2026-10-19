@@ -27,7 +27,8 @@ def main():
     ap.add_argument('--budget', type=float, required=True); ap.add_argument('--out', required=True)
     ap.add_argument('--optimizer-seed', type=int, default=0)
     ap.add_argument('--prune', default='merge-transparent', choices=['merge-transparent', 'none'])
-    ap.add_argument('--tol', type=float, default=1e-6, help='transparent: reflectivity <= tol in the best design')
+    ap.add_argument('--tol', type=float, default=1e-11,
+                    help='merge components with reflectivity <= tol (floor 1e-12; R ~1e-9 can be a functional weak coupling)')
     ap.add_argument('--merge', default='', help='extra comma-separated components to merge')
     ap.add_argument('--dump', default='', help='comma-separated components to dump (absorb)')
     ap.add_argument('--no-optics', action='store_true', help='constraint lifting only')
