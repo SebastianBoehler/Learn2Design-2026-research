@@ -1258,3 +1258,7 @@
   Queued 00:50 (Oct 20): T1 60 runs (`l2d-t1{A,B}-<band>-cN`, PYTHONPATH differometor-fast-bands) gated afterok on a 600 s
   GPU smoke 2981641 (post_merger, empty library) checked by `fused2/check_result.py` (status success, finite best,
   band recorded). The first smoke (2981580) had broken quoting in its inline check and was cancelled before it ran.
+- 00:55 Berlin (Oct 20): **Sensitivity complete (194 designs):** static tolerance 1e-4 on 133, 1e-3 on 3, < 1e-4 on 58; phase
+  1e-6° on 65, < 1e-6° on 129 (`fused2/data/tolerances194.jsonl`). **Repo fix:** the global `data/` and `results/` ignore
+  rules had silently excluded `fused2/data/` from a074579 (designs, libraries, run results); now negated and committed
+  (b7cfb0d, 13 files verified with git ls-files). T1 smoke 2981641 running.
