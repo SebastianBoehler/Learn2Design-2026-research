@@ -1337,3 +1337,9 @@
   output folder `campaign/` and factory.py does not create it. O2 archive jobs (3) ended OUT_OF_MEMORY after ~9 min (MaxRSS
   26.4 GB vs 24 GB requested; 8 ceviche workers). Both chains were blocked (DependencyNeverSatisfied); created the output
   folders on Galvani and resubmitted O2 (MEM 64 GB) and O3 on v100/2080. F2 archive shards 3–7 running on V100.
+- 19:40 Berlin (Oct 20): **O3 complete (480 runs): transfer NOT supported** by its predeclared rule (docs/research/
+  2026-10-20-o3-pytheus-result.md): lock rates cold 0.842 / library 0.900 / shuffled 0.917 / restarts 0.800; library vs
+  cold 44/67 paired (p 0.036, wrong direction); library ≈ shuffled; library ≫ restarts (91/21). Near-single-basin family at
+  n = 8, d = 3. **F2:** 5 archive shards TIMEOUT at 3 h on V100 CPUs (slower than the laptop estimate) after saving 54 of
+  64 archive instances; deviation: proceed with the 54-instance archive (merged), 32 evaluation jobs resubmitted with 8 h
+  limits. **O2:** OUT_OF_MEMORY again at 64 GB (MaxRSS 70.5 GB, growing with time → leak); sent to the O2 session to fix.
