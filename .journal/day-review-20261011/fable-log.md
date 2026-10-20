@@ -1358,3 +1358,9 @@
   reproduces the pruning study's headline (GraviTune broadband pruned physical best −0.503), so its conclusions stand.
   Also fixed in the re-score tools: topology lookup (`_tables()`, 400/400 vs dataset.h5) and `inter_cell_equal` runs
   (direct evaluation, ≤ 3e-6 vs stored). O2: the memory leak reproduces (~18 MB per evaluation); the fix is being confirmed.
+- (Oct 20, evening) **T3 fresh-topology band replication, predeclared (human: make findings sound).** T1 used the 10 R3
+  topologies; T3 repeats it on 10 fresh random topologies (first 10 of `pilot_topos.txt`: never in library v1, R3 or the
+  factory) on the same 3 bands (29_166, supernova, post_merger): arm A (library v1) vs arm B (empty library), 2 h, seed
+  2026102003, Galvani A100, 60 runs (`l2d-t3{A,B}-<band>-pN`). Rule as T1 Q2: A beats B on a band iff mean Δ ≤ −0.02 and
+  ≥ 7/10 better; pooled over 30 pairs reported too. Also started: Finesse 3 cross-check session (local_b56f4c6c) and
+  mechanism-analysis session (local_86265467).
