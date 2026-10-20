@@ -1262,3 +1262,18 @@
   1e-6° on 65, < 1e-6° on 129 (`fused2/data/tolerances194.jsonl`). **Repo fix:** the global `data/` and `results/` ignore
   rules had silently excluded `fused2/data/` from a074579 (designs, libraries, run results); now negated and committed
   (b7cfb0d, 13 files verified with git ls-files). T1 smoke 2981641 running.
+- 08:30 Berlin (Oct 20): **Overnight read (Galvani; Ferranti login node still down).**
+  * **T1 transfer (60 runs, 0 failures; smoke gate PASS).** Broadband donors transfer across bands strongly. A (S2fTX + library
+    v1) vs B (S2fTX, empty library), 2 h, 10 R3 topologies: 29_166 A median −0.766 (best −0.848, 10/10 below 0) vs B −0.027
+    (6/10), Δ −0.725, 10/10; supernova A −0.945 (best −0.989) vs B −0.070, Δ −0.843, 10/10; post_merger A −0.954 (best −0.991)
+    vs B −0.362, Δ −0.638, 10/10. Pooled Δ −0.736, 30/30 → **Q2 rule PASS on every band.** Caveat: B is S2fTX without its
+    design-defining library (natives path), a weak baseline; a stronger no-donor baseline and three-core verification on the
+    band grids are still needed, and GraviTune's per-band best for Q1 is not yet re-scored.
+  * **E3 complete (20 pairs): Δ −0.003, 50 % → no pass. E4 vs E3: Δ +0.005, 45 % → donor loop stops** (rule 10:45 Oct 18).
+  * **Robust track R1 tolerances (sensitivity on the 30 endpoints):** by the predeclared rule (median tolerance ≥ 10× at
+    ≤ 0.05 depth cost) neither margin passes — M = 0.5 reaches median static tolerance 1e-3 but costs 0.389; M = 0.9 keeps
+    median static tolerance 1e-4. Observed (not predeclared): feasibility under perturbation is fixed by M = 0.9 — share of
+    perturbed designs still feasible at 1 % static error 1.00 vs 0.28 for S2fTX, at 1e-6° phase 1.00 vs 0.88, at 1e-4° 0.76 vs
+    0.59 — at a depth cost of 0.018. The remaining tolerance limit is the loss change itself, not feasibility.
+  * **Verification re-run (194 designs):** 0 feasibility disagreements, fast vs refined ≤ 5.6e-10, plain ≤ 6.4e-5 (reproduces
+    the lost Oct 19 rows). Exported 456 Galvani results (`data/results/galvani-20261020.jsonl`).
