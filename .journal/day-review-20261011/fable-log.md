@@ -1333,3 +1333,7 @@
   for CPU work (`submit_stages.sh` GRES option); F2's running archive shards 1–2 kept on cpu-galvani, its 5 pending shards,
   merge and 32 evaluation jobs resubmitted there (merge waits on the 2 running + 5 new shards). Within minutes: 3 O2 and 1
   O3 archive jobs running on cn057/cn060.
+- 14:40 Berlin (Oct 20): **Testbed chain failures, fixed.** O3 archive jobs (4) FAILED at once: the deploy excluded the
+  output folder `campaign/` and factory.py does not create it. O2 archive jobs (3) ended OUT_OF_MEMORY after ~9 min (MaxRSS
+  26.4 GB vs 24 GB requested; 8 ceviche workers). Both chains were blocked (DependencyNeverSatisfied); created the output
+  folders on Galvani and resubmitted O2 (MEM 64 GB) and O3 on v100/2080. F2 archive shards 3–7 running on V100.
