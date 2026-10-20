@@ -1302,3 +1302,8 @@
   Galvani `sb/transfer/repo` (module layout kept), 29 CPU jobs on cpu-galvani (A 4 archive shards of 48 n=8 d=3 instances →
   B merge → C 24 test instances × 4 arms × 5 seeds), job file `jobs-galvani.txt` = jobs.txt with the venv python swapped
   for the cluster venv (jax + numpy only). `submit_stages.sh` takes an optional job file.
+- 11:30 Berlin (Oct 20): **O2 ready and queued:** lab/transfer/o2_photonics (ceviche/invrs-gym inverse design; protocol
+  docs/research/2026-10-20-o2-photonics-protocol.md; fidelity checks incl. 20/10 nm re-simulation). Galvani venv
+  `sb/transfer/repo/.venv-o2` (python 3.11, requirements.txt pinned: jax 0.10.2, invrs-gym 1.6.2, ceviche 0.1.3); 20 CPU jobs
+  on cpu-galvani (A 3 archive shards → B fidelity gate → C 16 test jobs × 5 seeds), 10 CPUs / 24 GB / 4 h each, ~42 job-hours.
+  All three cross-field chains (F2 66, O3 29, O2 20 jobs) now wait for the two cpu-galvani nodes; the first F2 job started.

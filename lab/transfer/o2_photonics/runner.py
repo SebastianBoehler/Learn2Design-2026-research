@@ -31,6 +31,8 @@ INIT_NOISE = 0.2  # latent std of a grey start (sigmoid ~ 0.5 +- 0.05, like invr
 
 
 def grey_starts(n: int, seed: int, shape) -> list:
+    """Counter-based split: the first k starts are the same for any n >= k, so the restarts pool
+    contains the cold arm's starts for the same seed (common random numbers for paired tests)."""
     keys = jax.random.split(jax.random.PRNGKey(seed), n)
     return [INIT_NOISE * jax.random.normal(k, shape) for k in keys]
 

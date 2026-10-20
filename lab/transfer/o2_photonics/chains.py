@@ -26,7 +26,7 @@ class Settings:
     nominal_steps: int = 0       # beta-schedule horizon per chain; 0 -> beta_frac * budget // parallel
     beta_frac: float = 0.6       # pilot: reaching beta_max early, then refining binary, locks closer
     candidates: int = 12         # audition pool size
-    rungs: tuple = (0, 8, 16)    # Adam steps given to the survivors of each rung before halving
+    rungs: tuple = (0, 40)       # 12 -> 6 by start design, -> 4 after 40 Adam steps each
     grid_nm: int = P.BASE_GRID_NM
 
 

@@ -14,8 +14,8 @@ while IFS= read -r line; do
     "#"*|"") continue ;;
   esac
   dep=(); [ -n "$prev_ids" ] && dep=(--dependency=afterok:${prev_ids%:})
-  id=$(sbatch --parsable --account=gehler --partition="$PART" --nodes=1 --ntasks=1 --cpus-per-task=4 --mem=16G \
-       --time=03:00:00 "${dep[@]}" --job-name="$PREFIX-$stage" --output="$DIR/slurm/%x-%j.out" \
+  id=$(sbatch --parsable --account=gehler --partition="$PART" --nodes=1 --ntasks=1 --cpus-per-task=${CPUS:-4} --mem=${MEM:-16G} \
+       --time=${TIME:-03:00:00} "${dep[@]}" --job-name="$PREFIX-$stage" --output="$DIR/slurm/%x-%j.out" \
        --export=ALL,JAX_PLATFORMS=cpu,PY=$PY --wrap="cd $DIR && $line")
   cur_ids="$cur_ids$id:"; n=$((n+1))
 done < "$JOBS"
