@@ -1297,3 +1297,8 @@
   docs/research/2026-10-20-f2-market-protocol.md; arms cold / restarts / donor / shuffled at equal compute), deployed to
   Galvani `sb/transfer/f2_market`, 66 CPU jobs on cpu-galvani via `lab/transfer/submit_stages.sh` (stages A archive → B merge
   → C 32×4×3 primary runs; D → E → F jitter-8 secondary), ~48 CPU job-hours.
+- 11:00 Berlin (Oct 20): **O3 ready and queued:** lab/transfer/o3_pytheus (JAX perfect-matching objective validated against
+  PyTheus; arms cold / restarts / library / shuffled; protocol docs/research/2026-10-20-o3-pytheus-protocol.md). Deployed to
+  Galvani `sb/transfer/repo` (module layout kept), 29 CPU jobs on cpu-galvani (A 4 archive shards of 48 n=8 d=3 instances →
+  B merge → C 24 test instances × 4 arms × 5 seeds), job file `jobs-galvani.txt` = jobs.txt with the venv python swapped
+  for the cluster venv (jax + numpy only). `submit_stages.sh` takes an optional job file.
