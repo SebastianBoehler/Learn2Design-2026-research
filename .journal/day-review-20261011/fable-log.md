@@ -1307,3 +1307,9 @@
   `sb/transfer/repo/.venv-o2` (python 3.11, requirements.txt pinned: jax 0.10.2, invrs-gym 1.6.2, ceviche 0.1.3); 20 CPU jobs
   on cpu-galvani (A 3 archive shards → B fidelity gate → C 16 test jobs × 5 seeds), 10 CPUs / 24 GB / 4 h each, ~42 job-hours.
   All three cross-field chains (F2 66, O3 29, O2 20 jobs) now wait for the two cpu-galvani nodes; the first F2 job started.
+- 10:35 Berlin (Oct 20): **Shuffled-donor control C (19/30 in):** donor *structure* carries the transfer. 29_166: A −0.766 vs
+  C −0.051 (B −0.027), A − C −0.675, 10/10; supernova: A −0.947 vs C −0.363 (B −0.079), A − C −0.483, 9/9 → structure rule
+  PASS on both bands so far (post_merger pending). Shuffled values help a little on supernova (C − B −0.35) but recover
+  under half the gain. **Band verification 52/60:** 0 feasibility disagreements, fast vs refined ≤ 6.7e-11, plain ≤ 1.4e-5,
+  stored loss = refined to 2.4e-10 → the band depths are numerically real. Cross-field chains: first F2 archive job running;
+  O2/O3 waiting for the 2 cpu-galvani nodes. (Clock note: entries 09:10–11:30 today were stamped ahead of the actual time.)
