@@ -1,0 +1,29 @@
+# Memory leak repro (2026-10-20), Linux container python:3.11-slim, pinned requirements.txt, MALLOC_ARENA_MAX=2,
+# single-thread XLA flags, loop of Adam steps on 1270x1290 with a binary check every 5 steps (NOCHK: no checks; FWD: forward only).
+# OLD = HEAD problem.py (un-jitted, agjax wrapper rebuilt per call); NEW = jitted value_and_grad / forward.
+# Columns: tag mode loop_steps rss_MB threads elapsed_s (grad loop: 1.2 evaluations per step with checks). Host heavily loaded (~5 s per evaluation).
+NEW grad 0 422 78 4
+OLD grad 0 509 71 7
+NEW grad 25 514 78 134
+OLD grad 25 970 71 142
+NEW grad 50 532 78 249
+OLD grad 50 1341 71 257
+NEW grad 75 589 78 385
+OLD grad 75 1735 71 397
+NEW grad 100 614 78 485
+NEW grad 125 628 78 603
+NEW grad 150 639 78 711
+NEW grad 175 639 78 798
+FWD fwd 0 424 71 3
+NOCHK grad 0 425 78 4
+FWD fwd 25 552 71 47
+FWD fwd 50 545 71 96
+NOCHK grad 25 503 78 97
+FWD fwd 75 584 71 158
+FWD fwd 100 561 71 208
+NOCHK grad 50 531 78 208
+FWD fwd 125 592 71 259
+FWD fwd 150 575 71 298
+NOCHK grad 75 562 78 298
+FWD fwd 175 607 71 343
+# 10 nm fidelity peak (Linux container, fixed code, random binary design 1270x1290): 20 nm maxrss 702 MB; 10 nm maxrss 1680 MB (host overloaded, timings not meaningful)

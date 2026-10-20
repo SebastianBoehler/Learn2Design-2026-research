@@ -1364,3 +1364,12 @@
   2026102003, Galvani A100, 60 runs (`l2d-t3{A,B}-<band>-pN`). Rule as T1 Q2: A beats B on a band iff mean Δ ≤ −0.02 and
   ≥ 7/10 better; pooled over 30 pairs reported too. Also started: Finesse 3 cross-check session (local_b56f4c6c) and
   mechanism-analysis session (local_86265467).
+- 23:20 Berlin (Oct 20): **B8 control complete: broadband donors at 2 h beat no donors at 8 h (4× compute) on all 24 pooled
+  pairs, mean Δ −0.632** (29_166 −0.601 10/10; supernova −0.575 10/10; post_merger −0.849 4/4) → pooled rule PASS: the
+  transfer gain is not a compute effect. **Finesse 3 cross-check complete** (docs/research/2026-10-20-finesse-crosscheck.md,
+  lab/finesse_check): all 19 designs reproduce (competition loss ≤ 6.3e-5, carrier powers ≤ 1e-10, all power limits
+  hold); the only modelling difference is vacuum at open circulator ports (none in our designs; Finesse scores GraviTune's
+  pruned designs +0.61/+0.66/+0.71 = our vacfix values to 2e-9). Deep designs are ill-conditioned: Finesse's default KLU
+  ordering returns wrong values on 2/19 (always worse) → quote refined or ordering-checked losses. **Band sweep so far
+  (unverified until versweep):** continuous_2..9 best −0.95…−1.09 (GraviTune best −0.15…−0.51), narrow_post_merger −1.072.
+  **O2 redeployed** with the leak fix (steady ~0.55 GB per worker; 20 jobs, 10 CPUs / 32 GB / 10 h on V100 nodes).

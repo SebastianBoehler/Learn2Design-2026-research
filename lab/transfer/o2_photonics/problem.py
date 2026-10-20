@@ -104,6 +104,9 @@ def _response(ch, rho: jnp.ndarray):
     return resp
 
 
+# Both entry points are jitted once per (instance, grid). Un-jitted calls rebuild ceviche's agjax
+# wrapper every time; jax's primitive cache (4096 entries) then pins each wrapper's last autograd
+# tape (fields, sparse system) and memory grows by MBs per evaluation (OOM at 70 GB on Galvani).
 @functools.lru_cache(maxsize=64)
 def value_and_grad_fn(lam1_nm: float, lam2_nm: float, grid_nm: int = BASE_GRID_NM):
     """theta, beta -> (loss, grad). One call = one simulation evaluation in the budget."""
@@ -113,17 +116,27 @@ def value_and_grad_fn(lam1_nm: float, lam2_nm: float, grid_nm: int = BASE_GRID_N
     def loss(theta, beta):
         return ch.loss(_response(ch, density(theta, beta, sd)))
 
-    return jax.value_and_grad(loss), sd
+    return jax.jit(jax.value_and_grad(loss)), sd
+
+
+@functools.lru_cache(maxsize=64)
+def forward_fn(lam1_nm: float, lam2_nm: float, grid_nm: int = BASE_GRID_NM):
+    ch = challenge(lam1_nm, lam2_nm, grid_nm)
+
+    def fwd(rho):
+        resp = _response(ch, rho)
+        return ch.loss(resp), ch.eval_metric(resp), jnp.abs(resp.s_parameters) ** 2
+
+    return jax.jit(fwd)
 
 
 def evaluate_design(rho: np.ndarray, lam1_nm: float, lam2_nm: float, grid_nm: int = BASE_GRID_NM) -> dict:
     """Forward-only evaluation of an explicit density (binary or not). One budget evaluation."""
-    ch = challenge(lam1_nm, lam2_nm, grid_nm)
-    resp = _response(ch, jnp.asarray(rho, jnp.float32))
-    t = np.abs(np.asarray(resp.s_parameters)) ** 2  # (wavelength, excite, port)
+    loss, metric, t = forward_fn(lam1_nm, lam2_nm, grid_nm)(jnp.asarray(rho, jnp.float32))
+    t = np.asarray(t)  # (wavelength, excite, port)
     return {
-        "loss": float(ch.loss(resp)),
-        "eval_metric": float(ch.eval_metric(resp)),
+        "loss": float(loss),
+        "eval_metric": float(metric),
         "transmission_db": (10 * np.log10(np.maximum(t[:, 0, :], 1e-12))).round(3).tolist(),
     }
 

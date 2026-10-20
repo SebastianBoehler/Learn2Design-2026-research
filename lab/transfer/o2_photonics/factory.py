@@ -15,8 +15,15 @@ import multiprocessing as mp
 import os
 from concurrent.futures import ProcessPoolExecutor
 
-from . import instances as I
-from . import runner as R
+# Set before jax loads; spawned workers inherit them. One XLA/BLAS thread per worker, and few glibc
+# malloc arenas (ceviche runs inside XLA callback threads, each of which can otherwise get an arena).
+for _k, _v in {"OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1",
+               "MALLOC_ARENA_MAX": "2", "JAX_PLATFORMS": "cpu",
+               "XLA_FLAGS": "--xla_cpu_multi_thread_eigen=false intra_op_parallelism_threads=1"}.items():
+    os.environ.setdefault(_k, _v)
+
+from . import instances as I  # noqa: E402
+from . import runner as R  # noqa: E402
 
 
 def select(spec: str) -> list:
@@ -60,7 +67,8 @@ def main():
         with open(a.out) as fh:
             done = {(r["lam1_nm"], r["lam2_nm"]) for r in map(json.loads, fh)}
     todo = [(lam, a.seed, settings) for lam in lams if (float(lam[0]), float(lam[1])) not in done]
-    with ProcessPoolExecutor(max_workers=a.workers, mp_context=mp.get_context("spawn")) as ex:
+    with ProcessPoolExecutor(max_workers=a.workers, mp_context=mp.get_context("spawn"),
+                            max_tasks_per_child=1) as ex:
         for row in ex.map(solve, todo):
             with open(a.out, "a") as fh:
                 fh.write(json.dumps(row) + "\n")
