@@ -7,6 +7,7 @@ Usage (repo .venv python; downloads live outside the repo):
   rescore: gravitune_rescore.py rescore --mapped mapped.json --shard 0/4 --out gt_shard0.json
   simplified: gravitune_rescore.py simplified --examples DIR --files DIR --runs runs.json --shard 0/3 --out s0.json
   corpus:  gravitune_rescore.py corpus --top 100 --shard 0/4 --out ds_shard0.json
+  bands:   tools/gravitune_bands.py (all GraviTune bands; Scorer/evaluate_graph take band=...)
 
 Mapping (verified against dataset/dataset.h5 on shared source_file/run_id):
   topology string: interior cell = (component, edge source ports); boundary cell = node names;
@@ -87,7 +88,7 @@ def _tables():
         d = uifo(size=3, mode="space_modulation", random=True, centers=c, boundaries=b)[0].to_data()
         return json.loads(d) if isinstance(d, str) else d
     ct = {_center_sig(graph(ch * 9 + "-SSLLLLLLLLLL"), "11"): ch for ch in _CENTER_TO_CHAR.values()}
-    bt = {_bnd_sig(graph("AAAAAAAAA-" + ch + "LLLLLLLLLLL"), "01"): ch for ch in "LSDH"}
+    bt = {"laser": "L", "squeezer": "S", "detector": "D", "H": "H"}  # probing via a readout-less graph is random
     return ct, bt
 
 
@@ -98,30 +99,31 @@ def to_topology(g, ct, bt):
 
 
 # ---- scoring ------------------------------------------------------------------
+def make_problem(topology, band=None):
+    """Competition UIFOProblem (band None/'broadband') or the differometor_fast GraviTune band grid."""
+    if band in (None, "broadband"):
+        from dfbench.problems import UIFOProblem
+        return UIFOProblem(size=3, topology=topology, n_frequencies=50)
+    from differometor_fast.grids import make_uifo_problem
+    from differometor_fast.uifo import resolve_grid
+    return make_uifo_problem(resolve_grid(band), size=3, topology=topology)
+
+
 class Scorer:
-    def __init__(self):
-        self.cache = {}
+    def __init__(self, band=None):
+        self.cache, self.band = {}, band
 
     def score(self, topology, params):
         import jax.numpy as jnp
-        from dfbench import Objective
-        from dfbench.problems import UIFOProblem
         if topology not in self.cache:
             self.cache.clear()
-            prob = UIFOProblem(size=3, topology=topology, n_frequencies=50)
-            obj = Objective(prob, max_evals=None, max_time=None, verbose=0, save=["is_feasible"])
-            obj.start_logging()
-            self.cache[topology] = (prob, obj.value_function_aux())
+            prob = make_problem(topology, self.band)
+            self.cache[topology] = (prob, prob.objective_function_aux)
         prob, f = self.cache[topology]
         if len(params) != prob.n_params:
             return dict(error=f"n_params {len(params)} != {prob.n_params}")
         loss, aux = f(jnp.asarray(params))
         return dict(rescored=float(loss), feasible=bool(aux["is_feasible"]))
-
-
-def _shard(items, spec):
-    k, n = map(int, spec.split("/"))
-    return [x for i, x in enumerate(items) if i % n == k]
 
 
 def map_runs(args):
@@ -193,12 +195,11 @@ def _mode_graph(q, mode, full):
     return dict(parameters=q["parameters"], nodes=nodes, edges=copy.deepcopy(q["edges"]))
 
 
-def evaluate_graph(q, raw, bounds, jitter=()):
+def evaluate_graph(q, raw, bounds, jitter=(), band=None):
     """Competition objective (UIFOProblem loss/penalty/feasibility) on an arbitrary stored graph."""
     import jax.numpy as jnp
     from differometor.setups import Setup, constrain_inter_grid_cell_spaces, uifo
     from differometor.simulate import run_build_step
-    from dfbench.problems import UIFOProblem
     from dfbench.problems.uifo.uifo_problem import topology_from_string
     c, b = topology_from_string(TEMPLATE, 3)
     full = {m: uifo(size=3, mode=m, random=True, centers=c, boundaries=b)[0].to_data()
@@ -206,7 +207,7 @@ def evaluate_graph(q, raw, bounds, jitter=()):
     pairs = constrain_inter_grid_cell_spaces(q["parameters"], OPT)
     if len(pairs) != len(raw):
         return dict(error=f"pairs {len(pairs)} != params {len(raw)}")
-    host = UIFOProblem(size=3, topology=TEMPLATE, n_frequencies=50)
+    host = make_problem(TEMPLATE, band)  # fresh per graph: a reused host leaks state (vac 0.5498 vs 0.5466)
     host._optimization_pairs = pairs
     graphs = dict(q=q, a=_mode_graph(q, "amplitude_modulation", full), f=_mode_graph(q, "frequency_modulation", full))
     for key, g in graphs.items():
@@ -279,13 +280,10 @@ def main():
         s = sub.add_parser(name)
         s.set_defaults(fn=fn)
         s.add_argument("--out", required=True)
-        if name in ("scan", "map", "simplified"):
-            s.add_argument("--examples", required=True)
-            s.add_argument("--files", required=True)
-        if name == "map":
-            s.add_argument("--scan", required=True)
-        if name == "rescore":
-            s.add_argument("--mapped", required=True)
+        for flag, cmds in (("--examples", "scan map simplified"), ("--files", "scan map simplified"),
+                           ("--scan", "map"), ("--mapped", "rescore")):
+            if name in cmds.split():
+                s.add_argument(flag, required=True)
         if name == "simplified":
             s.add_argument("--runs", required=True)
             s.add_argument("--jitter", action="store_true", help="also probe loss sensitivity to 1e-9/1e-7 relative noise")

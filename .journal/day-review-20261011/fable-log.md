@@ -1343,3 +1343,12 @@
   n = 8, d = 3. **F2:** 5 archive shards TIMEOUT at 3 h on V100 CPUs (slower than the laptop estimate) after saving 54 of
   64 archive instances; deviation: proceed with the 54-instance archive (merged), 32 evaluation jobs resubmitted with 8 h
   limits. **O2:** OUT_OF_MEMORY again at 64 GB (MaxRSS 70.5 GB, growing with time → leak); sent to the O2 session to fix.
+- 20:00 Berlin (Oct 20): **GraviTune all-bands re-score complete** (session local_018c115d; docs/research/
+  2026-10-20-gravitune-bands-rescore.md, summary docs/research/data/2026-10-20-gravitune-bands-rescore.json): all 5,901
+  files cached (tools/gravitune_cache, gitignored, 6.6 GB), 57,163 3×3 runs indexed, 26 bands re-scored on our band
+  objective (full-grid top 50 per band; pruned designs vacuum-corrected). Ours vs GraviTune best (physical):
+  broadband −0.830 vs −0.413; 29_166 −0.848 vs −0.183; supernova −0.989 vs −0.884; post_merger −0.991 vs −0.902;
+  sweep so far (not yet band-verified): narrow_post_merger −1.072 (median −1.061, n 7) vs −0.933; continuous_2 −0.952
+  (median −0.918, n 5) vs −0.151; continuous_3 −1.075 (median −0.963, n 5) vs −0.307. GraviTune is deepest on the
+  low-frequency bands 4_8 (−1.341) and 5_10 (−1.164); our dense-band sweep for those is still to run. Also committed:
+  the 3×3 → 4×4 transfer study outputs (docs/research/2026-10-20-size4-transfer.md, lab/transfer/size4).
