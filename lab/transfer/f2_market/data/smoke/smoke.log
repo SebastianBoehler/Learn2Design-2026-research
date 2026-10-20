@@ -1,0 +1,35 @@
+0 -0.13508 0.564 756.27
+1 -0.22251 0.796 493.31
+{"arm": "cold", "instance": 1000, "seed": 1, "evals": 8000, "best_train": -0.14544320106506348, "best_test_skill": 0.7142396025036096, "lock": false, "evals_to_lock": null, "delay_recovery": 0.8571428571428571, "wall": 450.28}
+{"arm": "restarts", "instance": 1000, "seed": 1, "evals": 8000, "best_train": -0.06813348084688187, "best_test_skill": 0.25043857195695046, "lock": false, "evals_to_lock": null, "delay_recovery": 0.2857142857142857, "wall": 136.34}
+{"arm": "donor", "instance": 1000, "seed": 1, "evals": 8000, "best_train": -0.1357516497373581, "best_test_skill": 0.6579653840740399, "lock": false, "evals_to_lock": null, "delay_recovery": 0.7142857142857143, "wall": 110.01}
+{"arm": "shuffled", "instance": 1000, "seed": 1, "evals": 8000, "best_train": -0.07136568427085876, "best_test_skill": 0.14453346114920665, "lock": false, "evals_to_lock": null, "delay_recovery": 0.42857142857142855, "wall": 123.78}
+| arm | runs | instances | lock rate | RMST evals | median skill | delay recovery | mean in-out gap |
+|---|---|---|---|---|---|---|---|
+| cold | 1 | 1 | 0.000 | 8000 | 0.714 | 0.857 | -0.0601 |
+| donor | 1 | 1 | 0.000 | 8000 | 0.658 | 0.714 | -0.0571 |
+| restarts | 1 | 1 | 0.000 | 8000 | 0.250 | 0.286 | -0.0382 |
+| shuffled | 1 | 1 | 0.000 | 8000 | 0.145 | 0.429 | -0.0541 |
+
+| contrast | metric | n inst | mean diff | 95 % CI | wins/losses |
+|---|---|---|---|---|---|
+| donor - cold | lock | 1 | +0.0000 | [+0.0000, +0.0000] | 0/0 |
+| donor - cold | rmst | 1 | +0.0000 | [+0.0000, +0.0000] | 0/0 |
+| donor - cold | skill | 1 | -0.0563 | [-0.0563, -0.0563] | 0/1 |
+| donor - cold | recovery | 1 | -0.1429 | [-0.1429, -0.1429] | 0/1 |
+| shuffled - cold | lock | 1 | +0.0000 | [+0.0000, +0.0000] | 0/0 |
+| shuffled - cold | rmst | 1 | +0.0000 | [+0.0000, +0.0000] | 0/0 |
+| shuffled - cold | skill | 1 | -0.5697 | [-0.5697, -0.5697] | 0/1 |
+| shuffled - cold | recovery | 1 | -0.4286 | [-0.4286, -0.4286] | 0/1 |
+| restarts - cold | lock | 1 | +0.0000 | [+0.0000, +0.0000] | 0/0 |
+| restarts - cold | rmst | 1 | +0.0000 | [+0.0000, +0.0000] | 0/0 |
+| restarts - cold | skill | 1 | -0.4638 | [-0.4638, -0.4638] | 0/1 |
+| restarts - cold | recovery | 1 | -0.5714 | [-0.5714, -0.5714] | 0/1 |
+| donor - restarts | lock | 1 | +0.0000 | [+0.0000, +0.0000] | 0/0 |
+| donor - restarts | rmst | 1 | +0.0000 | [+0.0000, +0.0000] | 0/0 |
+| donor - restarts | skill | 1 | +0.4075 | [+0.4075, +0.4075] | 1/0 |
+| donor - restarts | recovery | 1 | +0.4286 | [+0.4286, +0.4286] | 1/0 |
+| donor - shuffled | lock | 1 | +0.0000 | [+0.0000, +0.0000] | 0/0 |
+| donor - shuffled | rmst | 1 | +0.0000 | [+0.0000, +0.0000] | 0/0 |
+| donor - shuffled | skill | 1 | +0.5134 | [+0.5134, +0.5134] | 1/0 |
+| donor - shuffled | recovery | 1 | +0.2857 | [+0.2857, +0.2857] | 1/0 |

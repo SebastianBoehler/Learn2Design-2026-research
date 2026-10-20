@@ -1290,3 +1290,10 @@
     166_954, 954_5500, 1379_2753, 2753_4126, 4126_5500) × 10 topologies, 2 h (150 runs). The 7 dense-only bands follow once
     the queue drains (Galvani 300-job submit cap).
   Queued 09:20: verify-bands 2982141; C 30 (l2d-t1C-*), B8 30 (l2d-t1B8-*), band sweep 150 (l2d-t2A-*).
+- 10:30 Berlin (Oct 20): **Cross-field testbeds (human: queue the tests on other fields).** Nothing was installed for them, so
+  three sessions build adapters with predeclared protocols and CPU smoke tests: O2 photonics inverse design (local_4dd87a9a),
+  O3 PyTheus quantum-optics graphs (local_21e350cb), F2 synthetic market with planted optimum (local_fc7ddaeb). F1 (Heston on
+  real surfaces) waits for a data decision. **F2 ready and queued:** lab/transfer/f2_market (protocol
+  docs/research/2026-10-20-f2-market-protocol.md; arms cold / restarts / donor / shuffled at equal compute), deployed to
+  Galvani `sb/transfer/f2_market`, 66 CPU jobs on cpu-galvani via `lab/transfer/submit_stages.sh` (stages A archive → B merge
+  → C 32×4×3 primary runs; D → E → F jitter-8 secondary), ~48 CPU job-hours.

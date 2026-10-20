@@ -1,0 +1,91 @@
+# F2 synthetic-market transfer testbed: Galvani job list (Oct 20, 2026). One command per line; '#' lines
+# are comments. Protocol: docs/research/2026-10-20-f2-market-protocol.md. Set before submitting:
+#   F2=<repo>/lab/transfer/f2_market   PY=<venv python with jax + numpy>   (run every command from $F2)
+# Stages run in order: A (archive shards) -> B (merge) -> C (primary evaluation). D/E/F = secondary
+# (jitter 8) in the same order. Commands within a stage are independent. Each job <= 4 h with margin
+# (estimates below); CPU (2-4 cores) or GPU both work; see the compute estimate at the end.
+#
+# STAGE A: archive, 8 shards x 8 instances, cold start, budget 40k (est. 0.5-1 h each on 4 CPU cores)
+$PY factory.py --instances 0:8 --budget 40000 --out data/primary/archive-shard0.jsonl --refs data/primary/refs
+$PY factory.py --instances 8:16 --budget 40000 --out data/primary/archive-shard1.jsonl --refs data/primary/refs
+$PY factory.py --instances 16:24 --budget 40000 --out data/primary/archive-shard2.jsonl --refs data/primary/refs
+$PY factory.py --instances 24:32 --budget 40000 --out data/primary/archive-shard3.jsonl --refs data/primary/refs
+$PY factory.py --instances 32:40 --budget 40000 --out data/primary/archive-shard4.jsonl --refs data/primary/refs
+$PY factory.py --instances 40:48 --budget 40000 --out data/primary/archive-shard5.jsonl --refs data/primary/refs
+$PY factory.py --instances 48:56 --budget 40000 --out data/primary/archive-shard6.jsonl --refs data/primary/refs
+$PY factory.py --instances 56:64 --budget 40000 --out data/primary/archive-shard7.jsonl --refs data/primary/refs
+# STAGE B: merge (seconds)
+cat data/primary/archive-shard*.jsonl > data/primary/archive.jsonl
+# STAGE C: primary evaluation, 32 instances x 4 arms x 3 seeds = 384 runs, one job per instance
+# (12 runs + reference, est. 0.5-1 h each on 4 CPU cores)
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --instance 1000 --arm $a --seed $s --budget 40000 --archive data/primary/archive.jsonl --refs data/primary/refs --out data/primary/runs/$a-1000-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --instance 1001 --arm $a --seed $s --budget 40000 --archive data/primary/archive.jsonl --refs data/primary/refs --out data/primary/runs/$a-1001-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --instance 1002 --arm $a --seed $s --budget 40000 --archive data/primary/archive.jsonl --refs data/primary/refs --out data/primary/runs/$a-1002-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --instance 1003 --arm $a --seed $s --budget 40000 --archive data/primary/archive.jsonl --refs data/primary/refs --out data/primary/runs/$a-1003-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --instance 1004 --arm $a --seed $s --budget 40000 --archive data/primary/archive.jsonl --refs data/primary/refs --out data/primary/runs/$a-1004-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --instance 1005 --arm $a --seed $s --budget 40000 --archive data/primary/archive.jsonl --refs data/primary/refs --out data/primary/runs/$a-1005-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --instance 1006 --arm $a --seed $s --budget 40000 --archive data/primary/archive.jsonl --refs data/primary/refs --out data/primary/runs/$a-1006-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --instance 1007 --arm $a --seed $s --budget 40000 --archive data/primary/archive.jsonl --refs data/primary/refs --out data/primary/runs/$a-1007-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --instance 1008 --arm $a --seed $s --budget 40000 --archive data/primary/archive.jsonl --refs data/primary/refs --out data/primary/runs/$a-1008-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --instance 1009 --arm $a --seed $s --budget 40000 --archive data/primary/archive.jsonl --refs data/primary/refs --out data/primary/runs/$a-1009-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --instance 1010 --arm $a --seed $s --budget 40000 --archive data/primary/archive.jsonl --refs data/primary/refs --out data/primary/runs/$a-1010-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --instance 1011 --arm $a --seed $s --budget 40000 --archive data/primary/archive.jsonl --refs data/primary/refs --out data/primary/runs/$a-1011-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --instance 1012 --arm $a --seed $s --budget 40000 --archive data/primary/archive.jsonl --refs data/primary/refs --out data/primary/runs/$a-1012-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --instance 1013 --arm $a --seed $s --budget 40000 --archive data/primary/archive.jsonl --refs data/primary/refs --out data/primary/runs/$a-1013-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --instance 1014 --arm $a --seed $s --budget 40000 --archive data/primary/archive.jsonl --refs data/primary/refs --out data/primary/runs/$a-1014-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --instance 1015 --arm $a --seed $s --budget 40000 --archive data/primary/archive.jsonl --refs data/primary/refs --out data/primary/runs/$a-1015-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --instance 1016 --arm $a --seed $s --budget 40000 --archive data/primary/archive.jsonl --refs data/primary/refs --out data/primary/runs/$a-1016-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --instance 1017 --arm $a --seed $s --budget 40000 --archive data/primary/archive.jsonl --refs data/primary/refs --out data/primary/runs/$a-1017-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --instance 1018 --arm $a --seed $s --budget 40000 --archive data/primary/archive.jsonl --refs data/primary/refs --out data/primary/runs/$a-1018-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --instance 1019 --arm $a --seed $s --budget 40000 --archive data/primary/archive.jsonl --refs data/primary/refs --out data/primary/runs/$a-1019-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --instance 1020 --arm $a --seed $s --budget 40000 --archive data/primary/archive.jsonl --refs data/primary/refs --out data/primary/runs/$a-1020-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --instance 1021 --arm $a --seed $s --budget 40000 --archive data/primary/archive.jsonl --refs data/primary/refs --out data/primary/runs/$a-1021-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --instance 1022 --arm $a --seed $s --budget 40000 --archive data/primary/archive.jsonl --refs data/primary/refs --out data/primary/runs/$a-1022-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --instance 1023 --arm $a --seed $s --budget 40000 --archive data/primary/archive.jsonl --refs data/primary/refs --out data/primary/runs/$a-1023-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --instance 1024 --arm $a --seed $s --budget 40000 --archive data/primary/archive.jsonl --refs data/primary/refs --out data/primary/runs/$a-1024-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --instance 1025 --arm $a --seed $s --budget 40000 --archive data/primary/archive.jsonl --refs data/primary/refs --out data/primary/runs/$a-1025-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --instance 1026 --arm $a --seed $s --budget 40000 --archive data/primary/archive.jsonl --refs data/primary/refs --out data/primary/runs/$a-1026-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --instance 1027 --arm $a --seed $s --budget 40000 --archive data/primary/archive.jsonl --refs data/primary/refs --out data/primary/runs/$a-1027-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --instance 1028 --arm $a --seed $s --budget 40000 --archive data/primary/archive.jsonl --refs data/primary/refs --out data/primary/runs/$a-1028-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --instance 1029 --arm $a --seed $s --budget 40000 --archive data/primary/archive.jsonl --refs data/primary/refs --out data/primary/runs/$a-1029-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --instance 1030 --arm $a --seed $s --budget 40000 --archive data/primary/archive.jsonl --refs data/primary/refs --out data/primary/runs/$a-1030-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --instance 1031 --arm $a --seed $s --budget 40000 --archive data/primary/archive.jsonl --refs data/primary/refs --out data/primary/runs/$a-1031-$s; done; done
+# STAGE D: secondary archive, delay jitter 8 (structure mostly destroyed)
+$PY factory.py --jitter 8 --instances 0:8 --budget 40000 --out data/jitter8/archive-shard0.jsonl --refs data/jitter8/refs
+$PY factory.py --jitter 8 --instances 8:16 --budget 40000 --out data/jitter8/archive-shard1.jsonl --refs data/jitter8/refs
+$PY factory.py --jitter 8 --instances 16:24 --budget 40000 --out data/jitter8/archive-shard2.jsonl --refs data/jitter8/refs
+$PY factory.py --jitter 8 --instances 24:32 --budget 40000 --out data/jitter8/archive-shard3.jsonl --refs data/jitter8/refs
+$PY factory.py --jitter 8 --instances 32:40 --budget 40000 --out data/jitter8/archive-shard4.jsonl --refs data/jitter8/refs
+$PY factory.py --jitter 8 --instances 40:48 --budget 40000 --out data/jitter8/archive-shard5.jsonl --refs data/jitter8/refs
+$PY factory.py --jitter 8 --instances 48:56 --budget 40000 --out data/jitter8/archive-shard6.jsonl --refs data/jitter8/refs
+$PY factory.py --jitter 8 --instances 56:64 --budget 40000 --out data/jitter8/archive-shard7.jsonl --refs data/jitter8/refs
+# STAGE E: merge
+cat data/jitter8/archive-shard*.jsonl > data/jitter8/archive.jsonl
+# STAGE F: secondary evaluation, 16 instances x 4 arms x 3 seeds = 192 runs
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --jitter 8 --instance 1000 --arm $a --seed $s --budget 40000 --archive data/jitter8/archive.jsonl --refs data/jitter8/refs --out data/jitter8/runs/$a-1000-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --jitter 8 --instance 1001 --arm $a --seed $s --budget 40000 --archive data/jitter8/archive.jsonl --refs data/jitter8/refs --out data/jitter8/runs/$a-1001-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --jitter 8 --instance 1002 --arm $a --seed $s --budget 40000 --archive data/jitter8/archive.jsonl --refs data/jitter8/refs --out data/jitter8/runs/$a-1002-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --jitter 8 --instance 1003 --arm $a --seed $s --budget 40000 --archive data/jitter8/archive.jsonl --refs data/jitter8/refs --out data/jitter8/runs/$a-1003-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --jitter 8 --instance 1004 --arm $a --seed $s --budget 40000 --archive data/jitter8/archive.jsonl --refs data/jitter8/refs --out data/jitter8/runs/$a-1004-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --jitter 8 --instance 1005 --arm $a --seed $s --budget 40000 --archive data/jitter8/archive.jsonl --refs data/jitter8/refs --out data/jitter8/runs/$a-1005-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --jitter 8 --instance 1006 --arm $a --seed $s --budget 40000 --archive data/jitter8/archive.jsonl --refs data/jitter8/refs --out data/jitter8/runs/$a-1006-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --jitter 8 --instance 1007 --arm $a --seed $s --budget 40000 --archive data/jitter8/archive.jsonl --refs data/jitter8/refs --out data/jitter8/runs/$a-1007-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --jitter 8 --instance 1008 --arm $a --seed $s --budget 40000 --archive data/jitter8/archive.jsonl --refs data/jitter8/refs --out data/jitter8/runs/$a-1008-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --jitter 8 --instance 1009 --arm $a --seed $s --budget 40000 --archive data/jitter8/archive.jsonl --refs data/jitter8/refs --out data/jitter8/runs/$a-1009-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --jitter 8 --instance 1010 --arm $a --seed $s --budget 40000 --archive data/jitter8/archive.jsonl --refs data/jitter8/refs --out data/jitter8/runs/$a-1010-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --jitter 8 --instance 1011 --arm $a --seed $s --budget 40000 --archive data/jitter8/archive.jsonl --refs data/jitter8/refs --out data/jitter8/runs/$a-1011-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --jitter 8 --instance 1012 --arm $a --seed $s --budget 40000 --archive data/jitter8/archive.jsonl --refs data/jitter8/refs --out data/jitter8/runs/$a-1012-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --jitter 8 --instance 1013 --arm $a --seed $s --budget 40000 --archive data/jitter8/archive.jsonl --refs data/jitter8/refs --out data/jitter8/runs/$a-1013-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --jitter 8 --instance 1014 --arm $a --seed $s --budget 40000 --archive data/jitter8/archive.jsonl --refs data/jitter8/refs --out data/jitter8/runs/$a-1014-$s; done; done
+for s in 1 2 3; do for a in cold restarts donor shuffled; do $PY runner.py --jitter 8 --instance 1015 --arm $a --seed $s --budget 40000 --archive data/jitter8/archive.jsonl --refs data/jitter8/refs --out data/jitter8/runs/$a-1015-$s; done; done
+# SUMMARY (after C / F): $PY summarise.py 'data/primary/runs/*/result.json' --out data/primary/summary.json
+#   and the same for data/jitter8.
+# COMPUTE ESTIMATE (CPU, measured on a shared 14-core Apple laptop at load 140-400, so pessimistic):
+#   train value+grad, 16 chains, 8 paths x 3072 steps ~ 0.05-0.07 s -> one 40k-evaluation run ~ 3 min;
+#   reference (1500 Adam steps x 4 starts on 64 x 2048 population paths + ceiling) ~ 4 min per instance
+#   (observed 100-400 s under load). Per instance: archive ~ 7 min; evaluation job (12 runs + ref) ~ 40 min.
+#   A: 8 x ~1 h | C: 32 x ~40 min | D: 8 x ~1 h | F: 16 x ~40 min  =>  ~ 8 + 21 + 8 + 11 = ~ 48 job-hours,
+#   66 jobs, longest ~ 1 h (4x margin to the 4 h cap). Primary only (A-C): ~ 29 job-hours.
+#   GPU vs CPU not measured (no GPU here): the batches are small (16-64 chains), so an A100 may not beat
+#   4 CPU cores by much. Decision-changing check before queueing: time the first stage-C job on one A100
+#   and on one CPU node; run the rest where it is faster. Set XLA_PYTHON_CLIENT_PREALLOCATE=false on GPU.
