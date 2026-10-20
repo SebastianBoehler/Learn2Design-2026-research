@@ -1325,3 +1325,4 @@
   plus narrow_post_merger c6 already running), and deferred F2's secondary stage (D/E/F, 25 jobs; jobs.txt keeps it). The
   dense-band sweep runs at 5 topologies (35 runs). GraviTune all-bands re-score session started (local_018c115d).
   Actual cancellations 11:15: 6 B8 post_merger (c4 had started), 73 sweep (one c6–c10 job had started), 25 F2 secondary = 104; queue now 202 jobs.
+  Dense-sweep starter 2982774 (afterany all B8 jobs) runs dense_sweep.sh (5 topologies) when it starts.
