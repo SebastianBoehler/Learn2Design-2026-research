@@ -1326,3 +1326,10 @@
   dense-band sweep runs at 5 topologies (35 runs). GraviTune all-bands re-score session started (local_018c115d).
   Actual cancellations 11:15: 6 B8 post_merger (c4 had started), 73 sweep (one c6–c10 job had started), 25 F2 secondary = 104; queue now 202 jobs.
   Dense-sweep starter 2982774 (afterany all B8 jobs) runs dense_sweep.sh (5 topologies) when it starts.
+- 12:30 Berlin (Oct 20): **Cross-field chains moved to idle GPU nodes (human: only if available and idle).** cpu-galvani has
+  64 cores and 87 other pending jobs (test-only start estimate Nov 8); 2080 nodes are mostly allocated/drained (estimate
+  Oct 29); **v100-galvani was idle (122 free CPUs, start now)** and its partition QoS (gpunormal) counts separately from
+  our A100 lanes. Pending O2 (20) and O3 (29) chains cancelled and resubmitted on `v100-galvani,2080-galvani` with 1 GPU each
+  for CPU work (`submit_stages.sh` GRES option); F2's running archive shards 1–2 kept on cpu-galvani, its 5 pending shards,
+  merge and 32 evaluation jobs resubmitted there (merge waits on the 2 running + 5 new shards). Within minutes: 3 O2 and 1
+  O3 archive jobs running on cn057/cn060.
