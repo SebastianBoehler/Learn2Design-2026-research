@@ -1318,3 +1318,10 @@
   separately), and (b) our designs on every band: 3 (T1) + 15 (t2A sweep, queued) + 7 dense-only bands via
   `fused2/dense_sweep.sh` (70 runs, kind=dense), submitted by a one-line job after the 8 h controls once the queue is below
   Galvani's 300-job submit cap (a local wait loop submits that job when room appears).
+- 11:10 Berlin (Oct 20): **Queue trim (human-approved), amendment logged before any B8 result exists.** B8 rule changes from
+  per band (≥ 7/10) to pooled over all completed pairs: donors beat compute iff A (2 h) beats B8 (8 h) by mean Δ ≤ −0.02 with
+  ≥ 70 % of pooled pairs better (23 pairs: 29_166 and supernova 10 each, post_merger c1–c3). Cancelled the 7 pending B8
+  post_merger jobs (c4–c10), the 74 pending band-sweep jobs for topologies c6–c10 (sweep is now 5 topologies per band: c1–c5,
+  plus narrow_post_merger c6 already running), and deferred F2's secondary stage (D/E/F, 25 jobs; jobs.txt keeps it). The
+  dense-band sweep runs at 5 topologies (35 runs). GraviTune all-bands re-score session started (local_018c115d).
+  Actual cancellations 11:15: 6 B8 post_merger (c4 had started), 73 sweep (one c6–c10 job had started), 25 F2 secondary = 104; queue now 202 jobs.
