@@ -1313,3 +1313,8 @@
   under half the gain. **Band verification 52/60:** 0 feasibility disagreements, fast vs refined ≤ 6.7e-11, plain ≤ 1.4e-5,
   stored loss = refined to 2.4e-10 → the band depths are numerically real. Cross-field chains: first F2 archive job running;
   O2/O3 waiting for the 2 cpu-galvani nodes. (Clock note: entries 09:10–11:30 today were stamped ahead of the actual time.)
+- 10:55 Berlin (Oct 20): **Claim "deeper across all bands" (human).** Needs (a) GraviTune's best per band re-scored on our
+  band objective — proposed as its own session (card task_8a8af3b2: all bands, full-grid and vacuum-corrected pruned designs
+  separately), and (b) our designs on every band: 3 (T1) + 15 (t2A sweep, queued) + 7 dense-only bands via
+  `fused2/dense_sweep.sh` (70 runs, kind=dense), submitted by a one-line job after the 8 h controls once the queue is below
+  Galvani's 300-job submit cap (a local wait loop submits that job when room appears).
