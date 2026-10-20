@@ -1373,3 +1373,10 @@
   ordering returns wrong values on 2/19 (always worse) → quote refined or ordering-checked losses. **Band sweep so far
   (unverified until versweep):** continuous_2..9 best −0.95…−1.09 (GraviTune best −0.15…−0.51), narrow_post_merger −1.072.
   **O2 redeployed** with the leak fix (steady ~0.55 GB per worker; 20 jobs, 10 CPUs / 32 GB / 10 h on V100 nodes).
+- 00:20 Berlin (Oct 21): **Mechanism analysis complete** (docs/research/2026-10-20-mechanism-analysis.md, 138 designs,
+  lab/mechanism): depth is beyond-passive optomechanical gain (mainly signal amplification), all deep designs fill the same
+  3.5 MW / 2 kW caps; one recurring skeleton (series-circulator arm pair + detuned 10 g mirror cavity) re-tuned per band;
+  band endpoints keep 84 % of their donor's discrete wall/open pattern — the discrete skeleton is what transfers.
+  **differometor-fast perf-footprint branch** (local commits 96f424d, 70fe20e, 9f1ee5f; docs/performance.md): bitwise-
+  identical defaults (trace sharing 13.5 → 5.8 s trace; canonical noise plan) and opt-in startup caches; CPU startup per
+  topology 42.8 → 32.8 s by default, 12.5 s with a warm cache; GPU parity of joint_entries pending.
