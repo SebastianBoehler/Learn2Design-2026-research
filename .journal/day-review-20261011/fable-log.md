@@ -1352,3 +1352,9 @@
   (median −0.918, n 5) vs −0.151; continuous_3 −1.075 (median −0.963, n 5) vs −0.307. GraviTune is deepest on the
   low-frequency bands 4_8 (−1.341) and 5_10 (−1.164); our dense-band sweep for those is still to run. Also committed:
   the 3×3 → 4×4 transfer study outputs (docs/research/2026-10-20-size4-transfer.md, lab/transfer/size4).
+- 20:20 Berlin (Oct 20): **vacfix.py bug (found by the all-bands re-score session):** the patched build module kept its own
+  copy of differometor's LINKING_FUNCTIONS registry, so vacuum-corrected values could depend on evaluation order. Fixed with
+  one line (share `_b.LINKING_FUNCTIONS`); the re-score's independent `tools/gravitune_vacuum.py` (regression-tested)
+  reproduces the pruning study's headline (GraviTune broadband pruned physical best −0.503), so its conclusions stand.
+  Also fixed in the re-score tools: topology lookup (`_tables()`, 400/400 vs dataset.h5) and `inter_cell_equal` runs
+  (direct evaluation, ≤ 3e-6 vs stored). O2: the memory leak reproduces (~18 MB per evaluation); the fix is being confirmed.

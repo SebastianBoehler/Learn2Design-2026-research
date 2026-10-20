@@ -16,6 +16,8 @@ def _patched():
     assert src.count(_OLD) == 1
     mod = types.ModuleType("differometor_build_vacfix")
     exec(compile(src.replace(_OLD, _NEW), "differometor_build_vacfix", "exec"), mod.__dict__)
+    # share the simulator's linking-function registry; a private copy made results depend on evaluation order
+    mod.LINKING_FUNCTIONS = _b.LINKING_FUNCTIONS
     return mod.build
 
 
