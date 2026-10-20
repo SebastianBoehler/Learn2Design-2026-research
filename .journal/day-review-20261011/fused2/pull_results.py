@@ -10,7 +10,7 @@ import glob, json, sys
 
 KEEP = ('schema', 'task', 'topology_seed', 'optimizer_seed', 'budget', 'max_evals', 'host', 'job_id', 'cluster', 'optimizer',
         'k_steps', 'commit_rows', 'commit_start', 'chart', 'chart_index', 'lr_final', 'tail_lr_end', 'package_sha256',
-        'library', 'power_margin', 'commit_checks', 'devices', 'core', 'status', 'error', 'best', 'start_best', 'eval_count',
+        'library', 'band', 'power_margin', 'commit_checks', 'devices', 'core', 'status', 'error', 'best', 'start_best', 'eval_count',
         'evaluations_total', 'evals_per_second', 'wall_seconds', 'best_bounded', 'curve', 'self_check', 'polish',
         'worker_start_utc', 'finished_utc')
 

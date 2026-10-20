@@ -1277,3 +1277,16 @@
     0.59 — at a depth cost of 0.018. The remaining tolerance limit is the loss change itself, not feasibility.
   * **Verification re-run (194 designs):** 0 feasibility disagreements, fast vs refined ≤ 5.6e-10, plain ≤ 6.4e-5 (reproduces
     the lost Oct 19 rows). Exported 456 Galvani results (`data/results/galvani-20261020.jsonl`).
+- 09:10 Berlin (Oct 20): **T1 follow-ups, predeclared (human: queue the stronger no-donor baseline, band verification and
+  the remaining bands).** Cross-field testbeds (O2/O3/F1 in docs/research/2026-10-19-transfer-testbeds.md) have NOT run;
+  T1 is that plan's O1(a), inside the competition simulator.
+  * **V-bands:** three-core verification of all 60 T1 designs on their band grids (`verify_designs.py` now groups by
+    (topology, band); smoke: supernova −0.90408 plain vs refined 8e-9, fast 6e-12). Release rule as for broadband.
+  * **Controls on the 3 T1 bands × 10 topologies, seed 2026102001:** **B8** = empty library, 8 h (4× A's compute); **C** =
+    shuffled-donor library (`fused2/shuffle_library.py`: v1 with each donor's values permuted among its keys of the same
+    property; sha 1e37eafa122bec30), 2 h. Readings: donors beat compute iff A (2 h) beats B8 by mean Δ ≤ −0.02 with ≥ 7/10
+    per band; donor *structure* matters iff A beats C by the same rule (if C ≈ A, the gain is value marginals, not designs).
+  * **Band sweep (dataset coverage, Q1):** arm A on the 15 other default-engine bands (narrow_post_merger, continuous_2..10,
+    166_954, 954_5500, 1379_2753, 2753_4126, 4126_5500) × 10 topologies, 2 h (150 runs). The 7 dense-only bands follow once
+    the queue drains (Galvani 300-job submit cap).
+  Queued 09:20: verify-bands 2982141; C 30 (l2d-t1C-*), B8 30 (l2d-t1B8-*), band sweep 150 (l2d-t2A-*).
