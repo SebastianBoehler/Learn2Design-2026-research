@@ -1399,3 +1399,4 @@
   D2 vs its start, D3 best-of-25 vs best-of-5); otherwise the band is near saturation for that lever. D4: band-native beats
   v1 iff pooled mean Δ ≤ −0.02 with ≥ 70 % of 15 pairs better.
   Queued 08:00: D1 9, D2 15, D3 60 (l2d-d{1,2,3}-<band>-<topology>); D4 follows once lib-band-<band>.json are built.
+  Queued: D4 30 (l2d-d4{band,v1}-<band>-<topology>); libraries lib-band-29_166 (+60 entries, sha 0ef8292e), lib-band-supernova (+56, efe5668b), lib-band-continuous_5 (+20, 94800772).
