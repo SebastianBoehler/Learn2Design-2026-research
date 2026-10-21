@@ -1,0 +1,176 @@
+"""Figures for the Learn2Design technical report (submission format: 11 pt, single column, 16 cm text width).
+
+Style: tueplots NeurIPS font bundle with the figures4papers semantic palette (blue = our method, red = baselines and
+contrasts, neutral = background). Run from the repo root:  .venv-fig/bin/python technical_report/submission-20261104/figures.py
+
+Data sources (all from our logged runs):
+* r3_s2ft_reference.json: S2fT, original Differometor, H100, the 10 Round 3 topologies with official optimizer seeds,
+  4 h (Ferranti r3s2ft-*, pulled Oct 17; extracted from .journal/day-review-20261011/tools/fer-rows.json).
+* FAST_S2FT / FAST_S2FTX: same topologies, seeds, GPU and wall clock on differometor-fast (Ferranti fr3-c*-o, s2ftx-c*-o).
+* PANEL7: fresh panel 7, 4 h, optimizer seed 20261013, incumbent (exact 449) vs our endpoint-library arm MAL3-v4
+  (docs/research/2026-10-09-claude-continuation.md, x13 table).
+* Band runs: .journal/day-review-20261011/fused2/data/results/galvani-20261021.jsonl (t1A/t1B/t1C, 2 h).
+* GraviTune re-score: docs/research/data/2026-10-20-gravitune-bands-rescore.json.
+"""
+import json
+import re
+from collections import defaultdict
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
+from tueplots import bundles
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = Path(__file__).resolve().parent
+PAL = dict(blue="#0F4D92", blue2="#3775BA", red="#B64342", red2="#E9A6A1", neutral="#CFCECE", dark="#4D4D4D",
+           grid="#EDEDED")
+RC = {**bundles.neurips2024(usetex=True, family="serif"), "axes.spines.top": False, "axes.spines.right": False,
+      "legend.frameon": False, "font.size": 8.5, "axes.labelsize": 8.5, "axes.titlesize": 9, "xtick.labelsize": 8,
+      "ytick.labelsize": 8, "legend.fontsize": 8}
+W = 6.3  # text width in inches (21 cm A4 minus 2 x 2.5 cm)
+
+FAST_S2FT = {1: -0.595, 2: -0.712, 3: -0.458, 4: -0.506, 5: -0.402, 6: -0.458, 7: -0.358, 8: -0.563, 9: -0.483, 10: -0.439}
+FAST_S2FTX = {1: -0.687, 2: -0.596, 3: -0.586, 4: -0.489, 5: -0.519, 6: -0.482, 7: -0.510, 8: -0.567, 9: -0.535, 10: -0.539}
+PANEL7 = {415253520: (0.3395, 0.1701), 981693574: (0.3178, -0.2185), 1234557636: (0.1523, 0.1048),
+          1310678489: (-0.0607, 0.1948), 1515647314: (0.2963, 0.0587), 1887827596: (0.0670, -0.1597),
+          1956651044: (-0.1524, -0.1628), 2058859115: (0.1601, 0.0195)}
+OURS_BANDS = {"broadband": -0.830, "29_166": -0.848, "supernova": -0.989, "post_merger": -0.991,
+              "narrow_post_merger": -1.072, "continuous_1": -0.807, "continuous_2": -0.952, "continuous_3": -1.075,
+              "continuous_4": -1.076, "continuous_5": -1.054, "continuous_6": -1.042, "continuous_7": -1.066,
+              "continuous_8": -1.089, "continuous_9": -1.081, "continuous_10": -1.123, "166_954": -0.962,
+              "954_5500": -0.968, "1379_2753": -1.054, "2753_4126": -1.065, "4126_5500": -1.074, "cosmology": -0.937,
+              "4_8": -1.362, "5_10": -1.258, "5_29": -1.038, "5_1379": -0.596, "6_1000": -0.587}
+
+
+def fig_challenge():
+    ref = json.load(open(OUT / "r3_s2ft_reference.json"))
+    with plt.rc_context(RC):
+        fig, (a, b) = plt.subplots(1, 2, figsize=(W, 2.35), gridspec_kw=dict(width_ratios=[1.45, 1.0]))
+        # (a) anytime best feasible loss of the submitted method, original simulator, 4 h
+        grid = np.linspace(0, 4, 241)
+        curves = []
+        for c, r in sorted(ref.items(), key=lambda kv: int(kv[0])):
+            t = np.array([p[0] for p in r["curve"]]) / 3600
+            v = np.array([p[1] for p in r["curve"]])
+            y = np.array([v[t <= g].min() if (t <= g).any() else np.nan for g in grid])
+            curves.append(y)
+            a.plot(grid, y, color=PAL["blue2"], lw=0.6, alpha=0.45)
+        a.plot(grid, np.nanmedian(np.array(curves), axis=0), color=PAL["blue"], lw=1.8, label="median of 10 cases")
+        for x, lab in ((4 * 0.33, "commit"), (4 * 0.75, "solo + clone")):
+            a.axvline(x, color=PAL["dark"], lw=0.6, ls=":")
+            a.text(x + 0.04, 0.55, lab, fontsize=7.5, color=PAL["dark"])
+        a.axhline(0, color=PAL["dark"], lw=0.5)
+        a.set_ylim(-0.75, 0.75)
+        a.set_xlim(0, 4)
+        a.set_xlabel("wall clock (h), H100")
+        a.set_ylabel("best feasible loss")
+        a.set_title("(a) submitted method, 10 Round 3 topologies")
+        a.legend(loc="lower left")
+        # (b) incumbent vs our endpoint library, fresh panel, paired by topology
+        inc = [v[0] for v in PANEL7.values()]
+        lib = [v[1] for v in PANEL7.values()]
+        for x0, x1 in zip(inc, lib):
+            b.plot([0, 1], [x0, x1], color=PAL["neutral"], lw=0.9, zorder=1)
+        b.scatter(np.zeros(len(inc)), inc, color=PAL["red"], s=14, zorder=2)
+        b.scatter(np.ones(len(lib)), lib, color=PAL["blue"], s=14, zorder=2)
+        for x, vals in ((0, inc), (1, lib)):
+            b.plot([x - 0.14, x + 0.14], [np.mean(vals)] * 2, color=PAL["dark"], lw=1.6, zorder=3)
+        b.axhline(0, color=PAL["dark"], lw=0.5)
+        b.set_xticks([0, 1], ["inherited\nincumbent", "own endpoint\nlibrary"])
+        b.set_xlim(-0.4, 1.4)
+        b.set_ylabel("loss at 4 h (lower is better)")
+        b.set_title("(b) changing the starts")
+        fig.savefig(OUT / "fig_challenge.pdf")
+        plt.close(fig)
+
+
+def run_rows():
+    rows = [json.loads(l) for l in open(ROOT / ".journal/day-review-20261011/fused2/data/results/galvani-20261021.jsonl")]
+    arms = defaultdict(dict)
+    for r in rows:
+        m = re.search(r"/(t1A|t1B|t1C)-(29_166|supernova|post_merger)-c(\d+)/", r["path"])
+        if m and r.get("status") == "success" and r.get("best") is not None:
+            arms[(m.group(1), m.group(2))][int(m.group(3))] = r["best"]
+    return arms
+
+
+def fig_after():
+    ref = {int(c): r["best"] for c, r in json.load(open(OUT / "r3_s2ft_reference.json")).items()}
+    with plt.rc_context(RC):
+        fig, (a, b) = plt.subplots(1, 2, figsize=(W, 2.35), gridspec_kw=dict(width_ratios=[0.85, 1.35]))
+        # (a) same topologies, seeds, GPU and wall clock (4 h): reference vs fast simulator, paired per case
+        cols = [("submitted method\nreference sim.", ref, PAL["neutral"]), ("submitted method\nfast sim.", FAST_S2FT, PAL["blue2"]),
+                ("+ fused loop\nfast sim.", FAST_S2FTX, PAL["blue"])]
+        for c in range(1, 11):
+            a.plot([0, 1, 2], [ref[c], FAST_S2FT[c], FAST_S2FTX[c]], color=PAL["grid"], lw=0.8, zorder=1)
+        for i, (_, d, col) in enumerate(cols):
+            v = np.array([d[c] for c in range(1, 11)])
+            a.scatter(np.full(10, i), v, color=col, s=12, zorder=2, edgecolor=PAL["dark"] if i == 0 else "none", lw=0.3)
+            a.plot([i - 0.18, i + 0.18], [v.mean()] * 2, color=PAL["dark"], lw=1.6, zorder=3)
+            a.text(i + 0.22, v.mean(), f"{v.mean():.3f}", va="center", fontsize=7.5, color=PAL["dark"])
+        a.set_xticks([0, 1, 2], [c[0] for c in cols])
+        a.set_xlim(-0.45, 2.75)
+        a.set_ylim(-0.75, -0.25)
+        a.set_ylabel("loss at 4 h, H100")
+        a.set_title("(a) same method, faster simulator")
+        # (b) band transfer at equal wall clock (2 h), 10 Round 3 topologies per band
+        arms = run_rows()
+        order = [("t1A", "broadband donors", PAL["blue"]), ("t1C", "shuffled donors", PAL["red2"]),
+                 ("t1B", "no donors", PAL["neutral"])]
+        bands = [("29_166", "29--166 Hz"), ("supernova", "supernova"), ("post_merger", "post-merger")]
+        rng = np.random.default_rng(0)
+        for j, (arm, lab, col) in enumerate(order):
+            for i, (band, _) in enumerate(bands):
+                v = np.array(list(arms.get((arm, band), {}).values()))
+                if not len(v):
+                    continue
+                c = i + (j - 1) * 0.24
+                b.scatter(c + rng.uniform(-0.05, 0.05, len(v)), v, s=8, color=col, lw=0, alpha=0.9,
+                          label=lab if i == 0 else None, zorder=2)
+                b.plot([c - 0.08, c + 0.08], [np.median(v)] * 2, color=PAL["dark"], lw=1.2, zorder=3)
+        b.axhline(0, color=PAL["dark"], lw=0.5)
+        b.set_xticks(range(3), [l for _, l in bands])
+        b.set_ylim(-1.08, 0.75)
+        b.set_ylabel("loss at 2 h")
+        b.set_title("(b) transfer to new frequency bands")
+        b.legend(loc="upper center", ncol=3, handletextpad=0.2, columnspacing=0.8, markerscale=1.6)
+        fig.savefig(OUT / "fig_after.pdf")
+        plt.close(fig)
+
+
+def fig_bands():
+    gt = json.load(open(ROOT / "docs/research/data/2026-10-20-gravitune-bands-rescore.json"))["bands"]
+    grid = json.load(open(Path.home() / "Documents/GitHub/differometor-fast/src/differometor_fast/data/gravitune_grids.json"))["grids"]
+
+    def gt_best(b):
+        v = [gt[b]["full"]["all"]["best"]]
+        vac = (gt[b].get("simplified") or {}).get("vac") or {}
+        if isinstance(vac, dict) and vac.get("best") is not None:
+            v.append(vac["best"])
+        return min(v)
+
+    bands = sorted(OURS_BANDS, key=lambda b: (grid[b]["lo_hz"], grid[b]["hi_hz"]))
+    lab = [b.replace("continuous_", "cw").replace("narrow_post_merger", "narrow PM").replace("post_merger", "post-merger")
+           .replace("_", "--") for b in bands]
+    with plt.rc_context(RC):
+        fig, ax = plt.subplots(figsize=(W, 2.2))
+        x = np.arange(len(bands))
+        for i, b in enumerate(bands):
+            ax.plot([i, i], [gt_best(b), OURS_BANDS[b]], color=PAL["neutral"], lw=1.0, zorder=1)
+        ax.scatter(x, [gt_best(b) for b in bands], marker="s", s=12, color=PAL["red"], label="GraviTune best (re-scored)", zorder=2)
+        ax.scatter(x, [OURS_BANDS[b] for b in bands], marker="o", s=14, color=PAL["blue"], label="ours, best (2 h)", zorder=3)
+        ax.axhline(0, color=PAL["dark"], lw=0.5)
+        ax.set_xticks(x, lab, rotation=55, ha="right", rotation_mode="anchor")
+        ax.set_ylabel("loss (lower is better)")
+        ax.set_xlim(-0.6, len(bands) - 0.4)
+        ax.legend(loc="upper right", ncol=2)
+        fig.savefig(OUT / "fig_bands.pdf")
+        plt.close(fig)
+
+
+if __name__ == "__main__":
+    fig_challenge()
+    fig_after()
+    fig_bands()
+    print("figures written to", OUT)
