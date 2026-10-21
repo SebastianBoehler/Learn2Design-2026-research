@@ -1,0 +1,157 @@
+\documentclass{article}
+% NeurIPS style: the 2026 style file is not yet published at media.neurips.cc; neurips_2025.sty (preprint option:
+% named authors, no line numbers) is used until it is.
+\usepackage[preprint]{neurips_2025}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref,url,booktabs,amsfonts,amsmath,nicefrac,microtype,xcolor,graphicx,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\newcommand{\loss}{\mathcal{L}}
+% Review markers: \tbd{} = number or claim still to confirm; \note{} = author note for review
+\newcommand{\tbd}[1]{\textcolor{red!70!black}{[#1]}}
+\newcommand{\note}[1]{\textcolor{blue!60!black}{\footnotesize[#1]}}
+\setlength{\textfloatsep}{8pt}
+
+\title{Donor Transplants and Committed Refinement for\\Constrained Interferometer Design}
+\author{Sebastian B\"ohler\\University of T\"ubingen\\\texttt{sebastian@sunderlabs.com}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We describe our Learn2Design 2026 method (final submission S2fT) for finding feasible low-loss $3{\times}3$ UIFO
+interferometers within four hours. It transplants solved designs from a library of our own endpoints, including their
+exact $C_4$ rotations, onto a new topology, auditions them by successive halving, and refines the best in parallel Adam
+chains that commit to two lineages and finish with an annealing clone. The method came from reframing the search after an
+independent agent review diagnosed that we had optimised inside one inherited design lineage. After the competition, an
+exact sparse solver backend for Differometor ($13$--$21\times$ throughput, cross-checked in Finesse~3) lets the same method
+go deeper: designs transfer across all 26 GraviTune frequency bands and beat the best GraviTune design on every band.
+\end{abstract}
+
+\section{Problem and result}
+The task is to minimise the mean feasible loss $\loss=\langle\log_{10}S(f)/S_\mathrm{ref}(f)\rangle_f$ over ten hidden
+$3{\times}3$ UIFO topologies in four hours on one H100, with every evaluation routed through the \texttt{dfbench}
+\texttt{Objective} \citep{learn2design2026challenge,differometor2025,dfbench2025}; a design is feasible only if every
+component stays below its power limit. Our Round~3 entry (submission 366) scored $\loss=+0.179$ (rank 17/67), while the
+three leading entries reached $-0.54$, $-0.44$ and $-0.24$. The final submission 629 replaces it with the method below;
+its official result is \tbd{pending}. On the ten Round~3 topologies with their official optimizer seeds, our own H100
+replica of S2fT reaches $-0.419$ (local measurement).
+
+\section{How the method was found: from one lineage to a reframed search}
+\textbf{The incumbent trap.} Our first month was driven by OpenAI Codex agents, refining a public ParallelAdam entry
+\citep{imbernoulli2026parallel} that we had adopted as incumbent (``N''). On 6 October, after Round~3, an independent
+review by a second agent (Claude) found that every submission since 10 September had been a variant of N, compared only
+against N at differences of $\pm0.02$--$0.10$ while seed noise was $0.10$--$0.15$; that new families had been stopped after
+a single four-hour panel; and that all $\sim$120 experiments shared one coordinate system. We adopted the rule that
+\emph{a strong incumbent is a control, not the definition of the search space}, and from 11 October the campaign was led
+by Claude, with Codex sessions continuing in parallel for monitoring and uploads.
+
+\textbf{Geometry before tuning.} We then measured where our runs lost to the leaders. The gap of $0.4$--$0.7$ in loss
+opened within the first 15 minutes, and throughput did not explain it. Local probes with Hessian--vector products showed
+our endpoints were stiff saddles (curvature eigenvalues up to $10^{13}$) on a flat plateau, where every tested local move
+gained at most $0.005$. We therefore described each coordinate on its natural manifold (tunings on circles, reflectivities
+on a log-transmission scale, masses, lengths and powers multiplicatively) and visualised measured search paths and slices
+in 3D explainers. The conclusion that changed decisions came from the numerical probes: the loss gap is a \emph{basin}
+gap, so the leverage is in which starts enter the refinement, not in refining harder. Curvature-based refinement was
+dropped. A later probe found 68{,}020 resonances at the box edges of the sigmoid coordinates against 16 in the interior,
+which motivated a periodic tuning chart (no detectable four-hour gain).
+
+\textbf{Reframing the starts.} This led to a merit-audited library of our own deep endpoints (beating our resubmitted
+incumbent by $-0.28$ on fresh panels), then to exact $C_4$ rotations ($335\to800$ entries), a clean-room rewrite
+(submission 557), committed refinement (598) and the annealing-clone tail (629). Every step was accepted only by a rule
+fixed before its data: paired runs on identical topologies and seeds \citep{deng2013cuped,cawley2010overfitting}, logged
+in a running research record \citep{liu2026agentnative,wang2026living}. \note{Agent switch: the records show the review and
+the change of direction, not your reason for adding Claude --- add one sentence in your words.}
+
+\section{Method}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=2.2mm, every node/.style={font=\scriptsize, align=center},
+  box/.style={draw, rounded corners=2pt, minimum height=7mm, inner sep=2pt, fill=blue!4}, >={Stealth[length=1.6mm]}]
+\node[box] (lib) {endpoint library\\800 designs, $C_4$};
+\node[box, right=of lib] (tr) {transplant by\\component key};
+\node[box, right=of tr] (aud) {successive-\\halving audition};
+\node[box, right=of aud] (ch) {16 Adam chains\\logit space};
+\node[box, right=of ch] (cm) {commit at 0.33\\2 lineages};
+\node[box, right=of cm] (cl) {solo + annealing\\clone at 0.75};
+\foreach \a/\b in {lib/tr, tr/aud, aud/ch, ch/cm, cm/cl} \draw[->] (\a) -- (\b);
+\end{tikzpicture}
+\caption{S2fT. Progress is the fraction of the four-hour budget; every evaluation uses the official \texttt{Objective}.}
+\end{figure}
+\textbf{Endpoint library.} 800 deep endpoints from our own runs on 237 topologies, each stored as
+$\{\text{component}|\text{property}\to\text{value}\}$ together with its exact quarter-turn rotations of the grid. Keys make
+any design transplantable onto any topology; unmatched properties take the donor's median. The target's own rotation
+orbit is excluded, so evaluation stays leak-free.
+\textbf{Audition.} Native starts and up to 203 transplants are ranked by a prior and refined in successive-halving rungs
+\citep{jamieson2016successive,li2018hyperband}; in practice all 16 admitted chains are transplants, so the library sets the
+starting basins.
+\textbf{Committed refinement.} Sixteen Adam chains \citep{kingma2015adam} run in sigmoid-logit coordinates. At progress
+0.33 the search commits to the two best lineages with fresh moments; at 0.75 a solo leader is joined by an annealing clone,
+an exploit-then-explore pattern in the spirit of population-based training \citep{jaderberg2017pbt}. The tail was adopted by
+a predeclared rule (clone minus leader $-0.0068$, better on 12 of 13 runs).
+
+\textbf{Relation to prior work.} During development we worked inside the public ParallelAdam entry
+\citep{imbernoulli2026parallel}: our earlier submissions modified copies of it and shipped its MIT notice. From it we kept
+three general ideas, namely transplanting optimised donor designs as starts, screening many candidate starts, and a
+multi-start Adam population. The final method is an independent clean-room implementation written from our own
+specification, with no copied code. Its distinguishing components are our own endpoint library with exact rotations and
+priors, the prior-weighted successive-halving audition, and the commit and annealing-clone steps.
+
+\section{Lessons from the challenge}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_speed_transfer.pdf}
+\caption{(a) The unchanged S2fT gains $0.079$ on the ten Round~3 topologies when the simulator is faster (H100, official
+seeds; labels give the mean evaluations per run); the fused variant S2fTX and longer runs gain further. (b) Band transfer on
+the ten Round~3 topologies per band: broadband donors (2\,h) against shuffled donors (2\,h), no donors with four times
+the compute (8\,h), and no donors (2\,h); bars mark medians.}
+\label{fig:speed}
+\end{figure}
+\textbf{The simulator was the bottleneck.} After the deadline, the unchanged S2fT on an exact faster backend
+(Sec.~\ref{sec:after}) improves the mean from $-0.419$ to $-0.497$ on the same topologies and seeds ($\Delta=-0.079$, SE
+$0.022$, better on 9/10), because each run makes about five times more evaluations (Fig.~\ref{fig:speed}a). We had
+earlier concluded that extra steps buy little; that was measured over a $1.5$--$2\times$ difference, too small to show it.
+\textbf{What did not help:} doubling the population to 32 chains, and splitting four hours into two independent runs.
+\textbf{A limitation:} our library deepened one design class rather than widening it. Every deep design shares the same
+skeleton (Sec.~\ref{sec:after}), and we never searched the topology space broadly.
+
+\section{After the competition}
+\label{sec:after}
+\textbf{An exact, faster simulator.} differometor-fast \citep{boehler2026dff} evaluates each component only on its own
+matrix entries, factorises the system once per topology with a static-pattern sparse LU, and adds iterative refinement:
+$13$--$21\times$ H100 throughput and $0.09$ instead of $3.36$\,GB temporary memory per evaluation, agreeing with a
+refined reference to $\sim10^{-10}$. In Finesse~3 \citep{finesse3,brown2020pykat} all 19 deep designs we checked reproduce
+(loss within $6\times10^{-5}$, powers within $10^{-10}$). It also exposed two issues in the reference: loss errors up to
+$1.5\times10^{-3}$ at saturated points, and missing vacuum noise at open circulator ports, which makes the deepest pruned
+designs of the GraviTune dataset \citep{klimesch2026gravitune} unphysical ($-1.135$ becomes $+0.61$; Finesse agrees).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_bands.pdf}
+\caption{Best design per GraviTune band: ours (2\,h runs, 5--10 topologies per band) against the best GraviTune design
+re-scored on the same objective (pruned designs vacuum-corrected), ordered by lower band edge. \tbd{Sweep designs pending
+three-way verification.}}
+\label{fig:bands}
+\end{figure}
+\textbf{Deeper designs on every band.} With broadband designs as donors, the pipeline beats GraviTune's best on all 26
+bands (Fig.~\ref{fig:bands}), e.g.\ $-0.85$ vs $-0.18$ at 29--166\,Hz and $-1.36$ vs $-1.34$ at 4--8\,Hz, at about two
+GPU-hours per design. Donors win 30/30 paired band runs, again on ten fresh topologies (30/30), and against four times the
+compute without donors (24/24); shuffled donors recover less than half the gain (Fig.~\ref{fig:speed}b). What transfers is
+the discrete skeleton, which band designs keep (84\%) while re-tuning reflectivities and phases. Across families, transfer
+helps on a synthetic market with a planted optimum (lock rate $0.02\to0.31$) and not on PyTheus-type quantum-optics graphs
+\citep{ruizgonzalez2023pytheus}, where cold start already succeeds in 84\% of runs: it pays where cold start rarely finds
+the good basin. \tbd{Photonics \citep{schubert2024invrsgym} and esQueranto \citep{armezzani2026esqueranto} pending.}
+
+\textbf{Physics, carefully.} Within the model the depth is optomechanical: designs sit at the 3.5\,MW and 2\,kW limits and
+exceed the passive coherent bound by 16--21\,dB through radiation-pressure signal gain
+\citep{kimble2001conversion,buonanno2001quantum,danilishin2012quantum}. They are knife-edge (tuning tolerance
+$\approx3$\,fm); a 10\% power margin removes the feasibility flips at a cost of $0.018$. \tbd{Dynamical stability and a
+realistic noise budget \citep{adhikari2020cryogenic,levin1998internal} are open.}
+
+\textbf{Availability.} Code, designs, verification data and the research log are in our repository \tbd{public release
+planned}; differometor-fast is MIT-licensed. We thank the organizers for the simulator, benchmark and dataset.
+
+{\small
+\bibliographystyle{abbrvnat}
+\bibliography{../references}
+}
+\end{document}
