@@ -82,3 +82,24 @@ Studio map: `studio/narration.py` (cues and takeaways), `timeline.py` (timing), 
 `ch3d.py` (5–6), `ch3d_b.py` (7–9), `ch_lib.py` (10–11), `ch_now.py` (12–13), `parts.py` (glyphs, chart
 helpers), `cuts.py` (trailer, loops). Older planning notes: `LESSON.md`, `BEATS.md`, `RESEARCH.md`
 (claims C01–C91 for chapters 1–9), `REVIEW.md`.
+
+## Arcade trailer (Oct 21, confidential)
+
+A voiced trailer (full cut 77 s, method-only cut 59 s) of the final method as a ball game on a schematic landscape: cold open,
+drop from the library, the 219 → 96 → 32 → 16 audition, commit at 33 %, leader + annealing copy at 75 %, then
+(embargoed, full cut only) the 13–21× solver and the 26 bands, and an end card. It reuses the studio's camera
+(`g3d.Camera`) and type, in the light house look (contour-shaded surface, OURS balls, SIGNAL only in the deepest valley): `studio/arcade_world.py` (landscape, balls),
+`arcade_hud.py`, `arcade_beats.py` and `arcade_script.py` (voice lines, beat timing, the `CUT` flag).
+
+```sh
+PY=~/.cache/l2d-studio/venv/bin/python
+$PY arcade_tts.py                                   # Maya1 lines -> audio/vo_arcade/, 1.2x pace (timing follows the voice)
+for CUT in full method; do export CUT
+  $PY arcade.py video --workers 3                   # out/arcade/$CUT-silent.mp4 (720p)
+  $PY arcade_audio.py out/arcade/$CUT.wav
+  ffmpeg -y -i out/arcade/$CUT-silent.mp4 -i out/arcade/$CUT.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 160k -shortest out/arcade-trailer-$CUT-preview.mp4
+done
+```
+
+`CUT=method` leaves out the post-competition beats (speed, worlds). Neither cut may be posted while the report is
+under the organizers' SPRIND embargo. Sources per beat: `out/arcade-trailer-sources.md`.
