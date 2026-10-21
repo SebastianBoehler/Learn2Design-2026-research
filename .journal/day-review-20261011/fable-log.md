@@ -1423,3 +1423,13 @@
   second job (2986498, afterany remaining t2A) verifies the dense bands; verify_designs.py now falls back to kind=dense on
   bands the registry verifies for the dense solver only. Perf G1 TIMEOUT at 2 h (GPU cold startup ~230–390 s per point);
   resubmitted with 6 h (2986499).
+- 17:20 Berlin (Oct 21): **Perf G3 (GPU latency, A100, partial before its 2.5 h timeout):** joint entries cut per-call time only
+  3–6 % (batch 1: 17.8 → 16.8 ms; batch 2: 33.1 → 32.0; batch 8: 63.3 → 63.1) — GPU entry-kernel census 1,799 → 1,786 (the CPU
+  4,009 → 3,309 reduction does not carry over), so the predicted ~25 % does not materialise; cmdbuf XLA changes nothing; trace
+  sharing (noshare vs default) is latency-neutral. **Compile time on GPU drops strongly with joint entries: 136 → 83 s at
+  batch 1 (−39 %), 109 → 95 s at batch 8.** G3 resubmitted (8 h, 2987946) for the wrapper stage. Failures: versweep hit the
+  dense-only bands before the kind=dense fallback was deployed → replaced (with verdense) by one job over all t2A + t3A
+  designs (2987944); d1-29_166-1211049875 died with BrokenPipeError (transport endpoint shutdown on cn241, transient) →
+  resubmitted 2987945 excluding cn241. **6_1000 (last dense band): ours −0.587 vs GraviTune −0.200 → our best is deeper on
+  26/26 bands (unverified for the sweep bands until verall).** Depth push so far: D2 polish 29_166 gains −0.039 (5/5, best
+  −0.878); D3 29_166 15/60 in (best −0.840 vs prior −0.848).
