@@ -1484,3 +1484,4 @@
   supernova 0.47) by ≥ 0.2. Submitted via `fused2/gt_submit.sh` (a100-galvani, 2 CPUs/32G/1 GPU, budget + 50 min, excluding
   cn201/207/213/232/241, PYTHONPATH differometor-fast-bands): gt-bb-c1…c10 2988570–2988579 (4:50), gt-supernova-c1…c10
   2988580–2988589 and gt-29_166-c1…c10 2988590–2988599 (2:50); outputs runs/gt-*. Pending behind the 36-running cap.
+- 22:40 Berlin (Oct 21): Report-critical jobs first. Set nice 10000 on 132 pending depth/power/size-4/perf/R2 jobs (d1, d4band, d4v1, p1, perf, r2, s4); verall 2987944 is now first in our queue, followed by ecap, gt, o4 and the sens jobs. Reversible with nice=0.
