@@ -1445,3 +1445,22 @@
   arms E (v1 embedded, endpoint_library-s4) / B (empty) / C (shuffled, lib-v1-shuffled-s4) × 8 topologies (D1 + seeds
   1828801757, 1868046628, 239153619, 287726902, 981756399, 1847760273, 1561637697 = default_rng(20261020).integers(1, 2**31−1, 7))
   × {broadband, supernova} × 4 h, seed 2026102001 = 48 runs. Readings as predeclared there (E vs B, E vs C pooled over grids).
+- 20:22 Berlin (Oct 21): **O4 ready and queued (human: "Yes: commit O4 to main, fix the submission path for .venv-o4,
+  then queue the 69 jobs on Galvani").** lab/transfer/o4_esqueranto (076791e): heralded non-Gaussian state preparation on
+  esQueranto 0.1.0 (Krenn lab, arXiv 2610.00750); fixed 3-mode template (laser + squeezer per mode, 3-splitter mesh,
+  output phase, PNR herald), 19 keys; mixed cat / GKP / ON targets; cutoff 24 with a cutoff-leak penalty (cutoff-16 GKP
+  designs at F 0.95 collapsed to 0.49–0.75 at cutoff 24 and in an independent dense reference). **Landscape gate passed:**
+  single-chain cold-start p ≤ 0.3 on 12/12 archive-range instances (cat 0.05–0.23, GKP 0.03–0.12, ON 0.05–0.23).
+  Head start (9 neighbour pairs): transplant 0.89, cross-kind 0.46, shuffled 0.35, random 0.10. **Predeclared rule**
+  (docs/research/2026-10-21-o4-esqueranto-protocol.md): lock = best loss ≤ 1.1·L* + 1e-4 (L* = min over the test-instance
+  cold reference and all faithful designs) within 24k evaluations; transfer supported iff (1) library − cold lock ≥ 0.15
+  with instance-bootstrap CI > 0 (or median evaluations ≤ 0.5× cold at no lower lock), (2) sign test library vs cold
+  p < 0.05, (3) shuffled gain ≤ half the library's and library beats shuffled (p < 0.05), (4) library beats restarts;
+  else "value statistics help" / "audition helps" / not supported; cold ≥ 0.9 → single-basin. 24 test × 4 arms × 5 seeds
+  = 480 runs, archive 48. Galvani `sb/transfer/repo/.venv-o4` (uv cpython 3.12.15; esQueranto 0.1.0, jax/jaxlib 0.7.2,
+  numpy 2.5.4, scipy 1.18.1 = laptop). submit_stages.sh now takes PY/QOS/EXCLUDE (bash-3.2-safe deps); a duplicate
+  `# STAGE A` header in jobs.txt would have let the merge skip the archive shards (fixed before submission). First submit
+  rejected (bare cnNNN names; nothing submitted); resubmitted with galvani-cn names. **69 jobs on a100-galvani, gehler,
+  QOS normal, 4 CPUs / 8 GB / 1 GPU (CPU JAX) / 4 h, excluding galvani-cn[201,207,213,232,241]:** A 2988433–2988452
+  (8 archive + 12 reference shards) → B 2988453 (merge) → C 2988454–2988501 (48 test shards). All pending behind the
+  36-running cap (154 other jobs pending). IDs: sb/transfer/repo/lab/transfer/o4_esqueranto/campaign/submitted.txt.
