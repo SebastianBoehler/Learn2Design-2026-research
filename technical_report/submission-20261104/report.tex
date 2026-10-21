@@ -64,7 +64,7 @@ Round~3 topologies with their official optimizer seeds, our own H100 run of it r
 \node[font=\scriptsize, below=0.5mm of cm] {at 33\,\% of budget};
 \node[font=\scriptsize, below=0.5mm of cl] {at 75\,\%};
 \end{tikzpicture}
-\caption{The submitted method. All evaluations use the official objective within the four-hour budget.}
+\caption{Our final method (submission 629). All evaluations use the official objective within the four-hour budget.}
 \label{fig:method}
 \end{figure}
 
@@ -85,14 +85,14 @@ improved on the leader in 12 of 13 paired runs.
 
 \textbf{Relation to prior work.} Our starting point was the public parallel-Adam entry of \citet{imbernoulli2026parallel},
 which transplants optimised donor designs, screens many starts and runs a multi-start Adam population. We used it as
-inspiration and early baseline. The submitted method is our own implementation and differs in its starts (our own library
+inspiration and early baseline. Our final method is our own implementation and differs in its starts (our own library
 with rotations and priors instead of the dataset), in the audition, and in the commit and annealing schedule.
 
 \section{How we arrived at it}
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{fig_challenge.pdf}
-\caption{(a) Best feasible loss over the four-hour budget for the submitted method on the ten Round~3 topologies (official
+\caption{(a) Best feasible loss over the four-hour budget for the final method on the ten Round~3 topologies (official
 simulator and seeds, H100); dotted lines mark the commit and the annealing phase. (b) Changing the starts: our inherited
 incumbent against the same pipeline started from our own endpoint library, eight fresh topologies, paired by topology
 (bars: means, $+0.140$ vs $+0.001$).}
@@ -133,7 +133,7 @@ gave no detectable gain within four hours.
 
 \section{What we learned}
 The largest lever was what the search starts from, and the second was how many evaluations it gets. The second became
-visible only after the deadline (Sec.~\ref{sec:after}): the unchanged submitted method, run on an exact faster solver,
+visible only after the deadline (Sec.~\ref{sec:after}): the unchanged final method, run on an exact faster solver,
 improves from $-0.419$ to $-0.497$ on the same topologies, seeds, GPU and wall clock ($\Delta=-0.079$, SE $0.022$, better on
 9 of 10), because it makes about five times more evaluations (Fig.~\ref{fig:after}a). During the challenge we had measured
 only a $1.5$--$2\times$ difference in speed and concluded that extra steps buy little. A limitation: the library deepened one
@@ -145,7 +145,7 @@ the topology space broadly.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{fig_after.pdf}
-\caption{(a) The submitted method on the reference simulator and on our faster solver, and with a fused refinement loop;
+\caption{(a) The final method on the reference simulator and on our faster solver, and with a fused refinement loop;
 same ten Round~3 topologies, seeds, H100 and four hours (lines pair cases; bars: means). (b) Transfer to new frequency bands
 at equal wall clock (2\,h, ten Round~3 topologies per band): broadband designs as donors, the same donors with their values
 shuffled within each design, and no donors (bars: medians).}
