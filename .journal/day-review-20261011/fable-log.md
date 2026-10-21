@@ -1415,3 +1415,11 @@
   G3 latency at batch 1–8, default vs cmdbuf XLA, v1/noshare/joint/r3-root96(+joint) 2985461; G4 throughput 2985462.
   Decision gates (from docs/performance.md): G2 must pass the parity protocol for joint_entries to become default; G3
   decides whether joint evaluation cuts optimizer step latency (predicted ~25 % at batch 1–2 if launch-bound).
+- 12:10 Berlin (Oct 21): **T3 complete (30 pairs on 10 fresh topologies): broadband donors beat no donors on 30/30, pooled
+  Δ −0.724** (29_166 −0.685, supernova −0.660, post_merger −0.826; A medians −0.74/−0.90/−0.91 vs B +0.00/−0.18/+0.01)
+  → band transfer replicates off the R3 set. **Dense-only bands (5 topologies, 6/7 bands in, unverified):** ours vs
+  GraviTune best: cosmology −0.937 vs −0.887; continuous_1 −0.807 vs +0.178; 4_8 −1.362 vs −1.341; 5_10 −1.258 vs −1.164;
+  5_29 −1.038 vs −0.834; 5_1379 −0.596 vs +1.045; 6_1000 pending. versweep started before the dense runs existed, so a
+  second job (2986498, afterany remaining t2A) verifies the dense bands; verify_designs.py now falls back to kind=dense on
+  bands the registry verifies for the dense solver only. Perf G1 TIMEOUT at 2 h (GPU cold startup ~230–390 s per point);
+  resubmitted with 6 h (2986499).

@@ -56,7 +56,10 @@ def main():
                 from differometor_fast.grids import make_uifo_problem
                 from differometor_fast.uifo import resolve_grid
                 plain = make_uifo_problem(resolve_grid(band), size=3, topology_seed=topo)
-                fast = dff.make_fast_problem(topo, band=band)
+                try:
+                    fast = dff.make_fast_problem(topo, band=band)
+                except NotImplementedError:  # bands verified for the dense fallback only (<= 10 Hz)
+                    fast = dff.make_fast_problem(topo, band=band, kind="dense")
             else:
                 plain = UIFOProblem(size=3, topology_seed=topo)
                 fast = dff.make_fast_problem(topo)
