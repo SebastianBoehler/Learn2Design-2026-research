@@ -46,7 +46,7 @@ OURS_BANDS = {"broadband": -0.830, "29_166": -0.848, "supernova": -0.989, "post_
 def fig_challenge():
     ref = json.load(open(OUT / "r3_s2ft_reference.json"))
     with plt.rc_context(RC):
-        fig, (a, b) = plt.subplots(1, 2, figsize=(W, 1.85), gridspec_kw=dict(width_ratios=[1.45, 1.0]))
+        fig, (a, b) = plt.subplots(1, 2, figsize=(W, 1.75), gridspec_kw=dict(width_ratios=[1.45, 1.0]))
         # (a) anytime best feasible loss of the final method, original simulator, 4 h
         grid = np.linspace(0, 4, 241)
         curves = []
@@ -98,7 +98,7 @@ def run_rows():
 def fig_after():
     ref = {int(c): r["best"] for c, r in json.load(open(OUT / "r3_s2ft_reference.json")).items()}
     with plt.rc_context(RC):
-        fig, (a, b) = plt.subplots(1, 2, figsize=(W, 1.85), gridspec_kw=dict(width_ratios=[0.85, 1.35]))
+        fig, (a, b) = plt.subplots(1, 2, figsize=(W, 1.75), gridspec_kw=dict(width_ratios=[0.85, 1.35]))
         # (a) same topologies, seeds, GPU and wall clock (4 h): reference vs fast simulator, paired per case
         cols = [("final method\nreference sim.", ref, PAL["neutral"]), ("final method\nfast sim.", FAST_S2FT, PAL["blue2"]),
                 ("+ fused loop\nfast sim.", FAST_S2FTX, PAL["blue"])]
@@ -154,7 +154,7 @@ def fig_bands():
     lab = [b.replace("continuous_", "cw").replace("narrow_post_merger", "narrow PM").replace("post_merger", "post-merger")
            .replace("_", "--") for b in bands]
     with plt.rc_context(RC):
-        fig, ax = plt.subplots(figsize=(W, 1.8))
+        fig, ax = plt.subplots(figsize=(W, 1.7))
         x = np.arange(len(bands))
         for i, b in enumerate(bands):
             ax.plot([i, i], [gt_best(b), OURS_BANDS[b]], color=PAL["neutral"], lw=1.0, zorder=1)
@@ -169,7 +169,77 @@ def fig_bands():
         plt.close(fig)
 
 
+def landscape(x):
+    """Schematic 1-D loss landscape (illustrative, not measured): many valleys, one broad deep and one narrow deepest."""
+    return (0.45 * np.sin(1.3 * x) + 0.28 * np.sin(3.1 * x + 1) + 0.12 * np.sin(7.3 * x + 2)
+            - 1.35 * np.exp(-(x - 5.55) ** 2 / 0.018) - 0.15 * np.exp(-(x - 3.1) ** 2 / 0.05))
+
+
+def fig_landscape():
+    """Writes fig_landscape.tex: the method as breadth-to-depth on a schematic landscape (TikZ coordinates)."""
+    sx, sy, w, gap, r = 0.46, 0.62, 3.68, 0.42, 0.055  # cm per x unit, cm per loss unit, panel width, gap, ball radius
+    xs = np.linspace(0, 8, 321)
+    mins = [x for x in xs[1:-1] if landscape(x) < landscape(x - 0.025) and landscape(x) < landscape(x + 0.025)]
+
+    def settle(x0):  # descend to the local minimum of the basin the ball landed in
+        x = x0
+        for _ in range(4000):
+            g = (landscape(x + 1e-4) - landscape(x - 1e-4)) / 2e-4
+            x -= 0.002 * np.sign(g) if abs(g) > 1e-3 else 0
+        return x
+
+    def curve(ox, lo=0, hi=8, scale=1.0, cx=0.0):
+        pts = " ".join(f"({ox + (x - cx) * sx * scale:.3f},{landscape(x) * sy:.3f})" for x in np.linspace(lo, hi, 240))
+        return rf"\draw[line width=0.7pt, black!70] plot[smooth] coordinates {{{pts}}};"
+
+    def ball(ox, x, style, scale=1.0, cx=0.0, dy=0.0):
+        return rf"\fill[{style}] ({ox + (x - cx) * sx * scale:.3f},{landscape(x) * sy + r + dy:.3f}) circle ({r}cm);"
+
+    drops = np.linspace(0.35, 7.65, 16)
+    landed = [settle(x) for x in drops]
+    depth = {round(m, 1): landscape(m) for m in mins}
+    keep3 = sorted(depth, key=depth.get)[:3]
+    keep2 = sorted(depth, key=depth.get)[:2]
+    L = [r"\begin{tikzpicture}[every node/.style={font=\scriptsize, align=center}]"]
+    titles = ["1. drop into many basins", "2. audition keeps the deep ones", "3. commit to the two deepest",
+              "4. leader + annealing copy"]
+    notes = ["$\\le$203 transplants\\\\+ random starts", "successive halving\\\\219 $\\to$ 96 $\\to$ 32 $\\to$ 16 chains",
+             "$\\le$2 lineages, fresh\\\\moments, from 33\\,\\%", "leader keeps its step size;\\\\copy anneals, from 75\\,\\%"]
+    for k in range(4):
+        ox = k * (w + gap)
+        if k < 3:
+            L.append(curve(ox))
+        else:  # zoom on the narrow deepest valley
+            L.append(curve(ox + w / 2, 4.75, 6.35, 2.3, 5.55))
+        L.append(rf"\node[anchor=south] at ({ox + w / 2:.3f},0.55) {{{titles[k]}}};")
+        L.append(rf"\node[anchor=north, text=black!65] at ({ox + w / 2:.3f},-0.88) {{{notes[k]}}};")
+        if k < 3:
+            L.append(rf"\draw[-{{Stealth[length=1.6mm]}}, black!50] ({ox + w + 0.06:.3f},0.15) -- ({ox + w + gap - 0.06:.3f},0.15);")
+    for x in drops:
+        L.append(rf"\draw[black!30, densely dotted] ({x * sx:.3f},0.5) -- ({x * sx:.3f},{landscape(x) * sy + 2 * r:.3f});")
+        L.append(ball(0, x, "blue!55!black!70"))
+    ox = w + gap
+    for i, x in enumerate(landed):
+        kept = round(x, 1) in keep3 or any(abs(x - m) < 0.1 for m in keep3)
+        n = sum(abs(y - x) < 0.05 for y in landed[:i])  # balls already in this basin sit side by side on the wall
+        L.append(ball(ox, x + 0.09 * ((n + 1) // 2) * (-1) ** n, "blue!55!black" if kept else "black!25"))
+    ox = 2 * (w + gap)
+    for m in keep2:
+        L.append(ball(ox, m, "blue!55!black"))
+    ox = 3 * (w + gap) + w / 2
+    L.append(ball(ox, 5.55, "red!65!black", 2.3, 5.55))  # annealing copy at the bottom
+    lx = 5.38
+    L.append(ball(ox, lx, "blue!55!black", 2.3, 5.55))   # leader on the wall, hopping
+    L.append(rf"\draw[->, densely dashed, blue!55!black] ({ox + (lx - 5.55) * sx * 2.3:.3f},{landscape(lx) * sy + 2.4 * r:.3f})"
+             rf" .. controls +(0.15,0.35) and +(-0.15,0.35) .. ({ox + (5.72 - 5.55) * sx * 2.3:.3f},{landscape(5.72) * sy + 2.4 * r:.3f});")
+    L.append(rf"\node[anchor=east, text=blue!55!black] at ({ox + (lx - 5.55) * sx * 2.3 - 0.08:.3f},{landscape(lx) * sy + r:.3f}) {{leader}};")
+    L.append(rf"\node[anchor=west, text=red!65!black] at ({ox + 0.12:.3f},{landscape(5.55) * sy + r:.3f}) {{copy}};")
+    L.append(r"\end{tikzpicture}")
+    (OUT / "fig_landscape.tex").write_text("\n".join(L) + "\n")
+
+
 if __name__ == "__main__":
+    fig_landscape()
     fig_challenge()
     fig_after()
     fig_bands()

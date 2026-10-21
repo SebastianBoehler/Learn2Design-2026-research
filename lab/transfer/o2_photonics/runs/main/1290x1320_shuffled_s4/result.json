@@ -1,0 +1,136 @@
+{
+ "arm": "shuffled",
+ "instance": "1290x1320",
+ "lam_nm": [
+  1290.0,
+  1320.0
+ ],
+ "seed": 4,
+ "best": -0.10097547620534897,
+ "lock": false,
+ "best_loss": 0.19627425074577332,
+ "best_label": "donor:1320x1300:shuffled",
+ "first_lock": null,
+ "evaluations": 4800,
+ "rounds": 1200.0,
+ "elapsed_s": 18403.94,
+ "s_per_eval": 3.8342,
+ "curve_columns": [
+  "elapsed_s",
+  "evaluations",
+  "rounds",
+  "best_metric"
+ ],
+ "curve": [
+  [
+   6.211,
+   1,
+   0.25,
+   -4.704743385314941
+  ],
+  [
+   8.62,
+   2,
+   0.5,
+   -1.8581427335739136
+  ],
+  [
+   169.108,
+   46,
+   11.5,
+   -1.4764246940612793
+  ],
+  [
+   12848.212,
+   3298,
+   824.5,
+   -1.4058493375778198
+  ],
+  [
+   12936.816,
+   3322,
+   830.5,
+   -0.7206434607505798
+  ],
+  [
+   13201.1,
+   3394,
+   848.5,
+   -0.2790541350841522
+  ],
+  [
+   13551.703,
+   3490,
+   872.5,
+   -0.12092214822769165
+  ],
+  [
+   13814.606,
+   3562,
+   890.5,
+   -0.11432535201311111
+  ],
+  [
+   14078.507,
+   3634,
+   908.5,
+   -0.11248767375946045
+  ],
+  [
+   15574.281,
+   4042,
+   1010.5,
+   -0.10097547620534897
+  ]
+ ],
+ "survivors": [
+  "donor:1290x1350:shuffled",
+  "donor:1330x1290:mirror:shuffled",
+  "donor:1320x1300:shuffled",
+  "donor:1330x1310:mirror:shuffled"
+ ],
+ "nonfinite_grads": 0,
+ "design_hex": "000000001ff8000000003c1860f07e3ff07ffb807c3c71fffffffcfffffe787c71fff3ffffffffee79fc7fe7f3fffffffcc423ffffc7f3fffffffe0407ffffc7e3ffffffff8e0fffff07f7ffffffff8e0fffff1fffffffff9fce0fffff3fffffffff87fe0ffff3ffff3fffffc3fe0ffffffffe7fffffe7fe1ffffe7feffffffff7fc7fff3f3fc3fffffce7fc7ffe3f3f9ffffff8ffcc7ffe3c7f9f8ffff0ffc071fc1eff0f9ffff0fff070fc07ff8fde7f80ffe0707e07ffffceff07ffc0383fffdfe7efff07ffc03ffffffff3ffffcfffe03fffffffffffff9cf7fc7ffffcf9ffffff1ffffe7ff9fc70ffffff9fffde7fc0f831ffffffffff807f80fe1fffcfffffff007fa0ff9fff9ffe3ffff877f007fffe1ffe3f9ff863f887fff81ffb7f8ff867f987ffc01ff0fffff87ff18fffc01ff0fffff87fc19ffef01ff9ffffbc7fc1dffffe1ffffffffc7fe7efffff07fffffffc7fff8fffbe07ffff3ffc3ffe0fff8603fffe7ffe1fff3fffc7e7fff87ffe3fffffffffe7fff0fffe7fffffffffe3fff0fffe3ffff9ffff83e0f0c3f03ffff1ffff03c0f80ff03fff87dff00307f81ffc3f81ffdff807ffffbffc3f81fffffc3fffffbefe1cc1fffffc67ffff9cfe08e3fffffc47ffff9dfc08e7fffff843fffc09fc39ffffffc067fff841fc71fe3fffe07ffffce3fc7ffe3fffe7ffffdff3fe3fffffffc7fffffffffe3ffff321c7fffffffdfc33ffe303dfffc7fffcfc23ffcf3fff7f9ff3f8fc0fffcffffffffff3e0f81ffe0fff99feffffe1f81ffe0fff99fffe7ff3fc1ffec73c19ff8ffff1fe7ffffe7fffff0ffff87e7df7ffffffdf03efd87e7cf3ffffff8e03cfc1fe7871fff7fffc07ef83fe79f0fff7fff807ff9ffe71f1ffffdf700fff9ffe3791fe67c3e1d9ff9ffe3e01fe7ff7e1f8fffffe3e1dffffffe3c0fffffe3f1ffffffff38fbffffe3fffffffdffb9f1ffffe3fffffef1ffbfb1ffffe3fffffee1f7fff9e3ffe3bffffde1fffff9ffffe009fffdc3fffff1ffffe001fffd83fffff1ffffe001ffff03fffff8efffe381fff7038f7ffcffffe381f7e3878e7fffffffe301ffe19b0ffbffffcfe003ffc0000fb01fffcc4003ff0000000000ffc00",
+ "shape": [
+  80,
+  80
+ ],
+ "settings": {
+  "budget": 4800,
+  "parallel": 4,
+  "lr": 0.1,
+  "beta0": 4.0,
+  "beta_max": 48.0,
+  "check_every": 5,
+  "nominal_steps": 0,
+  "beta_frac": 0.6,
+  "candidates": 12,
+  "rungs": [
+   0,
+   40
+  ],
+  "grid_nm": 40
+ },
+ "library_sha": "2b0217427cb4ec68",
+ "archive_rows": 24,
+ "candidates": [
+  "donor:1280x1320:shuffled",
+  "donor:1330x1290:mirror:shuffled",
+  "donor:1320x1300:mirror:shuffled",
+  "donor:1310x1290:mirror:shuffled",
+  "donor:1330x1300:mirror:shuffled",
+  "donor:1280x1340:shuffled",
+  "donor:1260x1320:shuffled",
+  "donor:1290x1350:shuffled",
+  "donor:1330x1310:mirror:shuffled",
+  "donor:1340x1310:mirror:shuffled",
+  "donor:1300x1360:shuffled",
+  "donor:1320x1300:shuffled"
+ ],
+ "env": {
+  "python": "3.11.13",
+  "jax": "0.10.2",
+  "host": "galvani-cn057",
+  "machine": "x86_64"
+ }
+}

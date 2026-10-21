@@ -59,20 +59,10 @@ best $3{\times}3$ design in the public challenge dataset, and, preliminarily, de
 \section{Method}\label{sec:method}
 \begin{figure}[!h]
 \centering
-\begin{tikzpicture}[node distance=2.6mm, every node/.style={font=\footnotesize, align=center},
-  box/.style={draw, rounded corners=2pt, minimum height=8.5mm, inner sep=3pt, fill=blue!5}, >={Stealth[length=1.8mm]}]
-\node[box] (lib) {endpoint library\\800 designs + rotations};
-\node[box, right=of lib] (tr) {transplant by\\component};
-\node[box, right=of tr] (aud) {successive-halving\\audition};
-\node[box, right=of aud] (ch) {16 Adam\\chains};
-\node[box, right=of ch] (cm) {commit to\\$\le2$ lineages};
-\node[box, right=of cm] (cl) {leader +\\annealing copy};
-\foreach \a/\b in {lib/tr, tr/aud, aud/ch, ch/cm, cm/cl} \draw[->] (\a) -- (\b);
-\node[font=\scriptsize, below=0.5mm of cm] {from 33\,\% of budget};
-\node[font=\scriptsize, below=0.5mm of cl] {at 75\,\%};
-\end{tikzpicture}
-\caption{Our final method (submission 629). All evaluations use the official objective within the four-hour budget;
-``budget'' is the fraction of the time or evaluation budget used, whichever is larger.}
+\input{fig_landscape.tex}
+\caption{Our final method (submission 629) as breadth to depth, drawn on a schematic one-dimensional loss landscape
+(illustrative, not measured; lower is better). The counts are the method's real settings; ``from 33\,\%'' and ``75\,\%''
+are fractions of the time or evaluation budget, whichever is larger. All evaluations use the official objective.}
 \label{fig:method}
 \end{figure}
 
@@ -80,7 +70,7 @@ best $3{\times}3$ design in the public challenge dataset, and, preliminarily, de
 stored as a map from component and property to value, together with its exact quarter-turn rotations of the grid, which
 preserve the loss. Keyed by component, any design can be transplanted onto any topology; unmatched properties take the
 donor's median value. Designs of the target topology itself and its rotations are excluded. The library is a by-product of earlier
-campaigns (an estimated 1{,}100 GPU-hours of runs), not a separately trained model.
+campaigns (about 1{,}100 GPU-hours, estimated).
 
 \textbf{Audition.} Up to 203 transplants and a set of random starts are ranked by a prior from earlier runs and refined
 in three successive-halving rounds \citep{jamieson2016successive,li2018hyperband}; the 16 best become the starting chains.
@@ -91,12 +81,12 @@ parameters. From 33\,\% of the budget, checked at six points up to 58\,\%, the s
 lineages that are feasible with negative loss, and restarts their optimizer moments; if none qualifies, the population
 continues. After a commit, at 75\,\% a single leader continues alongside an annealing copy whose step size decays to
 zero, an exploit-then-explore schedule in the spirit of population-based training \citep{jaderberg2017pbt}. The annealing
-copy is a small refinement: it beat the leader in 12 of 13 paired runs, by $0.007$ on average.
+copy is a small refinement (better than the leader in 12 of 13 runs, by $0.007$ on average).
 
-\textbf{Relation to prior work.} Our starting point was the public parallel-Adam entry of \citet{imbernoulli2026parallel},
-which transplants optimised designs from the public dataset, screens many starts and runs a multi-start Adam population. We
-used it as inspiration and early baseline; our final method is our own implementation and differs in its starts (own
-library with rotations and priors), the ranked audition, and the commit and annealing schedule.
+\textbf{Relation to prior work.} Our inspiration and early baseline was the public parallel-Adam entry of
+\citet{imbernoulli2026parallel}, which transplants public-dataset designs, screens many starts and runs multi-start Adam.
+Our final method is our own implementation and differs in its starts (own library with rotations and priors), the ranked
+audition, and the commit and annealing schedule.
 
 \section{How we arrived at it}
 \begin{figure}[t]
@@ -110,9 +100,9 @@ incumbent against our pipeline (own endpoint library and ranked audition) on eig
 \end{figure}
 
 \textbf{A narrow path.} The work was done by the author with AI coding agents. For the first month an agent loop (Codex,
-GPT-6.1 Sol) refined variants of the public entry. A review after Round~3 found that every submission had been a variant of
-the same incumbent, compared only against it at differences of $0.02$--$0.10$ while run-to-run noise was $0.10$--$0.15$, and
-that new method families had been stopped after a single four-hour test. From then on the incumbent was a control.
+GPT-6.1 Sol) refined variants of the public entry. A review after Round~3 found every submission to be a variant of the same
+incumbent, compared only against it at differences of $0.02$--$0.10$ while run-to-run noise was $0.10$--$0.15$; from then on
+the incumbent was a control.
 
 \textbf{From breadth to depth.} The way out came from the author's geometric picture of the problem. Think of the loss as a
 high-dimensional landscape and of a run as a ball rolling downhill: refining one incumbent only ever explores the valley the
@@ -121,9 +111,8 @@ cover many basins, keep the ones that land deep, then spend the remaining time g
 supported this picture: the gap of $0.4$--$0.7$ to the leaders opened within the first 15 minutes, not through speed. At our endpoints every tested local move gained at most $0.005$, and the run curves have the same shape:
 a steep descent in the first half hour into one valley, then slow creep (Fig.~\ref{fig:challenge}a). We inspected
 measured search paths and slices in interactive 3D views, with each parameter on its natural geometry (tunings on circles,
-reflectivities on a log-transmission scale). This picture already
-contained the first stages of Fig.~\ref{fig:method}: the balls are transplanted designs from many topologies, and the
-audition is a tournament that keeps those that land deep. The first agent loop kept narrowing the path instead of exploring
+reflectivities on a log-transmission scale). Fig.~\ref{fig:method} draws this
+picture: the balls are transplanted designs, and the audition is a tournament that keeps those that land deep. The first agent loop kept narrowing the path instead of exploring
 the whole solution space; a second agent (Claude Opus 5.5 and Claude Fable 5.1) implemented the picture as a pipeline and proposed the two later
 depth stages, the commit and the annealing copy. Replacing the incumbent's starts and
 screening with our library and audition improved the mean loss on eight fresh topologies by $0.14$
@@ -132,12 +121,11 @@ alone improved it from $+0.055$ to $+0.001$. Every
 change had to pass a decision rule written down before its data: paired runs on identical topologies and optimizer seeds,
 with variance reduction and guards against selection bias \citep{deng2013cuped,cawley2010overfitting}.
 
-\textbf{What we tried.} In paired tests (Table~\ref{tab:tried}), changes to the starts dominate; changes to the optimizer
-itself were at noise level or worse.
 \begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{4pt}
-\caption{Paired tests during the challenge ($\Delta$ = candidate $-$ control loss at 4\,h; negative is better; $n$ =
-paired runs). The first five were adopted.}
+\caption{Paired tests during the challenge ($\Delta$ = candidate $-$ control loss at 4\,h, negative is better; $n$ =
+paired runs). Changes to the starts dominate; changes to the optimizer were at noise level or worse. The first five were
+adopted.}
 \label{tab:tried}
 \begin{tabular}{@{}lrr@{}}
 \toprule
@@ -176,8 +164,8 @@ extra steps buy little.
 
 \textbf{Compute and hardware.} The challenge used about 8{,}300 GPU-hours (A100 on the T\"ubingen Galvani cluster,
 H100 on Ferranti, a few cloud GPUs) in about 2{,}100 Slurm jobs and ten submissions, the later work about 2{,}700
-(6{,}500 of the total measured from run logs, the rest estimated from job budgets). Method comparisons
-transferred across hardware: the same method gave equal final losses on A100 and H100 ($\Delta=+0.003\pm0.030$, 9
+(6{,}500 of the total measured from run logs, the rest estimated from job budgets). Comparisons transferred
+across hardware: the same method gave equal final losses on A100 and H100 ($\Delta=+0.003\pm0.030$, 9
 pairs) although the H100 made twice the steps, and our local runs of a submission matched its official scores on average
 (mean difference $-0.012$) while single cases differed by up to $0.6$. We therefore compared methods only in paired local runs.
 A limitation: the library deepened one design family; all deep designs share one skeleton, and we never searched the
@@ -224,11 +212,12 @@ against $-0.88$ for supernovae. This compares with the GraviTune dataset, not wi
 compute; that comparison is running. In paired band runs, donors beat no donors on all 30 Round~3 pairs, on
 all 30 pairs on ten fresh topologies never in the library, and against no-donor runs with four times the compute (24 of
 24). Shuffled donors recover less than half of the gain (Fig.~\ref{fig:after}b) and band designs keep 84\,\% of
-their donor's discrete pattern, consistent with transfer of a discrete skeleton followed by continuous re-tuning. On other problem families, donors
-help on a synthetic market whose instances share one planted structure (success rate $0.02\to0.31$) and not on graph-based
-quantum-optics design \citep{ruizgonzalez2023pytheus}, where a cold start already succeeds in 84\,\% of runs. Our hypothesis
-is that donors pay where cold starts rarely find the good basin; photonic inverse design \citep{schubert2024invrsgym} and
-esQueranto \citep{armezzani2026esqueranto} testbeds are running to test it.
+their donor's discrete pattern, consistent with transfer of a discrete skeleton followed by continuous re-tuning. On other problem families (same pipeline, predeclared rules, equal evaluation budgets), donors help on a synthetic
+market whose instances share one planted structure (success rate $0.02\to0.31$) and on photonic wavelength demultiplexers
+\citep{schubert2024invrsgym} (spec-meeting rate $0.83\to1.00$, better in 31 of 40 paired runs, shuffled donors $0.05$),
+but not on graph-based quantum-optics design \citep{ruizgonzalez2023pytheus}, where cold starts already succeed in
+84\,\% of runs. Cold-start success alone thus does not predict transfer; an esQueranto testbed
+\citep{armezzani2026esqueranto} is running.
 
 \textbf{The physics, within the model.} Every deep design sits at the 3.5\,MW and 2\,kW power limits and is below the
 passive coherent-light bound for its stored energy \citep{miao2017fundamental} by 0.8--1.05 decades in noise amplitude

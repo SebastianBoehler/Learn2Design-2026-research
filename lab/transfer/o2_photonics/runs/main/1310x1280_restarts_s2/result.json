@@ -1,0 +1,106 @@
+{
+ "arm": "restarts",
+ "instance": "1310x1280",
+ "lam_nm": [
+  1310.0,
+  1280.0
+ ],
+ "seed": 2,
+ "best": 0.03545477241277695,
+ "lock": true,
+ "best_loss": 0.19628559052944183,
+ "best_label": "grey:2",
+ "first_lock": {
+  "elapsed_s": 18098.746,
+  "evals": 4668,
+  "rounds": 1167.0
+ },
+ "evaluations": 4800,
+ "rounds": 1200.0,
+ "elapsed_s": 18549.26,
+ "s_per_eval": 3.8644,
+ "curve_columns": [
+  "elapsed_s",
+  "evaluations",
+  "rounds",
+  "best_metric"
+ ],
+ "curve": [
+  [
+   4.855,
+   1,
+   0.25,
+   -13.115517616271973
+  ],
+  [
+   10.87,
+   4,
+   1.0,
+   -3.0597307682037354
+  ],
+  [
+   989.682,
+   220,
+   55.0,
+   -1.6734622716903687
+  ],
+  [
+   4742.976,
+   1020,
+   255.0,
+   -1.4055063724517822
+  ],
+  [
+   10162.319,
+   2456,
+   614.0,
+   -0.6530556678771973
+  ],
+  [
+   11283.714,
+   2768,
+   692.0,
+   -0.31141015887260437
+  ],
+  [
+   18098.746,
+   4668,
+   1167.0,
+   0.03545477241277695
+  ]
+ ],
+ "survivors": [
+  "grey:5",
+  "grey:3",
+  "grey:0",
+  "grey:2"
+ ],
+ "nonfinite_grads": 0,
+ "design_hex": "000000001ff80000000078ff80007fc0038003fe78f380003f80030003fe706000000383810303fe606003800383c007831000f00f800f83c00fff0010f80f8fbfc1c07fff007ffc071fffc003ffffc07ffc033ffff00ffdfff07ffc03fffffc7ffffffe7ffc07fffbffffcffffe79fc07f803ffffcffffe71fc07e003ffffffc3fe701e07e03ff9ffff81fe700e0fe07ff0ffff00fe700e1ff1fff0fffc001e601e1ff3ffe0ffe0000e003e0fffff80e000000600fe07ff9f004002300201ff07fc0600600f800043ff87f00000630f00007fc7c7e002007f0e00007fc7c7e007006f0000027f83c7c00f800f0000020f83cf807fe00f00380203c3cf80fff00f80f80201c3df81ffffffc3fc1e00e3ff83ff3fff83cffe0043ffc3fe0fc78107f80007ffc3fe0f038003e00007ffe3fe0607800000000fffe1fe000780000e001fffc1fe060fe0001e007fffe1fe0f8ffc007e00fffff1fe0fc01c03fe00fffffffe0fc01c07c601ff7ffffc0f8000078043fe3ffff81f800002007ffc3fe7f03f800000027fff7fe7f07f8000001e7fffffffe03f000003fe7e1ffffff000000703fe7e03fffff8000007c7fe7e03fffff8000007fffe3e01fffff83c0003fffe1e01fffff87f0001fffe1e03fffff83f00003ffe0e03fffff818000007fe1f03fffff000000003fe7f03fffff000000407fe7f03fffff000000c07fe7f81ffffe000000007fe7f801fffc00800000ffe7fc01fff00180e000ff03fc03ffe0c181e0007e01fc03ffc1e380e0000701f803ffc0ff00018007e1fc03ffc0ff00010007e1fc03ffe03f00000007e3fc07fff01f00000003e7fc0ffff81f00000000e7fc1ffff83e007c000067f03ff1f8fe01fff000e7f03fe0f1fe03fff00067e03fe0f1fe03fff07c23e03fe0e0fe03fe007801e03fe0f01f0000007801e03fe0f80f0000007007e03fe0fc1f0000000007c07fe0fc3f00004001e7007fc0787c0000e003e700ffce307c000060018600ff8f0078180000000700ff0f00781e0000000700ff0700383e00700007007f0000383f00fc01c7007f80001c0fc1fc07e6007f00001803e3fc1fe6007e00000001e3f83fe003ff0000000000ffc00",
+ "shape": [
+  80,
+  80
+ ],
+ "settings": {
+  "budget": 4800,
+  "parallel": 4,
+  "lr": 0.1,
+  "beta0": 4.0,
+  "beta_max": 48.0,
+  "check_every": 5,
+  "nominal_steps": 0,
+  "beta_frac": 0.6,
+  "candidates": 12,
+  "rungs": [
+   0,
+   40
+  ],
+  "grid_nm": 40
+ },
+ "env": {
+  "python": "3.11.13",
+  "jax": "0.10.2",
+  "host": "galvani-cn060",
+  "machine": "x86_64"
+ }
+}

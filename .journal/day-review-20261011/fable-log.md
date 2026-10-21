@@ -1485,3 +1485,10 @@
   cn201/207/213/232/241, PYTHONPATH differometor-fast-bands): gt-bb-c1…c10 2988570–2988579 (4:50), gt-supernova-c1…c10
   2988580–2988589 and gt-29_166-c1…c10 2988590–2988599 (2:50); outputs runs/gt-*. Pending behind the 36-running cap.
 - 22:40 Berlin (Oct 21): Report-critical jobs first. Set nice 10000 on 132 pending depth/power/size-4/perf/R2 jobs (d1, d4band, d4v1, p1, perf, r2, s4); verall 2987944 is now first in our queue, followed by ecap, gt, o4 and the sens jobs. Reversible with nice=0.
+- 23:40 Berlin (Oct 21): **O2 photonics complete (160/160): transfer supported under the predeclared rule.**
+  - Lock rate: library 1.00, cold 0.825, restarts 0.85, shuffled 0.05.
+  - Paired tests: library vs cold 31/40 (p 6.8e-4); vs restarts 32/40 (p 7e-5); vs shuffled 40/40.
+  - The cold-start rate (0.825) is similar to O3's (0.84), so the "rare cold-start basin" hypothesis is weakened.
+  - The 10 nm survival check is running locally.
+  - Note: docs/research/2026-10-21-o2-photonics-result.md.
+  - Report v6: landscape schematic replaces the pipeline boxes in Fig. 1; the transfer paragraph is updated with O2.

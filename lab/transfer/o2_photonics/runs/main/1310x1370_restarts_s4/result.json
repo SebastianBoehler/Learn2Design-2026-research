@@ -1,0 +1,166 @@
+{
+ "arm": "restarts",
+ "instance": "1310x1370",
+ "lam_nm": [
+  1310.0,
+  1370.0
+ ],
+ "seed": 4,
+ "best": 0.027211425825953484,
+ "lock": true,
+ "best_loss": 0.19652703404426575,
+ "best_label": "grey:8",
+ "first_lock": {
+  "elapsed_s": 18934.407,
+  "evals": 3944,
+  "rounds": 986.0
+ },
+ "evaluations": 4800,
+ "rounds": 1200.0,
+ "elapsed_s": 22423.18,
+ "s_per_eval": 4.6715,
+ "curve_columns": [
+  "elapsed_s",
+  "evaluations",
+  "rounds",
+  "best_metric"
+ ],
+ "curve": [
+  [
+   6.106,
+   1,
+   0.25,
+   -7.071155548095703
+  ],
+  [
+   8.54,
+   2,
+   0.5,
+   -6.381197929382324
+  ],
+  [
+   26.623,
+   9,
+   2.25,
+   -6.317496299743652
+  ],
+  [
+   505.47,
+   112,
+   28.0,
+   -2.7574849128723145
+  ],
+  [
+   7756.892,
+   1666,
+   416.5,
+   -1.5025066137313843
+  ],
+  [
+   11054.485,
+   2338,
+   584.5,
+   -1.4963343143463135
+  ],
+  [
+   11551.391,
+   2434,
+   608.5,
+   -0.5329789519309998
+  ],
+  [
+   11674.052,
+   2458,
+   614.5,
+   -0.41814911365509033
+  ],
+  [
+   11796.299,
+   2482,
+   620.5,
+   -0.250538170337677
+  ],
+  [
+   12157.165,
+   2554,
+   638.5,
+   -0.24955105781555176
+  ],
+  [
+   12754.256,
+   2670,
+   667.5,
+   -0.04625610262155533
+  ],
+  [
+   12902.124,
+   2700,
+   675.0,
+   -0.038916781544685364
+  ],
+  [
+   16176.65,
+   3348,
+   837.0,
+   -0.01036034245043993
+  ],
+  [
+   17051.497,
+   3540,
+   885.0,
+   -0.01017315685749054
+  ],
+  [
+   18934.407,
+   3944,
+   986.0,
+   0.01632656902074814
+  ],
+  [
+   19397.21,
+   4044,
+   1011.0,
+   0.02321474254131317
+  ],
+  [
+   21454.648,
+   4496,
+   1124.0,
+   0.027211425825953484
+  ]
+ ],
+ "survivors": [
+  "grey:1",
+  "grey:8",
+  "grey:0",
+  "grey:2"
+ ],
+ "nonfinite_grads": 0,
+ "design_hex": "000000001ff8000000007ffffc020fc1c7fffffe7ffffc0f0fc3fffffffe7ffffe7f07c3fffffffe7fffffff07c3ffffff3e7fff1fff0fc3fffffe1e7ffe07ffffffc7ffc01c7ffe03ffffff87ff00087ffc00ffffff83ff00007fc0000fb87f801f00007f800000007fc007c0067ff0000000fffe07fc0e7ffe000001ffff83fe0e7fffc0001fffffc3ff0e7ffff0003fffffe00f0e7e7ffc107ffffee0001e7c01fc3dfffffc00001e7c01fc3ffffffc00001e7c07f803fffc7e000f8e7c1fe0003ff83e001fc67e7fe00003f83e003fe07fffc1c001fc3e003fe07fffc3c001fefe003ff07fffc7c000ffff003ff07fff87c0007fff803fe07fff0780003fff803e003ffe0380000fffc03c000ffe03c0000fff801c000ffe03e001ffff8000003ffe01e003ffff0000007fff81c03fffff0000007ffff000fffffffc00007ffffc03fffffffe00787fffffffffffff3f80f87ffffffff07ffe1fc1f87fff3fff001ffc1fc1fc7fffffff001ffc3fc1fe7fffffff003ffc7fc1fe7ffffffffeffffffc1fe7fffffffffffffff81fe7fffffffffffffff81fe1ffe3fffffffffff01fe07fe07ffffffffff01fe03ee03ff807fffff01fe03cfe3ff803ffffe01fe038fffff803ffffc01fe038fffe3e03ffffc01fe021fffe1fe7ffffc01fe601fffe1fffffffc01fe601ffff1fffffffc38fe60038ffffffffff878fe66000ffffffffff83c7e7f01fff3fffffff83ffe7f03ffe1f3fffff81ffe7e03ffe1f3fffff80ffe7c03ffe0ffff3ffe07fe0e03fff0fffc1ffe07fe0601fff87ff8001e07fe0607fffc1ff0001e079e001ffff807f8001c0f1e001ffff802ff8100061e001ffff007ffc7e0001e0007ffe007ff87e0001e0001e7c007fe03f0001e0181c38007f0003f00080381e00e03f0001f000007c1e00f03f0000f00007fc3e00701f0000780007fffc00781e00003800e7fffe003ff800383e01e7ffff001ff800383e01e07fff003ff800383e0040387e03fff000383e0000001c03ff0000387f0000203803fe01e0387f8007f83c01ff01f0fc7f8007fc7e400781e1fc3f01e7fc7fe007f001f81c01e7fe7fe003f801f81801e003ff0000000000ffc00",
+ "shape": [
+  80,
+  80
+ ],
+ "settings": {
+  "budget": 4800,
+  "parallel": 4,
+  "lr": 0.1,
+  "beta0": 4.0,
+  "beta_max": 48.0,
+  "check_every": 5,
+  "nominal_steps": 0,
+  "beta_frac": 0.6,
+  "candidates": 12,
+  "rungs": [
+   0,
+   40
+  ],
+  "grid_nm": 40
+ },
+ "env": {
+  "python": "3.11.13",
+  "jax": "0.10.2",
+  "host": "galvani-cn059",
+  "machine": "x86_64"
+ }
+}

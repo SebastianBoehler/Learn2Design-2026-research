@@ -28,7 +28,7 @@ def load(runs: str) -> dict:
 
 def ttl(r: dict) -> float:
     """Evaluations to lock, censored one past the budget."""
-    return r["first_lock"]["evaluations"] if r["first_lock"] else r["settings"]["budget"] + 1
+    return r["first_lock"]["evals"] if r["first_lock"] else r["settings"]["budget"] + 1  # chains.Tracker key
 
 
 def paired(res: dict, a: str, b: str) -> dict:
