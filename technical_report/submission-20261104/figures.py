@@ -46,7 +46,7 @@ OURS_BANDS = {"broadband": -0.830, "29_166": -0.848, "supernova": -0.989, "post_
 def fig_challenge():
     ref = json.load(open(OUT / "r3_s2ft_reference.json"))
     with plt.rc_context(RC):
-        fig, (a, b) = plt.subplots(1, 2, figsize=(W, 2.35), gridspec_kw=dict(width_ratios=[1.45, 1.0]))
+        fig, (a, b) = plt.subplots(1, 2, figsize=(W, 1.85), gridspec_kw=dict(width_ratios=[1.45, 1.0]))
         # (a) anytime best feasible loss of the final method, original simulator, 4 h
         grid = np.linspace(0, 4, 241)
         curves = []
@@ -57,7 +57,7 @@ def fig_challenge():
             curves.append(y)
             a.plot(grid, y, color=PAL["blue2"], lw=0.6, alpha=0.45)
         a.plot(grid, np.nanmedian(np.array(curves), axis=0), color=PAL["blue"], lw=1.8, label="median of 10 cases")
-        for x, lab in ((4 * 0.33, "commit"), (4 * 0.75, "solo + clone")):
+        for x, lab in ((4 * 0.33, "commit"), (4 * 0.75, "annealing")):
             a.axvline(x, color=PAL["dark"], lw=0.6, ls=":")
             a.text(x + 0.04, 0.55, lab, fontsize=7.5, color=PAL["dark"])
         a.axhline(0, color=PAL["dark"], lw=0.5)
@@ -66,7 +66,7 @@ def fig_challenge():
         a.set_xlabel("wall clock (h), H100")
         a.set_ylabel("best feasible loss")
         a.set_title("(a) final method, 10 Round 3 topologies")
-        a.legend(loc="lower left")
+        a.legend(loc="lower left", bbox_to_anchor=(0.1, -0.02))
         # (b) incumbent vs our endpoint library, fresh panel, paired by topology
         inc = [v[0] for v in PANEL7.values()]
         lib = [v[1] for v in PANEL7.values()]
@@ -77,7 +77,7 @@ def fig_challenge():
         for x, vals in ((0, inc), (1, lib)):
             b.plot([x - 0.14, x + 0.14], [np.mean(vals)] * 2, color=PAL["dark"], lw=1.6, zorder=3)
         b.axhline(0, color=PAL["dark"], lw=0.5)
-        b.set_xticks([0, 1], ["inherited\nincumbent", "own endpoint\nlibrary"])
+        b.set_xticks([0, 1], ["inherited\nincumbent", "own library\n+ audition"])
         b.set_xlim(-0.4, 1.4)
         b.set_ylabel("loss at 4 h (lower is better)")
         b.set_title("(b) changing the starts")
@@ -98,7 +98,7 @@ def run_rows():
 def fig_after():
     ref = {int(c): r["best"] for c, r in json.load(open(OUT / "r3_s2ft_reference.json")).items()}
     with plt.rc_context(RC):
-        fig, (a, b) = plt.subplots(1, 2, figsize=(W, 2.35), gridspec_kw=dict(width_ratios=[0.85, 1.35]))
+        fig, (a, b) = plt.subplots(1, 2, figsize=(W, 1.85), gridspec_kw=dict(width_ratios=[0.85, 1.35]))
         # (a) same topologies, seeds, GPU and wall clock (4 h): reference vs fast simulator, paired per case
         cols = [("final method\nreference sim.", ref, PAL["neutral"]), ("final method\nfast sim.", FAST_S2FT, PAL["blue2"]),
                 ("+ fused loop\nfast sim.", FAST_S2FTX, PAL["blue"])]
@@ -154,7 +154,7 @@ def fig_bands():
     lab = [b.replace("continuous_", "cw").replace("narrow_post_merger", "narrow PM").replace("post_merger", "post-merger")
            .replace("_", "--") for b in bands]
     with plt.rc_context(RC):
-        fig, ax = plt.subplots(figsize=(W, 2.2))
+        fig, ax = plt.subplots(figsize=(W, 1.8))
         x = np.arange(len(bands))
         for i, b in enumerate(bands):
             ax.plot([i, i], [gt_best(b), OURS_BANDS[b]], color=PAL["neutral"], lw=1.0, zorder=1)
