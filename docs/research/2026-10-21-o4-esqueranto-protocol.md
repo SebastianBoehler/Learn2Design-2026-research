@@ -29,16 +29,23 @@ multi-basin? Working hypothesis under test: transfer gain tracks how rarely cold
 - **Instances** = (target, herald pattern), family "mix" cycling three kinds by index:
   even/odd cat |α⟩ ± |−α⟩, α ∈ U(1, 2), patterns (2,2) / (2,1); finite-energy GKP |0_L⟩, envelope δ ∈ U(0.35, 0.6),
   pattern (3,3); ON state |0⟩ + a|k⟩, k ∈ {2, 3, 4}, a ∈ U(0.5, 1.5). Targets are Fock-truncated to the
-  heralded space. Archive specs use seeds from 0, test specs from 100000; no test spec equals an archive spec
-  (checked by `make_jobs`). Neighbouring instances exist in the archive (same kind, nearby parameter) as well
+  heralded space. Archive specs use seeds from 0, test specs from 100000; a test spec equal to an archive spec
+  (one 3-decimal coincidence, test index 1) is redrawn with the same kind from seed + 50000, so no test spec
+  equals an archive spec (checked by `make_jobs` and a test). Neighbouring instances exist in the archive (same kind, nearby parameter) as well
   as far ones (other kinds, other patterns).
 
 ## Landscape gate (run before this protocol)
 
 Cold chains to convergence (40 per instance, 3,000 Adam steps, lr 0.03) on archive-range instances; p = fraction
 of single chains ending within the lock tolerance of the best found. Result and raw:
-`lab/transfer/o4_esqueranto/evidence/landscape/`; numbers in the README and the hand-over. Gate: proceed only
-if p ≤ 0.3 on most instances. It passed (see README); this family is multi-basin at this size, unlike O3.
+`lab/transfer/o4_esqueranto/evidence/landscape/`. Gate: proceed only if p ≤ 0.3 on most instances. It passed:
+p per instance cat 0.17, 0.23, 0.05, 0.15; GKP 0.12, 0.07, 0.03, 0.05; ON 0.12, 0.23, 0.10, 0.05 (12/12 ≤ 0.3; the
+cutoff-16 probe gave 18/18). This family is multi-basin at this size, unlike O3.
+
+Head start before this protocol (9 archive instances, neighbour = same kind with α/a + 0.05 or δ + 0.02, 16 chains ×
+1,000 steps, lock to the neighbour's best basin): transplant 0.89, cross-kind donor 0.46, shuffled 0.35, random 0.10.
+Expectation stated now: library > cold is likely; the informative contrasts are library vs shuffled and vs restarts,
+and the per-kind breakdown, since shuffled and cross-kind donors already beat random starts.
 
 ## Lock and reference (fixed now)
 
@@ -105,5 +112,7 @@ Archive-size curve, neighbour-removed archive, more modes (M = 4), detector loss
 
 ## Compute
 
-CPU-only, 4 cores and 8 GB per job, every job ≤ 4 h with a 2× margin. Command lines and the estimate:
-`lab/transfer/o4_esqueranto/jobs.txt` (stage A archive + references → B merge → C test shards).
+CPU-only, 4 cores and 8 GB per job, every job ≤ 4 h with a 2× margin over a laptop measurement taken under
+heavy contention (70–110 evaluations/s per process). 69 jobs: stage A = 8 archive shards of 6 instances and
+12 reference shards of 2 test instances; B = merge; C = 48 shards (each test instance split into seeds 0–2
+and 3–4). Command lines and the estimate: `lab/transfer/o4_esqueranto/jobs.txt`.

@@ -1,0 +1,19 @@
+0 cat:a=1.637:par=1:n=2,1 loss=1.146e-03 F=0.99885 P=8.4e-03 faithful=True 211s
+1 gkp:d=0.478:n=3,3 loss=4.651e-02 F=0.95349 P=3.8e-03 faithful=True 182s
+2 on:a=0.798:k=4:n=2,2 loss=1.370e-01 F=0.86303 P=4.8e-03 faithful=True 152s
+cold cat:a=1.126:par=0:n=2,2 seed=0 loss=3.316e-04 F=0.99967 evals=2000 wall=29s
+restarts cat:a=1.126:par=0:n=2,2 seed=0 loss=9.316e-05 F=0.99991 evals=2000 wall=46s
+library cat:a=1.126:par=0:n=2,2 seed=0 loss=3.285e-05 F=0.99997 evals=1998 wall=52s
+shuffled cat:a=1.126:par=0:n=2,2 seed=0 loss=3.043e-05 F=0.99997 evals=1998 wall=16s
+shard done in 305s
+cold      lock 0.000 RMST 2000 faithful 1.00 P 2.6e-03 kinds {'cat': 0.0}
+restarts  lock 1.000 RMST 1984 faithful 1.00 P 3.4e-03 kinds {'cat': 1.0}
+library   lock 1.000 RMST 666 faithful 1.00 P 3.9e-03 kinds {'cat': 1.0}
+shuffled  lock 1.000 RMST 213 faithful 1.00 P 6.7e-03 kinds {'cat': 1.0}
+library-cold       lock +1.000 [1. 1.] RMST -1334 sign 1/0 p=1
+library-restarts   lock +0.000 [0. 0.] RMST -1318 sign 1/0 p=1
+library-shuffled   lock +0.000 [0. 0.] RMST +453 sign 0/1 p=1
+shuffled-cold      lock +1.000 [1. 1.] RMST -1787 sign 1/0 p=1
+restarts-cold      lock +1.000 [1. 1.] RMST -16 sign 1/0 p=1
+reading: transfer not supported
+( .venv-o4/bin/python -m lab.transfer.o4_esqueranto.factory --displaced  24  )  1.01s user 0.46s system 0% cpu 15:01.73 total

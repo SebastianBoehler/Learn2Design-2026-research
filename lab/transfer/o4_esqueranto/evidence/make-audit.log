@@ -1,0 +1,171 @@
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q -o addopts='' lab/tests research_artifact/tests
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+........................................................................ [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 22%]
+........................................................................ [ 25%]
+........................................................................ [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 45%]
+........................................................................ [ 48%]
+................................F....................................... [ 51%]
+........................................................................ [ 54%]
+........................................................................ [ 57%]
+........................................................................ [ 60%]
+........................................................................ [ 63%]
+........................................................................ [ 66%]
+........................................................................ [ 68%]
+........................................................................ [ 71%]
+........................................................................ [ 74%]
+........................................................................ [ 77%]
+...............................s........................................ [ 80%]
+........................................................................ [ 83%]
+........................................................................ [ 86%]
+........................................................................ [ 89%]
+........................................................................ [ 91%]
+........................................................................ [ 94%]
+........................................................................ [ 97%]
+......F...............F..F...............................                [100%]
+=================================== FAILURES ===================================
+______ test_public_objective_loop_completes_and_retains_design[fresh-qn] _______
+
+method = 'fresh-qn'
+
+    @pytest.mark.parametrize('method', METHODS)
+    def test_public_objective_loop_completes_and_retains_design(method):
+        obj = AnalyticObjective()
+        result = LayoutSearch(method).optimize(obj, random_seed=9)
+>       assert obj.budget_exceeded and obj.eval_count > 8
+E       assert (True and 8 > 8)
+E        +  where True = <test_layout_search.AnalyticObjective object at 0x12b8dbfb0>.budget_exceeded
+E        +  and   8 = <test_layout_search.AnalyticObjective object at 0x12b8dbfb0>.eval_count
+
+lab/tests/test_layout_search.py:71: AssertionError
+_ test_real_package_and_temporary_preparation_align_participant_and_replay_init _
+
+tmp_path = PosixPath('/private/var/folders/n4/d1s6w7jn7jg1x7dnv_c53jd40000gn/T/pytest-of-sebastianboehler/pytest-40/test_real_package_and_temporar1')
+
+    def test_real_package_and_temporary_preparation_align_participant_and_replay_init(tmp_path):
+        import zipfile
+        from lab.trust_basin_package import build, ROOT
+        from lab.trust_basin_campaign.prepare import prepare
+        package=tmp_path/'MTB.zip'
+        built=build(package)
+        frozen=tmp_path/'frozen'
+>       receipt=prepare(frozen,package,ROOT/'run_data/mtb-20261006/contexts-review-v1.json')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+lab/tests/test_trust_basin_campaign.py:231: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lab/trust_basin_campaign/prepare.py:86: in prepare
+    path.write_bytes(data);path.chmod(0o600)
+    ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/var/folders/n4/d1s6w7jn7jg1x7dnv_c53jd40000gn/T/pytest-of-sebastianboehler/pytest-40/test_real_package_and_temporar1/frozen/packages/MTB.zip')
+data = b'PK\x03\x04\x14\x00\x00\x00\x08\x00\x00\x00F]Bc\xf5G\xda\x00\x00\x00*\x01\x00\x00\x0e\x00\x00\x00ATTRIBUTION.mdE\x8f\...\x00\x00\x80\x01jd\xa2\x05submission.pyPK\x05\x06\x00\x00\x00\x00\x11\x00\x11\x00\xc5\x04\x00\x00\xdce\xa2\x05\x00\x00'
+
+    def write_bytes(self, data):
+        """
+        Open the file in bytes mode, write to it, and close the file.
+        """
+        # type-check for the buffer interface before truncating the file
+        view = memoryview(data)
+        with self.open(mode='wb') as f:
+>           return f.write(view)
+                   ^^^^^^^^^^^^^
+E           OSError: [Errno 28] No space left on device
+
+../../../.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/pathlib.py:1037: OSError
+___ test_isolated_packaged_entrypoint_reuses_instance_without_research_hooks ___
+
+tmp_path = PosixPath('/private/var/folders/n4/d1s6w7jn7jg1x7dnv_c53jd40000gn/T/pytest-of-sebastianboehler/pytest-40/test_isolated_packaged_entrypo0')
+
+    def test_isolated_packaged_entrypoint_reuses_instance_without_research_hooks(tmp_path):
+        import inspect
+        import subprocess
+        import sys
+        import zipfile
+        from lab.trust_basin_package import build
+>       package=tmp_path/'MTB.zip';build(package)
+                                   ^^^^^^^^^^^^^^
+
+lab/tests/test_trust_basin_method.py:215: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lab/trust_basin_package.py:58: in build
+    archive.writestr(item,data)
+../../../.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/zipfile/__init__.py:1927: in writestr
+    dest.write(data)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <zipfile._ZipWriteFile object at 0x1465905b0>
+data = b'T\xb7}\\\x92\xe7\x1e?\xbe\xb3Ns;.\xady\xa63+\xd6\xda\xf2\xec\x94P3EEa;m\xb5\x8eS\xb7<\xcbT\xd4\xa5\x19**")"\x02\xab-...xa2\x0b%\x9d\x03\xd7\xdf\xc3_.k\x15\xe9\x10\x9a\x8c\xfa\x94\x0f\xb0m\xdbmB%\xaf\xdf`?4\xb9R\xf7Y|\x9ao*\x88$?\x95>\xf8'
+
+    def write(self, data):
+        if self.closed:
+            raise ValueError('I/O operation on closed file.')
+    
+        # Accept any data that supports the buffer protocol
+        if isinstance(data, (bytes, bytearray)):
+            nbytes = len(data)
+        else:
+            data = memoryview(data)
+            nbytes = data.nbytes
+        self._file_size += nbytes
+    
+        self._crc = crc32(data, self._crc)
+        if self._compressor:
+            data = self._compressor.compress(data)
+            self._compress_size += len(data)
+>       self._fileobj.write(data)
+E       OSError: [Errno 28] No space left on device
+
+../../../.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/zipfile/__init__.py:1237: OSError
+_________________ test_submission_report_is_at_most_four_pages _________________
+
+    def test_submission_report_is_at_most_four_pages() -> None:
+        result = subprocess.run(
+            ["pdfinfo", str(ROOT / "technical_report/main.pdf")],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        match = re.search(r"^Pages:\s+(\d+)$", result.stdout, re.MULTILINE)
+    
+        assert match is not None
+>       assert int(match.group(1)) <= 4
+E       AssertionError: assert 5 <= 4
+E        +  where 5 = int('5')
+E        +    where '5' = <built-in method group of re.Match object at 0x1482ed510>(1)
+E        +      where <built-in method group of re.Match object at 0x1482ed510> = <re.Match object; span=(378, 396), match='Pages:           5'>.group
+
+research_artifact/tests/test_report.py:21: AssertionError
+=============================== warnings summary ===============================
+lab/tests/test_experiment_context.py::test_prepare_does_not_require_float64
+  /Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/.venv/lib/python3.12/site-packages/differometor/components.py:122: UserWarning: Explicitly requested dtype complex128 requested in array is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+    return jnp.array(output, dtype=jnp.complex128)
+
+lab/tests/test_experiment_context.py::test_prepare_does_not_require_float64
+  /Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/.venv/lib/python3.12/site-packages/jax/_src/numpy/array_methods.py:125: UserWarning: Explicitly requested dtype complex128 requested in astype is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+    return lax_numpy.astype(self, dtype, copy=copy, device=device)
+
+research_artifact/tests/test_validation.py::test_rejects_duplicate_archive_member
+  /Users/sebastianboehler/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/zipfile/__init__.py:1624: UserWarning: Duplicate name: '.weco/overnight_a100/exp046_archive_reanchor/results/gate_report.json'
+    return self._open_to_write(zinfo, force_zip64=force_zip64)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED lab/tests/test_layout_search.py::test_public_objective_loop_completes_and_retains_design[fresh-qn]
+FAILED lab/tests/test_trust_basin_campaign.py::test_real_package_and_temporary_preparation_align_participant_and_replay_init
+FAILED lab/tests/test_trust_basin_method.py::test_isolated_packaged_entrypoint_reuses_instance_without_research_hooks
+FAILED research_artifact/tests/test_report.py::test_submission_report_is_at_most_four_pages
+4 failed, 2500 passed, 4 skipped, 3 warnings in 3664.33s (1:01:04)
+make: *** [test] Error 1
