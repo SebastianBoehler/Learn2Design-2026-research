@@ -107,16 +107,18 @@ the same coordinates. From then on the incumbent served as a control, not as the
 
 \textbf{Dropping the ball elsewhere.} The way out came from a geometric picture of the problem. Think of the loss as a
 high-dimensional landscape and of a run as a ball rolling downhill: refining one incumbent only ever explores the valley the
-ball started in. Instead, drop many balls at very different points, keep the ones that land in deep valleys, and spend the
-remaining time deepening those, which is closer to path finding across basins than to local optimisation. Measurements
+ball started in. Instead, the search should move from breadth to depth: first drop many balls at very different points to
+cover many basins, then spend the remaining time going to the bottom of the best ones, which is closer to path finding
+across basins than to local optimisation. Measurements
 supported this picture. The gap of $0.4$--$0.7$ to the leaders opened within the first 15 minutes and was not explained by
 evaluation speed. Probing our endpoints with Hessian--vector products showed stiff saddles (curvature up to $10^{13}$) on a
 flat plateau where every tested local move gained at most $0.005$, and the run curves have the same shape: a steep descent in
 the first half hour into one valley, then slow creep (Fig.~\ref{fig:challenge}a). We described each parameter on its natural
 geometry (tunings on circles, reflectivities on a log-transmission scale, masses, lengths and powers multiplicatively) and
 inspected measured search paths and slices in interactive 3D views. A second agent (Anthropic Claude) turned this picture into
-the pipeline of Fig.~\ref{fig:method}: the ``balls'' are transplanted designs from many topologies, the audition keeps those
-that land deep, and the committed chains deepen them. Changing only the starts, from the incumbent's to our own endpoint
+the pipeline of Fig.~\ref{fig:method}, in which each stage narrows breadth into depth: the ``balls'' are transplanted
+designs from many topologies, the audition keeps those that land deep, the commit concentrates the budget on the two best
+valleys, and the annealing copy settles into the narrow bottom of the leading one. Changing only the starts, from the incumbent's to our own endpoint
 library, lowered the mean loss on eight fresh topologies from $+0.140$ to $+0.001$ (Fig.~\ref{fig:challenge}b); later
 library versions improved on the incumbent by $0.28$. Every change had to pass a decision rule written down before its data:
 paired runs on identical topologies and optimizer seeds, with variance reduction and guards against selection bias
