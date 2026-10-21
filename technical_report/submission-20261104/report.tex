@@ -49,7 +49,15 @@ power limit. Our Round~3 entry reached $\loss=+0.179$ (rank 17 of 67); the three
 $-0.24$. Our final submission (629) uses the method described here; its official result is \tbd{pending}. On the ten
 Round~3 topologies with their official optimizer seeds, our own H100 run of it reaches a mean of $-0.419$.
 
-\section{Method}
+\textbf{Contributions.} Besides the challenge entry (Secs.~\ref{sec:method}--\ref{sec:lessons}), this report contributes,
+after the competition (Sec.~\ref{sec:after}): (i)~an exact solver for the same simulator with 13--21 times its throughput,
+verified in Finesse~3; (ii)~an issue in the GraviTune dataset, whose deepest pruned designs lack vacuum noise at open ports
+and are unphysical once it is restored; (iii)~designs deeper than both datasets, $-0.71$ on a single challenge topology
+against $-0.40$ for the best $3{\times}3$ design in the challenge's public dataset, and deeper than GraviTune's best on all
+26 of its frequency bands; and (iv)~a test of when the transplant approach transfers, across bands and to other design
+problems.
+
+\section{Method}\label{sec:method}
 \begin{figure}[!h]
 \centering
 \begin{tikzpicture}[node distance=2.6mm, every node/.style={font=\footnotesize, align=center},
@@ -131,7 +139,7 @@ later, larger populations, longer audition, and variants of the annealing schedu
 A periodic chart for the tuning angles, motivated by finding that sigmoid coordinates place most resonances at the box edges,
 gave no detectable gain within four hours.
 
-\section{What we learned}
+\section{What we learned}\label{sec:lessons}
 The largest lever was what the search starts from, and the second was how many evaluations it gets. The second became
 visible only after the deadline (Sec.~\ref{sec:after}): the unchanged final method, run on an exact faster solver,
 improves from $-0.419$ to $-0.497$ on the same topologies, seeds, GPU and wall clock ($\Delta=-0.079$, SE $0.022$, better on
