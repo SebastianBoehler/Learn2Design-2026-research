@@ -1493,3 +1493,8 @@
   - Note: docs/research/2026-10-21-o2-photonics-result.md.
   - Report v6: landscape schematic replaces the pipeline boxes in Fig. 1; the transfer paragraph is updated with O2.
 - 00:00 Berlin (Oct 22): **O2 10 nm survival: 0.0 in every arm** (109 locked designs; spot check 40 nm +0.056 → 20 nm −10.2, 10 nm −10.9). The locks are grid locks. Transfer is supported on the 40 nm benchmark as defined, not for physical devices. Note and report updated.
+- 00:20 Berlin (Oct 22): **Predeclared O2 20 nm rerun** (human: "Rerun but don't overload the cpu"). Rule and changes
+  are in docs/research/2026-10-20-o2-photonics-protocol.md § "20 nm rerun". runner.py gains `--grid-nm` and a donor-grid
+  guard (tests 6/6 pass). Local smoke: 20 nm cold, 24 evaluations, 2.7 s/eval. The cluster runs on v100/2080 with QoS
+  gpunormal, so the A100 queue and the Mac are untouched.
+  Submitted on Galvani v100/2080 (partition QoS gpunormal; job QoS normal is the only one allowed): A (20 nm archive) 2988658–2988660, C (tests, afterok A) 2988661–2988676; 10 CPUs, 64G, 40 h each. Expected: archive ≈25 h after start, tests ≈25 h later.

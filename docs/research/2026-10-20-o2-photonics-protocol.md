@@ -99,3 +99,23 @@ re-read on the 10 nm locks.
 
 ceviche solves with SciPy sparse LU on the CPU; GPUs do not accelerate it. Jobs run 8 worker
 processes; see `lab/transfer/o2_photonics/jobs.txt` for command lines and the estimate.
+
+## 20 nm rerun (predeclared 2026-10-22, before any 20 nm data)
+
+The 40 nm campaign passed the transfer rule, but none of its 109 locked designs survives re-simulation at 10 nm
+(grid locks; [result note](2026-10-21-o2-photonics-result.md)). The rerun asks whether transfer holds for designs
+that are physical at the finer grid.
+
+- **Changes.** Optimisation and lock check on the 20 nm grid (`--grid-nm 20`, 160 × 160 design pixels, ≈2.7 s per
+  evaluation on one core vs 0.71 s at 40 nm), with a new archive solved at 20 nm by the same factory (same 24 archive
+  instances, seed 1000). The runner refuses donors whose design grid differs from the target's.
+- **Everything else is unchanged:** 8 test instances × 4 arms × 5 seeds, B = 4800, the same settings and the same
+  decision rule (criteria 1–4 above).
+- **Primary reading.** Lock rates on the 20 nm grid, plus 10 nm survival per arm (`analyze.py --fine`).
+  - If 10 nm survival is ≥ 0.5 in the library arm, and survival does not differ between arms by more than 0.2, the
+    20 nm verdict is a physical-transfer verdict.
+  - If survival differs by more than 0.2, the rule is re-read on the 10 nm locks.
+  - If no arm reaches a 20 nm lock rate of 0.5, report "budget too small at 20 nm" and do not read transfer.
+- **Compute.** Galvani v100/2080 nodes (QoS gpunormal, separate from the A100 cap; the GPU stays idle). Archive: 3
+  jobs × 8 workers. Tests: 16 jobs × 10 workers, after the archive. ≈25 h per wave, ≈4,300 CPU-core-hours. Nothing
+  runs on the local machine.

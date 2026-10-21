@@ -45,6 +45,9 @@ def build_chains(arm: str, lam, seed: int, s: C.Settings, sd, archive: str | Non
     if arm == "restarts":
         return [C.Chain(t, f"grey:{i}") for i, t in enumerate(grey_starts(s.candidates, seed, shape))], meta
     rows = L.load_archive(archive)
+    bad = {tuple(r["shape"]) for r in rows} - {tuple(shape)}
+    if bad:  # donors must be solved on the target's design grid
+        raise ValueError(f"archive design shapes {sorted(bad)} do not match target {tuple(shape)}")
     lib = L.entries(rows, mirror=True)
     if arm == "shuffled":
         lib = L.shuffled(lib, sd)
@@ -89,7 +92,8 @@ def run(arm: str, lam, seed: int, s: C.Settings, archive: str | None = None) -> 
 def settings_from(a) -> C.Settings:
     return C.Settings(budget=a.budget, parallel=a.parallel, lr=a.lr, check_every=a.check_every,
                       candidates=a.candidates, rungs=tuple(int(x) for x in a.rungs.split(",")),
-                      nominal_steps=a.nominal_steps, beta_frac=a.beta_frac, beta0=a.beta0, beta_max=a.beta_max)
+                      nominal_steps=a.nominal_steps, beta_frac=a.beta_frac, beta0=a.beta0, beta_max=a.beta_max,
+                      grid_nm=a.grid_nm)
 
 
 def add_settings_args(ap: argparse.ArgumentParser):
@@ -104,6 +108,7 @@ def add_settings_args(ap: argparse.ArgumentParser):
     ap.add_argument("--beta-frac", type=float, default=d.beta_frac)
     ap.add_argument("--beta0", type=float, default=d.beta0)
     ap.add_argument("--beta-max", type=float, default=d.beta_max)
+    ap.add_argument("--grid-nm", type=int, default=d.grid_nm, help="simulation grid (40 = invrs lightweight)")
 
 
 def result_path(out: str, arm: str, lam, seed: int) -> str:
