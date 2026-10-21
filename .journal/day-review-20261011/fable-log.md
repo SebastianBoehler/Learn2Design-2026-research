@@ -1409,3 +1409,9 @@
   Reading: depth is power-limited iff the paired mean loss falls with k at a slope of at least −0.10 per doubling between
   k = 1 and 4 (≥ 2/3 of the shot-noise scaling); a flatter slope means another limit binds. Also report how designs
   change (which limit is active, power map) via the mechanism tools.
+- (Oct 21) **differometor-fast perf-footprint GPU benchmarks queued** (branch archive deployed to Galvani
+  `sb/differometor-fast-perf`, design file = 146 R3 + 48 factory designs with task tags, ≤ 3 per topology for parity):
+  G1 startup/cache on GPU 2985454; G2 GPU parity of fastb/jointb/noshare vs ref/refin/dense, 6 shards 2985455–60;
+  G3 latency at batch 1–8, default vs cmdbuf XLA, v1/noshare/joint/r3-root96(+joint) 2985461; G4 throughput 2985462.
+  Decision gates (from docs/performance.md): G2 must pass the parity protocol for joint_entries to become default; G3
+  decides whether joint evaluation cuts optimizer step latency (predicted ~25 % at batch 1–2 if launch-bound).
