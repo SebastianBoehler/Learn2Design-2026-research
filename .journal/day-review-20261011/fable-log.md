@@ -1464,3 +1464,23 @@
   QOS normal, 4 CPUs / 8 GB / 1 GPU (CPU JAX) / 4 h, excluding galvani-cn[201,207,213,232,241]:** A 2988433–2988452
   (8 archive + 12 reference shards) → B 2988453 (merge) → C 2988454–2988501 (48 test shards). All pending behind the
   36-running cap (154 other jobs pending). IDs: sb/transfer/repo/lab/transfer/o4_esqueranto/campaign/submitted.txt.
+- 22:30 Berlin (Oct 21): **Predeclared: evaluation-capped fast-solver control (ecap), requested by the report review (does the
+  −0.079 fast-solver gain come from more evaluations or from the corrected numerics?).** The final method, unchanged
+  (crlean-s2ft.zip, fast_runner.py --fast --eval-equivalent), on the 10 R3 topologies with the official optimizer seeds, with
+  --max-evals equal to each case's original-engine H100 eval_count (r3_s2ft_reference.json, 180,836–201,110). The schedule follows
+  budget_progress_fraction = max(time, evals), so commit and annealing land at the same evaluation fractions. Galvani A100 (the
+  cap removes the wall-clock difference from the reference H100). Rule: paired Δ = ecap − reference; if mean Δ > −0.02, the gain
+  is attributed to evaluation count ("faster"). If mean Δ ≤ −0.05 with ≥ 7/10 better, the corrected numerics contribute
+  ("faster and more accurate"). Otherwise inconclusive. Report says "faster solver" until then.
+  Submitted ecap-c1…c10 as Galvani 2988560–2988569 (4:50, behind ~200 pending jobs).
+- 22:30 Berlin (Oct 21): **Predeclared: GraviTune optimizer baseline on differometor-fast (method vs compute; human: "queue these runs").**
+  GraviTune's own optimizer recovered from the 5,901 dataset configs (docs/research/2026-10-21-gravitune-optimizer-baseline.md):
+  plain Adam lr 0.1, clip 1.0, pool 1,000 × U(−10, 10) raw, patience 10k (threshold 0), max 100k iterations, restart until
+  budget; `fused2/gt_runner.py` (same result.json schema as fused_runner). CPU check: truncated single runs land at the 61st–84th
+  percentile of GraviTune's own per-run losses on the same topologies. Arms: the 10 R3 topologies, broadband 4 h seed 2026101701
+  (pairs with S2fTX seed 01), supernova and 29_166 2 h seed 2026102001 (pairs with T1 arms A and B). Rule, per grid, paired
+  Δ = S2fTX − GT: method dominates compute iff mean Δ ≤ −0.10 with ≥ 8/10 pairs favouring S2fTX; compute explains the gap iff GT
+  comes within 0.05 of S2fTX on average; compute alone helps GT iff GT's median beats the dataset per-run median (broadband 0.53,
+  supernova 0.47) by ≥ 0.2. Submitted via `fused2/gt_submit.sh` (a100-galvani, 2 CPUs/32G/1 GPU, budget + 50 min, excluding
+  cn201/207/213/232/241, PYTHONPATH differometor-fast-bands): gt-bb-c1…c10 2988570–2988579 (4:50), gt-supernova-c1…c10
+  2988580–2988589 and gt-29_166-c1…c10 2988590–2988599 (2:50); outputs runs/gt-*. Pending behind the 36-running cap.
