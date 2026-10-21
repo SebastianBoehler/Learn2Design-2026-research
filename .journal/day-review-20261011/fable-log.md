@@ -1380,3 +1380,11 @@
   **differometor-fast perf-footprint branch** (local commits 96f424d, 70fe20e, 9f1ee5f; docs/performance.md): bitwise-
   identical defaults (trace sharing 13.5 → 5.8 s trace; canonical noise plan) and opt-in startup caches; CPU startup per
   topology 42.8 → 32.8 s by default, 12.5 s with a warm cache; GPU parity of joint_entries pending.
+- 07:20 Berlin (Oct 21): **F2 complete (384 runs): transfer SUPPORTED** by all three predeclared criteria
+  (docs/research/2026-10-21-f2-market-result.md): lock rate cold 0.021 / donor 0.312 / restarts 0.073 / shuffled 0.021;
+  donor − cold +0.292 [0.146, 0.448]; donor − restarts +0.240 CI > 0; donor − shuffled +0.292 CI > 0; equal out-of-sample
+  gaps. Deviation: 54/64 archive instances. With O3 (cold 0.84, no transfer) this fits "transfer gain tracks cold-start
+  ruggedness". **Band sweep: all 15 default-engine bands done** (best −0.96…−1.12, medians −0.87…−1.09; GraviTune bests
+  −0.15…−0.93); 35 dense-band runs still queued; versweep waits for them. **T3 fresh topologies (12 of 30 pairs):** A beats
+  B on 12/12, pooled Δ −0.720 (29_166 −0.731, supernova −0.508, post_merger −0.921). O2: archive + fidelity gate passed,
+  16 test jobs running/queued. Ferranti: re-auth requested.
