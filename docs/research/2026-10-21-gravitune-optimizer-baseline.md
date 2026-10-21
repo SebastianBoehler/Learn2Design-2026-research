@@ -118,7 +118,45 @@ options only.
 
 ## 3. Smoke and reproduction results (CPU, M-series, this session)
 
-RESULTS_PLACEHOLDER
+Raw results: `docs/research/data/2026-10-21-gt-baseline-repro/*.json`. The core is differometor-fast
+(perf-footprint checkout, band registry present), CPU float64.
+
+**Smoke tests.** 90 s budget, pool 64, patience 50, so that restarts, pool scoring and convergence all fire.
+
+| run | topology | seed | evals | evals/s | restarts | best |
+|---|---|---|---:|---:|---|---:|
+| bb-c1 | R3 c1 (98591154), broadband | 2026101701 | 557 | 6.2 | 3 (2 converged) | 2.066 |
+| sn-c1 | R3 c1, supernova | 2026102001 | 536 | 5.9 | 3 (2 converged) | 4.678 |
+
+Wall time is about 160 s against the 90 s budget. The difference is the untimed JIT warm-up, about 70 s on CPU.
+
+**Reproduction on GraviTune's own topologies.** Each check uses the topology of the file that produced GraviTune's best
+design for that band. Config is the full baseline (pool 1,000, patience 10,000). The cap is 12,000 evaluations: one
+pool plus 11,000 Adam steps, the shortest possible GraviTune run. Results are compared with the per-run losses of that
+same GraviTune file, which used the same optimizer on the same topology with different initial guesses.
+
+| band / file | GT runs in file: best / median / max | ours seed 1 | ours seed 2 | percentile in GT file |
+|---|---|---:|---:|---|
+| broadband, 10b60aa3 `CDAGBFAHB-LSHSSLSSSLLS` | −0.399 / 0.43 / 3.72 (25 runs) | 1.144 | 1.725 | 72nd, 84th |
+| post_merger, cfcc1720 `FGGFDBHDE-SSSLLSSLHSLS` | −0.902 / 0.27 / 2.34 (23) | 0.486 | 0.362 | 74th, 61st |
+| supernova, f4338350 `BFHBDHDBA-SSLHLSSLLLSL` | −0.884 / 0.38 / 3.31 (16) | 0.482 | 4.102* | 63rd, >max |
+
+\*supernova seed 2: the run's best total loss was 2.03 at an infeasible point. Its best feasible point is 4.10,
+found at 445 s, so the run is a power-infeasible trap.
+
+**Reading.**
+
+- Single truncated runs land inside GraviTune's own per-run distributions, mostly in the 60th–85th percentile.
+- None hits the rare negative run (1 in 16–25 per file) that GraviTune's best designs come from.
+- All runs except supernova seed 2 were still improving when the evaluation cap stopped them; none reached the
+  10,000-step convergence. GraviTune's runs ran to convergence, so they were at least as long.
+
+This is consistent with a faithful reimplementation and does not reveal a defect. It is not a strong reproduction
+claim: n = 2 per topology, truncated runs.
+
+**Speed.** One unbatched `value_and_grad` costs about 0.2–0.4 s on CPU (2.5–4.3 evals/s with 4–6 concurrent
+processes; 6 alone). At GPU speed, a 4 h budget should allow several GraviTune runs per topology. The runs'
+`gravitune_runs` field will show how many.
 
 ## 4. Galvani job list
 
