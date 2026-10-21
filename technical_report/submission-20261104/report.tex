@@ -115,10 +115,12 @@ evaluation speed. Probing our endpoints with Hessian--vector products showed sti
 flat plateau where every tested local move gained at most $0.005$, and the run curves have the same shape: a steep descent in
 the first half hour into one valley, then slow creep (Fig.~\ref{fig:challenge}a). We described each parameter on its natural
 geometry (tunings on circles, reflectivities on a log-transmission scale, masses, lengths and powers multiplicatively) and
-inspected measured search paths and slices in interactive 3D views. A second agent (Anthropic Claude) turned this picture into
-the pipeline of Fig.~\ref{fig:method}, in which each stage narrows breadth into depth: the ``balls'' are transplanted
-designs from many topologies, the audition keeps those that land deep, the commit concentrates the budget on the two best
-valleys, and the annealing copy settles into the narrow bottom of the leading one. Changing only the starts, from the incumbent's to our own endpoint
+inspected measured search paths and slices in interactive 3D views. This intuition already contained the
+first stages of Fig.~\ref{fig:method}: the ``balls'' are transplanted designs from many topologies, and the audition is a
+tournament that keeps those that land deep. The agent loop, however, kept narrowing the path instead of exploring the whole
+solution space; only after switching to a second agent (Anthropic Claude) was the picture implemented as a pipeline. That
+agent also added the last two depth stages: the commit, which concentrates the budget on the two best valleys, and the
+annealing copy, which settles into the narrow bottom of the leading one. Changing only the starts, from the incumbent's to our own endpoint
 library, lowered the mean loss on eight fresh topologies from $+0.140$ to $+0.001$ (Fig.~\ref{fig:challenge}b); later
 library versions improved on the incumbent by $0.28$. Every change had to pass a decision rule written down before its data:
 paired runs on identical topologies and optimizer seeds, with variance reduction and guards against selection bias
