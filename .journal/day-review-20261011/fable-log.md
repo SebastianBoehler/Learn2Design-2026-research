@@ -1433,3 +1433,15 @@
   resubmitted 2987945 excluding cn241. **6_1000 (last dense band): ours −0.587 vs GraviTune −0.200 → our best is deeper on
   26/26 bands (unverified for the sweep bands until verall).** Depth push so far: D2 polish 29_166 gains −0.039 (5/5, best
   −0.878); D3 29_166 15/60 in (best −0.840 vs prior −0.848).
+- (Oct 21, evening) **Non-blocking checks, predeclared (human: do and queue them).** Sessions started: stability analysis
+  (local_04f564b4), GraviTune optimizer baseline on our fast simulator (local_cab0205e; method vs compute), realistic noise
+  budget (local_f67179a1). Queued: **SB** sensitivity/tolerances of all band designs (t1A, t2A, t3A; `sensitivity_designs.py`
+  now groups by (topology, band) with the dense fallback), same 15:20 Oct 19 tolerance rule; **R2** robust track on bands:
+  S2fTX 2 h with `--power-margin 0.9` on 29_166 / supernova / post_merger × R3 c1–c5, seed 2026102001 (pairs with T1 arm A),
+  then their sensitivity (rule as R1: robust is the dataset default iff median tolerance ≥ 10× better at ≤ 0.05 depth cost;
+  also report the feasibility-under-perturbation rates).
+  **Size-4 stages queued** (plan and rules: docs/research/2026-10-20-size4-transfer.md §4; human request). Stage 0: one A100
+  smoke (arm E, D1 = AAABGEDEBCFFHCFE-SLSSSSLSSDSLSLLS, broadband, 600 s) gated by check_result.py. Stage 1 (afterok stage 0):
+  arms E (v1 embedded, endpoint_library-s4) / B (empty) / C (shuffled, lib-v1-shuffled-s4) × 8 topologies (D1 + seeds
+  1828801757, 1868046628, 239153619, 287726902, 981756399, 1847760273, 1561637697 = default_rng(20261020).integers(1, 2**31−1, 7))
+  × {broadband, supernova} × 4 h, seed 2026102001 = 48 runs. Readings as predeclared there (E vs B, E vs C pooled over grids).

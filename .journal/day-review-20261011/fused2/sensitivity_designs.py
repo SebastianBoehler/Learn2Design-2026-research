@@ -29,7 +29,7 @@ def read(patterns):
             for i, r in enumerate(items):
                 if r.get('best_bounded') and r.get('topology_seed') is not None and r.get('status', 'success') == 'success':
                     rows.append(dict(topology_seed=int(r['topology_seed']), stored=r.get('best'), x=r['best_bounded'],
-                                     source=f if len(items) == 1 else f'{f}#{i}'))
+                                     band=r.get('band'), source=f if len(items) == 1 else f'{f}#{i}'))
     return rows
 
 
@@ -62,15 +62,21 @@ def main():
     from differometor_fast.reference import objective_x
     groups = defaultdict(list)
     for r in read(a.designs):
-        groups[r['topology_seed']].append(r)
+        groups[(r['topology_seed'], r['band'])].append(r)
     done = {json.loads(l)['source'] for l in open(a.out)} if Path(a.out).exists() else set()
     with open(a.out, 'a') as fh:
-        for topo, rows in sorted(groups.items()):
+        for (topo, band), rows in sorted(groups.items(), key=lambda kv: (kv[0][0], kv[0][1] or '')):
             rows = [r for r in rows if r['source'] not in done]
             if not rows:
                 continue
             t0 = time.time()
-            p = dff.make_fast_problem(topo)
+            if band:  # GraviTune band; dense fallback on bands the registry verifies for it only
+                try:
+                    p = dff.make_fast_problem(topo, band=band)
+                except NotImplementedError:
+                    p = dff.make_fast_problem(topo, band=band, kind="dense")
+            else:
+                p = dff.make_fast_problem(topo)
             f = objective_x(p, p._eval_core)
             fv = jax.jit(jax.vmap(lambda x: (lambda v, aux: (v, aux['is_feasible']))(*f(x))))
             fg = jax.jit(jax.grad(lambda x: f(x)[0]))
@@ -80,7 +86,7 @@ def main():
                 x = np.asarray(r['x'], float)
                 rng = np.random.default_rng(a.seed)
                 v0, feas0 = (np.asarray(t) for t in fv(jnp.asarray(x[None])))
-                row = dict(source=r['source'], topology_seed=topo, stored=r['stored'], loss=float(v0[0]),
+                row = dict(source=r['source'], topology_seed=topo, band=band, stored=r['stored'], loss=float(v0[0]),
                            feasible=bool(feas0[0]), grad_max=float(np.max(np.abs(np.asarray(fg(jnp.asarray(x)))))),
                            at_bound=int(np.sum((x - lb <= 1e-9 * (ub - lb)) | (ub - x <= 1e-9 * (ub - lb)))))
                 for fam, sizes in (('static', a.eps_rel), ('phase', a.eps_deg)):
