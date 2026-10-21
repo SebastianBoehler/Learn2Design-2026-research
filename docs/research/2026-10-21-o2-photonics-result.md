@@ -23,8 +23,14 @@ Grid: 8 test channel pairs × 4 arms × 5 seeds = 160 runs, Galvani CPU on V100 
 
 ## Caveats
 
-- **Grid resolution.** Locks are on the 40 nm optimisation grid. The 10 nm survival check (`--fine`) was running at
-  the time of writing.
+- **The locks do not survive grid refinement.**
+  - None of the 109 locked designs, in any arm, still meets the spec when re-simulated at 10 nm: `survive_10nm` = 0.0
+    for cold, restarts, library and shuffled (`fine_10nm_cache.json`; metrics −20…−46 against the lock threshold 0).
+  - Spot check, library 1250x1310 s0: metric +0.056 at 40 nm, −10.2 at 20 nm, −10.9 at 10 nm. 20 nm and 10 nm agree,
+    so the resimulation is sound and the 40 nm optimum exploits the under-resolved grid.
+  - By the protocol these are grid locks. Survival does not differ between arms (all 0), so the paired comparison is
+    not re-read. Transfer is supported on the invrs-gym lightweight benchmark as defined (40 nm), not for physical
+    devices. A physical claim needs optimisation at 20 nm or finer.
 - **Cold-start rate.** Cold starts already lock in 82.5 % of runs, close to O3's 84 %, yet transfer is supported here
   and not there. So "transfer tracks how rarely cold start finds the good basin" is not supported as stated. The
   better-supported reading is that transfer depends on whether donors carry structure the target can reuse.

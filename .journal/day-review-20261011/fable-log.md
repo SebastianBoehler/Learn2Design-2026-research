@@ -1492,3 +1492,4 @@
   - The 10 nm survival check is running locally.
   - Note: docs/research/2026-10-21-o2-photonics-result.md.
   - Report v6: landscape schematic replaces the pipeline boxes in Fig. 1; the transfer paragraph is updated with O2.
+- 00:00 Berlin (Oct 22): **O2 10 nm survival: 0.0 in every arm** (109 locked designs; spot check 40 nm +0.056 → 20 nm −10.2, 10 nm −10.9). The locks are grid locks. Transfer is supported on the 40 nm benchmark as defined, not for physical devices. Note and report updated.
