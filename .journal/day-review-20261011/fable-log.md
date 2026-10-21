@@ -1400,3 +1400,12 @@
   v1 iff pooled mean Δ ≤ −0.02 with ≥ 70 % of 15 pairs better.
   Queued 08:00: D1 9, D2 15, D3 60 (l2d-d{1,2,3}-<band>-<topology>); D4 follows once lib-band-<band>.json are built.
   Queued: D4 30 (l2d-d4{band,v1}-<band>-<topology>); libraries lib-band-29_166 (+60 entries, sha 0ef8292e), lib-band-supernova (+56, efe5668b), lib-band-continuous_5 (+20, 94800772).
+- (Oct 21, morning) **Power-scaling test P1, predeclared (human: confirm power limits are the ceiling).** `fused_runner.py
+  --power-margin k` now accepts k up to 100 (all three limits — hard 3.5 MW, soft 2 kW, detector 10 mW — scaled by k; for
+  k > 1 the designs exceed the real limits). Loss = mean log10(S/S_ref), so a purely shot-noise-limited design gains
+  Δ = −0.5·log10(k): −0.151 per doubling. Arms: (a) supernova, S2fTX 2 h, library v1, seed 2026102001 (pairs with T1 arm A
+  at k = 1), the 5 best T1 topologies (c6, c2, c8, c3, c9), k ∈ {0.25, 0.5, 2, 4} (20 runs); (b) broadband, S2fTX 4 h,
+  seed 2026101701, R3 c1–c5, k ∈ {2, 4} (10 runs; pairs with S2fTX seed 01 at k = 1 and R1 at k = 0.5, 0.9).
+  Reading: depth is power-limited iff the paired mean loss falls with k at a slope of at least −0.10 per doubling between
+  k = 1 and 4 (≥ 2/3 of the shot-noise scaling); a flatter slope means another limit binds. Also report how designs
+  change (which limit is active, power map) via the mechanism tools.

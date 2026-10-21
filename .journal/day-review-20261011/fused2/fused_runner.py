@@ -98,7 +98,8 @@ def main():
     ap.add_argument('--band', default=None,
                     help='GraviTune frequency band for the objective (differometor-fast >= 6025ae7); default: dfbench broadband')
     ap.add_argument('--power-margin', type=float, default=None,
-                    help='robust track: scale the hard/soft/detector power limits by this factor (< 1) for the whole run')
+                    help='scale the hard/soft/detector power limits by this factor for the whole run (< 1: robust '
+                         'track; > 1: power-scaling study, designs then exceed the real limits)')
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     if (out / 'result.json').exists():
@@ -120,8 +121,8 @@ def main():
         s2ft_base.LIBRARY_PATH = Path(a.library).resolve()
     if a.power_margin is not None:
         import dfbench.problems.base_problem as bp
-        if not 0 < a.power_margin <= 1:
-            sys.exit('--power-margin must be in (0, 1]')
+        if not 0 < a.power_margin <= 100:
+            sys.exit('--power-margin must be in (0, 100]')
         for name in ('HARD_SIDE_POWER_THRESHOLD', 'SOFT_SIDE_POWER_THRESHOLD', 'DETECTOR_POWER_THRESHOLD'):
             setattr(bp, name, getattr(bp, name) * a.power_margin)
         res['power_margin'] = dict(factor=a.power_margin, hard=bp.HARD_SIDE_POWER_THRESHOLD,
