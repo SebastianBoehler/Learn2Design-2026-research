@@ -34,6 +34,7 @@ def main():
     ap.add_argument('--budget', type=float, required=True); ap.add_argument('--out', required=True)
     ap.add_argument('--optimizer-seed', type=int, default=0)
     ap.add_argument('--kind', default='root', choices=['root', 'dense', 'auto'])
+    ap.add_argument('--band', default=None, help='GraviTune band objective (differometor-fast >= 6025ae7); default broadband')
     ap.add_argument('--engine', default='v1'); ap.add_argument('--carrier-refine', type=int, default=3)
     ap.add_argument('--core-refine', type=int, default=2); ap.add_argument('--eval-equivalent', action='store_true')
     ap.add_argument('--max-evals', type=int, default=None, help='counts logged + fused evaluations')
@@ -66,7 +67,7 @@ def main():
     res = dict(schema='learn2design.ferranti-result.v1', task=out.name, topology_seed=a.topology_seed,
                optimizer_seed=a.optimizer_seed, budget=a.budget, max_evals=a.max_evals, host=socket.gethostname(),
                job_id=os.environ.get('SLURM_JOB_ID'), cluster=os.environ.get('SLURM_CLUSTER_NAME'),
-               optimizer='polish', k_steps=a.k_steps, chart=a.chart, package_sha256=sha_files(SOURCES),
+               optimizer='polish', k_steps=a.k_steps, chart=a.chart, band=a.band, package_sha256=sha_files(SOURCES),
                polish=dict(config=cfg, designs_path=os.path.abspath(a.designs),
                            designs_sha256=hashlib.sha256(Path(a.designs).read_bytes()).hexdigest(),
                            n_designs=len(designs), input_best=[r.get('best') for r in designs[:16]]),
@@ -83,7 +84,7 @@ def main():
     res['objective_construct_start_utc'] = now()
     objective = dff.make_fast_objective(
         a.topology_seed, kind=a.kind, carrier_refine=a.carrier_refine, core_refine=a.core_refine, engine=a.engine,
-        jit_vmaps=True, max_time=a.budget, max_evals=a.max_evals, verbose=0,
+        jit_vmaps=True, max_time=a.budget, max_evals=a.max_evals, verbose=0, **({'band': a.band} if a.band else {}),
         save_batched_params_history=True, save=['is_feasible', 'batched_loss', 'batched_is_feasible'])
     problem = objective._problem
     core = dict(fast=True, kind=a.kind, engine=a.engine, differometor_fast_version=dff.__version__,

@@ -1388,3 +1388,14 @@
   −0.15…−0.93); 35 dense-band runs still queued; versweep waits for them. **T3 fresh topologies (12 of 30 pairs):** A beats
   B on 12/12, pooled Δ −0.720 (29_166 −0.731, supernova −0.508, post_merger −0.921). O2: archive + fidelity gate passed,
   16 test jobs running/queued. Ferranti: re-auth requested.
+- 07:50 Berlin (Oct 21): **Depth push on bands, predeclared (human: can the bands go deeper?).** Bands 29_166, supernova,
+  continuous_5; designs `fused2/data/depth/<band>.jsonl` (best per topology from t1A/t2A/t3A). Seeds 2026102101–04.
+  * **D1 saturation:** S2fTX 8 h (library v1) on each band's 3 best topologies (9 runs) vs those topologies' 2 h best.
+  * **D2 polish:** `polish_runner.py --band` 4 h warm start from the best design of each band's 5 best topologies (15 runs).
+  * **D3 more topologies:** arm A 2 h on 20 more fresh topologies per band (pilot_topos 11–30; 60 runs).
+  * **D4 band-native donors:** 5 fresh topologies (pilot_topos 31–35) × {library v1 + that band's designs with turns
+    (`lib-band-<band>.json`), library v1} 2 h (30 runs).
+  Readings: a lever "still pays" iff it improves the band's best or the paired mean by ≥ 0.05 (D1 vs same-topology 2 h,
+  D2 vs its start, D3 best-of-25 vs best-of-5); otherwise the band is near saturation for that lever. D4: band-native beats
+  v1 iff pooled mean Δ ≤ −0.02 with ≥ 70 % of 15 pairs better.
+  Queued 08:00: D1 9, D2 15, D3 60 (l2d-d{1,2,3}-<band>-<topology>); D4 follows once lib-band-<band>.json are built.
