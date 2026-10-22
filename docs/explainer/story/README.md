@@ -7,8 +7,8 @@ scene to play with:
 
 | Act | Sections | Clips from |
 |---|---|---|
-| I Why | a ripple in space, the challenge | approach explainer `detector`; lesson ch 2 |
-| II How a detector works | interference, shot noise + radiation pressure + power limits, cavities, squeezing | lesson chapters 3–7 |
+| I Why | a ripple in space, the challenge | approach explainer `detector`; lesson chapter 2 |
+| II How a detector works | interference, shot noise + radiation pressure + power limits, cavities, squeezing | approach explainer `interfere`, `power`, `cavity`, `squeeze` |
 | III The search | knobs, one score, landscape, the trap, the insight | approach explainer beats |
 | IV Our method | library, audition, commit, leader + annealing copy | approach explainer beats |
 | V Evidence | paired fresh-layout result, everything we tried | approach explainer `result` |

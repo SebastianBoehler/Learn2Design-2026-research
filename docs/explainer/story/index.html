@@ -25,9 +25,9 @@
   <p class="lede">How an algorithm learned to design gravitational-wave detectors, and what our measurements said along the way. Each section pairs a short clip from our explainer film with a plain explanation and a scene you can play with.</p>
   <div class="hero-stage"><canvas id="hero-canvas"></canvas><span class="hero-legend">each ball is one design · height is its loss · down is better · schematic</span></div>
   <div class="film">
-    <div class="clip" data-clip="film"><span class="src">the whole film · 4 min</span></div>
+    <div class="clip" data-clip="film"><span class="src">the whole film · 5 min</span></div>
     <div>
-      <p class="prose" style="margin-top:0">Short on time? The four-minute film tells the whole story. Below, every scene gets its own section.</p>
+      <p class="prose" style="margin-top:0">Short on time? The five-minute film tells the whole story. Below, every scene gets its own section.</p>
       <ol class="chapters">
         <li><a href="#detector"><span>I</span>A ripple in space</a></li><li><a href="#rules"><span>I</span>The challenge</a></li>
         <li><a href="#interference"><span>II</span>Waves that cancel</a></li><li><a href="#noise"><span>II</span>Grains, kicks and a wall</a></li>
@@ -73,7 +73,7 @@
 
   <article class="beat" id="interference">
     <h3>Waves that cancel</h3><p class="take">An interferometer turns a change in length into light.</p>
-    <div class="watch"><div class="clip" data-clip="phys-interference"></div><div class="prose">
+    <div class="watch"><div class="clip" data-clip="interfere"></div><div class="prose">
       <p>A beamsplitter sends laser light down two arms. Mirrors send it back, and the two beams meet again, set up so they cancel: the detector port stays dark.</p>
       <p>When a wave stretches one arm, that beam comes back a hair late. The two no longer cancel perfectly, and a little light leaks out. That flicker is the signal.</p>
     </div></div>
@@ -88,10 +88,10 @@
 
   <article class="beat" id="noise">
     <h3>Grains, kicks and a wall</h3><p class="take">More power means less shot noise and more shaking, up to a hard limit.</p>
-    <div class="watch"><div class="clip-pair"><div class="clip" data-clip="phys-shot"></div><div class="clip" data-clip="phys-pressure"></div></div><div class="prose">
+    <div class="watch"><div class="clip" data-clip="power"></div><div class="prose">
       <p>Light arrives in grains, photons, at random moments. That jitter is <b>shot noise</b>, and it can drown a real signal. More laser power helps: a hundred times more photons shrinks the relative jitter tenfold.</p>
       <p>But every photon that bounces off a mirror gives it a tiny kick. More power, more kicks, and the mirror itself starts to jitter: <b>radiation-pressure noise</b>, strongest at low frequencies. Add the two and there is a sweet spot, never a free lunch.</p>
-      <p>The challenge adds a wall: about 3.5 MW of circulating power on any hard optic, 2 kW on soft ones and 10 mW at the detector. A design that crosses a limit is infeasible and penalised. Every deep design we found sits right at those limits.</p>
+      <p>The challenge adds a wall: 3.5 MW of circulating power on a mirror, 2 kW through glass and 10 mW at the detector. A design that crosses a limit is infeasible and penalised. Every deep design we found sits right at those limits.</p>
     </div></div>
     <figure class="play" data-viz="noise">
       <div class="play-head"><h4>Turn up the power</h4><span class="tag">schematic · textbook scaling</span></div>
@@ -105,7 +105,7 @@
 
   <article class="beat" id="cavity">
     <h3>Cavities</h3><p class="take">Two mirrors face to face store light. Tuning decides whether they work.</p>
-    <div class="watch"><div class="clip" data-clip="phys-cavity"></div><div class="prose">
+    <div class="watch"><div class="clip" data-clip="cavity"></div><div class="prose">
       <p>Put two nearly perfect mirrors face to face and light bounces between them hundreds or thousands of times. If each round trip lands in step with the last, the light piles up, like pushing a swing at the right moment.</p>
       <p>That is how a deep design turns about 100 W of laser input into the 3.5 MW limit: a build-up of roughly 35,000. It is also why designs are touchy. In one measured design, detuning a single mirror by 0.00001° moved the loss from −0.305 to +0.223.</p>
     </div></div>
@@ -123,9 +123,9 @@
 
   <article class="beat" id="squeeze">
     <h3>Squeezed light</h3><p class="take">You can't shrink the fuzz, but you can move it where you don't look.</p>
-    <div class="watch"><div class="clip" data-clip="phys-squeeze"></div><div class="prose">
+    <div class="watch"><div class="clip" data-clip="squeeze"></div><div class="prose">
       <p>Quantum noise is a fuzzy circle: some uncertainty in brightness, some in timing. You can't make the circle smaller, but you can squeeze it into an ellipse that is quiet in the direction you measure and noisy in the one you don't. LIGO injects squeezed light this way.</p>
-      <p>What we measured in our deepest designs is different from the film's first guess. Switching off the injected squeezing changes their loss by at most 0.001, while making the mirrors rigid removes most of the detected signal. The depth comes from mirror motion under radiation pressure, by a mechanism we have not yet pinned down.</p>
+      <p>In our deepest designs, though, squeezing is not what matters. Switching off the injected squeezing changes their loss by at most 0.001, while making the mirrors rigid removes most of the detected signal. The depth comes from mirror motion under radiation pressure, by a mechanism we have not yet pinned down.</p>
     </div></div>
     <figure class="play" data-viz="squeeze">
       <div class="play-head"><h4>Squeeze the circle</h4><span class="tag">schematic</span></div>
