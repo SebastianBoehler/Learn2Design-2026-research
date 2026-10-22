@@ -57,10 +57,10 @@ def scene(c, st, view, rect=RECT, rscale=1.0):
         sp = stroke(rgb, 3, a); sp.setPathEffect(skia.DashPathEffect.Make([2, 9], 0)); c.drawPath(pa, sp)
     balls = st.balls
     piles = {}; ppu = abs(P(1.0)[0] - P(0.0)[0])
-    for x, lift, rgb, a, r, hollow in sorted(balls, key=lambda b: b[0]):
+    for x, lift, rgb, a, r, hollow in sorted(balls, key=lambda b: round(b[0], 1)):   # stable: list order sets pile order
         r *= rscale
         cx, cy, nx, ny = on_curve(P, x, lift, r)
-        if len(balls) > 40 and not hollow and lift == 0:                     # a crowded basin: a small stacked pile
+        if len(balls) > 1 and lift == 0:                     # a crowded basin: a small stacked pile
             key = round(x * ppu / (1.5 * r))
             if key not in piles:                                             # narrow pits hold a single file
                 curv = abs(float(E.dL(x + 1e-3) - E.dL(x - 1e-3)) / 2e-3); piles[key] = [0, cx, cy, 1 if curv > 20 else 3]

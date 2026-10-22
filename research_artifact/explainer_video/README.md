@@ -103,3 +103,24 @@ done
 
 `CUT=method` leaves out the post-competition beats (speed, worlds). Neither cut may be posted while the report is
 under the organizers' SPRIND embargo. Sources per beat: `out/arcade-trailer-sources.md`.
+
+## Approach explainer (Oct 22, confidential)
+
+A ~3 min voiced explainer of our method for a general tech audience, built from the bottom up (detector → knobs →
+one score → landscape → the trap → library → audition → commit → leader and annealing copy → result → recap). Plan,
+rules and per-beat sources: [`APPROACH_OUTLINE.md`](APPROACH_OUTLINE.md). Look A (flat diagram, `studio/ex_flat.py`)
+carries the film; look B (tabletop model, `studio/ex_table.py`) is used for the hero shots. Beats: `studio/ap_beats1.py`,
+`ap_beats2.py`, the tested scenes in `ex_scenes.py`; script and timing `ap_script.py`; frames `ap_film.py`.
+
+```sh
+PY=~/.cache/l2d-studio/venv/bin/python
+$PY arcade_tts.py --script ap_script --out audio/vo_approach   # Maya1 voice, 1.2x pace
+for CUT in full method; do export CUT
+  $PY approach.py video --workers 3                             # out/approach/$CUT-silent.mp4 (720p)
+  $PY approach_audio.py out/approach/$CUT.wav
+  ffmpeg -y -i out/approach/$CUT-silent.mp4 -i out/approach/$CUT.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 160k -shortest out/approach-explainer-$CUT.mp4
+done
+```
+
+`CUT=method` leaves out the post-competition beat (13–21× solver, 26 bands). Nothing may be posted before the
+organizers lift the SPRIND embargo.

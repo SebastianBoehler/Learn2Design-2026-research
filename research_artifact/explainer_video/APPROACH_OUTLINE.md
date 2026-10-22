@@ -19,7 +19,7 @@ Audience: general tech (LinkedIn). Goal: someone with no optimisation background
 
 | # | Time | Concept | Single-idea visual | Voice draft | Source |
 |---|---|---|---|---|---|
-| 1 | 0:00–0:12 | Why care | Two-arm detector glyph; a ripple passes, one arm stretches | "A gravitational-wave detector is a laser, a few mirrors and a lot of patience. Learn2Design asked: can an algorithm design a better one?" | Challenge docs |
+| 1 | 0:00–0:12 | Why care | Two-arm detector glyph; a ripple passes, one arm stretches | "A gravitational-wave detector is a laser, a few mirrors and a lot of patience. Learn2Design asked: can an algorithm design a better one?" | "Less than a hundredth of a proton": `RESEARCH.md` (GW150914 row) |
 | 2 | 0:12–0:27 | A design is a list of knobs | Parts of the glyph detach into a row of sliders (reflectivity, length, power…) | "Every mirror, every length, every laser setting is a knob. About two hundred of them. One setting of all knobs: one design." | `docs/research/2026-10-06-strategic-review.md` (174–207 parameters) |
 | 3 | 0:27–0:39 | One score | Sliders move; a noise curve against a reference collapses into one dot on the worse/better axis | "A simulator turns each design into one number: how quiet the detector is. Lower is better." | Official objective |
 | 4 | 0:39–0:59 | The landscape | Sweep one slider: the dot traces a curve. Add a second: a surface rises. Then "200 knobs" and back to the curve | "Turn one knob and the score traces a curve. Two knobs, a landscape. Two hundred knobs, we can't draw it, but the idea holds: good designs sit in valleys." | Schematic |
@@ -29,7 +29,7 @@ Audience: general tech (LinkedIn). Goal: someone with no optimisation background
 | 8 | 1:42–1:57 | Audition | **Test scene 2**: 219 drops, three rounds, 219 → 96 → 32 → 16, the survivors fill the deep pit | "Drop 219 starts. Let each roll a few steps; the shallow ones are out. Three rounds later, sixteen are left." | Fig. 1; Sec. 2, "Audition" |
 | 9 | 1:57–2:09 | Commit | A single budget bar; at the 33 % mark every valley but two greys out; two balls get a "fresh momentum" pulse | "At a third of the budget we commit to the two best lineages and give them fresh momentum." | Sec. 2, "Committed refinement" |
 | 10 | 2:09–2:24 | Leader and annealing copy | **Test scene 3**: split; constant vs shrinking strides; magnifier; 12 of 13, by 0.007 | "At three quarters the leader splits. The leader keeps its stride; the copy shortens it, step by step. The copy ends deeper: by a hair, but in twelve of thirteen runs." | Sec. 2; STATUS Oct 16 |
-| 11 | 2:24–2:39 | Does it work? | One paired chart: incumbent vs our pipeline on 8 fresh layouts (+0.140 vs +0.001, better on 7 of 8) | "On eight layouts it had never seen, starting from the library beat refining the incumbent in seven of eight." | Report Fig. `fig_challenge` b |
+| 11 | 2:24–2:39 | Does it work? | One paired chart: incumbent vs our pipeline on 8 fresh layouts (+0.140 vs +0.001, better on 7 of 8) | "On eight layouts it had never seen, starting from the library beat refining the incumbent in seven of eight." | Report Fig. `fig_challenge` b; per-layout pairs from `figures.py` `PANEL7` |
 | 12 | 2:39–2:52 | After the deadline (embargo flag) | Speed coin: 13–21× faster exact solver; 26 band tiles fill in | "After the deadline: an exact solver 13 to 21 times faster, and the same recipe found deeper designs in all 26 frequency bands we tried. Preliminary." | Report Sec. 5 |
 | 13 | 2:52–3:02 | Recap | The three pictures in a row: drop wide · keep the deep ones · go to the bottom | "Drop wide. Keep the deep ones. Then go to the bottom." | Report Sec. 3 |
 
@@ -39,3 +39,11 @@ Audience: general tech (LinkedIn). Goal: someone with no optimisation background
 **B: tabletop model** (`studio/ex_table.py`), from the same scene states (`studio/ex_scenes.py`, `ex_curve.py`).
 Output: `out/explainer-tests-AB.mp4` and `out/explainer-tests-AB-sheet.png`. Captions are scratch narration.
 Proposal before the choice: A as the backbone (clearest), B for two or three hero shots (beats 4, 8, 13).
+
+## Build (Oct 22)
+
+Built per this outline: final voice lines in `studio/ap_script.py` (they differ slightly from the drafts above),
+beats in `ap_beats1.py` / `ap_beats2.py` plus the three tested scenes, frames in `ap_film.py`. Look A carries the film;
+look B is used for the two-knob landscape (beat 4), the drop (beat 8) and the recap (beat 13). Scene clocks are
+pinned to the voice (`ap_film.warp`). Voice: Maya1 at natural pace. Full cut 2:51, method-only cut 2:33.
+Renders: `out/approach-explainer-full.mp4`, `out/approach-explainer-method.mp4` (720p).

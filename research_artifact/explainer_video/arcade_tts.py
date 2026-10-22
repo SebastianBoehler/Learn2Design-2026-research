@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Narration for the ball-game trailer with Maya1 (same voice and decoder as tts_maya.py).
-Writes audio/vo_arcade/<cue>.wav, a 1.2x pitch-kept copy <cue>.fast.wav and meta.json (arcade_script reads the timing).
+"""Narration for the ball-game trailer and the approach explainer with Maya1 (same voice and decoder as tts_maya.py).
+Writes audio/vo_arcade/<cue>.wav, a sped-up (default 1.2x) pitch-kept copy <cue>.fast.wav and meta.json (arcade_script reads the timing).
 Existing cues are kept; only missing (or --force / --only) cues are generated, then all are re-timed.
-usage: arcade_tts.py [--only v1,v2] [--force] [--seed N]"""
+usage: arcade_tts.py [--script ap_script --out audio/vo_approach] [--only v1,v2] [--force] [--seed N]"""
 import os, sys, json, time, argparse, subprocess
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'studio'))
 import soundfile as sf
+import importlib
 import tts_maya as T
-from arcade_script import CUES
+
+CUES = []
 
 TEMPO = 1.2                                    # Fireship pace (ffmpeg atempo keeps the pitch)
 
@@ -42,7 +44,9 @@ def generate(a, todo, meta, mp):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--only', default=''); ap.add_argument('--force', action='store_true')
     ap.add_argument('--seed', type=int, default=11); ap.add_argument('--out', default='audio/vo_arcade')
+    ap.add_argument('--script', default='arcade_script'); ap.add_argument('--tempo', type=float, default=TEMPO)
     a = ap.parse_args()
+    CUES[:] = importlib.import_module(a.script).CUES
     os.makedirs(a.out, exist_ok=True)
     mp = os.path.join(a.out, 'meta.json')
     meta = json.load(open(mp)) if os.path.exists(mp) else {}
@@ -51,8 +55,8 @@ def main():
     if todo: generate(a, todo, meta, mp)
     for cid in meta:
         fast = os.path.join(a.out, f'{cid}.fast.wav')
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', meta[cid]['file'], '-filter:a', f'atempo={TEMPO}', fast], check=True)
-        meta[cid]['fast'] = fast; meta[cid]['dur_fast'] = round(sf.info(fast).duration, 3); meta[cid]['tempo'] = TEMPO
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', meta[cid]['file'], '-filter:a', f'atempo={a.tempo}', fast], check=True)
+        meta[cid]['fast'] = fast; meta[cid]['dur_fast'] = round(sf.info(fast).duration, 3); meta[cid]['tempo'] = a.tempo
     json.dump(meta, open(mp, 'w'), indent=1)
 
 if __name__ == '__main__':
