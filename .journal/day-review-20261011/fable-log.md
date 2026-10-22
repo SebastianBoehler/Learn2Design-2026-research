@@ -1556,3 +1556,24 @@
     stage-C code stays untouched while 21 of its jobs are pending):
     - F2: 32 jobs `l2d-f2D-A` 2990896–2990927, cold/restarts/donor × 32 instances × seeds 1–3, budget 40k, 288 runs;
     - O4: 48 jobs `l2d-o4D-A` 2990928–2990975, cold/restarts/library × 24 instances × seeds 0–4, budget 24k, 360 runs.
+- 20:15 Berlin (Oct 22): **Ferranti back (login node 2); all queued jobs had run during the outage. Pulled 220 results**
+  (`fused2/data/results/ferranti-20261022.jsonl`, `data/verify/ferranti/pilot.jsonl`).
+  * **Run-length pilot, 40 fresh topologies** (none in library/R3/factory), S2fTX v1, H100, seed 2026101901.
+    - 122/160 succeeded; 38 TIMEOUT (hung jobs spread over topologies; every topology has ≥ 1 result).
+    - Medians: 15 min −0.430 (n 27), 30 min −0.458 (30), 60 min −0.465 (33), 120 min −0.508 (32).
+    - Share below the public corpus best (−0.399): 56 / 70 / 70 / 84 %. Every finished run is < 0. Best −0.737 (2 h).
+    - Designs below −0.399 per GPU-hour: 1.28 / 1.00 / 0.58 / 0.38, i.e. 15 min maximises yield per GPU-hour and 2 h
+      maximises depth.
+    - Verification: 122 designs, 0 feasibility disagreements, plain rel ≤ 2.0e-5, fast ≤ 5.5e-9.
+  * **Continuation, H100 official seeds:**
+    - fast S2fT + 4 h polish continuation −0.555 vs its 4 h start −0.497 (Δ −0.058, SE 0.012, 10/10), but vs the 8 h
+      stretched run −0.586: Δ +0.031 (SE 0.035, 5/10).
+    - S2fTX + 4 h: −0.592 vs start −0.551 (Δ −0.041, SE 0.009, 10/10); vs 8 h stretched −0.556: Δ −0.036 (SE 0.028, 7/10).
+    - Reading: extra time helps (−0.04 … −0.09); how it is spent (continuation vs stretched schedule) is not
+      distinguishable at n = 10.
+  * **E1, library v2 (960 entries) vs v1:** S2fTX official seeds −0.511 vs −0.551 (Δ +0.040, SE 0.021, 2/8 better; 2 jobs
+    timed out). The larger library is not better, consistent with E3/E4.
+  * **Polish, 4 h from the best known design per R3 case:** −0.670 vs start −0.638 (Δ −0.032, SE 0.006, 10/10). New deepest
+    R3 design −0.828 (c2).
+  * **Stacked xs (commit 0.42 + corrected chart) vs S2fTX:** −0.536 vs −0.551 (Δ +0.015, SE 0.029, 4/10).
+  * **x2 (split 2 × 2 h) vs S2fTX:** −0.522 vs −0.551 (Δ +0.029, SE 0.028, 4/10).
