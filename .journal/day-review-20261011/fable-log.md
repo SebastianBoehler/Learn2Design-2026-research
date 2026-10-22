@@ -1596,3 +1596,13 @@
       objective, and a paired final-vs-Round-3 comparison.
   Submitted: pilot reruns 482701–482738 (exclude mlcbm003/004, time 2·budget+60 min); fresh-topology test l2d-fresh629-<topo> / l2d-fresh449-<topo> 482742–482781 (both packages' sha256 checked on the cluster; logs/, runs/fresh{629,449}-<topo>).
   **All 78 jobs FAILED within seconds (`TaskProlog failed status=127`) on mlcbm001/002/005/006/014.** A trivial probe job (hostname, 1 GPU, 2 min) fails the same way (482785, mlcbm014). Ferranti compute nodes are not running jobs yet after the outage; this is not our code. Resubmit the same 78 commands once a probe succeeds.
+- 21:10 Berlin (Oct 22): **629 vs 449 fresh-topology test moved to Galvani A100** (human), because Ferranti nodes fail in
+  the prolog.
+  * Same predeclared design as 20:50: exact packages, with sha256 re-checked on Galvani (9e811bf0…, 083b0acb…); 20
+    fresh pilot topologies; optimizer seed 2026102201; 4 h; reference simulator via ferranti/runner.py.
+  * Jobs `l2d-fresh{629,449}-<topo>` 2991368–2991407, in sb/runs/fresh*.
+  * Hardware note: A100 instead of H100. The reference simulator makes ~87–95 % of the official H100 evaluation count
+    on our A100s (strategic review, Oct 6), so absolute losses are slightly conservative. The paired 629 − 449 contrast
+    is unaffected, because both arms run on the same hardware.
+  * Queue: only ~10 of our A100 jobs run at a time (cluster busy); these wait behind the 10 remaining o4-C jobs.
+  * The pilot reruns stay pending until Ferranti runs jobs again.
