@@ -35,7 +35,7 @@ halving, and refined in parallel Adam chains that commit to the best lineages an
 It followed from a measurement: the gap to the leading entries was a gap in which basin a run starts from, not in how well
 it refines. After the competition, an exact solver for the same simulator with 13--21 times its throughput improves the
 unchanged method, lets donor designs transfer to new frequency bands in every paired test, yields designs deeper than the
-best GraviTune design on all 26 of its bands (preliminary), and revealed a vacuum-noise defect that makes the deepest
+best GraviTune design on all 26 of its bands, and revealed a vacuum-noise defect that makes the deepest
 pruned GraviTune designs unphysical.
 \end{abstract}
 
@@ -46,14 +46,14 @@ of the reference detector, and every evaluation goes through the benchmark's obj
 \citep{learn2design2026challenge,differometor2025,dfbench2025}. A design counts only if every component stays below its
 power limit. Our Round~3 entry (submission 366) reached $\loss=+0.179$ (rank 17 of 67); the three leading entries reached
 $-0.54$, $-0.44$ and $-0.24$. Our final submission (629) uses the method described here; its official score was not
-available when this report was written. On the ten Round~3 topologies with their official optimizer seeds, our own H100
+yet available. On the ten Round~3 topologies with their official optimizer seeds, our own H100
 run of submission 629 reaches a mean of $-0.419$. These topologies were also used during development, and the library holds designs from the other nine
 of them, so this number is not an independent test score; the fresh-topology comparisons below are.
 
 \textbf{Contributions.} (i)~The challenge method and the measurements that led to it (Secs.~\ref{sec:method}--\ref{sec:lessons}).
 After the competition (Sec.~\ref{sec:after}): (ii)~an exact solver with 13--21 times the reference throughput; (iii)~a
 vacuum-noise defect in the GraviTune dataset; (iv)~deeper designs: $-0.71$ on one challenge topology against $-0.40$ for the
-best $3{\times}3$ design in the public challenge dataset, and, preliminarily, deeper than GraviTune's best on all 26 bands;
+best $3{\times}3$ design in the public challenge dataset, and deeper than GraviTune's best on all 26 of its bands;
 (v)~paired tests of when donor transfer helps, across bands and on other design problems.
 
 \section{Method}\label{sec:method}
@@ -125,7 +125,7 @@ data and with variance reduction and guards against selection bias \citep{deng20
 \centering\footnotesize\setlength{\tabcolsep}{4pt}
 \caption{Paired tests during the challenge ($\Delta$ = candidate $-$ control loss at 4\,h, negative is better; $n$ =
 paired runs). Changes to the starts dominate; changes to the optimizer were at noise level or worse. The first five were
-adopted.}
+adopted; a surrogate model did not predict held-out runs and was not built.}
 \label{tab:tried}
 \begin{tabular}{@{}lrr@{}}
 \toprule
@@ -143,9 +143,9 @@ one-hour audition & $+0.004$ & 12\\
 \toprule
 change & $\Delta$ & $n$\\
 \midrule
-secant or L-BFGS steps vs Adam & no gain & 8\\
-CMA-ES, differential evolution & worse & 2--4\\
-surrogate model & \multicolumn{2}{r}{failed held-out test}\\
+secant steps vs Adam & $-0.006$ & 8\\
+L-BFGS vs Adam (stalls) & $+0.10$ & 8\\
+CMA-ES; differential evolution & $+0.040$; worse 4/4 & 2; 4\\
 commit later (42\,\%) & $+0.010$ & 21\\
 later learning-rate decay & $+0.035$ & 24\\
 periodic tuning chart & $-0.016$\,(SE\,0.025) & 14\\
@@ -159,12 +159,11 @@ the deadline (Sec.~\ref{sec:after}): the unchanged final method, run on our exac
 $-0.497$ on the same topologies, seeds, GPU and wall clock (paired $\Delta=-0.079$, SE $0.022$, better on 9 of 10;
 Fig.~\ref{fig:after}a), with about five times more evaluations. Capped at the reference's evaluation count, the fast solver
 still reaches $-0.464$ ($\Delta=-0.046$, SE $0.022$, 9 of 10), so about 60\,\% of the gain comes from its corrected
-numerics (Sec.~\ref{sec:after}) and the rest from the extra evaluations. During the challenge we had measured only a $1.5$--$2\times$ speed difference and concluded that
-extra steps buy little.
+numerics (Sec.~\ref{sec:after}) and the rest from the extra evaluations. During the challenge we had seen only $1.5$--$2\times$ speed differences, too small to show this.
 
 \textbf{Compute and hardware.} The challenge used about 8{,}300 GPU-hours (A100 on the T\"ubingen Galvani cluster,
 H100 on Ferranti, a few cloud GPUs) in about 2{,}100 Slurm jobs and ten submissions, the later work about 2{,}700
-(6{,}500 of the total measured from run logs, the rest estimated from job budgets). Comparisons transferred
+(6{,}500 measured from run logs, the rest estimated). Comparisons transferred
 across hardware: the same method gave equal final losses on A100 and H100 ($\Delta=+0.003\pm0.030$, 9
 pairs) although the H100 made twice the steps, and our local runs of a submission matched its official scores on average
 (mean difference $-0.012$) while single cases differed by up to $0.6$.
@@ -198,10 +197,12 @@ unphysical: with vacuum added, the best one moves from $-1.135$ to $+0.61$, and 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{fig_bands.pdf}
-\caption{Best design per GraviTune frequency band: ours (2\,h runs, 5--10 topologies per band) against the best GraviTune
-design re-scored on the same objective, with pruned designs vacuum-corrected; bands ordered by lower edge. Only 4 bands
+\caption{Best design per GraviTune frequency band: ours (2\,h runs on 5--10 topologies per band; broadband from 4\,h runs),
+each re-evaluated with the reference simulator, a refined reference and our solver (131 designs: losses agree to
+$9\times10^{-5}$, no feasibility disagreement), against the best GraviTune design re-scored on the same objective, with
+pruned designs vacuum-corrected; bands ordered by lower edge. Only 4 bands
 (broadband, cosmology, supernova, post-merger) have dedicated GraviTune runs; on the other 22 its designs come from joint
-multi-band optimisation. Our sweep endpoints are not yet all re-verified with independent solvers.}
+multi-band optimisation.}
 \label{fig:bands}
 \end{figure}
 
@@ -211,8 +212,8 @@ per design. Examples are $-0.85$ against $-0.18$ at 29--166\,Hz, $-0.96$ against
 against $-0.88$ for supernovae. The gap is method, not compute: GraviTune's own optimizer, run on our fast
 solver at equal wall clock, stays far shallower (paired $\Delta=-0.86$ at 29--166\,Hz and $-0.92$ for supernovae, 10 of 10
 each; broadband 10 of 10). Donors beat no donors in all 30 paired Round~3 band runs, all 30 on fresh topologies never in
-the library, and 24 of 24 against no-donor runs with four times the compute. Shuffled donors recover less than half of the gain (Fig.~\ref{fig:after}b) and band designs keep 84\,\% of
-their donor's discrete pattern, consistent with transfer of a discrete skeleton followed by continuous re-tuning. On other problem families (same pipeline, predeclared rules, equal evaluation budgets), donors help on a synthetic
+the library, and 24 of 24 against no-donor runs with four times the compute. Shuffled donors recover about 29\,\% of the gain (Fig.~\ref{fig:after}b) and band designs keep 84\,\% of
+their donor's discrete pattern, consistent with transfer of a discrete skeleton followed by continuous re-tuning. On other problem families (same pipeline, comparisons fixed in advance, equal evaluation budgets), donors help on a synthetic
 market whose instances share one planted structure (success rate $0.02\to0.31$) and on photonic wavelength demultiplexers
 \citep{schubert2024invrsgym} on the benchmark's 40\,nm grid (spec-meeting rate $0.83\to1.00$, better in 31 of 40 paired
 runs, shuffled donors $0.05$; in all arms these designs fail when re-simulated at 10\,nm),
@@ -233,7 +234,7 @@ of 8 keep $-0.54$ to $-0.71$ against Voyager under the same assumptions (Voyager
 113 of 140 designs analysed so far are dynamically unstable, including no-donor controls and GraviTune's designs; deeper
 designs have more unstable modes, and local control costs depth steeply with bandwidth.
 
-\textbf{Reproducibility.} The full repository (git history, packages, configurations, seeds, raw results, predeclared rules, research log,
+\textbf{Reproducibility.} The full repository (git history, packages, configurations, seeds, raw results, predeclared comparisons, research log,
 verification data and the fast solver) will be public after the embargo; every number traces to a logged run.
 
 \section*{Acknowledgements}

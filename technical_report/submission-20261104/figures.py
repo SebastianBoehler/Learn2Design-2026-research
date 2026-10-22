@@ -10,6 +10,7 @@ Data sources (all from our logged runs):
 * PANEL7: fresh panel 7, 4 h, optimizer seed 20261013, incumbent (exact 449) vs our endpoint-library arm MAL3-v4
   (docs/research/2026-10-09-claude-continuation.md, x13 table).
 * Band runs: .journal/day-review-20261011/fused2/data/results/galvani-20261021.jsonl (t1A/t1B/t1C, 2 h).
+* Band designs: verified rows in .journal/day-review-20261011/fused2/data/verify/ (t2_all, t1_bands, r3_fac1).
 * GraviTune re-score: docs/research/data/2026-10-20-gravitune-bands-rescore.json.
 """
 import json
@@ -35,12 +36,19 @@ FAST_S2FTX = {1: -0.687, 2: -0.596, 3: -0.586, 4: -0.489, 5: -0.519, 6: -0.482, 
 PANEL7 = {415253520: (0.3395, 0.1701), 981693574: (0.3178, -0.2185), 1234557636: (0.1523, 0.1048),
           1310678489: (-0.0607, 0.1948), 1515647314: (0.2963, 0.0587), 1887827596: (0.0670, -0.1597),
           1956651044: (-0.1524, -0.1628), 2058859115: (0.1601, 0.0195)}
-OURS_BANDS = {"broadband": -0.830, "29_166": -0.848, "supernova": -0.989, "post_merger": -0.991,
-              "narrow_post_merger": -1.072, "continuous_1": -0.807, "continuous_2": -0.952, "continuous_3": -1.075,
-              "continuous_4": -1.076, "continuous_5": -1.054, "continuous_6": -1.042, "continuous_7": -1.066,
-              "continuous_8": -1.089, "continuous_9": -1.081, "continuous_10": -1.123, "166_954": -0.962,
-              "954_5500": -0.968, "1379_2753": -1.054, "2753_4126": -1.065, "4126_5500": -1.074, "cosmology": -0.937,
-              "4_8": -1.362, "5_10": -1.258, "5_29": -1.038, "5_1379": -0.596, "6_1000": -0.587}
+VERIFY = ROOT / ".journal/day-review-20261011/fused2/data/verify"
+
+
+def verified_bands():
+    """Best design per band among those re-evaluated by the reference, a refined reference and our solver, all feasible."""
+    best = {}
+    for f in ("t2_all", "t1_bands"):
+        for v in map(json.loads, open(VERIFY / f"{f}.jsonl")):
+            if v["feasible_plain"] and v["feasible_refined"] and v["feasible_fast"]:
+                best[v["band"]] = min(best.get(v["band"], 9.0), v["loss_refined"])
+    best["broadband"] = min(v["loss_refined"] for v in map(json.loads, open(VERIFY / "r3_fac1.jsonl"))
+                            if v["feasible_refined"])
+    return best
 
 
 def fig_challenge():
@@ -150,6 +158,7 @@ def fig_bands():
             v.append(vac["best"])
         return min(v)
 
+    OURS_BANDS = verified_bands()
     bands = sorted(OURS_BANDS, key=lambda b: (grid[b]["lo_hz"], grid[b]["hi_hz"]))
     lab = [b.replace("continuous_", "cw").replace("narrow_post_merger", "narrow PM").replace("post_merger", "post-merger")
            .replace("_", "--") for b in bands]
@@ -159,7 +168,7 @@ def fig_bands():
         for i, b in enumerate(bands):
             ax.plot([i, i], [gt_best(b), OURS_BANDS[b]], color=PAL["neutral"], lw=1.0, zorder=1)
         ax.scatter(x, [gt_best(b) for b in bands], marker="s", s=12, color=PAL["red"], label="GraviTune best (re-scored)", zorder=2)
-        ax.scatter(x, [OURS_BANDS[b] for b in bands], marker="o", s=14, color=PAL["blue"], label="ours, best (2 h)", zorder=3)
+        ax.scatter(x, [OURS_BANDS[b] for b in bands], marker="o", s=14, color=PAL["blue"], label="ours, best verified", zorder=3)
         ax.axhline(0, color=PAL["dark"], lw=0.5)
         ax.set_xticks(x, lab, rotation=55, ha="right", rotation_mode="anchor")
         ax.set_ylabel("loss (lower is better)")
