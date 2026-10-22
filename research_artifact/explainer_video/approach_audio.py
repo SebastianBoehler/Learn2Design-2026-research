@@ -44,6 +44,13 @@ def at(b, lt):
         return t0 + float(np.interp(lt, sc, grid))
     return span[b][0] + lt
 put(fx, at('detector', 2.4), whoosh(2.2), 0.10)
+import ap_physics as PH                                    # how a detector works: the leak, the cap, the build-up, the switches
+ws = lambda b, cid, w: span[b][0] + PH.word_t(cid, span[b][0], w)
+put(fx, ws('interfere', 'd2', 'stretch') + 0.8, pluck(81, 0.2), 0.06)
+put(fx, ws('power', 'w3', 'challenge') + 0.4, tone(np.linspace(140, 70, int(0.8 * SR)), 0.8, d=0.3), 0.10)
+for j in range(16): put(fx, ws('cavity', 'v1', 'two mirrors') + 0.6 + 0.12 * j, tick(1800 + 60 * j), 0.025, pan=0.4 * (-1) ** j)
+put(fx, ws('cavity', 'v2', 'off by') + 0.3, tone(np.linspace(600, 200, int(0.5 * SR)), 0.5, d=0.2), 0.06)
+for w in ('switching', 'freeze'): put(fx, ws('squeeze', 'q2', w) + 0.3, tick(1400) + tick(900), 0.06)
 for i in range(0, 200, 4): put(fx, at('knobs', S.local('k2', span['knobs'][0]) - 0.2 + 1.6 * (i / 200) ** 0.6), tick(2400 + 6 * i), 0.04, pan=-0.6 + i / 170)
 for i in range(4): put(fx, at('score', 1.2 + 2.2 * i + 0.6), pluck(74 + 2 * i, 0.12), 0.06)
 put(fx, at('landscape', S.local('l1', span['landscape'][0]) + 2.6), whoosh(1.4), 0.08)

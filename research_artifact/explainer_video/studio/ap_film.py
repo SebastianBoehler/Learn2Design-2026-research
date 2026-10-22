@@ -4,12 +4,13 @@ import numpy as np
 import skia
 from core import text, text_width, argb, mix, clamp, ph, INK, PAPER, STONE, HAIR
 import ap_script as S
-import ap_beats1 as B1, ap_beats2 as B2
+import ap_beats1 as B1, ap_beats2 as B2, ap_physics as PH
 import ex_scenes as X, ex_flat as F, ex_table as TB, ex_hud as U
 
 W, H = 1920, 1080
 SCENE = {'trap': (X.trap, F), 'audition': (X.audition, TB), 'split': (X.leader_copy, F)}
-DRAW = {'detector': B1.b_detector, 'knobs': B1.b_knobs, 'score': B1.b_score, 'landscape': B1.b_landscape,
+DRAW = {'detector': B1.b_detector, 'interfere': PH.b_interfere, 'power': PH.b_power, 'cavity': PH.b_cavity,
+        'squeeze': PH.b_squeeze, 'knobs': B1.b_knobs, 'score': B1.b_score, 'landscape': B1.b_landscape,
         'insight': B2.b_insight, 'library': B2.b_library, 'commit': B2.b_commit, 'result': B2.b_result,
         'after': B2.b_after, 'recap': B2.b_recap}
 _BG = None

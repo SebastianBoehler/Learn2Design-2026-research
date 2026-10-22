@@ -1,4 +1,4 @@
-"""Approach explainer (~3 min): the script. Beats, voice lines (also burned in as captions, since feeds autoplay muted)
+"""Approach explainer (~4 min): the script. Beats, voice lines (also burned in as captions, since feeds autoplay muted)
 and the timeline; cue timing follows the voice once audio/vo_approach/meta.json exists. Sources per line:
 APPROACH_OUTLINE.md. EMBARGO: beat 'after' uses post-competition results; CUT=method leaves it out."""
 import json, os
@@ -7,6 +7,16 @@ import json, os
 CUES = [
     ('detector', 'h1', '', 'In 2015, two black holes collided, and a detector on Earth felt its four-kilometre arms change length by less than a hundredth of a proton.'),
     ('detector', 'h2', '', 'Detectors like that are designed by hand, by experts, over years. Learn2Design asked a simple question: can an algorithm design a better one?'),
+    ('interfere', 'd1', '', 'Inside, a laser is split in two, sent down both arms, and recombined.'),
+    ('interfere', 'd2', '', 'The returns are set to cancel, so the output is dark. Stretch one arm, and a little light leaks out. That leak is the signal.'),
+    ('power', 'w1', '', 'More power makes the leak easier to read: light comes in grains, and more grains jitter less.'),
+    ('power', 'w2', '', 'But light also pushes, and more power shakes the mirrors. A trade-off.'),
+    ('power', 'w3', '', 'The challenge also caps power: three and a half megawatts on a mirror, two kilowatts through glass, ten milliwatts at the detector. The deepest designs sit right at the first two.'),
+    ('cavity', 'v1', '', 'Megawatts come from cavities: two mirrors trap the light, and it builds up. About a hundred watts in, three and a half megawatts stored.'),
+    ('cavity', 'v2', '', 'But only if the spacing is tuned just right. Off by a hair, and it is gone.'),
+    ('squeeze', 'q1', '', 'Squeezed light is one more knob: quantum noise moved out of the direction you measure.'),
+    ('squeeze', 'q2', '', 'Yet in the deepest designs, switching it off changes the loss by at most a thousandth. Freeze the mirrors, and the signal drops a thousandfold or more.'),
+    ('squeeze', 'q3', '', 'Their depth comes from mirror motion under radiation pressure, by a mechanism not yet identified.'),
     ('knobs', 'k1', '', 'To a computer, a detector is a box of knobs. How reflective is each mirror? How long is each arm? How much laser power, how much squeezed light?'),
     ('knobs', 'k2', '', 'Altogether, about two hundred knobs. Pick a value for every one of them, and you have one design. Change any knob, and you have another.'),
     ('score', 's1', '', 'Each design goes into a simulator. It predicts how much noise the detector would pick up at every frequency, and compares that with a reference detector.'),
@@ -37,7 +47,8 @@ CUES = [
 ]
 EMBARGOED = {'after'}
 # per beat: lead-in, gap between cues, tail, minimum length (s). Scenes with their own clocks set the minimum.
-PAD = {'detector': (0.6, 0.6, 0.8, 10), 'knobs': (0.3, 0.5, 1.0, 9), 'score': (0.3, 0.5, 1.2, 9),
+PAD = {'detector': (0.6, 0.6, 0.8, 10), 'interfere': (0.4, 0.5, 0.8, 9), 'power': (0.3, 0.5, 1.0, 12),
+       'cavity': (0.3, 0.5, 0.9, 8), 'squeeze': (0.3, 0.5, 1.4, 10), 'knobs': (0.3, 0.5, 1.0, 9), 'score': (0.3, 0.5, 1.2, 9),
        'landscape': (0.3, 0.6, 1.0, 13), 'trap': (0.3, 0.5, 0.8, 12.5), 'insight': (0.3, 0.5, 1.0, 9),
        'library': (0.3, 0.6, 1.2, 12), 'audition': (0.3, 0.5, 1.0, 14.5), 'commit': (0.3, 0, 1.4, 8),
        'split': (1.2, 0.6, 1.0, 14.5), 'result': (0.3, 0, 2.0, 9), 'after': (0.3, 0.6, 1.0, 12),

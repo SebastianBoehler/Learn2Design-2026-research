@@ -106,15 +106,16 @@ under the organizers' SPRIND embargo. Sources per beat: `out/arcade-trailer-sour
 
 ## Approach explainer (Oct 22, confidential)
 
-A ~3 min voiced explainer of our method for a general tech audience, built from the bottom up (detector → knobs →
+A ~5 min voiced explainer of our method for a general tech audience, built from the bottom up (detector → how it
+works: interference, power trade-off and caps, cavities, squeezing → knobs →
 one score → landscape → the trap → library → audition → commit → leader and annealing copy → result → recap). Plan,
 rules and per-beat sources: [`APPROACH_OUTLINE.md`](APPROACH_OUTLINE.md). Look A (flat diagram, `studio/ex_flat.py`)
 carries the film; look B (tabletop model, `studio/ex_table.py`) is used for the hero shots. Beats: `studio/ap_beats1.py`,
-`ap_beats2.py`, the tested scenes in `ex_scenes.py`; script and timing `ap_script.py`; frames `ap_film.py`.
+`ap_physics.py` (how a detector works), `ap_beats2.py`, the tested scenes in `ex_scenes.py`; script and timing `ap_script.py`; frames `ap_film.py`.
 
 ```sh
 PY=~/.cache/l2d-studio/venv/bin/python
-$PY arcade_tts.py --script ap_script --out audio/vo_approach   # Maya1 voice, 1.2x pace
+$PY arcade_tts.py --script ap_script --out audio/vo_approach --tempo 1.1   # Maya1 voice; the film uses 1.1x (default 1.2x re-times every cue)
 for CUT in full method; do export CUT
   $PY approach.py video --workers 3                             # out/approach/$CUT-silent.mp4 (720p)
   $PY approach_audio.py out/approach/$CUT.wav
