@@ -1595,3 +1595,4 @@
     - This gives an unbiased estimate of the submitted method's performance on unseen topologies under the official
       objective, and a paired final-vs-Round-3 comparison.
   Submitted: pilot reruns 482701–482738 (exclude mlcbm003/004, time 2·budget+60 min); fresh-topology test l2d-fresh629-<topo> / l2d-fresh449-<topo> 482742–482781 (both packages' sha256 checked on the cluster; logs/, runs/fresh{629,449}-<topo>).
+  **All 78 jobs FAILED within seconds (`TaskProlog failed status=127`) on mlcbm001/002/005/006/014.** A trivial probe job (hostname, 1 GPU, 2 min) fails the same way (482785, mlcbm014). Ferranti compute nodes are not running jobs yet after the outage; this is not our code. Resubmit the same 78 commands once a probe succeeds.
