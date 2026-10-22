@@ -118,8 +118,8 @@ depth stages, the commit and the annealing copy. Replacing the incumbent's start
 screening with our library and audition improved the mean loss on eight fresh topologies by $0.14$
 (Fig.~\ref{fig:challenge}b); with the screening held fixed, enlarging the library from its third to its fourth version
 alone improved it from $+0.055$ to $+0.001$. Every
-change had to pass a decision rule written down before its data: paired runs on identical topologies and optimizer seeds,
-with variance reduction and guards against selection bias \citep{deng2013cuped,cawley2010overfitting}.
+change was compared in paired runs on identical topologies and optimizer seeds, with the comparison written down before its
+data and with variance reduction and guards against selection bias \citep{deng2013cuped,cawley2010overfitting}.
 
 \begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{4pt}
@@ -224,10 +224,10 @@ but not on graph-based quantum-optics design \citep{ruizgonzalez2023pytheus}, wh
 passive coherent-light bound for its stored energy \citep{miao2017fundamental} by 0.8--1.05 decades in noise amplitude
 (16--21\,dB). Ablations attribute this to mirror motion: rigid masses remove $10^3$--$10^5$ of the detected signal, while
 switching off injected squeezing changes the loss by at most $10^{-3}$. This points to radiation-pressure gain \citep{kimble2001conversion,buonanno2001quantum,miao2015unstable}
-by a mechanism not yet identified. They are benchmark-feasible, not instrument-feasible. \emph{Tolerances:} 129 of 194 designs
-fail our tolerance criterion at the smallest tested phase error ($10^{-6}$\,degrees, about 3\,fm); a 10\,\% power margin
-keeps all perturbed designs feasible under 1\,\% static errors (28\,\% without), at a cost of $0.018$, but only 76\,\%
-under $10^{-4}$-degree phase errors. \emph{Realistic noise:} tuned to the benchmark's 5\,ppm component loss, at 30\,ppm with detection efficiency 0.9, 10\,\% injection loss and Voyager's thermal, seismic and Newtonian noise
+by a mechanism not yet identified. They are benchmark-feasible, not instrument-feasible. \emph{Tolerances:} under random phase errors of $10^{-6}$\,degrees (about 3\,fm), a median 88\,\% of
+perturbed copies stay feasible (interquartile range 56--100\,\%, 194 designs), and at $10^{-4}$\,degrees 44\,\%; a 10\,\%
+power margin raises feasibility under 1\,\% static errors from 28 to 100\,\% and under $10^{-4}$-degree phase errors from
+59 to 76\,\% (30 designs), at a cost of $0.018$ in loss. \emph{Realistic noise:} tuned to the benchmark's 5\,ppm component loss, at 30\,ppm with detection efficiency 0.9, 10\,\% injection loss and Voyager's thermal, seismic and Newtonian noise
 \citep{adhikari2020cryogenic,levin1998internal,pygwinc} they lose to Voyager as submitted, but re-tuned at the true loss 8
 of 8 keep $-0.54$ to $-0.71$ against Voyager under the same assumptions (Voyager not re-tuned). \emph{Stability:} all
 113 of 140 designs analysed so far are dynamically unstable, including no-donor controls and GraviTune's designs; deeper
