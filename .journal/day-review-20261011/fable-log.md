@@ -1498,3 +1498,21 @@
   guard (tests 6/6 pass). Local smoke: 20 nm cold, 24 evaluations, 2.7 s/eval. The cluster runs on v100/2080 with QoS
   gpunormal, so the A100 queue and the Mac are untouched.
   Submitted on Galvani v100/2080 (partition QoS gpunormal; job QoS normal is the only one allowed): A (20 nm archive) 2988658–2988660, C (tests, afterok A) 2988661–2988676; 10 CPUs, 64G, 40 h each. Expected: archive ≈25 h after start, tests ≈25 h later.
+- 07:15 Berlin (Oct 22): **Overnight results.**
+  * **ecap (10/10)**, the final method on the fast solver, capped at the reference eval count (A100):
+    - mean −0.464, against reference −0.419 and uncapped fast −0.497;
+    - ecap − reference Δ −0.046 (SE 0.022, 9/10 better); fast − ecap Δ −0.033 (SE 0.023, 7/10).
+    - By the 22:30 rule (> −0.02 eval count; ≤ −0.05 with ≥ 7/10 numerics) the result is **inconclusive**, just short
+      of −0.05. About 60 % of the fast-solver gain appears at matched evaluations, so the corrected numerics (or the
+      A100/H100 difference) contribute, and the extra evaluations give the rest.
+    - Raw: fused2/data/results/overnight-20261022/ecap.
+  * **GraviTune optimizer on the fast solver (30/30)**, paired Δ = S2fTX − GT:
+    - 29_166: GT median +0.132 vs ours −0.766, Δ −0.859, 10/10;
+    - supernova: GT −0.032 vs −0.945, Δ −0.923, 10/10;
+    - broadband: GT median +0.31 (range −0.06…+0.40) vs S2fTX official-seed fast runs (−0.551 mean), 10/10.
+    - Verdict: **method dominates compute** on every grid. Compute alone also helps GT: its medians beat the dataset
+      per-run medians (broadband 0.53, supernova 0.47) by ≥ 0.2.
+    - Raw: overnight-20261022/gt.
+  * Also completed: O4 stage A (20/20); B and C queued behind the cap. O2 20 nm archive (3 jobs) running; verall, sensbands
+    and P1 supernova running; D1–D4 partly complete.
+  * Local stability 113/140: all unstable, including 46 no-donor controls and 5 GraviTune designs.
