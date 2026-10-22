@@ -1516,3 +1516,15 @@
   * Also completed: O4 stage A (20/20); B and C queued behind the cap. O2 20 nm archive (3 jobs) running; verall, sensbands
     and P1 supernova running; D1–D4 partly complete.
   * Local stability 113/140: all unstable, including 46 no-donor controls and 5 GraviTune designs.
+- 14:35 Berlin (Oct 22): **P1 power scaling complete (29/30; supernova k=0.25 c3 failed).** Paired against k = 1:
+  * supernova: k 0.25 +0.33 (SE 0.02, n 4); k 0.5 +0.45 (one outlier, c3 at +0.54; median −0.75 vs −0.96); k 2 −0.076
+    (SE 0.022); k 4 −0.182 (SE 0.020), i.e. −0.09 per doubling vs the shot-noise −0.15.
+  * broadband: k 2 −0.150 (SE 0.048, the full shot-noise step); k 4 −0.147 (SE 0.046), no further gain within 4 h.
+  * Reading: the power caps bind (lowering them costs most of the depth, raising them buys depth), but the gain per
+    doubling is below shot-noise scaling, and on broadband it stops past k = 2, so a second limit (search within budget
+    or optics) also binds.
+  * Raw: fused2/data/results/p1-20261022.
+- Also: verall TIMEOUT at 12 h with 92 t2 rows (152 verified band designs in total, 0 feasibility disagreements, relative
+  loss ≤ 9.1e-5). Fig. 4 is regenerated from the verify files and the report caption updated to 152. O4-C 27/48 done;
+  perf G1, G2 done. Size-4, R2, sensr2, D1 (29_166) and G3 are still queued; the ni26 jobs belong to another project
+  (neural-interfaces-2026) and share the cap.
