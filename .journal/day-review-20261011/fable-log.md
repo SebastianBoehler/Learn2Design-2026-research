@@ -1577,3 +1577,21 @@
     R3 design −0.828 (c2).
   * **Stacked xs (commit 0.42 + corrected chart) vs S2fTX:** −0.536 vs −0.551 (Δ +0.015, SE 0.029, 4/10).
   * **x2 (split 2 × 2 h) vs S2fTX:** −0.522 vs −0.551 (Δ +0.029, SE 0.028, 4/10).
+- 20:50 Berlin (Oct 22): **Predeclared Ferranti follow-ups** (human: "queue follow ups for the timeout runs … other exp
+  that make our contribution more sound, significant").
+  * **Pilot completion.** All 38 pilot TIMEOUTs ran on mlcbm003 (23) and mlcbm004 (15), and every pilot job on those two
+    nodes timed out (e.g. a 900 s run reached progress 0.47 after 60 min). Diagnosis: slow nodes, not hard topologies.
+    The 38 jobs are resubmitted unchanged with `--exclude=mlcbm003,mlcbm004`. The reported pilot numbers then cover all
+    40 topologies per budget.
+  * **Independent test of the submitted method vs the inherited incumbent** (addresses the review point that −0.419 is a
+    development-set number and that Fig. 2b has only 8 topologies):
+    - Arms: the exact submitted zip of 629 (sha256 9e811bf0…, uploaded as packages/s2ft-629-submitted.zip) vs the 449
+      incumbent package (= Round-3 entry 366 unchanged; run_data/final-clean-20261007/package.zip, sha256 083b0acb…).
+    - Setting: reference simulator (ferranti/runner.py, the competition objective), 4 h, H100, optimizer seed
+      2026102201, on the first 20 pilot topologies (fresh: none in the library, R3 or factory). Both arms use the same
+      topology and seed.
+    - Reported, with no pass/fail cutoff: per-arm mean and median loss, the paired Δ (629 − 449) with a 95 % bootstrap CI
+      over topologies and wins/losses, and the share of topologies below the public corpus best (−0.399).
+    - This gives an unbiased estimate of the submitted method's performance on unseen topologies under the official
+      objective, and a paired final-vs-Round-3 comparison.
+  Submitted: pilot reruns 482701–482738 (exclude mlcbm003/004, time 2·budget+60 min); fresh-topology test l2d-fresh629-<topo> / l2d-fresh449-<topo> 482742–482781 (both packages' sha256 checked on the cluster; logs/, runs/fresh{629,449}-<topo>).
