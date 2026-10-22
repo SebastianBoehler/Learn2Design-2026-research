@@ -1528,3 +1528,17 @@
   loss ≤ 9.1e-5). Fig. 4 is regenerated from the verify files and the report caption updated to 152. O4-C 27/48 done;
   perf G1, G2 done. Size-4, R2, sensr2, D1 (29_166) and G3 are still queued; the ni26 jobs belong to another project
   (neural-interfaces-2026) and share the cap.
+- 14:55 Berlin (Oct 22): **O4 esQueranto interim (stage C 27/48 jobs, 68 of 120 pairs per arm; not final).**
+  * Lock rates: library 1.00, shuffled 0.85, restarts 0.75, cold 0.52.
+  * RMST of evaluations to lock: 478 / 4745 / 7798 / 13594.
+  * By kind: GKP library 1.00, shuffled 0.57, restarts 0.26, cold 0.17; cat and ON 1.0 in all donor/restart arms.
+  * Library vs cold: lock +0.49 [0.31, 0.67], 64/4. Vs restarts: +0.27, 68/0. Vs shuffled: +0.14 [0, 0.36], 67/1.
+  * Shuffled vs cold: +0.35, 49/10.
+  * The protocol rule reads "donor value statistics help (shuffled comparable): not transfer". Measured: shuffled donors
+    recover about 70 % of the lock gain and 68 % of the speed-up; the intact donors add the rest, most on GKP states.
+  * Raw: lab/transfer/o4_esqueranto/campaign/runs, interim-20261022.json.
+- **Perf G1/G2 (differometor-fast, A100):**
+  * G2 GPU parity: 6/6 shards PASS for fast/fastb/jointb/noshare/dense against the refined reference (fast vs refined
+    loss ≤ 1.9e-10).
+  * G1 startup: the persistent compile cache cuts warm startup from ~170–200 s to ~29 s (value_and_grad). The joint
+    option cuts cold startup ~25 % (193 → 140 s at batch 1) and latency ~4–6 % at batch 1–2, none at batch 8.
