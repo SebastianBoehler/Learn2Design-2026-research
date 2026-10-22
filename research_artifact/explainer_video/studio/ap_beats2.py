@@ -54,8 +54,9 @@ def b_library(c, lt, dur, T0):
             q, r = divmod(i, 40); card(c, 250 + r * 36, 300 + q * 30, 30, 24, 1 - out, i)
         headline(c, f'{n} deep designs', lt, 0.3, y=170)
         text(c, 'from 237 earlier layouts', W / 2, 250, 'sans', 40, STONE, alpha=ph(lt, 2.4, 0.4) * (1 - out), align='center')
-    if lt >= b2 - 0.2:
-        a = ph(lt, b2 - 0.2, 0.4); cx, cy = 520, 560
+    b3 = S.local('b3', T0); out2 = inout_cubic(ph(lt, b3 - 0.4, 0.6))
+    if lt >= b2 - 0.2 and out2 < 1:
+        a = ph(lt, b2 - 0.2, 0.4) * (1 - out2); cx, cy = 520, 560
         card(c, cx - 170, cy - 230, 340, 460, a, 7)
         text(c, 'Recipe', cx, cy - 260, 'serif', 56, PAPER, alpha=a, align='center')
         for i, (lab, rgb) in enumerate(PARTS):
@@ -75,6 +76,20 @@ def b_library(c, lt, dur, T0):
             if k < 1: p.setPathEffect(skia.TrimPathEffect.Make(0, k))
             c.drawPath(pth, p)
             c.drawCircle(x, y, 58 * k * 0.6, fillp(rgb, 0.85 * a))
+    if lt >= b3 - 0.2:                                                     # the recipes become the balls, on a new landscape
+        a = ph(lt, b3 - 0.2, 0.5)
+        c.saveLayerAlpha(None, int(255 * a))
+        P = F.scene(c, X.State(view=X.FULL, draw=out_cubic(ph(lt, b3, 1.6))), X.FULL); U.axis_hint(c)
+        text(c, 'New layout: a landscape we have never seen', W / 2, 190, 'serif', 64, PAPER, align='center')
+        for j, x in enumerate((2.95, 5.47, 3.3, 7.25, 5.62, 3.62)):
+            f = ph(lt, b3 + 2.2 + 0.55 * j, 0.9)
+            if f <= 0: continue
+            bx, by = P(x); r = 13; m = out_cubic(clamp((f - 0.3) / 0.5))       # card -> ball while it falls
+            y = lerp(120, by - r, f ** 2); w = lerp(60, 2 * r, m); h = lerp(80, 2 * r, m)
+            col = mix((255, 255, 255), OURS, m)
+            c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(bx - w / 2, y - h / 2, w, h), lerp(6, r, m), lerp(6, r, m)), fillp(col))
+            if m < 1: c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(bx - w / 2, y - h / 2, w, h), 6, 6), pen(HAIR, 1.5, 1 - m))
+        c.restore()
 
 # ---------------------------------------------------------------- 9. commit at 33 %
 def b_commit(c, lt, dur, T0):
@@ -150,14 +165,15 @@ def b_after(c, lt, dur, T0):
 # ---------------------------------------------------------------- 13. recap (tabletop hero shot)
 def b_recap(c, lt, dur, T0):
     import ex_table as TB
-    e1 = S.local('e1', T0); d = S.CUE_T.get('e1', (0, 3.0))[1]
+    e1 = S.local('e2', T0); d = S.CUE_T.get('e2', (0, 3.0))[1]
+    headline(c, 'The method in three moves', lt, S.local('e1', T0), y=190, size=76)
     shots = ((X.audition, 2.6, 'Drop wide.'), (X.audition, 14.0, 'Keep the deep ones.'), (X.leader_copy, 14.0, 'Go to the bottom.'))
     for j, (fn, t, lab) in enumerate(shots):
         k = out_cubic(ph(lt, e1 + j * d / 3 - 0.2, 0.5))
         if k <= 0: continue
-        x0 = 120 + j * 580; st = fn(t); st.hud = []; st.caption = ''; st.lens = None
+        x0 = 60 + j * 610; st = fn(t); st.hud = []; st.caption = ''; st.lens = None
         c.saveLayerAlpha(None, int(255 * k))
-        TB.scene(c, st, st.view, (x0, 300, x0 + 540, 720), rscale=0.6 if j < 2 else 0.9)
-        text(c, lab, x0 + 270, 800, 'serif', 60, PAPER, align='center')
+        TB.scene(c, st, st.view, (x0, 260, x0 + 580, 720), rscale=0.65 if j < 2 else 1.0)
+        text(c, lab, x0 + 290, 820, 'serif', 64, PAPER, align='center')
         c.restore()
     text(c, 'Learn2Design 2026 · donor transplants and committed refinement', W / 2, 900, 'sans', 34, STONE, alpha=ph(lt, e1 + d + 0.4, 0.5), align='center')

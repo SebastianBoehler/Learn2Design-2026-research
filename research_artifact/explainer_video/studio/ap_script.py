@@ -6,36 +6,42 @@ import json, os
 # (beat, cue id, voice tag, line)
 CUES = [
     ('detector', 'h1', '', 'In 2015, two black holes collided, and a detector on Earth felt its four-kilometre arms change length by less than a hundredth of a proton.'),
-    ('detector', 'h2', '', 'Detectors like that are designed by hand. Learn2Design asked: can an algorithm design a better one?'),
-    ('knobs', 'k1', '', 'To a computer, a detector is a box of knobs. Every mirror, every arm length, every laser setting.'),
-    ('knobs', 'k2', '', 'About two hundred knobs. One setting of all of them is one design.'),
-    ('score', 's1', '', 'A simulator listens to each design and returns one number: how much noise it lets through, compared with a reference. Lower is better.'),
-    ('landscape', 'l1', '', 'Turn one knob, and that number traces a curve. Turn two, and it becomes a landscape.'),
-    ('landscape', 'l2', '', "With two hundred knobs we can't draw it, but the picture holds: good designs sit in deep valleys."),
-    ('trap', 't1', '', 'The classic tool is gradient descent. Put a ball down, and let it roll downhill.'),
-    ('trap', 't2', '<sarcastic>', 'It finds the nearest valley. A hundred and twenty experiments later: same valley.'),
-    ('trap', 't3', '', 'The deep valleys were somewhere else all along.'),
-    ('insight', 'i1', '', 'Our measurements said the same. The gap to the leaders opened in the first fifteen minutes of a four-hour run.'),
-    ('insight', 'i2', '', 'Where the ball starts matters more than how well it walks.'),
-    ('library', 'b1', '', 'So we start from designs that already worked: eight hundred deep designs, from two hundred thirty-seven earlier layouts.'),
-    ('library', 'b2', '', 'Any of them can be transplanted onto a new layout, part by part. A recipe, cooked in a new kitchen.'),
-    ('audition', 'a1', '<excited>', 'Then we drop them. Two hundred nineteen starts, all over the map.'),
-    ('audition', 'a2', '', 'Each rolls a few steps, and the shallow ones are out. Three rounds: ninety-six, thirty-two, sixteen.'),
-    ('commit', 'c1', '', 'At a third of the budget, we commit. The search narrows to the two best lineages, and they get fresh momentum.'),
-    ('split', 'x1', '', 'At three quarters, the leader splits. The leader keeps its stride. The copy shortens it, step by step.'),
-    ('split', 'x2', '<chuckle>', 'The copy ends deeper in twelve of thirteen runs. By a hair. We will take it.'),
-    ('result', 'r1', '', 'Does it work? On eight layouts it had never seen, starting from the library beat refining one incumbent in seven of eight.'),
-    ('after', 'p1', '', 'After the deadline, we rebuilt the simulator core: an exact solver, thirteen to twenty-one times faster.'),
-    ('after', 'p2', '', 'And the same recipe found deeper designs than the best GraviTune design in all twenty-six frequency bands. Preliminary, but twenty-six for twenty-six.'),
-    ('recap', 'e1', '', 'Drop wide. Keep the deep ones. Then go to the bottom.'),
+    ('detector', 'h2', '', 'Detectors like that are designed by hand, by experts, over years. Learn2Design asked a simple question: can an algorithm design a better one?'),
+    ('knobs', 'k1', '', 'To a computer, a detector is a box of knobs. How reflective is each mirror? How long is each arm? How much laser power, how much squeezed light?'),
+    ('knobs', 'k2', '', 'Altogether, about two hundred knobs. Pick a value for every one of them, and you have one design. Change any knob, and you have another.'),
+    ('score', 's1', '', 'Each design goes into a simulator. It predicts how much noise the detector would pick up at every frequency, and compares that with a reference detector.'),
+    ('score', 's2', '', 'All of that is boiled down to one number, the loss. Lower is better, and lower is the whole game.'),
+    ('landscape', 'l1', '', 'Now turn one knob slowly and watch the loss. It traces a curve, with hills and valleys.'),
+    ('landscape', 'l1b', '', 'Turn two knobs, and the curve becomes a landscape. Every point on it is one design, and its height says how good it is.'),
+    ('landscape', 'l2', '', "With two hundred knobs we can't draw it anymore. But the picture still holds: good designs sit at the bottom of deep valleys, and our job is to find them."),
+    ('trap', 't1', '', 'The classic tool is gradient descent. Think of it as a ball: put it down somewhere, and it rolls downhill, step by step, until it cannot go any lower.'),
+    ('trap', 't2', '<sarcastic>', 'Which means it finds the nearest valley. Not the best one. The nearest. A hundred and twenty experiments later, we were still polishing the same valley.'),
+    ('trap', 't3', '', 'The deep valleys were somewhere else all along. The ball simply never started anywhere near them.'),
+    ('insight', 'i1', '', 'Our measurements said the same thing. The gap to the leaders opened in the first fifteen minutes of a four-hour run, not at the end.'),
+    ('insight', 'i2', '', 'Same ball, same rules for rolling. Only the starting point differs, and it decides almost everything. Where the ball starts matters more than how well it walks.'),
+    ('library', 'b1', '', 'So instead of starting at random, we start from designs that already worked. Over the challenge we collected eight hundred deep designs, found on two hundred thirty-seven different layouts.'),
+    ('library', 'b2', '', 'Think of each one as a recipe, and of a new layout as a new kitchen. The equipment is arranged differently, but a mirror is still a mirror and a laser is still a laser. So the recipe carries over, part by part, and anything it does not know gets a sensible default.'),
+    ('library', 'b3', '', 'And here is the connection: those transplanted recipes are our balls. We drop them just like before, but onto a new landscape we have never seen. And because they were good somewhere else, many of them land close to good valleys.'),
+    ('audition', 'a1', '<excited>', 'We drop two hundred nineteen of them, all over the new landscape.'),
+    ('audition', 'a2', '', 'Then comes a tournament. Each ball rolls just a few steps, and the shallow ones are out. Round one leaves ninety-six. Round two, thirty-two. Round three, sixteen.'),
+    ('audition', 'a3', '', 'That costs only a small slice of the budget, and it tells us which starts deserve the rest.'),
+    ('commit', 'c1', '', 'At a third of the budget, we stop exploring and commit. The search narrows to the two best lineages, and we reset their momentum, so they start fresh from the best places we know.'),
+    ('split', 'x1', '', 'At three quarters, the leader splits in two. The leader keeps its stride: big, confident steps that hop over small ridges.'),
+    ('split', 'x1b', '', 'The copy shortens its stride a little with every step. Smaller steps let it settle into the narrowest part of the valley instead of jumping over it.'),
+    ('split', 'x2', '<chuckle>', 'And the copy ends deeper in twelve of thirteen runs. By a hair. We will take it.'),
+    ('result', 'r1', '', 'Does it work? We tested it on eight layouts it had never seen. Starting from the library and the tournament beat refining a single incumbent design in seven of the eight.'),
+    ('after', 'p1', '', 'After the deadline, we rebuilt the core of the simulator: an exact solver, thirteen to twenty-one times faster. Same clock, many more steps for every ball.'),
+    ('after', 'p2', '', 'And the recipes travelled further: in all twenty-six frequency bands we tried, the same approach found designs deeper than the best GraviTune design. Preliminary, but twenty-six for twenty-six.'),
+    ('recap', 'e1', '', 'So that is the whole idea, in three moves.'),
+    ('recap', 'e2', '', 'Drop wide. Keep the deep ones. Then go to the bottom.'),
 ]
 EMBARGOED = {'after'}
 # per beat: lead-in, gap between cues, tail, minimum length (s). Scenes with their own clocks set the minimum.
-PAD = {'detector': (0.8, 0.8, 1.0, 10), 'knobs': (0.4, 0.7, 1.2, 9), 'score': (0.4, 0, 1.6, 9),
-       'landscape': (0.4, 0.9, 1.2, 13), 'trap': (0.4, 0.7, 1.0, 12.5), 'insight': (0.4, 0.8, 1.2, 9),
-       'library': (0.4, 0.8, 1.2, 12), 'audition': (0.4, 0.8, 1.2, 14.5), 'commit': (0.4, 0, 1.6, 8),
-       'split': (1.4, 0.9, 1.2, 14.5), 'result': (0.4, 0, 2.2, 9), 'after': (0.4, 0.8, 1.2, 12),
-       'recap': (0.6, 0, 3.4, 7)}
+PAD = {'detector': (0.6, 0.6, 0.8, 10), 'knobs': (0.3, 0.5, 1.0, 9), 'score': (0.3, 0.5, 1.2, 9),
+       'landscape': (0.3, 0.6, 1.0, 13), 'trap': (0.3, 0.5, 0.8, 12.5), 'insight': (0.3, 0.5, 1.0, 9),
+       'library': (0.3, 0.6, 1.2, 12), 'audition': (0.3, 0.5, 1.0, 14.5), 'commit': (0.3, 0, 1.4, 8),
+       'split': (1.2, 0.6, 1.0, 14.5), 'result': (0.3, 0, 2.0, 9), 'after': (0.3, 0.6, 1.0, 12),
+       'recap': (0.6, 0.6, 3.4, 7)}
 
 def cut(): return os.environ.get('CUT', 'full')
 
@@ -67,6 +73,7 @@ def local(cid, beat_t0):
     return CUE_T[cid][0] - beat_t0 if cid in CUE_T else 99.0
 
 def caption_at(t):
+    """-> (line, fraction of the cue spoken) or ('', 0)."""
     for cid, (t0, dur, line) in CUE_T.items():
-        if t0 - 0.1 <= t < t0 + dur + 0.25: return line
-    return ''
+        if t0 - 0.1 <= t < t0 + dur + 0.25: return line, min(max((t - t0) / dur, 0.0), 0.999)
+    return '', 0.0

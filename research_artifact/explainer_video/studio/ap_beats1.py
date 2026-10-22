@@ -73,11 +73,11 @@ def b_detector(c, lt, dur, T0):
 # ---------------------------------------------------------------- knobs
 GRID = (20, 10)
 
-def dial_grid(c, t, k, x0=290, y0=300, sp=70, r=20, a=1.0, seed=0):
+def dial_grid(c, t, k, x0=290, y0=290, sp=70, spy=62, r=19, a=1.0, seed=0):
     rng = np.random.default_rng(seed); angs = rng.uniform(-2.4, 2.4, GRID[0] * GRID[1])
     n = int(round(GRID[0] * GRID[1] * k))
     for i in range(n):
-        q, rr = divmod(i, GRID[0]); dial(c, x0 + rr * sp, y0 + q * sp, r, angs[i] + 0.25 * math.sin(t * 0.7 + i), a)
+        q, rr = divmod(i, GRID[0]); dial(c, x0 + rr * sp, y0 + q * spy, r, angs[i] + 0.25 * math.sin(t * 0.7 + i), a)
     return n
 
 def b_knobs(c, lt, dur, T0):
@@ -88,7 +88,7 @@ def b_knobs(c, lt, dur, T0):
         kb = out_cubic(ph(lt, k2 + 2.4, 0.5))
         text(c, f'{n} knobs' if n < 200 else 'About 200 knobs', W / 2, 190, 'serif', 84, PAPER, alpha=1 - kb, align='center')
         if kb > 0:                                                                              # one setting of all knobs
-            r = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(250, 262, 20 * 70 + 10, 10 * 70 + 6), 22, 22)
+            r = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(250, 252, 20 * 70 + 10, 10 * 62 + 14), 22, 22)
             c.drawRRect(r, pen(OURS, 4, kb))
             text(c, 'One setting of all of them = one design', W / 2, 190, 'serif', 72, OURS, alpha=kb, align='center')
 
@@ -120,12 +120,12 @@ def b_score(c, lt, dur, T0):
     ax = 1700; c.drawLine(ax, 330, ax, 760, pen(STONE, 2.5))                                     # the score axis (worse up)
     text(c, 'worse', ax, 310, 'sans', 30, STONE, align='center'); text(c, 'better', ax, 800, 'sans', 30, STONE, align='center')
     score = float(np.mean(g)) * out_cubic(clamp((ph_ - 0.5) / 0.6)); sy = 545 - score * 330
-    c.drawCircle(ax, sy, 16, fillp(OURS)); text(c, 'One number', ax + 34, sy + 12, 'sans', 32, PAPER)
+    c.drawCircle(ax, sy, 16, fillp(OURS)); text(c, 'Loss', ax + 34, sy + 12, 'sans', 34, PAPER)
 
 # ---------------------------------------------------------------- the landscape: one knob, two knobs, two hundred
 def b_landscape(c, lt, dur, T0):
     import arcade_world as AW, ex_table as TB
-    l1 = S.local('l1', T0); l2 = S.local('l2', T0); two = l1 + 2.6
+    l1 = S.local('l1', T0); l2 = S.local('l2', T0); two = S.local('l1b', T0) - 0.2
     if lt < two + 0.4:                                                     # one knob traces the curve
         a = 1 - ph(lt, two, 0.4); s = min(1.0, lt / max(two - 0.6, 1.0))
         c.saveLayerAlpha(None, int(255 * a))

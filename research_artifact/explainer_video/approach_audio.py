@@ -64,6 +64,7 @@ if 'after' in span:
     for j in range(10): put(fx, at('after', 0.6 + 0.08 * j), pluck(62 + 2 * j, 0.06), 0.05)
     p2 = S.local('p2', span['after'][0])
     for k in range(26): put(fx, at('after', p2 + 0.6 + 0.14 * k + 0.4), pluck(74 + [0, 2, 4, 7, 9][k % 5], 0.08), 0.04, pan=-0.6 + 1.2 * (k % 7) / 6)
+for j in range(6): put(fx, at('library', S.local('b3', span['library'][0]) + 2.2 + 0.55 * j + 0.9), pluck(79 + [0, 2, 4, 7, 9, 12][j], 0.1), 0.05)
 put(fx, at('recap', 0.0), tone(np.linspace(90, 45, int(1.5 * SR)), 1.5, d=0.6), 0.25)
 
 # ---------------------------------------------------------------- mix
@@ -79,9 +80,9 @@ for cid, (t0, dur, _) in S.CUE_T.items():
 meter = pyln.Meter(SR)
 if np.abs(v).max() > 0: v *= 10 ** ((-17 - meter.integrated_loudness(np.stack([v, v], 1))) / 20)
 act = np.convolve((np.abs(v) > 1e-3).astype(float), np.ones(int(0.4 * SR)) / (0.4 * SR), 'same')
-duck = 10 ** (-8 * np.clip(act * 3, 0, 1) / 20)
+duck = 10 ** (-10 * np.clip(act * 3, 0, 1) / 20)
 tt = np.arange(N) / SR; fade = np.clip(tt / 0.4, 0, 1) * np.clip((TOTAL - tt) / 2.0, 0, 1)
-mix = ((bed * duck[:, None] + fx * (0.6 + 0.4 * duck)[:, None]) * 0.8 + v[:, None]) * fade[:, None]
+mix = (bed * 0.45 * duck[:, None] + fx * 0.55 * (0.6 + 0.4 * duck)[:, None] + v[:, None]) * fade[:, None]   # music ~5 dB, effects ~3 dB lower than the first cut
 mix = mix[:int(TOTAL * SR)]
 mix *= 10 ** ((-16.0 - meter.integrated_loudness(mix)) / 20); mix *= min(1.0, 0.89 / np.abs(mix).max())
 sf.write(sys.argv[1], mix.astype(np.float32), SR, subtype='PCM_24')

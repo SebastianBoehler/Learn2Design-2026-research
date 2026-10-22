@@ -51,7 +51,8 @@ def main():
     mp = os.path.join(a.out, 'meta.json')
     meta = json.load(open(mp)) if os.path.exists(mp) else {}
     only = set(x for x in a.only.split(',') if x)
-    todo = [c for c in CUES if (c[1] in only if only else (a.force or c[1] not in meta))]
+    stale = lambda c: c[1] not in meta or meta[c[1]].get('text') != (c[2] + ' ' + T.speakable(c[3])).strip()   # new or edited line
+    todo = [c for c in CUES if (c[1] in only if only else (a.force or stale(c)))]
     if todo: generate(a, todo, meta, mp)
     for cid in meta:
         fast = os.path.join(a.out, f'{cid}.fast.wav')

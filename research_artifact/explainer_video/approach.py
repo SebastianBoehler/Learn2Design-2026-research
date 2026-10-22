@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Approach explainer CLI (~3 min).  beats | still T.. | sheet | video
+"""Approach explainer CLI (~3 min).  beats | still T.. | sheet | video | recap (4K closing still)
 CUT=full (default) or CUT=method (leaves out the embargoed post-competition beat 'after').
 Then: approach_audio.py OUT.wav and an ffmpeg mux (see README)."""
 import os, sys, argparse, subprocess
@@ -19,6 +19,10 @@ if __name__ == '__main__':
     if a.cmd == 'beats':
         for b, t0, t1 in S.BEATS: print(f'{b:10s} {t0:6.1f} {t1:6.1f} {t1 - t0:5.1f}')
         print('total', round(S.TOTAL, 1))
+    elif a.cmd == 'recap':                                  # the closing slide as a 4K still for the repo
+        b, t0, t1 = S.BEATS[-1]; out = a.o or 'stills/approach-recap-drop-wide.png'
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        frame(t1 - 0.05, scale=2, captions_on=False, fades=False).save(out, skia.kPNG); print(out)
     elif a.cmd == 'still':
         for t in a.t: frame(t).save(f'out/approach/{tag}-{t:06.2f}.png', skia.kPNG); print(t)
     elif a.cmd == 'sheet':

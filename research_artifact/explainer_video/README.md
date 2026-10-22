@@ -122,5 +122,6 @@ for CUT in full method; do export CUT
 done
 ```
 
+The closing slide is exported as a 4K still with `approach.py recap`: [`stills/approach-recap-drop-wide.png`](stills/approach-recap-drop-wide.png).
 `CUT=method` leaves out the post-competition beat (13–21× solver, 26 bands). Nothing may be posted before the
 organizers lift the SPRIND embargo.

@@ -45,5 +45,5 @@ Proposal before the choice: A as the backbone (clearest), B for two or three her
 Built per this outline: final voice lines in `studio/ap_script.py` (they differ slightly from the drafts above),
 beats in `ap_beats1.py` / `ap_beats2.py` plus the three tested scenes, frames in `ap_film.py`. Look A carries the film;
 look B is used for the two-knob landscape (beat 4), the drop (beat 8) and the recap (beat 13). Scene clocks are
-pinned to the voice (`ap_film.warp`). Voice: Maya1 at natural pace. Full cut 2:51, method-only cut 2:33.
+pinned to the voice (`ap_film.warp`). Oct 22 revision: fuller narration (29 lines; the library beat now says the transplanted recipes are the balls dropped on a new landscape), music about 5 dB lower, captions paged per line, voice at 1.1x. Full cut 4:13, method-only cut 3:51.
 Renders: `out/approach-explainer-full.mp4`, `out/approach-explainer-method.mp4` (720p).

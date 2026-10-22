@@ -39,9 +39,10 @@ def wrap(s, n=68):
     return out + [line] if line else out
 
 def captions(c, t):
-    s = S.caption_at(t)
+    s, frac = S.caption_at(t)
     if not s: return
-    lines = wrap(s)[-2:]
+    rows = wrap(s); pages = [rows[i:i + 2] for i in range(0, len(rows), 2)]   # two-line pages, timed by length
+    w_ = np.cumsum([sum(len(r) for r in pg) for pg in pages]); lines = pages[int(np.searchsorted(w_ / w_[-1], frac, side='right'))]
     w = max(text_width(ln, 'sans', 40) for ln in lines) + 60; h = 50 * len(lines) + 26
     c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(W / 2 - w / 2, H - 52 - 50 * len(lines) + 4, w, h), 18, 18),
                 skia.Paint(AntiAlias=True, Color=argb(INK, 0.82)))
@@ -49,11 +50,11 @@ def captions(c, t):
         y = H - 52 - (len(lines) - 1 - i) * 50
         text(c, ln, W / 2, y, 'sans', 40, mix(PAPER, STONE, 0.25), align='center')
 
-def frame(t):
+def frame(t, scale=1, captions_on=True, fades=True):
     b, lt, dur, T0 = S.beat_at(t)
-    s = skia.Surface(W, H)
+    s = skia.Surface(int(W * scale), int(H * scale))
     with s as c:
-        c.clear(argb(INK)); background(c)
+        c.scale(scale, scale); c.clear(argb(INK)); background(c)
         if b in SCENE:
             fn, mod = SCENE[b]; st = fn(warp(b, lt, dur, T0)); st.caption = ''
             P = mod.scene(c, st, st.view)
@@ -63,6 +64,6 @@ def frame(t):
         else:
             DRAW[b](c, lt, dur, T0)
         f = min(clamp(lt / 0.3), clamp((dur - lt) / 0.3))                  # a short dip to paper between beats
-        if f < 1: c.drawRect(skia.Rect.MakeWH(W, H), skia.Paint(Color=argb(INK, 1 - f)))
-        captions(c, t)
+        if f < 1 and fades: c.drawRect(skia.Rect.MakeWH(W, H), skia.Paint(Color=argb(INK, 1 - f)))
+        if captions_on: captions(c, t)
     return s.makeImageSnapshot()
