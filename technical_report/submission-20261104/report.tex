@@ -157,9 +157,9 @@ periodic tuning chart & $-0.016$\,(SE\,0.025) & 14\\
 The largest lever was what the search starts from; the second was the simulator. The second became visible only after
 the deadline (Sec.~\ref{sec:after}): the unchanged final method, run on our exact faster solver, improves from $-0.419$ to
 $-0.497$ on the same topologies, seeds, GPU and wall clock (paired $\Delta=-0.079$, SE $0.022$, better on 9 of 10;
-Fig.~\ref{fig:after}a), with about five times more evaluations. The faster solver also corrects small reference errors
-(Sec.~\ref{sec:after}), so this comparison does not yet separate the two effects; a run capped at the reference's
-evaluation count will. During the challenge we had measured only a $1.5$--$2\times$ difference in speed and concluded that
+Fig.~\ref{fig:after}a), with about five times more evaluations. Capped at the reference's evaluation count, the fast solver
+still reaches $-0.464$ ($\Delta=-0.046$, SE $0.022$, 9 of 10), so about 60\,\% of the gain comes from its corrected
+numerics (Sec.~\ref{sec:after}) and the rest from the extra evaluations. During the challenge we had measured only a $1.5$--$2\times$ speed difference and concluded that
 extra steps buy little.
 
 \textbf{Compute and hardware.} The challenge used about 8{,}300 GPU-hours (A100 on the T\"ubingen Galvani cluster,
@@ -167,7 +167,7 @@ H100 on Ferranti, a few cloud GPUs) in about 2{,}100 Slurm jobs and ten submissi
 (6{,}500 of the total measured from run logs, the rest estimated from job budgets). Comparisons transferred
 across hardware: the same method gave equal final losses on A100 and H100 ($\Delta=+0.003\pm0.030$, 9
 pairs) although the H100 made twice the steps, and our local runs of a submission matched its official scores on average
-(mean difference $-0.012$) while single cases differed by up to $0.6$. We therefore compared methods only in paired local runs.
+(mean difference $-0.012$) while single cases differed by up to $0.6$.
 A limitation: the library deepened one design family; all deep designs share one skeleton, and we never searched the
 topology space broadly.
 
@@ -184,9 +184,9 @@ donors, the same donors with their values shuffled within each design, and no do
 \label{fig:after}
 \end{figure}
 
-\textbf{An exact, faster solver.} We rewrote the simulator's linear-algebra core and kept its physics model: each
-component is evaluated only on its own matrix entries, the interferometer system is factorised once per topology with a
-fixed sparse pattern, and the solves are iteratively refined. On an H100 this gives 13--21 times the reference throughput
+\textbf{An exact, faster solver.} We rewrote the simulator's linear-algebra core and kept its physics model: components
+are evaluated only on their own matrix entries, and the system is factorised with a fixed sparse pattern per topology and
+iteratively refined. On an H100 this gives 13--21 times the reference throughput
 and needs 0.09 instead of 3.36\,GB of working memory per evaluation. Against a double-precision-refined reference it agrees
 to about $10^{-10}$ in loss, and feasibility never differed. All 19 deep designs we checked reproduce in Finesse~3
 \citep{finesse3,brown2020pykat} (losses within $6\times10^{-5}$, powers within $10^{-10}$); this validates the
@@ -208,10 +208,10 @@ multi-band optimisation. Our sweep endpoints are not yet all re-verified with in
 \textbf{Deeper designs across bands.} Using broadband designs as donors, the same pipeline found, in every one of the 26
 GraviTune bands, a design deeper than the best re-scored GraviTune design (Fig.~\ref{fig:bands}), at about two GPU-hours
 per design. Examples are $-0.85$ against $-0.18$ at 29--166\,Hz, $-0.96$ against $-0.71$ at 166--954\,Hz and $-0.99$
-against $-0.88$ for supernovae. This compares with the GraviTune dataset, not with GraviTune's optimizer at equal
-compute; that comparison is running. In paired band runs, donors beat no donors on all 30 Round~3 pairs, on
-all 30 pairs on ten fresh topologies never in the library, and against no-donor runs with four times the compute (24 of
-24). Shuffled donors recover less than half of the gain (Fig.~\ref{fig:after}b) and band designs keep 84\,\% of
+against $-0.88$ for supernovae. The gap is method, not compute: GraviTune's own optimizer, run on our fast
+solver at equal wall clock, stays far shallower (paired $\Delta=-0.86$ at 29--166\,Hz and $-0.92$ for supernovae, 10 of 10
+each; broadband 10 of 10). Donors beat no donors in all 30 paired Round~3 band runs, all 30 on fresh topologies never in
+the library, and 24 of 24 against no-donor runs with four times the compute. Shuffled donors recover less than half of the gain (Fig.~\ref{fig:after}b) and band designs keep 84\,\% of
 their donor's discrete pattern, consistent with transfer of a discrete skeleton followed by continuous re-tuning. On other problem families (same pipeline, predeclared rules, equal evaluation budgets), donors help on a synthetic
 market whose instances share one planted structure (success rate $0.02\to0.31$) and on photonic wavelength demultiplexers
 \citep{schubert2024invrsgym} on the benchmark's 40\,nm grid (spec-meeting rate $0.83\to1.00$, better in 31 of 40 paired
@@ -223,18 +223,17 @@ but not on graph-based quantum-optics design \citep{ruizgonzalez2023pytheus}, wh
 \textbf{The physics, within the model.} Every deep design sits at the 3.5\,MW and 2\,kW power limits and is below the
 passive coherent-light bound for its stored energy \citep{miao2017fundamental} by 0.8--1.05 decades in noise amplitude
 (16--21\,dB). Ablations attribute this to mirror motion: rigid masses remove $10^3$--$10^5$ of the detected signal, while
-switching off injected squeezing changes the loss by at most $10^{-3}$. This points to radiation-pressure gain \citep{kimble2001conversion,buonanno2001quantum,miao2015unstable};
-the specific mechanism is not yet identified. The designs are benchmark-feasible, not yet instrument-feasible. \emph{Tolerances:} 129 of 194 designs
+switching off injected squeezing changes the loss by at most $10^{-3}$. This points to radiation-pressure gain \citep{kimble2001conversion,buonanno2001quantum,miao2015unstable}
+by a mechanism not yet identified. They are benchmark-feasible, not instrument-feasible. \emph{Tolerances:} 129 of 194 designs
 fail our tolerance criterion at the smallest tested phase error ($10^{-6}$\,degrees, about 3\,fm); a 10\,\% power margin
 keeps all perturbed designs feasible under 1\,\% static errors (28\,\% without), at a cost of $0.018$, but only 76\,\%
-under $10^{-4}$-degree phase errors. \emph{Realistic noise:} the designs are tuned to the benchmark's 5\,ppm component
-loss; at 30\,ppm with detection efficiency 0.9, 10\,\% injection loss and Voyager's thermal, seismic and Newtonian noise
+under $10^{-4}$-degree phase errors. \emph{Realistic noise:} tuned to the benchmark's 5\,ppm component loss, at 30\,ppm with detection efficiency 0.9, 10\,\% injection loss and Voyager's thermal, seismic and Newtonian noise
 \citep{adhikari2020cryogenic,levin1998internal,pygwinc} they lose to Voyager as submitted, but re-tuned at the true loss 8
-of 8 keep $-0.54$ to $-0.71$ against Voyager under the same assumptions (Voyager not re-tuned). \emph{Stability:} the
-first designs analysed are dynamically unstable even with local control up to 100\,kHz; the analysis continues.
+of 8 keep $-0.54$ to $-0.71$ against Voyager under the same assumptions (Voyager not re-tuned). \emph{Stability:} all
+113 of 140 designs analysed so far are dynamically unstable, including no-donor controls and GraviTune's designs; deeper
+designs have more unstable modes, and local control costs depth steeply with bandwidth.
 
-\section{Reproducibility}
-The full repository (git history, packages, configurations, seeds, raw results, predeclared rules, research log,
+\textbf{Reproducibility.} The full repository (git history, packages, configurations, seeds, raw results, predeclared rules, research log,
 verification data and the fast solver) will be public after the embargo; every number traces to a logged run.
 
 \section*{Acknowledgements}
