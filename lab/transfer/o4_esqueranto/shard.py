@@ -46,7 +46,7 @@ def main(argv=None) -> int:
     passthrough = [f"--test-count={a.test_count}", f"--max-donor-loss={a.max_donor_loss}",
                    f"--budget={a.budget}", f"--pool={a.pool}", f"--modes={a.modes}",
                    f"--cutoff={a.cutoff}", f"--lam={a.lam}", f"--p-min={a.p_min}",
-                   f"--leak-w={a.leak_w}"] + (["--displaced"] if a.displaced else [])
+                   f"--leak-w={a.leak_w}"] + (["--displaced"] if a.displaced else []) + (["--depth"] if a.depth else [])
     if a.library:
         passthrough.append(f"--library={a.library}")
     t_start = time.time()

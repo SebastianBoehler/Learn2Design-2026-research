@@ -44,12 +44,22 @@ def candidates(arm, rng, archive_rows, n_cand, shuffle_seed):
     return Z
 
 
-def run_arm(arm, eng, rng, chains, archive_rows=None, n_cand=None, shuffle_seed=0, rounds=((4, 25), (2, 50))):
-    """Spend eng.budget evaluations with `arm`; returns run metadata (the engine holds the results)."""
-    meta = dict(arm=arm, chains=chains)
+def finish(eng, state, chains, depth, meta):
+    """Refinement after the starts: plain parallel Adam, or the depth stages (commit, leader + annealing copy)."""
+    if depth:
+        _, meta["depth"] = op.refine_depth(eng, state, chains)
+    else:
+        op.refine(eng, state, chains)
+    return meta
+
+
+def run_arm(arm, eng, rng, chains, archive_rows=None, n_cand=None, shuffle_seed=0, rounds=((4, 25), (2, 50)),
+            depth=False):
+    """Spend eng.budget evaluations with `arm`; returns run metadata (the engine holds the results). depth=True
+    replaces the final parallel-Adam phase by the depth stages; the starts and audition are unchanged."""
+    meta = dict(arm=arm, chains=chains, depth=bool(depth))
     if arm == "cold":
-        op.refine(eng, (mk.random_init(rng, chains), None), chains)
-        return meta
+        return finish(eng, (mk.random_init(rng, chains), None), chains, depth, meta)
     if arm in ("donor", "shuffled"):
         n_cand = len(archive_rows)
         meta["donors"] = [r["instance_seed"] for r in archive_rows]
@@ -57,5 +67,4 @@ def run_arm(arm, eng, rng, chains, archive_rows=None, n_cand=None, shuffle_seed=
     meta.update(n_cand=int(len(cands)), rounds=[list(r) for r in rounds])
     state = op.audition(eng, cands, chains, rounds)
     meta["audition_evals"] = eng.evals
-    op.refine(eng, state, chains)
-    return meta
+    return finish(eng, state, chains, depth, meta)

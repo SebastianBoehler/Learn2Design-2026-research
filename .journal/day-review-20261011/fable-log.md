@@ -1542,3 +1542,17 @@
     loss ≤ 1.9e-10).
   * G1 startup: the persistent compile cache cuts warm startup from ~170–200 s to ~29 s (value_and_grad). The joint
     option cuts cold startup ~25 % (193 → 140 s at batch 1) and latency ~4–6 % at batch 1–2, none at batch 8.
+- 15:40 Berlin (Oct 22): **Predeclared and queued: depth-transfer campaign** (human: "queue runs to test this… an
+  interesting claim").
+  * Question: do the method's depth stages (commit at 0.33 to two chains with fresh moments; leader + annealing copy
+    at 0.75) transfer beyond UIFO, with and without donor starts?
+  * Protocol: docs/research/2026-10-22-depth-transfer-protocol.md. Effect sizes with CIs, no gates.
+  * Code: `--depth` in F2 (`optim.refine_depth`) and O4 (`arms.refine_depth`). Starts, audition, budget and random
+    stream are unchanged, so each run is identical to its plain twin until the commit (tests).
+  * Smoke runs found and fixed one bug: at small budgets the audition can pass the commit point, which made the
+    selection blind (all-inf chain bests). Chains are now ranked by one evaluation each, and the budget is never
+    exceeded.
+  * Galvani v100/2080 (partition QoS gpunormal, GPU idle), separate deploy dir `sb/transfer/depth-20261022` (the O4
+    stage-C code stays untouched while 21 of its jobs are pending):
+    - F2: 32 jobs `l2d-f2D-A` 2990896–2990927, cold/restarts/donor × 32 instances × seeds 1–3, budget 40k, 288 runs;
+    - O4: 48 jobs `l2d-o4D-A` 2990928–2990975, cold/restarts/library × 24 instances × seeds 0–4, budget 24k, 360 runs.

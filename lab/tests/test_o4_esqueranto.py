@@ -124,6 +124,25 @@ def test_arms_respect_budget(arm):
     assert np.isfinite(r["best_loss"]) and len(r["best_x"]) == tpl.dim
 
 
+@pytest.mark.parametrize("arm", ("cold", "library"))
+def test_depth_stages_keep_the_budget_and_match_the_plain_run_until_the_commit(arm):
+    tpl = Template(modes=3, cutoff=8, displaced=False)
+    spec = "cat:a=1.000:par=0:n=1,1"
+    donors = [{"spec": f"d{i}", "x": x.tolist()} for i, x in enumerate(_low(tpl, 9, 6))]
+    base = dict(budget=1600, pool=6, audition=4, keep=4, steps0=20)
+    plain = run_arm(arm, tpl, pattern_of(spec), target_state(tpl, spec), PipelineConfig(**base), seed=1, donors=donors)
+    deep = run_arm(arm, tpl, pattern_of(spec), target_state(tpl, spec), PipelineConfig(**base, depth=True), seed=1,
+                   donors=donors)
+    m = deep["stages"]["depth"]
+    assert 1600 - 4 <= deep["evaluations"] <= 1600
+    assert 0.33 * 1600 - 4 <= m["commit_evals"] <= 0.33 * 1600
+    assert 0.75 * 1600 - 2 <= m["solo_evals"] <= 0.75 * 1600
+    assert np.isfinite(m["leader_best"]) and np.isfinite(m["copy_best"])
+    # identical random stream and arithmetic until the commit
+    pre = lambda r: [round(c["best_loss"], 12) for c in r["curve"] if c["evals"] < m["commit_evals"]]
+    assert pre(plain) and pre(plain) == pre(deep)
+
+
 def test_inspect_reports_gate_fields():
     tpl = Template(modes=3, cutoff=8, displaced=False, r_max=0.4)
     spec = "cat:a=1.000:par=0:n=1,1"

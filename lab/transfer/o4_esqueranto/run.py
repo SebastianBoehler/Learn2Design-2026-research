@@ -33,6 +33,7 @@ def add_run_args(p: argparse.ArgumentParser) -> None:
     p.add_argument("--max-donor-loss", type=float, default=0.05)
     p.add_argument("--budget", type=int, default=24_000)
     p.add_argument("--pool", type=int, default=48)
+    p.add_argument("--depth", action="store_true", help="depth stages (commit at 0.33, leader + annealing copy at 0.75)")
     add_template_args(p)
 
 
@@ -55,7 +56,7 @@ def main(argv=None) -> int:
         if not a.library:
             p.error("--library is required for library arms")
         donors = load_library(a.library, tpl, exclude_spec=spec, max_loss=a.max_donor_loss)
-    cfg = PipelineConfig(budget=a.budget, pool=a.pool)
+    cfg = PipelineConfig(budget=a.budget, pool=a.pool, depth=a.depth)
     result = run_arm(a.arm, tpl, pattern_of(spec), target, cfg, a.seed, donors)
     result.update({
         "instance": spec, "kind": spec.split(":")[0], "test_index": a.test_index,

@@ -89,7 +89,8 @@ def _adam_scan(tpl: Template, pattern: tuple[int, ...], length: int):
         t = t + 1.0
         m = b1 * m + (1 - b1) * g
         v = b2 * v + (1 - b2) * g * g
-        x = tpl.project(x - lr * (m / (1 - b1**t)) / (jnp.sqrt(v / (1 - b2**t)) + eps))
+        step = lr[:, None] if lr.ndim == 1 else lr  # per-chain step sizes (depth stages) or one scalar
+        x = tpl.project(x - step * (m / (1 - b1**t)) / (jnp.sqrt(v / (1 - b2**t)) + eps))
         return (x, m, v, t, best_l, best_x, lr, target), loss
 
     @jax.jit
@@ -141,6 +142,24 @@ class Engine:
         losses = np.where(np.isfinite(losses), losses, np.inf)
         tracker.observe(losses[None], np.asarray(self.tpl.project(x[int(np.argmin(losses))])))
         return losses
+
+    def adam_carry(self, carry, steps: int, tracker: Tracker, lr_rows=None):
+        """Continue Adam from a full carry (moments kept) for up to `steps` steps; lr_rows(frac) -> per-chain step
+        sizes, set before every chunk. Returns (carry, per-chain best loss). Used by the depth stages."""
+        batch = carry[0].shape[0]
+        done = 0
+        while done < steps:
+            n = min(CHUNK, steps - done, tracker.remaining // batch)
+            if n <= 0:
+                break
+            length = CHUNK if n == CHUNK else 1
+            if lr_rows is not None:
+                carry = carry[:6] + (jnp.asarray(lr_rows(tracker.evals / tracker.budget)),) + carry[7:]
+            self._ensure_compiled(batch, tracker, length)
+            carry, losses = _adam_scan(self.tpl, self.pattern, length)(carry)
+            tracker.observe(np.asarray(losses), np.asarray(carry[5])[int(np.argmin(np.asarray(carry[4])))])
+            done += length
+        return carry, np.asarray(carry[4])
 
     def adam(self, x: np.ndarray, steps: int, tracker: Tracker, stop_at: float | None = None):
         """Up to `steps` Adam steps on the batch (fewer if the budget ends); returns (x, last losses)."""

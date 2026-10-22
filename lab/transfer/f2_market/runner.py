@@ -49,7 +49,7 @@ def evals_to(curve, thr):
 
 
 def run(instance, arm, seed, budget, chains=16, archive=None, refs=None, n_cand=64, ckpt=1000, lr0=0.05,
-        family=None, ref_steps=1500):
+        family=None, ref_steps=1500, depth=False):
     t0 = time.time()
     inst = mk.draw_instance(instance, family or mk.FAMILY)
     data = rf.datasets(inst)
@@ -58,7 +58,7 @@ def run(instance, arm, seed, budget, chains=16, archive=None, refs=None, n_cand=
     eng = op.Engine(obj["train"], obj["test"], ref["ref_test"], budget, lr0=lr0, ckpt=ckpt)
     rows = arms.load_archive(archive, exclude=instance) if arm in ("donor", "shuffled") else None
     rng = np.random.default_rng([instance, seed, arms.ARMS.index(arm)])
-    meta = arms.run_arm(arm, eng, rng, chains, rows, n_cand, shuffle_seed=seed)
+    meta = arms.run_arm(arm, eng, rng, chains, rows, n_cand, shuffle_seed=seed, depth=depth)
     res = eng.result()
     e_lock, s_lock = evals_to(res["curve"], LOCK)
     res.update(meta, instance=instance, seed=seed, budget=budget, lr0=lr0, lock_threshold=LOCK,
@@ -87,12 +87,13 @@ def main(argv=None):
     ap.add_argument("--refs", default=os.path.join(HERE, "data", "refs"))
     ap.add_argument("--ckpt", type=int, default=1000)
     ap.add_argument("--jitter", type=float, default=None, help="family delay jitter (default: FAMILY)")
+    ap.add_argument("--depth", action="store_true", help="depth stages (commit at 0.33, leader + annealing copy at 0.75)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     if a.arm in ("donor", "shuffled") and not a.archive:
         ap.error("--archive is required for donor and shuffled arms")
     res = run(a.instance, a.arm, a.seed, a.budget, a.chains, a.archive, a.refs, a.n_cand, a.ckpt,
-              family=family_from(a.jitter))
+              family=family_from(a.jitter), depth=a.depth)
     os.makedirs(a.out, exist_ok=True)
     json.dump(res, open(os.path.join(a.out, "result.json"), "w"))
     print(json.dumps({k: res[k] for k in ("arm", "instance", "seed", "evals", "best_train", "best_test_skill",

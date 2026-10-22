@@ -98,3 +98,19 @@ def test_every_arm_spends_the_budget_and_reports_in_and_out_of_sample(arm, tiny_
     assert r["arm"] == arm and r["instance"] == 1000 and r["seed"] == 1
     if arm in ("donor", "shuffled"):
         assert r["n_cand"] == 4 and 1000 not in r["donors"]
+
+
+@pytest.mark.parametrize("arm", ("cold", "donor"))
+def test_depth_stages_keep_the_budget_and_match_the_plain_run_until_the_commit(arm, tiny_archive):
+    d, path = tiny_archive
+    kw = dict(chains=4, archive=str(path), refs=str(d / "refs"), n_cand=4, ckpt=100, family=SMALL, ref_steps=50)
+    plain = runner.run(1000, arm, 1, 2000, **kw)
+    deep = runner.run(1000, arm, 1, 2000, depth=True, **kw)
+    m = deep["depth"]
+    assert 2000 - 4 < deep["evals"] <= 2000
+    assert 0.33 * 2000 - 4 <= m["commit_evals"] <= 0.33 * 2000
+    assert 0.75 * 2000 - 2 <= m["solo_evals"] <= 0.75 * 2000
+    assert np.isfinite(m["leader_best"]) and np.isfinite(m["copy_best"])
+    # identical random stream: the two runs agree on every checkpoint before the commit
+    pre = lambda r: [c["best_train"] for c in r["curve"] if c["evals"] < m["commit_evals"]]
+    assert pre(plain) and pre(plain) == pre(deep)
