@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Drop Wide, Go Deep</title>
+<meta name="description" content="Learn2Design 2026: how an algorithm learned to design gravitational-wave detectors, explained with film clips and interactive scenes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<nav class="bar"><div class="bar-in">
+  <b>Learn2Design 2026</b>
+  <div class="acts">
+    <a href="#act1">I Why</a><a href="#act2">II The detector</a><a href="#act3">III The search</a>
+    <a href="#act4">IV Our method</a><a href="#act5">V Evidence</a><a href="#act6">VI After the deadline</a><a href="#recap">Recap</a>
+  </div>
+  <button class="theme" type="button">☾ dark</button>
+</div><div class="progress"></div></nav>
+
+<header class="hero">
+  <p class="kicker">Learn2Design 2026 · interactive explainer · Sebastian Böhler <span class="embargo">CONFIDENTIAL · SPRIND EMBARGO</span></p>
+  <h1>Drop wide. Keep the deep ones. <em>Then go to the bottom.</em></h1>
+  <p class="lede">How an algorithm learned to design gravitational-wave detectors, and what our measurements said along the way. Each section pairs a short clip from our explainer film with a plain explanation and a scene you can play with.</p>
+  <div class="hero-stage"><canvas id="hero-canvas"></canvas><span class="hero-legend">each ball is one design · height is its loss · down is better · schematic</span></div>
+  <div class="film">
+    <div class="clip" data-clip="film"><span class="src">the whole film · 4 min</span></div>
+    <div>
+      <p class="prose" style="margin-top:0">Short on time? The four-minute film tells the whole story. Below, every scene gets its own section.</p>
+      <ol class="chapters">
+        <li><a href="#detector"><span>I</span>A ripple in space</a></li><li><a href="#rules"><span>I</span>The challenge</a></li>
+        <li><a href="#interference"><span>II</span>Waves that cancel</a></li><li><a href="#noise"><span>II</span>Grains, kicks and a wall</a></li>
+        <li><a href="#cavity"><span>II</span>Cavities</a></li><li><a href="#squeeze"><span>II</span>Squeezed light</a></li>
+        <li><a href="#knobs"><span>III</span>A box of knobs</a></li><li><a href="#score"><span>III</span>One number</a></li>
+        <li><a href="#landscape"><span>III</span>The landscape</a></li><li><a href="#trap"><span>III</span>The trap</a></li>
+        <li><a href="#insight"><span>III</span>The insight</a></li><li><a href="#library"><span>IV</span>A library of recipes</a></li>
+        <li><a href="#audition"><span>IV</span>The audition</a></li><li><a href="#commit"><span>IV</span>Commit</a></li>
+        <li><a href="#split"><span>IV</span>Leader and copy</a></li><li><a href="#result"><span>V</span>Does it work?</a></li>
+        <li><a href="#after"><span>VI</span>A faster solver</a></li><li><a href="#bands"><span>VI</span>26 bands</a></li>
+      </ol>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============================================================ I -->
+<section class="act" id="act1">
+  <div class="act-head"><span class="act-num">I</span><h2>Why care</h2><p>A detector that hears colliding black holes, and a competition that asks whether software can design a better one.</p></div>
+
+  <article class="beat" id="detector">
+    <h3>A ripple in space</h3><p class="take">Four-kilometre arms, a change smaller than a proton.</p>
+    <div class="watch"><div class="clip" data-clip="detector"></div><div class="prose">
+      <p>In 2015 LIGO caught the first gravitational wave: two black holes merged, and the passing ripple stretched one detector arm and squeezed the other by far less than the width of a proton.</p>
+      <p>Detectors like that are designed by experts, by hand, over years. <b>Learn2Design</b> asks whether an algorithm can do it instead: given a physics simulator and a layout of optical parts, find the settings that make the quietest detector.</p>
+    </div></div>
+  </article>
+
+  <article class="beat" id="rules">
+    <h3>The challenge</h3><p class="take">We don't ship a detector. We ship a detector-inventor.</p>
+    <div class="watch"><div class="clip" data-clip="phys-rules"></div><div class="prose">
+      <p>Each round, every team's algorithm gets ten hidden layouts: random 3×3 grids of beamsplitters, mirrors, lasers, squeezers and detectors joined by free space up to 4 km long. It has four hours per layout on one GPU, and the score is the mean loss over the ten.</p>
+      <p>Nobody sees the layouts in advance. So the thing being judged is not a design but a search procedure that works on layouts it has never seen.</p>
+    </div></div>
+    <dl class="facts"><div><dt>hidden layouts per round</dt><dd>10</dd></div><div><dt>budget per layout</dt><dd>4 h, 1 GPU</dd></div>
+      <div><dt>knobs per layout</dt><dd>174–207</dd></div><div><dt>teams in Round 3</dt><dd>67</dd></div></dl>
+  </article>
+</section>
+
+<!-- ============================================================ II -->
+<section class="act" id="act2">
+  <div class="act-head"><span class="act-num">II</span><h2>How a detector works</h2><p>Four ideas from optics are enough to read every later scene: interference, two kinds of quantum noise, cavities, and squeezed light. The scenes here are textbook toys, not the benchmark simulator.</p></div>
+
+  <article class="beat" id="interference">
+    <h3>Waves that cancel</h3><p class="take">An interferometer turns a change in length into light.</p>
+    <div class="watch"><div class="clip" data-clip="phys-interference"></div><div class="prose">
+      <p>A beamsplitter sends laser light down two arms. Mirrors send it back, and the two beams meet again, set up so they cancel: the detector port stays dark.</p>
+      <p>When a wave stretches one arm, that beam comes back a hair late. The two no longer cancel perfectly, and a little light leaks out. That flicker is the signal.</p>
+    </div></div>
+    <figure class="play" data-viz="interference">
+      <div class="play-head"><h4>Make it leak</h4><span class="tag">schematic</span></div>
+      <div class="stage"><canvas></canvas></div>
+      <div class="controls"><label>extra arm length <input type="range" name="delta" min="0" max="0.5" step="0.001" value="0.02"><output for="delta"></output></label>
+        <label><input type="checkbox" name="ripple"> a wave passes (exaggerated)</label></div>
+      <p class="cap">Brightness at the detector goes as sin²(2πΔ/λ) for an extra one-way arm length Δ. Real detectors sit just off the dark point so that tiny changes give a measurable flicker.</p>
+    </figure>
+  </article>
+
+  <article class="beat" id="noise">
+    <h3>Grains, kicks and a wall</h3><p class="take">More power means less shot noise and more shaking, up to a hard limit.</p>
+    <div class="watch"><div class="clip-pair"><div class="clip" data-clip="phys-shot"></div><div class="clip" data-clip="phys-pressure"></div></div><div class="prose">
+      <p>Light arrives in grains, photons, at random moments. That jitter is <b>shot noise</b>, and it can drown a real signal. More laser power helps: a hundred times more photons shrinks the relative jitter tenfold.</p>
+      <p>But every photon that bounces off a mirror gives it a tiny kick. More power, more kicks, and the mirror itself starts to jitter: <b>radiation-pressure noise</b>, strongest at low frequencies. Add the two and there is a sweet spot, never a free lunch.</p>
+      <p>The challenge adds a wall: about 3.5 MW of circulating power on any hard optic, 2 kW on soft ones and 10 mW at the detector. A design that crosses a limit is infeasible and penalised. Every deep design we found sits right at those limits.</p>
+    </div></div>
+    <figure class="play" data-viz="noise">
+      <div class="play-head"><h4>Turn up the power</h4><span class="tag">schematic · textbook scaling</span></div>
+      <div class="stage"><svg></svg></div>
+      <div class="controls"><label>circulating power <input type="range" name="power" min="-2" max="0.9" step="0.01" value="0"></label>
+        <div style="flex:1;min-width:10rem;height:8px;background:var(--grid);border-radius:4px;overflow:hidden"><div class="meter-fill" style="height:100%;width:0"></div></div></div>
+      <p class="readout"></p>
+      <p class="cap">Shot noise ∝ 1/√P, radiation pressure ∝ √P/f². The dashed curve is the reference at 1 MW; the dotted envelope is the best plain light can do at any power. The toy loss is the mean of log₁₀(noise/reference) over frequency, the same form as the challenge score. Averaged over frequency, more power still pays in this toy, so the best allowed setting sits right at the wall, as in the real deep designs.</p>
+    </figure>
+  </article>
+
+  <article class="beat" id="cavity">
+    <h3>Cavities</h3><p class="take">Two mirrors face to face store light. Tuning decides whether they work.</p>
+    <div class="watch"><div class="clip" data-clip="phys-cavity"></div><div class="prose">
+      <p>Put two nearly perfect mirrors face to face and light bounces between them hundreds or thousands of times. If each round trip lands in step with the last, the light piles up, like pushing a swing at the right moment.</p>
+      <p>That is how a deep design turns about 100 W of laser input into the 3.5 MW limit: a build-up of roughly 35,000. It is also why designs are touchy. In one measured design, detuning a single mirror by 0.00001° moved the loss from −0.305 to +0.223.</p>
+    </div></div>
+    <figure class="play" data-viz="cavity">
+      <div class="play-head"><h4>Build up light</h4><span class="tag">schematic · ideal two-mirror cavity</span></div>
+      <div class="stage"><svg></svg></div>
+      <div class="controls">
+        <label>input mirror leak T <input type="range" name="trans" min="-5" max="-1" step="0.05" value="-4"><output for="trans"></output></label>
+        <label>tuning <input type="range" name="detune" min="-0.02" max="0.02" step="0.0001" value="0"><output for="detune"></output></label>
+        <label>laser in <input type="range" name="pin" min="0" max="3" step="0.01" value="2"><output for="pin"></output></label></div>
+      <p class="readout"></p>
+      <p class="cap">Power gain T / (1 − 2√R cos φ + R) for an input mirror with transmission T = 1 − R and a perfect end mirror. A leakier mirror gives less gain but a wider peak; a tighter one gives huge gain on a razor-thin peak. Measured numbers: explainer RESEARCH.md claims C83 (≈100 W to 3.5 MW) and the d2 detuning cut.</p>
+    </figure>
+  </article>
+
+  <article class="beat" id="squeeze">
+    <h3>Squeezed light</h3><p class="take">You can't shrink the fuzz, but you can move it where you don't look.</p>
+    <div class="watch"><div class="clip" data-clip="phys-squeeze"></div><div class="prose">
+      <p>Quantum noise is a fuzzy circle: some uncertainty in brightness, some in timing. You can't make the circle smaller, but you can squeeze it into an ellipse that is quiet in the direction you measure and noisy in the one you don't. LIGO injects squeezed light this way.</p>
+      <p>What we measured in our deepest designs is different from the film's first guess. Switching off the injected squeezing changes their loss by at most 0.001, while making the mirrors rigid removes most of the detected signal. The depth comes from mirror motion under radiation pressure, by a mechanism we have not yet pinned down.</p>
+    </div></div>
+    <figure class="play" data-viz="squeeze">
+      <div class="play-head"><h4>Squeeze the circle</h4><span class="tag">schematic</span></div>
+      <div class="stage"><canvas></canvas></div>
+      <div class="controls"><label>squeezing <input type="range" name="sqdb" min="0" max="15" step="0.5" value="6"><output for="sqdb"></output></label>
+        <label>misalignment <input type="range" name="sqang" min="0" max="30" step="0.5" value="0"><output for="sqang"></output></label></div>
+      <p class="readout"></p>
+      <p class="cap">At 15 dB, a few degrees of misalignment gives most of it back: strong squeezing is fragile. Physics findings: report Sec. 5, "The physics, within the model".</p>
+    </figure>
+  </article>
+</section>
+
+<!-- ============================================================ III -->
+<section class="act" id="act3">
+  <div class="act-head"><span class="act-num">III</span><h2>The search</h2><p>From here on we use one picture: each design is a ball, its height is the loss, and down is better.</p></div>
+
+  <article class="beat" id="knobs">
+    <h3>A box of knobs</h3><p class="take">One setting of every knob is one design.</p>
+    <div class="watch"><div class="clip" data-clip="knobs"></div><div class="prose">
+      <p>To the computer, a detector is a list of numbers: how reflective each mirror is, how each is tuned, how heavy it is, how long each space is, how much laser power and squeezing go in. On the challenge layouts that is 174 to 207 numbers.</p>
+      <p>Set all of them and you have one design. Change any one and you have another.</p>
+    </div></div>
+    <figure class="play" data-viz="knobs">
+      <div class="play-head"><h4>190 dials</h4><span class="tag">schematic</span></div>
+      <div class="stage"><canvas></canvas></div>
+      <div class="controls"><button class="btn" type="button">new design</button><span class="readout">design <b>#1</b></span></div>
+    </figure>
+  </article>
+
+  <article class="beat" id="score">
+    <h3>One number</h3><p class="take">Lower is better, and lower is the whole game.</p>
+    <div class="watch"><div class="clip" data-clip="score"></div><div class="prose">
+      <p>A simulator predicts how much noise the design would pick up at every frequency and compares it with a reference detector. The score averages the log ratio over frequency: <span class="math">ℒ = ⟨log₁₀ S(f) / S<sub>ref</sub>(f)⟩<sub>f</sub></span>.</p>
+      <p>Zero means as good as the reference. −0.5 means about three times quieter on average, in amplitude. Designs that break a power limit don't count.</p>
+    </div></div>
+    <figure class="play" data-viz="score">
+      <div class="play-head"><h4>From a curve to a dot</h4><span class="tag">schematic</span></div>
+      <div class="stage"><svg></svg></div>
+      <div class="controls"><label>power <input type="range" name="sp" min="-1" max="1" step="0.01" value="0.3"><output for="sp"></output></label>
+        <label>bandwidth <input type="range" name="sb" min="1.7" max="3.3" step="0.01" value="2.3"><output for="sb"></output></label></div>
+      <p class="cap">Shaded: the gap between design and reference. Gains at one frequency are paid for at another, so the toy's loss hovers near zero. The real deep designs reach −0.5 to −1 by combining hundreds of knobs in ways no two-knob toy captures.</p>
+    </figure>
+  </article>
+
+  <article class="beat" id="landscape">
+    <h3>The landscape</h3><p class="take">Good designs sit at the bottom of deep valleys.</p>
+    <div class="watch"><div class="clip" data-clip="landscape"></div><div class="prose">
+      <p>Turn one knob slowly and the loss traces a curve with hills and valleys. Turn two and the curve becomes a landscape. With two hundred we can't draw it anymore, but the picture holds, and the job is to find the deep valleys.</p>
+      <p>The curve used from here on is the schematic from our report's Fig. 1. It is drawn, not measured, and has one trait the real problem has: the deepest valley is narrow.</p>
+    </div></div>
+    <figure class="play" data-viz="landscape">
+      <div class="play-head"><h4>One knob, two knobs</h4><span class="tag">schematic</span></div>
+      <div class="cols"><div class="stage"><canvas class="one"></canvas></div><div class="stage"><canvas class="two"></canvas></div></div>
+      <div class="controls"><label>knob 1 <input type="range" name="k1" min="0.1" max="7.9" step="0.01" value="2"></label>
+        <label>map: knob A <input type="range" name="k2a" min="0.1" max="7.9" step="0.01" value="2"></label>
+        <label>knob B <input type="range" name="k2b" min="0.1" max="7.9" step="0.01" value="4"></label></div>
+      <p class="readout"></p><p class="cap">Drag on either picture too.</p>
+    </figure>
+  </article>
+
+  <article class="beat" id="trap">
+    <h3>The trap</h3><p class="take">Gradient descent finds the nearest valley, not the best one.</p>
+    <div class="watch"><div class="clip" data-clip="trap"></div><div class="prose">
+      <p>The classic tool rolls a ball downhill until it can't go lower. That finds the valley you started in.</p>
+      <p>For our first month an agent loop refined variants of one public entry, about 120 experiments. A review after Round 3 found every submission was a variant of the same design, compared at differences of 0.02–0.10 while run-to-run noise was 0.10–0.15. We were polishing one valley.</p>
+    </div></div>
+    <figure class="play" data-viz="trap">
+      <div class="play-head"><h4>Click anywhere above the curve to drop a ball</h4><span class="tag">schematic</span></div>
+      <div class="stage"><canvas></canvas></div>
+      <div class="controls"><button class="btn rerun" type="button">run 120 experiments</button><span class="readout">click anywhere on the landscape</span></div>
+    </figure>
+  </article>
+
+  <article class="beat" id="insight">
+    <h3>The insight</h3><p class="take">Where the ball starts matters more than how well it walks.</p>
+    <div class="watch"><div class="clip" data-clip="insight"></div><div class="prose">
+      <p>Measurements said the same thing. The gap of 0.4–0.7 to the leaders opened within the first 15 minutes of a four-hour run, not through speed. At our endpoints every local move we tested gained at most 0.005.</p>
+      <p>The run curves below all share one shape: a steep drop into one valley in the first half hour, then slow creep. Whatever valley you reach early is roughly where you finish.</p>
+    </div></div>
+    <figure class="play" data-plot="curves">
+      <div class="play-head"><h4>Best loss over four hours, final method, 10 Round 3 layouts</h4><span class="tag measured">measured · H100, official seeds</span></div>
+      <div class="stage"><svg></svg></div>
+      <div class="controls"><label>time <input type="range" name="tmin" min="1" max="241" step="1" value="1"></label></div>
+      <p class="readout"></p>
+      <p class="cap">Thin lines: each layout; thick: median. Source: technical_report/submission-20261104/r3_s2ft_reference.json (report Fig. 2a).</p>
+    </figure>
+    <figure class="play" data-plot="board">
+      <div class="play-head"><h4>Where we stood after Round 3</h4><span class="tag measured">measured · official leaderboard</span></div>
+      <div class="stage"><svg></svg></div>
+      <p class="cap">All 67 Round 3 entries, other teams by rank only. Our Round 3 entry (submission 366) was a refined incumbent. The dashed mark is our own H100 rerun of the final method on the same ten layouts: those layouts were also used during development, so it is not an independent score.</p>
+    </figure>
+  </article>
+</section>
+
+<!-- ============================================================ IV -->
+<section class="act" id="act4">
+  <div class="act-head"><span class="act-num">IV</span><h2>Our method</h2><p>Breadth first, then depth. Four stages, all drawn on the same schematic landscape; the counts are the method's real settings.</p></div>
+
+  <article class="beat" id="library">
+    <h3>A library of recipes</h3><p class="take">A mirror is still a mirror, in any kitchen.</p>
+    <div class="watch"><div class="clip" data-clip="library"></div><div class="prose">
+      <p>Instead of random starts we keep every deep design we have found: 800 of them on 237 layouts, each stored with its four quarter-turn rotations, which leave the loss unchanged. A design is a map from component and property to value, so it can be laid onto any new layout part by part. Anything it doesn't know takes the donor's median. Designs from the target layout itself are excluded.</p>
+      <p>Measured: public-dataset donors beat random starts by 1.08 in loss (6 paired runs), and our own library beat refining the incumbent by 0.28 (16 pairs).</p>
+    </div></div>
+    <figure class="play" data-viz="library">
+      <div class="play-head"><h4>Random starts vs transplanted starts</h4><span class="tag">schematic</span></div>
+      <div class="stage"><canvas></canvas></div>
+      <div class="controls"><button class="btn ghost" data-mode="random" type="button">drop 40 random</button><button class="btn ghost" data-mode="library" type="button">drop 40 from the library</button><span class="readout"></span></div>
+      <p class="cap">How often library starts land near good valleys here is illustrative. The measured analogue (Oct 11 lock accounting): 35 of 59 library-origin slots locked, against 3 of 218 corpus starts and 2 of 114 native ones.</p>
+    </figure>
+  </article>
+
+  <article class="beat" id="audition">
+    <h3>The audition</h3><p class="take">219 starts, three rounds, sixteen survivors.</p>
+    <div class="watch"><div class="clip" data-clip="audition"></div><div class="prose">
+      <p>Up to 203 transplants and a few random starts are ranked by a prior from earlier runs. Then a tournament, successive halving: each start rolls a few steps and the shallow ones are out. 219 → 96 → 32 → 16.</p>
+      <p>It costs a small slice of the budget and decides which valleys the run explores. In all ten Round 3 runs, all sixteen survivors were transplants.</p>
+    </div></div>
+    <figure class="play" data-viz="audition">
+      <div class="play-head"><h4>The tournament</h4><span class="tag">schematic · real counts</span></div>
+      <div class="stage"><canvas></canvas></div>
+      <div class="controls"><button class="btn" type="button">run again</button><span class="readout count big"></span>
+        <div style="flex:1;min-width:8rem"><div class="readout">budget used</div><div style="height:6px;background:var(--grid);border-radius:3px;overflow:hidden"><div class="meter-fill" style="height:100%;width:0;background:var(--ours)"></div></div></div></div>
+    </figure>
+  </article>
+
+  <article class="beat" id="commit">
+    <h3>Commit</h3><p class="take">At a third of the budget, stop exploring.</p>
+    <div class="watch"><div class="clip" data-clip="commit"></div><div class="prose">
+      <p>The sixteen survivors run as parallel Adam chains. From 33 % of the budget, checked at six points up to 58 %, the search commits to at most two distinct lineages that are feasible with negative loss, and restarts their optimizer momentum so they start fresh from the best places known. If none qualifies, the population carries on.</p>
+      <p>Measured: committing at 33 % improved the four-hour loss by 0.039 over 20 paired runs. Committing later, at 42 %, was worse.</p>
+    </div></div>
+    <figure class="play" data-viz="commit">
+      <div class="play-head"><h4>Scrub the budget</h4><span class="tag">schematic</span></div>
+      <div class="stage"><canvas></canvas></div>
+      <div class="controls"><label>budget <input type="range" name="budget" min="0" max="1" step="0.005" value="0.2"></label><button class="btn" type="button">play</button></div>
+      <p class="readout"></p>
+    </figure>
+  </article>
+
+  <article class="beat" id="split">
+    <h3>Leader and annealing copy</h3><p class="take">Better in twelve of thirteen runs. By a hair.</p>
+    <div class="watch"><div class="clip" data-clip="split"></div><div class="prose">
+      <p>At 75 % the leader splits. The leader keeps its stride: big steps that hop over small ridges. A copy shortens its step size to zero, which lets it settle into the narrowest part of the valley instead of jumping over it.</p>
+      <p>The copy ended deeper in 12 of 13 runs, by 0.007 on average. A small refinement, kept because it was consistent.</p>
+    </div></div>
+    <figure class="play" data-viz="split">
+      <div class="play-head"><h4>Zoom on the deepest valley</h4><span class="tag">schematic</span></div>
+      <div class="stage"><canvas></canvas></div>
+      <div class="controls"><button class="btn replay" type="button">replay</button><label><input type="checkbox" name="anneal" checked> copy anneals its stride</label><span class="readout"></span></div>
+    </figure>
+  </article>
+</section>
+
+<!-- ============================================================ V -->
+<section class="act" id="act5">
+  <div class="act-head"><span class="act-num">V</span><h2>Evidence</h2><p>Every change was compared in paired runs on identical layouts and optimizer seeds, with the comparison written down before its data.</p></div>
+  <article class="beat" id="result">
+    <h3>Does it work?</h3><p class="take">Changing the starts beat refining the incumbent on 7 of 8 unseen layouts.</p>
+    <div class="watch"><div class="clip" data-clip="result"></div><div class="prose">
+      <p>On eight fresh layouts never seen in development, replacing the incumbent's starts and screening with our library and audition moved the mean four-hour loss from +0.140 to +0.001. With the screening fixed, growing the library from its third to its fourth version alone moved it from +0.055 to +0.001.</p>
+      <p>Across everything we tried, changes to where the search starts dominated. Changes to the optimizer were at noise level or worse.</p>
+    </div></div>
+    <figure class="play" data-plot="panel"><div class="play-head"><h4>8 fresh layouts, paired by layout (loss at 4 h)</h4><span class="tag measured">measured · report Fig. 2b</span></div><div class="stage" style="max-width:520px"><svg></svg></div><p class="readout"></p></figure>
+    <figure class="play" data-plot="tried"><div class="play-head"><h4>Everything we tried: candidate − control at 4 h</h4><span class="tag measured">measured · report Table 1</span></div><div class="stage"><svg></svg></div>
+      <p class="cap">Blue: adopted into the final method. n = paired runs on identical layouts and seeds. Square-root scale, so the −1.08 and the −0.007 both stay visible.</p></figure>
+  </article>
+</section>
+
+<!-- ============================================================ VI -->
+<section class="act" id="act6">
+  <div class="act-head"><span class="act-num">VI</span><h2>After the deadline <span class="embargo">PRELIMINARY · EMBARGOED</span></h2><p>Our final submission (629) used the method above; its official score was not yet available. Afterwards we rebuilt the simulator's core and took the recipe further.</p></div>
+  <article class="beat" id="after">
+    <h3>Same clock, many more steps</h3><p class="take">An exact solver, 13–21 times faster.</p>
+    <div class="watch"><div class="clip" data-clip="after"></div><div class="prose">
+      <p>We rewrote the simulator's linear algebra and kept its physics: each component touches only its own matrix entries, and each layout's sparse system is factorised once and refined iteratively. On an H100 that is 13–21× the reference throughput with 0.09 instead of 3.36 GB per evaluation, agreeing to about 10⁻¹⁰ in loss.</p>
+      <p>The unchanged final method improves from −0.419 to −0.497 on the same layouts, seeds, GPU and clock (Δ −0.079, SE 0.022, 9 of 10). About 60 % of that comes from corrected numerics, the rest from extra steps. A fused refinement loop adds another −0.054 (8 of 10).</p>
+    </div></div>
+    <figure class="play" data-plot="solver"><div class="play-head"><h4>Same method, faster solver: 10 Round 3 layouts at 4 h</h4><span class="tag measured">measured · report Fig. 3a</span></div><div class="stage" style="max-width:520px"><svg></svg></div></figure>
+  </article>
+  <article class="beat" id="bands">
+    <h3>Recipes that travel</h3><p class="take">Twenty-six frequency bands, twenty-six deeper designs.</p>
+    <div class="prose"><p>Using broadband designs as donors, the same pipeline found a design deeper than the best re-scored GraviTune design in all 26 of its bands, at two GPU-hours each. GraviTune's own optimizer, run on our fast solver for the same time, stays far shallower. Donors beat no donors in all 30 paired band runs; shuffling the donors' values keeps only about 29 % of the gain, which points to a discrete skeleton that transfers and continuous values that are re-tuned.</p></div>
+    <figure class="play" data-plot="bands"><div class="play-head"><h4>Best design per band: ours vs GraviTune's best</h4><span class="tag measured">measured · triple-verified designs</span></div><div class="stage"><svg></svg></div><p class="readout"></p>
+      <p class="cap">Squares: GraviTune's best, re-scored on the same objective, pruned designs vacuum-corrected. Circles: ours, each re-evaluated with the reference, a refined reference and our solver. Report Fig. 4.</p></figure>
+    <figure class="play" data-plot="transfer"><div class="play-head"><h4>Does the donor matter? 2 h runs, 10 layouts per band</h4><span class="tag measured">measured · report Fig. 3b</span></div><div class="stage"><svg></svg></div></figure>
+    <p class="note">Benchmark-feasible is not instrument-feasible. All 113 of 140 designs analysed so far are dynamically unstable, including GraviTune's and our no-donor controls, and deep designs are sensitive to femtometre-scale errors. Our solver also found missing vacuum noise at open circulator ports in the reference, which makes the deepest pruned GraviTune designs unphysical. Report Sec. 5.</p>
+  </article>
+</section>
+
+<!-- ============================================================ recap -->
+<section class="act" id="recap">
+  <div class="act-head"><span class="act-num">∎</span><h2>The whole idea in three moves</h2></div>
+  <div class="watch"><div class="clip" data-clip="recap"></div><div class="prose">
+    <p>The largest lever was what the search starts from; the second was the simulator. Everything else, including every clever optimizer we tried, was small next to those two.</p>
+    <p>Full write-up: <a href="../../../technical_report/submission-20261104/report.pdf">technical report</a>. Longer film: the 17-minute lesson in <span class="mono">research_artifact/explainer_video/out/</span>.</p>
+  </div></div>
+  <div class="moves" data-viz="recap">
+    <div class="move"><canvas></canvas><b>Drop wide.</b><span class="readout">library transplants + audition</span></div>
+    <div class="move"><canvas></canvas><b>Keep the deep ones.</b><span class="readout">commit at 33 %</span></div>
+    <div class="move"><canvas></canvas><b>Go to the bottom.</b><span class="readout">annealing copy at 75 %</span></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  Learn2Design 2026 · Sebastian Böhler (University of Tübingen, Sunderlabs). Confidential until the organizers lift the SPRIND embargo.
+  Schematic scenes are drawn to explain; measured plots are built by <span class="mono">build_data.py</span> from the report's own inputs, and every number in the prose comes from the technical report or its cited receipts.
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
