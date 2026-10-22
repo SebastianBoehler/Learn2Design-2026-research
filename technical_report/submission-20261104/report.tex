@@ -52,8 +52,9 @@ of them, so this number is not an independent test score; the fresh-topology com
 
 \textbf{Contributions.} (i)~The challenge method and the measurements that led to it (Secs.~\ref{sec:method}--\ref{sec:lessons}).
 After the competition (Sec.~\ref{sec:after}): (ii)~an exact solver with 13--21 times the reference throughput; (iii)~a
-vacuum-noise defect in the GraviTune dataset; (iv)~deeper designs: $-0.71$ on one challenge topology against $-0.40$ for the
-best $3{\times}3$ design in the public challenge dataset, and deeper than GraviTune's best on all 26 of its bands;
+vacuum-noise defect in the GraviTune dataset; (iv)~deeper designs: on fresh topologies never in our library, 27 of 32
+two-hour runs (median $-0.51$, all re-verified) beat $-0.40$, the best $3{\times}3$ design in the public challenge dataset, and
+our designs are deeper than GraviTune's best on all 26 of its bands;
 (v)~paired tests of when donor transfer helps, across bands and on other design problems.
 
 \section{Method}\label{sec:method}
@@ -163,10 +164,9 @@ numerics (Sec.~\ref{sec:after}) and the rest from the extra evaluations. During 
 
 \textbf{Compute and hardware.} The challenge used about 8{,}300 GPU-hours (A100 on the T\"ubingen Galvani cluster,
 H100 on Ferranti, a few cloud GPUs) in about 2{,}100 Slurm jobs and ten submissions, the later work about 2{,}700
-(6{,}500 measured from run logs, the rest estimated). Comparisons transferred
-across hardware: the same method gave equal final losses on A100 and H100 ($\Delta=+0.003\pm0.030$, 9
-pairs) although the H100 made twice the steps, and our local runs of a submission matched its official scores on average
-(mean difference $-0.012$) while single cases differed by up to $0.6$.
+(6{,}500 measured from run logs, the rest estimated). The same method gave equal
+losses on A100 and H100 ($\Delta=+0.003\pm0.030$, 9 pairs) despite twice the steps on the H100, and local runs matched
+official scores on average ($-0.012$) but not per case (up to $0.6$).
 A limitation: the library deepened one design family; all deep designs share one skeleton, and we never searched the
 topology space broadly.
 
