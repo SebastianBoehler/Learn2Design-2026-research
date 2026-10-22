@@ -110,11 +110,11 @@ ball started in. The search should instead move from breadth to depth: first dro
 cover many basins, keep the ones that land deep, then spend the remaining time going to the bottom of those. Measurements
 supported this picture: the gap of $0.4$--$0.7$ to the leaders opened within the first 15 minutes, not through speed. At our endpoints every tested local move gained at most $0.005$, and the run curves have the same shape:
 a steep descent in the first half hour into one valley, then slow creep (Fig.~\ref{fig:challenge}a). We inspected
-measured search paths and slices in interactive 3D views, with each parameter on its natural geometry (tunings on circles,
-reflectivities on a log-transmission scale). Fig.~\ref{fig:method} draws this
+measured search paths and slices in interactive 3D views, with each parameter on its natural geometry (tunings on circles). Fig.~\ref{fig:method} draws this
 picture: the balls are transplanted designs, and the audition is a tournament that keeps those that land deep. The first agent loop kept narrowing the path instead of exploring
 the whole solution space; a second agent (Claude Opus 5.5 and Claude Fable 5.1) implemented the picture as a pipeline and proposed the two later
-depth stages, the commit and the annealing copy. Replacing the incumbent's starts and
+depth stages, the commit and the annealing copy. The agents differed in research behaviour, consistent with the finding
+that such traits follow the model more than the task \citep{shi2026oeb}; using both helped us. Replacing the incumbent's starts and
 screening with our library and audition improved the mean loss on eight fresh topologies by $0.14$
 (Fig.~\ref{fig:challenge}b); with the screening held fixed, enlarging the library from its third to its fourth version
 alone improved it from $+0.055$ to $+0.001$. Every
@@ -200,15 +200,14 @@ unphysical: with vacuum added, the best one moves from $-1.135$ to $+0.61$, and 
 \caption{Best design per GraviTune frequency band: ours (2\,h runs on 5--10 topologies per band; broadband from 4\,h runs),
 each re-evaluated with the reference simulator, a refined reference and our solver (131 designs: losses agree to
 $9\times10^{-5}$, no feasibility disagreement), against the best GraviTune design re-scored on the same objective, with
-pruned designs vacuum-corrected; bands ordered by lower edge. Only 4 bands
-(broadband, cosmology, supernova, post-merger) have dedicated GraviTune runs; on the other 22 its designs come from joint
+pruned designs vacuum-corrected; bands ordered by lower edge. Only 4 bands have
+dedicated GraviTune runs; on the other 22 its designs come from joint
 multi-band optimisation.}
 \label{fig:bands}
 \end{figure}
 
 \textbf{Deeper designs across bands.} Using broadband designs as donors, the same pipeline found, in every one of the 26
-GraviTune bands, a design deeper than the best re-scored GraviTune design (Fig.~\ref{fig:bands}), at about two GPU-hours
-per design. Examples are $-0.85$ against $-0.18$ at 29--166\,Hz, $-0.96$ against $-0.71$ at 166--954\,Hz and $-0.99$
+GraviTune bands, a design deeper than the best re-scored GraviTune design (Fig.~\ref{fig:bands}), at two GPU-hours each. Examples are $-0.85$ against $-0.18$ at 29--166\,Hz, $-0.96$ against $-0.71$ at 166--954\,Hz and $-0.99$
 against $-0.88$ for supernovae. The gap is method, not compute: GraviTune's own optimizer, run on our fast
 solver at equal wall clock, stays far shallower (paired $\Delta=-0.86$ at 29--166\,Hz and $-0.92$ for supernovae, 10 of 10
 each; broadband 10 of 10). Donors beat no donors in all 30 paired Round~3 band runs, all 30 on fresh topologies never in
@@ -221,7 +220,7 @@ but not on graph-based quantum-optics design \citep{ruizgonzalez2023pytheus}, wh
 84\,\% of runs. Cold-start success alone thus does not predict transfer; an esQueranto testbed
 \citep{armezzani2026esqueranto} is running.
 
-\textbf{The physics, within the model.} Every deep design sits at the 3.5\,MW and 2\,kW power limits and is below the
+\textbf{The physics, within the model.} Every deep design sits at the 3.5\,MW and 2\,kW power limits, below the
 passive coherent-light bound for its stored energy \citep{miao2017fundamental} by 0.8--1.05 decades in noise amplitude
 (16--21\,dB). Ablations attribute this to mirror motion: rigid masses remove $10^3$--$10^5$ of the detected signal, while
 switching off injected squeezing changes the loss by at most $10^{-3}$. This points to radiation-pressure gain \citep{kimble2001conversion,buonanno2001quantum,miao2015unstable}
@@ -234,8 +233,9 @@ of 8 keep $-0.54$ to $-0.71$ against Voyager under the same assumptions (Voyager
 113 of 140 designs analysed so far are dynamically unstable, including no-donor controls and GraviTune's designs; deeper
 designs have more unstable modes, and local control costs depth steeply with bandwidth.
 
-\textbf{Reproducibility.} The full repository (git history, packages, configurations, seeds, raw results, predeclared comparisons, research log,
-verification data and the fast solver) will be public after the embargo; every number traces to a logged run.
+\textbf{Reproducibility.} In the spirit of agent-native research artifacts \citep{liu2026agentnative}, the full
+repository (git history, code, configurations, seeds, raw results, predeclared comparisons, research log, verification
+data) will be public after the embargo, readable by people and agents; every number traces to a logged run.
 
 \section*{Acknowledgements}
 Special thanks to Peter Gehler for the compute support. Without it, none of this work would have been possible. We also
