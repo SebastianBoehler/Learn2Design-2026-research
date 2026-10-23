@@ -13,7 +13,7 @@
 \usetikzlibrary{arrows.meta,positioning}
 \titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.6em}{}
 \titlespacing*{\section}{0pt}{8pt}{3pt}
-\setlength{\parskip}{2pt}
+\setlength{\parskip}{1pt}
 \setlength{\textfloatsep}{8pt}
 \setlength{\floatsep}{6pt}
 \newcommand{\loss}{\mathcal{L}}
@@ -160,15 +160,14 @@ the deadline (Sec.~\ref{sec:after}): the unchanged final method, run on our exac
 $-0.497$ on the same topologies, seeds, GPU and wall clock (paired $\Delta=-0.079$, SE $0.022$, better on 9 of 10;
 Fig.~\ref{fig:after}a), with about five times more evaluations. Capped at the reference's evaluation count, the fast solver
 still reaches $-0.464$ ($\Delta=-0.046$, SE $0.022$, 9 of 10), so about 60\,\% of the gain comes from its corrected
-numerics (Sec.~\ref{sec:after}) and the rest from the extra evaluations. During the challenge we had seen only $1.5$--$2\times$ speed differences, too small to show this.
+numerics (Sec.~\ref{sec:after}) and the rest from the extra evaluations.
 
 \textbf{Compute and hardware.} The challenge used about 8{,}300 GPU-hours (A100 on the T\"ubingen Galvani cluster,
 H100 on Ferranti, a few cloud GPUs) in about 2{,}100 Slurm jobs and ten submissions, the later work about 2{,}700
 (6{,}500 measured from run logs, the rest estimated). The same method gave equal
 losses on A100 and H100 ($\Delta=+0.003\pm0.030$, 9 pairs) despite twice the steps on the H100, and local runs matched
 official scores on average ($-0.012$) but not per case (up to $0.6$).
-A limitation: the library deepened one design family; all deep designs share one skeleton, and we never searched the
-topology space broadly.
+A limitation: all deep designs share one skeleton; we never searched the topology space broadly.
 
 \section{Beyond the competition}
 \label{sec:after}
@@ -176,9 +175,8 @@ topology space broadly.
 \centering
 \includegraphics[width=\linewidth]{fig_after.pdf}
 \caption{(a) The final method on the reference simulator and on our faster solver, and the same pipeline with a fused
-refinement loop; same ten Round~3 topologies, seeds, H100 and four hours (lines pair cases; bars: means). The fused loop is
-better than the final method on the fast solver in 8 of 10 cases (paired $\Delta=-0.054$, SE $0.026$); each point is one
-run. (b) Transfer to new frequency bands at equal wall clock (2\,h, ten Round~3 topologies per band): broadband designs as
+refinement loop; same ten Round~3 topologies, seeds, H100 and four hours (lines pair cases). The fused loop is
+better than the final method on the fast solver in 8 of 10 cases (paired $\Delta=-0.054$, SE $0.026$). (b) Transfer to new frequency bands at equal wall clock (2\,h, ten Round~3 topologies per band): broadband designs as
 donors, the same donors with their values shuffled within each design, and no donors (bars: medians).}
 \label{fig:after}
 \end{figure}
@@ -212,30 +210,31 @@ against $-0.88$ for supernovae. The gap is method, not compute: GraviTune's own 
 solver at equal wall clock, stays far shallower (paired $\Delta=-0.86$ at 29--166\,Hz and $-0.92$ for supernovae, 10 of 10
 each; broadband 10 of 10). Donors beat no donors in all 30 paired Round~3 band runs, all 30 on fresh topologies never in
 the library, and 24 of 24 against no-donor runs with four times the compute. Shuffled donors recover about 29\,\% of the gain (Fig.~\ref{fig:after}b) and band designs keep 84\,\% of
-their donor's discrete pattern, consistent with transfer of a discrete skeleton followed by continuous re-tuning. On other problem families (same pipeline, comparisons fixed in advance, equal evaluation budgets), donors help on a synthetic
-market whose instances share one planted structure (success rate $0.02\to0.31$) and on photonic wavelength demultiplexers
-\citep{schubert2024invrsgym} on the benchmark's 40\,nm grid (spec-meeting rate $0.83\to1.00$, better in 31 of 40 paired
-runs, shuffled donors $0.05$; in all arms these designs fail when re-simulated at 10\,nm),
+their donor's discrete pattern, consistent with transfer of a discrete skeleton followed by continuous re-tuning. On other problem families (same pipeline, equal budgets, comparisons fixed in advance), donors help on a synthetic
+market whose instances share one planted structure (success rate $0.02\to0.31$), on quantum-light state preparation in
+esQueranto \citep{armezzani2026esqueranto} ($0.53\to1.00$, faster in 109 of 120 pairs; shuffled donors recover about 60\,\%
+of the gain) and on photonic demultiplexers \citep{schubert2024invrsgym}
+($0.83\to1.00$ on the benchmark's 40\,nm grid; in all arms these designs fail at 10\,nm),
 but not on graph-based quantum-optics design \citep{ruizgonzalez2023pytheus}, where cold starts already succeed in
-84\,\% of runs. Cold-start success alone thus does not predict transfer; an esQueranto testbed
-\citep{armezzani2026esqueranto} is running.
+84\,\% of runs. Cold-start success alone thus does not predict transfer. What transfers is the breadth half: adding the
+commit and annealing copy to the market and esQueranto pipelines changed no success rate, helped only cold starts on
+esQueranto and slightly lowered out-of-sample skill on the market.
 
 \textbf{The physics, within the model.} Every deep design sits at the 3.5\,MW and 2\,kW power limits, below the
 passive coherent-light bound for its stored energy \citep{miao2017fundamental} by 0.8--1.05 decades in noise amplitude
 (16--21\,dB). Ablations attribute this to mirror motion: rigid masses remove $10^3$--$10^5$ of the detected signal, while
-switching off injected squeezing changes the loss by at most $10^{-3}$. This points to radiation-pressure gain \citep{kimble2001conversion,buonanno2001quantum,miao2015unstable}
-by a mechanism not yet identified. They are benchmark-feasible, not instrument-feasible. \emph{Tolerances:} under random phase errors of $10^{-6}$\,degrees (about 3\,fm), a median 88\,\% of
+switching off injected squeezing changes the loss by at most $10^{-3}$. This points to radiation-pressure gain \citep{kimble2001conversion,buonanno2001quantum,miao2015unstable};
+the mechanism is not yet identified. They are benchmark-feasible, not instrument-feasible. \emph{Tolerances:} under random phase errors of $10^{-6}$\,degrees (about 3\,fm), a median 88\,\% of
 perturbed copies stay feasible (interquartile range 56--100\,\%, 194 designs), and at $10^{-4}$\,degrees 44\,\%; a 10\,\%
 power margin raises feasibility under 1\,\% static errors from 28 to 100\,\% and under $10^{-4}$-degree phase errors from
 59 to 76\,\% (30 designs), at a cost of $0.018$ in loss. \emph{Realistic noise:} tuned to the benchmark's 5\,ppm component loss, at 30\,ppm with detection efficiency 0.9, 10\,\% injection loss and Voyager's thermal, seismic and Newtonian noise
 \citep{adhikari2020cryogenic,levin1998internal,pygwinc} they lose to Voyager as submitted, but re-tuned at the true loss 8
 of 8 keep $-0.54$ to $-0.71$ against Voyager under the same assumptions (Voyager not re-tuned). \emph{Stability:} all
-113 of 140 designs analysed so far are dynamically unstable, including no-donor controls and GraviTune's designs; deeper
-designs have more unstable modes, and local control costs depth steeply with bandwidth.
+113 of 140 designs analysed so far are dynamically unstable, including no-donor controls and GraviTune's designs; deeper designs have more unstable modes, and local control costs depth.
 
 \textbf{Reproducibility.} In the spirit of agent-native research artifacts \citep{liu2026agentnative}, the full
-repository (git history, code, configurations, seeds, raw results, predeclared comparisons, research log, verification
-data) will be public after the embargo, readable by people and agents; every number traces to a logged run.
+repository (git history, code, configurations, seeds, raw results, research log) will be
+public after the embargo, readable by people and agents; every number traces to a logged run.
 
 \section*{Acknowledgements}
 Special thanks to Peter Gehler for the compute support. Without it, none of this work would have been possible. We also

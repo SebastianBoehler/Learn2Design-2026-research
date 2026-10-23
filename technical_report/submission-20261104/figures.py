@@ -54,7 +54,7 @@ def verified_bands():
 def fig_challenge():
     ref = json.load(open(OUT / "r3_s2ft_reference.json"))
     with plt.rc_context(RC):
-        fig, (a, b) = plt.subplots(1, 2, figsize=(W, 1.75), gridspec_kw=dict(width_ratios=[1.45, 1.0]))
+        fig, (a, b) = plt.subplots(1, 2, figsize=(W, 1.68), gridspec_kw=dict(width_ratios=[1.45, 1.0]))
         # (a) anytime best feasible loss of the final method, original simulator, 4 h
         grid = np.linspace(0, 4, 241)
         curves = []
@@ -106,7 +106,7 @@ def run_rows():
 def fig_after():
     ref = {int(c): r["best"] for c, r in json.load(open(OUT / "r3_s2ft_reference.json")).items()}
     with plt.rc_context(RC):
-        fig, (a, b) = plt.subplots(1, 2, figsize=(W, 1.75), gridspec_kw=dict(width_ratios=[0.85, 1.35]))
+        fig, (a, b) = plt.subplots(1, 2, figsize=(W, 1.68), gridspec_kw=dict(width_ratios=[0.85, 1.35]))
         # (a) same topologies, seeds, GPU and wall clock (4 h): reference vs fast simulator, paired per case
         cols = [("final method\nreference sim.", ref, PAL["neutral"]), ("final method\nfast sim.", FAST_S2FT, PAL["blue2"]),
                 ("+ fused loop\nfast sim.", FAST_S2FTX, PAL["blue"])]
@@ -163,7 +163,7 @@ def fig_bands():
     lab = [b.replace("continuous_", "cw").replace("narrow_post_merger", "narrow PM").replace("post_merger", "post-merger")
            .replace("_", "--") for b in bands]
     with plt.rc_context(RC):
-        fig, ax = plt.subplots(figsize=(W, 1.7))
+        fig, ax = plt.subplots(figsize=(W, 1.58))
         x = np.arange(len(bands))
         for i, b in enumerate(bands):
             ax.plot([i, i], [gt_best(b), OURS_BANDS[b]], color=PAL["neutral"], lw=1.0, zorder=1)
