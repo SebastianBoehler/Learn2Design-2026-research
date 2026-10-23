@@ -11,6 +11,7 @@
 \usepackage[font=small,labelfont=bf,skip=3pt]{caption}
 \usepackage{titlesec}
 \usepackage{needspace}
+\usepackage{wrapfig}
 \usetikzlibrary{arrows.meta,positioning}
 \titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.6em}{}
 \titlespacing*{\section}{0pt}{8pt}{3pt}
@@ -157,12 +158,21 @@ periodic tuning chart & $-0.016$\,(SE\,0.025) & 14\\
 \end{table}
 
 \section{What we learned}\label{sec:lessons}
+\begin{wrapfigure}{r}{0.43\linewidth}
+\vspace{-12pt}
+\centering
+\includegraphics[width=\linewidth]{fig_speed.pdf}
+\caption{Final method on the reference simulator and on our faster solver, and with a fused refinement loop
+(evaluation set, same seeds, H100, 4\,h; lines pair cases, bars and labels give means).}
+\label{fig:speed}
+\vspace{-10pt}
+\end{wrapfigure}
 The largest lever was the starting point; the second, the simulator, showed only after the deadline
 (Sec.~\ref{sec:after}). The unchanged final method on our exact faster solver improves from $-0.419$ to $-0.497$ on the
 evaluation set with the same seeds, GPU and wall clock (paired $\Delta=-0.079$, SE $0.022$, 9 of 10 better;
-Fig.~\ref{fig:after}a), with about five times the evaluations. Capped at the reference's evaluation count it still
+Fig.~\ref{fig:speed}), with about five times the evaluations. Capped at the reference's evaluation count it still
 reaches $-0.464$ ($\Delta=-0.046$, SE $0.022$, 9 of 10): about 60\,\% of the gain comes from corrected numerics, the
-rest from extra evaluations.
+rest from extra evaluations. A fused refinement loop on the fast solver adds $-0.054$ (SE $0.026$, 8 of 10 better).
 
 \textbf{Compute and hardware.} The challenge took about 8{,}300 GPU-hours (A100 on T\"ubingen's Galvani cluster, H100
 on Ferranti, a few cloud GPUs) in about 2{,}100 Slurm jobs and ten submissions, the later work about 2{,}700 (6{,}500
@@ -171,18 +181,12 @@ measured from logs, the rest estimated). The same method reached equal losses on
 ($-0.012$) but not per case (up to $0.6$). A limitation: all deep designs share one skeleton; we never searched the
 topology space broadly.
 
+\textbf{Reproducibility.} In the spirit of agent-native research artifacts \citep{liu2026agentnative}, the full
+repository (git history, code, configurations, seeds, raw results, predeclared comparisons, research log, verification
+data) will be public after the embargo, readable by people and agents; every number traces to a logged run.
+
 \section{Beyond the competition}
 \label{sec:after}
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{fig_after.pdf}
-\caption{(a) The final method on the reference simulator and on our faster solver, and the same pipeline with a fused
-refinement loop (evaluation set, same seeds, H100, four hours; lines pair cases). The fused loop beats the final method
-on the fast solver in 8 of 10 cases (paired $\Delta=-0.054$, SE $0.026$). (b) Transfer to new frequency bands at equal
-wall clock (2\,h, evaluation-set topologies): broadband designs as donors, the same donors with values shuffled within
-each design, and no donors (bars: means).}
-\label{fig:after}
-\end{figure}
 
 \textbf{An exact, faster solver.} We rewrote the simulator's linear-algebra core, keeping its physics: components are
 evaluated only on their own matrix entries, and the system is factorised with a fixed sparse pattern per topology and
@@ -196,7 +200,9 @@ $+0.61$; Finesse agrees).
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{fig_bands.pdf}
-\caption{Best design per GraviTune band: ours (2\,h runs on 5--10 topologies per band;
+\caption{(a) New bands at equal wall clock (2\,h, evaluation-set topologies): broadband donors, the same donors with
+values shuffled within each design, and no donors (bars: means). (b) Best design per GraviTune band:
+ours (2\,h runs on 5--10 topologies per band;
 broadband from 4\,h runs), each re-evaluated by three solvers (152 designs: losses agree to $9\times10^{-5}$, feasibility
 always), against the best GraviTune design re-scored on the same
 objective, pruned designs vacuum-corrected. Only 4 bands have dedicated GraviTune runs; the other 22 come from joint
@@ -206,12 +212,12 @@ multi-band optimisation.}
 
 \needspace{5\baselineskip}
 \textbf{Deeper designs across bands.} With broadband designs as donors, the same pipeline found on every one of the 26
-GraviTune bands a design deeper than GraviTune's best re-scored design (Fig.~\ref{fig:bands}), at two GPU-hours each,
+GraviTune bands a design deeper than GraviTune's best re-scored design (Fig.~\ref{fig:bands}b), at two GPU-hours each,
 e.g.\ $-0.85$ vs $-0.18$ at 29--166\,Hz, $-0.96$ vs $-0.71$ at 166--954\,Hz and $-0.99$ vs $-0.88$ for supernovae.
 The gap is method, not compute: GraviTune's own optimizer on our fast solver at equal wall clock stays far shallower
 (paired $\Delta=-0.86$ at 29--166\,Hz, $-0.92$ for supernovae; 10/10 pairs on each of three bands). Donors beat no
 donors in 30/30 band pairs on the evaluation set, 30/30 on fresh topologies and 24/24 against four times the compute. Shuffled donors recover about 29\,\% of the gain
-(Fig.~\ref{fig:after}b), and band designs keep 84\,\% of their donor's discrete pattern: consistent with a
+(Fig.~\ref{fig:bands}a), and band designs keep 84\,\% of their donor's discrete pattern: consistent with a
 discrete skeleton transferring and continuous values re-tuning. On other problem families (same pipeline, equal budgets,
 comparisons fixed in advance), donors help on a synthetic market whose instances share one planted structure (success
 rate $0.02\to0.31$), on quantum-light state preparation in esQueranto \citep{armezzani2026esqueranto} ($0.53\to1.00$,
@@ -237,10 +243,6 @@ they lose to Voyager as submitted; re-tuned at the true loss, 8 of 8 keep $-0.54
 same assumptions (Voyager not re-tuned). \emph{Stability:} all 113 of 140 designs analysed so far, including no-donor
 controls and GraviTune designs, are dynamically unstable; deeper ones have more unstable modes, and local control costs
 depth.
-
-\textbf{Reproducibility.} In the spirit of agent-native research artifacts \citep{liu2026agentnative}, the full
-repository (git history, code, configurations, seeds, raw results, predeclared comparisons, research log, verification
-data) will be public after the embargo, readable by people and agents; every number traces to a logged run.
 
 \section*{Acknowledgements}
 Special thanks to Prof.\ Dr.\ Peter Gehler (T\"ubingen AI Center) for the compute support, without which none of this work would have been possible. We

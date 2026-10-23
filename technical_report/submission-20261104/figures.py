@@ -105,13 +105,13 @@ def run_rows():
     return arms
 
 
-def fig_after():
+def fig_speed():
+    """Same final method, reference vs fast solver (and the fused loop), paired per case; evaluation set, H100, 4 h."""
     ref = {int(c): r["best"] for c, r in json.load(open(OUT / "r3_s2ft_reference.json")).items()}
     with plt.rc_context(RC):
-        fig, (a, b) = plt.subplots(1, 2, figsize=(W, 1.68), gridspec_kw=dict(width_ratios=[0.85, 1.35]))
-        # (a) same topologies, seeds, GPU and wall clock (4 h): reference vs fast simulator, paired per case
-        cols = [("final method\nreference sim.", ref, PAL["neutral"]), ("final method\nfast sim.", FAST_S2FT, PAL["blue2"]),
-                ("+ fused loop\nfast sim.", FAST_S2FTX, PAL["blue"])]
+        fig, a = plt.subplots(figsize=(2.75, 1.95))
+        cols = [("reference\nsimulator", ref, PAL["neutral"]), ("fast\nsolver", FAST_S2FT, PAL["blue2"]),
+                ("fast solver,\nfused loop", FAST_S2FTX, PAL["blue"])]
         for c in range(1, 11):
             a.plot([0, 1, 2], [ref[c], FAST_S2FT[c], FAST_S2FTX[c]], color=PAL["grid"], lw=0.8, zorder=1)
         for i, (_, d, col) in enumerate(cols):
@@ -122,30 +122,8 @@ def fig_after():
         a.set_xticks([0, 1, 2], [c[0] for c in cols])
         a.set_xlim(-0.45, 2.75)
         a.set_ylim(-0.75, -0.25)
-        a.set_ylabel("loss at 4 h, H100")
-        a.set_title("(a) same method, faster simulator")
-        # (b) band transfer at equal wall clock (2 h), the 10 evaluation-set topologies per band
-        arms = run_rows()
-        order = [("t1A", "broadband donors", PAL["blue"]), ("t1C", "shuffled donors", PAL["red2"]),
-                 ("t1B", "no donors", PAL["neutral"])]
-        bands = [("29_166", "29--166 Hz"), ("supernova", "supernova"), ("post_merger", "post-merger")]
-        rng = np.random.default_rng(0)
-        for j, (arm, lab, col) in enumerate(order):
-            for i, (band, _) in enumerate(bands):
-                v = np.array(list(arms.get((arm, band), {}).values()))
-                if not len(v):
-                    continue
-                c = i + (j - 1) * 0.24
-                b.scatter(c + rng.uniform(-0.05, 0.05, len(v)), v, s=8, color=col, lw=0, alpha=0.9,
-                          label=lab if i == 0 else None, zorder=2)
-                b.plot([c - 0.08, c + 0.08], [np.mean(v)] * 2, color=PAL["dark"], lw=1.2, zorder=3)
-        b.axhline(0, color=PAL["dark"], lw=0.5)
-        b.set_xticks(range(3), [l for _, l in bands])
-        b.set_ylim(-1.08, 0.75)
-        b.set_ylabel("loss at 2 h")
-        b.set_title("(b) transfer to new frequency bands")
-        b.legend(loc="upper center", ncol=3, handletextpad=0.2, columnspacing=0.8, markerscale=1.6)
-        fig.savefig(OUT / "fig_after.pdf")
+        a.set_ylabel("loss at 4 h (H100)")
+        fig.savefig(OUT / "fig_speed.pdf")
         plt.close(fig)
 
 
@@ -165,7 +143,29 @@ def fig_bands():
     lab = [b.replace("continuous_", "cw").replace("narrow_post_merger", "narrow PM").replace("post_merger", "post-merger")
            .replace("_", "--") for b in bands]
     with plt.rc_context(RC):
-        fig, ax = plt.subplots(figsize=(W, 1.42))
+        fig, (tb, ax) = plt.subplots(1, 2, figsize=(W, 1.72), gridspec_kw=dict(width_ratios=[0.95, 2.05]))
+        # (a) band transfer at equal wall clock (2 h), the 10 evaluation-set topologies per band
+        arms = run_rows()
+        order = [("t1A", "broadband donors", PAL["blue"]), ("t1C", "shuffled donors", PAL["red2"]),
+                 ("t1B", "no donors", PAL["neutral"])]
+        tbands = [("29_166", "29--166\nHz"), ("supernova", "super-\nnova"), ("post_merger", "post-\nmerger")]
+        rng = np.random.default_rng(0)
+        for j, (arm, tl, col) in enumerate(order):
+            for i, (band, _) in enumerate(tbands):
+                v = np.array(list(arms.get((arm, band), {}).values()))
+                if not len(v):
+                    continue
+                c = i + (j - 1) * 0.26
+                tb.scatter(c + rng.uniform(-0.05, 0.05, len(v)), v, s=6, color=col, lw=0, alpha=0.9,
+                           label=tl if i == 0 else None, zorder=2)
+                tb.plot([c - 0.09, c + 0.09], [np.mean(v)] * 2, color=PAL["dark"], lw=1.2, zorder=3)
+        tb.axhline(0, color=PAL["dark"], lw=0.5)
+        tb.set_xticks(range(3), [l for _, l in tbands])
+        tb.set_ylim(-1.45, 1.2)
+        tb.set_ylabel("loss at 2 h")
+        tb.set_title("(a) donors vs controls")
+        tb.legend(loc="upper center", ncol=1, handletextpad=0.1, labelspacing=0.15, markerscale=1.6, fontsize=7,
+                  bbox_to_anchor=(0.5, 1.02))
         x = np.arange(len(bands))
         for i, b in enumerate(bands):
             ax.plot([i, i], [gt_best(b), OURS_BANDS[b]], color=PAL["neutral"], lw=1.0, zorder=1)
@@ -173,9 +173,10 @@ def fig_bands():
         ax.scatter(x, [OURS_BANDS[b] for b in bands], marker="o", s=14, color=PAL["blue"], label="ours, best verified", zorder=3)
         ax.axhline(0, color=PAL["dark"], lw=0.5)
         ax.set_xticks(x, lab, rotation=55, ha="right", rotation_mode="anchor")
-        ax.set_ylabel("loss (lower is better)")
+        ax.set_ylim(-1.45, 1.2)
+        ax.set_title("(b) best design per band")
         ax.set_xlim(-0.6, len(bands) - 0.4)
-        ax.legend(loc="upper right", ncol=2)
+        ax.legend(loc="upper right", ncol=2, fontsize=7)
         fig.savefig(OUT / "fig_bands.pdf")
         plt.close(fig)
 
@@ -252,6 +253,6 @@ def fig_landscape():
 if __name__ == "__main__":
     fig_landscape()
     fig_challenge()
-    fig_after()
+    fig_speed()
     fig_bands()
     print("figures written to", OUT)
