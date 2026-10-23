@@ -1606,3 +1606,15 @@
     is unaffected, because both arms run on the same hardware.
   * Queue: only ~10 of our A100 jobs run at a time (cluster busy); these wait behind the 10 remaining o4-C jobs.
   * The pilot reruns stay pending until Ferranti runs jobs again.
+- 07:55 Berlin (Oct 23): **Depth-transfer campaign complete** (F2 288/288, O4 360/360). Result note:
+  docs/research/2026-10-23-depth-transfer-result.md.
+  * F2: depth lowers train loss in 93–96/96 pairs (−0.001), but out-of-sample skill falls (−0.006…−0.015); lock is
+    unchanged (donor 0.31 → 0.28).
+  * O4: depth helps cold (−0.41 log10, CI [−0.97, −0.03]); nothing after restarts or donors; lock unchanged.
+  * Reading: the transfer comes from breadth, not depth.
+  * **O4 stage C final** (120 pairs): library 1.00 / shuffled 0.825 / restarts 0.725 / cold 0.533; library − shuffled
+    +0.175 [0.04, 0.33], 119/1.
+  * Ferranti runs jobs again (nodes "mixed"; the probe 483196 waits on priority). The 38 pilot reruns are resubmitted as
+    483197–483234 (exclude mlcbm003/004).
+  * Galvani 629/449 fresh test: 2 running. The first finished, fresh629-734878586, reached +0.405 (single topology;
+    no reading until the pairs are in).
