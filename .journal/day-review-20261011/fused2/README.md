@@ -88,3 +88,21 @@ a copy of lab/structgen/symmetry.py), `fused_runner.py --library PATH` (result.j
 `factory_pick.py` (48 non-R3 factory topologies -> `factory_topos.txt`), `rotcheck.py` (turned donors keep their loss),
 `donor_chain.sh` (Galvani submission: A1, E1, factory 1 -> v3 -> E3 + factory 2 -> v4 -> E4), `donor_read.py` (evening read,
 run in the cluster root). Library files live only on the clusters and in the scratchpad (`assets/lib-v2.json`, sha 7c0ccfcd65918d97).
+
+## Zero-shot (no-donor) arms (Oct 23)
+
+`zero_shot.py` (ZeroShot = S2fTX + hooks), `zs_samplers.py` (physics / structure-prior starts),
+`zs_audition.py` (wide audition, MLSL dedup), `zs_deflate.py` (basin deflation), `zs_cli.py` (flags,
+`--dump-top`), `homotopy_runner.py` (Z2). With every new flag at its default fused_runner builds plain
+S2fTX and writes no new result.json keys (`lab/tests/test_zero_shot.py` checks a bitwise-equal history).
+Protocol: `docs/research/2026-10-23-zero-shot-protocol.md`; pilot job lines: `zs_jobs.txt`.
+
+| flag | default | meaning |
+|---|---|---|
+| `--start-sampler uniform\|physics\|structure` | uniform | screen-start sampler (Z3 physics marginals, Z1 structure prior) |
+| `--screen-scale S` / `--natives N` | 1 / 16 | screen S x 1024 rows, keep N diverse natives (unprotected in the audition) |
+| `--screen-cap F` | 0.25 | budget fraction the wide screen may use (blocks of 1024) |
+| `--dedup mlsl` | off | MLSL dedup before each rung and at admission (Z4) |
+| `--deflate` (+ `--deflate-sigma/-height/-patience`) | off (0.03 / 1.0 / 0.03) | basin deflation and archive commit (Z5) |
+| `--allow-own-topology` | off | keep library entries of the target's own C4 orbit (self libraries) |
+| `--dump-top N` | 0 | write `top_designs.json`: best N distinct feasible logged designs |

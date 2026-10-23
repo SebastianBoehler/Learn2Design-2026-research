@@ -16,12 +16,15 @@ evaluations_total = eval_count + fused_evals and evals_per_second uses evaluatio
         [--library lib.json]   (donor library; default assets/endpoint_library.json)
         [--band post_merger]  (GraviTune band objective; needs differometor-fast with the band registry)
         [--power-margin 0.5]   (robust track: every logged design is feasible at half the power limits)
+        [--start-sampler physics|structure --screen-scale 16 --natives 200 --dedup mlsl --deflate
+         --allow-own-topology --dump-top 32]   (zero-shot arms, zs_cli.py; defaults = S2fTX)
 """
 import argparse, datetime as dt, hashlib, json, os, socket, sys, time
 from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import zs_cli  # noqa: E402
 SOURCES = ('s2ftx.py', 'fused_kernel.py', 'chart.py', 's2ft_base.py', 'assets/endpoint_library.json')
 
 
@@ -75,7 +78,7 @@ def self_check(objective, other_problem, k, chunk=4):
                 feasible_mismatches=feas_mismatch, best_batch_included=True)
 
 
-def main():
+def build_parser():
     ap = argparse.ArgumentParser()
     ap.add_argument('--topology-seed', type=int, required=True); ap.add_argument('--optimizer-seed', type=int, required=True)
     ap.add_argument('--budget', type=float, required=True); ap.add_argument('--out', required=True)
@@ -100,7 +103,12 @@ def main():
     ap.add_argument('--power-margin', type=float, default=None,
                     help='scale the hard/soft/detector power limits by this factor for the whole run (< 1: robust '
                          'track; > 1: power-scaling study, designs then exceed the real limits)')
-    a = ap.parse_args()
+    zs_cli.add_args(ap)  # zero-shot arms (Oct 23); defaults = S2fTX, see zs_cli.py
+    return ap
+
+
+def main():
+    a = build_parser().parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     if (out / 'result.json').exists():
         sys.exit('result.json exists; refusing to overwrite')
@@ -131,8 +139,11 @@ def main():
     res['library'] = dict(path=str(s2ft_base.LIBRARY_PATH), sha256=hashlib.sha256(lib_bytes).hexdigest(),
                           entries=len(json.loads(lib_bytes)['entries']))
     res['devices'] = [str(d) for d in jax.devices()]
-    algorithm = S2fTX(k_steps=a.k_steps, commit_rows_x=a.commit_rows, commit_start=a.commit_start, chart=a.chart,
-                      lr_final=a.lr_final, tail_lr_end=a.tail_lr_end, chart_index=a.chart_index)
+    algorithm, zs = zs_cli.make_algorithm(a, dict(
+        k_steps=a.k_steps, commit_rows_x=a.commit_rows, commit_start=a.commit_start, chart=a.chart,
+        lr_final=a.lr_final, tail_lr_end=a.tail_lr_end, chart_index=a.chart_index))
+    if zs is not None:
+        res['optimizer'], res['zero_shot'] = 's2ftx-zero-shot', zs
     res['commit_checks'] = list(algorithm.commit_checks)
     res['objective_construct_start_utc'] = now()
     objective = dff.make_fast_objective(
@@ -192,6 +203,11 @@ def finish(res, objective, algorithm, error, t0, a, out):
             res['self_check'] = dict(other_core='differometor', **self_check(objective, other, a.self_check))
         except Exception as exc:
             res['self_check'] = dict(error=f'{type(exc).__name__}: {exc}'[:500])
+    if getattr(a, 'dump_top', 0):
+        try:
+            res['top_designs'] = zs_cli.dump_top(objective, a.dump_top, out, a.topology_seed)
+        except Exception as exc:
+            res['top_designs'] = dict(error=f'{type(exc).__name__}: {exc}'[:500])
     res['finished_utc'] = now()
     with open(out / 'result.json', 'x') as fh:
         json.dump(res, fh)
