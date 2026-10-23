@@ -1618,3 +1618,4 @@
     483197–483234 (exclude mlcbm003/004).
   * Galvani 629/449 fresh test: 2 running. The first finished, fresh629-734878586, reached +0.405 (single topology;
     no reading until the pairs are in).
+- 14:25 Berlin (Oct 23): **629 vs 449 fresh-topology interim (8/20 pairs, Galvani A100):** 449 mean +0.317, 629 mean −0.350, paired Δ −0.667 (SE 0.118), 629 better on 7/8; 629 below −0.399 on 5/8. Not final.
