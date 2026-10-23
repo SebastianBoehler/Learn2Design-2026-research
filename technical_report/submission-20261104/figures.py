@@ -160,7 +160,7 @@ def fig_bands():
                 tb.plot([c - 0.09, c + 0.09], [np.mean(v)] * 2, color=PAL["dark"], lw=1.2, zorder=3)
         tb.axhline(0, color=PAL["dark"], lw=0.5)
         tb.set_xticks(range(3), [l for _, l in tbands])
-        tb.set_ylim(-1.75, 1.2)
+        tb.set_ylim(-1.5, 0.5)
         tb.set_ylabel("loss at 2 h")
         tb.set_title("(a) donors vs controls")
         tb.legend(loc="lower center", ncol=3, handletextpad=0.05, columnspacing=0.5, markerscale=1.6, fontsize=6.5,
@@ -172,7 +172,7 @@ def fig_bands():
         ax.scatter(x, [OURS_BANDS[b] for b in bands], marker="o", s=14, color=PAL["blue"], label="ours, best verified", zorder=3)
         ax.axhline(0, color=PAL["dark"], lw=0.5)
         ax.set_xticks(x, lab, rotation=55, ha="right", rotation_mode="anchor")
-        ax.set_ylim(-1.75, 1.2)
+        ax.set_ylim(-1.5, 1.15)
         ax.set_title("(b) best design per band")
         ax.set_xlim(-0.6, len(bands) - 0.4)
         ax.legend(loc="upper right", ncol=2, fontsize=7)
