@@ -10,6 +10,7 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage[font=small,labelfont=bf,skip=3pt]{caption}
 \usepackage{titlesec}
+\usepackage{needspace}
 \usetikzlibrary{arrows.meta,positioning}
 \titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.6em}{}
 \titlespacing*{\section}{0pt}{8pt}{3pt}
@@ -23,110 +24,110 @@
 {\LARGE\bfseries Donor Transplants and Committed Refinement\\[2pt] for Constrained Interferometer Design\par}
 \vspace{6pt}
 {\large Sebastian B\"ohler}\\[1pt]
-University of T\"ubingen \quad$\cdot$\quad Sunderlabs \quad$\cdot$\quad \texttt{sebastian@sunderlabs.com}\\[1pt]
-Team: s\_boehler (single-author team) \quad$\cdot$\quad Codabench username: \texttt{s\_boehler}
+University of T\"ubingen \quad$\cdot$\quad \texttt{sebastian@sunderlabs.com}\\[1pt]
+Team and Codabench username: \texttt{s\_boehler}
 \end{center}
 \vspace{-2pt}
 
 \begin{abstract}
-\noindent Our Learn2Design 2026 method starts from solved designs instead of random points: designs from a library of our
+\noindent Our Learn2Design 2026 method starts from solved designs rather than random points. Designs from a library of our
 own optimised endpoints, with their exact grid rotations, are transplanted onto the new topology, screened by successive
-halving, and refined in parallel Adam chains that commit to the best lineages and end with an annealing copy of the leader.
-It followed from a measurement: the gap to the leading entries was a gap in which basin a run starts from, not in how well
-it refines. After the competition, an exact solver for the same simulator with 13--21 times its throughput improves the
-unchanged method, lets donor designs transfer to new frequency bands in every paired test, yields designs deeper than the
-best GraviTune design on all 26 of its bands, and revealed a vacuum-noise defect that makes the deepest
-pruned GraviTune designs unphysical.
+halving and refined by parallel Adam chains that commit to the best lineages and end with an annealing copy of the leader.
+The design followed from a measurement: the gap to the leading entries lay in which basin a run starts from, not in how
+well it refines. After the competition, an exact solver for the same simulator with 13--21 times its throughput improves
+the unchanged method; donor designs transfer to new frequency bands in every paired test and beat the best GraviTune
+design on all 26 of its bands; and the solver exposed a vacuum-noise defect that makes the deepest pruned GraviTune
+designs unphysical.
 \end{abstract}
 
 \section{Task and result}
 The task is to minimise the mean feasible loss $\loss=\langle\log_{10} S(f)/S_\mathrm{ref}(f)\rangle_f$ over ten hidden
-$3{\times}3$ UIFO topologies within four hours on one H100, where $S$ is the strain noise amplitude, $S_\mathrm{ref}$ that
-of the reference detector, and every evaluation goes through the benchmark's objective
-\citep{learn2design2026challenge,differometor2025,dfbench2025}. A design counts only if every component stays below its
-power limit. Our Round~3 entry (submission 366) reached $\loss=+0.179$ (rank 17 of 67); the three leading entries reached
-$-0.54$, $-0.44$ and $-0.24$. Our final submission (629) uses the method described here; its official score was not
-yet available. On the ten Round~3 topologies with their official optimizer seeds, our own H100
-run of submission 629 reaches a mean of $-0.419$. These topologies were also used during development, and the library holds designs from the other nine
-of them, so this number is not an independent test score; the fresh-topology comparisons below are.
+$3{\times}3$ UIFO topologies within four hours on one H100 ($S$: strain noise amplitude; $S_\mathrm{ref}$: reference
+detector), with every evaluation through the benchmark's objective \citep{learn2design2026challenge,differometor2025,dfbench2025};
+a design counts only if every component stays below its power limit. In the last public evaluation round our entry
+reached $+0.179$ (rank 17 of 67; leaders $-0.54$, $-0.44$, $-0.24$). Our final submission (629) uses the method below;
+its official score is not yet available. On that round's ten topologies (below: the evaluation set) with the official
+optimizer seeds, our H100 runs of 629 reach a mean of $-0.419$. As we developed on these topologies and the library holds
+designs of nine of them, the fresh-topology results below are the independent test.
 
-\textbf{Contributions.} (i)~The challenge method and the measurements that led to it (Secs.~\ref{sec:method}--\ref{sec:lessons}).
+\textbf{Contributions.} (i)~The challenge method and the measurements behind it (Secs.~\ref{sec:method}--\ref{sec:lessons}).
 After the competition (Sec.~\ref{sec:after}): (ii)~an exact solver with 13--21 times the reference throughput; (iii)~a
 vacuum-noise defect in the GraviTune dataset; (iv)~deeper designs: on fresh topologies never in our library, 27 of 32
-two-hour runs (median $-0.51$, all re-verified) beat $-0.40$, the best $3{\times}3$ design in the public challenge dataset, and
-our designs are deeper than GraviTune's best on all 26 of its bands;
-(v)~paired tests of when donor transfer helps, across bands and on other design problems.
+two-hour runs (median $-0.51$, all re-verified) beat $-0.40$, the best $3{\times}3$ design in the public challenge
+dataset, and our designs beat GraviTune's best on all 26 of its bands; (v)~paired tests of when donor transfer helps,
+across bands and on other design problems.
 
 \section{Method}\label{sec:method}
 \begin{figure}[!h]
 \centering
 \input{fig_landscape.tex}
-\caption{Our final method (submission 629) as breadth to depth, drawn on a schematic one-dimensional loss landscape
-(illustrative, not measured; lower is better). The counts are the method's real settings; ``from 33\,\%'' and ``75\,\%''
-are fractions of the time or evaluation budget, whichever is larger. All evaluations use the official objective.}
+\caption{Our final method (submission 629) as breadth to depth on a schematic one-dimensional loss landscape
+(illustrative; lower is better), with the method's real settings. Percentages are fractions of the time or evaluation
+budget, whichever is larger; all evaluations use the official objective.}
 \label{fig:method}
 \end{figure}
 
-\textbf{Endpoint library.} The library holds 800 deep designs found in our own earlier runs on 237 topologies. Each is
-stored as a map from component and property to value, together with its exact quarter-turn rotations of the grid, which
-preserve the loss. Keyed by component, any design can be transplanted onto any topology; unmatched properties take the
-donor's median value. Designs of the target topology itself and its rotations are excluded. The library is a by-product of earlier
-campaigns (about 1{,}100 GPU-hours, estimated).
+\textbf{Endpoint library.} The library holds 800 deep designs from our earlier runs on 237 topologies, each stored as a
+map from component and property to value, together with its exact quarter-turn grid rotations, which preserve the loss.
+Keyed by component, a design transplants onto any topology; unmatched properties take the donor's median. Designs of the
+target topology and its rotations are excluded. The library is a by-product of earlier campaigns (an estimated
+1{,}100 GPU-hours).
 
-\textbf{Audition.} Up to 203 transplants and a set of random starts are ranked by a prior from earlier runs and refined
-in three successive-halving rounds \citep{jamieson2016successive,li2018hyperband}; the 16 best become the starting chains.
-In all ten Round~3 runs all 16 were transplants, so the library decides which basins the run explores.
+\textbf{Audition.} Up to 203 transplants and a set of random starts, ranked by a prior from earlier runs, pass three
+successive-halving rounds \citep{jamieson2016successive,li2018hyperband}; the best 16 become the chains. On the
+evaluation set all 16 were always transplants, so the library decides which basins a run explores.
 
-\textbf{Committed refinement.} Sixteen Adam chains \citep{kingma2015adam} run in sigmoid-logit coordinates of the bounded
-parameters. From 33\,\% of the budget, checked at six points up to 58\,\%, the search commits to up to two distinct
-lineages that are feasible with negative loss, and restarts their optimizer moments; if none qualifies, the population
-continues. After a commit, at 75\,\% a single leader continues alongside an annealing copy whose step size decays to
-zero, an exploit-then-explore schedule in the spirit of population-based training \citep{jaderberg2017pbt}. The annealing
-copy is a small refinement (better than the leader in 12 of 13 runs, by $0.007$ on average).
+\textbf{Committed refinement.} Sixteen Adam chains \citep{kingma2015adam} run in sigmoid-logit coordinates of the
+bounded parameters. From 33\,\% of the budget (checked at six points up to 58\,\%) the search commits to up to two
+distinct lineages that are feasible with negative loss and restarts their optimizer moments; if none qualifies, the
+population continues. After a commit, at 75\,\% one leader continues beside an annealing copy whose step size decays to
+zero, an exploit-then-explore schedule akin to population-based training \citep{jaderberg2017pbt}. The copy is a small
+refinement (better than the leader in 12 of 13 runs, by $0.007$ on average).
 
 \textbf{Relation to prior work.} Our inspiration and early baseline was the public parallel-Adam entry of
 \citet{imbernoulli2026parallel}, which transplants public-dataset designs, screens many starts and runs multi-start Adam.
-Our final method is our own implementation and differs in its starts (own library with rotations and priors), the ranked
+Our final method is our own implementation; it differs in its starts (own library with rotations and priors), the ranked
 audition, and the commit and annealing schedule.
 
 \section{How we arrived at it}
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{fig_challenge.pdf}
-\caption{(a) Best feasible loss over the four-hour budget for the final method on the ten Round~3 topologies (reference
-simulator, official seeds, H100); dotted lines mark the first commit check and the annealing phase. (b) The inherited
-incumbent against our pipeline (own endpoint library and ranked audition) on eight fresh topologies, paired by topology
-(bars: means, $+0.140$ vs $+0.001$; paired $\Delta=-0.139$, SE $0.080$, better on 7 of 8).}
+\caption{(a) Best feasible loss over the budget for the final method on the evaluation set (reference simulator,
+official seeds, H100; thin: single runs, thick: mean); dotted lines mark the first commit check and the annealing phase.
+(b) The inherited incumbent against our pipeline (own library and ranked audition) on eight fresh topologies, paired by
+topology (bars: means, $+0.140$ vs $+0.001$; paired $\Delta=-0.139$, SE $0.080$, 7 of 8 better).}
 \label{fig:challenge}
 \end{figure}
 
-\textbf{A narrow path.} The work was done by the author with AI coding agents. For the first month an agent loop (Codex,
-GPT-6.1 Sol) refined variants of the public entry. A review after Round~3 found every submission to be a variant of the same
-incumbent, compared only against it at differences of $0.02$--$0.10$ while run-to-run noise was $0.10$--$0.15$; from then on
-the incumbent was a control.
+\textbf{A narrow path.} The author worked with AI coding agents. For the first month an agent loop (Codex, GPT-6.1 Sol)
+refined variants of the public entry. A mid-challenge review found every submission to be a variant of one incumbent,
+compared only against it at differences of $0.02$--$0.10$ while run-to-run noise was $0.10$--$0.15$; from then on the
+incumbent served as a control.
 
-\textbf{From breadth to depth.} The way out came from the author's geometric picture of the problem. Think of the loss as a
-high-dimensional landscape and of a run as a ball rolling downhill: refining one incumbent only ever explores the valley the
-ball started in. The search should instead move from breadth to depth: first drop many balls at very different points to
-cover many basins, keep the ones that land deep, then spend the remaining time going to the bottom of those. Measurements
-supported this picture: the gap of $0.4$--$0.7$ to the leaders opened within the first 15 minutes, not through speed. At our endpoints every tested local move gained at most $0.005$, and the run curves have the same shape:
-a steep descent in the first half hour into one valley, then slow creep (Fig.~\ref{fig:challenge}a). We inspected
-measured search paths and slices in interactive 3D views, with each parameter on its natural geometry (tunings on circles). Fig.~\ref{fig:method} draws this
-picture: the balls are transplanted designs, and the audition is a tournament that keeps those that land deep. The first agent loop kept narrowing the path instead of exploring
-the whole solution space; a second agent (Claude Opus 5.5 and Claude Fable 5.1) implemented the picture as a pipeline and proposed the two later
-depth stages, the commit and the annealing copy. The agents differed in research behaviour, consistent with the finding
-that such traits follow the model more than the task \citep{shi2026oeb}; using both helped us. Replacing the incumbent's starts and
-screening with our library and audition improved the mean loss on eight fresh topologies by $0.14$
-(Fig.~\ref{fig:challenge}b); with the screening held fixed, enlarging the library from its third to its fourth version
-alone improved it from $+0.055$ to $+0.001$. Every
-change was compared in paired runs on identical topologies and optimizer seeds, with the comparison written down before its
-data and with variance reduction and guards against selection bias \citep{deng2013cuped,cawley2010overfitting}.
+\textbf{From breadth to depth.} The way out came from the author's geometric picture. View the loss as a
+high-dimensional landscape and a run as a ball rolling downhill: refining one incumbent explores only the valley the
+ball started in. The search should instead go from breadth to depth: drop many balls at very different points, keep
+those that land deep, and spend the remaining time reaching the bottom of those. Measurements supported this: the gap
+of $0.4$--$0.7$ to the leaders opened within the first 15 minutes and was not a speed gap, every tested local move at
+our endpoints gained at most $0.005$, and runs descend steeply into one valley within half an hour, then creep
+(Fig.~\ref{fig:challenge}a). We inspected measured search paths and slices in interactive 3D views, each parameter on
+its natural geometry (tunings on circles). Fig.~\ref{fig:method} draws the picture: the balls are transplanted designs,
+and the audition is a tournament keeping those that land deep. The first agent loop kept narrowing the path instead of
+exploring the solution space; a second agent (Claude Opus 5.5 and Claude Fable 5.1) implemented the picture as a
+pipeline and proposed the two later depth stages, the commit and the annealing copy. The agents differed in research
+behaviour, consistent with such traits following the model more than the task \citep{shi2026oeb}; using both helped us.
+Replacing the incumbent's starts and screening by our library and audition lowered the mean loss on eight fresh
+topologies by $0.14$ (Fig.~\ref{fig:challenge}b); with screening fixed, enlarging the library from its third to its
+fourth version alone moved it from $+0.055$ to $+0.001$. Every change was compared in paired runs on identical
+topologies and optimizer seeds, fixed before its data, with variance reduction and guards against selection bias
+\citep{deng2013cuped,cawley2010overfitting}.
 
 \begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{4pt}
 \caption{Paired tests during the challenge ($\Delta$ = candidate $-$ control loss at 4\,h, negative is better; $n$ =
-paired runs). Changes to the starts dominate; changes to the optimizer were at noise level or worse. The first five were
-adopted; a surrogate model did not predict held-out runs and was not built.}
+paired runs). Changes to the starts dominate; optimizer changes were at noise level or worse. The first five were
+adopted; a surrogate model failed to predict held-out runs and was not built.}
 \label{tab:tried}
 \begin{tabular}{@{}lrr@{}}
 \toprule
@@ -155,19 +156,19 @@ periodic tuning chart & $-0.016$\,(SE\,0.025) & 14\\
 \end{table}
 
 \section{What we learned}\label{sec:lessons}
-The largest lever was what the search starts from; the second was the simulator. The second became visible only after
-the deadline (Sec.~\ref{sec:after}): the unchanged final method, run on our exact faster solver, improves from $-0.419$ to
-$-0.497$ on the same topologies, seeds, GPU and wall clock (paired $\Delta=-0.079$, SE $0.022$, better on 9 of 10;
-Fig.~\ref{fig:after}a), with about five times more evaluations. Capped at the reference's evaluation count, the fast solver
-still reaches $-0.464$ ($\Delta=-0.046$, SE $0.022$, 9 of 10), so about 60\,\% of the gain comes from its corrected
-numerics (Sec.~\ref{sec:after}) and the rest from the extra evaluations.
+The largest lever was the starting point; the second, the simulator, showed only after the deadline
+(Sec.~\ref{sec:after}). The unchanged final method on our exact faster solver improves from $-0.419$ to $-0.497$ on the
+evaluation set with the same seeds, GPU and wall clock (paired $\Delta=-0.079$, SE $0.022$, 9 of 10 better;
+Fig.~\ref{fig:after}a), with about five times the evaluations. Capped at the reference's evaluation count it still
+reaches $-0.464$ ($\Delta=-0.046$, SE $0.022$, 9 of 10): about 60\,\% of the gain comes from corrected numerics, the
+rest from extra evaluations.
 
-\textbf{Compute and hardware.} The challenge used about 8{,}300 GPU-hours (A100 on the T\"ubingen Galvani cluster,
-H100 on Ferranti, a few cloud GPUs) in about 2{,}100 Slurm jobs and ten submissions, the later work about 2{,}700
-(6{,}500 measured from run logs, the rest estimated). The same method gave equal
-losses on A100 and H100 ($\Delta=+0.003\pm0.030$, 9 pairs) despite twice the steps on the H100, and local runs matched
-official scores on average ($-0.012$) but not per case (up to $0.6$).
-A limitation: all deep designs share one skeleton; we never searched the topology space broadly.
+\textbf{Compute and hardware.} The challenge took about 8{,}300 GPU-hours (A100 on T\"ubingen's Galvani cluster, H100
+on Ferranti, a few cloud GPUs) in about 2{,}100 Slurm jobs and ten submissions, the later work about 2{,}700 (6{,}500
+measured from logs, the rest estimated). The same method reached equal losses on A100 and H100
+($\Delta=+0.003\pm0.030$, 9 pairs) despite twice the steps on the H100; local runs matched official scores on average
+($-0.012$) but not per case (up to $0.6$). A limitation: all deep designs share one skeleton; we never searched the
+topology space broadly.
 
 \section{Beyond the competition}
 \label{sec:after}
@@ -175,72 +176,76 @@ A limitation: all deep designs share one skeleton; we never searched the topolog
 \centering
 \includegraphics[width=\linewidth]{fig_after.pdf}
 \caption{(a) The final method on the reference simulator and on our faster solver, and the same pipeline with a fused
-refinement loop; same ten Round~3 topologies, seeds, H100 and four hours (lines pair cases). The fused loop is
-better than the final method on the fast solver in 8 of 10 cases (paired $\Delta=-0.054$, SE $0.026$). (b) Transfer to new frequency bands at equal wall clock (2\,h, ten Round~3 topologies per band): broadband designs as
-donors, the same donors with their values shuffled within each design, and no donors (bars: medians).}
+refinement loop (evaluation set, same seeds, H100, four hours; lines pair cases). The fused loop beats the final method
+on the fast solver in 8 of 10 cases (paired $\Delta=-0.054$, SE $0.026$). (b) Transfer to new frequency bands at equal
+wall clock (2\,h, evaluation-set topologies): broadband designs as donors, the same donors with values shuffled within
+each design, and no donors (bars: means).}
 \label{fig:after}
 \end{figure}
 
-\textbf{An exact, faster solver.} We rewrote the simulator's linear-algebra core and kept its physics model: components
-are evaluated only on their own matrix entries, and the system is factorised with a fixed sparse pattern per topology and
-iteratively refined. On an H100 this gives 13--21 times the reference throughput
-and needs 0.09 instead of 3.36\,GB of working memory per evaluation. Against a double-precision-refined reference it agrees
-to about $10^{-10}$ in loss, and feasibility never differed. All 19 deep designs we checked reproduce in Finesse~3
-\citep{finesse3,brown2020pykat} (losses within $6\times10^{-5}$, powers within $10^{-10}$); this validates the
-implementation within the shared modelling assumptions, not the assumptions themselves. The solver also exposed two issues
-in the reference: relative loss errors of up to $1.5\times10^{-3}$ at points near the power limits, and missing vacuum noise at
-open circulator ports. The latter makes the deepest pruned designs of the GraviTune dataset \citep{klimesch2026gravitune}
-unphysical: with vacuum added, the best one moves from $-1.135$ to $+0.61$, and Finesse agrees.
+\textbf{An exact, faster solver.} We rewrote the simulator's linear-algebra core, keeping its physics: components are
+evaluated only on their own matrix entries, and the system is factorised with a fixed sparse pattern per topology and
+iteratively refined. On an H100 it has 13--21 times the reference throughput and needs 0.09 instead of 3.36\,GB of
+memory per evaluation; it agrees with a refined reference to about $10^{-10}$ in loss, with no feasibility difference. All 19 deep designs we checked reproduce in Finesse~3 \citep{finesse3,brown2020pykat}
+(losses within $6\times10^{-5}$, powers within $10^{-10}$), which validates the implementation, not the shared model. The solver also exposed two reference issues: relative loss errors up to
+$1.5\times10^{-3}$ near the power limits, and missing vacuum noise at open circulator ports, which makes the deepest
+pruned GraviTune designs \citep{klimesch2026gravitune} unphysical (with vacuum added, the best moves from $-1.135$ to
+$+0.61$; Finesse agrees).
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{fig_bands.pdf}
-\caption{Best design per GraviTune frequency band: ours (2\,h runs on 5--10 topologies per band; broadband from 4\,h runs),
-each re-evaluated with the reference simulator, a refined reference and our solver (152 designs: losses agree to
-$9\times10^{-5}$, no feasibility disagreement), against the best GraviTune design re-scored on the same objective, with
-pruned designs vacuum-corrected; bands ordered by lower edge. Only 4 bands have
-dedicated GraviTune runs; on the other 22 its designs come from joint
+\caption{Best design per GraviTune band: ours (2\,h runs on 5--10 topologies per band;
+broadband from 4\,h runs), each re-evaluated by three solvers (152 designs: losses agree to $9\times10^{-5}$, feasibility
+always), against the best GraviTune design re-scored on the same
+objective, pruned designs vacuum-corrected. Only 4 bands have dedicated GraviTune runs; the other 22 come from joint
 multi-band optimisation.}
 \label{fig:bands}
 \end{figure}
 
-\textbf{Deeper designs across bands.} Using broadband designs as donors, the same pipeline found, in every one of the 26
-GraviTune bands, a design deeper than the best re-scored GraviTune design (Fig.~\ref{fig:bands}), at two GPU-hours each. Examples are $-0.85$ against $-0.18$ at 29--166\,Hz, $-0.96$ against $-0.71$ at 166--954\,Hz and $-0.99$
-against $-0.88$ for supernovae. The gap is method, not compute: GraviTune's own optimizer, run on our fast
-solver at equal wall clock, stays far shallower (paired $\Delta=-0.86$ at 29--166\,Hz and $-0.92$ for supernovae, 10 of 10
-each; broadband 10 of 10). Donors beat no donors in all 30 paired Round~3 band runs, all 30 on fresh topologies never in
-the library, and 24 of 24 against no-donor runs with four times the compute. Shuffled donors recover about 29\,\% of the gain (Fig.~\ref{fig:after}b) and band designs keep 84\,\% of
-their donor's discrete pattern, consistent with transfer of a discrete skeleton followed by continuous re-tuning. On other problem families (same pipeline, equal budgets, comparisons fixed in advance), donors help on a synthetic
-market whose instances share one planted structure (success rate $0.02\to0.31$), on quantum-light state preparation in
-esQueranto \citep{armezzani2026esqueranto} ($0.53\to1.00$, faster in 109 of 120 pairs; shuffled donors recover about 60\,\%
-of the gain) and on photonic demultiplexers \citep{schubert2024invrsgym}
-($0.83\to1.00$ on the benchmark's 40\,nm grid; in all arms these designs fail at 10\,nm),
+\needspace{5\baselineskip}
+\textbf{Deeper designs across bands.} With broadband designs as donors, the same pipeline found on every one of the 26
+GraviTune bands a design deeper than GraviTune's best re-scored design (Fig.~\ref{fig:bands}), at two GPU-hours each,
+e.g.\ $-0.85$ vs $-0.18$ at 29--166\,Hz, $-0.96$ vs $-0.71$ at 166--954\,Hz and $-0.99$ vs $-0.88$ for supernovae.
+The gap is method, not compute: GraviTune's own optimizer on our fast solver at equal wall clock stays far shallower
+(paired $\Delta=-0.86$ at 29--166\,Hz, $-0.92$ for supernovae; 10/10 pairs on each of three bands). Donors beat no
+donors in 30/30 band pairs on the evaluation set, 30/30 on fresh topologies and 24/24 against four times the compute. Shuffled donors recover about 29\,\% of the gain
+(Fig.~\ref{fig:after}b), and band designs keep 84\,\% of their donor's discrete pattern: consistent with a
+discrete skeleton transferring and continuous values re-tuning. On other problem families (same pipeline, equal budgets,
+comparisons fixed in advance), donors help on a synthetic market whose instances share one planted structure (success
+rate $0.02\to0.31$), on quantum-light state preparation in esQueranto \citep{armezzani2026esqueranto} ($0.53\to1.00$,
+faster in 109 of 120 pairs; shuffled donors recover about 60\,\% of the gain) and on photonic demultiplexers
+\citep{schubert2024invrsgym} ($0.83\to1.00$ on the benchmark's 40\,nm grid; in all arms these designs fail at 10\,nm),
 but not on graph-based quantum-optics design \citep{ruizgonzalez2023pytheus}, where cold starts already succeed in
-84\,\% of runs. Cold-start success alone thus does not predict transfer. What transfers is the breadth half: adding the
-commit and annealing copy to the market and esQueranto pipelines changed no success rate, helped only cold starts on
-esQueranto and slightly lowered out-of-sample skill on the market.
+84\,\% of runs. Cold-start success alone thus does not predict transfer. What transfers is the breadth half: adding
+the commit and annealing copy to the market and esQueranto pipelines changed no success rate, helped only cold starts
+on esQueranto and slightly lowered out-of-sample skill on the market.
 
-\textbf{The physics, within the model.} Every deep design sits at the 3.5\,MW and 2\,kW power limits, below the
-passive coherent-light bound for its stored energy \citep{miao2017fundamental} by 0.8--1.05 decades in noise amplitude
-(16--21\,dB). Ablations attribute this to mirror motion: rigid masses remove $10^3$--$10^5$ of the detected signal, while
-switching off injected squeezing changes the loss by at most $10^{-3}$. This points to radiation-pressure gain \citep{kimble2001conversion,buonanno2001quantum,miao2015unstable};
-the mechanism is not yet identified. They are benchmark-feasible, not instrument-feasible. \emph{Tolerances:} under random phase errors of $10^{-6}$\,degrees (about 3\,fm), a median 88\,\% of
-perturbed copies stay feasible (interquartile range 56--100\,\%, 194 designs), and at $10^{-4}$\,degrees 44\,\%; a 10\,\%
-power margin raises feasibility under 1\,\% static errors from 28 to 100\,\% and under $10^{-4}$-degree phase errors from
-59 to 76\,\% (30 designs), at a cost of $0.018$ in loss. \emph{Realistic noise:} tuned to the benchmark's 5\,ppm component loss, at 30\,ppm with detection efficiency 0.9, 10\,\% injection loss and Voyager's thermal, seismic and Newtonian noise
-\citep{adhikari2020cryogenic,levin1998internal,pygwinc} they lose to Voyager as submitted, but re-tuned at the true loss 8
-of 8 keep $-0.54$ to $-0.71$ against Voyager under the same assumptions (Voyager not re-tuned). \emph{Stability:} all
-113 of 140 designs analysed so far are dynamically unstable, including no-donor controls and GraviTune's designs; deeper designs have more unstable modes, and local control costs depth.
+\textbf{The physics, within the model.} Every deep design sits at the 3.5\,MW and 2\,kW power limits, 0.8--1.05
+decades in noise amplitude (16--21\,dB) below the passive coherent-light bound for its stored energy
+\citep{miao2017fundamental}. Ablations attribute this to mirror motion: rigid masses remove $10^3$--$10^5$ of the
+detected signal, while switching off injected squeezing changes the loss by at most $10^{-3}$. This points to
+radiation-pressure gain \citep{kimble2001conversion,buonanno2001quantum,miao2015unstable}; the mechanism is not yet
+identified. The designs are benchmark-feasible, not instrument-feasible. \emph{Tolerances:} under random phase errors
+of $10^{-6}$\,degrees (about 3\,fm) a median 88\,\% of perturbed copies stay feasible (interquartile range
+56--100\,\%, 194 designs), at $10^{-4}$\,degrees 44\,\%; a 10\,\% power margin raises feasibility under 1\,\% static
+errors from 28 to 100\,\% and under $10^{-4}$-degree phase errors from 59 to 76\,\% (30 designs), at a cost of $0.018$.
+\emph{Realistic noise:} tuned to the benchmark's 5\,ppm component loss, at 30\,ppm with detection efficiency 0.9,
+10\,\% injection loss and Voyager's thermal, seismic and Newtonian noise \citep{adhikari2020cryogenic,levin1998internal,pygwinc}
+they lose to Voyager as submitted; re-tuned at the true loss, 8 of 8 keep $-0.54$ to $-0.71$ against Voyager under the
+same assumptions (Voyager not re-tuned). \emph{Stability:} all 113 of 140 designs analysed so far, including no-donor
+controls and GraviTune designs, are dynamically unstable; deeper ones have more unstable modes, and local control costs
+depth.
 
 \textbf{Reproducibility.} In the spirit of agent-native research artifacts \citep{liu2026agentnative}, the full
-repository (git history, code, configurations, seeds, raw results, research log) will be
-public after the embargo, readable by people and agents; every number traces to a logged run.
+repository (git history, code, configurations, seeds, raw results, predeclared comparisons, research log, verification
+data) will be public after the embargo, readable by people and agents; every number traces to a logged run.
 
 \section*{Acknowledgements}
-Special thanks to Peter Gehler for the compute support. Without it, none of this work would have been possible. We also
-thank the organizers for the simulator, the benchmark and the dataset.
+Special thanks to Peter Gehler for the compute support, without which none of this work would have been possible. We
+also thank the organizers for the simulator, benchmark and dataset.
 
-\vspace{4pt}
+\clearpage
 \small
 \bibliographystyle{unsrtnat}
 \bibliography{../references}

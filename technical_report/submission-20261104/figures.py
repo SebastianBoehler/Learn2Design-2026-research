@@ -64,7 +64,9 @@ def fig_challenge():
             y = np.array([v[t <= g].min() if (t <= g).any() else np.nan for g in grid])
             curves.append(y)
             a.plot(grid, y, color=PAL["blue2"], lw=0.6, alpha=0.45)
-        a.plot(grid, np.nanmedian(np.array(curves), axis=0), color=PAL["blue"], lw=1.8, label="median of 10 cases")
+        C = np.array(curves)
+        mean = np.where(np.isfinite(C).all(axis=0), np.nanmean(np.where(np.isfinite(C), C, 0.0), axis=0), np.nan)
+        a.plot(grid, mean, color=PAL["blue"], lw=1.8, label="mean of 10 runs")  # the challenge scores the mean
         for x, lab in ((4 * 0.33, "commit"), (4 * 0.75, "annealing")):
             a.axvline(x, color=PAL["dark"], lw=0.6, ls=":")
             a.text(x + 0.04, 0.55, lab, fontsize=7.5, color=PAL["dark"])
@@ -73,7 +75,7 @@ def fig_challenge():
         a.set_xlim(0, 4)
         a.set_xlabel("wall clock (h), H100")
         a.set_ylabel("best feasible loss")
-        a.set_title("(a) final method, 10 Round 3 topologies")
+        a.set_title("(a) final method, evaluation set (10 topologies)")
         a.legend(loc="lower left", bbox_to_anchor=(0.1, -0.02))
         # (b) incumbent vs our endpoint library, fresh panel, paired by topology
         inc = [v[0] for v in PANEL7.values()]
@@ -122,7 +124,7 @@ def fig_after():
         a.set_ylim(-0.75, -0.25)
         a.set_ylabel("loss at 4 h, H100")
         a.set_title("(a) same method, faster simulator")
-        # (b) band transfer at equal wall clock (2 h), 10 Round 3 topologies per band
+        # (b) band transfer at equal wall clock (2 h), the 10 evaluation-set topologies per band
         arms = run_rows()
         order = [("t1A", "broadband donors", PAL["blue"]), ("t1C", "shuffled donors", PAL["red2"]),
                  ("t1B", "no donors", PAL["neutral"])]
@@ -136,7 +138,7 @@ def fig_after():
                 c = i + (j - 1) * 0.24
                 b.scatter(c + rng.uniform(-0.05, 0.05, len(v)), v, s=8, color=col, lw=0, alpha=0.9,
                           label=lab if i == 0 else None, zorder=2)
-                b.plot([c - 0.08, c + 0.08], [np.median(v)] * 2, color=PAL["dark"], lw=1.2, zorder=3)
+                b.plot([c - 0.08, c + 0.08], [np.mean(v)] * 2, color=PAL["dark"], lw=1.2, zorder=3)
         b.axhline(0, color=PAL["dark"], lw=0.5)
         b.set_xticks(range(3), [l for _, l in bands])
         b.set_ylim(-1.08, 0.75)
@@ -163,7 +165,7 @@ def fig_bands():
     lab = [b.replace("continuous_", "cw").replace("narrow_post_merger", "narrow PM").replace("post_merger", "post-merger")
            .replace("_", "--") for b in bands]
     with plt.rc_context(RC):
-        fig, ax = plt.subplots(figsize=(W, 1.58))
+        fig, ax = plt.subplots(figsize=(W, 1.42))
         x = np.arange(len(bands))
         for i, b in enumerate(bands):
             ax.plot([i, i], [gt_best(b), OURS_BANDS[b]], color=PAL["neutral"], lw=1.0, zorder=1)
