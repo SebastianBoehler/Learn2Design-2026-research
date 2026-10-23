@@ -45,15 +45,15 @@ The task is to minimise the mean feasible loss $\loss=\langle\log_{10} S(f)/S_\m
 $3{\times}3$ UIFO topologies within four hours on one H100 ($S$: strain noise amplitude; $S_\mathrm{ref}$: reference
 detector), with every evaluation through the benchmark's objective \citep{learn2design2026challenge,differometor2025,dfbench2025};
 a design counts only if every component stays below its power limit. In the last public evaluation round our entry
-reached $+0.179$ (rank 17 of 67; leaders $-0.54$, $-0.44$, $-0.24$). Our final submission (629) uses the method below;
+reached $+0.179$ (rank 17 of 67; leaders $-0.54$, $-0.44$, $-0.24$). Our final submission uses the method below;
 its official score is not yet available. On that round's ten topologies (below: the evaluation set) with the official
-optimizer seeds, our H100 runs of 629 reach a mean of $-0.419$. As we developed on these topologies and the library holds
+optimizer seeds, our H100 runs of it reach a mean of $-0.419$. As we developed on these topologies and the library holds
 designs of nine of them, the fresh-topology results below are the independent test.
 
 \textbf{Contributions.} (i)~The challenge method and the measurements behind it (Secs.~\ref{sec:method}--\ref{sec:lessons}).
 After the competition (Sec.~\ref{sec:after}): (ii)~an exact solver with 13--21 times the reference throughput; (iii)~a
 vacuum-noise defect in the GraviTune dataset; (iv)~deeper designs: on fresh topologies never in our library, 27 of 32
-two-hour runs (median $-0.51$, all re-verified) beat $-0.40$, the best $3{\times}3$ design in the public challenge
+two-hour runs (mean $-0.52$, all re-verified) beat $-0.40$, the best $3{\times}3$ design in the public challenge
 dataset, and our designs beat GraviTune's best on all 26 of its bands; (v)~paired tests of when donor transfer helps,
 across bands and on other design problems.
 
@@ -61,7 +61,7 @@ across bands and on other design problems.
 \begin{figure}[!h]
 \centering
 \input{fig_landscape.tex}
-\caption{Our final method (submission 629) as breadth to depth on a schematic one-dimensional loss landscape
+\caption{Our final method as breadth to depth on a schematic one-dimensional loss landscape
 (illustrative; lower is better), with the method's real settings. Percentages are fractions of the time or evaluation
 budget, whichever is larger; all evaluations use the official objective.}
 \label{fig:method}
@@ -73,30 +73,33 @@ Keyed by component, a design transplants onto any topology; unmatched properties
 target topology and its rotations are excluded. The library is a by-product of earlier campaigns (an estimated
 1{,}100 GPU-hours).
 
-\textbf{Audition.} Up to 203 transplants and a set of random starts, ranked by a prior from earlier runs, pass three
-successive-halving rounds \citep{jamieson2016successive,li2018hyperband}; the best 16 become the chains. On the
+\textbf{Audition.} The 16 best of 1{,}024 screened random starts and up to 203 transplants, capped by each donor's prior
+from earlier runs, form 219 candidates for three successive-halving rungs of 20, 30 and 40 Adam steps
+\citep{jamieson2016successive,li2018hyperband}, cut to the 96 and then 32 lowest losses (random starts always stay).
+Sixteen chains are then admitted by loss rank shifted by the donor's prior, at most two per donor topology; on the
 evaluation set all 16 were always transplants, so the library decides which basins a run explores.
 
-\textbf{Committed refinement.} Sixteen Adam chains \citep{kingma2015adam} run in sigmoid-logit coordinates of the
-bounded parameters. From 33\,\% of the budget (checked at six points up to 58\,\%) the search commits to up to two
-distinct lineages that are feasible with negative loss and restarts their optimizer moments; if none qualifies, the
-population continues. After a commit, at 75\,\% one leader continues beside an annealing copy whose step size decays to
+\textbf{Committed refinement.} The 16 Adam chains \citep{kingma2015adam} run in sigmoid-logit coordinates of the
+bounded parameters, in two demes of eight whose three worst chains are re-seeded with library donors (on stagnation, or
+at 32\,\% and 52\,\%). From 33\,\% of the budget (checked at six points up to 58\,\%), once a chain is feasible with
+negative loss, the search commits: the two best distinct lineages restart from their best points with fresh optimizer
+moments, and re-seeding stops. Without a commit, the demes continue with within-deme selection at 50\,\% and 80\,\%. After a commit, at 75\,\% one leader continues beside an annealing copy whose step size decays to
 zero, an exploit-then-explore schedule akin to population-based training \citep{jaderberg2017pbt}. The copy is a small
 refinement (better than the leader in 12 of 13 runs, by $0.007$ on average).
 
 \textbf{Relation to prior work.} Our inspiration and early baseline was the public parallel-Adam entry of
 \citet{imbernoulli2026parallel}, which transplants public-dataset designs, screens many starts and runs multi-start Adam.
-Our final method is our own implementation; it differs in its starts (own library with rotations and priors), the ranked
-audition, and the commit and annealing schedule.
+Our final method is our own implementation and differs in its starts (own library with rotations and priors), the
+ranked audition, and the commit and annealing schedule.
 
 \section{How we arrived at it}
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{fig_challenge.pdf}
 \caption{(a) Best feasible loss over the budget for the final method on the evaluation set (reference simulator,
-official seeds, H100; thin: single runs, thick: mean); dotted lines mark the first commit check and the annealing phase.
-(b) The inherited incumbent against our pipeline (own library and ranked audition) on eight fresh topologies, paired by
-topology (bars: means, $+0.140$ vs $+0.001$; paired $\Delta=-0.139$, SE $0.080$, 7 of 8 better).}
+official seeds, H100; thin: runs, thick: mean); dotted lines: first commit check and annealing phase. (b) The inherited
+incumbent against our pipeline (own library and ranked audition) on eight fresh topologies, paired by topology (means
+$+0.140$ vs $+0.001$; paired $\Delta=-0.139$, SE $0.080$, 7 of 8 better).}
 \label{fig:challenge}
 \end{figure}
 
@@ -109,24 +112,22 @@ incumbent served as a control.
 high-dimensional landscape and a run as a ball rolling downhill: refining one incumbent explores only the valley the
 ball started in. The search should instead go from breadth to depth: drop many balls at very different points, keep
 those that land deep, and spend the remaining time reaching the bottom of those. Measurements supported this: the gap
-of $0.4$--$0.7$ to the leaders opened within the first 15 minutes and was not a speed gap, every tested local move at
-our endpoints gained at most $0.005$, and runs descend steeply into one valley within half an hour, then creep
-(Fig.~\ref{fig:challenge}a). We inspected measured search paths and slices in interactive 3D views, each parameter on
+of $0.4$--$0.7$ to the leaders opened within 15 minutes and was not a speed gap, no tested local move at our endpoints
+gained more than $0.005$, and runs fall into one valley within half an hour, then creep (Fig.~\ref{fig:challenge}a). We inspected measured search paths in interactive 3D views, each parameter on
 its natural geometry (tunings on circles). Fig.~\ref{fig:method} draws the picture: the balls are transplanted designs,
-and the audition is a tournament keeping those that land deep. The first agent loop kept narrowing the path instead of
-exploring the solution space; a second agent (Claude Opus 5.5 and Claude Fable 5.1) implemented the picture as a
-pipeline and proposed the two later depth stages, the commit and the annealing copy. The agents differed in research
-behaviour, consistent with such traits following the model more than the task \citep{shi2026oeb}; using both helped us.
+and the audition is a tournament keeping those that land deep. The first agent loop kept narrowing the path; a second agent (Claude Opus 5.5 and Claude Fable 5.1) implemented the picture as a
+pipeline and proposed the two later depth stages, the commit and the annealing copy. The agents differed in research behaviour, as
+such traits follow the model more than the task \citep{shi2026oeb}; using both helped.
 Replacing the incumbent's starts and screening by our library and audition lowered the mean loss on eight fresh
 topologies by $0.14$ (Fig.~\ref{fig:challenge}b); with screening fixed, enlarging the library from its third to its
-fourth version alone moved it from $+0.055$ to $+0.001$. Every change was compared in paired runs on identical
-topologies and optimizer seeds, fixed before its data, with variance reduction and guards against selection bias
-\citep{deng2013cuped,cawley2010overfitting}.
+fourth version alone moved it from $+0.055$ to $+0.001$.
 
 \begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{4pt}
 \caption{Paired tests during the challenge ($\Delta$ = candidate $-$ control loss at 4\,h, negative is better; $n$ =
-paired runs). Changes to the starts dominate; optimizer changes were at noise level or worse. The first five were
+paired runs on the same topologies and optimizer seeds, each comparison fixed before its data, with variance reduction
+and guards against selection bias \citep{deng2013cuped,cawley2010overfitting}). Changes to the starts dominate;
+optimizer changes were at noise level or worse. The first five were
 adopted; a surrogate model failed to predict held-out runs and was not built.}
 \label{tab:tried}
 \begin{tabular}{@{}lrr@{}}
@@ -242,7 +243,7 @@ repository (git history, code, configurations, seeds, raw results, predeclared c
 data) will be public after the embargo, readable by people and agents; every number traces to a logged run.
 
 \section*{Acknowledgements}
-Special thanks to Peter Gehler for the compute support, without which none of this work would have been possible. We
+Special thanks to Prof.\ Dr.\ Peter Gehler (T\"ubingen AI Center) for the compute support, without which none of this work would have been possible. We
 also thank the organizers for the simulator, benchmark and dataset.
 
 \clearpage
