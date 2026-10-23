@@ -212,31 +212,31 @@ multi-band optimisation.}
 \needspace{5\baselineskip}
 \textbf{Deeper designs across bands.} With broadband designs as donors, the same pipeline found a design deeper than
 GraviTune's best on every one of its 26 bands, at two GPU-hours each (Fig.~\ref{fig:bands}b); the margin is wide on most
-bands and narrow only on a few at the lowest frequencies. The gap is method, not compute: GraviTune's own optimizer, run
-on our fast solver for the same time, stays far shallower in every paired run. Donors beat no donors in every paired band
+bands, as at 29--166\,Hz ($-0.85$ against $-0.18$), and narrow only on a few at the lowest frequencies. The gap is method, not compute: GraviTune's own optimizer, run
+on our fast solver for the same time, stays far shallower in every paired run (by about $0.9$ on average). Donors beat no donors in every paired band
 run, on the evaluation set and on fresh topologies alike, even against four times the compute. Shuffled donors recover
-under a third of the gain (Fig.~\ref{fig:bands}a), and band designs keep most of their donor's discrete pattern,
+about 29\,\% of the gain (Fig.~\ref{fig:bands}a), and band designs keep most of their donor's discrete pattern,
 consistent with a discrete skeleton transferring while continuous values re-tune.
 
 \textbf{Other design problems.} With the same pipeline, equal budgets and comparisons fixed in advance, donors also help
 where neighbouring problems share structure: on a synthetic trading market with a planted optimum, where they raise the
-success rate from almost none to about a third; on quantum-light state preparation in esQueranto
-\citep{armezzani2026esqueranto}, where every donor run succeeds against about half of cold starts and shuffled donors
-recover only part of the gain; and on photonic demultiplexers \citep{schubert2024invrsgym}, though there all arms'
+success rate from 2\,\% to 31\,\%; on quantum-light state preparation in esQueranto
+\citep{armezzani2026esqueranto}, where every donor run succeeds against 53\,\% of cold starts and shuffled donors
+recover about 60\,\% of the gain; and on photonic demultiplexers \citep{schubert2024invrsgym}, though there all arms'
 designs meet the spec only on the benchmark's coarse grid. Donors do not help on graph-based quantum-optics design
-\citep{ruizgonzalez2023pytheus}, where cold starts already succeed in most runs, yet photonics shows that cold-start
+\citep{ruizgonzalez2023pytheus}, where cold starts already succeed in 84\,\% of runs, yet photonics shows that cold-start
 success alone does not predict transfer. What transfers is the breadth half: adding the commit and annealing copy to the
 market and esQueranto pipelines changed no success rate, helped only cold starts and slightly hurt out-of-sample skill.
 
 \textbf{The physics, within the model.} Every deep design sits at its power limits and beats the passive coherent-light
-bound for its stored energy \citep{miao2017fundamental} by about a decade in noise amplitude. Ablations attribute this to
+bound for its stored energy \citep{miao2017fundamental} by 0.8--1.05 decades in noise amplitude (16--21\,dB). Ablations attribute this to
 mirror motion: rigid masses remove most of the detected signal, while switching off injected squeezing changes almost
 nothing. This points to radiation-pressure gain \citep{kimble2001conversion,buonanno2001quantum,miao2015unstable}; the
 mechanism is not yet identified. The designs are benchmark-feasible, not instrument-feasible. They are sensitive:
-femtometre-scale phase errors already make some perturbed copies infeasible, and a 10\,\% power margin restores
-feasibility under static errors at a small cost in loss. They are tuned to the benchmark's component loss: with realistic
+phase errors of about 3\,fm already make 12\,\% of perturbed copies infeasible (median over 194 designs), and a
+10\,\% power margin restores feasibility under 1\,\% static errors at a cost of $0.018$ in loss. They are tuned to the benchmark's component loss: with realistic
 loss and Voyager's classical noise \citep{adhikari2020cryogenic,levin1998internal,pygwinc} they lose to Voyager as
-submitted, but re-tuned they stay half a decade or more ahead of a Voyager under the same assumptions. And every design
+submitted, but re-tuned they stay $0.54$--$0.71$ decades ahead of a Voyager under the same assumptions. And every design
 analysed so far, including no-donor controls and GraviTune's, is dynamically unstable.
 
 \section*{Acknowledgements}
