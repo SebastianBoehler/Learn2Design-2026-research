@@ -1640,3 +1640,4 @@
   * Smoke caveat: no CPU smoke locked, so the commit path after a Z5 archive or Z2 self-library admission is untested on
     real budgets. Check the first finished jobs of every arm before reading anything.
   Submitted: Ferranti 483766–483905 (l2d-zs-<arm>-<topo>, outputs fused2-zs/runs/).
+- 22:30 Berlin (Oct 23): 629 vs 449 fresh-topology interim, 14/20 pairs: 449 mean +0.266, 629 mean −0.395, paired Δ −0.661 (SE 0.086), 629 better on 13/14, 629 below −0.399 on 9/14; 11 runs still running.
