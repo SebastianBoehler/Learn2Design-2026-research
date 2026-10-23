@@ -1619,3 +1619,24 @@
   * Galvani 629/449 fresh test: 2 running. The first finished, fresh629-734878586, reached +0.405 (single topology;
     no reading until the pairs are in).
 - 14:25 Berlin (Oct 23): **629 vs 449 fresh-topology interim (8/20 pairs, Galvani A100):** 449 mean +0.317, 629 mean −0.350, paired Δ −0.667 (SE 0.118), 629 better on 7/8; 629 below −0.399 on 5/8. Not final.
+- 17:30 Berlin (Oct 23): **Predeclared and queued: zero-shot (no-donor) pilot** (human: "Build and queue all three
+  no-donor arms… yes pls add" Z4/Z5).
+  * Protocol: docs/research/2026-10-23-zero-shot-protocol.md. Code: commit 0515e6cc (zero_shot.py, zs_samplers.py,
+    zs_audition.py, zs_deflate.py, zs_cli.py, homotopy_runner.py; defaults bit-identical to S2fTX, tests 11/11).
+  * Arms:
+    - B: empty library;
+    - A: library v1;
+    - Z1: structure prior;
+    - Z2: power homotopy, 30 % of the budget at 4× limits, then a self-library at official limits;
+    - Z3: wide physics-sampled audition;
+    - Z4: Z3 + MLSL dedup;
+    - Z5: deflation / basin flooding.
+  * Grid: 20 fresh pilot topologies (pilot_topos 1–20, none in library v1's orbits), broadband, 2 h, seed 2026102301,
+    140 runs.
+  * Readouts: per arm paired Δ vs B, share of the A−B gap closed (ratio of sums, 10k topology bootstrap, 95 % CI),
+    wins/losses, motif rates, basin and dedup counts. No cutoffs.
+  * Ferranti H100 (busy since the outage; Galvani A100s are saturated), separate deploy dir `fused2-zs` (code sha256 of
+    fused_runner.py a712e53e…), exclude mlcbm003/004, 2:50 h.
+  * Smoke caveat: no CPU smoke locked, so the commit path after a Z5 archive or Z2 self-library admission is untested on
+    real budgets. Check the first finished jobs of every arm before reading anything.
+  Submitted: Ferranti 483766–483905 (l2d-zs-<arm>-<topo>, outputs fused2-zs/runs/).
