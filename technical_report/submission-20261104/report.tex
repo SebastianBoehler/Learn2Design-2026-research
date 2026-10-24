@@ -48,8 +48,9 @@ detector), with every evaluation through the benchmark's objective \citep{learn2
 a design counts only if every component stays below its power limit. In the last public evaluation round our entry
 reached $+0.179$ (rank 17 of 67; leaders $-0.54$, $-0.44$, $-0.24$). Our final submission uses the method below;
 its official score is not yet available. On that round's ten topologies (below: the evaluation set) with the official
-optimizer seeds, our H100 runs of it reach a mean of $-0.419$. As we developed on these topologies and the library holds
-designs of nine of them, the fresh-topology results below are the independent test.
+optimizer seeds, our H100 runs of it reach a mean of $-0.419$. As we developed on these topologies, we also tested on 20
+fresh ones: $-0.39$ against $+0.25$ for our inherited incumbent (paired $\Delta=-0.64$, 95\,\% CI $[-0.77,-0.51]$, 19 of
+20 better; Fig.~\ref{fig:challenge}).
 
 \textbf{Contributions.} (i)~The challenge method and the measurements behind it (Secs.~\ref{sec:method}--\ref{sec:lessons}).
 After the competition (Sec.~\ref{sec:after}): (ii)~an exact solver with 13--21 times the reference throughput; (iii)~a
@@ -71,8 +72,7 @@ budget, whichever is larger; all evaluations use the official objective.}
 \textbf{Endpoint library.} The library holds 800 deep designs from our earlier runs on 237 topologies, each stored as a
 map from component and property to value, together with its exact quarter-turn grid rotations, which preserve the loss.
 Keyed by component, a design transplants onto any topology; unmatched properties take the donor's median. Designs of the
-target topology and its rotations are excluded. The library is a by-product of earlier campaigns (an estimated
-1{,}100 GPU-hours).
+target topology and its rotations are excluded. It is a by-product of earlier campaigns (about 1{,}100 GPU-hours).
 
 \textbf{Audition.} The 16 best of 1{,}024 screened random starts and up to 203 transplants, capped by each donor's prior
 from earlier runs, form 219 candidates for three successive-halving rungs of 20, 30 and 40 Adam steps
@@ -97,10 +97,10 @@ ranked audition, and the commit and annealing schedule.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{fig_challenge.pdf}
-\caption{(a) Best feasible loss over the budget for the final method on the evaluation set (reference simulator,
-official seeds, H100; thin: runs, thick: mean); dotted lines: first commit check and annealing phase. (b) The inherited
-incumbent against our pipeline (own library and ranked audition) on eight fresh topologies, paired by topology (means
-$+0.140$ vs $+0.001$; paired $\Delta=-0.139$, SE $0.080$, 7 of 8 better).}
+\caption{The final method on 20 fresh topologies never used in development (reference simulator, 4\,h, one optimizer
+seed, A100). (a) Best feasible loss over the budget (thin: runs, thick: mean); dotted lines: first commit check and
+annealing phase. (b) Inherited incumbent against the final method on the same topologies and seed (bars: means). One run,
+whose audition hit its time cap on the slower A100, stays above zero.}
 \label{fig:challenge}
 \end{figure}
 
@@ -119,8 +119,8 @@ its natural geometry (tunings on circles). Fig.~\ref{fig:method} draws the pictu
 and the audition is a tournament keeping those that land deep. The first agent loop kept narrowing the path; a second agent (Claude Opus 5.5 and Claude Fable 5.1) implemented the picture as a
 pipeline and proposed the two later depth stages, the commit and the annealing copy. The agents differed in research behaviour, as
 such traits follow the model more than the task \citep{shi2026oeb}; using both helped.
-Replacing the incumbent's starts and screening by our library and audition lowered the mean loss on eight fresh
-topologies by $0.14$ (Fig.~\ref{fig:challenge}b); with screening fixed, enlarging the library from its third to its
+During development, replacing the incumbent's starts and screening by our library and audition lowered the mean loss
+on eight fresh topologies by $0.14$; with screening fixed, enlarging the library from its third to its
 fourth version alone moved it from $+0.055$ to $+0.001$.
 
 \begin{table}[t]

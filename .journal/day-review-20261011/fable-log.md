@@ -1641,3 +1641,14 @@
     real budgets. Check the first finished jobs of every arm before reading anything.
   Submitted: Ferranti 483766–483905 (l2d-zs-<arm>-<topo>, outputs fused2-zs/runs/).
 - 22:30 Berlin (Oct 23): 629 vs 449 fresh-topology interim, 14/20 pairs: 449 mean +0.266, 629 mean −0.395, paired Δ −0.661 (SE 0.086), 629 better on 13/14, 629 below −0.399 on 9/14; 11 runs still running.
+- 09:30 Berlin (Oct 24): **629 vs 449 on 20 fresh topologies complete** (Galvani A100, seed 2026102201, 4 h,
+  reference simulator, exact packages).
+  * Means: 449 +0.250, 629 −0.394. Paired Δ −0.644 (SE 0.066, bootstrap 95 % CI [−0.77, −0.51]); 629 better on 19/20.
+  * 629 below −0.399 on 12/20; 449 on 0/20.
+  * Every 629 run hit an OOM at the value warm-up chunk 32 on the 40 GB A100 and fell back to chunk 8. One run
+    (734878586) had its audition hit the 1,800 s cap before any rung ("natives kept", no transplants) and ended at
+    +0.405.
+  * The fresh-topology mean (−0.394) is close to the evaluation-set mean (−0.419), so the development-set number was not
+    inflated.
+  * Report: Fig. 2 rebuilt from these runs; Sec. 1 states the independent test.
+  * Raw: fused2/data/results/fresh-629-449.

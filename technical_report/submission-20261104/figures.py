@@ -7,7 +7,8 @@ Data sources (all from our logged runs):
 * r3_s2ft_reference.json: S2fT, original Differometor, H100, the 10 Round 3 topologies with official optimizer seeds,
   4 h (Ferranti r3s2ft-*, pulled Oct 17; extracted from .journal/day-review-20261011/tools/fer-rows.json).
 * FAST_S2FT / FAST_S2FTX: same topologies, seeds, GPU and wall clock on differometor-fast (Ferranti fr3-c*-o, s2ftx-c*-o).
-* PANEL7: fresh panel 7, 4 h, optimizer seed 20261013, incumbent (exact 449) vs our endpoint-library arm MAL3-v4
+* fresh-629-449: final method vs inherited incumbent on 20 fresh pilot topologies (Galvani A100, seed 2026102201, 4 h).
+* PANEL7 (no longer plotted): fresh panel 7, 4 h, optimizer seed 20261013, incumbent (exact 449) vs our endpoint-library arm MAL3-v4
   (docs/research/2026-10-09-claude-continuation.md, x13 table).
 * Band runs: .journal/day-review-20261011/fused2/data/results/galvani-20261021.jsonl (t1A/t1B/t1C, 2 h).
 * Band designs: verified rows in .journal/day-review-20261011/fused2/data/verify/ (t2_all, t1_bands, r3_fac1).
@@ -51,46 +52,60 @@ def verified_bands():
     return best
 
 
+FRESH = ROOT / ".journal/day-review-20261011/fused2/data/results/fresh-629-449"
+
+
+def fresh_runs():
+    """Final method (629) and inherited incumbent (449) on 20 fresh topologies, same seed, A100, 4 h."""
+    out = defaultdict(dict)
+    for f in FRESH.glob("fresh*/result.json"):
+        r = json.load(open(f))
+        out[r["topology_seed"]][f.parent.name[5:8]] = r
+    return {t: v for t, v in out.items() if len(v) == 2}
+
+
 def fig_challenge():
-    ref = json.load(open(OUT / "r3_s2ft_reference.json"))
+    runs = fresh_runs()
     with plt.rc_context(RC):
         fig, (a, b) = plt.subplots(1, 2, figsize=(W, 1.68), gridspec_kw=dict(width_ratios=[1.45, 1.0]))
-        # (a) anytime best feasible loss of the final method, original simulator, 4 h
+        # (a) anytime best feasible loss of the final method on fresh topologies, original simulator, 4 h
         grid = np.linspace(0, 4, 241)
         curves = []
-        for c, r in sorted(ref.items(), key=lambda kv: int(kv[0])):
-            t = np.array([p[0] for p in r["curve"]]) / 3600
-            v = np.array([p[1] for p in r["curve"]])
-            y = np.array([v[t <= g].min() if (t <= g).any() else np.nan for g in grid])
+        for t in sorted(runs):
+            c = runs[t]["629"]["curve"]
+            tt = np.array([p[0] for p in c]) / 3600
+            v = np.array([p[1] for p in c])
+            y = np.array([v[tt <= g].min() if (tt <= g).any() else np.nan for g in grid])
             curves.append(y)
             a.plot(grid, y, color=PAL["blue2"], lw=0.6, alpha=0.45)
         C = np.array(curves)
         mean = np.where(np.isfinite(C).all(axis=0), np.nanmean(np.where(np.isfinite(C), C, 0.0), axis=0), np.nan)
-        a.plot(grid, mean, color=PAL["blue"], lw=1.8, label="mean of 10 runs")  # the challenge scores the mean
+        a.plot(grid, mean, color=PAL["blue"], lw=1.8, label=f"mean of {len(curves)} runs")  # the challenge scores the mean
         for x, lab in ((4 * 0.33, "commit"), (4 * 0.75, "annealing")):
             a.axvline(x, color=PAL["dark"], lw=0.6, ls=":")
-            a.text(x + 0.04, 0.55, lab, fontsize=7.5, color=PAL["dark"])
+            a.text(x + 0.04, 0.64, lab, fontsize=7.5, color=PAL["dark"], va="center")
         a.axhline(0, color=PAL["dark"], lw=0.5)
-        a.set_ylim(-0.75, 0.75)
+        a.set_ylim(-0.8, 0.75)
         a.set_xlim(0, 4)
-        a.set_xlabel("wall clock (h), H100")
+        a.set_xlabel("wall clock (h), A100")
         a.set_ylabel("best feasible loss")
-        a.set_title("(a) final method, evaluation set (10 topologies)")
+        a.set_title(f"(a) final method, {len(curves)} fresh topologies")
         a.legend(loc="lower left", bbox_to_anchor=(0.1, -0.02))
-        # (b) incumbent vs our endpoint library, fresh panel, paired by topology
-        inc = [v[0] for v in PANEL7.values()]
-        lib = [v[1] for v in PANEL7.values()]
-        for x0, x1 in zip(inc, lib):
+        # (b) inherited incumbent vs final method on the same fresh topologies, paired
+        ts = sorted(runs)
+        inc = [runs[t]["449"]["best"] for t in ts]
+        fin = [runs[t]["629"]["best"] for t in ts]
+        for x0, x1 in zip(inc, fin):
             b.plot([0, 1], [x0, x1], color=PAL["neutral"], lw=0.9, zorder=1)
         b.scatter(np.zeros(len(inc)), inc, color=PAL["red"], s=14, zorder=2)
-        b.scatter(np.ones(len(lib)), lib, color=PAL["blue"], s=14, zorder=2)
-        for x, vals in ((0, inc), (1, lib)):
+        b.scatter(np.ones(len(fin)), fin, color=PAL["blue"], s=14, zorder=2)
+        for x, vals in ((0, inc), (1, fin)):
             b.plot([x - 0.14, x + 0.14], [np.mean(vals)] * 2, color=PAL["dark"], lw=1.6, zorder=3)
         b.axhline(0, color=PAL["dark"], lw=0.5)
-        b.set_xticks([0, 1], ["inherited\nincumbent", "own library\n+ audition"])
+        b.set_xticks([0, 1], ["inherited\nincumbent", "final\nmethod"])
         b.set_xlim(-0.4, 1.4)
         b.set_ylabel("loss at 4 h (lower is better)")
-        b.set_title("(b) changing the starts")
+        b.set_title("(b) same fresh topologies, paired")
         fig.savefig(OUT / "fig_challenge.pdf")
         plt.close(fig)
 
