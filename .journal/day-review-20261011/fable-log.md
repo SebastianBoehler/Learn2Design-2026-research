@@ -1666,3 +1666,11 @@
 - Photonics 20 nm interim (130/160): every arm locks at 20 nm (cold 1.00, restarts 1.00, library 1.00, shuffled
   0.87). Library median evaluations to lock 1,882 vs cold 2,114 (23/35 faster, p 0.09). The 10 nm survival check is
   running. analyze.py fix: the --fine upsampling factor now follows the design grid (2× from 20 nm, 4× from 40 nm).
+- 18:20 Berlin (Oct 24): **O2 20 nm interim with the 10 nm check (130/160 runs).**
+  * Lock rate at 20 nm: cold, restarts and library 1.00; shuffled 0.87.
+  * Survival at 10 nm: cold 0/35, restarts 2/30, library 0/35, shuffled 6/26.
+  * Median 10 nm metric: library −1.67, restarts −1.56, cold −1.26, shuffled −0.93 (lock threshold 0; the 40 nm
+    campaign gave −20…−46).
+  * Reading so far: optimising at 20 nm brings designs much closer to physical, but most still fail at 10 nm, and
+    donors give no physical-transfer advantage. Their only gain is ~11 % fewer evaluations to the 20 nm lock (p 0.09).
+  * The report keeps "transfer on the benchmark's coarse grid only". Final numbers follow when the last job finishes.

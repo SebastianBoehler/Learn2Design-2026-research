@@ -1,0 +1,74 @@
+{
+ "arms": {
+  "cold": {
+   "runs": 35,
+   "lock_rate": 1.0,
+   "median_evals_to_lock": 2114.0,
+   "median_best": 0.10388985276222229,
+   "median_elapsed_s": 98395.04,
+   "survive_10nm": 0.0
+  },
+  "restarts": {
+   "runs": 30,
+   "lock_rate": 1.0,
+   "median_evals_to_lock": 2180.0,
+   "median_best": 0.12329928204417229,
+   "median_elapsed_s": 96497.91,
+   "survive_10nm": 0.06666666666666667
+  },
+  "library": {
+   "runs": 35,
+   "lock_rate": 1.0,
+   "median_evals_to_lock": 1882.0,
+   "median_best": 0.14054420590400696,
+   "median_elapsed_s": 98116.76,
+   "survive_10nm": 0.0
+  },
+  "shuffled": {
+   "runs": 30,
+   "lock_rate": 0.8666666666666667,
+   "median_evals_to_lock": 3584.0,
+   "median_best": 0.02805898990482092,
+   "median_elapsed_s": 97308.72,
+   "survive_10nm": 0.23076923076923078
+  }
+ },
+ "paired": {
+  "library_vs_cold": {
+   "pairs": 35,
+   "wins": 23,
+   "losses": 12,
+   "ties": 0,
+   "p": 0.08953107893466952
+  },
+  "library_vs_restarts": {
+   "pairs": 30,
+   "wins": 22,
+   "losses": 8,
+   "ties": 0,
+   "p": 0.016124801710247997
+  },
+  "library_vs_shuffled": {
+   "pairs": 30,
+   "wins": 30,
+   "losses": 0,
+   "ties": 0,
+   "p": 1.862645149230957e-09
+  },
+  "shuffled_vs_cold": {
+   "pairs": 30,
+   "wins": 0,
+   "losses": 30,
+   "ties": 0,
+   "p": 1.862645149230957e-09
+  }
+ },
+ "decision": {
+  "c1_effect": false,
+  "c2_paired_vs_cold": false,
+  "c3_shuffled_control": true,
+  "c4_vs_restarts": true,
+  "budget_ok": true,
+  "verdict": "transfer not supported"
+ }
+}
