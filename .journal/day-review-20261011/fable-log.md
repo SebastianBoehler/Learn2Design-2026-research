@@ -1652,3 +1652,17 @@
     inflated.
   * Report: Fig. 2 rebuilt from these runs; Sec. 1 states the independent test.
   * Raw: fused2/data/results/fresh-629-449.
+- 17:50 Berlin (Oct 24): **Zero-shot pilot split across clusters** (human: "yes move them").
+  * Why: Ferranti ran 1 of our jobs at a time (109 pending on priority).
+  * Cancelled our 105 pending Ferranti jobs: the 15 topologies with all 7 arms unstarted. Resubmitted them unchanged on
+    Galvani A100 as 3001284–3001388.
+  * Galvani setup:
+    - fused2-zs is copied from Ferranti (fused_runner.py a712e53e…);
+    - differometor-fast-zs/src is a byte-identical copy of Ferranti's solver (per-file sha256 checked; Galvani's own
+      sb/differometor-fast differs and is not used);
+    - jax/jaxlib 0.9.0.1 and numpy 2.4.6 on both.
+  * Pairing stays within a topology: all 7 arms of a topology run on the same hardware. 5 topologies run on H100
+    (Ferranti), 15 on A100 (Galvani). The hardware is recorded per run, and the analysis reports both subsets.
+- Photonics 20 nm interim (130/160): every arm locks at 20 nm (cold 1.00, restarts 1.00, library 1.00, shuffled
+  0.87). Library median evaluations to lock 1,882 vs cold 2,114 (23/35 faster, p 0.09). The 10 nm survival check is
+  running. analyze.py fix: the --fine upsampling factor now follows the design grid (2× from 20 nm, 4× from 40 nm).

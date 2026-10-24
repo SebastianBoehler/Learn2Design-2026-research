@@ -62,7 +62,8 @@ def add_fine(res: dict, cache_path: str):
         ck = "|".join(map(str, key))
         if ck not in cache:
             rho = P.unpack(r["design_hex"], r["shape"])
-            cache[ck] = P.evaluate_design(P.upsample(rho, 4), *r["lam_nm"], grid_nm=10)["eval_metric"]
+            factor = P.design_shape(10)[0] // rho.shape[0]  # 4 from the 40 nm grid, 2 from 20 nm
+            cache[ck] = P.evaluate_design(P.upsample(rho, factor), *r["lam_nm"], grid_nm=10)["eval_metric"]
             json.dump(cache, open(cache_path, "w"))
         r["lock_10nm"] = cache[ck] >= 0
 
