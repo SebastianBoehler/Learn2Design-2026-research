@@ -49,8 +49,8 @@ a design counts only if every component stays below its power limit. In the last
 reached $+0.179$ (rank 17 of 67; leaders $-0.54$, $-0.44$, $-0.24$). Our final submission uses the method below;
 its official score is not yet available. On that round's ten topologies (below: the evaluation set) with the official
 optimizer seeds, our H100 runs of it reach a mean of $-0.419$. As we developed on these topologies, we also tested on 20
-fresh ones: $-0.39$ against $+0.25$ for our inherited incumbent (paired $\Delta=-0.64$, 95\,\% CI $[-0.77,-0.51]$, 19 of
-20 better; Fig.~\ref{fig:challenge}).
+fresh ones never used in development: the mean is $-0.39$, and 12 of 20 runs beat the best $3{\times}3$ design in the
+public challenge dataset (Fig.~\ref{fig:challenge}).
 
 \textbf{Contributions.} (i)~The challenge method and the measurements behind it (Secs.~\ref{sec:method}--\ref{sec:lessons}).
 After the competition (Sec.~\ref{sec:after}): (ii)~an exact solver with 13--21 times the reference throughput; (iii)~a
@@ -99,8 +99,8 @@ ranked audition, and the commit and annealing schedule.
 \includegraphics[width=\linewidth]{fig_challenge.pdf}
 \caption{The final method on 20 fresh topologies never used in development (reference simulator, 4\,h, one optimizer
 seed, A100). (a) Best feasible loss over the budget (thin: runs, thick: mean); dotted lines: first commit check and
-annealing phase. (b) Inherited incumbent against the final method on the same topologies and seed (bars: means). One run,
-whose audition hit its time cap on the slower A100, stays above zero.}
+annealing phase. (b) Final loss per topology, sorted (mean $-0.39$); dashed: the best $3{\times}3$ design in the public challenge
+dataset ($-0.40$). The one run above zero had its audition stopped by the time cap on the slower A100.}
 \label{fig:challenge}
 \end{figure}
 
@@ -119,9 +119,6 @@ its natural geometry (tunings on circles). Fig.~\ref{fig:method} draws the pictu
 and the audition is a tournament keeping those that land deep. The first agent loop kept narrowing the path; a second agent (Claude Opus 5.5 and Claude Fable 5.1) implemented the picture as a
 pipeline and proposed the two later depth stages, the commit and the annealing copy. The agents differed in research behaviour, as
 such traits follow the model more than the task \citep{shi2026oeb}; using both helped.
-During development, replacing the incumbent's starts and screening by our library and audition lowered the mean loss
-on eight fresh topologies by $0.14$; with screening fixed, enlarging the library from its third to its
-fourth version alone moved it from $+0.055$ to $+0.001$.
 
 \begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{4pt}
@@ -157,6 +154,7 @@ periodic tuning chart & $-0.016$\,(SE\,0.025) & 14\\
 \end{tabular}
 \end{table}
 
+\needspace{6\baselineskip}
 \section{What we learned}\label{sec:lessons}
 \begin{wrapfigure}{r}{0.43\linewidth}
 \vspace{-12pt}

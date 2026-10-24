@@ -91,21 +91,19 @@ def fig_challenge():
         a.set_ylabel("best feasible loss")
         a.set_title(f"(a) final method, {len(curves)} fresh topologies")
         a.legend(loc="lower left", bbox_to_anchor=(0.1, -0.02))
-        # (b) inherited incumbent vs final method on the same fresh topologies, paired
-        ts = sorted(runs)
-        inc = [runs[t]["449"]["best"] for t in ts]
-        fin = [runs[t]["629"]["best"] for t in ts]
-        for x0, x1 in zip(inc, fin):
-            b.plot([0, 1], [x0, x1], color=PAL["neutral"], lw=0.9, zorder=1)
-        b.scatter(np.zeros(len(inc)), inc, color=PAL["red"], s=14, zorder=2)
-        b.scatter(np.ones(len(fin)), fin, color=PAL["blue"], s=14, zorder=2)
-        for x, vals in ((0, inc), (1, fin)):
-            b.plot([x - 0.14, x + 0.14], [np.mean(vals)] * 2, color=PAL["dark"], lw=1.6, zorder=3)
+        # (b) final loss per fresh topology, sorted, against the best 3x3 design in the public challenge dataset
+        fin = np.sort([runs[t]["629"]["best"] for t in runs])
+        x = np.arange(len(fin))
+        b.scatter(x, fin, color=[PAL["blue"] if v < -0.399 else PAL["blue2"] for v in fin], s=14, zorder=2)
+        b.axhline(-0.399, color=PAL["red"], lw=0.9, ls="--", zorder=1)
+        b.text(-0.5, -0.399 + 0.05, "best public-dataset design", ha="left", fontsize=7, color=PAL["red"])
         b.axhline(0, color=PAL["dark"], lw=0.5)
-        b.set_xticks([0, 1], ["inherited\nincumbent", "final\nmethod"])
-        b.set_xlim(-0.4, 1.4)
-        b.set_ylabel("loss at 4 h (lower is better)")
-        b.set_title("(b) same fresh topologies, paired")
+        b.set_ylim(-0.8, 0.5)
+        b.set_xticks([])
+        b.set_xlim(-0.8, len(fin) - 0.2)
+        b.set_xlabel("fresh topologies, sorted")
+        b.set_ylabel("loss at 4 h")
+        b.set_title("(b) final loss per topology")
         fig.savefig(OUT / "fig_challenge.pdf")
         plt.close(fig)
 
