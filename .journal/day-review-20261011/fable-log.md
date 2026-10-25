@@ -1709,3 +1709,21 @@
 - 209 jobs via `lab/transfer/submit_stages.sh`, prefix `l2d-o6`, from `sb/transfer/o6-20261025`, PY `.venv-o4`;
   v100-galvani,2080-galvani, gpu:1 (idle, CPU JAX), 4 CPU, 16G, 16 h, excl. cn[060,201,207,213,232,241].
 - Stage A (72 archive/ref jobs) 3002651–3002722 → B (merge, 1 job) → C (136 test jobs, last 3002859), afterok chain.
+- 09:55 Berlin (Oct 25): **O6 QAOA MaxCut transfer campaign queued** (human: "Yes queue", relayed by the main session;
+  "Yes" here).
+  * Code a297065a + 351680c2. Protocol: docs/research/2026-10-25-o6-qaoa-protocol.md. Gate passed at p 6/8/10
+    (p_lock 0.04–0.12 on 12/12 graph-depths).
+  * Deploy dir: Galvani `sb/transfer/o6-20261025` (mode 700). PY = `sb/transfer/repo/.venv-o4/bin/python`, used
+    read-only (jax 0.7.2). O6 tests 14/14 pass there.
+  * Slurm: v100-galvani,2080-galvani, partition QoS gpunormal, gres gpu:1 (idle, CPU JAX), 4 CPUs, 16 GB, 16 h.
+    Excludes galvani-cn[060,201,207,213,232,241].
+  * **209 jobs:**
+    - A: 3002651–3002722 (36 archive shards + 36 reference shards);
+    - B: 3002723 (merge);
+    - C: 3002724–3002859 (136 test shards; 24 graphs × 6 arms × 5 seeds × 3 depths = 2,160 runs).
+    - IDs: sb/transfer/o6-20261025/submitted.txt. 10 A jobs were running at 09:52.
+  * **Incident:** a second submit_stages call (09:50) added 89 duplicate jobs before hitting the gpunormal
+    MaxSubmitPU 300 cap. They are 72 A, 1 B (3002933) and 16 C. All are held (JobHeldUser); none ran. List:
+    sb/transfer/o6-20261025/duplicates-20261025T0950.txt. Cancellation awaits explicit approval.
+  * Estimate: 240 job-h A + 479 job-h C (2× margin), max ~6 h per job. Expected finish Oct 26 evening to Oct 27,
+    depending on concurrency (10 running now; cap 36).
