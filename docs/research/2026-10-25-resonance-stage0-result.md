@@ -85,7 +85,7 @@ operating point, including the interferometric routing phases.
   detector port sits near the solver's noise floor: load 1.02–1.05, penalty ≤ 0.05, negligible against gaps of
   about 5. Two designs had lasers at the 200 W bound, so their rescale stopped below the target load.
 
-## Follow-up: can the routing phases be acquired one at a time? (predeclared Oct 25, ~14:30, before running)
+## Follow-up: can the routing phases be acquired one at a time? (predeclared Oct 25, 14:08 CET, before running)
 
 Code: `lab/mechanism/resonance_routing.py`. It runs on the same 10 designs and rebuilds draw 0 of stage 0
 exactly. Local CPU only.
