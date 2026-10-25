@@ -126,3 +126,22 @@ done
 The closing slide is exported as a 4K still with `approach.py recap`: [`stills/approach-recap-drop-wide.png`](stills/approach-recap-drop-wide.png).
 `CUT=method` leaves out the post-competition beat (13–21× solver, 26 bands). Nothing may be posted before the
 organizers lift the SPRIND embargo.
+
+## Ruggedness dial (Oct 25, confidential)
+
+A ~3.4 min voiced segment on what makes a loss landscape rugged: one toy landscape morphs from a bowl to an egg carton,
+the drivers come in one at a time (waves, sharp resonances, power walls, hidden switches, overparameterisation, symmetry),
+then six measured problems go on the dial by cold-start share, and the twist (same share, opposite donor outcome).
+The landscape is a schematic toy (`studio/rg_land.py`); `out/ruggedness-dial.html` is a self-contained interactive
+version of the same toy (sliders, ball drop, presets). Sources: `out/ruggedness-sources.md`. Files: `studio/rg_script.py`
+(voice lines, timing), `rg_world.py` (surface, drops), `rg_beats.py`, `rg_dial.py`, `rg_film.py`.
+
+```sh
+PY=~/.cache/l2d-studio/venv/bin/python
+$PY arcade_tts.py --script rg_script --out audio/vo_rugged --tempo 1.15
+$PY rugged.py video --workers 2 --size 1920:1080          # out/rugged/rugged-silent.mp4
+$PY rugged_audio.py out/rugged/rugged.wav
+ffmpeg -y -i out/rugged/rugged-silent.mp4 -i out/rugged/rugged.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest out/ruggedness-dial-full.mp4
+```
+
+The measured rates are post-competition testbed results under the organizers' embargo. Do not post either file.

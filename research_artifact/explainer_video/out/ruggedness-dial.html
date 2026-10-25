@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruggedness Dial</title>
+<!-- Local intuition tool, CONFIDENTIAL (measured rates are embargoed post-competition results). No network access.
+     The landscape is the schematic toy of studio/rg_land.py; keep the MODEL block in step with it. -->
+<style>
+:root{--bg:#F4F1EA;--ink:#17160F;--stone:#6F6B61;--hair:#D3CDBF;--signal:#EA4A16;--ours:#2B7A92;--card:#FBF9F4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,sans-serif}
+main{max-width:1320px;margin:0 auto;padding:24px 16px 40px}h1{font-size:26px;font-weight:620;margin:0 0 4px}
+p.lede{color:var(--stone);margin:0 0 18px;max-width:820px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.stage{position:relative;width:100%;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--hair)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.panel{background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:16px}
+label.s{display:block;margin:0 0 12px}label.s span{display:flex;justify-content:space-between;font-weight:560}
+label.s small{color:var(--stone);display:block;font-size:12.5px}input[type=range]{width:100%;accent-color:var(--ours)}
+button{font:inherit;border:1px solid var(--hair);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+button.go{background:var(--ours);color:#fff;border-color:var(--ours);font-weight:600;padding:8px 16px}button.on{border-color:var(--ours);color:var(--ours);font-weight:600}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.res div{background:var(--bg);border-radius:10px;padding:10px}
+.res b{display:block;font-size:30px;font-weight:620}.res small,.foot{color:var(--stone);font-size:12.5px}#cmp{grid-column:1/3}
+</style></head><body><main>
+<h1>Ruggedness dial</h1>
+<p class="lede">A toy loss landscape (lower is better, deepest ground in orange). Turn the drivers, then drop cold starts: each ball runs plain
+gradient descent, and the panel counts how many reach the best basin and how many distinct basins they end in.</p>
+<div class="grid"><div><div class="stage"><canvas id="map"></canvas><canvas id="balls"></canvas></div>
+<div class="presets" id="presets"></div>
+<p class="foot">Presets set the toy so its cold-start share sits near each measured rate; the toy shows the mechanism, not those problems' real landscapes.
+Measured rates: post-competition testbeds, under the organizers' embargo.</p></div>
+<div class="panel" id="ctl">
+<div class="row"><button class="go" id="drop">Drop balls</button><label>N <input id="n" type="number" value="200" min="10" max="1000" step="10" style="width:70px"></label><button id="reseed">New starts</button></div>
+<div class="res"><div><b id="succ">–</b><small>cold starts reach the best basin</small></div><div><b id="nb">–</b><small>distinct basins found</small></div><div id="cmp"><small>Pick a preset to compare with a measured rate.</small></div></div>
+<hr style="border:0;border-top:1px solid var(--hair);margin:16px 0">
+</div></div></main>
+<script>
+// MODEL START (mirror of studio/rg_land.py)
+const EXT=[1.6,1.0], SW=[[0.35,0.25],[1.95,-0.35],[1.05,0.55],[2.6,-0.1]];
+const sig=u=>1/(1+Math.exp(-Math.max(-40,Math.min(40,u))));
+function airy(phi,F){const a=1/(1+F*Math.sin(phi/2)**2),lo=1/(1+F);return(a-lo)/(1-lo)}
+const gcon=(x,y)=>0.55*Math.sin(2.1*x+0.4)*Math.cos(2.7*y-0.2)+0.45*Math.sin(3.3*y+1.3*x);
+function makeH(p){ // h for one knob setting, constants hoisted (same formula as rg_land.h)
+  const flat=1-p.over,kk=2+10*p.osc,F=10**(0.3+3*p.sharp),lo=1/(1+F),amp=Math.min(1,3*p.osc)*flat,thr=1-1.5*p.walls;
+  const nsw=Math.ceil(p.switches),sw=SW.slice(0,nsw).map(([a,d],i)=>[Math.cos(a),Math.sin(a),d,Math.min(1,p.switches-i),i%2?0.1:-0.1]);
+  const ai=phi=>{const s=Math.sin(phi/2);return(1/(1+F*s*s)-lo)/(1-lo)};
+  return(x,y)=>{
+    if(p.sym)x=Math.sqrt(x*x+0.004);const u0=(x-0.25)/1.45,v0=(y+0.1)/0.95;
+    let z=0.42*(u0*u0+v0*v0),ph1=kk*x+0.7,ph2=kk*1.25*y+0.3;
+    for(const[ca,sa,d,k,st]of sw){const s=sig((x*ca+y*sa-d)/0.035);z+=k*flat*(0.4*4*s*(1-s)+st*s);ph1+=2.4*k*s;ph2+=1.6*k*s}
+    if(amp>0){const r1=ai(ph1),r2=ai(ph2),dx=x-0.55,dy=y+0.35,env=0.25+1.3*Math.exp(-(dx*dx+dy*dy)/0.12);
+      z-=amp*(0.2*0.25*(1+Math.cos(ph1))*(1+Math.cos(ph2))+env*(0.75*r1*r2+0.1*(r1+r2)))}
+    if(p.walls>0){const u=gcon(x,y)-thr;z+=0.5*sig(u/0.025)+0.4*Math.max(u,0)}
+    return z}}
+const h=(x,y,p)=>(p._f||(Object.defineProperty(p,'_f',{value:makeH(p),configurable:true}),p._f))(x,y);
+function infeasible(x,y,p){if(p.walls<=0)return false;if(p.sym)x=Math.sqrt(x*x+0.004);return gcon(x,y)>1-1.5*p.walls}
+function descend(P,p,steps=500,lr=0.03,every=0){ // P: [[x,y],...]; plain GD, capped step shrinking 0.03 -> 0.001
+  const e=4e-4,frames=[];P=P.map(q=>q.slice());
+  for(let k=0;k<steps;k++){const cap=0.03*(0.001/0.03)**(k/(steps-1));
+    for(const q of P){const gx=(h(q[0]+e,q[1],p)-h(q[0]-e,q[1],p))/(2*e),gy=(h(q[0],q[1]+e,p)-h(q[0],q[1]-e,p))/(2*e);
+      let sx=lr*gx,sy=lr*gy;const n=Math.hypot(sx,sy),f=Math.min(1,cap/(n+1e-12));
+      q[0]=Math.max(-EXT[0],Math.min(EXT[0],q[0]-sx*f));q[1]=Math.max(-EXT[1],Math.min(EXT[1],q[1]-sy*f))}
+    if(every&&k%every==0)frames.push(P.map(q=>q.slice()))}
+  frames.push(P.map(q=>q.slice()));return every?frames:P}
+function best(p){const nx=641,ny=401,c=[];
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const x=-EXT[0]+2*EXT[0]*i/(nx-1),y=-EXT[1]+2*EXT[1]*j/(ny-1);c.push([h(x,y,p)+(infeasible(x,y,p)?9:0),x,y])}
+  c.sort((a,b)=>a[0]-b[0]);const Q=descend(c.slice(0,30).map(v=>[v[1],v[2]]),p,300);
+  return Math.min(c[0][0],...Q.map(q=>h(q[0],q[1],p)))}
+function basins(Q,r=0.05){const reps=[];for(const q of Q)if(!reps.some(c=>Math.hypot(q[0]-c[0],q[1]-c[1])<r))reps.push(q);return reps.length}
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function starts(n,seed){const r=rng(seed);return Array.from({length:n},()=>[(2*r()-1)*EXT[0],(2*r()-1)*EXT[1]])}
+const DEF={osc:0,sharp:0,walls:0,switches:0,over:0,sym:0};
+const PRESETS=[['Photonic demux, 20 nm',1.00,'no room',{osc:0.15,over:0.807}],
+ ['Quantum-optics graphs',0.84,'no',{osc:0.26,sharp:0.1,over:0.612}],
+ ['Photonic demux, 40 nm',0.82,'yes (benchmark grid only)',{osc:0.2,sharp:0.12,walls:0.23,over:0.655}],
+ ['esQueranto quantum light',0.53,'yes, strongly',{osc:0.38,sharp:0.2,walls:0.2,over:0.425}],
+ ['Synthetic market',0.02,'yes',{osc:0.7,sharp:0.6,walls:0.3,switches:2,over:0.085}],
+ ['Interferometers, deep basin',0.0,'yes, decisively (≈ 0 % in 2 h)',{osc:0.75,sharp:0.95,walls:0.6,switches:3}]];
+// MODEL END
+if(typeof document!=='undefined'){
+const KN=[['osc','Oscillation','phases enter as e^{iφ}: each resonance is a valley',0,1,0.01],
+ ['sharp','Resonance sharpness','high finesse makes the valleys knife-edge',0,1,0.01],
+ ['walls','Constraint walls','power caps cut the map into feasible islands',0,1,0.01],
+ ['switches','Discrete switches','wall or open, light or heavy: a ridge each',0,4,1],
+ ['over','Overparameterisation','extra directions open paths around barriers',0,1,0.01]];
+const p={...DEF},ctl=document.getElementById('ctl'),inp={};let seed=1,preset=-1,anim=null,last=null;
+for(const[k,name,hint,lo,hi,st]of KN){const l=document.createElement('label');l.className='s';
+  l.innerHTML=`<span>${name}<output></output></span><input type=range min=${lo} max=${hi} step=${st} value=0><small>${hint}</small>`;
+  ctl.appendChild(l);inp[k]=l.querySelector('input');inp[k].oninput=()=>{p[k]=+inp[k].value;preset=-1;changed()}}
+const sl=document.createElement('label');sl.className='s';sl.innerHTML='<span>Symmetry (mirror copy)<input type=checkbox></span><small>harmless twins: either copy is equally good</small>';
+ctl.appendChild(sl);const symb=sl.querySelector('input');symb.onchange=()=>{p.sym=symb.checked?1:0;preset=-1;changed()};
+const pre=document.getElementById('presets');
+const mk=(s,f)=>{const b=document.createElement('button');b.textContent=s;b.onclick=f;pre.appendChild(b);return b};
+mk('Smooth bowl',()=>setp(-1,{}));PRESETS.forEach((q,i)=>mk(q[0],()=>setp(i,q[3])));
+function setp(i,q){Object.assign(p,DEF,q);for(const k in inp)inp[k].value=p[k];symb.checked=!!p.sym;changed();preset=i;
+  [...pre.children].forEach((b,j)=>b.classList.toggle('on',j==i+1));drop()}
+const map=document.getElementById('map'),bc=document.getElementById('balls'),RW=480,RH=300;map.width=RW;map.height=RH;
+const toPx=(x,y)=>[(x+EXT[0])/(2*EXT[0])*bc.width,(EXT[1]-y)/(2*EXT[1])*bc.height];
+let timer=0;function changed(){delete p._f;for(const k in inp)inp[k].previousElementSibling.querySelector('output').textContent=(+p[k]).toFixed(k=='switches'?0:2);
+  [...pre.children].forEach(b=>b.classList.remove('on'));cancelAnimationFrame(anim);last=null;clearBalls();
+  document.getElementById('succ').textContent='–';document.getElementById('nb').textContent='–';cmp();
+  clearTimeout(timer);timer=setTimeout(draw,0)}
+function draw(){ // hypsometric fill, hillshade, contours, SIGNAL tint below the deepest level, hatched infeasible ground
+  const Z=new Float32Array(RW*RH),bad=new Uint8Array(RW*RH);let zmin=1e9;
+  for(let j=0;j<RH;j++)for(let i=0;i<RW;i++){const x=-EXT[0]+2*EXT[0]*(i+.5)/RW,y=EXT[1]-2*EXT[1]*(j+.5)/RH,k=j*RW+i;
+    Z[k]=h(x,y,p);bad[k]=infeasible(x,y,p);if(!bad[k]&&Z[k]<zmin)zmin=Z[k]}
+  const img=map.getContext('2d').createImageData(RW,RH),off=zmin+0.06+0.1*Math.min(1,2*p.osc),px=2*EXT[0]/RW;
+  for(let j=0;j<RH;j++)for(let i=0;i<RW;i++){const k=j*RW+i,H=Z[k]-off,q=Math.max(0,Math.min(1,(H+0.6)/3));
+    const gx=(Z[j*RW+Math.min(RW-1,i+1)]-Z[j*RW+Math.max(0,i-1)])/2,gy=(Z[Math.min(RH-1,j+1)*RW+i]-Z[Math.max(0,j-1)*RW+i])/2;
+    let r=.99-.27*q,g=.97-.27*q,b=.93-.28*q;const shade=Math.max(.75,Math.min(1.08,1+(gx-gy)/px*0.18));r*=shade;g*=shade;b*=shade;
+    if(H<0){const t=Math.min(1,-H/0.07)*0.84;r=r*(1-t)+.918*t;g=g*(1-t)+.29*t;b=b*(1-t)+.086*t}
+    const gr=Math.hypot(gx,gy)+1e-9,d=Math.abs(Z[k]/0.1-Math.round(Z[k]/0.1))*0.1/gr,al=Math.max(0,Math.min(1,1.2-d))*0.45;
+    r=r*(1-al)+.22*al;g=g*(1-al)+.21*al;b=b*(1-al)+.19*al;
+    if(bad[k]){const s=(i+j)%7<2;r=s?.36:.62;g=s?.35:.60;b=s?.32:.55}
+    img.data.set([r*255,g*255,b*255,255],4*k)}
+  for(let j=0;j<RH;j++)for(let i=0;i<RW;i++){if(bad[j*RW+i])continue;let edge=false; // ink fence just outside the cap
+    for(let d=-2;d<=2&&!edge;d++)for(let e=-2;e<=2;e++){const y=j+d,x=i+e;if(x>=0&&y>=0&&x<RW&&y<RH&&bad[y*RW+x]){edge=true;break}}
+    if(edge)img.data.set([23,22,15,255],4*(j*RW+i))}
+  map.getContext('2d').putImageData(img,0,0)}
+function clearBalls(){const r=bc.getBoundingClientRect();bc.width=r.width*devicePixelRatio;bc.height=r.height*devicePixelRatio;bc.getContext('2d').clearRect(0,0,bc.width,bc.height)}
+function ball(c,x,y,col,R){c.fillStyle='rgba(23,22,15,.18)';c.beginPath();c.arc(x+R*.25,y+R*.35,R,0,7);c.fill();c.fillStyle=col;c.beginPath();c.arc(x,y,R,0,7);c.fill();c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=R*.35;c.stroke()}
+function drop(){cancelAnimationFrame(anim);const n=Math.max(10,Math.min(1000,+document.getElementById('n').value||200));
+  const frames=descend(starts(n,seed),p,500,0.03,5),fin=frames[frames.length-1],zb=best(p);
+  const ok=fin.map(q=>h(q[0],q[1],p)<=zb+0.02&&!infeasible(q[0],q[1],p)),share=ok.filter(Boolean).length/n;
+  last={share,nb:basins(fin)};clearBalls();const c=bc.getContext('2d'),R=Math.max(3,bc.width/200),T0=performance.now();
+  const step=()=>{const u=Math.min(1,(performance.now()-T0)/1800),s=u**0.55*(frames.length-1),i=Math.min(frames.length-2,Math.floor(s)),f=s-i;
+    c.clearRect(0,0,bc.width,bc.height);
+    frames[i].forEach((q,k)=>{const r=frames[i+1][k],[x,y]=toPx(q[0]*(1-f)+r[0]*f,q[1]*(1-f)+r[1]*f);ball(c,x,y,u>=1&&ok[k]?'#EA4A16':'#2B7A92',R)});
+    if(u<1)anim=requestAnimationFrame(step);else show()};step()}
+function show(){document.getElementById('succ').textContent=Math.round(100*last.share)+' %';document.getElementById('nb').textContent=last.nb;cmp()}
+function cmp(){const el=document.getElementById('cmp');if(preset<0){el.innerHTML='<small>Pick a preset to compare with a measured rate. Orange balls reached the best basin.</small>';return}
+  const q=PRESETS[preset];el.innerHTML=`<small>${q[0]}</small><div style="font-size:15px;margin-top:4px">Measured: <b style="display:inline;font-size:15px">${Math.round(q[1]*100)} %</b> · toy: <b style="display:inline;font-size:15px">${last?Math.round(100*last.share)+' %':'–'}</b> · donors help: ${q[2]}</div>`}
+document.getElementById('drop').onclick=drop;document.getElementById('reseed').onclick=()=>{seed++;drop()};
+addEventListener('resize',()=>{if(last)drop()});changed()}
+</script></body></html>
