@@ -1704,3 +1704,8 @@
     ecap-dff).
   * Report plan: Fig. 3 and Sec. 4 switch to these runs, and the solver numbers to the new core only.
   Submitted: Ferranti 485223–485252 (fr3dff/s2ftxdff/ecapdff c1–c10), pending on priority.
+
+## Oct 25 — O6 QAOA campaign queued on Galvani (user: "Yes queue")
+- 209 jobs via `lab/transfer/submit_stages.sh`, prefix `l2d-o6`, from `sb/transfer/o6-20261025`, PY `.venv-o4`;
+  v100-galvani,2080-galvani, gpu:1 (idle, CPU JAX), 4 CPU, 16G, 16 h, excl. cn[060,201,207,213,232,241].
+- Stage A (72 archive/ref jobs) 3002651–3002722 → B (merge, 1 job) → C (136 test jobs, last 3002859), afterok chain.
