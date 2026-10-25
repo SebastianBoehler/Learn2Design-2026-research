@@ -271,6 +271,9 @@ do not establish the hidden sampling law or predict leaderboard rank.
   start returns to depth after a 96-step burst. The rest sits in continuous routing phases (cavity
   common modes, beamsplitter and other non-cavity tunings), which have no discrete comb. Do not
   expect a resonance-pattern enumeration to replace donors. A donor's value includes these phases.
+  Full-period coordinate descent over the routing phases from the true cavity states closes only
+  about half of the remaining gap, then stalls (second sweep −0.23). The phases are co-adapted and
+  need joint moves.
 
 - The [October 10 optics review](../research/review-20261010/physics-geometry.md)
   narrows the skeleton interpretation. One mirror retained rounded loss after

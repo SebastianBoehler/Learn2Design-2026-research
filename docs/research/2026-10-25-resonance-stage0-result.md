@@ -105,3 +105,31 @@ exactly. Local CPU only.
   - If CDR stays far above the original, the routing phases are co-adapted and must be found jointly, which
     is what donors supply.
   - CDA shows how much plain coordinate descent does without the cavity step.
+
+### Follow-up result (run 14:10–16:15 CET, local CPU)
+
+Raw: `.journal/day-review-20261011/fused2/data/resonance-stage0-20261025/routing/` (one JSON per design with the
+objective after each sweep, `summary.json`, logs). The rebuilt C2 starts match stage 0's draw 0 exactly on all 10
+designs.
+
+| arm | above original after 2 sweeps (95 % CI) | gain from its start | deep (< 0) |
+|---|---|---|---|
+| CDR: cavity states + routing descent | +2.64 [+2.29, +3.03] | −2.34 [−2.65, −2.06] | 0/10 (Wilson ≤ 0.28) |
+| CDA: plain descent over all tunings | +4.33 [+3.75, +4.80] | −4.85 [−6.07, −3.81] | 0/10 (Wilson ≤ 0.28) |
+
+- **The cavity step helps descent, but does not restore depth.** CDR ends −1.70 below CDA (CI [−2.10, −1.27]) and is
+  lower on 10/10 designs. Of the gap left by C2, it closes 0.47 (CI [0.42, 0.53]).
+- **Sequential acquisition stalls.** The second sweep adds only −0.23 for CDR (CI [−0.40, −0.10]) and −0.13 for CDA.
+  Both arms are near a coordinate-wise optimum about +2.6 and +4.3 above the original. Every routing phase was
+  scanned over its full period, so this is not a step-size problem. The remaining depth is not reachable one phase
+  at a time.
+- **Reading.** The routing phases are co-adapted, with the cavity states and with each other. Starting from the
+  true skeleton and the true cavity states, full-period coordinate descent gets about halfway and then stops.
+  Recovering a deep design needs joint, multi-phase moves, which is what a transplanted donor already carries. A
+  "pattern plus routing descent" start is therefore not a stage-1 candidate. The resonance-enumeration line is
+  closed at this point.
+- **Limits.**
+  - One draw per design, two sweeps, coordinate order fixed (non-cavity tunings, then cavity common modes).
+  - Gradient refinement after the descent was not run. The stage-0 burst gained nothing from locked starts, and
+    these end points sit near +2.3, far above the pilot's cold-start endpoints (+0.20 after 2 h).
+  - CDA ended infeasible on one design (penalty included in its objective).

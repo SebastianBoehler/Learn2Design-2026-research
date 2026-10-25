@@ -2,7 +2,8 @@
 
 Status: **stage 0 run on Oct 25 (local CPU, user-approved); stage 1 not proposed.** Stage 0 failed the decision
 check: with the true skeleton and the true state of every cavity, scrambled designs recover about half of the
-damage and none returns to depth. See [stage-0 result](2026-10-25-resonance-stage0-result.md). Confidential
+damage and none returns to depth. A follow-up coordinate descent over the routing phases stalls about halfway.
+See [stage-0 result](2026-10-25-resonance-stage0-result.md). Confidential
 (SPRIND embargo).
 
 ## Question
