@@ -1674,3 +1674,11 @@
   * Reading so far: optimising at 20 nm brings designs much closer to physical, but most still fail at 10 nm, and
     donors give no physical-transfer advantage. Their only gain is ~11 % fewer evaluations to the 20 nm lock (p 0.09).
   * The report keeps "transfer on the benchmark's coarse grid only". Final numbers follow when the last job finishes.
+- 03:00 Berlin (Oct 25): **H100 benchmark of the new differometor-fast core** (main f6c48a2; Ferranti job 484939; the
+  Oct 17 protocol, which it reproduces within 1 %; raw at bench/h100-20261025 and differometor-fast a8c1229).
+  * value_and_grad designs/s at b1/b2/b8/b32: reference 8.4/13.6/15.8/OOM; Oct 17 core 77.1/88.0/202.4/332.7; new
+    127.0/165.3/315.1/404.5.
+  * New vs the reference's best: 20× (b8) and 26× (b32). New vs the Oct 17 core: 1.65/1.88/1.56/1.22×.
+  * Memory per evaluation unchanged (~0.1 GB). Cold start 107–135 s vs 152–193 s.
+  * Report: one clause added ("a later version, not used for the results here, reaches 20–26× the reference and
+    1.6–1.9× faster still at small batches"); all reported results stay on the Oct 17 core.

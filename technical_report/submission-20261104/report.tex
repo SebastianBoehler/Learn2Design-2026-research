@@ -188,7 +188,9 @@ data) will be public after the embargo, readable by people and agents; every num
 \textbf{An exact, faster solver.} We rewrote the simulator's linear-algebra core, keeping its physics: components are
 evaluated only on their own matrix entries, and the system is factorised with a fixed sparse pattern per topology and
 iteratively refined. On an H100 it has 13--21 times the reference throughput and needs 0.09 instead of 3.36\,GB of
-memory per evaluation; it agrees with a refined reference to about $10^{-10}$ in loss, with no feasibility difference. All 19 deep designs we checked reproduce in Finesse~3 \citep{finesse3,brown2020pykat}, which validates the
+memory per evaluation; it agrees with a refined reference to about $10^{-10}$ in loss, with no feasibility difference.
+A later version, not used for the results here, reaches 20--26 times the reference and is 1.6--1.9 times faster still at
+the small batches an optimizer uses. All 19 deep designs we checked reproduce in Finesse~3 \citep{finesse3,brown2020pykat}, which validates the
 implementation, not the shared model. The solver also exposed two reference issues: relative loss errors up to
 $1.5\times10^{-3}$ near the power limits, and missing vacuum noise at open circulator ports, which makes the deepest
 pruned GraviTune designs \citep{klimesch2026gravitune} unphysical (with vacuum added, the best moves from $-1.135$ to
