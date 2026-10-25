@@ -85,8 +85,23 @@ operating point, including the interferometric routing phases.
   detector port sits near the solver's noise floor: load 1.02–1.05, penalty ≤ 0.05, negligible against gaps of
   about 5. Two designs had lasers at the 200 W bound, so their rescale stopped below the target load.
 
-## Possible next check (not run)
+## Follow-up: can the routing phases be acquired one at a time? (predeclared Oct 25, ~14:30, before running)
 
-From C2 starts, do sequential full-period scans of each non-cavity tuning on the objective: coordinate descent over
-the routing phases, at CPU cost. It would show whether those phases can be acquired one at a time from an
-otherwise correct design. The G1 scans at endpoints found no gains, but they started from already-locked designs.
+Code: `lab/mechanism/resonance_routing.py`. It runs on the same 10 designs and rebuilds draw 0 of stage 0
+exactly. Local CPU only.
+
+- **CDR.** Start from C2: true cavity states, locked, power rescaled. The coordinates are every tuning that is
+  not a cavity end, plus each cavity's common mode (both ends moved so that the cavity phase stays fixed).
+  After each sweep the cavities are re-locked, and the re-lock is kept only if it improves the objective.
+- **CDA (control).** Start from the scrambled design with power rescaled. Every tuning is its own coordinate,
+  and no cavity knowledge is used.
+- **Both arms.** Two Gauss–Seidel sweeps. Each coordinate gets a 90-point full-period scan on the objective
+  (loss plus penalty) and two log refinements, and a move is kept only if it improves the objective.
+- **Readouts.** For each arm, its loss minus the original loss, and the paired difference CDR − CDA, with
+  bootstrap CIs over designs. Also the number of designs that return deep (< 0), with Wilson intervals.
+- **Reading.**
+  - If CDR returns most designs to depth, the missing information is acquirable sequentially, and "pattern
+    plus routing descent" becomes a stage-1 candidate.
+  - If CDR stays far above the original, the routing phases are co-adapted and must be found jointly, which
+    is what donors supply.
+  - CDA shows how much plain coordinate descent does without the cavity step.
