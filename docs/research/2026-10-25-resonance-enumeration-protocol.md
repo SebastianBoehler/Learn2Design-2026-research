@@ -1,8 +1,9 @@
 # Resonance-pattern enumeration as a no-donor start: predeclared protocol (2026-10-25)
 
-Status: **protocol only.** No compute and no cloud action has been taken. Stage 0 runs on a local CPU; the
-panel (stage 1) needs the user's explicit go-ahead for the specific cloud action. Results stay confidential
-under the SPRIND embargo. The one check run so far is a parameter-only census of library designs (§3).
+Status: **stage 0 run on Oct 25 (local CPU, user-approved); stage 1 not proposed.** Stage 0 failed the decision
+check: with the true skeleton and the true state of every cavity, scrambled designs recover about half of the
+damage and none returns to depth. See [stage-0 result](2026-10-25-resonance-stage0-result.md). Confidential
+(SPRIND embargo).
 
 ## Question
 

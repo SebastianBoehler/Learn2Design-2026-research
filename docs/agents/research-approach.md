@@ -265,6 +265,13 @@ do not establish the hidden sampling law or predict leaderboard rank.
   results transfer directly. Statistically, a two-seed Round 3 contrast of −0.079 (SE 0.051)
   replaced a one-seed −0.169; keep two seeds and an outcome-blind cohort before calling a jump.
 
+- [Resonance stage 0 (Oct 25)](../research/2026-10-25-resonance-stage0-result.md): on 10 deep
+  designs with scrambled tunings, restoring the true state of every Fabry-Perot cavity (resonant,
+  detuned or off-peak, locked on carrier power) recovers only about half of the damage, and no
+  start returns to depth after a 96-step burst. The rest sits in continuous routing phases (cavity
+  common modes, beamsplitter and other non-cavity tunings), which have no discrete comb. Do not
+  expect a resonance-pattern enumeration to replace donors. A donor's value includes these phases.
+
 - The [October 10 optics review](../research/review-20261010/physics-geometry.md)
   narrows the skeleton interpretation. One mirror retained rounded loss after
   180°/360° shifts, but joint tuning shifts worsened it. This does not establish
