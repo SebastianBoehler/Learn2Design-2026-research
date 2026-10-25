@@ -103,6 +103,8 @@ def main():
     ap.add_argument('--max-evals', type=int, default=None)
     ap.add_argument('--match-evals', default=None, help='result.json whose eval_count becomes --max-evals')
     ap.add_argument('--self-check', type=int, default=0)
+    ap.add_argument('--core', default='vendor', choices=['vendor', 'dff'],
+                    help="with --fast: 'vendor' = the Oct 17 fastobj core; 'dff' = the installed differometor_fast package")
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     if (out / 'result.json').exists():
@@ -126,16 +128,28 @@ def main():
     from dfbench.problems import UIFOProblem
     algorithm = load_algorithm(pkg)
     res['objective_construct_start_utc'] = now()
-    problem = UIFOProblem(size=3, topology_seed=a.topology_seed)
-    core = dict(fast=bool(a.fast), kind=a.kind if a.fast else 'differometor',
-                fastsim_sources_sha256=sha_of(Path(HERE) / 'vendor'), fastobj_sha256=sha_of(Path(HERE) / 'fastobj.py'))
-    if a.fast:
-        core.update(fastobj.install_fast_core(problem, a.kind, carrier_refine=a.carrier_refine, core_refine=a.core_refine))
+    save = dict(save_batched_params_history=True, save=['is_feasible', 'batched_loss', 'batched_is_feasible'])
+    if a.fast and a.core == 'dff':
+        import differometor_fast as dff
+        objective = dff.make_fast_objective(a.topology_seed, kind=a.kind, carrier_refine=a.carrier_refine,
+                                            core_refine=a.core_refine, jit_vmaps=True, max_time=a.budget,
+                                            max_evals=a.max_evals, verbose=0, **save)
+        problem = objective._problem
+        core = dict(fast=True, kind=a.kind, core='dff', differometor_fast_version=dff.__version__,
+                    differometor_fast_path=os.path.dirname(dff.__file__),
+                    differometor_fast_sha256=sha_of(Path(dff.__file__).parent), jit_vmaps=True)
+    else:
+        problem = UIFOProblem(size=3, topology_seed=a.topology_seed)
+        core = dict(fast=bool(a.fast), kind=a.kind if a.fast else 'differometor',
+                    fastsim_sources_sha256=sha_of(Path(HERE) / 'vendor'), fastobj_sha256=sha_of(Path(HERE) / 'fastobj.py'))
+        if a.fast:
+            core.update(fastobj.install_fast_core(problem, a.kind, carrier_refine=a.carrier_refine, core_refine=a.core_refine))
+        objective = None
     if a.eval_equivalent:
         core['microbench'] = microbench(problem)
     res['core'] = core
-    objective = Objective(problem, max_time=a.budget, max_evals=a.max_evals, verbose=0,
-                          save_batched_params_history=True, save=['is_feasible', 'batched_loss', 'batched_is_feasible'])
+    if objective is None:
+        objective = Objective(problem, max_time=a.budget, max_evals=a.max_evals, verbose=0, **save)
     t0 = time.monotonic(); error = None
     try:
         algorithm.optimize(objective, random_seed=a.optimizer_seed)

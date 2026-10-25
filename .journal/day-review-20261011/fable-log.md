@@ -1689,3 +1689,18 @@
   * Note: docs/research/2026-10-25-zero-shot-result.md.
   * **O2 20 nm:** 14/16 jobs done (140 runs). Jobs 2988669/70 (instance 1300x1280) failed with exit 7 on galvani-cn060
     after 11–13 h, with no runs written. Resubmitted as 3002597/3002598 with cn060 excluded (about 25 h).
+- 09:30 Berlin (Oct 25): **Predeclared: rerun of the solver-dependent report results on the new core** (human: the
+  report should describe only the newest solver; "yes ps").
+  * Core: differometor-fast main f6c48a2 at bench/dff-f6c48a2/src on Ferranti (the H100 benchmark copy).
+  * Ferranti H100, the 10 evaluation-set topologies with official optimizer seeds, 4 h, excluding mlcbm003/004. Every
+    other argument is identical to the Oct 17 runs; only the solver changes.
+    1. **fr3-dff:** the final method (packages/crlean-s2ft.zip, the same package as fr3) via bench/fastsim3-dff/
+       fast_runner.py `--fast --core dff --eval-equivalent --self-check 8`. The new `--core dff` option builds the
+       objective with differometor_fast.make_fast_objective(jit_vmaps=True); the default is unchanged.
+    2. **s2ftx-dff:** the fused loop via fused-dff/fused_runner.py (a copy of `fused/`) with the new core on PYTHONPATH.
+    3. **ecap-dff:** like 1 with `--max-evals` = the reference run's eval_count.
+  * Reported, with no cutoffs: paired Δ vs the reference runs (r3s2ft) and vs the Oct 17 fast runs, SE, wins; the
+    evaluation-count ratio; the split of the gain into numerics vs evaluations (ecap-dff − reference vs fast-dff −
+    ecap-dff).
+  * Report plan: Fig. 3 and Sec. 4 switch to these runs, and the solver numbers to the new core only.
+  Submitted: Ferranti 485223–485252 (fr3dff/s2ftxdff/ecapdff c1–c10), pending on priority.
