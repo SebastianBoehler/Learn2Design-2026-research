@@ -1724,6 +1724,7 @@
     - IDs: sb/transfer/o6-20261025/submitted.txt. 10 A jobs were running at 09:52.
   * **Incident:** a second submit_stages call (09:50) added 89 duplicate jobs before hitting the gpunormal
     MaxSubmitPU 300 cap. They are 72 A, 1 B (3002933) and 16 C. All are held (JobHeldUser); none ran. List:
-    sb/transfer/o6-20261025/duplicates-20261025T0950.txt. Cancellation awaits explicit approval.
+    sb/transfer/o6-20261025/duplicates-20261025T0950.txt. Cancelled on explicit approval (all 89
+    CANCELLED in sacct, all held and pending before the cancel). The 209 campaign jobs are intact.
   * Estimate: 240 job-h A + 479 job-h C (2× margin), max ~6 h per job. Expected finish Oct 26 evening to Oct 27,
     depending on concurrency (10 running now; cap 36).
