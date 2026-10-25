@@ -1682,3 +1682,10 @@
   * Memory per evaluation unchanged (~0.1 GB). Cold start 107–135 s vs 152–193 s.
   * Report: one clause added ("a later version, not used for the results here, reaches 20–26× the reference and
     1.6–1.9× faster still at small batches"); all reported results stay on the Oct 17 core.
+- 08:30 Berlin (Oct 25): **Zero-shot pilot complete (139/140):** no no-donor arm closes any of the A−B gap.
+  * Donors −0.66 vs B (20/20).
+  * Z2 homotopy +0.00 [−0.14, +0.14] and Z4 dedup +0.09 [−0.04, +0.20]: level with B.
+  * Z1 structure +0.18, Z3 wide +0.18, Z5 deflation +0.15: worse than B.
+  * Note: docs/research/2026-10-25-zero-shot-result.md.
+  * **O2 20 nm:** 14/16 jobs done (140 runs). Jobs 2988669/70 (instance 1300x1280) failed with exit 7 on galvani-cn060
+    after 11–13 h, with no runs written. Resubmitted as 3002597/3002598 with cn060 excluded (about 25 h).
