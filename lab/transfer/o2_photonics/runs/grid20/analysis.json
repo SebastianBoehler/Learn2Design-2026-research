@@ -1,71 +1,71 @@
 {
  "arms": {
   "cold": {
-   "runs": 35,
+   "runs": 40,
    "lock_rate": 1.0,
-   "median_evals_to_lock": 2114.0,
-   "median_best": 0.10388985276222229,
-   "median_elapsed_s": 98395.04,
+   "median_evals_to_lock": 2140.0,
+   "median_best": 0.09759077802300453,
+   "median_elapsed_s": 103995.28,
    "survive_10nm": 0.0
   },
   "restarts": {
-   "runs": 30,
+   "runs": 40,
    "lock_rate": 1.0,
-   "median_evals_to_lock": 2180.0,
-   "median_best": 0.12329928204417229,
-   "median_elapsed_s": 96497.91,
-   "survive_10nm": 0.06666666666666667
+   "median_evals_to_lock": 2290.0,
+   "median_best": 0.10810454934835434,
+   "median_elapsed_s": 104059.405,
+   "survive_10nm": 0.05
   },
   "library": {
-   "runs": 35,
+   "runs": 40,
    "lock_rate": 1.0,
-   "median_evals_to_lock": 1882.0,
-   "median_best": 0.14054420590400696,
-   "median_elapsed_s": 98116.76,
+   "median_evals_to_lock": 1938.0,
+   "median_best": 0.13802482187747955,
+   "median_elapsed_s": 103781.27,
    "survive_10nm": 0.0
   },
   "shuffled": {
-   "runs": 30,
-   "lock_rate": 0.8666666666666667,
-   "median_evals_to_lock": 3584.0,
+   "runs": 40,
+   "lock_rate": 0.825,
+   "median_evals_to_lock": 3572.0,
    "median_best": 0.02805898990482092,
-   "median_elapsed_s": 97308.72,
-   "survive_10nm": 0.23076923076923078
+   "median_elapsed_s": 103365.035,
+   "survive_10nm": 0.18181818181818182
   }
  },
  "paired": {
   "library_vs_cold": {
-   "pairs": 35,
-   "wins": 23,
+   "pairs": 40,
+   "wins": 28,
    "losses": 12,
    "ties": 0,
-   "p": 0.08953107893466952
+   "p": 0.01658900337497471
   },
   "library_vs_restarts": {
-   "pairs": 30,
-   "wins": 22,
-   "losses": 8,
+   "pairs": 40,
+   "wins": 31,
+   "losses": 9,
    "ties": 0,
-   "p": 0.016124801710247997
+   "p": 0.0006795482549932785
   },
   "library_vs_shuffled": {
-   "pairs": 30,
-   "wins": 30,
+   "pairs": 40,
+   "wins": 40,
    "losses": 0,
    "ties": 0,
-   "p": 1.862645149230957e-09
+   "p": 1.8189894035458565e-12
   },
   "shuffled_vs_cold": {
-   "pairs": 30,
+   "pairs": 40,
    "wins": 0,
-   "losses": 30,
+   "losses": 40,
    "ties": 0,
-   "p": 1.862645149230957e-09
+   "p": 1.8189894035458565e-12
   }
  },
  "decision": {
   "c1_effect": false,
-  "c2_paired_vs_cold": false,
+  "c2_paired_vs_cold": true,
   "c3_shuffled_control": true,
   "c4_vs_restarts": true,
   "budget_ok": true,

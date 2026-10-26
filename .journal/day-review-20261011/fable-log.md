@@ -1739,3 +1739,6 @@
   * Self-check against the reference core: max relative loss difference 1.4e-4, 0 feasibility mismatches.
   * Context: R3 rank 1 −0.540 (official reference simulator); fr3-dff below it on the mean, on 5/10 topologies.
 - O2 20 nm: last two jobs (3002597/98, 1300x1280) completed after 32 h; all 160 runs now local, final 10 nm check running.
+- 23:40 Berlin (Oct 26): **O2 20 nm final (160/160).** Lock at 20 nm 40/40 for cold, restarts and library; shuffled 33/40.
+  Library 1,938 median evals vs cold 2,140 (28/40 pairs, p 0.017). 10 nm survival: library 0/40, cold 0/40,
+  restarts 2/40, shuffled 6/33. No physical donor advantage. Note updated: docs/research/2026-10-21-o2-photonics-result.md.

@@ -36,3 +36,17 @@ Grid: 8 test channel pairs × 4 arms × 5 seeds = 160 runs, Galvani CPU on V100 
   better-supported reading is that transfer depends on whether donors carry structure the target can reuse.
 - **Analysis fix.** `analyze.py` read `first_lock["evaluations"]`, but the runner writes `first_lock["evals"]`. Fixed
   to read the runner's key. No other change to the rule.
+
+## Final 20 nm campaign (all 160 runs, October 26)
+
+Raw: `lab/transfer/o2_photonics/runs/grid20/` (`analysis.json`, `fine_10nm_cache.json`). This is the same protocol
+optimised on a 20 nm grid, 40 runs per arm, with every locked design re-simulated at 10 nm.
+
+- **Lock at 20 nm:** every arm locks: cold, restarts and library 40/40, shuffled 33/40.
+- **Speed:** donors reach the lock somewhat sooner. Library median 1,938 evaluations, cold 2,140, restarts 2,290.
+  The library beats cold on 28/40 paired runs (sign test p 0.017) and restarts on 31/40. Shuffled donors are slower
+  (median 3,572) and lose all 40 pairs to cold.
+- **Survival at 10 nm:** library 0/40, cold 0/40, restarts 2/40, shuffled 6/33.
+- **Reading:** optimising at 20 nm closes most of the fidelity gap seen at 40 nm, but designs that hold at 10 nm stay
+  rare, and donors don't produce more of them. The donor gain is about 10 % fewer evaluations to a coarse-grid lock,
+  with no physical-transfer advantage. Matched-fidelity optimisation (at 10 nm) is the open test.
