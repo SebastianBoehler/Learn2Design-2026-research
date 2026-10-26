@@ -1728,3 +1728,14 @@
     CANCELLED in sacct, all held and pending before the cancel). The 209 campaign jobs are intact.
   * Estimate: 240 job-h A + 479 job-h C (2× margin), max ~6 h per job. Expected finish Oct 26 evening to Oct 27,
     depending on concurrency (10 running now; cap 36).
+- 23:00 Berlin (Oct 26): **New-core reruns complete (30/30, Ferranti H100, 4 h, 10 R3 topologies, official seeds).**
+  Raw: `fused2/data/results/dff-20261026/` (summary.jsonl, result json.gz, logs.tar.gz). Paired, bootstrap 95 % CI:
+  * Final method (fr3-dff) mean −0.581 vs reference −0.419: Δ −0.162 [−0.211, −0.109], 10/10. vs the Oct 17 core −0.497:
+    Δ −0.084 [−0.125, −0.043], 8/10. About 13× the reference's evaluations.
+  * Eval-capped (same eval count as the reference) −0.484: Δ −0.065 [−0.099, −0.033], 8/10, so numerics give ~40 % of
+    the gain and extra evaluations ~60 % (fr3-dff − ecap −0.097 [−0.156, −0.037], 9/10).
+  * Fused S2fT (s2ftx-dff) −0.534: vs fr3-dff +0.047 [+0.003, +0.095] (4/10), vs its Oct 17 run +0.017. Final method
+    stays the report's arm.
+  * Self-check against the reference core: max relative loss difference 1.4e-4, 0 feasibility mismatches.
+  * Context: R3 rank 1 −0.540 (official reference simulator); fr3-dff below it on the mean, on 5/10 topologies.
+- O2 20 nm: last two jobs (3002597/98, 1300x1280) completed after 32 h; all 160 runs now local, final 10 nm check running.
