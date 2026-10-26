@@ -6,7 +6,8 @@ contrasts, neutral = background). Run from the repo root:  .venv-fig/bin/python 
 Data sources (all from our logged runs):
 * r3_s2ft_reference.json: S2fT, original Differometor, H100, the 10 Round 3 topologies with official optimizer seeds,
   4 h (Ferranti r3s2ft-*, pulled Oct 17; extracted from .journal/day-review-20261011/tools/fer-rows.json).
-* FAST_S2FT / FAST_S2FTX: same topologies, seeds, GPU and wall clock on differometor-fast (Ferranti fr3-c*-o, s2ftx-c*-o).
+* fast_runs(): same topologies, seeds, GPU and wall clock on differometor-fast main f6c48a2 (Ferranti fr3dff-c*, and
+  ecapdff-c* capped at the reference run's evaluation count), .journal/day-review-20261011/fused2/data/results/dff-20261026.
 * fresh-629-449: final method vs inherited incumbent on 20 fresh pilot topologies (Galvani A100, seed 2026102201, 4 h).
 * PANEL7 (no longer plotted): fresh panel 7, 4 h, optimizer seed 20261013, incumbent (exact 449) vs our endpoint-library arm MAL3-v4
   (docs/research/2026-10-09-claude-continuation.md, x13 table).
@@ -32,8 +33,6 @@ RC = {**bundles.neurips2024(usetex=True, family="serif"), "axes.spines.top": Fal
       "ytick.labelsize": 8, "legend.fontsize": 8}
 W = 6.3  # text width in inches (21 cm A4 minus 2 x 2.5 cm)
 
-FAST_S2FT = {1: -0.595, 2: -0.712, 3: -0.458, 4: -0.506, 5: -0.402, 6: -0.458, 7: -0.358, 8: -0.563, 9: -0.483, 10: -0.439}
-FAST_S2FTX = {1: -0.687, 2: -0.596, 3: -0.586, 4: -0.489, 5: -0.519, 6: -0.482, 7: -0.510, 8: -0.567, 9: -0.535, 10: -0.539}
 PANEL7 = {415253520: (0.3395, 0.1701), 981693574: (0.3178, -0.2185), 1234557636: (0.1523, 0.1048),
           1310678489: (-0.0607, 0.1948), 1515647314: (0.2963, 0.0587), 1887827596: (0.0670, -0.1597),
           1956651044: (-0.1524, -0.1628), 2058859115: (0.1601, 0.0195)}
@@ -118,15 +117,22 @@ def run_rows():
     return arms
 
 
+def fast_runs(arm):
+    rows = [json.loads(l) for l in open(ROOT / ".journal/day-review-20261011/fused2/data/results/dff-20261026/summary.jsonl")]
+    return {int(re.search(r"-c(\d+)-", r["job"]).group(1)): r["best"] for r in rows
+            if r["job"].startswith(f"l2d-{arm}-") and r["status"] == "success"}
+
+
 def fig_speed():
-    """Same final method, reference vs fast solver (and the fused loop), paired per case; evaluation set, H100, 4 h."""
+    """Same final method, reference vs fast solver (and capped at the reference's evaluations), paired per case;
+    evaluation set, H100, 4 h."""
     ref = {int(c): r["best"] for c, r in json.load(open(OUT / "r3_s2ft_reference.json")).items()}
     with plt.rc_context(RC):
         fig, a = plt.subplots(figsize=(2.75, 1.95))
-        cols = [("reference\nsimulator", ref, PAL["neutral"]), ("fast\nsolver", FAST_S2FT, PAL["blue2"]),
-                ("fast solver,\nfused loop", FAST_S2FTX, PAL["blue"])]
+        cols = [("reference\nsimulator", ref, PAL["neutral"]), ("fast solver,\nsame evals", fast_runs("ecapdff"), PAL["blue2"]),
+                ("fast\nsolver", fast_runs("fr3dff"), PAL["blue"])]
         for c in range(1, 11):
-            a.plot([0, 1, 2], [ref[c], FAST_S2FT[c], FAST_S2FTX[c]], color=PAL["grid"], lw=0.8, zorder=1)
+            a.plot([0, 1, 2], [d[c] for _, d, _ in cols], color=PAL["grid"], lw=0.8, zorder=1)
         for i, (_, d, col) in enumerate(cols):
             v = np.array([d[c] for c in range(1, 11)])
             a.scatter(np.full(10, i), v, color=col, s=12, zorder=2, edgecolor=PAL["dark"] if i == 0 else "none", lw=0.3)
@@ -134,7 +140,7 @@ def fig_speed():
             a.text(i + 0.22, v.mean(), f"{v.mean():.3f}", va="center", fontsize=7.5, color=PAL["dark"])
         a.set_xticks([0, 1, 2], [c[0] for c in cols])
         a.set_xlim(-0.45, 2.75)
-        a.set_ylim(-0.75, -0.25)
+        a.set_ylim(-0.88, -0.25)
         a.set_ylabel("loss at 4 h (H100)")
         fig.savefig(OUT / "fig_speed.pdf")
         plt.close(fig)

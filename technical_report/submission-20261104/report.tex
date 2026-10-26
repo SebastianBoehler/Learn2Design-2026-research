@@ -35,7 +35,7 @@ Team and Codabench username: \texttt{s\_boehler}
 own optimised endpoints, with their exact grid rotations, are transplanted onto the new topology, screened by successive
 halving and refined by parallel Adam chains that commit to the best lineages and end with an annealing copy of the leader.
 The design followed from a measurement: the gap to the leading entries lay in which basin a run starts from, not in how
-well it refines. After the competition, an exact solver for the same simulator with 13--21 times its throughput improves
+well it refines. After the competition, an exact solver for the same simulator with 20--26 times its throughput improves
 the unchanged method; donor designs transfer to new frequency bands in every paired test and beat the best GraviTune
 design on all 26 of its bands; and the solver exposed a vacuum-noise defect that makes the deepest pruned GraviTune
 designs unphysical.
@@ -53,7 +53,7 @@ fresh ones never used in development: the mean is $-0.39$, and 12 of 20 runs bea
 public challenge dataset (Fig.~\ref{fig:challenge}).
 
 \textbf{Contributions.} (i)~The challenge method and the measurements behind it (Secs.~\ref{sec:method}--\ref{sec:lessons}).
-After the competition (Sec.~\ref{sec:after}): (ii)~an exact solver with 13--21 times the reference throughput; (iii)~a
+After the competition (Sec.~\ref{sec:after}): (ii)~an exact solver with 20--26 times the reference throughput; (iii)~a
 vacuum-noise defect in the GraviTune dataset; (iv)~deeper designs: on fresh topologies never in our library, 27 of 32
 two-hour runs (mean $-0.52$, all re-verified) beat $-0.40$, the best $3{\times}3$ design in the public challenge
 dataset, and our designs beat GraviTune's best on all 26 of its bands; (v)~paired tests of when donor transfer helps,
@@ -160,17 +160,18 @@ periodic tuning chart & $-0.016$\,(SE\,0.025) & 14\\
 \vspace{-12pt}
 \centering
 \includegraphics[width=\linewidth]{fig_speed.pdf}
-\caption{Final method on the reference simulator and on our faster solver, and with a fused refinement loop
-(evaluation set, same seeds, H100, 4\,h; lines pair cases, bars and labels give means).}
+\caption{Final method on the reference simulator and on our faster solver, alone and capped at the reference's
+evaluation count (evaluation set, same seeds, H100, 4\,h; lines pair cases, bars and labels give means).}
 \label{fig:speed}
 \vspace{-10pt}
 \end{wrapfigure}
 The largest lever was the starting point; the second, the simulator, showed only after the deadline
-(Sec.~\ref{sec:after}). The unchanged final method on our exact faster solver improves from $-0.419$ to $-0.497$ on the
-evaluation set with the same seeds, GPU and wall clock (paired $\Delta=-0.079$, SE $0.022$, 9 of 10 better;
-Fig.~\ref{fig:speed}), with about five times the evaluations. Capped at the reference's evaluation count it still
-reaches $-0.464$ ($\Delta=-0.046$, SE $0.022$, 9 of 10): about 60\,\% of the gain comes from corrected numerics, the
-rest from extra evaluations. A fused refinement loop on the fast solver adds $-0.054$ (SE $0.026$, 8 of 10 better).
+(Sec.~\ref{sec:after}). The unchanged final method on our exact faster solver improves from $-0.419$ to $-0.581$ on the
+evaluation set with the same seeds, GPU and wall clock (paired $\Delta=-0.162$, 95\,\% CI $[-0.211,-0.109]$, 10 of 10
+better; Fig.~\ref{fig:speed}), with about 13 times the evaluations; that mean lies below the round's leading official
+score of $-0.54$, which was reached on the reference simulator. Capped at the reference's evaluation count it still
+reaches $-0.484$ ($\Delta=-0.065$, CI $[-0.099,-0.033]$, 8 of 10): about 40\,\% of the gain comes from corrected
+numerics, the rest from extra evaluations.
 
 \textbf{Compute and hardware.} The challenge took about 8{,}300 GPU-hours, mostly on T\"ubingen's Galvani (A100) and
 Ferranti (H100) clusters, and the later work about 2{,}700; about 60\,\% of this is measured from run logs, the rest
@@ -187,10 +188,8 @@ data) will be public after the embargo, readable by people and agents; every num
 
 \textbf{An exact, faster solver.} We rewrote the simulator's linear-algebra core, keeping its physics: components are
 evaluated only on their own matrix entries, and the system is factorised with a fixed sparse pattern per topology and
-iteratively refined. On an H100 it has 13--21 times the reference throughput and needs 0.09 instead of 3.36\,GB of
-memory per evaluation; it agrees with a refined reference to about $10^{-10}$ in loss, with no feasibility difference.
-A later version, not used for the results here, reaches 20--26 times the reference and is 1.6--1.9 times faster still at
-the small batches an optimizer uses. All 19 deep designs we checked reproduce in Finesse~3 \citep{finesse3,brown2020pykat}, which validates the
+iteratively refined. On an H100 it has 20--26 times the reference throughput and needs about 0.1 instead of 3.4\,GB of
+memory per evaluation; it agrees with a refined reference to about $10^{-10}$ in loss, with no feasibility difference. All 19 deep designs we checked reproduce in Finesse~3 \citep{finesse3,brown2020pykat}, which validates the
 implementation, not the shared model. The solver also exposed two reference issues: relative loss errors up to
 $1.5\times10^{-3}$ near the power limits, and missing vacuum noise at open circulator ports, which makes the deepest
 pruned GraviTune designs \citep{klimesch2026gravitune} unphysical (with vacuum added, the best moves from $-1.135$ to
@@ -222,8 +221,8 @@ consistent with a discrete skeleton transferring while continuous values re-tune
 where neighbouring problems share structure: on a synthetic trading market with a planted optimum, where they raise the
 success rate from 2\,\% to 31\,\%; on quantum-light state preparation in esQueranto
 \citep{armezzani2026esqueranto}, where every donor run succeeds against 53\,\% of cold starts and shuffled donors
-recover about 60\,\% of the gain; and on photonic demultiplexers \citep{schubert2024invrsgym}, though there all arms'
-designs meet the spec only on the benchmark's coarse grid. Donors do not help on graph-based quantum-optics design
+recover about 60\,\% of the gain; and on photonic demultiplexers \citep{schubert2024invrsgym}, though only in speed: optimised on a twice finer grid,
+donor runs meet the spec about 10\,\% sooner, but almost no design of any arm holds on a finer grid still. Donors do not help on graph-based quantum-optics design
 \citep{ruizgonzalez2023pytheus}, where cold starts already succeed in 84\,\% of runs, yet photonics shows that cold-start
 success alone does not predict transfer. What transfers is the breadth half: adding the commit and annealing copy to the
 market and esQueranto pipelines changed no success rate, helped only cold starts and slightly hurt out-of-sample skill.
