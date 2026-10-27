@@ -1742,3 +1742,8 @@
 - 23:40 Berlin (Oct 26): **O2 20 nm final (160/160).** Lock at 20 nm 40/40 for cold, restarts and library; shuffled 33/40.
   Library 1,938 median evals vs cold 2,140 (28/40 pairs, p 0.017). 10 nm survival: library 0/40, cold 0/40,
   restarts 2/40, shuffled 6/33. No physical donor advantage. Note updated: docs/research/2026-10-21-o2-photonics-result.md.
+- 14:39 Berlin (Oct 27): **O6 QAOA complete (209/209 jobs COMPLETED, 2,160/2,160 runs).** Raw pulled to
+  lab/transfer/o6_qaoa/campaign/; summaries summary-p{6,8,10}.json. INTERP wins: it sets the reference best on 67/72
+  graph-depths. Library beats cold/restarts/median in ratio, but lags interp by ~0.002 ratio at p 8/10 (CI excludes 0) and
+  almost never locks there. Shuffled ≥ library on locks. Pipeline adds nothing beyond INTERP. Note:
+  docs/research/2026-10-27-o6-qaoa-result.md. Galvani and Ferranti queues are now empty for us.
