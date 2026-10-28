@@ -1780,3 +1780,4 @@
     for context only (our simulator, not the official evaluator). Caveat: the official runs also carry the evaluator's own
     overhead; the Oct 25 R3 replica −0.419 matched our official −0.418 on average.
   Submitted: Ferranti 489246–489255 (r4fr3dff c1–c10), package sha verified; list bench/fastsim3-dff/runs/r4fr3dff-20261028-submitted.txt. Queue: 30 pending (20 ablation + 10 R4), all on priority.
+- 13:48 Berlin (Oct 28): Reordered on request (human: move the solver runs before the ablation): ablation jobs 489088–489107 set to nice 1000; the 10 r4fr3dff jobs now lead our queue. Nothing cancelled.
