@@ -39,6 +39,7 @@ Method:
 
 | karpathy2026autoresearch (added Oct 28) | our first month's agent loop "edited the code, scored it and kept what improved" | supported (README: the agent modifies the code, trains for a fixed time, keeps or discards by one metric); our notes already called it the autoresearch loop (docs/research/round2.md) |
 | siegel2024corebench, starace2025paperbench (added Oct 28) | artifacts "reproducible by people and agents" | supported as context: both benchmark agents reproducing published research; metadata checked on arXiv |
+| jiang2025aide (added Oct 28) | Weco's agent loop used in early August | supported: AIDE is Weco's published method (arXiv 2502.13138, metadata checked); our `.weco/` records hold the August proxy runs, and the retrospectives note their gains often reversed at four hours |
 
 No reference was fabricated, and no claim misstates its source. Not cited: openai/parameter-golf. It is a related
 open-leaderboard challenge but left no trace in our work, so citing it as an influence would be inaccurate.

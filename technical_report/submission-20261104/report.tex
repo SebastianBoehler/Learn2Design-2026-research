@@ -104,18 +104,19 @@ sorted (mean $-0.418$); dashed: the best $3{\times}3$ design in the public chall
 \label{fig:challenge}
 \end{figure}
 
-\textbf{A narrow path.} The author worked with AI coding agents. For the first month an autoresearch-style loop \citep{karpathy2026autoresearch} (Codex,
-GPT-6.1 Sol) edited the code, scored it and kept what improved, refining variants of the public entry. A mid-challenge review found every submission to be a variant of one incumbent,
-compared only against it at differences of $0.02$--$0.10$ while run-to-run noise was $0.10$--$0.15$; from then on the
-incumbent served as a control.
+\textbf{A narrow path.} The author worked with AI coding agents in a human-steered loop: the agent edits code, scores
+it and keeps what improves, as in autoresearch \citep{karpathy2026autoresearch} and Weco's AIDE \citep{jiang2025aide},
+while the author picks the directions. Early Weco runs tuned a short-run proxy whose gains often reversed at four hours;
+then a Codex loop (GPT-6.1 Sol) refined variants of the public entry. A mid-challenge review found every submission to be a variant of one incumbent, compared only against
+it at differences of $0.02$--$0.10$ while run-to-run noise was $0.10$--$0.15$; from then on the incumbent served as a
+control.
 
 \textbf{From breadth to depth.} The way out came from the author's geometric picture. View the loss as a
 high-dimensional landscape and a run as a ball rolling downhill: refining one incumbent explores only the valley the
 ball started in. The search should instead go from breadth to depth: drop many balls at very different points, keep
 those that land deep, and spend the remaining time reaching the bottom of those. Measurements supported this: the gap
 of $0.4$--$0.7$ to the leaders opened within 15 minutes and was not a speed gap, no tested local move at our endpoints
-gained more than $0.005$, and runs fall into one valley within half an hour, then creep (Fig.~\ref{fig:challenge}a). We inspected measured search paths in interactive 3D views, each parameter on
-its natural geometry (tunings on circles). Fig.~\ref{fig:method} draws the picture: the balls are transplanted designs,
+gained more than $0.005$, and runs fall into one valley within half an hour, then creep (Fig.~\ref{fig:challenge}a). We inspected measured search paths in interactive 3D views. Fig.~\ref{fig:method} draws the picture: the balls are transplanted designs,
 and the audition is a tournament keeping those that land deep. The first agent loop kept narrowing the path; a second agent (Claude Opus 5.5 and Claude Fable 5.1) implemented the picture as a
 pipeline and proposed the two later depth stages, the commit and the annealing copy. The agents differed in research behaviour, as
 such traits follow the model more than the task \citep{shi2026oeb}; using both helped.
@@ -126,7 +127,7 @@ such traits follow the model more than the task \citep{shi2026oeb}; using both h
 paired runs on the same topologies and optimizer seeds, each comparison fixed before its data, with variance reduction
 and guards against selection bias \citep{deng2013cuped,cawley2010overfitting}). Changes to the starts dominate;
 optimizer changes were at noise level or worse. Single runs vary by $0.10$--$0.15$ between seeds, so entries of a few
-hundredths mean no detectable effect; the within-run copy compares forks of one run and is far less noisy. The first
+hundredths are noise, except the within-run copy (forks of one run). The first
 five were adopted; a surrogate model failed to predict held-out runs and was not built.}
 \label{tab:tried}
 \begin{tabular}{@{}lrr@{}}
@@ -174,15 +175,18 @@ final round's leaders (about $-0.9$ under the official evaluator). Capped at the
 reaches $-0.484$, better on 8 of 10: roughly 40\,\% of the gain comes from corrected numerics, the rest from extra
 evaluations.
 
+\textbf{The solution space.} We searched inside one family, Adam refinement of transplanted endpoints that all share one
+skeleton, and never trained a model on the public dataset to propose deep designs, though the rules allow surrogate
+inference. The final-round leaders reached about $-0.9$ on every topology, most with few logged evaluations, which
+suggests methods that start deep anywhere. Mapping the solution space against the official constraints early would have
+served us better.
+
 \textbf{Compute and hardware.} The challenge took about 8{,}300 GPU-hours, mostly on T\"ubingen's Galvani (A100) and
-Ferranti (H100) clusters, and the later work about 2{,}700; about 60\,\% of this is measured from run logs, the rest
-estimated. Results carried over between GPUs: the same method reached equal losses on A100 and H100 despite twice the
-steps on the H100, and our local runs matched official scores on average, though not case by case. A limitation: all deep designs share one skeleton; we never searched the
-topology space broadly.
+Ferranti (H100) clusters, and the later work about 2{,}700 (60\,\% measured from run logs, the rest estimated). Results carried over between GPUs, and local runs matched official scores on average.
 
 \textbf{Reproducibility and access.} Lowering the entry barrier to this field is a goal of the work. In the spirit of
-agent-native research artifacts \citep{liu2026agentnative}, the full repository (git history, code, configurations,
-seeds, raw results, predeclared comparisons, research log, verification data) and the faster solver will be public
+agent-native research artifacts \citep{liu2026agentnative}, the full repository (git history, code, seeds, raw
+results, predeclared comparisons, research log) and the faster solver will be public
 after the embargo, readable and reproducible by people and agents \citep{siegel2024corebench,starace2025paperbench}, together with an interactive paper and explainer videos; every number
 traces to a logged run.
 
