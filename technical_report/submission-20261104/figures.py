@@ -67,7 +67,7 @@ def official_runs():
 def fig_challenge():
     runs = official_runs()
     with plt.rc_context(RC):
-        fig, (a, b) = plt.subplots(1, 2, figsize=(W, 1.68), gridspec_kw=dict(width_ratios=[1.45, 1.0]))
+        fig, (a, b) = plt.subplots(1, 2, figsize=(W, 1.5), gridspec_kw=dict(width_ratios=[1.45, 1.0]))
         # (a) official checkpoints (15-180 min: conservative upper bounds; 240 min: the final run score)
         for k in sorted(runs):
             t, v = zip(*runs[k])
@@ -159,7 +159,7 @@ def fig_bands():
     lab = [b.replace("continuous_", "cw").replace("narrow_post_merger", "narrow PM").replace("post_merger", "post-merger")
            .replace("_", "--") for b in bands]
     with plt.rc_context(RC):
-        fig, (tb, ax) = plt.subplots(1, 2, figsize=(W, 1.72), gridspec_kw=dict(width_ratios=[0.95, 2.05]))
+        fig, (tb, ax) = plt.subplots(1, 2, figsize=(W, 1.40), gridspec_kw=dict(width_ratios=[0.95, 2.05]))
         # (a) band transfer at equal wall clock (2 h), the 10 evaluation-set topologies per band
         arms = run_rows()
         order = [("t1A", "donors", PAL["blue"]), ("t1C", "shuffled", PAL["red2"]), ("t1B", "no donors", PAL["neutral"])]
@@ -231,7 +231,7 @@ def fig_landscape():
     titles = ["1. drop into many basins", "2. audition keeps the deep ones", "3. commit to the two deepest",
               "4. leader + annealing copy"]
     notes = ["$\\le$203 transplants\\\\+ random starts", "successive halving\\\\219 $\\to$ 96 $\\to$ 32 $\\to$ 16 chains",
-             "$\\le$2 lineages, fresh\\\\moments, from 33\\,\\%", "leader keeps its step size;\\\\copy anneals, from 75\\,\\%"]
+             "$\\le$2 lineages, fresh\\\\moments, from 33\\,\\%", "leader keeps its schedule;\\\\copy anneals, from 75\\,\\%"]
     for k in range(4):
         ox = k * (w + gap)
         if k < 3:
