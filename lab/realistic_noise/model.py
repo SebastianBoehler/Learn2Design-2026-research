@@ -24,7 +24,7 @@ import numpy as np
 import jax
 import jax.numpy as jnp
 
-from lab.realistic_noise.signals import responses
+from lab.realistic_noise.signals import responses, rhs
 
 jax.config.update("jax_enable_x64", True)
 
@@ -63,7 +63,7 @@ class _Built:
         self.arrays, *self.meta = run_build_step(S, [("f", "frequency")], freqs, pairs)
         self.homodyne = homodyne
         self.run = jax.jit(jax.vmap(self._one))
-        self.resp = jax.jit(lambda X: responses(self.arrays, X, self.meta[0], homodyne))
+        self.rows = None  # signal rows of the space signals, located on first use
 
     def _one(self, xfull):
         from differometor.components import signal_detector
@@ -156,7 +156,13 @@ class Model:
         """Space responses t (n_s, F), GW signal, quantum noise, vacuum level and laser-noise terms."""
         b0 = self.b[0]
         n = len(self.spaces)
-        t = np.asarray(b0.resp(jnp.asarray(np.array([self._vec(b0, x, amps=e, loss=loss) for e in np.eye(n)]))))
+        if b0.rows is None:  # signal DOFs are numbered in setup node order, like self.spaces
+            r = np.abs(np.asarray(rhs(b0.arrays, jnp.asarray(self._vec(b0, x, amps=np.arange(1, n + 1), loss=loss))))[0])
+            nz = np.nonzero(r)[0]
+            assert len(nz) == n and np.allclose(r[nz], np.arange(1, n + 1)), "signal rows not in space order"
+            b0.rows = nz
+            b0.resp = jax.jit(lambda v: responses(b0.arrays, v, b0.rows, b0.meta[0], b0.homodyne))
+        t = np.asarray(b0.resp(jnp.asarray(self._vec(b0, x, loss=loss))))
         rows = [self._vec(b0, x, amps=self.sign, loss=loss, sq_db=sq_db),
                 self._vec(b0, x, amps=self.sign, loss=loss, sq_db=lambda d: 0.0, rigid=True)]
         _, noise = (np.asarray(v) for v in b0.run(jnp.asarray(np.array(rows))))

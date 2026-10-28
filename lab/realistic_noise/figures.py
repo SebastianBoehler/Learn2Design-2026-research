@@ -89,6 +89,55 @@ def waterfall(rows, out):
     plt.close(fig)
 
 
+def sweep_plot(path, out):
+    rows = json.loads(Path(path).read_text())
+    fig, ax = plt.subplots(figsize=(6.5, 4))
+    for r in rows:
+        L = np.array([q["loss"] for q in r["rows"]]) * 1e6
+        ax.plot(L, [q["vs_same_ref"] for q in r["rows"]], "o-", label=f"{r['id']} ({r['band']})")
+        ax.plot(L, [q["rigid_vs_same_ref"] for q in r["rows"]], ":", color=ax.lines[-1].get_color(), lw=1)
+    ref = rows[0]["rows"]
+    ax.plot(np.array([q["loss"] for q in ref]) * 1e6, [q["ref_vs_comp"] for q in ref], "k--", label="Voyager vs its 5 ppm self")
+    ax.axhline(0, color="k", lw=0.8)
+    ax.axvline(5, color="grey", lw=0.8)
+    ax.set(xscale="symlog", xlabel="loss per mirror/beamsplitter [ppm] (symlog)",
+           ylabel="loss vs Voyager at the same optical loss")
+    ax.legend(fontsize=7, title="dotted: all masses rigid", title_fontsize=7)
+    ax.grid(alpha=0.3)
+    fig.tight_layout()
+    fig.savefig(out / "loss-sweep.png", dpi=150)
+    plt.close(fig)
+
+
+def retune_plot(d, out):
+    """Original design under each scenario vs the design re-tuned at 30 ppm (scored under c_full)."""
+    import glob
+    orig = {r["id"]: r for r in json.loads((Path(d) / "summary.json").read_text())}
+    rt = {r["id"]: r for r in json.loads((Path(d) / "retuned" / "summary.json").read_text())}
+    best = {}
+    for f in glob.glob(f"{d}/retuned/retune*.json"):
+        for r in json.loads(Path(f).read_text()):
+            if abs(r["loss"] - 3e-5) < 1e-9:
+                best[r["id"]] = r["best_vs_comp"]
+    ids = [i for i in orig if f"{i}@retuned30ppm" in rt]
+    bars = [("competition model", [orig[i]["scenarios"]["a_competition"] for i in ids]),
+            ("original, realistic (c)", [orig[i]["scenarios"]["c_full"] for i in ids]),
+            ("re-tuned at 30 ppm, realistic (c)", [rt[f"{i}@retuned30ppm"]["scenarios"]["c_full"] for i in ids]),
+            ("re-tuned, vs idealised Voyager", [best[i] for i in ids])]
+    fig, ax = plt.subplots(figsize=(10, 4.2))
+    w = 0.2
+    for k, (lab, v) in enumerate(bars):
+        ax.bar(np.arange(len(ids)) + k * w, v, w, label=lab)
+    ax.axhline(0, color="k", lw=0.8)
+    ax.set_xticks(np.arange(len(ids)) + 1.5 * w, ids, rotation=25, ha="right", fontsize=7)
+    ax.set_ylabel("mean log10(S / S_Voyager)")
+    ax.legend(fontsize=7)
+    ax.grid(alpha=0.3, axis="y")
+    fig.tight_layout()
+    fig.savefig(out / "retune.png", dpi=150)
+    plt.close(fig)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", required=True)
@@ -100,6 +149,10 @@ def main():
     b = Budget()
     rows = json.loads(Path(a.summary).read_text())
     voyager_crosscheck(a.dir, b, out)
+    if (Path(a.dir) / "retuned" / "summary.json").exists():
+        retune_plot(a.dir, out)
+    if (Path(a.dir) / "sweep.json").exists():
+        sweep_plot(Path(a.dir) / "sweep.json", out)
     waterfall(rows, out)
     for dsg in a.designs or [min(rows, key=lambda r: r["scenarios"]["a_competition"])["id"]]:
         spectra(a.dir, dsg, b, out)

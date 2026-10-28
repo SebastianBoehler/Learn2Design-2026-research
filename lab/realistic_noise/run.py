@@ -19,7 +19,6 @@ from lab.realistic_noise import model as M
 
 RESULTS = Path(".journal/day-review-20261011/fused2/data/results/galvani-20261021.jsonl")
 BANDS = ("29_166", "supernova", "post_merger")
-LOSS = {"comp": 5e-6, "real": 30e-6}
 INJ = 0.10  # squeezer injection loss (fraction of power)
 
 
@@ -28,7 +27,9 @@ def inj_db(loss=INJ):
     return lambda db: -10 * np.log10((1 - loss) * 10 ** (-db / 10) + loss)
 
 
-VARIANTS = {"comp": ("comp", None), "loss": ("real", None), "inj": ("comp", INJ), "real": ("real", INJ)}
+# variant: (loss per mirror/beamsplitter, squeezer injection loss); loss-only sweep "l10".."l20"; "v10" pygwinc-Voyager-like
+VARIANTS = {"comp": (5e-6, None), "loss": (30e-6, None), "inj": (5e-6, INJ), "real": (30e-6, INJ),
+            "l10": (10e-6, None), "l15": (15e-6, None), "l20": (20e-6, None), "v10": (10e-6, 0.05)}
 
 
 def design_set():
@@ -63,7 +64,7 @@ def problem_for(topology_seed, band):
 def evaluate(model, x):
     out = {}
     for v, (loss, inj) in VARIANTS.items():
-        e = model.evaluate(x, loss=LOSS[loss], sq_db=inj_db(inj) if inj else None)
+        e = model.evaluate(x, loss=loss, sq_db=inj_db(inj) if inj else None)
         g = model.mirror_gain(e["t"], x)
         out.update({f"{v}/{k}": e[k] for k in ("T", "q", "vac", "a", "f")})
         out[f"{v}/gain"] = np.array([g[m["name"]] for m in model.mirrors])
@@ -73,10 +74,10 @@ def evaluate(model, x):
 def save(path, model, x, arrays, meta):
     masses, adj = model.masses(x), model.adjacent_length(x)
     names = [m["name"] for m in model.mirrors]
-    np.savez_compressed(path.with_suffix(".npz"), freqs=model.freqs, names=np.array(names),
+    np.savez_compressed(path.parent / f"{path.name}.npz", freqs=model.freqs, names=np.array(names),
                         masses=np.array([masses[n] for n in names]),
                         adjacent=np.array([adj[n] for n in names]), **arrays)
-    path.with_suffix(".json").write_text(json.dumps(meta))
+    (path.parent / f"{path.name}.json").write_text(json.dumps(meta))  # ids contain dots (rob0.9-...)
 
 
 def main():
@@ -109,12 +110,14 @@ def main():
         model = M.for_problem(p)
         for d in todo:
             x = np.asarray(d["x"], float)
-            plain = float(p.objective_function(x))  # plain differometor loss + penalty (unmodified design)
             arrays = evaluate(model, x)
+            ref = np.asarray(p._target_sensitivities).squeeze()
+            comp = np.sqrt(arrays["comp/q"] ** 2 + arrays["comp/a"] ** 2 + arrays["comp/f"] ** 2) / arrays["comp/T"]
+            plain = float(np.mean(np.log10(comp / ref)))  # competition loss in this model (cf. stored)
             meta = {kk: v for kk, v in d.items() if kk != "x"}
             meta.update(plain=plain, topology=p.topology_string, homodyne=bool(p._homodyne), x=list(map(float, x)))
             save(out / d["id"], model, x, arrays, meta)
-            print(f"{d['id']}: stored {d['stored']:+.4f} plain {plain:+.4f} {time.time() - t0:.0f}s", flush=True)
+            print(f"{d['id']}: stored {d['stored']:+.4f} model {plain:+.4f} {time.time() - t0:.0f}s", flush=True)
 
 
 if __name__ == "__main__":

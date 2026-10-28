@@ -20,7 +20,12 @@ SEISMIC = ("seismic", "newtonian")
 # name: (variant, eta, classical groups)
 SCENARIOS = {
     "a_competition": ("comp", 1.0, ()),
+    "loss10ppm": ("l10", 1.0, ()),
+    "loss15ppm": ("l15", 1.0, ()),
+    "loss20ppm": ("l20", 1.0, ()),
     "loss30ppm": ("loss", 1.0, ()),
+    "v_voyager_optics": ("v10", 0.95, ()),
+    "v_voyager_optics+classical": ("v10", 0.95, GROUPS),
     "eta90": ("comp", ETA, ()),
     "inj10": ("inj", 1.0, ()),
     "b_realistic_optics": ("real", ETA, ()),
@@ -70,7 +75,7 @@ def summarise(d, budget):
     ref_meta = {Path(f).stem.split("voyager-")[1]: json.loads(Path(f).read_text()) for f in glob.glob(f"{d}/voyager-*.json")}
     out = []
     for f in sorted(glob.glob(f"{d}/*.json")):
-        if Path(f).stem.startswith("voyager-") or Path(f).name == "summary.json":
+        if Path(f).stem.startswith("voyager-") or not Path(f[:-5] + ".npz").exists():
             continue
         meta = json.loads(Path(f).read_text())
         a = np.load(f[:-5] + ".npz")

@@ -2,7 +2,7 @@
 
 Same carrier and signal-matrix assembly as `differometor.simulate.simulate` (differometor's dense solve),
 without the quantum-noise solve. Signal amplitudes only enter the right-hand side, so the matrix for a
-design is assembled once and solved for K right-hand sides at once: the RHS of one-hot amplitude rows.
+design is assembled once and solved for unit injections at every signal row (one per space).
 """
 from __future__ import annotations
 
@@ -36,10 +36,16 @@ def _signal_system(a, x):
     return carrier, sm.astype(jnp.complex128)
 
 
-def responses(arrays, xs, detector_indices, homodyne):
-    """xs (K, n_params): parameter rows that differ only in signal amplitudes; returns (K, F) complex."""
-    carrier, sm = _signal_system(arrays, xs[0])
-    rhs = vmap(lambda x: _signal_system(arrays, x)[1][:, :, -1])(xs)  # (K, F, N); cheap fills only
-    sol = jnp.linalg.solve(sm[:, :, :-1], jnp.transpose(rhs, (1, 2, 0)))  # (F, N, K)
+def rhs(arrays, x):
+    """Signal right-hand side (F, N) for one parameter row (to locate the signal rows)."""
+    return _signal_system(arrays, x)[1][:, :, -1]
+
+
+def responses(arrays, x, rows, detector_indices, homodyne):
+    """Unit injection at each signal row in `rows` (K,): detector response (K, F), one LU per frequency."""
+    carrier, sm = _signal_system(arrays, x)
+    n_sys = sm.shape[1]
+    unit = jnp.zeros((n_sys, len(rows)), jnp.complex128).at[jnp.asarray(rows), jnp.arange(len(rows))].set(1.0)
+    sol = jnp.linalg.solve(sm[:, :, :-1], jnp.broadcast_to(unit, (sm.shape[0],) + unit.shape))  # (F, N, K)
     det = vmap(lambda s: signal_detector(carrier.T, s.T)[detector_indices], in_axes=2)(sol)  # (K, D, F)
     return (det[:, 0] - det[:, 1]) if homodyne else det[:, 0]
