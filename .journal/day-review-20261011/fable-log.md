@@ -1770,3 +1770,13 @@
   R4 used ten new topologies (not our R3 evaluation set); our local R3 replica −0.419 matched on average. Report: Fig. 2 now
   the official checkpoints and per-topology scores; Sec. 1/abstract give the official result; Sec. 4 drops the R3 "−0.54"
   comparison (final-round leaders ≈ −0.9).
+- 13:27 Berlin (Oct 28): **Predeclared: final method on the new core on the official Round 4 topologies** (human: "Yes, queue
+  fr3-dff on the 10 Round 4 topologies with the official seeds on Ferranti (4 h, H100), same command as Oct 25.").
+  * Exactly the Oct 25 fr3-dff command (package crlean-s2ft.zip 2cf29dd9, core dff f6c48a2, --fast --core dff
+    --eval-equivalent --self-check 8, 4 h, H100), job/out names l2d-r4fr3dff-cN; cases = official seeds.csv
+    (fused2/data/official-round4/r4cases.txt: run, topology seed, optimizer seed).
+  * Readout, no cutoffs: paired Δ vs the official per-run scores of submission 629 (same topology and optimizer seed,
+    official H100 on the reference simulator), bootstrap 95 % CI over the 10 runs, wins; mean vs the official leaderboard
+    for context only (our simulator, not the official evaluator). Caveat: the official runs also carry the evaluator's own
+    overhead; the Oct 25 R3 replica −0.419 matched our official −0.418 on average.
+  Submitted: Ferranti 489246–489255 (r4fr3dff c1–c10), package sha verified; list bench/fastsim3-dff/runs/r4fr3dff-20261028-submitted.txt. Queue: 30 pending (20 ablation + 10 R4), all on priority.
