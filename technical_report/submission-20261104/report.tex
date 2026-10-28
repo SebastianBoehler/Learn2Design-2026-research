@@ -104,8 +104,8 @@ sorted (mean $-0.418$); dashed: the best $3{\times}3$ design in the public chall
 \label{fig:challenge}
 \end{figure}
 
-\textbf{A narrow path.} The author worked with AI coding agents. For the first month an agent loop (Codex, GPT-6.1 Sol)
-refined variants of the public entry. A mid-challenge review found every submission to be a variant of one incumbent,
+\textbf{A narrow path.} The author worked with AI coding agents. For the first month an autoresearch-style loop \citep{karpathy2026autoresearch} (Codex,
+GPT-6.1 Sol) edited the code, scored it and kept what improved, refining variants of the public entry. A mid-challenge review found every submission to be a variant of one incumbent,
 compared only against it at differences of $0.02$--$0.10$ while run-to-run noise was $0.10$--$0.15$; from then on the
 incumbent served as a control.
 
@@ -183,7 +183,7 @@ topology space broadly.
 \textbf{Reproducibility and access.} Lowering the entry barrier to this field is a goal of the work. In the spirit of
 agent-native research artifacts \citep{liu2026agentnative}, the full repository (git history, code, configurations,
 seeds, raw results, predeclared comparisons, research log, verification data) and the faster solver will be public
-after the embargo, readable by people and agents, together with an interactive paper and explainer videos; every number
+after the embargo, readable and reproducible by people and agents \citep{siegel2024corebench,starace2025paperbench}, together with an interactive paper and explainer videos; every number
 traces to a logged run.
 
 \section{Beyond the competition}

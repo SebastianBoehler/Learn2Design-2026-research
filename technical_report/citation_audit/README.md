@@ -37,7 +37,11 @@ Method:
 | liu2026agentnative | "in the spirit of" agent-native artifacts | supported |
 | shi2026oeb | agents' research traits follow the model more than the task | supported: "for every trait, the model that ran explains more of its variance across runs than the task (a median of 43% against 7%)" |
 
-No reference was fabricated, and no claim misstates its source.
+| karpathy2026autoresearch (added Oct 28) | our first month's agent loop "edited the code, scored it and kept what improved" | supported (README: the agent modifies the code, trains for a fixed time, keeps or discards by one metric); our notes already called it the autoresearch loop (docs/research/round2.md) |
+| siegel2024corebench, starace2025paperbench (added Oct 28) | artifacts "reproducible by people and agents" | supported as context: both benchmark agents reproducing published research; metadata checked on arXiv |
+
+No reference was fabricated, and no claim misstates its source. Not cited: openai/parameter-golf. It is a related
+open-leaderboard challenge but left no trace in our work, so citing it as an influence would be inaccurate.
 
 ## Changes made
 
