@@ -1747,3 +1747,20 @@
   graph-depths. Library beats cold/restarts/median in ratio, but lags interp by ~0.002 ratio at p 8/10 (CI excludes 0) and
   almost never locks there. Shuffled ≥ library on locks. Pipeline adds nothing beyond INTERP. Note:
   docs/research/2026-10-27-o6-qaoa-result.md. Galvani and Ferranti queues are now empty for us.
+- 10:05 Berlin (Oct 28): **Predeclared: library ablation of the final method on the new core** (human: "Prepare and
+  queue the library ablation (empty + half library, fr3-dff, 10 R3 topologies, official seeds, 4 h) on Ferranti.").
+  * Question (ICML break-even): does the endpoint library still matter when compute is ~13x cheaper? Prior: donor
+    depth/rounds add nothing (E1/E3/E4), but the library itself has never been removed on the fast core.
+  * Packages (fused2/lib_ablation.py, rule fixed now; fused2/data/lib-ablation-20261028/lib_ablation.json): source
+    crlean-s2ft.zip 2cf29dd9 (= fr3-dff). submission.py and requirements byte-identical; only the library changes.
+    **lib0** = no entries (b7b2b13f): audition and donor kicks switch off, the 16 native screen picks start the main loop.
+    **lib50** = 37 of 75 C4 orbits, seed 20261028, whole orbits (352/800 entries; eace1ae0). The 203 audition cap still
+    binds, so lib50 tests donor coverage, not pool size.
+  * Runs: exactly the fr3-dff command of Oct 25 with only --package and job/out names changed (l2d-lib0dff-cN,
+    l2d-lib50dff-cN), core dff f6c48a2, Ferranti H100, 4 h, 10 R3 topologies x official optimizer seeds, --self-check 8.
+  * Readouts, no cutoffs: paired Δ (lib0 − fr3dff, lib50 − fr3dff, lib0 − lib50) with bootstrap 95 % CI over the 10
+    topologies and wins; also vs the reference simulator (r3s2ft). Same-seed pairing; one seed per topology.
+  * Reading: lib0 ≈ fr3dff → the library's value vanishes once compute is cheap (break-even moves); lib0 clearly worse →
+    the library still pays on the fast core. lib50 places a point between them on the coverage axis.
+  Submitted: Ferranti 489088–489107 (lib0dff/lib50dff c1–c10, alternating), list in
+  bench/fastsim3-dff/runs/lib-ablation-20261028-submitted.txt; package sha256 verified on Ferranti. All 20 pending.
