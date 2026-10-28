@@ -1764,3 +1764,9 @@
     the library still pays on the fast core. lib50 places a point between them on the coverage axis.
   Submitted: Ferranti 489088–489107 (lib0dff/lib50dff c1–c10, alternating), list in
   bench/fastsim3-dff/runs/lib-ablation-20261028-submitted.txt; package sha256 verified on Ferranti. All 20 pending.
+- 13:26 Berlin (Oct 28): **Official final round (Round 4) published** (upstream f071e0b2, Oct 27 12:00 UTC; copy in
+  fused2/data/official-round4/). Submission 629: **−0.418, rank 13 of 110** (SEM 0.055; runs −0.638…−0.081; 0 failures,
+  ~7.6 evals/s). Leaders −0.935 (seament, 137k evals), −0.915 (asuka, 794 evals), −0.904 (wzyfromhust); 24/110 below 0.
+  R4 used ten new topologies (not our R3 evaluation set); our local R3 replica −0.419 matched on average. Report: Fig. 2 now
+  the official checkpoints and per-topology scores; Sec. 1/abstract give the official result; Sec. 4 drops the R3 "−0.54"
+  comparison (final-round leaders ≈ −0.9).

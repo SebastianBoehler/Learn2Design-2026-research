@@ -8,6 +8,7 @@ Data sources (all from our logged runs):
   4 h (Ferranti r3s2ft-*, pulled Oct 17; extracted from .journal/day-review-20261011/tools/fer-rows.json).
 * fast_runs(): same topologies, seeds, GPU and wall clock on differometor-fast main f6c48a2 (Ferranti fr3dff-c*, and
   ecapdff-c* capped at the reference run's evaluation count), .journal/day-review-20261011/fused2/data/results/dff-20261026.
+* official-round4: the organisers' final-round data for submission 629 (upstream f071e0b2, Oct 27), Fig. 2.
 * fresh-629-449: final method vs inherited incumbent on 20 fresh pilot topologies (Galvani A100, seed 2026102201, 4 h).
 * PANEL7 (no longer plotted): fresh panel 7, 4 h, optimizer seed 20261013, incumbent (exact 449) vs our endpoint-library arm MAL3-v4
   (docs/research/2026-10-09-claude-continuation.md, x13 table).
@@ -26,6 +27,7 @@ from tueplots import bundles
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).resolve().parent
+OFFICIAL = ROOT / ".journal/day-review-20261011/fused2/data/official-round4"
 PAL = dict(blue="#0F4D92", blue2="#3775BA", red="#B64342", red2="#E9A6A1", neutral="#CFCECE", dark="#4D4D4D",
            grid="#EDEDED")
 RC = {**bundles.neurips2024(usetex=True, family="serif"), "axes.spines.top": False, "axes.spines.right": False,
@@ -51,47 +53,42 @@ def verified_bands():
     return best
 
 
-FRESH = ROOT / ".journal/day-review-20261011/fused2/data/results/fresh-629-449"
-
-
-def fresh_runs():
-    """Final method (629) and inherited incumbent (449) on 20 fresh topologies, same seed, A100, 4 h."""
-    out = defaultdict(dict)
-    for f in FRESH.glob("fresh*/result.json"):
-        r = json.load(open(f))
-        out[r["topology_seed"]][f.parent.name[5:8]] = r
-    return {t: v for t, v in out.items() if len(v) == 2}
+def official_runs():
+    """Official final-round (Round 4) checkpoints of our submission 629: {run: [(minutes, best feasible loss)]}."""
+    import csv
+    rows = csv.DictReader(open(OFFICIAL / "s_boehler" / "checkpoints.csv"))
+    runs = defaultdict(list)
+    for r in rows:
+        if r["best_feasible_loss"]:
+            runs[int(r["run_number"])].append((float(r["elapsed_minutes"]), float(r["best_feasible_loss"])))
+    return {k: sorted(v) for k, v in runs.items()}
 
 
 def fig_challenge():
-    runs = fresh_runs()
+    runs = official_runs()
     with plt.rc_context(RC):
         fig, (a, b) = plt.subplots(1, 2, figsize=(W, 1.68), gridspec_kw=dict(width_ratios=[1.45, 1.0]))
-        # (a) anytime best feasible loss of the final method on fresh topologies, original simulator, 4 h
-        grid = np.linspace(0, 4, 241)
-        curves = []
-        for t in sorted(runs):
-            c = runs[t]["629"]["curve"]
-            tt = np.array([p[0] for p in c]) / 3600
-            v = np.array([p[1] for p in c])
-            y = np.array([v[tt <= g].min() if (tt <= g).any() else np.nan for g in grid])
-            curves.append(y)
-            a.plot(grid, y, color=PAL["blue2"], lw=0.6, alpha=0.45)
-        C = np.array(curves)
-        mean = np.where(np.isfinite(C).all(axis=0), np.nanmean(np.where(np.isfinite(C), C, 0.0), axis=0), np.nan)
-        a.plot(grid, mean, color=PAL["blue"], lw=1.8, label=f"mean of {len(curves)} runs")  # the challenge scores the mean
+        # (a) official checkpoints (15-180 min: conservative upper bounds; 240 min: the final run score)
+        for k in sorted(runs):
+            t, v = zip(*runs[k])
+            a.plot(np.array(t) / 60, v, color=PAL["blue2"], lw=0.6, alpha=0.45)
+        grid = sorted({t for c in runs.values() for t, _ in c})
+        mean = [np.mean([dict(c)[g] for c in runs.values()]) for g in grid]
+        a.plot(np.array(grid) / 60, mean, color=PAL["blue"], lw=1.8, marker="o", ms=3, label=f"mean of {len(runs)} runs")
+        a.annotate(f"{mean[-1]:.3f}", (grid[-1] / 60, mean[-1]), xytext=(-4, -9), textcoords="offset points", ha="right",
+                   fontsize=7.5, color=PAL["blue"])
         for x, lab in ((4 * 0.33, "commit"), (4 * 0.75, "annealing")):
             a.axvline(x, color=PAL["dark"], lw=0.6, ls=":")
             a.text(x + 0.04, 0.64, lab, fontsize=7.5, color=PAL["dark"], va="center")
         a.axhline(0, color=PAL["dark"], lw=0.5)
         a.set_ylim(-0.8, 0.75)
         a.set_xlim(0, 4)
-        a.set_xlabel("wall clock (h), A100")
+        a.set_xlabel("wall clock (h), official H100")
         a.set_ylabel("best feasible loss")
-        a.set_title(f"(a) final method, {len(curves)} fresh topologies")
+        a.set_title("(a) official final round, 10 topologies")
         a.legend(loc="lower left", bbox_to_anchor=(0.1, -0.02))
-        # (b) final loss per fresh topology, sorted, against the best 3x3 design in the public challenge dataset
-        fin = np.sort([runs[t]["629"]["best"] for t in runs])
+        # (b) official final loss per topology, sorted, against the best 3x3 design in the public challenge dataset
+        fin = np.sort([c[-1][1] for c in runs.values()])
         x = np.arange(len(fin))
         b.scatter(x, fin, color=[PAL["blue"] if v < -0.399 else PAL["blue2"] for v in fin], s=14, zorder=2)
         b.axhline(-0.399, color=PAL["red"], lw=0.9, ls="--", zorder=1)
@@ -100,8 +97,8 @@ def fig_challenge():
         b.set_ylim(-0.8, 0.5)
         b.set_xticks([])
         b.set_xlim(-0.8, len(fin) - 0.2)
-        b.set_xlabel("fresh topologies, sorted")
-        b.set_ylabel("loss at 4 h")
+        b.set_xlabel("final-round topologies, sorted")
+        b.set_ylabel("official score at 4 h")
         b.set_title("(b) final loss per topology")
         fig.savefig(OUT / "fig_challenge.pdf")
         plt.close(fig)

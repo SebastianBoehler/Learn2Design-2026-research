@@ -34,6 +34,7 @@ Team and Codabench username: \texttt{s\_boehler}
 \noindent Our Learn2Design 2026 method starts from solved designs rather than random points. Designs from a library of our
 own optimised endpoints, with their exact grid rotations, are transplanted onto the new topology, screened by successive
 halving and refined by parallel Adam chains that commit to the best lineages and end with an annealing copy of the leader.
+In the official final round it scored $-0.418$ (rank 13 of 110).
 The design followed from a measurement: the gap to the leading entries lay in which basin a run starts from, not in how
 well it refines. After the competition, an exact solver for the same simulator with 20--26 times its throughput improves
 the unchanged method; donor designs transfer to new frequency bands in every paired test and beat the best GraviTune
@@ -45,12 +46,12 @@ designs unphysical.
 The task is to minimise the mean feasible loss $\loss=\langle\log_{10} S(f)/S_\mathrm{ref}(f)\rangle_f$ over ten hidden
 $3{\times}3$ UIFO topologies within four hours on one H100 ($S$: strain noise amplitude; $S_\mathrm{ref}$: reference
 detector), with every evaluation through the benchmark's objective \citep{learn2design2026challenge,differometor2025,dfbench2025};
-a design counts only if every component stays below its power limit. In the last public evaluation round our entry
-reached $+0.179$ (rank 17 of 67; leaders $-0.54$, $-0.44$, $-0.24$). Our final submission uses the method below;
-its official score is not yet available. On that round's ten topologies (below: the evaluation set) with the official
-optimizer seeds, our H100 runs of it reach a mean of $-0.419$. As we developed on these topologies, we also tested on 20
-fresh ones never used in development: the mean is $-0.39$, and 12 of 20 runs beat the best $3{\times}3$ design in the
-public challenge dataset (Fig.~\ref{fig:challenge}).
+a design counts only if every component stays below its power limit. In the official final round, on ten topologies
+new to all teams, our final submission scored $-0.418$ (rank 13 of 110; leaders $-0.93$, $-0.91$, $-0.90$; 24 entries
+below zero; Fig.~\ref{fig:challenge}); in the last public round our entry had reached $+0.179$ (rank 17 of 67). On that
+public round's ten topologies (below: the evaluation set) with the official optimizer seeds, our own H100 runs of the
+final method reach $-0.419$, in line with the official score on unseen topologies; on 20 further fresh topologies the
+mean is $-0.39$, and 12 of 20 runs beat the best $3{\times}3$ design in the public challenge dataset.
 
 \textbf{Contributions.} (i)~The challenge method and the measurements behind it (Secs.~\ref{sec:method}--\ref{sec:lessons}).
 After the competition (Sec.~\ref{sec:after}): (ii)~an exact solver with 20--26 times the reference throughput; (iii)~a
@@ -97,10 +98,10 @@ ranked audition, and the commit and annealing schedule.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{fig_challenge.pdf}
-\caption{The final method on 20 fresh topologies never used in development (reference simulator, 4\,h, one optimizer
-seed, A100). (a) Best feasible loss over the budget (thin: runs, thick: mean); dotted lines: first commit check and
-annealing phase. (b) Final loss per topology, sorted (mean $-0.39$); dashed: the best $3{\times}3$ design in the public challenge
-dataset ($-0.40$). The one run above zero had its audition stopped by the time cap on the slower A100.}
+\caption{The submitted method in the official final round (organisers' data: ten topologies new to all teams, H100,
+4\,h). (a) Best feasible loss at the official checkpoints (thin: runs, thick: mean; before 4\,h the checkpoints are
+conservative upper bounds); dotted lines: first commit check and annealing phase. (b) Official score per topology,
+sorted (mean $-0.418$); dashed: the best $3{\times}3$ design in the public challenge dataset ($-0.40$).}
 \label{fig:challenge}
 \end{figure}
 
@@ -168,8 +169,8 @@ evaluation count (evaluation set, same seeds, H100, 4\,h; lines pair cases, bars
 The largest lever was the starting point; the second, the simulator, showed only after the deadline
 (Sec.~\ref{sec:after}). The unchanged final method on our exact faster solver improves from $-0.419$ to $-0.581$ on the
 evaluation set with the same seeds, GPU and wall clock (paired $\Delta=-0.162$, 95\,\% CI $[-0.211,-0.109]$, 10 of 10
-better; Fig.~\ref{fig:speed}), with about 13 times the evaluations; that mean lies below the round's leading official
-score of $-0.54$, which was reached on the reference simulator. Capped at the reference's evaluation count it still
+better; Fig.~\ref{fig:speed}), with about 13 times the evaluations; that is still far from the
+final round's leaders (about $-0.9$ under the official evaluator). Capped at the reference's evaluation count it still
 reaches $-0.484$ ($\Delta=-0.065$, CI $[-0.099,-0.033]$, 8 of 10): about 40\,\% of the gain comes from corrected
 numerics, the rest from extra evaluations.
 
