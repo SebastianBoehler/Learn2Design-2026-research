@@ -76,3 +76,5 @@ From `persona-review-20261029.md` (findings A1–A13, additions C1–C3). Each r
 | (new) shared layout: two km arms on one circulator + detuned 10 g mirror cavity | in abstract, (vi) and physics paragraph | `2026-10-20-mechanism-analysis.md` §4 (series pair 0.90–1.00, light cavity 0.73–1.00 of deep designs) |
 | "donors help on problems whose instances share structure"; "Everywhere the gain came from the starts and the audition" | donors beat cold starts on four of five other problems; depth stages barely changed success in the market and esQueranto runs | `2026-10-23-depth-transfer-result.md` (F2, O4 only); O2/O3/O6 notes |
 | library cost "an estimated 1,100 GPU-hours" | removed (author, Oct 29): no source found (first appeared in bb5930f7) | — |
+| Sec. 4 bracketed CIs (eval-set gain 0.11–0.21; final-round gain 0.01–0.24; 40 % share 20–70 %) | removed for readability (author, Oct 29); uncertainty stated as "better on N of 10"; the intervals stand as recorded above and in `dff-20261026`, fable-log Oct 29 | — |
+| "40 % of the gain appears at equal evaluation count" | "roughly 40 % of the gain needs no extra evaluations" | same capped-arm data |
