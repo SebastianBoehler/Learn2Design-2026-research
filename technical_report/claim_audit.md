@@ -45,6 +45,7 @@ the source before the text changed. Citations are audited separately in `citatio
 | photonics "twice finer grid", cold-start argument implicit | 20 instead of the benchmark's 40 nm; 40 nm cold starts 83 % and donors still help | `2026-10-21-o2-photonics-result.md` |
 | O6 QAOA not mentioned | added: donors beat cold, shuffled did as well, layer interpolation better | `2026-10-27-o6-qaoa-result.md` |
 | Table 1: mixed "vs" rows, "October comparisons fixed before their data" (CUPED, Cawley cited) | one Δ rule (change − control, control = method of the time unless named), adopted / not adopted columns; predeclaration clause and its two citations dropped | fable-log Oct 13–16 |
+| physics: deep designs "beat the passive bound"; Voyager margin vs a degraded, not re-tuned Voyager; "dynamically unstable" bare; 10 % margin at 0.018 | all designs exceed the Mizuno bound, deep ones by more (controls 0.35–0.53); lead with the ideal-Voyager margin 0.10–0.37 and say circulators stay lossless; 133/133 unstable with context (aLIGO model also flagged, ~300× slower growth; local feedback stabilises 14/58 deep designs, costs ~0.6 at 10 Hz); 0.018 dropped (10 pairs, SE ~0.035) | `2026-10-20-mechanism-analysis.md`; `stability-20261021/` (`validation.json`, `control_cost.jsonl`); `2026-10-21-realistic-noise.md`; fable-log Oct 19 21:40 |
 | "every number traces to a logged run" | every result traces to a logged run | GPU-hour totals are rounded |
 
 The evidence for the stability and realistic-noise claims was committed with this audit. The stability note

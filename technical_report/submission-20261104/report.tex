@@ -237,18 +237,18 @@ help, so cold-start success alone does not predict transfer. For QAOA circuit an
 shuffled donors do as well and a cheap domain warm start (layer interpolation) does better. Everywhere the gain came
 from the starts and the audition; the commit and annealing copy barely changed success rates.
 
-\textbf{Physics of the deep designs.} Deep designs typically sit at their power limits and beat the passive
-coherent-light bound for their stored energy \citep{miao2017fundamental} by a median 0.8--1.05 decades in noise
-amplitude per design set (16--21\,dB). Ablations point to mirror motion: rigid masses remove most of the detected
-signal, while switching off injected squeezing changes almost nothing. This suggests radiation-pressure gain
-\citep{kimble2001conversion,buonanno2001quantum,miao2015unstable}, though the mechanism is not yet pinned down. The
-designs are benchmark designs, not yet buildable instruments, and sensitive: phase errors of
-about 3\,fm already make 12\,\% of perturbed copies infeasible (median over 194 designs), and a 10\,\% power margin
-restores feasibility under 1\,\% static errors at a cost of $0.018$ in loss. They are tuned to the benchmark's
-optical-loss model: with realistic loss and Voyager's classical noise
-\citep{adhikari2020cryogenic,levin1998internal,pygwinc} they lose to Voyager as submitted, but re-tuned, all eight we
-tested beat a Voyager degraded the same way by $0.54$--$0.71$ decades (the ideal one by $0.10$--$0.37$). Every
-design analysed so far, including no-donor controls and GraviTune's, is dynamically unstable.
+\textbf{Physics of the deep designs.} All designs, controls included, fill the power caps and exceed the passive
+coherent-light bound for their stored energy, Mizuno's sensitivity--bandwidth limit
+\citep{mizuno1995thesis,miao2017fundamental}: deep designs by a median 0.8--1.05 decades in noise amplitude per design
+set (16--21\,dB), controls by 0.35--0.53. Exceeding it needs an active element. Rigid mirrors cut the detected signal
+$10^3$--$10^5$-fold, while switching off squeezing changes almost nothing; this suggests radiation-pressure gain pumped
+by the laser \citep{buonanno2002optical,miao2015unstable}, though we have not pinned down the mechanism. The designs
+are not yet instruments. All 133 we analysed, GraviTune's included, have unstable modes, as optical springs often do
+(our check also flags the Advanced LIGO model, which grows about 300 times more slowly); local feedback stabilises
+few deep designs and costs most of their depth. Position errors of about 3\,fm push 12\,\% of perturbed copies over a
+power cap (median, 194 designs). With 30\,ppm loss per surface and Voyager's classical noise
+\citep{adhikari2020cryogenic,levin1998internal,pygwinc}, all eight designs we re-tuned still beat the ideal Voyager by
+0.10--0.37 decades, though our circulators stay lossless.
 
 \section*{Acknowledgements}
 Special thanks to Prof.\ Dr.\ Peter Gehler (T\"ubingen AI Center) for the compute support, without which none of this

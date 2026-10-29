@@ -27,7 +27,8 @@ Method:
 | deng2013cuped | variance reduction in paired tests | supported; CUPED was actually used (docs/research/2026-10-15-handoff.md) |
 | cawley2010overfitting | guards against selection bias | supported (optimistic bias from over-fitting in model selection) |
 | miao2017fundamental | passive coherent-light bound for the stored energy | supported: the bound is set by the power fluctuation of the stored field, and the paper names internal ponderomotive squeezing as the way to raise it |
-| kimble2001conversion, buonanno2001quantum, miao2015unstable | radiation-pressure gain | supported (ponderomotive squeezing; optical spring; optomechanical gain) |
+| buonanno2002optical, miao2015unstable (Oct 29; replaced kimble2001conversion, buonanno2001quantum) | radiation-pressure gain / optical springs | supported: Buonanno & Chen 2002 is the canonical optical-spring paper (Crossref checked); Miao 2015 beats the Mizuno limit with an active optomechanical filter. Kimble 2001 (QND readout, filter cavities) fit poorly because the deep designs drop squeezing |
+| mizuno1995thesis (added Oct 29) | the passive sensitivity–bandwidth bound our `bound.py` implements | supported: Miao 2017 cites it as "the Mizuno theorem" [4], J. Mizuno, PhD thesis, University of Hannover (1995); title confirmed as MPQ report 203 |
 | adhikari2020cryogenic, levin1998internal, pygwinc | Voyager classical noise | supported; our noise code scales pygwinc 0.6.2's Voyager budget and uses Levin's 1/w scaling (`lab/realistic_noise/budget.py`) |
 | finesse3, brown2020pykat | Finesse 3 cross-check | supported (Finesse 3.0.2 used, docs/research/2026-10-20-finesse-crosscheck.md) |
 | klimesch2026gravitune | GraviTune designs | supported, **wording fixed**: the dataset calls them "simplified", not "pruned" |
