@@ -75,8 +75,8 @@ def fig_challenge():
         grid = sorted({t for c in runs.values() for t, _ in c})
         mean = [np.mean([dict(c)[g] for c in runs.values()]) for g in grid]
         a.plot(np.array(grid) / 60, mean, color=PAL["blue"], lw=1.8, marker="o", ms=3, label=f"mean of {len(runs)} runs")
-        a.annotate(f"{mean[-1]:.3f}", (grid[-1] / 60, mean[-1]), xytext=(-4, -9), textcoords="offset points", ha="right",
-                   fontsize=7.5, color=PAL["blue"])
+        a.annotate(f"{mean[-1]:.3f}", (grid[-1] / 60, mean[-1]), xytext=(-2, 9), textcoords="offset points", ha="right",
+                   fontsize=7.5, color=PAL["blue"], bbox=dict(fc="white", ec="none", pad=0.6))
         for x, lab in ((4 * 0.33, "commit"), (4 * 0.75, "annealing")):
             a.axvline(x, color=PAL["dark"], lw=0.6, ls=":")
             a.text(x + 0.04, 0.64, lab, fontsize=7.5, color=PAL["dark"], va="center")

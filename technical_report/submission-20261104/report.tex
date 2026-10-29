@@ -45,12 +45,10 @@ designs also transfer to new frequency bands. Code, history and results will be 
 The task is to minimise the mean feasible loss $\loss=\langle\log_{10} S(f)/S_\mathrm{ref}(f)\rangle_f$ over ten hidden
 $3{\times}3$ UIFO topologies within four hours on one H100 ($S$: strain noise amplitude; $S_\mathrm{ref}$: reference
 detector), with every evaluation through the benchmark's objective \citep{learn2design2026challenge,differometor2025,dfbench2025};
-a design counts only if every component stays below its power limit. In the official final round, on ten topologies
-new to all teams, our final submission scored $-0.418$ (rank 13 of 110; leaders $-0.93$, $-0.91$, $-0.90$;
-Fig.~\ref{fig:challenge}); in the last public round our entry had reached $+0.179$ (rank 17 of 67). On that
-public round's ten topologies (below: the evaluation set) with the official optimizer seeds, our own H100 runs of the
-final method reach $-0.419$. We developed on these topologies, and the library holds designs from them (each run
-excludes only its own), so the held-out tests are the official final round and 20 fresh topologies ($-0.39$, A100).
+a design counts only if every component stays below its power limit. In the held-out final round our submission scored $-0.418$ (rank 13 of 110; leaders $-0.93$, $-0.91$, $-0.90$;
+Fig.~\ref{fig:challenge}). We developed the method on the ten topologies of Round 3, the last public round
+(below: the evaluation set), where our own H100 runs with the official seeds reach $-0.419$. Because our design
+library holds designs from these topologies, our held-out tests are the final round and 20 fresh topologies ($-0.39$, A100).
 
 \textbf{Contributions.} The challenge method and the measurements behind it (Secs.~\ref{sec:method}--\ref{sec:lessons}):
 (i)~an own-design library whose endpoints transplant onto any topology with their exact rotations; (ii)~an audition by
@@ -72,13 +70,13 @@ budget, whichever is larger; all evaluations use the official objective.}
 \textbf{Endpoint library.} The library holds 278 designs from our earlier runs on 75 topologies (227 with negative loss), each a
 map from component and property to value; most are also stored in their exact quarter-turn grid rotations, which
 preserve the loss (800 entries).
-Keyed by component, a design transplants onto any topology; unmatched properties take the donor's median. Designs of the
-target topology and its rotations are excluded. It is a by-product of earlier campaigns (an estimated 1{,}100 GPU-hours).
+Keyed by component, a design transplants onto any topology; unmatched properties take the donor's median. A run never
+starts from designs of its own topology. The library is a by-product of earlier campaigns (an estimated 1{,}100 GPU-hours).
 
 \textbf{Audition.} Sixteen diverse random starts, picked from 1{,}024 screened points, and up to 203 transplants,
-capped by each donor's prior from earlier runs, form 219 candidates for three successive-halving rungs of 20, 30 and 40
-Adam steps \citep{jamieson2016successive,li2018hyperband}; random starts always stay, transplants are cut to the best 80
-and then 16. Sixteen chains are then admitted from the transplants by loss rank shifted by the donor's prior, at most
+capped by each donor's prior from earlier runs, form 219 candidates. All run 20 Adam steps; by successive halving
+\citep{jamieson2016successive,li2018hyperband} the best 80 transplants run 30 more and the best 16 another 40, while
+random starts always continue. Sixteen chains are then admitted from the transplants by loss rank shifted by the donor's prior, at most
 two per donor topology string (random starts only fill gaps); on the evaluation set all 16 were transplants in every
 run, so the library decides which basins a run explores.
 
@@ -98,8 +96,7 @@ ranked audition, and the commit and annealing schedule.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{fig_challenge.pdf}
-\caption{The submitted method in the official final round (organisers' data: ten topologies new to all teams, H100,
-4\,h). (a) Best feasible loss at the official checkpoints (thin: runs, thick: mean; before 4\,h the checkpoints are
+\caption{Our submission in the held-out final round (official results, ten topologies, H100, 4\,h). (a) Best feasible loss at the official checkpoints (thin: runs, thick: mean; before 4\,h the checkpoints are
 conservative upper bounds); dotted lines: first commit check and annealing phase. (b) Official score per topology,
 sorted (mean $-0.418$); dashed: the best $3{\times}3$ design in the public challenge dataset ($-0.40$).}
 \label{fig:challenge}
