@@ -1788,3 +1788,4 @@
   include evaluator overhead). Our simulator, not the official evaluator.
   Ablation: lib0 c1–c3 and lib50 c1–c2 done (pulled to lib-ablation-20261028/runs/), lib0-c4 running, 489093
   (lib50-c3) held after "user env retrieval failed"; 13 pending.
+  * 489093 released on request (scontrol release); back in the queue, pending.
