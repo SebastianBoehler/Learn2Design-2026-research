@@ -112,14 +112,15 @@ longer runs; then a Codex loop (GPT-6 Astra, later GPT-6.1 Sol) refined variants
 differences of $0.02$--$0.10$ while run-to-run noise was $0.10$--$0.15$; from then on the incumbent served as a
 control.
 
-\textbf{From breadth to depth.} What got us out was a simple geometric picture. Think of the loss as a
+\textbf{From breadth to depth.} We had a simple geometric picture from the start. Think of the loss as a
 high-dimensional landscape and a run as a ball rolling downhill: refining one incumbent explores only the valley the
 ball started in. The search should instead go from breadth to depth: drop many balls at very different points, keep
-those that land deep, and spend the remaining time reaching the bottom of those. Measurements supported this: in Round 3 the gap
+those that land deep, and spend the remaining time reaching the bottom of those. The Codex loop, though given this picture repeatedly, kept
+refining the incumbent. Switching to Claude (Opus 5.5 and Fable 5.1) changed the course: it implemented the picture as
+a pipeline and proposed the two later depth stages, the commit and the annealing copy. Measurements supported the picture: in Round 3 the gap
 of $0.4$--$0.7$ to the leaders already existed at 15 minutes and was not a speed gap, no tested local move at our
 endpoints gained more than $0.005$, and the basin was mostly set within half an hour; descent within it then continues to
-4\,h (Fig.~\ref{fig:challenge}a). The first agent loop kept narrowing the path; a second agent (Claude Opus 5.5 and Claude Fable 5.1) implemented the picture as a
-pipeline and proposed the two later depth stages, the commit and the annealing copy. The agents differed in research behaviour, as
+4\,h (Fig.~\ref{fig:challenge}a). The agents differed in research behaviour, as
 such traits follow the model more than the task \citep{shi2026oeb}; using both helped.
 
 \begin{table}[t]
