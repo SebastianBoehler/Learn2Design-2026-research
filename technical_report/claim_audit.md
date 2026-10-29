@@ -51,3 +51,28 @@ the source before the text changed. Citations are audited separately in `citatio
 The evidence for the stability and realistic-noise claims was committed with this audit. The stability note
 (`docs/research/2026-10-21-stability.md`) still has a results placeholder; the raw jsonl back the report's sentence
 (133/133 designs unstable).
+
+## Persona-review corrections (October 29, 2026)
+
+From `persona-review-20261029.md` (findings A1–A13, additions C1–C3). Each row was re-checked by the lead thread.
+
+| Was | Now | Source |
+|---|---|---|
+| band margin "typically 0.4, largest at 29–166 Hz, ≤0.1 on the four bands GraviTune optimised alone" | median ≈0.5; ≤0.1 on 4–8, 5–10 Hz, cosmology, supernova, post-merger (broadband, also optimised alone, is 0.31) | `figures.verified_bands()` vs `docs/research/data/2026-10-20-gravitune-bands-rescore.json` (median 0.488; 5–1379 Hz 1.64; 29–166 Hz 0.67) |
+| GraviTune's optimizer shallower "by about 0.9: the advantage is the method's" | a reconstruction of it ends ≈0.9 shallower; our pipeline without donors beats it by only ≈0.1 on two bands | `overnight-20261022/gt/*/result.json` paired with t1A/t1B in `galvani-20261021.jsonl`: A −0.86/−0.92 (10/10), B −0.13 (7/10)/−0.08 (5/10); `2026-10-21-gravitune-optimizer-baseline.md` §1 |
+| vacuum-noise finding without scope | challenge template has no open circulator ports, so challenge scores are unaffected | fable-log Oct 19 19:35; `2026-10-20-finesse-crosscheck.md` |
+| restarts at 50/80 % and re-seed at 52 % unconditional; "the two best lineages" | they run only before the commit, which came at the 33 % check in 10/10 final-round replays; up to two lineages get the whole GPU | `submission.py` l.636–643; `r4-dff-20261029/*.out` |
+| Table 1 lacks the shipped fresh-state restart | added: fresh optimizer state at commit +0.006, 29 pairs | fable-log Oct 16 09:15 (S2f − S2 +0.0059, SE 0.027) |
+| public-dataset donor recipe −1.08 | median −0.45 (mean −1.08; 6/6, two rescues dominate the mean) | `docs/research/2026-09-08-retrospective-and-day-plan.md` l.36 |
+| L-BFGS vs Adam +0.10 (8, un-jitted engine test) | jitted L-BFGS vs small-step Adam +0.029 (12 locked states, 11 min) | fable-log Oct 14 06:00 (fork6, SE 0.012, 0/12) |
+| caption: "single runs vary by 0.10–0.15, so 12–24 pairs…" | paired differences vary by 0.10–0.15, so 20–24 pairs give SE ≈0.02–0.03 | logged SEs: LC16 0.025 (22), S2 0.022 (20), W 0.030 (24) |
+| 40 % of the fast-solver gain "comes from corrected numerics" | 40 % appears at equal evaluation count | `dff-20261026` capped arm; mechanism not isolated |
+| final-round replay −0.549 without uncertainty | 95 % CI of the gain 0.01–0.24 | fable-log Oct 29 (bootstrap; runs 4 and 6 worse) |
+| top teams "under 5,000 logged evaluations per run (ours 110,000)" | removed: logged counts do not measure compute | fable-log Oct 16 13:40 (R3 rank 1 ≈98 % unlogged `value_function` calls) |
+| reference error 7.5e-6 at deep designs; fast solver agrees to ≈1e-10 | reference up to 1e-4 at deep designs; fast vs iteratively refined reference ≤1e-8 relative | `fused2/data/verify/*.jsonl`: plain vs refined max 6.4e-5 (r3_fac1), 9.1e-5 (t2_all); fast 1.3e-8 |
+| "local feedback stabilises few deep designs and costs most of their depth" | position feedback stabilises 14 of 58 deep designs (broadband + band), only at 10–100 kHz, where every costed design loses all its depth | `stability-20261021/{deep,band}.*.jsonl` (`fc_min` 1e4: 10, 1e5: 4); `control_cost.jsonl` (all losses > 0 at fc ≥ 1 kHz, ≈0 at 10 Hz) |
+| realistic loss: only the re-tuned result | designs as submitted are tuned to the exact 5 ppm (6 ppm costs ≈1 decade); most put a beam on a 10 g mirror too small to hold it | `2026-10-21-realistic-noise.md` headline and l.61 (25/29 fail the beam-size check) |
+| 3 fm position-error tolerance sentence | removed for space; the loss knife edge carries the fragility point | `sens194.jsonl` unchanged |
+| (new) shared layout: two km arms on one circulator + detuned 10 g mirror cavity | in abstract, (vi) and physics paragraph | `2026-10-20-mechanism-analysis.md` §4 (series pair 0.90–1.00, light cavity 0.73–1.00 of deep designs) |
+| "donors help on problems whose instances share structure"; "Everywhere the gain came from the starts and the audition" | donors beat cold starts on four of five other problems; depth stages barely changed success in the market and esQueranto runs | `2026-10-23-depth-transfer-result.md` (F2, O4 only); O2/O3/O6 notes |
+| library cost "an estimated 1,100 GPU-hours" | removed (author, Oct 29): no source found (first appeared in bb5930f7) | — |
