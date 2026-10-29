@@ -80,12 +80,14 @@ random starts always continue. Sixteen chains are then admitted from the transpl
 two per donor topology string (random starts only fill gaps); on the evaluation set all 16 were transplants in every
 run, so the library decides which basins a run explores.
 
-\textbf{Committed refinement.} The 16 Adam chains \citep{kingma2015adam} run in sigmoid-logit coordinates of the
-bounded parameters, in two demes of eight whose three worst chains are re-seeded with library donors (deme A on
-stagnation, deme B at 32\,\% and 52\,\%). From 33\,\% of the budget (checked at six points up to 58\,\%), once a chain is feasible with
-negative loss, the search commits: the two best distinct lineages restart from their best points with fresh optimizer
-moments, and re-seeding stops. Until a commit, within-deme selection runs at 50\,\% and 80\,\%. After a commit, at 75\,\% one leader continues beside an annealing copy whose step size decays linearly
-to 0.002, a tenth of the leader's final step, an exploit-then-explore schedule akin to population-based training \citep{jaderberg2017pbt}.
+\textbf{Committed refinement.} The 16 admitted starts are refined by parallel Adam chains \citep{kingma2015adam} in two
+groups of eight. Until the search commits, each group replaces its three worst chains with fresh library donors (one
+group whenever it stops improving, the other at 32\,\% and 52\,\% of the budget), and at 50\,\% and 80\,\% the weaker
+half of each group restarts from the better half's best points. From 33\,\% of the budget (checked at six points up to
+58\,\%), once a chain is feasible with negative loss, the search commits: re-seeding stops, and the two best distinct
+lineages restart from their best points with fresh optimizer state. At 75\,\% one leader continues beside an annealing
+copy whose step size decays linearly to 0.002, a tenth of the leader's final step, an exploit-then-explore schedule
+akin to population-based training \citep{jaderberg2017pbt}.
 
 \textbf{Relation to prior work.} Our inspiration and early baseline was the public parallel-Adam entry of
 \citet{imbernoulli2026parallel}, which transplants public-dataset designs, screens many starts and runs multi-start Adam.
