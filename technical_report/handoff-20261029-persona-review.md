@@ -41,13 +41,13 @@ Paste this path into a fresh thread together with the reviewer personas. The new
 
 ## 4. The author's feedback from this pass (use as the style guide)
 
-The author has no physics background and reads as a careful, intelligent outsider. His recurring objections:
+The author has no physics background and reads as a careful, intelligent outsider. Recurring objections:
 
 1. **No "model voice."** Sentences that read like an AI documenting or reassuring itself must go: disclaimers tacked on
    at the end ("which validates the implementation, not the shared model"), self-labels ("so the gap is method, not
    compute"), bracketed asides ("(Finesse agrees)"), meta-statements of rigor ("the October comparisons were fixed before
    their data"). State the fact plainly, or move the caveat to where it does work.
-2. **First person plural, natural author voice.** "We", never "the author". The author would write it this way himself.
+2. **First person plural, natural author voice.** "We", never "the author". The author would write it this way.
 3. **Don't state the obvious or the redundant.** "Ten topologies new to all teams" is obvious for a hidden final round;
    say "held-out final round". Don't repeat the same qualifier in text and caption.
 4. **Every set, round and number must be unambiguous.** Name which topologies (Round 3 = evaluation set; final round =
