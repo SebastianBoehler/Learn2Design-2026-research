@@ -4,7 +4,7 @@ PYTEST = PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 $(PYTHON) -m pytest -q -o addopts=''
 .PHONY: audit test graph current-graph campaign-audit offline artifact report refresh context
 
 test:
-	$(PYTEST) lab/tests research_artifact/tests
+	$(PYTEST) lab/tests research_artifact/tests tests concept_lab/tests
 
 graph:
 	$(PYTHON) -m lab.analysis.graph research_artifact/catalog/experiments.json . research_artifact/graph

@@ -3,9 +3,9 @@ requires = ["setuptools>=45", "wheel", "setuptools_scm[toml]>=6.2"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "learn2design"
+name = "l2d-donor-transplants"
 version = "0.1.0"
-description = "A learning platform for design optimization"
+description = "Donor transplants and committed refinement for constrained interferometer design (Learn2Design 2026 research artifact)"
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
 license = {file = "LICENSE"}
@@ -33,6 +33,25 @@ namespaces = false
 
 
 [project.optional-dependencies]
+# Our research code (lab/, tools/, research_artifact/, technical_report/); the fast exact solver
+# (`differometor_fast`) is released separately.
+research = [
+    "matplotlib>=3.9",
+    "scipy>=1.13",
+    "optax>=0.2.3",
+    "plotly>=5.20",
+    "tueplots>=0.2.4",
+    "pillow>=10",
+    "pytest>=8",
+]
+# Finesse cross-check and realistic noise budgets
+physics = ["finesse>=3.0", "gwinc"]
+# Cross-field transfer testbeds (lab/transfer)
+transfer = ["ceviche-challenges>=1.0", "invrs-gym>=1.6"]
+# Explainer video studio (research_artifact/explainer_video)
+explainer = ["skia-python", "soundfile", "pyloudnorm", "torch", "transformers", "snac"]
+# Citation audit retrieval (technical_report/citation_audit)
+citations = ["sentence-transformers", "rank-bm25"]
 
 cuda12 = [
     "dfbench[cuda12]>=0.3.3",
@@ -43,10 +62,7 @@ cuda13 = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/artificial-scientist-lab/Learn2Design-2026"
-Repository = "https://github.com/artificial-scientist-lab/Learn2Design-2026.git"
-Documentation = "https://learn2design.readthedocs.io"
-"Bug Tracker" = "https://github.com/artificial-scientist-lab/Learn2Design-2026/issues"
+Upstream = "https://github.com/artificial-scientist-lab/Learn2Design-2026"
 
 
 [tool.black]
@@ -55,8 +71,7 @@ target-version = ['py311']
 
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
-addopts = "--cov=learn2design --cov-report=html --cov-report=term-missing"
+testpaths = ["lab/tests", "research_artifact/tests", "tests", "concept_lab/tests"]
 
 [tool.mypy]
 python_version = "3.11"
