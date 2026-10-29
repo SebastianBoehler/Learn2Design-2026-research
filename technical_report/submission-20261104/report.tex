@@ -104,15 +104,15 @@ sorted (mean $-0.418$); dashed: the best $3{\times}3$ design in the public chall
 \label{fig:challenge}
 \end{figure}
 
-\textbf{A narrow path.} The author worked with AI coding agents in a human-steered loop: the agent edits code, scores
+\textbf{A narrow path.} We worked with AI coding agents in a human-steered loop: an agent edits the code, scores
 it and keeps what improves, as in autoresearch \citep{karpathy2026autoresearch} and Weco's AIDE \citep{jiang2025aide},
-while the author picks the directions. Early Weco runs tuned a short-run proxy whose gains did not carry over to held-out topologies or
+while we pick the directions. Early Weco runs tuned a short-run proxy whose gains did not carry over to held-out topologies or
 longer runs; then a Codex loop (GPT-6 Astra, later GPT-6.1 Sol) refined variants of the public entry. A late review
 (6 October) found that every campaign since 10 September had tested variants of one incumbent, against it only, at
 differences of $0.02$--$0.10$ while run-to-run noise was $0.10$--$0.15$; from then on the incumbent served as a
 control.
 
-\textbf{From breadth to depth.} The way out came from the author's geometric picture. View the loss as a
+\textbf{From breadth to depth.} What got us out was a simple geometric picture. Think of the loss as a
 high-dimensional landscape and a run as a ball rolling downhill: refining one incumbent explores only the valley the
 ball started in. The search should instead go from breadth to depth: drop many balls at very different points, keep
 those that land deep, and spend the remaining time reaching the bottom of those. Measurements supported this: in Round 3 the gap
