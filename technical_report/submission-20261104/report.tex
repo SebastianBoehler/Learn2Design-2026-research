@@ -177,10 +177,11 @@ better on 8 of 10 (our solver's scores) but still far from the leaders' $-0.9$. 
 count it still reaches $-0.484$, again better on 8 of 10, so roughly 40\,\% of the gain needs no extra evaluations.
 
 \textbf{The solution space.} We searched inside one family, Adam refinement of transplanted endpoints that nearly all share
-one skeleton (Sec.~\ref{sec:after}). Two small loss surrogates missed their held-out accuracy targets, and
-we never built a generative model, trained offline
-on the public dataset, that proposes deep designs for a new topology, though the rules allow it. The top three final-round teams reached $-0.83$ or better on every topology, which suggests
-methods that start deep anywhere. Mapping the solution space against the official constraints early would have
+one layout (Sec.~\ref{sec:after}). The top three final-round teams reached $-0.83$ or better on every topology, while
+ours ranged from $-0.64$ to $-0.08$ (Fig.~\ref{fig:challenge}b), so deep designs can be reached on any topology within
+the budget. A model trained offline on the public dataset to propose such designs for a new topology would be one
+route, and the rules allow it; we tried only two small loss surrogates, and both missed their held-out accuracy
+targets. Mapping the solution space against the official constraints early would have
 served us better.
 
 \textbf{Compute.} The challenge took about 16{,}000 GPU-hours, mostly on A100s, and the later work about 7{,}000
