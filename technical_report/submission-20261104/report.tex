@@ -125,32 +125,32 @@ such traits follow the model more than the task \citep{shi2026oeb}; using both h
 
 \begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{4pt}
-\caption{Paired tests during the challenge ($\Delta$ = candidate $-$ control loss at 4\,h unless marked, negative is
-better; $n$ = paired runs on the same topologies and optimizer seeds; the October comparisons were fixed before their
-data, with variance reduction and guards against selection bias \citep{deng2013cuped,cawley2010overfitting}). Single runs vary by $0.10$--$0.15$, so a mean
-over 12--24 pairs has a standard error of about $0.02$--$0.03$. The first five were adopted (row one as the transplant
-idea). $^a$After 2{,}000 evaluations from lock states. $^b$At 60 minutes.}
+\caption{Paired tests behind the final method: $\Delta$ = loss with the change $-$ loss of its control at 4\,h unless
+marked (negative is better), over $n$ runs on the same topologies and optimizer seeds; the control is the method of
+the time unless named. Single runs vary by $0.10$--$0.15$, so 12--24 pairs give a standard error of about $0.02$--$0.03$.
+$^a$From the same intermediate states, after 2{,}000 evaluations. $^b$At 60 min.}
 \label{tab:tried}
-\begin{tabular}{@{}lrr@{}}
+\begin{tabular}[t]{@{}lrr@{}}
 \toprule
-change & $\Delta$ & $n$\\
+adopted & $\Delta$ & $n$\\
 \midrule
 public-dataset donor recipe vs our Adam & $-1.08$ & 6\\
-own library vs incumbent & $-0.17$ & 34\\
+own design library & $-0.17$ & 34\\
 rotated library, 16 library chains & $-0.051$ & 22\\
 commit at 33\,\% & $-0.039$ & 20\\
-annealing copy (within run) & $-0.007$ & 13\\
-faster audition (7 vs 17 min)$^b$ & $+0.031$ & 24\\
+annealing copy vs its leader (same run) & $-0.007$ & 13\\
 \bottomrule
 \end{tabular}\hspace{1.2em}
-\begin{tabular}{@{}lrr@{}}
+\begin{tabular}[t]{@{}lrr@{}}
 \toprule
-change & $\Delta$ & $n$\\
+not adopted & $\Delta$ & $n$\\
 \midrule
+faster audition (7 vs 17 min)$^b$ & $+0.031$ & 24\\
 secant steps vs Adam$^a$ & $-0.006$ & 8\\
 L-BFGS vs Adam (stalls)$^a$ & $+0.10$ & 8\\
-CMA-ES starts; gradient DE & $+0.040$; worse 4/4 & 2; 4\\
-commit later (42\,\%) & $+0.010$ & 21\\
+CMA-ES starts & $+0.040$ & 2\\
+gradient differential evolution & worse in 4/4 & 4\\
+commit at 42 vs 33\,\% & $+0.010$ & 21\\
 later learning-rate decay & $+0.035$ & 24\\
 \bottomrule
 \end{tabular}

@@ -44,6 +44,7 @@ the source before the text changed. Citations are audited separately in `citatio
 | depth stages "changed no success rate, helped only cold starts, hurt out-of-sample skill" | barely changed success rates | `2026-10-23-depth-transfer-result.md` |
 | photonics "twice finer grid", cold-start argument implicit | 20 instead of the benchmark's 40 nm; 40 nm cold starts 83 % and donors still help | `2026-10-21-o2-photonics-result.md` |
 | O6 QAOA not mentioned | added: donors beat cold, shuffled did as well, layer interpolation better | `2026-10-27-o6-qaoa-result.md` |
+| Table 1: mixed "vs" rows, "October comparisons fixed before their data" (CUPED, Cawley cited) | one Δ rule (change − control, control = method of the time unless named), adopted / not adopted columns; predeclaration clause and its two citations dropped | fable-log Oct 13–16 |
 | "every number traces to a logged run" | every result traces to a logged run | GPU-hour totals are rounded |
 
 The evidence for the stability and realistic-noise claims was committed with this audit. The stability note
