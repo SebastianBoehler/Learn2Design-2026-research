@@ -1781,3 +1781,10 @@
     overhead; the Oct 25 R3 replica −0.419 matched our official −0.418 on average.
   Submitted: Ferranti 489246–489255 (r4fr3dff c1–c10), package sha verified; list bench/fastsim3-dff/runs/r4fr3dff-20261028-submitted.txt. Queue: 30 pending (20 ablation + 10 R4), all on priority.
 - 13:48 Berlin (Oct 28): Reordered on request (human: move the solver runs before the ablation): ablation jobs 489088–489107 set to nice 1000; the 10 r4fr3dff jobs now lead our queue. Nothing cancelled.
+- 2026-10-29 Berlin: r4fr3dff (489246–489255) all COMPLETED; results in fused2/data/r4-dff-20261029/ (result.json + .out).
+  Paired vs official submission-629 runs (same topology/optimizer seeds): official −0.418 → fast solver −0.549,
+  Δ −0.131 (bootstrap 95 % CI −0.24 to −0.01), 8/10 better (runs 4 and 6 worse by 0.15 and 0.21); self-check 0
+  feasibility mismatches, loss rel. error ≤ 2.6e-5. Logged evaluation counts ~24× the official runs (official counts
+  include evaluator overhead). Our simulator, not the official evaluator.
+  Ablation: lib0 c1–c3 and lib50 c1–c2 done (pulled to lib-ablation-20261028/runs/), lib0-c4 running, 489093
+  (lib50-c3) held after "user env retrieval failed"; 13 pending.
