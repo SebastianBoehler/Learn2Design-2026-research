@@ -56,6 +56,16 @@ SCRUB = [  # placeholders keep the shape of the originals, so path and identifie
     (re.compile(r"gehler"), "account"),  # lowercase only: the Slurm account, never the name Gehler
 ]
 FORBIDDEN = re.compile(rb"gfh527|sebastianboehler|gehler")
+# Tests that check a combined fingerprint of frozen sources which contained a scrubbed path; conftest.py
+# marks them as expected failures in the export.
+SCRUBBED_FINGERPRINT_TESTS = [
+    "lab/tests/test_exp072_runner_resource.py::test_frozen_source_file_matches_actual_campaign_fingerprint",
+    "lab/tests/test_exp073_gate_resource.py::test_frozen_source_file_matches_actual_campaign_fingerprint",
+    "lab/tests/test_exp074_recovery.py::test_frozen_source_matches_detached_executor_and_scientific_dependencies",
+    "lab/tests/test_exp075_protocol_audit.py::test_historical_divergence_audit_passes_only_recorded_identity_gate",
+    "lab/tests/test_exp075_protocol_audit.py::test_prelaunch_audit_rejects_prior_use_inside_its_evidence_horizon",
+    "lab/tests/test_exp076_identity_runner.py::test_campaign_source_fingerprint_is_frozen_and_self_verifying",
+]
 SHA256 = re.compile(r"\b[0-9a-f]{64}\b")
 
 
@@ -178,6 +188,7 @@ def main() -> int:
         "changed": changed,
         "hash_rounds": rounds,
         "leftover_identity_strings": leftovers,
+        "scrubbed_fingerprint_tests": SCRUBBED_FINGERPRINT_TESTS,
     }
     for path, data in public.items():
         target = args.out / path

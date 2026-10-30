@@ -7,7 +7,9 @@ and runs unchanged where the data is present.
 
 from __future__ import annotations
 
+import json
 import re
+from pathlib import Path
 
 import pytest
 
@@ -46,3 +48,15 @@ def pytest_make_collect_report(collector):
     if report.failed and getattr(report, "longrepr", None) is not None:
         if MISSING_RAW.search(str(report.longrepr)):
             report.outcome, report.longrepr = "skipped", (str(collector.path), 0, "needs untracked raw data")
+
+
+def pytest_collection_modifyitems(config, items):
+    """In the public export, tests of fingerprints over scrubbed frozen sources are expected to fail."""
+    manifest = Path(__file__).with_name("RELEASE_MANIFEST.json")
+    if not manifest.exists():
+        return
+    known = set(json.loads(manifest.read_text()).get("scrubbed_fingerprint_tests", []))
+    reason = "frozen source scrubbed for the public release (see RELEASE_MANIFEST.json)"
+    for item in items:
+        if item.nodeid in known:
+            item.add_marker(pytest.mark.xfail(reason=reason, strict=True))

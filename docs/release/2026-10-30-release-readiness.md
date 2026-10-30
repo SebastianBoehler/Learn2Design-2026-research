@@ -76,8 +76,9 @@ the `lab/` wrappers of `ParallelAdamSubmission`, and a licence file for `fastsim
 - It rewrites recorded SHA-256s of changed files, writes `RELEASE_MANIFEST.json`, and makes one
   commit in a new repository. No identity strings remain.
 - In the export, installed from the lock file, `make test` matches the clean checkout except for
-  four tests. Those check a combined fingerprint of frozen sources that contained a home path
-  (`test_exp072/073/074/076`), and they fail by design.
+  six tests of a combined fingerprint over frozen sources that contained a home path (EXP-072 to
+  EXP-076). The export lists them in its manifest, and `conftest.py` marks them as expected
+  failures there.
 
 **Left before publishing.**
 - Remove the embargo flags (21–26 files). Set the `CITATION.cff` URL, version, date and preferred
