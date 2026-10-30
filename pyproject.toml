@@ -33,8 +33,9 @@ namespaces = false
 
 
 [project.optional-dependencies]
-# Our research code (lab/, tools/, research_artifact/, technical_report/); the fast exact solver
-# (`differometor_fast`) is released separately.
+# Our research code (lab/, tools/, research_artifact/, technical_report/). The fast exact solver
+# is its own package (`fast`); the transfer, mechanism and fused2 code needs it.
+fast = ["differometor-fast[dfbench]>=0.2"]
 research = [
     "matplotlib>=3.9",
     "scipy>=1.13",

@@ -73,7 +73,9 @@ shasum -a 256 submissions/final-629/learn2design-submission-CRlean-S2fT-final.zi
 See [`lab/README.md`](lab/README.md) for the local harness (`python -m lab.experiment`).
 Campaigns ran on the Tübingen ML Cloud (Galvani A100, Ferranti H100); cluster notes are in
 [`docs/operations/mlcloud.md`](docs/operations/mlcloud.md). Post-competition work uses a fast
-exact reimplementation of the simulator, released separately as `differometor-fast`.
+exact reimplementation of the simulator, released separately as
+[`differometor-fast`](https://github.com/SebastianBoehler/differometor-fast) (`pip install differometor-fast`,
+or the `fast` extra below): a drop-in for differometor, `import differometor_fast as df`.
 
 `make audit` runs the tests and artifact checks; the artifact checks read raw results that are not all tracked.
 

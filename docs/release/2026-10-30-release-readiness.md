@@ -83,7 +83,7 @@ the `lab/` wrappers of `ParallelAdamSubmission`, and a licence file for `fastsim
 **Left before publishing.**
 - Remove the embargo flags (21–26 files). Set the `CITATION.cff` URL, version, date and preferred
   citation, and the public repository URL in the report.
-- Release `differometor-fast` at the same time.
+- Release `differometor-fast` at the same time (see below).
 - Publish the raw-data archive (about 1 GB of packages the skipped tests use, plus bulky result
   JSON) on Zenodo with a DOI, and attach the MP4s to a GitHub Release.
 - Check the licence notices for the `ParallelAdamSubmission` wrappers in `lab/` and add a licence
@@ -91,5 +91,36 @@ the `lab/` wrappers of `ParallelAdamSubmission`, and a licence file for `fastsim
 
 ## Decisions (October 30)
 Placeholders for identity strings in the export: yes. Private material: excluded. Bulky results:
-Zenodo. Still open: `differometor-fast` as its own repository released at the same time
-(recommended, and what the README says), or vendored here.
+Zenodo. `differometor-fast` is its own repository and a PyPI package, released at the same time.
+All repositories stay private until the organizers agree.
+
+## differometor-fast (October 30)
+
+The package is a drop-in for differometor: `import differometor_fast as df` provides differometor's
+top-level names, and `patch_differometor()` switches code that imports differometor. Its parity
+tests now cover differometor's own Voyager and aLIGO setups (three modulation modes, frequency
+sweeps of 1 to 100 points including 1–10 Hz, carrier sweeps, gradients), all within 1e-11 of
+the refined reference. The dependency pins are relaxed to `differometor>=0.0.5,<0.0.7` (0.0.6
+changed only plotting) and `jax>=0.9.0.1` (tested on 0.9.0.1 and 0.12.0.1). Version 0.2.0 builds,
+passes `twine check --strict`, and its wheel passes the tests in a clean environment without
+dfbench. CI runs on push; `publish.yml` uploads a GitHub release to PyPI by trusted publishing.
+
+Three commits (October 25–26) named the Ferranti account, user and `/weka` paths in an H100
+benchmark note. History was rewritten to the export placeholders. `f6c48a2` (cited by the
+October 28–29 runs) and all earlier commits keep their hashes. The rewritten commits:
+
+| Original | Rewritten | Commit |
+|---|---|---|
+| `a8c1229` | `05fd97b` | H100 benchmark (Ferranti job 484939) |
+| `5e3cfb3` | `ed3a0dc` | docs: speed against Finesse 3 re-measured |
+| `c6da58c` | `6e2847b` | docs: Finesse startup includes its import |
+
+The drop-in and packaging work is `d7706ed` on top. The rewritten history is local; the private
+GitHub repository still holds the original until it is force-pushed (`git push --force-with-lease=main:c6da58c origin main`).
+
+The original history is kept here as `docs/release/differometor-fast-pre-scrub.bundle`, which the
+export leaves out. The research repository's `fast` extra installs the package from PyPI.
+
+**Left before publishing differometor-fast.** Make the repository public, add the trusted
+publisher on PyPI (and TestPyPI), run `publish.yml` against TestPyPI, then publish a `v0.2.0`
+GitHub release. Before that, rerun the GPU parity on the release commit if the engine changes.

@@ -32,6 +32,7 @@ EXCLUDE = [
     "technical_report/handoff-20261029-persona-review.md",  # simulated reviews by named judges
     "technical_report/persona-review-20261029.md",
     "docs/research/2026-10-14-handoff.md",  # names a billing account and its balance
+    "docs/release/differometor-fast-pre-scrub.bundle",  # original differometor-fast history (cluster paths)
     "lab/correlated_proposals/ssh",  # wrapper around a local SSH socket
     "*/.mpl/*",  # matplotlib cache
     "*.controller.lock",
