@@ -1789,3 +1789,25 @@
   Ablation: lib0 c1–c3 and lib50 c1–c2 done (pulled to lib-ablation-20261028/runs/), lib0-c4 running, 489093
   (lib50-c3) held after "user env retrieval failed"; 13 pending.
   * 489093 released on request (scontrol release); back in the queue, pending.
+- 13:05 Berlin (Oct 30): **INIT1 predeclared: is donor selection the start-quality bottleneck?** (human: "improve and review how we
+  select donors and starting points"; "feel free to on galvani run follow up exp verify this and pushing our performance").
+  Context from official Round 4 raw (runs.csv/checkpoints.csv fetched at f071e0b2, sha256 = manifest): seament −0.935 with
+  ~137k evaluations (our regime) is at −0.78 by 60 min, asuka/wzyfromhust −0.87/−0.86 at 15 min with ≤5k; we are +0.33 at
+  15 min, −0.18 at 60. Our transplanted starts after the 90-step audition sit at merit +0.04…+1.3 (r4fr3dff-c10 phase log).
+  * Stage A (`fused2/init_sweep.py`, lib-v4, fast core f6c48a2, A100): on the 10 R4 and 10 R3 topologies every donor outside
+    the target orbit is transplanted as S2fT does and run 300 audition-style Adam steps; the best 64 continue to 1500. S2fT's
+    own cap/audition/admission is replayed on the same target. Readouts: oracle best vs S2fT-admitted best at 300/1500 steps;
+    overlap of the admitted 16 with the oracle 16; rank correlation of merit@1500 with donor loss, prior, Hamming, raw merit
+    and S2fT audition merit.
+  * Stage B (S2fTX, 4 h, A100, `--library` = the 16 lowest merit@1500 donors, per-topology cap 2): R4 official seeds vs a new
+    lib-v4 control with S2fT's own selection (ctl-r4); R3 seeds 2026101701/02 vs the existing e4 (lib-v4) and s2ftx (v1) runs.
+    Oracle selection spends sweep evaluations outside the budget: an upper bound on what better selection from this library
+    can buy, not a submittable method.
+  * Readout, no cutoffs: paired Δ (oracle − control) per topology, bootstrap 95 % CI, wins; best at 15/30/60/120 min.
+    Reading: large Δ → selection is a lever, build a cheap predictor from stage A and test it on the reference simulator;
+    Δ ≈ 0 with much deeper oracle starts → the main loop, not the start, limits 4 h depth; Δ ≈ 0 and oracle starts no deeper
+    → library content limits starts (new donor sources needed).
+  Launcher `fused2/init_chain.sh` (60 jobs: 20 sweeps 2.5 h, 40 runs 4.9 h; ≈ 215 A100-h), outputs `$R/fused2/runs-init1/`.
+  Submitted 13:20 Berlin (Oct 30), Galvani a100-galvani/normal: jobs 3025769–3025828 (sweeps l2d-isw-*, oracle l2d-orc-*,
+  control l2d-ctl-r4-*); list in fused2/data/init1-20261030/submitted.txt. Sources sha256: init_sweep.py e9204bff…,
+  init_chain.sh ddabed8c…; s2ft_base/s2ftx/fused_kernel/chart/lib-v4 identical to local; core differometor-fast f6c48a2.

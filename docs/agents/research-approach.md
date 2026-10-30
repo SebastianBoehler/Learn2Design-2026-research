@@ -265,6 +265,11 @@ do not establish the hidden sampling law or predict leaderboard rank.
   results transfer directly. Statistically, a two-seed Round 3 contrast of −0.079 (SE 0.051)
   replaced a one-seed −0.169; keep two seeds and an outcome-blind cohort before calling a jump.
 
+- [Final-round gap (Oct 30)](../research/2026-10-30-final-round-gap.md): the Round 4 leaders reach about −0.9 on every
+  topology, one of them with an evaluation count like ours by 60–120 min; 22× our evaluations closes only about a quarter
+  of our 0.52 gap. Treat time-to-deep-basin (start selection and the first hour) as the main lever and throughput as
+  secondary. S2fT's start selection is positional transplant plus a prior-ordered cap; test selectors before adding donors.
+
 - [Resonance stage 0 (Oct 25)](../research/2026-10-25-resonance-stage0-result.md): on 10 deep
   designs with scrambled tunings, restoring the true state of every Fabry-Perot cavity (resonant,
   detuned or off-peak, locked on carrier power) recovers only about half of the damage, and no
