@@ -2,11 +2,11 @@
 
 The private repository stays the full record. The export
 - leaves out private or internal files and bulky media (``EXCLUDE``),
-- moves the hidden ``.journal/`` folder to ``journal/``,
+- moves the hidden ``.journal/`` folder to ``journal/`` and formats maintained code afterwards,
 - replaces cluster accounts and home paths with placeholders (``SCRUB``), also inside ZIP members,
 - rewrites every full SHA-256 that names a changed file, so hash records stay consistent, and
 - writes ``RELEASE_MANIFEST.json`` (private -> public path and hash for every changed file),
-  then initialises a new git repository with one commit.
+  and initialises a new git repository with one commit.
 
 Usage: python tools/release/export.py OUT_DIR [--no-commit]
 OUT_DIR must not exist. Nothing is pushed.
@@ -175,6 +175,22 @@ def main() -> int:
     rounds = fix_hashes(public, files, origin)
     leftovers = sorted(p for p, d in public.items() if FORBIDDEN.search(d) and not matches(p, FROZEN_ZIPS))
 
+    for path, data in public.items():
+        target = args.out / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        mode = modes[origin[path]]
+        if mode == "120000":
+            target.symlink_to(data.decode())
+        else:
+            target.write_bytes(data)
+            if mode == "100755":
+                target.chmod(0o755)
+    # shorter relocated paths can change line breaks in maintained code
+    subprocess.run(["make", "format"], cwd=args.out, check=True, capture_output=True)
+    for path in public:
+        if modes[origin[path]] != "120000":
+            public[path] = (args.out / path).read_bytes()
+
     changed = [
         {"private_path": origin[p], "public_path": p, "private_sha256": sha(files[origin[p]]), "public_sha256": sha(d)}
         for p, d in sorted(public.items())
@@ -190,16 +206,6 @@ def main() -> int:
         "leftover_identity_strings": leftovers,
         "scrubbed_fingerprint_tests": SCRUBBED_FINGERPRINT_TESTS,
     }
-    for path, data in public.items():
-        target = args.out / path
-        target.parent.mkdir(parents=True, exist_ok=True)
-        mode = modes[origin[path]]
-        if mode == "120000":
-            target.symlink_to(data.decode())
-        else:
-            target.write_bytes(data)
-            if mode == "100755":
-                target.chmod(0o755)
     (args.out / "RELEASE_MANIFEST.json").write_text(json.dumps(manifest, indent=1) + "\n")
     print(f"{len(public)} files, {len(excluded)} excluded, {len(changed)} changed, leftovers: {len(leftovers)}")
 
