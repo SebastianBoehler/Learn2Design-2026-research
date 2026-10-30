@@ -53,39 +53,42 @@ repository and has a pre-release date.
 `THIRD_PARTY_NOTICES.md` covers the Imbernoulli-derived packages. Still to check: copied code in
 the `lab/` wrappers of `ParallelAdamSubmission`, and a licence file for `fastsim3/vendor`.
 
-## Plan
+## Status (October 30, evening)
 
-**Phase 1: in this repository, now (no history rewrite, frozen code untouched).**
-1. Extend `.gitignore` to cover LaTeX build files, `.mpl/`, `.venv*`, `.claude/` and `imb.py`.
-2. Point the page-count test at the submitted PDF, or retire the living-paper check. Add `tests/`
-   and `concept_lab/tests` to `make test`. Guard the fused2 tests with a skip when
-   `differometor_fast` is missing.
-3. Rename the project in `pyproject.toml`. Add a `research` extra with the dependencies listed above,
-   commit a lock file and fix the pytest section.
-4. Add `lab/INDEX.md`, tagging each package as core, frozen campaign or experiment.
-5. Add a newcomer README path: install, validate the submitted ZIP, one short local run, rebuild one
-   report figure. Correct the attribution of `tools/`.
-6. Add a ruff config. Fix only F401 and E401 in live code: `lab/campaigns`, `lab/analysis`,
-   `lab/experiment*.py`, `tools/` and the S2fTX code. Reformat that live code. Frozen campaign
-   sources stay byte-identical, because their hashes are recorded.
+**Done in this repository.**
+- `.gitignore` covers LaTeX builds, caches and extra venvs.
+- The page test checks the submitted PDF. `make test` covers all four suites. A root
+  `conftest.py` turns failures on missing untracked `run_data/` files into skips, so a clean
+  checkout runs the suite: 2,232 tests pass and the rest skip with the missing path.
+- `pyproject.toml` has our own name and extras (`research`, `physics`, `transfer`, `explainer`,
+  `citations`). `requirements-lock.txt` pins the working environment.
+- `make lint` / `make format` (ruff) cover the code without recorded source hashes. Campaign and
+  experiment sources stay byte-identical.
+- `lab/INDEX.md` lists what is maintained and what is frozen. The README has a tested quick start
+  and the correct final rank (13 of 110).
 
-**Phase 2: export script (`tools/release/export.py`).**
-1. Build the tree from a keep-list. Apply the exclude list above. Drop the tracked `.mpl` cache
-   and `.controller.lock` files.
-2. Replace the identity strings with placeholders (`$USER`, `$WORK`, `<slurm-account>`, `~`), and
-   write a manifest that maps each private file hash to its public hash.
-3. Move `fused2/` to `lab/s2ftx/` and `fastsim3/` to `lab/fastsim/`, with their data under
-   `run_data/post-competition/`. Remove the 13 byte-identical `fastsim` duplicates.
-4. Move the MP4s to a GitHub Release and link `dataset.h5` from upstream. Ship bulky result JSON as
-   a Zenodo archive with a DOI.
+**Export.** `make release-export OUT=<new dir>` runs `tools/release/export.py`:
+- It drops the private files listed above, the MP4s and `dataset.h5`. The export tooling itself
+  stays private.
+- It moves `.journal/` to `journal/` and keeps symlinks and executable bits.
+- It replaces cluster accounts and home paths with placeholders of the same shape
+  (`/mnt/lustre/work/account/user`, `/Users/user`, `user`, `account`), also inside ZIPs.
+- It rewrites recorded SHA-256s of changed files, writes `RELEASE_MANIFEST.json`, and makes one
+  commit in a new repository. No identity strings remain.
+- In the export, installed from the lock file, `make test` matches the clean checkout except for
+  four tests. Those check a combined fingerprint of frozen sources that contained a home path
+  (`test_exp072/073/074/076`), and they fail by design.
 
-**Phase 3: verify the export in a clean clone.** Install from the lock file, run `make audit`,
-validate submission 629, and reproduce one headline number and one report figure.
+**Left before publishing.**
+- Remove the embargo flags (21–26 files). Set the `CITATION.cff` URL, version, date and preferred
+  citation, and the public repository URL in the report.
+- Release `differometor-fast` at the same time.
+- Publish the raw-data archive (about 1 GB of packages the skipped tests use, plus bulky result
+  JSON) on Zenodo with a DOI, and attach the MP4s to a GitHub Release.
+- Check the licence notices for the `ParallelAdamSubmission` wrappers in `lab/` and add a licence
+  file for `fastsim3/vendor`.
 
-**At release (after the embargo).** Remove the embargo flags (21–26 files). Set the `CITATION.cff`
-URL, version, date and preferred citation. Release `differometor-fast` at the same time.
-
-## Decisions for the author
-- Placeholders for identity strings in the export (recommended), or keep them as they are.
-- `differometor-fast` as its own repository released at the same time (as the README says), or vendored here.
-- Bulky results in the tree, or in a Zenodo archive (recommended for `lab/transfer/*/data` and fused2 data).
+## Decisions (October 30)
+Placeholders for identity strings in the export: yes. Private material: excluded. Bulky results:
+Zenodo. Still open: `differometor-fast` as its own repository released at the same time
+(recommended, and what the README says), or vendored here.
