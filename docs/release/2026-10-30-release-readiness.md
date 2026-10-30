@@ -115,8 +115,9 @@ October 28–29 runs) and all earlier commits keep their hashes. The rewritten c
 | `5e3cfb3` | `ed3a0dc` | docs: speed against Finesse 3 re-measured |
 | `c6da58c` | `6e2847b` | docs: Finesse startup includes its import |
 
-The drop-in and packaging work is `d7706ed` on top. The rewritten history is local; the private
-GitHub repository still holds the original until it is force-pushed (`git push --force-with-lease=main:c6da58c origin main`).
+The drop-in and packaging work is `d7706ed` on top. The cleaned history was force-pushed to the
+private GitHub repository on October 30; CI passes there (Python 3.11 with dfbench, Python 3.13
+with the newest jax and differometor).
 
 The original history is kept here as `docs/release/differometor-fast-pre-scrub.bundle`, which the
 export leaves out. The research repository's `fast` extra installs the package from PyPI.
