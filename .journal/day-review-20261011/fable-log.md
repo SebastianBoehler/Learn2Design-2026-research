@@ -1830,3 +1830,24 @@
   4 km length). 51/64 accepted flips gain < 0.001 (mass flips on dark elements); no squeezer flip accepted; deepest final
   −0.817. Reading (as predeclared): single flips are not enough for co-adapted deep designs; next probes are block moves
   or skeleton transplants. Readout docs/research/2026-10-30-dm1-result.md. INIT1 untouched.
+- 18:30 Berlin (Oct 30): **DM2 and TS1 predeclared** (human via the parent session, verbatim: "then proceed and queue some
+  of the follow ups to get us that last breakthrough"; Galvani only, ≤ ~200 A100-h, INIT1 untouched). Shared helpers
+  `fused2/cells.py` (grid units: interior cell XY = ml/mr/mt/mb/center XY + sus masses; port PQ = mPQ, mPQsus,
+  boundaryPQ; spaces touch two units); donors `fused2/data/deep20.json` (`make_deep20.py`: our 20 deepest designs).
+  * **DM2** (`block_moves.py`): decision — do joint block rebuilds deepen deep designs where single flips (DM1) did not?
+    From the same 20 deep designs, 4 greedy rounds, 168 rows per arm per round, 600 Adam steps per row; arms: random (one
+    cell or port re-drawn uniformly on every key touching it), transplant (one unit takes the own values of a same-type
+    unit of another deep design; half nearest position, half random), control (equal-cost polish, z noise 1e-5). Readout:
+    final merit per arm; paired Δ (random − control, transplant − control) with bootstrap 95 % CI and wins; per-round
+    acceptance and which units move. ≈ 2 h × 20 jobs ≈ 40 A100-h.
+  * **TS1** (`ts_sweep.py`): decision — is S2fT's positional transplant (values copied by grid key into components of
+    another type) wasting donor depth? On the 10 R4 and 10 R3 topologies, the 200 deepest lib-v4 donors plus deep20
+    (orbit excluded) each give a positional start and a typed start (every type-mismatched unit replaced by the nearest
+    same-type donor unit); 300 audition-style Adam steps, the best 32 per arm to 1500. Readout: per target best and
+    8th-best merit@1500 per arm, paired donor-wise Δ at 300 steps, both with bootstrap CI over targets. Equal cost per
+    arm. ≈ 20 min × 20 jobs ≈ 7 A100-h.
+  * Reading: typed ≫ positional → change S2fT's transplant and run 4 h confirmation from typed starts after INIT1;
+    block moves ≫ polish → build a block-move operator into a population search; both ≈ 0 → the class itself
+    (start class beyond our library) is the limit.
+  Smoke-tested on CPU (DM2 1 round × 8 rows; TS1 6 donors). Nice 1000 so INIT1 keeps priority.
+  Submitted 18:45 Berlin: DM2 Galvani 3027144–3027163 (l2d-dm2-*, 3.5 h limit), TS1 3027164–3027183 (l2d-ts1-*, 1.5 h limit), nice 1000; lists fused2/data/{dm2,ts1}-20261030/submitted.txt. Sources: cells.py 4092cff0…, block_moves.py 21766bd7…, ts_sweep.py 0b66c2a1…, dm2_ts1_chain.sh 388eaee1…, deep20.json d9a4c4b9… (all equal on Galvani). Expected: TS1 as slots free (≈ 21:00–01:00), DM2 ≈ 01:00–03:00.
