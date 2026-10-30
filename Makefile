@@ -1,11 +1,11 @@
 PYTHON ?= .venv/bin/python
 PYTEST = PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 $(PYTHON) -m pytest -q -o addopts=''
 
-.PHONY: audit lint format test graph current-graph campaign-audit offline artifact report refresh context
+.PHONY: audit lint format release-export test graph current-graph campaign-audit offline artifact report refresh context
 
 # Code not frozen by recorded source hashes; campaign and experiment sources stay byte-identical.
 RUFF ?= ruff
-LINT_PATHS = tools/gravitune_*.py research_artifact/tools concept_lab technical_report/citation_audit \
+LINT_PATHS = tools/gravitune_*.py tools/release lab/tests/test_release_export.py research_artifact/tools concept_lab technical_report/citation_audit \
 	technical_report/submission-20261104 lab/realistic_noise lab/stability lab/mechanism lab/finesse_check
 
 lint:
@@ -15,6 +15,10 @@ lint:
 format:
 	$(RUFF) format $(LINT_PATHS)
 	$(RUFF) check --fix $(LINT_PATHS)
+
+# Public fresh-history copy (see docs/release/); OUT must be a new directory outside this repo.
+release-export:
+	$(PYTHON) tools/release/export.py $(OUT)
 
 test:
 	$(PYTEST) lab/tests research_artifact/tests tests concept_lab/tests

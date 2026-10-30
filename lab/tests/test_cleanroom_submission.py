@@ -10,6 +10,8 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 PKG = ROOT / 'run_data/day-review-20261011/cleanroom/package'
+if not (PKG).exists():  # local, untracked run_data package
+    pytest.skip('needs the untracked package under run_data/', allow_module_level=True)
 spec = importlib.util.spec_from_file_location('cleanroom_submission', PKG / 'submission.py')
 sub = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(sub)

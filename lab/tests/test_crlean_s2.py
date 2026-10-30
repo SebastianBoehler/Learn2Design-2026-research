@@ -7,9 +7,12 @@ import zipfile
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE = ROOT / 'run_data/day-review-20261011/crlean'
+if not (BASE).exists():  # local, untracked run_data package
+    pytest.skip('needs the untracked package under run_data/', allow_module_level=True)
 S2 = ROOT / 'run_data/day-review-20261011/crlean-s2'
 
 

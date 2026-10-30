@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parents[2]
 PKG = ROOT / 'run_data/day-review-20261011/crlean/package'
 CLEANROOM = ROOT / 'run_data/day-review-20261011/cleanroom/package'
 PATCH_TOOL = ROOT / '.journal/day-review-20261011/init/crlean_patch.py'
+if not (PKG).exists():  # local, untracked run_data package
+    pytest.skip('needs the untracked package under run_data/', allow_module_level=True)
 T0 = 'CGFBHHFHG-LSSLSSSSDSSL'
 
 

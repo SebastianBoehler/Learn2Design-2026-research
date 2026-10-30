@@ -1,6 +1,6 @@
 # Current Learn2Design status
 
-**October 29, 23:56 Berlin — technical report submitted:** The author submitted the technical report before the November 4 AoE deadline. The submitted [PDF](technical_report/submission-20261104/Boehler_s_boehler_Learn2Design2026_technical_report.pdf) is identical to `report.pdf` (6 pages, A4, text and acknowledgements on 4). The report remains confidential until the organizers end the SPRIND embargo.
+**October 29, 23:56 Berlin — technical report submitted (human):** sent by email to the organizers as the call required, before the November 4 AoE deadline. Attachment `technical_report/submission-20261104/Boehler_s_boehler_Learn2Design2026_technical_report.pdf` (identical to `report.pdf`, committed in 12ab4b71; 6 pages, A4, text and acknowledgements on 4). Confidential until the organizers end the SPRIND embargo; no repository URL in the report yet.
 
 **October 18, 11:00 Berlin — post-competition: donor-library chain queued (runs unattended).** Every S2fTX run starts all 16 chains from library donors, and the library is old-simulator depth (median −0.36). Queued with Slurm dependencies: A1 audition check (v1 vs v2n = v1 + Round 3 designs at the neutral prior), E1 (S2fTX + v2 on R3), a clean donor factory on 48 non-R3 topologies (2 h, two rounds → libraries v3/v4) and E3/E4 on R3 with those libraries. Rules predeclared in `.journal/day-review-20261011/fable-log.md` (10:45); read with `python fused2/donor_read.py` in each cluster root. Also still running: 16 h S2fT/S2fTX, 8 h S2fTX, screens, polish and stacked xs runs.
 
