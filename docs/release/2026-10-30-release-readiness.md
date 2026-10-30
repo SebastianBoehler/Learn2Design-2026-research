@@ -122,6 +122,6 @@ with the newest jax and differometor).
 The original history is kept here as `docs/release/differometor-fast-pre-scrub.bundle`, which the
 export leaves out. The research repository's `fast` extra installs the package from PyPI.
 
-**Left before publishing differometor-fast.** Make the repository public, add the trusted
-publisher on PyPI (and TestPyPI), run `publish.yml` against TestPyPI, then publish a `v0.2.0`
-GitHub release. Before that, rerun the GPU parity on the release commit if the engine changes.
+**Left before publishing differometor-fast.** PyPI has a pending trusted publisher for this
+repository, `publish.yml` and the `pypi` environment (added October 30; it does not reserve the
+name). Make the repository public, then publish a `v0.2.0` GitHub release; the workflow uploads it. Before that, rerun the GPU parity on the release commit if the engine changes.
