@@ -97,13 +97,19 @@ current library would buy.
 - *Compute:* about 215 A100-hours on Galvani, about a day of wall-clock. Controls are reused where they exist: on
   Round 3, the e4 (lib-v4) and s2ftx (v1) runs with seeds 2026101701/02. One new lib-v4 control arm covers Round 4.
 
-**2. A self-written exact solver inside the submission.** This is the largest measured gain on the Round 4 cases:
-−0.131 (CI −0.24 to −0.01). It needs no compute, only a rules decision.
-- *Rules question:* the rules forbid `import differometor` and require all simulator interaction to go through the
-  Objective. We have so far read that as forbidding our own solver. Four of the top five make at most 5k Objective calls,
-  which suggests they evaluate mostly outside it, but we do not know their methods.
-- *Decision-changing check:* whether the organizers allow a self-written solver. Asking them is the human's call; we
-  have not contacted them.
+**2. Discrete skeleton search (DM1, running).** The challenge is over, and this work feeds the follow-up paper,
+so the fast solver is allowed in the method itself; we no longer treat it as a rules question.
+- *Why the skeleton matters:* our deepest design sits on a bound in almost every coordinate. Reflectivities are at 0 or 1
+  apart from a few couplers, masses at 10 g or 200 kg, lengths at 0.1 m or 4 km, and laser powers at 0 or 200 W.
+  Squeezers sit near 0 of the allowed 10 dB.
+- *Why our optimizer cannot change it:* in S2fT's sigmoid chart a saturated coordinate has no gradient, so Adam cannot
+  change the skeleton. Only transplants and kicks can, which is why depth arrives in rare reconfiguration jumps.
+- *Decision-changing check:* from our 20 deepest designs, take greedy single flips of one discrete element, each with a
+  300-step re-solve. Compare them with an equal number of polish rows at the same cost, over six rounds.
+  - Flips beating polish mean a population search over skeletons with fast re-solves is the new method to build.
+  - Flips no better than polish mean single flips are too local for co-adapted designs, and the next probes are block
+    moves (a whole cell or arm) and skeleton transplants.
+- *Compute:* about 20 jobs of up to 3 h each on Galvani A100.
 
 **3. Power-aware structural moves on deep designs.** This targets the ceiling term of roughly 0.1.
 - *Decision-changing check:* starting from our deepest power-saturated designs, compare moves that bring one more
@@ -113,6 +119,10 @@ current library would buy.
 
 ## 5. Recommendation
 
-Read INIT1 first; it is already queued. In parallel, the human decides whether to ask the organizers about item 2.
-Run item 3 only if INIT1 shows that our starts already reach our own class ceiling. Then the ceiling, not the start,
-binds.
+INIT1 and DM1 run side by side on Galvani, and together they separate three explanations:
+- the start (INIT1 oracle gain);
+- the skeleton search (DM1 flip gain);
+- the class ceiling (neither helps, and our designs stay at the power limit).
+
+The goal is a method that reaches about −0.9 with the fast solver, for the follow-up paper. Run item 3 only if both
+probes leave our designs at our own ceiling of about −0.82.

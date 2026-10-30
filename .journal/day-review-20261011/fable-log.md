@@ -1811,3 +1811,15 @@
   Submitted 13:20 Berlin (Oct 30), Galvani a100-galvani/normal: jobs 3025769–3025828 (sweeps l2d-isw-*, oracle l2d-orc-*,
   control l2d-ctl-r4-*); list in fused2/data/init1-20261030/submitted.txt. Sources sha256: init_sweep.py e9204bff…,
   init_chain.sh ddabed8c…; s2ft_base/s2ftx/fused_kernel/chart/lib-v4 identical to local; core differometor-fast f6c48a2.
+- 13:45 Berlin (Oct 30): **Human: the challenge is over; aim for a new approach that reaches the leaders' depth, fast solver
+  allowed (research for an updated report / follow-up paper).** Observation: our deepest design (R4 c10, −0.82) sits on
+  bounds in almost every coordinate (R 0/1 except couplers, masses 0.01/200 kg, lengths 0.1/4000 m, lasers 0/200 W,
+  squeezers ≈0 of 10 dB), where the sigmoid chart has no gradient: Adam cannot change the skeleton, only kicks and
+  transplants can. **DM1 predeclared** (`fused2/skeleton_moves.py`, `dm1_chain.sh`): from the 10 R4 fast-core best designs
+  and the best stored design of each R3 topology, 6 greedy rounds of (moves) every single discrete flip (mirror
+  wall/open/coupler 0.99, mass, length, laser power, squeezer 0/10 dB) + 300 Adam steps, vs (control) the same number of
+  rows of equal-cost polish (z noise 1e-5) + 300 Adam steps. Readout: final merit per arm, paired Δ (moves − control)
+  over 20 designs with bootstrap CI, which flip types are accepted. Reading: moves ≫ control → skeleton search is the new
+  approach to build (population search over skeletons with fast re-solve); moves ≈ control → single flips are not enough
+  (co-adapted), try paired/block moves or skeleton transplants. ≈ 20 jobs × ≤ 3 h on Galvani A100.
+  Submitted 13:55 Berlin: Galvani 3026318–3026337 (l2d-dm1-*), list fused2/data/dm1-20261030/submitted.txt; skeleton_moves.py 9f4f0ac6…, dm1_chain.sh d231ed3c….
