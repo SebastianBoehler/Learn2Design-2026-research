@@ -3,24 +3,24 @@
 Our entry to [Learn2Design 2026](https://github.com/artificial-scientist-lab/Learn2Design-2026),
 a competition for optimizers that design gravitational-wave detector interferometers
 (UIFO setups simulated with Differometor) within a four-hour GPU budget.
-Final Codabench submission **629** finished at **rank 2**.
+Final Codabench submission **629** scored −0.418 in the held-out final round (rank 13 of 110).
 
 **Method in one sentence.** Library-initialized multi-start Adam with donor restarts,
 committing to the two best distinct lineages with fresh Adam moments, then refining the
 leader alongside an exact clone with a faster-annealed learning rate (S2fT, clean-room
 implementation).
 
-The [technical report](technical_report/main.tex) is the narrative; this repository holds
-the code, the decision records and the raw evidence behind it.
+The [technical report](technical_report/submission-20261104/report.pdf) is the narrative; this
+repository holds the code, the decision records and the raw evidence behind it.
 
 ## What is here
 
 | Path | Contents |
 |---|---|
 | [`submissions/`](submissions/) | Manifests for every uploaded package; [`final-629/`](submissions/final-629/) holds the exact submitted ZIP, source, endpoint library and receipts |
-| [`lab/`](lab/README.md) | Research code: experiment harness, campaign packages, analysis, tests (`lab/tests`) |
+| [`lab/`](lab/INDEX.md) | Research code: experiment harness, campaign packages, analysis, tests (`lab/tests`); [`INDEX.md`](lab/INDEX.md) says what is maintained and what is frozen |
 | [`research_artifact/`](research_artifact/catalog/README.md) | Experiment catalog, frozen evidence, validators, explainer film sources |
-| [`technical_report/`](technical_report/README.md) | Living paper (LaTeX), figures, scripts; attribution in `sections/attribution.tex` |
+| [`technical_report/`](technical_report/README.md) | Submitted report (`submission-20261104/`), claim audit, earlier drafts; attribution in `sections/attribution.tex` |
 | [`docs/research/`](docs/research/) | Dated research notes, reviews and handoffs |
 | [`docs/log/`](docs/log/README.md) | Research log with predeclared decision rules, launches and results (from Oct 11) |
 | [`docs/explainer/`](docs/explainer/) | Concept lab, interactive paper, search explorer |
@@ -29,15 +29,40 @@ the code, the decision records and the raw evidence behind it.
 | [`STATUS.md`](STATUS.md) | Chronological operational status, newest first |
 | [`output/pdf/`](output/pdf/) | Status reports at key decision points |
 | [`.weco/`](.weco/) | Weco optimization campaign records |
-| `learn2design/`, `dataset/`, `competition_data/`, `tools/`, `docs/dfbench*`, [`upstream/`](upstream/) | Organizer scaffold, docs and data (see below) |
+| [`tools/`](tools/) | GraviTune re-scoring scripts (ours) and the organizers' submission validator |
+| `learn2design/`, `dataset/`, `competition_data/`, `docs/dfbench*`, [`upstream/`](upstream/) | Organizer scaffold, docs and data (see below) |
 
 `run_data/` (raw receipts, ~136 GB) is mostly not tracked; the receipts that decisions
 cite are tracked or copied into `submissions/`.
 
+## Quick start
+
+```bash
+uv venv --python 3.12
+uv pip install -e ".[research]"            # or: uv pip install -r requirements-lock.txt -e .
+make test                                   # about 7 minutes on a laptop CPU
+```
+
+Run a 30-second local optimization on one public case (real physics, CPU is fine):
+
+```bash
+.venv/bin/python -m lab.experiment \
+  learn2design.example_algorithms.random_search:RandomSearch \
+  --topology-seed 143798382 --optimizer-seed 29 --seconds 30 --output run_data/local-random-search
+```
+
+Rebuild the report's figures from the tracked results:
+
+```bash
+.venv/bin/python technical_report/submission-20261104/figures.py
+```
+
+`make lint` checks the maintained code; campaign sources stay as they ran (see
+[`lab/INDEX.md`](lab/INDEX.md)).
+
 ## Reproduce the submitted package
 
 ```bash
-uv venv && uv pip install -e .
 shasum -a 256 submissions/final-629/learn2design-submission-CRlean-S2fT-final.zip
 # 9e811bf078dde078645a2d045609ad0c27f87e2208f9820f9385470128e812f3
 .venv/bin/python tools/validate_submission.py submissions/final-629/learn2design-submission-CRlean-S2fT-final.zip
@@ -50,7 +75,7 @@ Campaigns ran on the Tübingen ML Cloud (Galvani A100, Ferranti H100); cluster n
 [`docs/operations/mlcloud.md`](docs/operations/mlcloud.md). Post-competition work uses a fast
 exact reimplementation of the simulator, released separately as `differometor-fast`.
 
-`make audit` runs the tests and artifact checks.
+`make audit` runs the tests and artifact checks; the artifact checks read raw results that are not all tracked.
 
 ## Reading the evidence
 
@@ -61,7 +86,7 @@ four-hour performance; each result is stated at its measured horizon.
 ## Upstream material
 
 The organizers' repository is MIT-licensed (© 2026 Artificial Scientist Lab). Their
-package (`learn2design/`), validator (`tools/`), docs (`docs/dfbench*`, `docs/scoring.md`,
+package (`learn2design/`), validator (`tools/validate_submission.py`), docs (`docs/dfbench*`, `docs/scoring.md`,
 `docs/submission.md`, `docs/FAQ.md`), dataset (`dataset/`), round data (`competition_data/`)
 and the competition README, details PDF and media (`upstream/`) are theirs.
 See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
