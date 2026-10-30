@@ -18,6 +18,7 @@ passive reference (masses 1e30 kg) still shows zeros on both sides, and the desi
 monotone in nested contours and change under refinement (2 -> 10 at the same contour). Do not use these
 counts as a stability verdict; see docs/research/2026-10-20-mechanism-analysis.md.
 """
+
 from __future__ import annotations
 
 import numpy as np
@@ -33,19 +34,30 @@ jax.config.update("jax_enable_x64", True)
 def _matrix(a, x, f):
     """Signal system matrix (without RHS) of the q-setup arrays `a` at sideband frequencies f (K,)."""
     p = a["parameters"].at[[0], a["optimized_parameter_indices"]].set(x[a["optimized_value_indices"]])
-    out = vmap(lambda i, v: lax.switch(i, LINKING_FUNCTIONS, v))(a["linking_function_indices"],
-                                                                 p[0, a["linked_indices"]])
+    out = vmap(lambda i, v: lax.switch(i, LINKING_FUNCTIONS, v))(
+        a["linking_function_indices"], p[0, a["linked_indices"]]
+    )
     p = p.at[[0], a["indices_to_link"]].set(out)
     pc = expand_parameters(p, a["carrier_changing_parameter_indices"], a["carrier_changing_values"])
     cm = vmap(update, in_axes=(0, None, None, None, None, None))(
-        pc, a["carrier_matrix"], a["carrier_function_input_indices"], a["carrier_output_indices"],
-        a["carrier_matrix_indices"], a["carrier_function_indices"])
+        pc,
+        a["carrier_matrix"],
+        a["carrier_function_input_indices"],
+        a["carrier_output_indices"],
+        a["carrier_matrix_indices"],
+        a["carrier_function_indices"],
+    )
     carrier = vmap(solve)(cm[:, :, :-1], cm[:, :, -1])
     vals = jnp.broadcast_to(f.astype(complex), (a["signal_changing_parameter_indices"].shape[0], f.shape[0]))
     ps = expand_parameters(pc.astype(complex), a["signal_changing_parameter_indices"], vals)
     sm = vmap(update, in_axes=(0, None, None, None, None, None))(
-        ps, a["signal_matrix"].astype(complex), a["signal_function_input_indices"], a["signal_output_indices"],
-        a["signal_matrix_indices"], a["signal_function_indices"])
+        ps,
+        a["signal_matrix"].astype(complex),
+        a["signal_function_input_indices"],
+        a["signal_output_indices"],
+        a["signal_matrix_indices"],
+        a["signal_function_indices"],
+    )
     i0, i1 = a["signal_carrier_placing_indices"]
     sm = sm.at[:, i0, i1].set(-sm[:, i0, i1] * carrier[:, a["signal_carrier_indices"].flatten()])
     return sm[:, :, :-1], carrier.shape[1]
@@ -60,8 +72,11 @@ def make_det(problem):
         m1, cs = _matrix(a, x, f)
         m2, _ = _matrix(a, x, jnp.conj(f))
         m = m1
-        for r, c in ((slice(cs, 2 * cs), slice(cs, 2 * cs)), (slice(2 * cs, None), slice(0, cs)),
-                     (slice(cs, 2 * cs), slice(2 * cs, None))):
+        for r, c in (
+            (slice(cs, 2 * cs), slice(cs, 2 * cs)),
+            (slice(2 * cs, None), slice(0, cs)),
+            (slice(cs, 2 * cs), slice(2 * cs, None)),
+        ):
             m = m.at[:, r, c].set(jnp.conj(m2[:, r, c]))
         sign, logabs = jnp.linalg.slogdet(m)
         return jnp.angle(sign), logabs
@@ -81,14 +96,16 @@ def _contour(fmax, gmin, gmax, side, n):
 def winding(det, x, fmax=2e4, gmin=1e-3, gmax=5e3, side=1, n=2048, chunk=64, max_refine=6):
     """Zeros of det inside the rectangle on `side` (+1: Im f > 0, -1: Im f < 0), by phase unwrapping
     with adaptive refinement where consecutive samples differ by more than 0.5 rad."""
+
     def ev(f):
         ph, la = [], []
         for i in range(0, len(f), chunk):
-            blk = f[i:i + chunk]
+            blk = f[i : i + chunk]
             m = len(blk)
             blk = np.r_[blk, np.repeat(blk[-1:], chunk - m)]
             a, b = det(x, jnp.asarray(blk))
-            ph.append(np.asarray(a)[:m]); la.append(np.asarray(b)[:m])
+            ph.append(np.asarray(a)[:m])
+            la.append(np.asarray(b)[:m])
         return np.concatenate(ph), np.concatenate(la)
 
     pts = _contour(fmax, gmin, gmax, side, n)
@@ -103,5 +120,8 @@ def winding(det, x, fmax=2e4, gmin=1e-3, gmax=5e3, side=1, n=2048, chunk=64, max
         mp, ml = ev(mids)
         pts, ph, la = np.insert(pts, bad + 1, mids), np.insert(ph, bad + 1, mp), np.insert(la, bad + 1, ml)
     total = np.sum(np.angle(np.exp(1j * np.diff(ph))))
-    return dict(zeros=float(total / (2 * np.pi)), points=len(pts), unresolved=int(np.sum(
-        np.abs(np.angle(np.exp(1j * np.diff(ph)))) > 0.5)))
+    return dict(
+        zeros=float(total / (2 * np.pi)),
+        points=len(pts),
+        unresolved=int(np.sum(np.abs(np.angle(np.exp(1j * np.diff(ph)))) > 0.5)),
+    )

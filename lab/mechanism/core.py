@@ -8,6 +8,7 @@ built from the problem's optimization pairs, so every probe is an exact evaluati
 design, not a linearisation. Solves use differometor-fast (verified against plain differometor to
 <=1e-9 relative on these topologies); `plain_loss` re-checks the unmodified design with the plain core.
 """
+
 from __future__ import annotations
 
 import numpy as np
@@ -26,8 +27,10 @@ def build_problem(topology_seed: int, band: str | None = None):
     if band:
         from differometor_fast.grids import make_uifo_problem
         from differometor_fast.uifo import resolve_grid
+
         return make_uifo_problem(resolve_grid(band), size=3, topology_seed=int(topology_seed))
     from dfbench.problems import UIFOProblem
+
     return UIFOProblem(size=3, topology_seed=int(topology_seed))
 
 
@@ -49,8 +52,11 @@ def components(problem):
     setup = problem._setup[0]
     det, mir, bs, iso = (np.asarray(m) for m in problem._q_metadata[:4])
     names = {k: [n for n, d in setup.nodes(data=True) if d["component"] == k] for k in _KIND}
-    per = {"mirror": (mir, names["mirror"]), "beamsplitter": (bs, names["beamsplitter"]),
-           "directional_beamsplitter": (iso, names["directional_beamsplitter"])}
+    per = {
+        "mirror": (mir, names["mirror"]),
+        "beamsplitter": (bs, names["beamsplitter"]),
+        "directional_beamsplitter": (iso, names["directional_beamsplitter"]),
+    }
     comps, slices = [], []
     for kind, (idx, nm) in per.items():
         if not nm:
@@ -58,7 +64,7 @@ def components(problem):
         k = len(idx) // len(nm)
         for j, n in enumerate(nm):
             comps.append((n, _KIND[kind], k))
-            slices.append(idx[j * k:(j + 1) * k])
+            slices.append(idx[j * k : (j + 1) * k])
     return comps, slices
 
 
@@ -72,8 +78,13 @@ def spaces(problem, x):
         a, b = pti.get(f"{u}.{d.get('source_port')}.out"), pti.get(f"{v}.{d.get('target_port')}.out")
         if a is None or b is None:
             continue
-        out.append(dict(name=name, length=float(x[j]) if j is not None else float(d["properties"]["length"]),
-                        ports=[int(a), int(b)]))
+        out.append(
+            dict(
+                name=name,
+                length=float(x[j]) if j is not None else float(d["properties"]["length"]),
+                ports=[int(a), int(b)],
+            )
+        )
     return out
 
 
@@ -81,11 +92,14 @@ def make_probe(problem, engine: str = "fast"):
     """Batch probe: X (B, n) bounded -> dict of arrays (see module docstring)."""
     from differometor.utils import calculate_sensitivities, calculate_powers
     from differometor.components import power_detector
+
     if engine == "fast":
         from differometor_fast.simulate import fast_simulate as sim
+
         sim_kw = dict(allow_unverified=True)
     else:
         from differometor.simulate import simulate as sim
+
         sim_kw = {}
     p = problem
     comps, slices = components(p)
@@ -93,8 +107,8 @@ def make_probe(problem, engine: str = "fast"):
     edge = lambda s: np.pad(s, (0, width - len(s)), mode="edge")
     pad = np.array([edge(s) for s in slices])
     # side A = first half of the ports (mirror: left; bs: left+top), side B = second half
-    pad_a = np.array([edge(s[:len(s) // 2]) for s in slices])
-    pad_b = np.array([edge(s[len(s) // 2:]) for s in slices])
+    pad_a = np.array([edge(s[: len(s) // 2]) for s in slices])
+    pad_b = np.array([edge(s[len(s) // 2 :]) for s in slices])
     is_dbs = jnp.asarray([k == "dbs" for _, k, _ in comps])
     freqs, target = p._frequencies, p._target_sensitivities
 
@@ -108,12 +122,17 @@ def make_probe(problem, engine: str = "fast"):
 
     def one(x):
         runs = []
-        for arrays, meta in ((p._q_arrays, p._q_metadata), (p._ampl_arrays, p._ampl_metadata),
-                             (p._freq_arrays, p._freq_metadata)):
+        for arrays, meta in (
+            (p._q_arrays, p._q_metadata),
+            (p._ampl_arrays, p._ampl_metadata),
+            (p._freq_arrays, p._freq_metadata),
+        ):
             c, s, n = sim(**{**arrays, "optimized_parameters": x}, **sim_kw)
             runs.append((c, s, n, *meta))
-        out = {k: calculate_sensitivities(runs, fn, freqs, p._homodyne, p._signal_floor).squeeze()
-               for k, fn in parts.items()}
+        out = {
+            k: calculate_sensitivities(runs, fn, freqs, p._homodyne, p._signal_floor).squeeze()
+            for k, fn in parts.items()
+        }
         sens = calculate_sensitivities(runs, p._sensitivity_function, freqs, p._homodyne, p._signal_floor)
         powers = calculate_powers(runs[0][0], *p._q_metadata)
         loss, penalty, _ = p._calculate_loss(sens, target, powers)
@@ -128,8 +147,11 @@ def make_probe(problem, engine: str = "fast"):
         out["comp_soft"] = jnp.where(is_dbs, out["comp_power"], half)
         out["loss"], out["penalty"] = jnp.squeeze(loss), jnp.squeeze(penalty)
         hard, soft, det = (q.squeeze() for q in powers)
-        out["feasible"] = (jnp.all(hard <= p.power_thresholds["hard"]) & jnp.all(soft <= p.power_thresholds["soft"])
-                           & jnp.all(det <= p.power_thresholds["detector"]))
+        out["feasible"] = (
+            jnp.all(hard <= p.power_thresholds["hard"])
+            & jnp.all(soft <= p.power_thresholds["soft"])
+            & jnp.all(det <= p.power_thresholds["detector"])
+        )
         return out
 
     fb = jax.jit(jax.vmap(one))
@@ -138,7 +160,7 @@ def make_probe(problem, engine: str = "fast"):
         X = np.atleast_2d(np.asarray(X, np.float64))
         res = []
         for i in range(0, len(X), chunk):
-            blk = X[i:i + chunk]
+            blk = X[i : i + chunk]
             m = len(blk)
             if m < chunk:  # keep one compiled shape
                 blk = np.concatenate([blk, np.repeat(blk[-1:], chunk - m, 0)])
@@ -158,23 +180,32 @@ def ablations(problem, x):
     for name, kind, _ in comps:
         j = idx.get((name, "reflectivity"))
         if j is not None:
-            y = x.copy(); y[j] = 1e-12
-            rows.append(y); labels.append(("transparent", name, kind))
+            y = x.copy()
+            y[j] = 1e-12
+            rows.append(y)
+            labels.append(("transparent", name, kind))
     masses = [(c, j) for (c, q), j in idx.items() if q == "mass"]
     for c, j in masses:
-        y = x.copy(); y[j] = RIGID_MASS
-        rows.append(y); labels.append(("rigid", c[:-3] if c.endswith("sus") else c, "mass"))
+        y = x.copy()
+        y[j] = RIGID_MASS
+        rows.append(y)
+        labels.append(("rigid", c[:-3] if c.endswith("sus") else c, "mass"))
     for (c, q), j in idx.items():
         if q in ("power", "db"):
-            y = x.copy(); y[j] = 0.0
-            rows.append(y); labels.append(("off", c, q))
+            y = x.copy()
+            y[j] = 0.0
+            rows.append(y)
+            labels.append(("off", c, q))
     y = x.copy()
     for _, j in masses:
         y[j] = RIGID_MASS
-    rows.append(y); labels.append(("rigid", "ALL", "mass"))
+    rows.append(y)
+    labels.append(("rigid", "ALL", "mass"))
     light = [j for _, j in masses if x[j] < 1.0]
     heavy = [j for _, j in masses if x[j] >= 1.0]
     for tag, js in (("LIGHT", light), ("HEAVY", heavy)):
-        y = x.copy(); y[js] = RIGID_MASS
-        rows.append(y); labels.append(("rigid", tag, "mass"))
+        y = x.copy()
+        y[js] = RIGID_MASS
+        rows.append(y)
+        labels.append(("rigid", tag, "mass"))
     return np.array(rows), labels

@@ -4,9 +4,12 @@ Reads the run.py outputs (one JSON + npz per design) and writes one table:
 
     .venv/bin/python -m lab.mechanism.metrics --dirs D/broadband D/t1 --out D/metrics.json
 """
+
 from __future__ import annotations
 
-import argparse, glob, json
+import argparse
+import glob
+import json
 from pathlib import Path
 
 import numpy as np
@@ -60,9 +63,17 @@ def design_metrics(s):
         p = 0.5 * (pp[sp["ports"][0]] + pp[sp["ports"][1]])
         if sp["length"] >= 1000 and p >= 1e5:
             u, v = sp["name"].split("_")
-            arms.append(dict(name=sp["name"], length=sp["length"], power=float(p),
-                             ends=[ctype.get(_cell(u), "boundary") if u.startswith(("mr", "ml", "mt", "mb")) else "boundary",
-                                   ctype.get(_cell(v), "boundary") if v.startswith(("mr", "ml", "mt", "mb")) else "boundary"]))
+            arms.append(
+                dict(
+                    name=sp["name"],
+                    length=sp["length"],
+                    power=float(p),
+                    ends=[
+                        ctype.get(_cell(u), "boundary") if u.startswith(("mr", "ml", "mt", "mb")) else "boundary",
+                        ctype.get(_cell(v), "boundary") if v.startswith(("mr", "ml", "mt", "mb")) else "boundary",
+                    ],
+                )
+            )
     q, tot = a["q"][0], a["total"][labels.index(("base", "base"))]
     rig = row(("rigid", "ALL"))
     sig_gain = np.log10(a["signal"][0] / a["signal"][rig])
@@ -70,24 +81,44 @@ def design_metrics(s):
     lasers = [c for c in s["ablations"] if c["op"] == "off" and c["kind"] == "power"]
     sq = [c for c in s["ablations"] if c["op"] == "off" and c["kind"] == "db"]
     return dict(
-        id=s["id"], arm=s["arm"], band=s["band"] or "broadband", topology_seed=s["topology_seed"],
-        topology=s["topology"], homodyne=s["homodyne"], loss=loss, stored=s["stored"], feasible=s["feasible"],
-        energy_MWkm=e_all / 1e9, energy_arms_MWkm=e_arm / 1e9, coherent_floor=floor, gap=loss - floor,
-        n_hot=sum(c["power"] > 1e6 for c in optical), n_cap=sum(c["power"] > 0.97 * HARD for c in optical),
+        id=s["id"],
+        arm=s["arm"],
+        band=s["band"] or "broadband",
+        topology_seed=s["topology_seed"],
+        topology=s["topology"],
+        homodyne=s["homodyne"],
+        loss=loss,
+        stored=s["stored"],
+        feasible=s["feasible"],
+        energy_MWkm=e_all / 1e9,
+        energy_arms_MWkm=e_arm / 1e9,
+        coherent_floor=floor,
+        gap=loss - floor,
+        n_hot=sum(c["power"] > 1e6 for c in optical),
+        n_cap=sum(c["power"] > 0.97 * HARD for c in optical),
         max_soft_frac=max(c["soft"] for c in optical) / SOFT,
         dbs_max_power=max([c["power"] for c in comps if c["kind"] == "dbs"] or [0.0]),
-        n_arms=len(arms), arms=arms, arm_dbs_ends=sum(e == "dbs" for r in arms for e in r["ends"]),
-        n_active=len(active), active=active, n_active_dbs_cells=len({_cell(n) for n in active} &
-                                                                       {c for c, t in ctype.items() if t == "dbs"}),
-        n_mech=len(mech), mech=[dict(name=c["name"], mass=c["mass"], power=c["power"],
-                                     d=d[("rigid", c["name"])]) for c in mech],
-        light_hot=[dict(name=c["name"], mass=c["mass"], power=c["power"]) for c in optical
-                   if c["mass"] is not None and c["mass"] < 0.1 and c["power"] > 1e4],
-        d_rigid_all=d[("rigid", "ALL")], d_rigid_light=d[("rigid", "LIGHT")], d_rigid_heavy=d[("rigid", "HEAVY")],
+        n_arms=len(arms),
+        arms=arms,
+        arm_dbs_ends=sum(e == "dbs" for r in arms for e in r["ends"]),
+        n_active=len(active),
+        active=active,
+        n_active_dbs_cells=len({_cell(n) for n in active} & {c for c, t in ctype.items() if t == "dbs"}),
+        n_mech=len(mech),
+        mech=[dict(name=c["name"], mass=c["mass"], power=c["power"], d=d[("rigid", c["name"])]) for c in mech],
+        light_hot=[
+            dict(name=c["name"], mass=c["mass"], power=c["power"])
+            for c in optical
+            if c["mass"] is not None and c["mass"] < 0.1 and c["power"] > 1e4
+        ],
+        d_rigid_all=d[("rigid", "ALL")],
+        d_rigid_light=d[("rigid", "LIGHT")],
+        d_rigid_heavy=d[("rigid", "HEAVY")],
         lasers_on=sum(1 for r in lasers if r["loss"] - loss > ACTIVE),
         squeezer_max_d=max([abs(r["loss"] - loss) for r in sq] or [0.0]),
         quantum_share=float(np.mean(10 ** (2 * q) / 10 ** (2 * tot))),
-        mech_signal_gain=float(np.mean(sig_gain)), mech_noise_gain=float(np.mean(noise_gain)),
+        mech_signal_gain=float(np.mean(sig_gain)),
+        mech_noise_gain=float(np.mean(noise_gain)),
         extras=s.get("extras", []),
     )
 
@@ -124,17 +155,34 @@ def transfer_table(summ):
             continue
         r = bb[s["topology_seed"]]
         pdiff = param_diff(s, r)
-        act = lambda z: {c["name"] for c in z["components"]
-                         if any(a["op"] == "transparent" and a["target"] == c["name"] and a["loss"] - z["loss"] > ACTIVE
-                                for a in z["ablations"])}
+        act = lambda z: {
+            c["name"]
+            for c in z["components"]
+            if any(
+                a["op"] == "transparent" and a["target"] == c["name"] and a["loss"] - z["loss"] > ACTIVE
+                for a in z["ablations"]
+            )
+        }
         hot = lambda z: {c["name"] for c in z["components"] if c["power"] > 1e5}
         j = lambda A, B: len(A & B) / max(len(A | B), 1)
-        rows.append(dict(id=s["id"], arm=s["arm"], band=s["band"], topology_seed=s["topology_seed"],
-                         loss=s["loss"], bb_loss=r["loss"], jaccard_active=j(act(s), act(r)), jaccard_hot=j(hot(s), hot(r)),
-                         **{f"median_{k}": float(np.median(v)) if len(v) else None for k, v in pdiff.items()},
-                         **{f"frac_moved_{k}": float(np.mean(v > th)) if len(v) else None
-                            for (k, v), th in zip(pdiff.items(), (0.01, 0.1, 0.01, 0.05, 1.0))},
-                         extras=s.get("extras", [])))
+        rows.append(
+            dict(
+                id=s["id"],
+                arm=s["arm"],
+                band=s["band"],
+                topology_seed=s["topology_seed"],
+                loss=s["loss"],
+                bb_loss=r["loss"],
+                jaccard_active=j(act(s), act(r)),
+                jaccard_hot=j(hot(s), hot(r)),
+                **{f"median_{k}": float(np.median(v)) if len(v) else None for k, v in pdiff.items()},
+                **{
+                    f"frac_moved_{k}": float(np.mean(v > th)) if len(v) else None
+                    for (k, v), th in zip(pdiff.items(), (0.01, 0.1, 0.01, 0.05, 1.0))
+                },
+                extras=s.get("extras", []),
+            )
+        )
     return rows
 
 

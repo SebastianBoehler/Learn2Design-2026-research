@@ -77,9 +77,7 @@ def _write_payload_zip(output: Path, payloads: dict[str, bytes]) -> dict:
             info.external_attr = 0o100644 << 16
             info.create_system = 3
             archive.writestr(info, payload, compresslevel=9)
-            members.append(
-                {"path": relative, "bytes": len(payload), "sha256": _sha256(payload)}
-            )
+            members.append({"path": relative, "bytes": len(payload), "sha256": _sha256(payload)})
     archive_bytes = output.read_bytes()
     return {
         "archive": output.name,
@@ -133,18 +131,10 @@ def _existing_raw_payloads(artifact_root: Path) -> dict[str, bytes]:
                 raise ValueError("manifest/archive membership mismatch")
             if any(LIVE_PATH_MARKER.lower() in name.lower() for name in names):
                 raise SnapshotPolicyError("current live-path marker is archived")
-            if any(
-                number > prior_cutoff
-                for name in names
-                for number in _path_experiment_numbers(name)
-            ):
+            if any(number > prior_cutoff for name in names for number in _path_experiment_numbers(name)):
                 raise SnapshotPolicyError("archive member is newer than prior cutoff")
             if excluded_number is not None:
-                archived = any(
-                    excluded_number == number
-                    for name in names
-                    for number in _path_experiment_numbers(name)
-                )
+                archived = any(excluded_number == number for name in names for number in _path_experiment_numbers(name))
                 if archived:
                     raise SnapshotPolicyError("declared excluded experiment is archived")
             payloads = {}
@@ -203,45 +193,27 @@ def _publish_staged(staged: Path, artifact_root: Path, outputs: tuple[str, ...])
             except BaseException as rollback_error:
                 rollback_errors.append(f"{relative}: {rollback_error}")
         if rollback_errors:
-            raise RuntimeError(
-                f"snapshot publication rollback failed: {rollback_errors}"
-            ) from publish_error
+            raise RuntimeError(f"snapshot publication rollback failed: {rollback_errors}") from publish_error
         raise
 
 
-def build_snapshot(
-    repo_root: Path, artifact_root: Path, *, copy_views: bool = True
-) -> dict:
+def build_snapshot(repo_root: Path, artifact_root: Path, *, copy_views: bool = True) -> dict:
     repo_root = repo_root.resolve()
     artifact_root = artifact_root.resolve()
     previous_raw = _existing_raw_payloads(artifact_root)
-    current_source = {
-        path.relative_to(repo_root).as_posix(): path.read_bytes()
-        for path in source_paths(repo_root)
-    }
-    current_raw = {
-        path.relative_to(repo_root).as_posix(): path.read_bytes()
-        for path in raw_paths(repo_root)
-    }
+    current_source = {path.relative_to(repo_root).as_posix(): path.read_bytes() for path in source_paths(repo_root)}
+    current_raw = {path.relative_to(repo_root).as_posix(): path.read_bytes() for path in raw_paths(repo_root)}
     _validate_current_paths(current_source.keys() | current_raw.keys())
     changed = sorted(
-        path
-        for path in previous_raw.keys() & current_raw.keys()
-        if previous_raw[path] != current_raw[path]
+        path for path in previous_raw.keys() & current_raw.keys() if previous_raw[path] != current_raw[path]
     )
     if changed:
         raise RuntimeError(f"frozen raw snapshot member changed: {changed[0]}")
     artifact_root.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(
-        prefix=f".{artifact_root.name}-snapshot-", dir=artifact_root.parent
-    ) as temporary:
+    with tempfile.TemporaryDirectory(prefix=f".{artifact_root.name}-snapshot-", dir=artifact_root.parent) as temporary:
         staged = Path(temporary)
-        source_manifest = _write_payload_zip(
-            staged / "src/source_snapshot.zip", current_source
-        )
-        evidence_manifest = _write_payload_zip(
-            staged / "evidence/raw_snapshot.zip", previous_raw | current_raw
-        )
+        source_manifest = _write_payload_zip(staged / "src/source_snapshot.zip", current_source)
+        evidence_manifest = _write_payload_zip(staged / "evidence/raw_snapshot.zip", previous_raw | current_raw)
         derived = _copy_views(repo_root, staged) if copy_views else []
         if copy_views:
             evidence_manifest["derived_views"] = derived
@@ -264,9 +236,7 @@ def build_snapshot(
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build the completed campaign snapshot")
     parser.add_argument("--repo-root", type=Path, default=Path.cwd())
-    parser.add_argument(
-        "--artifact-root", type=Path, default=Path("research_artifact")
-    )
+    parser.add_argument("--artifact-root", type=Path, default=Path("research_artifact"))
     args = parser.parse_args()
     report = build_snapshot(args.repo_root, args.artifact_root)
     print(json.dumps(report, sort_keys=True))

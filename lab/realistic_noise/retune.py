@@ -9,9 +9,12 @@ loss: mean log10(S/S_ref) + the problem's power penalty (hard caps unchanged). T
 control: it measures how much a local optimiser finds without any change of loss. Reported losses are
 against the fixed competition reference and against Voyager at the same loss (not re-tuned).
 """
+
 from __future__ import annotations
 
-import argparse, json, time
+import argparse
+import json
+import time
 
 import numpy as np
 import jax
@@ -23,12 +26,15 @@ from lab.realistic_noise.sweep import sens
 
 
 def tails_for(m, loss):
-    return tuple(jnp.asarray(m._vec(b, np.zeros(b.n_base), amps=m.sign if k == 0 else None, loss=loss)[b.n_base:])
-                 for k, b in enumerate(m.b))
+    return tuple(
+        jnp.asarray(m._vec(b, np.zeros(b.n_base), amps=m.sign if k == 0 else None, loss=loss)[b.n_base :])
+        for k, b in enumerate(m.b)
+    )
 
 
 def objective(m, p):
     from differometor.utils import calculate_sensitivities, calculate_powers
+
     lo, hi = (jnp.asarray(v) for v in np.asarray(p.bounds))
 
     def f(u, tails):
@@ -57,7 +63,7 @@ def adam(fg, u, tails, steps, lr=0.05):
         g = jnp.nan_to_num(g)
         m1 = 0.9 * m1 + 0.1 * g
         m2 = 0.999 * m2 + 0.001 * g * g
-        u = u - lr * (m1 / (1 - 0.9 ** t)) / (jnp.sqrt(m2 / (1 - 0.999 ** t)) + 1e-12)
+        u = u - lr * (m1 / (1 - 0.9**t)) / (jnp.sqrt(m2 / (1 - 0.999**t)) + 1e-12)
     return best, hist
 
 
@@ -87,20 +93,40 @@ def main():
         x_best = np.asarray(lo + (hi - lo) * jax.nn.sigmoid(jnp.asarray(u_best))) if u_best is not None else x0
         s_ref = sens(vm.evaluate(np.zeros(0), loss=loss))
         s_best = sens(m.evaluate(x_best, loss=loss))
-        row = dict(id=a.id, loss=loss, steps=a.steps, start_vs_comp=start, best_vs_comp=float(best),
-                   best_vs_same_ref=float(np.mean(np.log10(s_best / s_ref))),
-                   ref_vs_comp=float(np.mean(np.log10(s_ref / comp_ref))),
-                   history=hist[::10], x_best=list(map(float, x_best)), seconds=time.time() - t0)
+        row = dict(
+            id=a.id,
+            loss=loss,
+            steps=a.steps,
+            start_vs_comp=start,
+            best_vs_comp=float(best),
+            best_vs_same_ref=float(np.mean(np.log10(s_best / s_ref))),
+            ref_vs_comp=float(np.mean(np.log10(s_ref / comp_ref))),
+            history=hist[::10],
+            x_best=list(map(float, x_best)),
+            seconds=time.time() - t0,
+        )
         out.append(row)
         if a.save_dir and u_best is not None:
             from pathlib import Path
             from lab.realistic_noise.run import evaluate, save
+
             rid = f"{a.id}@retuned{loss * 1e6:g}ppm"
-            meta = dict(id=rid, group=f"retuned{loss * 1e6:g}ppm", band=d["band"], topology_seed=d["topology_seed"],
-                        stored=d["stored"], plain=float(best), topology=p.topology_string, x=row["x_best"])
+            meta = dict(
+                id=rid,
+                group=f"retuned{loss * 1e6:g}ppm",
+                band=d["band"],
+                topology_seed=d["topology_seed"],
+                stored=d["stored"],
+                plain=float(best),
+                topology=p.topology_string,
+                x=row["x_best"],
+            )
             save(Path(a.save_dir) / rid, m, x_best, evaluate(m, x_best), meta)
-        print(f"{a.id} loss {loss * 1e6:.1f} ppm: start {start:+.3f} -> best feasible {best:+.3f} "
-              f"(vs same-loss Voyager {row['best_vs_same_ref']:+.3f}) {row['seconds']:.0f}s", flush=True)
+        print(
+            f"{a.id} loss {loss * 1e6:.1f} ppm: start {start:+.3f} -> best feasible {best:+.3f} "
+            f"(vs same-loss Voyager {row['best_vs_same_ref']:+.3f}) {row['seconds']:.0f}s",
+            flush=True,
+        )
         with open(a.out, "w") as fh:
             json.dump(out, fh)
 

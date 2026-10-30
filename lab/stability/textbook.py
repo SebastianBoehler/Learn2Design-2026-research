@@ -9,6 +9,7 @@ with P_c = |A0|^2 = T1 P_in / |1 - g|^2 (exact in the delay; no single-pole appr
 in s, so its unstable closed-loop roots are counted here with a 2-D argument-principle contour and
 polished with Newton, independently of differometor and of the real-axis Nyquist construction.
 """
+
 from __future__ import annotations
 
 import numpy as np
@@ -27,7 +28,7 @@ def fp_spring(s, R1, R2, L, P_in, phi):
 
 def char(s, m, fp, Q, **kw):
     wp = 2 * np.pi * fp
-    return m * (s ** 2 + wp / Q * s + wp ** 2) - fp_spring(s, **kw)[0]
+    return m * (s**2 + wp / Q * s + wp**2) - fp_spring(s, **kw)[0]
 
 
 def rhp_roots(m, fp, Q, smax, n=4000, **kw):
@@ -45,7 +46,11 @@ def rhp_roots(m, fp, Q, smax, n=4000, **kw):
             fz = char(z, m, fp, Q, **kw)
             d = (char(z + h, m, fp, Q, **kw) - char(z - h, m, fp, Q, **kw)) / (2 * h)
             z = z - fz / d
-        if abs(char(z, m, fp, Q, **kw)) < 1e-6 * m * max(abs(z) ** 2, 1) and 0 < z.real < smax \
-                and abs(z.imag) < smax and not any(abs(z - r) < 1e-6 * max(abs(z), 1) for r in roots):
+        if (
+            abs(char(z, m, fp, Q, **kw)) < 1e-6 * m * max(abs(z) ** 2, 1)
+            and 0 < z.real < smax
+            and abs(z.imag) < smax
+            and not any(abs(z - r) < 1e-6 * max(abs(z), 1) for r in roots)
+        ):
             roots.append(z)
     return N, sorted(roots, key=lambda z: -z.real)

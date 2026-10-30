@@ -16,6 +16,7 @@ means an odd number of real positive roots, i.e. a static (negative-rigidity) in
 the unstable poles come in complex pairs: dynamic (anti-damped) instabilities.
 With w_p -> 0 the pendulum becomes differometor's free mass; w_p = 2 pi 1 Hz is the physical default.
 """
+
 from __future__ import annotations
 
 import numpy as np
@@ -25,7 +26,7 @@ def chi(f, m, fp=1.0, Q=1e4, G=0.0):
     """Pendulum susceptibility (len f, n) in m/N; e^{+iWt} convention, s = iW."""
     W, wp = 2 * np.pi * np.asarray(f, complex)[:, None], 2 * np.pi * fp
     G = np.broadcast_to(np.asarray(G, float), np.shape(m))
-    return 1.0 / (np.asarray(m)[None, :] * (wp ** 2 - W ** 2 + 1j * W * (wp / Q + G[None, :])))
+    return 1.0 / (np.asarray(m)[None, :] * (wp**2 - W**2 + 1j * W * (wp / Q + G[None, :])))
 
 
 def det_d(K, ch):
@@ -77,13 +78,13 @@ def _phase(kc, f, m, fp, Q, G, sigma):
     s = sigma + 2j * np.pi * np.asarray(f)[:, None]
     wp, a = 2 * np.pi * fp, 2 * np.pi * 10 * fp + 1.0
     g = wp / Q + np.broadcast_to(np.asarray(G, float), np.shape(m))[None, :]
-    poly = np.sum(np.log((s ** 2 + g * s + wp ** 2) / (s + a) ** 2), axis=1)
+    poly = np.sum(np.log((s**2 + g * s + wp**2) / (s + a) ** 2), axis=1)
     return np.angle(np.exp(1j * (ph + poly.imag))), la + poly.real
 
 
 def _count(kc, m, fp, Q, G, f0, fmax, n0, tol, max_refine, min_rel, sigma, shift=0.0):
     f = np.geomspace(f0, fmax, n0) * (1 + shift * (np.r_[0, np.ones(n0 - 2), 0]))
-    step = max(sigma, 1e-6) / (2 * np.pi) / 4   # resolve features of width ~sigma near the pendulum
+    step = max(sigma, 1e-6) / (2 * np.pi) / 4  # resolve features of width ~sigma near the pendulum
     nd = int(min(2.7 * fp / step, 20000))
     f = np.unique(np.r_[f, np.linspace(0.3 * fp, 3 * fp, nd)]) if nd > 10 else f
     ph, la = _phase(kc, f, m, fp, Q, G, sigma)
@@ -99,8 +100,21 @@ def _count(kc, m, fp, Q, G, f0, fmax, n0, tol, max_refine, min_rel, sigma, shift
     return -np.sum(steps) / np.pi, f, ph, la, int(np.sum(np.abs(steps) > tol))
 
 
-def count(kc, m, fp=1.0, Q=1e4, G=0.0, f0=None, fmax=None, n0=1500, tol=0.3, max_refine=40, min_rel=1e-12,
-          sigma=SIGMA0, max_doublings=3):
+def count(
+    kc,
+    m,
+    fp=1.0,
+    Q=1e4,
+    G=0.0,
+    f0=None,
+    fmax=None,
+    n0=1500,
+    tol=0.3,
+    max_refine=40,
+    min_rel=1e-12,
+    sigma=SIGMA0,
+    max_doublings=3,
+):
     """Number Z of closed-loop poles with Re s > sigma, by phase unwrapping of P~(sigma + i 2 pi f).
 
     The count is repeated on a grid with twice the points (offset) until two successive counts agree
@@ -114,16 +128,27 @@ def count(kc, m, fp=1.0, Q=1e4, G=0.0, f0=None, fmax=None, n0=1500, tol=0.3, max
     Z, f, ph, la, unres = _count(*args, n0, tol, max_refine, min_rel, sigma)
     converged = False
     for k in range(max_doublings):
-        Z2, f2, ph2, la2, unres2 = _count(*args, n0 * 2 ** (k + 1), tol, max_refine, min_rel, sigma,
-                                          shift=1e-3 / (k + 1))
+        Z2, f2, ph2, la2, unres2 = _count(
+            *args, n0 * 2 ** (k + 1), tol, max_refine, min_rel, sigma, shift=1e-3 / (k + 1)
+        )
         if round(Z2) == round(Z):
             converged = True
             break
         Z, f, ph, la, unres = Z2, f2, ph2, la2, unres2
     P0 = np.exp(la[0]) * np.cos(ph[0])
-    return dict(Z=int(round(Z)), Z_raw=float(Z), static=bool(P0 < 0), D0_phase=float(ph[0]),
-                unresolved=unres, converged=converged, fmax=float(fmax), points=len(f),
-                f=f, phase=ph, logabs=la)
+    return dict(
+        Z=int(round(Z)),
+        Z_raw=float(Z),
+        static=bool(P0 < 0),
+        D0_phase=float(ph[0]),
+        unresolved=unres,
+        converged=converged,
+        fmax=float(fmax),
+        points=len(f),
+        f=f,
+        phase=ph,
+        logabs=la,
+    )
 
 
 def auto_fmax(kc, m, fp=1.0, lo=1e-3, hi=1e8, n=400, small=1e-3):
@@ -139,7 +164,7 @@ def involved(kc, m, base, **kw):
     """Masses whose removal (made rigid) lowers the unstable count: [(index, Z without it)]."""
     out = []
     for j in range(len(m)):
-        keep = np.r_[0:j, j + 1:len(m)]
+        keep = np.r_[0:j, j + 1 : len(m)]
         sub = _Sub(kc, keep)
         r = count(sub, np.asarray(m)[keep], **kw)
         if r["Z"] < base:

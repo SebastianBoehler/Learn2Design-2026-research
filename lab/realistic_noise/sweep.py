@@ -6,9 +6,11 @@ Competition model otherwise (eta 1, no injection loss, no classical noise); the 
 recomputed at every loss. Also reports the loss against the fixed competition reference and the
 optomechanical split at each loss (all masses rigid), to show what the extra loss removes.
 """
+
 from __future__ import annotations
 
-import argparse, json
+import argparse
+import json
 
 import numpy as np
 
@@ -47,12 +49,19 @@ def main():
         for l in LOSSES:
             s, sr = sens(m.evaluate(x, loss=l)), refs[band][l]
             s_rigid = sens(m.evaluate(rigid, loss=l))
-            rows.append(dict(loss=l, vs_same_ref=float(np.mean(np.log10(s / sr))),
-                             vs_comp_ref=float(np.mean(np.log10(s / comp_ref))),
-                             ref_vs_comp=float(np.mean(np.log10(sr / comp_ref))),
-                             rigid_vs_same_ref=float(np.mean(np.log10(s_rigid / sr)))))
-            print(f"{i} loss {l * 1e6:5.1f} ppm: {rows[-1]['vs_same_ref']:+.3f} (rigid {rows[-1]['rigid_vs_same_ref']:+.3f})",
-                  flush=True)
+            rows.append(
+                dict(
+                    loss=l,
+                    vs_same_ref=float(np.mean(np.log10(s / sr))),
+                    vs_comp_ref=float(np.mean(np.log10(s / comp_ref))),
+                    ref_vs_comp=float(np.mean(np.log10(sr / comp_ref))),
+                    rigid_vs_same_ref=float(np.mean(np.log10(s_rigid / sr))),
+                )
+            )
+            print(
+                f"{i} loss {l * 1e6:5.1f} ppm: {rows[-1]['vs_same_ref']:+.3f} (rigid {rows[-1]['rigid_vs_same_ref']:+.3f})",
+                flush=True,
+            )
         out.append(dict(id=i, band=band, group=d["group"], rows=rows))
         with open(a.out, "w") as fh:
             json.dump(out, fh, indent=1)

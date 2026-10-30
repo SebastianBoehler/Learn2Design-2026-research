@@ -6,21 +6,31 @@ differometor's strain unit puts +h on horizontal and -h on vertical spaces, so a
 one test mass moved by x reads as h = x / (2 L) here and x / L in pygwinc. Curves from pygwinc are
 divided by 2 for the comparison.
 """
+
 from __future__ import annotations
 
-import argparse, json
+import argparse
+import json
 from pathlib import Path
 
 import numpy as np
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from lab.realistic_noise.analyse import SCENARIOS, curves
 from lab.realistic_noise.budget import GROUPS, Budget
 
-COL = dict(quantum="#3b6fb6", laser="#999999", coating="#c4512b", substrate="#e3a33b", suspension="#6a3d9a",
-           seismic="#2f8f5b", newtonian="#7fb77e")
+COL = dict(
+    quantum="#3b6fb6",
+    laser="#999999",
+    coating="#c4512b",
+    substrate="#e3a33b",
+    suspension="#6a3d9a",
+    seismic="#2f8f5b",
+    newtonian="#7fb77e",
+)
 
 
 def voyager_crosscheck(d, budget, out):
@@ -71,8 +81,17 @@ def spectra(d, design, budget, out):
 
 
 def waterfall(rows, out):
-    order = ["a_competition", "loss30ppm", "eta90", "inj10", "b_realistic_optics", "b+coating",
-             "b+suspension", "b+seismic_nn", "c_full"]
+    order = [
+        "a_competition",
+        "loss30ppm",
+        "eta90",
+        "inj10",
+        "b_realistic_optics",
+        "b+coating",
+        "b+suspension",
+        "b+seismic_nn",
+        "c_full",
+    ]
     groups = sorted({r["group"] for r in rows})
     fig, ax = plt.subplots(figsize=(10, 4.2))
     w = 0.8 / len(groups)
@@ -97,11 +116,19 @@ def sweep_plot(path, out):
         ax.plot(L, [q["vs_same_ref"] for q in r["rows"]], "o-", label=f"{r['id']} ({r['band']})")
         ax.plot(L, [q["rigid_vs_same_ref"] for q in r["rows"]], ":", color=ax.lines[-1].get_color(), lw=1)
     ref = rows[0]["rows"]
-    ax.plot(np.array([q["loss"] for q in ref]) * 1e6, [q["ref_vs_comp"] for q in ref], "k--", label="Voyager vs its 5 ppm self")
+    ax.plot(
+        np.array([q["loss"] for q in ref]) * 1e6,
+        [q["ref_vs_comp"] for q in ref],
+        "k--",
+        label="Voyager vs its 5 ppm self",
+    )
     ax.axhline(0, color="k", lw=0.8)
     ax.axvline(5, color="grey", lw=0.8)
-    ax.set(xscale="symlog", xlabel="loss per mirror/beamsplitter [ppm] (symlog)",
-           ylabel="loss vs Voyager at the same optical loss")
+    ax.set(
+        xscale="symlog",
+        xlabel="loss per mirror/beamsplitter [ppm] (symlog)",
+        ylabel="loss vs Voyager at the same optical loss",
+    )
     ax.legend(fontsize=7, title="dotted: all masses rigid", title_fontsize=7)
     ax.grid(alpha=0.3)
     fig.tight_layout()
@@ -112,6 +139,7 @@ def sweep_plot(path, out):
 def retune_plot(d, out):
     """Original design under each scenario vs the design re-tuned at 30 ppm (scored under c_full)."""
     import glob
+
     orig = {r["id"]: r for r in json.loads((Path(d) / "summary.json").read_text())}
     rt = {r["id"]: r for r in json.loads((Path(d) / "retuned" / "summary.json").read_text())}
     best = {}
@@ -120,10 +148,12 @@ def retune_plot(d, out):
             if abs(r["loss"] - 3e-5) < 1e-9:
                 best[r["id"]] = r["best_vs_comp"]
     ids = [i for i in orig if f"{i}@retuned30ppm" in rt]
-    bars = [("competition model", [orig[i]["scenarios"]["a_competition"] for i in ids]),
-            ("original, realistic (c)", [orig[i]["scenarios"]["c_full"] for i in ids]),
-            ("re-tuned at 30 ppm, realistic (c)", [rt[f"{i}@retuned30ppm"]["scenarios"]["c_full"] for i in ids]),
-            ("re-tuned, vs idealised Voyager", [best[i] for i in ids])]
+    bars = [
+        ("competition model", [orig[i]["scenarios"]["a_competition"] for i in ids]),
+        ("original, realistic (c)", [orig[i]["scenarios"]["c_full"] for i in ids]),
+        ("re-tuned at 30 ppm, realistic (c)", [rt[f"{i}@retuned30ppm"]["scenarios"]["c_full"] for i in ids]),
+        ("re-tuned, vs idealised Voyager", [best[i] for i in ids]),
+    ]
     fig, ax = plt.subplots(figsize=(10, 4.2))
     w = 0.2
     for k, (lab, v) in enumerate(bars):
@@ -145,7 +175,8 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--designs", nargs="*", default=[])
     a = ap.parse_args()
-    out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
     b = Budget()
     rows = json.loads(Path(a.summary).read_text())
     voyager_crosscheck(a.dir, b, out)

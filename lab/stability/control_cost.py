@@ -8,9 +8,11 @@ Sensor noise of the local loop is not modelled, so this is a lower bound on the 
 
     PYTHONPATH=<differometor-fast>/src .venv/bin/python -m lab.stability.control_cost --ids R3-650941223 ...
 """
+
 from __future__ import annotations
 
-import argparse, json
+import argparse
+import json
 
 import numpy as np
 import jax.numpy as jnp
@@ -21,18 +23,21 @@ import differometor.components as dc
 def _pd(fc):
     def susceptibility(parameters):
         W, wc = 2 * jnp.pi * parameters[0], 2 * jnp.pi * fc
-        chi = 1.0 / (parameters[1] * (wc ** 2 - W ** 2 + 2j * wc * W))
+        chi = 1.0 / (parameters[1] * (wc**2 - W**2 + 2j * wc * W))
         return -dc.standardize_output([chi])  # differometor stores -chi (see components.susceptibility)
+
     return susceptibility
 
 
 def loss_with_control(d, fcs):
     from lab.mechanism.core import build_problem, make_probe
+
     idx = dc.FUNCTIONS.index(dc.susceptibility)
     orig = dc.FUNCTIONS[idx]
     out = []
     if d.get("topology"):  # GraviTune designs are given by topology string
         from dfbench.problems import UIFOProblem
+
         p = UIFOProblem(size=3, topology=d["topology"], n_frequencies=50)
     else:  # build looks the susceptibility up by identity: build before patching
         p = build_problem(d["topology_seed"], d["band"])
@@ -48,6 +53,7 @@ def loss_with_control(d, fcs):
 
 def main():
     from lab.stability.designs import design_set
+
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", required=True)
     ap.add_argument("--ids", nargs="*")

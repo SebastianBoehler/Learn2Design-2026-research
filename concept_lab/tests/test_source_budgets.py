@@ -21,7 +21,11 @@ def _source_files() -> list[Path]:
 
 
 def test_new_source_modules_stay_within_soft_line_budget() -> None:
-    oversized = {path.relative_to(ROOT).as_posix(): len(path.read_text().splitlines()) for path in _source_files() if len(path.read_text().splitlines()) > 300}
+    oversized = {
+        path.relative_to(ROOT).as_posix(): len(path.read_text().splitlines())
+        for path in _source_files()
+        if len(path.read_text().splitlines()) > 300
+    }
 
     assert oversized == {}
 
@@ -113,12 +117,17 @@ def test_swiss_visual_system_avoids_serifs_and_decorative_left_rules() -> None:
 
 def test_learning_article_has_no_eyebrow_labels() -> None:
     browser_source = "\n".join(
-        path.read_text() for path in (ROOT / "docs/explainer/concept-lab").rglob("*")
+        path.read_text()
+        for path in (ROOT / "docs/explainer/concept-lab").rglob("*")
         if path.suffix in {".html", ".js", ".css"}
     )
 
     for forbidden in (
-        "eyebrow", "chapter-kicker", "rail-label", "panel-question", "concept-index",
+        "eyebrow",
+        "chapter-kicker",
+        "rail-label",
+        "panel-question",
+        "concept-index",
     ):
         assert forbidden not in browser_source
 
@@ -131,7 +140,16 @@ def test_browser_renders_one_continuous_learning_article() -> None:
     assert "renderAllSections" in app
     assert "renderCurrentChapter" not in app
     for section_id in (
-        "orientation", "purpose", "topology", "meta-search", "bounds", "loss",
-        "search", "adam", "reset", "evidence", "reconstruct",
+        "orientation",
+        "purpose",
+        "topology",
+        "meta-search",
+        "bounds",
+        "loss",
+        "search",
+        "adam",
+        "reset",
+        "evidence",
+        "reconstruct",
     ):
         assert f'id: "{section_id}"' in app

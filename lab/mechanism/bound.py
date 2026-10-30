@@ -12,6 +12,7 @@ design with that stored energy can do on that grid. A design below this floor ne
 passive bound excludes: correlations from radiation pressure (ponderomotive squeezing) or
 carrier-pumped optomechanical amplification.
 """
+
 from __future__ import annotations
 
 import numpy as np
@@ -37,5 +38,6 @@ def coherent_floor(freqs, target_asd, energy):
 def stored_energy(spaces, port_power, min_length=0.0):
     """sum L * (P_forward + P_backward) / 2 over spaces (a Fabry-Perot arm gives P_circ * L)."""
     pp = np.asarray(port_power, float)
-    return float(sum(s["length"] * 0.5 * (pp[s["ports"][0]] + pp[s["ports"][1]])
-                     for s in spaces if s["length"] >= min_length))
+    return float(
+        sum(s["length"] * 0.5 * (pp[s["ports"][0]] + pp[s["ports"][1]]) for s in spaces if s["length"] >= min_length)
+    )

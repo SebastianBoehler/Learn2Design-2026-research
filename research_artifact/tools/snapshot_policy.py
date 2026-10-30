@@ -81,22 +81,14 @@ RAW_FILES = (
 )
 
 DERIVED_VIEWS = {
-    ".weco/overnight_a100/analysis/campaign_atlas/artifacts/run_catalog.csv":
-        "evidence/tables/run_catalog.csv",
-    ".weco/overnight_a100/analysis/campaign_atlas/artifacts/experiment_summary.csv":
-        "evidence/tables/experiment_summary.csv",
-    ".weco/overnight_a100/analysis/campaign_atlas/artifacts/paired_gates.csv":
-        "evidence/tables/paired_gates.csv",
-    ".weco/overnight_a100/analysis/campaign_atlas/artifacts/official_baselines.csv":
-        "evidence/tables/official_baselines.csv",
-    ".weco/overnight_a100/analysis/campaign_atlas/artifacts/campaign_atlas_report.md":
-        "evidence/reports/campaign_atlas_report.md",
-    ".weco/overnight_a100/analysis/2026-08-17-full-campaign-retrospective.md":
-        "evidence/reports/full_campaign_retrospective.md",
-    ".weco/overnight_a100/analysis/2026-08-18-exp049-exp053-thread-retrospective.md":
-        "evidence/reports/exp049_exp053_thread_retrospective.md",
-    ".weco/overnight_a100/analysis/2026-08-17-final-implementation-review.md":
-        "evidence/reports/final_implementation_review.md",
+    ".weco/overnight_a100/analysis/campaign_atlas/artifacts/run_catalog.csv": "evidence/tables/run_catalog.csv",
+    ".weco/overnight_a100/analysis/campaign_atlas/artifacts/experiment_summary.csv": "evidence/tables/experiment_summary.csv",
+    ".weco/overnight_a100/analysis/campaign_atlas/artifacts/paired_gates.csv": "evidence/tables/paired_gates.csv",
+    ".weco/overnight_a100/analysis/campaign_atlas/artifacts/official_baselines.csv": "evidence/tables/official_baselines.csv",
+    ".weco/overnight_a100/analysis/campaign_atlas/artifacts/campaign_atlas_report.md": "evidence/reports/campaign_atlas_report.md",
+    ".weco/overnight_a100/analysis/2026-08-17-full-campaign-retrospective.md": "evidence/reports/full_campaign_retrospective.md",
+    ".weco/overnight_a100/analysis/2026-08-18-exp049-exp053-thread-retrospective.md": "evidence/reports/exp049_exp053_thread_retrospective.md",
+    ".weco/overnight_a100/analysis/2026-08-17-final-implementation-review.md": "evidence/reports/final_implementation_review.md",
 }
 
 

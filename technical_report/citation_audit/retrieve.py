@@ -4,7 +4,10 @@ Queries per citation: the claim sentence (LaTeX stripped) plus short paraphrased
 Hybrid score = cosine (normalised) + BM25 (normalised); top 5 chunks per query, restricted to the cited source.
 Output: evidence.json {key: [{query, chunks: [{score, text}]}]}.
 """
-import json, re, sys
+
+import json
+import re
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -25,7 +28,7 @@ def clean_tex(s: str) -> str:
 
 def chunks(text: str, size: int = 160, overlap: int = 40) -> list:
     words = re.sub(r"-\n(\w)", r"\1", text).split()
-    return [" ".join(words[i:i + size]) for i in range(0, max(1, len(words) - overlap), size - overlap)]
+    return [" ".join(words[i : i + size]) for i in range(0, max(1, len(words) - overlap), size - overlap)]
 
 
 def main():
@@ -43,13 +46,21 @@ def main():
         bm = BM25Okapi([c.lower().split() for c in ch])
         res = []
         for q in [clean_tex(c) for c in v["claims"]] + extra.get(key, []):
-            qe = model.encode(["Represent this sentence for searching relevant passages: " + q], normalize_embeddings=True)[0]
+            qe = model.encode(
+                ["Represent this sentence for searching relevant passages: " + q], normalize_embeddings=True
+            )[0]
             cos = emb @ qe
             b = np.array(bm.get_scores(q.lower().split()))
             score = (cos - cos.min()) / (np.ptp(cos) + 1e-9) + (b - b.min()) / (np.ptp(b) + 1e-9)
             top = np.argsort(-score)[:5]
-            res.append({"query": q, "chunks": [{"score": round(float(score[i]), 3), "cos": round(float(cos[i]), 3),
-                                                 "text": ch[i]} for i in top]})
+            res.append(
+                {
+                    "query": q,
+                    "chunks": [
+                        {"score": round(float(score[i]), 3), "cos": round(float(cos[i]), 3), "text": ch[i]} for i in top
+                    ],
+                }
+            )
         out[key] = {"n_chunks": len(ch), "results": res}
         print(key, len(ch), "chunks", file=sys.stderr)
     (HERE / "evidence.json").write_text(json.dumps(out, indent=1))

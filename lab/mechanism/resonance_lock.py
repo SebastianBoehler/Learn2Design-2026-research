@@ -12,6 +12,7 @@ Only Fabry-Perot cavities (both ends mirrors with R > 0.01) are enumerated. Beam
 directional-beamsplitter paths and the cavities' common-mode phases are "routing" phases the pattern does
 not fix. See docs/research/2026-10-25-resonance-enumeration-protocol.md.
 """
+
 from __future__ import annotations
 
 import numpy as np
@@ -47,8 +48,15 @@ def cavities(problem, x, pair_index, port_index) -> list[dict]:
         if len(ends) != 2:
             continue
         trans = sum(1.0 - x[e["refl"]] for e in ends)
-        out.append(dict(name=f"{u}_{v}", ends=ends, T=float(trans), finesse=float(np.pi / max(trans, 1e-15)),
-                        hwhm_analytic=float(np.degrees(trans / 4.0))))
+        out.append(
+            dict(
+                name=f"{u}_{v}",
+                ends=ends,
+                T=float(trans),
+                finesse=float(np.pi / max(trans, 1e-15)),
+                hwhm_analytic=float(np.degrees(trans / 4.0)),
+            )
+        )
     return sorted(out, key=lambda c: -c["finesse"])
 
 
@@ -104,8 +112,13 @@ def measure(x, cav, carrier_power, lb, ub) -> dict:
     off, pw = np.empty(0), np.empty(0)
     centre, reach = 0.0, 10 ** SCAN_DECADES[1]
     for _ in range(SCAN_PASSES):
-        grid = centre + np.concatenate([-np.logspace(SCAN_DECADES[0], np.log10(reach), SCAN_POINTS)[::-1], [0.0],
-                                        np.logspace(SCAN_DECADES[0], np.log10(reach), SCAN_POINTS)])
+        grid = centre + np.concatenate(
+            [
+                -np.logspace(SCAN_DECADES[0], np.log10(reach), SCAN_POINTS)[::-1],
+                [0.0],
+                np.logspace(SCAN_DECADES[0], np.log10(reach), SCAN_POINTS),
+            ]
+        )
         new = cavity_power(carrier_power(np.array([shift_psi(x, cav, o, lb, ub) for o in grid])), cav)
         off, pw = np.concatenate([off, grid]), np.concatenate([pw, new])
         order = np.argsort(off)
@@ -120,8 +133,15 @@ def measure(x, cav, carrier_power, lb, ub) -> dict:
     peak, hw = float(off[k]), half_width(off, pw, k)
     contrast = float(pw[k] / max(pw.min(), 1e-300))
     found = bool(contrast >= MIN_CONTRAST and np.isfinite(hw) and hw > 0)
-    return dict(peak=peak, hwhm=hw, contrast=contrast, found=found, p_peak=float(pw[k]),
-                delta=float(-peak / hw) if found else float("nan"), deg_from_peak=float(-peak))
+    return dict(
+        peak=peak,
+        hwhm=hw,
+        contrast=contrast,
+        found=found,
+        p_peak=float(pw[k]),
+        delta=float(-peak / hw) if found else float("nan"),
+        deg_from_peak=float(-peak),
+    )
 
 
 def target_of(meas: dict) -> dict:
@@ -149,6 +169,7 @@ def lock(x, cavs, targets, carrier_power, lb, ub, sweeps: int = 2) -> tuple[np.n
                 continue
             move = m["peak"] + (tg["delta"] * m["hwhm"] if "delta" in tg else tg["deg"])
             y = shift_psi(y, cav, move, lb, ub)
-            log.append(dict(cavity=cav["name"], sweep=sweep, failed=False, peak=m["peak"], hwhm=m["hwhm"],
-                            move=float(move)))
+            log.append(
+                dict(cavity=cav["name"], sweep=sweep, failed=False, peak=m["peak"], hwhm=m["hwhm"], move=float(move))
+            )
     return y, log

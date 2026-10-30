@@ -102,9 +102,13 @@ def _build_exp051(root: Path) -> dict[str, Any]:
         "candidate_wins": sum(row["delta"] < 0 for row in rows),
     }
     mean_row = raw[-1]
-    for field, key in (("adam_loss", "adam_mean"), ("candidate_loss", "candidate_mean"), ("candidate_minus_adam", "mean_delta")):
+    for field, key in (
+        ("adam_loss", "adam_mean"),
+        ("candidate_loss", "candidate_mean"),
+        ("candidate_minus_adam", "mean_delta"),
+    ):
         _close(EXP051, _finite(EXP051, mean_row[field], field), summary[key], field)
-    if mean_row["candidate_win"] != f'{summary["candidate_wins"]}/10':
+    if mean_row["candidate_win"] != f"{summary['candidate_wins']}/10":
         raise _fail(EXP051, "stored win count mismatch")
     return {
         "experiment": "EXP-051",
@@ -112,13 +116,24 @@ def _build_exp051(root: Path) -> dict[str, Any]:
         "method": "archive20/archive60 submission candidate versus clipped Adam 0.2",
         "rows": rows,
         "summary": summary,
-        "evidence": EvidenceLabel("measured", EXP051.as_posix(), "Strict-clock paired public-topology screen; not an organizer four-hour score.").as_dict(),
+        "evidence": EvidenceLabel(
+            "measured",
+            EXP051.as_posix(),
+            "Strict-clock paired public-topology screen; not an organizer four-hour score.",
+        ).as_dict(),
         "source": _source_record(root, EXP051),
     }
 
 
 def _build_exp052(root: Path) -> dict[str, Any]:
-    columns = ["topology_seed", "continue_loss", "current_reset_loss", "archive_reset_loss", "current_minus_continue", "archive_minus_continue"]
+    columns = [
+        "topology_seed",
+        "continue_loss",
+        "current_reset_loss",
+        "archive_reset_loss",
+        "current_minus_continue",
+        "archive_minus_continue",
+    ]
     raw = _csv_rows(root, EXP052, columns)
     if len(raw) != 5 or raw[-1]["topology_seed"] != "mean":
         raise _fail(EXP052, "expected four topology rows plus one mean row")
@@ -127,8 +142,18 @@ def _build_exp052(root: Path) -> dict[str, Any]:
         if row["topology_seed"] != str(expected_seed):
             raise _fail(EXP052, f"expected topology seed {expected_seed}")
         values = {key: _finite(EXP052, row[key], key) for key in columns[1:]}
-        _close(EXP052, values["current_minus_continue"], values["current_reset_loss"] - values["continue_loss"], "current delta")
-        _close(EXP052, values["archive_minus_continue"], values["archive_reset_loss"] - values["continue_loss"], "archive delta")
+        _close(
+            EXP052,
+            values["current_minus_continue"],
+            values["current_reset_loss"] - values["continue_loss"],
+            "current delta",
+        )
+        _close(
+            EXP052,
+            values["archive_minus_continue"],
+            values["archive_reset_loss"] - values["continue_loss"],
+            "archive delta",
+        )
         rows.append({"topology_seed": expected_seed, **values})
     mapping = {
         "continue_mean": "continue_loss",
@@ -146,7 +171,9 @@ def _build_exp052(root: Path) -> dict[str, Any]:
         "tail_seconds": 600,
         "rows": rows,
         "summary": summary,
-        "evidence": EvidenceLabel("measured", EXP052.as_posix(), "Common-state causal mechanism fork; not an end-to-end policy estimate.").as_dict(),
+        "evidence": EvidenceLabel(
+            "measured", EXP052.as_posix(), "Common-state causal mechanism fork; not an end-to-end policy estimate."
+        ).as_dict(),
         "source": _source_record(root, EXP052),
     }
 
@@ -172,7 +199,9 @@ def _build_exp055(root: Path) -> dict[str, Any]:
     required = ("archive_loss", "continue_loss", "archive_minus_continue", "selector_loss", "selector_regret")
     for row in pairs:
         values = {key: _finite(EXP055, row.get(key), key) for key in required}
-        _close(EXP055, values["archive_minus_continue"], values["archive_loss"] - values["continue_loss"], "archive delta")
+        _close(
+            EXP055, values["archive_minus_continue"], values["archive_loss"] - values["continue_loss"], "archive delta"
+        )
     computed = {
         "always_archive_mean_loss": _mean(float(row["archive_loss"]) for row in pairs),
         "always_continue_mean_loss": _mean(float(row["continue_loss"]) for row in pairs),
@@ -196,7 +225,11 @@ def _build_exp055(root: Path) -> dict[str, Any]:
         "tail_seconds": 480,
         "rows": pairs,
         "summary": summary,
-        "evidence": EvidenceLabel("measured", EXP055.as_posix(), "Prospective descriptive evidence only; no promotion or submission mutation was authorized.").as_dict(),
+        "evidence": EvidenceLabel(
+            "measured",
+            EXP055.as_posix(),
+            "Prospective descriptive evidence only; no promotion or submission mutation was authorized.",
+        ).as_dict(),
         "source": {
             "path": EXP055.as_posix(),
             "sha256": hashlib.sha256(payload).hexdigest(),

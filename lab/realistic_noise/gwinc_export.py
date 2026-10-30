@@ -9,6 +9,7 @@ x_TM = h L / 2 (four incoherent masses, DARM = 2 x_TM). The quantum term and the
 for the cross-check of the differometor Voyager reference. Beam radii and the parameters used by the
 scaling laws in budget.py are exported alongside.
 """
+
 import json
 import sys
 
@@ -37,18 +38,32 @@ def main(out):
     stage = ifo.Suspension.Stage[0]
     data = dict(
         source=f"pygwinc {gwinc.__version__} Voyager budget",
-        freq=f.tolist(), arm_length=L, displacement_per_test_mass=disp,
-        strain=dict(total=trace.asd.tolist(), quantum=terms["Quantum"].tolist(),
-                    classical=np.sqrt(sum(terms[k] ** 2 for ks in GROUPS.values() for k in ks)).tolist()),
-        params=dict(mass=float(stage.Mass), temperature=float(ifo.Materials.Substrate.Temp),
-                    wavelength=float(ifo.Laser.Wavelength), mass_radius=float(ifo.Materials.MassRadius),
-                    mass_thickness=float(ifo.Materials.MassThickness),
-                    beam_itm=float(cav.wBeam_ITM), beam_etm=float(cav.wBeam_ETM),
-                    phi_high=float(ifo.Materials.Coating.Phihighn), phi_low=float(ifo.Materials.Coating.Philown),
-                    y_high=float(ifo.Materials.Coating.Yhighn), y_low=float(ifo.Materials.Coating.Ylown),
-                    y_substrate=float(ifo.Materials.Substrate.MirrorY), optics_loss=float(ifo.Optics.Loss),
-                    pd_efficiency=float(ifo.Optics.PhotoDetectorEfficiency),
-                    squeezing_db=float(ifo.Squeezer.AmplitudedB), injection_loss=float(ifo.Squeezer.InjectionLoss)),
+        freq=f.tolist(),
+        arm_length=L,
+        displacement_per_test_mass=disp,
+        strain=dict(
+            total=trace.asd.tolist(),
+            quantum=terms["Quantum"].tolist(),
+            classical=np.sqrt(sum(terms[k] ** 2 for ks in GROUPS.values() for k in ks)).tolist(),
+        ),
+        params=dict(
+            mass=float(stage.Mass),
+            temperature=float(ifo.Materials.Substrate.Temp),
+            wavelength=float(ifo.Laser.Wavelength),
+            mass_radius=float(ifo.Materials.MassRadius),
+            mass_thickness=float(ifo.Materials.MassThickness),
+            beam_itm=float(cav.wBeam_ITM),
+            beam_etm=float(cav.wBeam_ETM),
+            phi_high=float(ifo.Materials.Coating.Phihighn),
+            phi_low=float(ifo.Materials.Coating.Philown),
+            y_high=float(ifo.Materials.Coating.Yhighn),
+            y_low=float(ifo.Materials.Coating.Ylown),
+            y_substrate=float(ifo.Materials.Substrate.MirrorY),
+            optics_loss=float(ifo.Optics.Loss),
+            pd_efficiency=float(ifo.Optics.PhotoDetectorEfficiency),
+            squeezing_db=float(ifo.Squeezer.AmplitudedB),
+            injection_loss=float(ifo.Squeezer.InjectionLoss),
+        ),
     )
     with open(out, "w") as fh:
         json.dump(data, fh)

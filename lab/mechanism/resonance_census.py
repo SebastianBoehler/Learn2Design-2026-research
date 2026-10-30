@@ -12,6 +12,7 @@ are both reported because the sign convention is not identifiable from parameter
 spaces and paths through beamsplitters are ignored, so this bounds the counts; it does not classify
 states (that needs carrier-power scans, see docs/research/2026-10-25-resonance-enumeration-protocol.md).
 """
+
 from __future__ import annotations
 
 import argparse
@@ -69,15 +70,29 @@ def summarize(entries: list[dict]) -> dict:
         counts.append((n_cav, n_hr))
         dgs.extend(rows)
     c, d = np.array(counts), np.array(dgs)
-    q = lambda v: dict(median=float(np.median(v)), p25=float(np.percentile(v, 25)),
-                       p75=float(np.percentile(v, 75)), min=float(v.min()), max=float(v.max()))
-    shares = {conv: dict(below_0p1=float(np.mean(d[:, i] < 0.1)),
-                         from_0p1_to_3=float(np.mean((d[:, i] >= 0.1) & (d[:, i] < 3))),
-                         above_3=float(np.mean(d[:, i] >= 3)))
-              for i, conv in enumerate(("sum", "difference"))}
-    return dict(designs=len(deep), topologies=len({e["topology_seed"] for e in deep}),
-                cavities=q(c[:, 0]), hr_cavities=q(c[:, 1]), hr_cavity_rows=len(d),
-                delta_over_gamma_shares=shares)
+    q = lambda v: dict(
+        median=float(np.median(v)),
+        p25=float(np.percentile(v, 25)),
+        p75=float(np.percentile(v, 75)),
+        min=float(v.min()),
+        max=float(v.max()),
+    )
+    shares = {
+        conv: dict(
+            below_0p1=float(np.mean(d[:, i] < 0.1)),
+            from_0p1_to_3=float(np.mean((d[:, i] >= 0.1) & (d[:, i] < 3))),
+            above_3=float(np.mean(d[:, i] >= 3)),
+        )
+        for i, conv in enumerate(("sum", "difference"))
+    }
+    return dict(
+        designs=len(deep),
+        topologies=len({e["topology_seed"] for e in deep}),
+        cavities=q(c[:, 0]),
+        hr_cavities=q(c[:, 1]),
+        hr_cavity_rows=len(d),
+        delta_over_gamma_shares=shares,
+    )
 
 
 def main():

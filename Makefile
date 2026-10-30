@@ -1,7 +1,20 @@
 PYTHON ?= .venv/bin/python
 PYTEST = PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 $(PYTHON) -m pytest -q -o addopts=''
 
-.PHONY: audit test graph current-graph campaign-audit offline artifact report refresh context
+.PHONY: audit lint format test graph current-graph campaign-audit offline artifact report refresh context
+
+# Code not frozen by recorded source hashes; campaign and experiment sources stay byte-identical.
+RUFF ?= ruff
+LINT_PATHS = tools/gravitune_*.py research_artifact/tools concept_lab technical_report/citation_audit \
+	technical_report/submission-20261104 lab/realistic_noise lab/stability lab/mechanism lab/finesse_check
+
+lint:
+	$(RUFF) check $(LINT_PATHS)
+	$(RUFF) format --check $(LINT_PATHS)
+
+format:
+	$(RUFF) format $(LINT_PATHS)
+	$(RUFF) check --fix $(LINT_PATHS)
 
 test:
 	$(PYTEST) lab/tests research_artifact/tests tests concept_lab/tests

@@ -8,9 +8,12 @@ same agreement against random library entries and against the broadband design o
 
     .venv/bin/python -m lab.mechanism.donors --dirs D/broadband D/t1 --out D/donors.json
 """
+
 from __future__ import annotations
 
-import argparse, json, sys
+import argparse
+import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -24,13 +27,15 @@ LIBS = {"v1": FUSED2 / "assets/endpoint_library.json", "v1-shuffled": FUSED2 / "
 def _base():
     sys.path.insert(0, str(FUSED2))
     import s2ft_base as B  # noqa: E402  (frozen research module, read-only use)
+
     return B
 
 
 def orbit(B, topo):
     out, t = {topo}, topo
     for _ in range(3):
-        t = B.turn_topology(t); out.add(t)
+        t = B.turn_topology(t)
+        out.add(t)
     return out
 
 
@@ -55,12 +60,22 @@ def analyse(s, entries, B, bb=None, rng=None):
     rnd = rng.choice(len(lib), size=min(50, len(lib)), replace=False)
     donor = dict(keys=keys, x=X[j].tolist())
     moved = param_diff(s, donor)
-    out = dict(id=s["id"], arm=s["arm"], band=s["band"], loss=s["loss"], n_library=len(lib),
-               nearest=lib[j].get("source", ""), nearest_topology=lib[j]["topology"], nearest_loss=float(lib[j]["loss"]),
-               dist_nearest=float(dist[j]), dist_median=float(np.median(dist)),
-               refl_agree_nearest=agree(X[j]), refl_agree_random=float(np.mean([agree(X[i]) for i in rnd])),
-               moved_from_donor={k: float(np.median(v)) if len(v) else None for k, v in moved.items()},
-               frac_tuning_moved_from_donor=float(np.mean(moved["tuning_deg"] > 0.01)))
+    out = dict(
+        id=s["id"],
+        arm=s["arm"],
+        band=s["band"],
+        loss=s["loss"],
+        n_library=len(lib),
+        nearest=lib[j].get("source", ""),
+        nearest_topology=lib[j]["topology"],
+        nearest_loss=float(lib[j]["loss"]),
+        dist_nearest=float(dist[j]),
+        dist_median=float(np.median(dist)),
+        refl_agree_nearest=agree(X[j]),
+        refl_agree_random=float(np.mean([agree(X[i]) for i in rnd])),
+        moved_from_donor={k: float(np.median(v)) if len(v) else None for k, v in moved.items()},
+        frac_tuning_moved_from_donor=float(np.mean(moved["tuning_deg"] > 0.01)),
+    )
     if bb is not None:
         out["dist_bb_same_topology"] = float(np.sqrt(np.mean((z_of(bb["x"], lb, ub) - z0) ** 2)))
         out["refl_agree_bb"] = agree(bb["x"])
@@ -69,7 +84,8 @@ def analyse(s, entries, B, bb=None, rng=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dirs", nargs="+", required=True); ap.add_argument("--out", required=True)
+    ap.add_argument("--dirs", nargs="+", required=True)
+    ap.add_argument("--out", required=True)
     a = ap.parse_args()
     B = _base()
     summ = load(a.dirs)

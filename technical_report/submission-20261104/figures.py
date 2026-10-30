@@ -16,6 +16,7 @@ Data sources (all from our logged runs):
 * Band designs: verified rows in .journal/day-review-20261011/fused2/data/verify/ (t2_all, t1_bands, r3_fac1).
 * GraviTune re-score: docs/research/data/2026-10-20-gravitune-bands-rescore.json.
 """
+
 import json
 import re
 from collections import defaultdict
@@ -28,16 +29,33 @@ from tueplots import bundles
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).resolve().parent
 OFFICIAL = ROOT / ".journal/day-review-20261011/fused2/data/official-round4"
-PAL = dict(blue="#0F4D92", blue2="#3775BA", red="#B64342", red2="#E9A6A1", neutral="#CFCECE", dark="#4D4D4D",
-           grid="#EDEDED")
-RC = {**bundles.neurips2024(usetex=True, family="serif"), "axes.spines.top": False, "axes.spines.right": False,
-      "legend.frameon": False, "font.size": 8.5, "axes.labelsize": 8.5, "axes.titlesize": 9, "xtick.labelsize": 8,
-      "ytick.labelsize": 8, "legend.fontsize": 8}
+PAL = dict(
+    blue="#0F4D92", blue2="#3775BA", red="#B64342", red2="#E9A6A1", neutral="#CFCECE", dark="#4D4D4D", grid="#EDEDED"
+)
+RC = {
+    **bundles.neurips2024(usetex=True, family="serif"),
+    "axes.spines.top": False,
+    "axes.spines.right": False,
+    "legend.frameon": False,
+    "font.size": 8.5,
+    "axes.labelsize": 8.5,
+    "axes.titlesize": 9,
+    "xtick.labelsize": 8,
+    "ytick.labelsize": 8,
+    "legend.fontsize": 8,
+}
 W = 6.3  # text width in inches (21 cm A4 minus 2 x 2.5 cm)
 
-PANEL7 = {415253520: (0.3395, 0.1701), 981693574: (0.3178, -0.2185), 1234557636: (0.1523, 0.1048),
-          1310678489: (-0.0607, 0.1948), 1515647314: (0.2963, 0.0587), 1887827596: (0.0670, -0.1597),
-          1956651044: (-0.1524, -0.1628), 2058859115: (0.1601, 0.0195)}
+PANEL7 = {
+    415253520: (0.3395, 0.1701),
+    981693574: (0.3178, -0.2185),
+    1234557636: (0.1523, 0.1048),
+    1310678489: (-0.0607, 0.1948),
+    1515647314: (0.2963, 0.0587),
+    1887827596: (0.0670, -0.1597),
+    1956651044: (-0.1524, -0.1628),
+    2058859115: (0.1601, 0.0195),
+}
 VERIFY = ROOT / ".journal/day-review-20261011/fused2/data/verify"
 
 
@@ -48,14 +66,16 @@ def verified_bands():
         for v in map(json.loads, open(VERIFY / f"{f}.jsonl")):
             if v["feasible_plain"] and v["feasible_refined"] and v["feasible_fast"]:
                 best[v["band"]] = min(best.get(v["band"], 9.0), v["loss_refined"])
-    best["broadband"] = min(v["loss_refined"] for v in map(json.loads, open(VERIFY / "r3_fac1.jsonl"))
-                            if v["feasible_refined"])
+    best["broadband"] = min(
+        v["loss_refined"] for v in map(json.loads, open(VERIFY / "r3_fac1.jsonl")) if v["feasible_refined"]
+    )
     return best
 
 
 def official_runs():
     """Official final-round (Round 4) checkpoints of our submission 629: {run: [(minutes, best feasible loss)]}."""
     import csv
+
     rows = csv.DictReader(open(OFFICIAL / "s_boehler" / "checkpoints.csv"))
     runs = defaultdict(list)
     for r in rows:
@@ -74,9 +94,19 @@ def fig_challenge():
             a.plot(np.array(t) / 60, v, color=PAL["blue2"], lw=0.6, alpha=0.45)
         grid = sorted({t for c in runs.values() for t, _ in c})
         mean = [np.mean([dict(c)[g] for c in runs.values()]) for g in grid]
-        a.plot(np.array(grid) / 60, mean, color=PAL["blue"], lw=1.8, marker="o", ms=3, label=f"mean of {len(runs)} runs")
-        a.annotate(f"{mean[-1]:.3f}", (grid[-1] / 60, mean[-1]), xytext=(-2, 9), textcoords="offset points", ha="right",
-                   fontsize=7.5, color=PAL["blue"], bbox=dict(fc="white", ec="none", pad=0.6))
+        a.plot(
+            np.array(grid) / 60, mean, color=PAL["blue"], lw=1.8, marker="o", ms=3, label=f"mean of {len(runs)} runs"
+        )
+        a.annotate(
+            f"{mean[-1]:.3f}",
+            (grid[-1] / 60, mean[-1]),
+            xytext=(-2, 9),
+            textcoords="offset points",
+            ha="right",
+            fontsize=7.5,
+            color=PAL["blue"],
+            bbox=dict(fc="white", ec="none", pad=0.6),
+        )
         for x, lab in ((4 * 0.33, "commit"), (4 * 0.75, "annealing")):
             a.axvline(x, color=PAL["dark"], lw=0.6, ls=":")
             a.text(x + 0.04, 0.64, lab, fontsize=7.5, color=PAL["dark"], va="center")
@@ -105,7 +135,9 @@ def fig_challenge():
 
 
 def run_rows():
-    rows = [json.loads(l) for l in open(ROOT / ".journal/day-review-20261011/fused2/data/results/galvani-20261021.jsonl")]
+    rows = [
+        json.loads(l) for l in open(ROOT / ".journal/day-review-20261011/fused2/data/results/galvani-20261021.jsonl")
+    ]
     arms = defaultdict(dict)
     for r in rows:
         m = re.search(r"/(t1A|t1B|t1C)-(29_166|supernova|post_merger)-c(\d+)/", r["path"])
@@ -115,9 +147,15 @@ def run_rows():
 
 
 def fast_runs(arm):
-    rows = [json.loads(l) for l in open(ROOT / ".journal/day-review-20261011/fused2/data/results/dff-20261026/summary.jsonl")]
-    return {int(re.search(r"-c(\d+)-", r["job"]).group(1)): r["best"] for r in rows
-            if r["job"].startswith(f"l2d-{arm}-") and r["status"] == "success"}
+    rows = [
+        json.loads(l)
+        for l in open(ROOT / ".journal/day-review-20261011/fused2/data/results/dff-20261026/summary.jsonl")
+    ]
+    return {
+        int(re.search(r"-c(\d+)-", r["job"]).group(1)): r["best"]
+        for r in rows
+        if r["job"].startswith(f"l2d-{arm}-") and r["status"] == "success"
+    }
 
 
 def fig_speed():
@@ -126,8 +164,11 @@ def fig_speed():
     ref = {int(c): r["best"] for c, r in json.load(open(OUT / "r3_s2ft_reference.json")).items()}
     with plt.rc_context(RC):
         fig, a = plt.subplots(figsize=(2.75, 1.95))
-        cols = [("reference\nsimulator", ref, PAL["neutral"]), ("fast solver,\nsame evals", fast_runs("ecapdff"), PAL["blue2"]),
-                ("fast\nsolver", fast_runs("fr3dff"), PAL["blue"])]
+        cols = [
+            ("reference\nsimulator", ref, PAL["neutral"]),
+            ("fast solver,\nsame evals", fast_runs("ecapdff"), PAL["blue2"]),
+            ("fast\nsolver", fast_runs("fr3dff"), PAL["blue"]),
+        ]
         for c in range(1, 11):
             a.plot([0, 1, 2], [d[c] for _, d, _ in cols], color=PAL["grid"], lw=0.8, zorder=1)
         for i, (_, d, col) in enumerate(cols):
@@ -145,7 +186,9 @@ def fig_speed():
 
 def fig_bands():
     gt = json.load(open(ROOT / "docs/research/data/2026-10-20-gravitune-bands-rescore.json"))["bands"]
-    grid = json.load(open(Path.home() / "Documents/GitHub/differometor-fast/src/differometor_fast/data/gravitune_grids.json"))["grids"]
+    grid = json.load(
+        open(Path.home() / "Documents/GitHub/differometor-fast/src/differometor_fast/data/gravitune_grids.json")
+    )["grids"]
 
     def gt_best(b):
         v = [gt[b]["full"]["all"]["best"]]
@@ -156,8 +199,13 @@ def fig_bands():
 
     OURS_BANDS = verified_bands()
     bands = sorted(OURS_BANDS, key=lambda b: (grid[b]["lo_hz"], grid[b]["hi_hz"]))
-    lab = [b.replace("continuous_", "cw").replace("narrow_post_merger", "narrow PM").replace("post_merger", "post-merger")
-           .replace("_", "--") for b in bands]
+    lab = [
+        b.replace("continuous_", "cw")
+        .replace("narrow_post_merger", "narrow PM")
+        .replace("post_merger", "post-merger")
+        .replace("_", "--")
+        for b in bands
+    ]
     with plt.rc_context(RC):
         fig, (tb, ax) = plt.subplots(1, 2, figsize=(W, 1.40), gridspec_kw=dict(width_ratios=[0.95, 2.05]))
         # (a) band transfer at equal wall clock (2 h), the 10 evaluation-set topologies per band
@@ -171,21 +219,52 @@ def fig_bands():
                 if not len(v):
                     continue
                 c = i + (j - 1) * 0.26
-                tb.scatter(c + rng.uniform(-0.05, 0.05, len(v)), v, s=6, color=col, lw=0, alpha=0.9,
-                           label=tl if i == 0 else None, zorder=2)
+                tb.scatter(
+                    c + rng.uniform(-0.05, 0.05, len(v)),
+                    v,
+                    s=6,
+                    color=col,
+                    lw=0,
+                    alpha=0.9,
+                    label=tl if i == 0 else None,
+                    zorder=2,
+                )
                 tb.plot([c - 0.09, c + 0.09], [np.mean(v)] * 2, color=PAL["dark"], lw=1.2, zorder=3)
         tb.axhline(0, color=PAL["dark"], lw=0.5)
         tb.set_xticks(range(3), [l for _, l in tbands])
         tb.set_ylim(-1.5, 0.5)
         tb.set_ylabel("loss at 2 h")
         tb.set_title("(a) donors vs controls")
-        tb.legend(loc="lower center", ncol=3, handletextpad=0.05, columnspacing=0.5, markerscale=1.6, fontsize=6.5,
-                  borderaxespad=0.2)  # in the empty strip below the data
+        tb.legend(
+            loc="lower center",
+            ncol=3,
+            handletextpad=0.05,
+            columnspacing=0.5,
+            markerscale=1.6,
+            fontsize=6.5,
+            borderaxespad=0.2,
+        )  # in the empty strip below the data
         x = np.arange(len(bands))
         for i, b in enumerate(bands):
             ax.plot([i, i], [gt_best(b), OURS_BANDS[b]], color=PAL["neutral"], lw=1.0, zorder=1)
-        ax.scatter(x, [gt_best(b) for b in bands], marker="s", s=12, color=PAL["red"], label="GraviTune best (re-scored)", zorder=2)
-        ax.scatter(x, [OURS_BANDS[b] for b in bands], marker="o", s=14, color=PAL["blue"], label="ours, best verified", zorder=3)
+        ax.scatter(
+            x,
+            [gt_best(b) for b in bands],
+            marker="s",
+            s=12,
+            color=PAL["red"],
+            label="GraviTune best (re-scored)",
+            zorder=2,
+        )
+        ax.scatter(
+            x,
+            [OURS_BANDS[b] for b in bands],
+            marker="o",
+            s=14,
+            color=PAL["blue"],
+            label="ours, best verified",
+            zorder=3,
+        )
         ax.axhline(0, color=PAL["dark"], lw=0.5)
         ax.set_xticks(x, lab, rotation=55, ha="right", rotation_mode="anchor")
         ax.set_ylim(-1.5, 1.15)
@@ -198,8 +277,13 @@ def fig_bands():
 
 def landscape(x):
     """Schematic 1-D loss landscape (illustrative, not measured): many valleys, one broad deep and one narrow deepest."""
-    return (0.45 * np.sin(1.3 * x) + 0.28 * np.sin(3.1 * x + 1) + 0.12 * np.sin(7.3 * x + 2)
-            - 1.35 * np.exp(-(x - 5.55) ** 2 / 0.018) - 0.15 * np.exp(-(x - 3.1) ** 2 / 0.05))
+    return (
+        0.45 * np.sin(1.3 * x)
+        + 0.28 * np.sin(3.1 * x + 1)
+        + 0.12 * np.sin(7.3 * x + 2)
+        - 1.35 * np.exp(-((x - 5.55) ** 2) / 0.018)
+        - 0.15 * np.exp(-((x - 3.1) ** 2) / 0.05)
+    )
 
 
 def fig_landscape():
@@ -228,10 +312,18 @@ def fig_landscape():
     keep3 = sorted(depth, key=depth.get)[:3]
     keep2 = sorted(depth, key=depth.get)[:2]
     L = [r"\begin{tikzpicture}[every node/.style={font=\scriptsize, align=center}]"]
-    titles = ["1. drop into many basins", "2. audition keeps the deep ones", "3. commit to the two deepest",
-              "4. leader + annealing copy"]
-    notes = ["$\\le$203 transplants\\\\+ random starts", "successive halving\\\\219 $\\to$ 96 $\\to$ 32 $\\to$ 16 chains",
-             "$\\le$2 lineages, fresh\\\\moments, from 33\\,\\%", "leader keeps its schedule;\\\\copy anneals, from 75\\,\\%"]
+    titles = [
+        "1. drop into many basins",
+        "2. audition keeps the deep ones",
+        "3. commit to the two deepest",
+        "4. leader + annealing copy",
+    ]
+    notes = [
+        "$\\le$203 transplants\\\\+ random starts",
+        "successive halving\\\\219 $\\to$ 96 $\\to$ 32 $\\to$ 16 chains",
+        "$\\le$2 lineages, fresh\\\\moments, from 33\\,\\%",
+        "leader keeps its schedule;\\\\copy anneals, from 75\\,\\%",
+    ]
     for k in range(4):
         ox = k * (w + gap)
         if k < 3:
@@ -241,9 +333,13 @@ def fig_landscape():
         L.append(rf"\node[anchor=south] at ({ox + w / 2:.3f},0.55) {{{titles[k]}}};")
         L.append(rf"\node[anchor=north, text=black!65] at ({ox + w / 2:.3f},-0.88) {{{notes[k]}}};")
         if k < 3:
-            L.append(rf"\draw[-{{Stealth[length=1.6mm]}}, black!50] ({ox + w + 0.06:.3f},0.15) -- ({ox + w + gap - 0.06:.3f},0.15);")
+            L.append(
+                rf"\draw[-{{Stealth[length=1.6mm]}}, black!50] ({ox + w + 0.06:.3f},0.15) -- ({ox + w + gap - 0.06:.3f},0.15);"
+            )
     for x in drops:
-        L.append(rf"\draw[black!30, densely dotted] ({x * sx:.3f},0.5) -- ({x * sx:.3f},{landscape(x) * sy + 2 * r:.3f});")
+        L.append(
+            rf"\draw[black!30, densely dotted] ({x * sx:.3f},0.5) -- ({x * sx:.3f},{landscape(x) * sy + 2 * r:.3f});"
+        )
         L.append(ball(0, x, "blue!55!black!70"))
     ox = w + gap
     for i, x in enumerate(landed):
@@ -256,10 +352,14 @@ def fig_landscape():
     ox = 3 * (w + gap) + w / 2
     L.append(ball(ox, 5.55, "red!65!black", 2.3, 5.55))  # annealing copy at the bottom
     lx = 5.38
-    L.append(ball(ox, lx, "blue!55!black", 2.3, 5.55))   # leader on the wall, hopping
-    L.append(rf"\draw[->, densely dashed, blue!55!black] ({ox + (lx - 5.55) * sx * 2.3:.3f},{landscape(lx) * sy + 2.4 * r:.3f})"
-             rf" .. controls +(0.15,0.35) and +(-0.15,0.35) .. ({ox + (5.72 - 5.55) * sx * 2.3:.3f},{landscape(5.72) * sy + 2.4 * r:.3f});")
-    L.append(rf"\node[anchor=east, text=blue!55!black] at ({ox + (lx - 5.55) * sx * 2.3 - 0.08:.3f},{landscape(lx) * sy + r:.3f}) {{leader}};")
+    L.append(ball(ox, lx, "blue!55!black", 2.3, 5.55))  # leader on the wall, hopping
+    L.append(
+        rf"\draw[->, densely dashed, blue!55!black] ({ox + (lx - 5.55) * sx * 2.3:.3f},{landscape(lx) * sy + 2.4 * r:.3f})"
+        rf" .. controls +(0.15,0.35) and +(-0.15,0.35) .. ({ox + (5.72 - 5.55) * sx * 2.3:.3f},{landscape(5.72) * sy + 2.4 * r:.3f});"
+    )
+    L.append(
+        rf"\node[anchor=east, text=blue!55!black] at ({ox + (lx - 5.55) * sx * 2.3 - 0.08:.3f},{landscape(lx) * sy + r:.3f}) {{leader}};"
+    )
     L.append(rf"\node[anchor=west, text=red!65!black] at ({ox + 0.12:.3f},{landscape(5.55) * sy + r:.3f}) {{copy}};")
     L.append(r"\end{tikzpicture}")
     (OUT / "fig_landscape.tex").write_text("\n".join(L) + "\n")

@@ -4,6 +4,7 @@ Same carrier and signal-matrix assembly as `differometor.simulate.simulate` (dif
 without the quantum-noise solve. Signal amplitudes only enter the right-hand side, so the matrix for a
 design is assembled once and solved for unit injections at every signal row (one per space).
 """
+
 from __future__ import annotations
 
 import jax.numpy as jnp
@@ -15,24 +16,35 @@ from differometor.simulate import expand_parameters, update
 
 def _signal_system(a, x):
     p = a["parameters"].at[[0], a["optimized_parameter_indices"]].set(x[a["optimized_value_indices"]])
-    linked = vmap(lambda i, v: lax.switch(i, LINKING_FUNCTIONS, v))(a["linking_function_indices"],
-                                                                   p[0, a["linked_indices"]])
+    linked = vmap(lambda i, v: lax.switch(i, LINKING_FUNCTIONS, v))(
+        a["linking_function_indices"], p[0, a["linked_indices"]]
+    )
     p = p.at[[0], a["indices_to_link"]].set(linked)
     p = expand_parameters(p, a["carrier_changing_parameter_indices"], a["carrier_changing_values"])
     cm = vmap(update, in_axes=(0, None, None, None, None, None))(
-        p, a["carrier_matrix"], a["carrier_function_input_indices"], a["carrier_output_indices"],
-        a["carrier_matrix_indices"], a["carrier_function_indices"])
+        p,
+        a["carrier_matrix"],
+        a["carrier_function_input_indices"],
+        a["carrier_output_indices"],
+        a["carrier_matrix_indices"],
+        a["carrier_function_indices"],
+    )
     carrier = vmap(jnp.linalg.solve)(cm[:, :, :-1].astype(jnp.complex128), cm[:, :, -1].astype(jnp.complex128))
     p = expand_parameters(p, a["signal_changing_parameter_indices"], a["signal_changing_values"])
     sm = vmap(update, in_axes=(0, None, None, None, None, None))(
-        p, a["signal_matrix"], a["signal_function_input_indices"], a["signal_output_indices"],
-        a["signal_matrix_indices"], a["signal_function_indices"])
+        p,
+        a["signal_matrix"],
+        a["signal_function_input_indices"],
+        a["signal_output_indices"],
+        a["signal_matrix_indices"],
+        a["signal_function_indices"],
+    )
     r, c = a["signal_carrier_placing_indices"]
     sm = sm.at[:, r, c].set(-sm[:, r, c] * carrier[:, a["signal_carrier_indices"].flatten()])
     n = carrier.shape[1]
-    sm = sm.at[:, n:2 * n, n:2 * n].set(jnp.conjugate(sm[:, n:2 * n, n:2 * n]))
-    sm = sm.at[:, 2 * n:, :n].set(jnp.conjugate(sm[:, 2 * n:, :n]))
-    sm = sm.at[:, n:2 * n, 2 * n:].set(jnp.conjugate(sm[:, n:2 * n, 2 * n:]))
+    sm = sm.at[:, n : 2 * n, n : 2 * n].set(jnp.conjugate(sm[:, n : 2 * n, n : 2 * n]))
+    sm = sm.at[:, 2 * n :, :n].set(jnp.conjugate(sm[:, 2 * n :, :n]))
+    sm = sm.at[:, n : 2 * n, 2 * n :].set(jnp.conjugate(sm[:, n : 2 * n, 2 * n :]))
     return carrier, sm.astype(jnp.complex128)
 
 

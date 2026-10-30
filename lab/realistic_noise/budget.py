@@ -16,6 +16,7 @@ optics and suspensions:
 
 Directional beamsplitters (ideal circulators, no free mass in the model) get no displacement noise.
 """
+
 from __future__ import annotations
 
 import json
@@ -49,8 +50,13 @@ class Budget:
 
     def scale(self, group, mass):
         r = mass / self.m_ref
-        return {"coating": r ** (-1 / 3), "substrate": r ** (-1 / 6), "suspension": r ** -0.5,
-                "seismic": 1.0, "newtonian": 1.0}[group]
+        return {
+            "coating": r ** (-1 / 3),
+            "substrate": r ** (-1 / 6),
+            "suspension": r**-0.5,
+            "seismic": 1.0,
+            "newtonian": 1.0,
+        }[group]
 
     def displacement(self, freqs, mass, groups=GROUPS):
         """Per-group displacement ASD (m/rtHz) of one optic of `mass` kg on `freqs`."""

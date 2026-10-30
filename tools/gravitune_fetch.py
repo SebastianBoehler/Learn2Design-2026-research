@@ -7,6 +7,7 @@ Files come from raw.githubusercontent.com/<commit>/...; every file is checked ag
 SHA-1 from the commit tree (tree.json), so a partial or corrupted download is redone. Re-runs skip
 verified files. examples/*.py (h5_json, summarize_dataset) are fetched too; the re-score imports them.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -36,14 +37,21 @@ def blob_sha(p):
 def tree(commit):
     t = CACHE / "tree.json"
     if not t.exists():
-        out = subprocess.run(["gh", "api", f"repos/{REPO}/git/trees/{commit}?recursive=1"],
-                             check=True, capture_output=True).stdout
+        out = subprocess.run(
+            ["gh", "api", f"repos/{REPO}/git/trees/{commit}?recursive=1"], check=True, capture_output=True
+        ).stdout
         t.write_bytes(out)
     d = json.loads(t.read_text())
     assert not d["truncated"]
-    return [x for x in d["tree"] if x["type"] == "blob" and (
-        (x["path"].startswith("files/") and x["path"].endswith(".h5")) or
-        (x["path"].startswith("examples/") and x["path"].endswith(".py")))]
+    return [
+        x
+        for x in d["tree"]
+        if x["type"] == "blob"
+        and (
+            (x["path"].startswith("files/") and x["path"].endswith(".h5"))
+            or (x["path"].startswith("examples/") and x["path"].endswith(".py"))
+        )
+    ]
 
 
 def fetch(item, commit):

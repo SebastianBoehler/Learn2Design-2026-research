@@ -74,13 +74,33 @@ def _core_loop() -> plt.Figure:
         (5, "Archive", "best feasible"),
     ]
     for x, title, detail in labels:
-        ax.text(x, 0.2, f"{title}\n{detail}", ha="center", va="center", color=INK, weight="bold",
-                bbox={"boxstyle": "round,pad=0.65", "facecolor": "white", "edgecolor": TEAL, "linewidth": 1.5})
+        ax.text(
+            x,
+            0.2,
+            f"{title}\n{detail}",
+            ha="center",
+            va="center",
+            color=INK,
+            weight="bold",
+            bbox={"boxstyle": "round,pad=0.65", "facecolor": "white", "edgecolor": TEAL, "linewidth": 1.5},
+        )
         if x < 5:
             ax.annotate("", (x + 0.66, 0.2), (x + 0.38, 0.2), arrowprops={"arrowstyle": "->", "color": INK})
-    ax.annotate("reset / continue", (4.0, -0.28), (5.0, -0.28), ha="center",
-                arrowprops={"arrowstyle": "->", "color": ORANGE, "connectionstyle": "arc3,rad=-0.32"}, color=ORANGE)
-    ax.set_title("One algorithm must repeat this loop on unseen detector topologies", loc="left", color=INK, size=14, weight="bold")
+    ax.annotate(
+        "reset / continue",
+        (4.0, -0.28),
+        (5.0, -0.28),
+        ha="center",
+        arrowprops={"arrowstyle": "->", "color": ORANGE, "connectionstyle": "arc3,rad=-0.32"},
+        color=ORANGE,
+    )
+    ax.set_title(
+        "One algorithm must repeat this loop on unseen detector topologies",
+        loc="left",
+        color=INK,
+        size=14,
+        weight="bold",
+    )
     _badge(fig)
     return fig
 

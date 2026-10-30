@@ -15,6 +15,7 @@ so nothing is analytically continued (the failure mode of lab/mechanism/stabilit
 Time convention: differometor's space factor is exp(-i W L / c) (Finesse's e^{+iWt}), so the Laplace
 variable is s = i W on the upper sideband.
 """
+
 from __future__ import annotations
 
 import numpy as np
@@ -45,16 +46,23 @@ def _parameters(a, x):
     p = a["parameters"]
     if len(a["optimized_parameter_indices"]):
         p = p.at[[0], a["optimized_parameter_indices"]].set(jnp.asarray(x)[a["optimized_value_indices"]])
-    out = vmap(lambda i, v: lax.switch(i, LINKING_FUNCTIONS, v))(a["linking_function_indices"],
-                                                                 p[0, a["linked_indices"]])
+    out = vmap(lambda i, v: lax.switch(i, LINKING_FUNCTIONS, v))(
+        a["linking_function_indices"], p[0, a["linked_indices"]]
+    )
     return p.at[[0], a["indices_to_link"]].set(out)
 
 
 def carrier(a, x, refine=3):
     """Carrier field vector (dense LU + iterative refinement) and the relative residual."""
     p = _parameters(a, x)
-    cm = jax.jit(update)(p[0], a["carrier_matrix"], a["carrier_function_input_indices"], a["carrier_output_indices"],
-                a["carrier_matrix_indices"], a["carrier_function_indices"])
+    cm = jax.jit(update)(
+        p[0],
+        a["carrier_matrix"],
+        a["carrier_function_input_indices"],
+        a["carrier_output_indices"],
+        a["carrier_matrix_indices"],
+        a["carrier_function_indices"],
+    )
     A, b = np.asarray(cm[:, :-1]), np.asarray(cm[:, -1])
     c = np.linalg.solve(A, b)
     for _ in range(refine):
@@ -74,12 +82,20 @@ def make_signal_matrix(a, x, c):
         vals = jnp.broadcast_to(f.astype(complex), (a["signal_changing_parameter_indices"].shape[0], f.shape[0]))
         ps = expand_parameters(p.astype(complex), a["signal_changing_parameter_indices"], vals)
         sm = vmap(update, in_axes=(0, None, None, None, None, None))(
-            ps, a["signal_matrix"].astype(complex), a["signal_function_input_indices"], a["signal_output_indices"],
-            a["signal_matrix_indices"], a["signal_function_indices"])
+            ps,
+            a["signal_matrix"].astype(complex),
+            a["signal_function_input_indices"],
+            a["signal_output_indices"],
+            a["signal_matrix_indices"],
+            a["signal_function_indices"],
+        )
         sm = sm.at[:, i0, i1].set(-sm[:, i0, i1] * c[sci])
         n = c.shape[0]  # differometor's sideband conjugation rules (simulate.simulate)
-        for r, k in ((slice(n, 2 * n), slice(n, 2 * n)), (slice(2 * n, None), slice(0, n)),
-                     (slice(n, 2 * n), slice(2 * n, None))):
+        for r, k in (
+            (slice(n, 2 * n), slice(n, 2 * n)),
+            (slice(2 * n, None), slice(0, n)),
+            (slice(n, 2 * n), slice(2 * n, None)),
+        ):
             sm = sm.at[:, r, k].set(jnp.conj(sm[:, r, k]))
         return sm[:, :, :-1]
 
@@ -95,7 +111,7 @@ def make_sparse_values(a, x, c):
     N, n = a["signal_matrix"].shape[0], c.shape[0]
     base = np.asarray(a["signal_matrix"])[:, :-1]
     mr, mc = (np.asarray(v) % np.array([N, N + 1])[j] for j, v in enumerate(a["signal_matrix_indices"]))
-    ok = mc < N                                  # drop right-hand-side column entries
+    ok = mc < N  # drop right-hand-side column entries
     pat = np.zeros((N, N), bool)
     pat[base != 0] = True
     pat[mr[ok], mc[ok]] = True
@@ -109,8 +125,11 @@ def make_sparse_values(a, x, c):
     pos[rows, cols] = np.arange(len(rows))
     k_set = pos[mr[ok], mc[ok]]
     k_pl = pos[i0, i1]
-    conj = (((rows >= n) & (rows < 2 * n) & (cols >= n) & (cols < 2 * n))
-            | ((rows >= 2 * n) & (cols < n)) | ((rows >= n) & (rows < 2 * n) & (cols >= 2 * n)))
+    conj = (
+        ((rows >= n) & (rows < 2 * n) & (cols >= n) & (cols < 2 * n))
+        | ((rows >= 2 * n) & (cols < n))
+        | ((rows >= n) & (rows < 2 * n) & (cols >= 2 * n))
+    )
     b0 = jnp.asarray(base[rows, cols].astype(complex))
     fi, fo = a["signal_function_input_indices"], a["signal_output_indices"]
     fidx = a["signal_function_indices"]
@@ -122,7 +141,9 @@ def make_sparse_values(a, x, c):
         M = np.asarray(make_signal_matrix(a, x, c)(f_t))
         vals = jnp.broadcast_to(f_t.astype(complex), (a["signal_changing_parameter_indices"].shape[0], 2))
         ps = expand_parameters(p.astype(complex), a["signal_changing_parameter_indices"], vals)
-        outs = np.asarray(vmap(lambda pf: vmap(lambda i, v: lax.switch(i, FUNCTIONS, v))(fidx, pf[fi])[fo[0], fo[1]])(ps))[:, ok]
+        outs = np.asarray(
+            vmap(lambda pf: vmap(lambda i, v: lax.switch(i, FUNCTIONS, v))(fidx, pf[fi])[fo[0], fo[1]])(ps)
+        )[:, ok]
         for k in ks[cnt > 1]:
             w = np.where(k_set == k)[0]
             if k in set(k_pl.tolist()) or bool(conj[k]):
@@ -158,7 +179,7 @@ class Coupling:
 
     def __init__(self, arrays, x, setup, masses):
         self.a, self.x = arrays, np.asarray(x, np.float64)
-        n_sys = (arrays["signal_matrix"].shape[0] - _signal_size(setup))
+        n_sys = arrays["signal_matrix"].shape[0] - _signal_size(setup)
         self.slots = mass_slots(setup, n_sys)
         self.names = [s[1] for s in self.slots]
         self.m = np.array([masses[s[0]] for s in self.slots], float)
@@ -178,13 +199,17 @@ class Coupling:
         # block membership of every structural nonzero (A: optics, B: z -> optics, C: optics -> F,
         # Mfz: z -> F directly, E: F -> z), and a fixed CSC layout for A
         from scipy.sparse import csc_matrix
+
         sel = lambda rr, cc: np.where(rr & cc)[0]
         iA = sel(r < no, c < no)
         tA = csc_matrix((np.arange(1, len(iA) + 1, dtype=float), (r[iA], c[iA])), shape=(no, no))
         self.iA, self.A_indices, self.A_indptr = iA[tA.data.astype(int) - 1], tA.indices, tA.indptr
-        self.iB = sel(r < no, c >= no + n); self.rB, self.cB = r[self.iB], c[self.iB] - no - n
-        self.iC = sel((r >= no) & (r < no + n), c < no); self.rC, self.cC = r[self.iC] - no, c[self.iC]
-        self.iM = sel((r >= no) & (r < no + n), c >= no + n); self.rM, self.cM = r[self.iM] - no, c[self.iM] - no - n
+        self.iB = sel(r < no, c >= no + n)
+        self.rB, self.cB = r[self.iB], c[self.iB] - no - n
+        self.iC = sel((r >= no) & (r < no + n), c < no)
+        self.rC, self.cC = r[self.iC] - no, c[self.iC]
+        self.iM = sel((r >= no) & (r < no + n), c >= no + n)
+        self.rM, self.cM = r[self.iM] - no, c[self.iM] - no - n
         iE = sel(r >= no + n, (c >= no) & (c < no + n))
         self.iE = iE[np.argsort(r[iE])]
         assert np.array_equal(c[self.iE] - no, r[self.iE] - no - n), "E must be diagonal"
@@ -193,11 +218,12 @@ class Coupling:
     def __call__(self, f, chunk=16, refine=1):
         from scipy.sparse import csc_matrix
         from scipy.sparse.linalg import splu
+
         f = np.asarray(f, complex)
         Ks, scales = [], []
         no, n = self.no, self.n
         for i in range(0, len(f), chunk):
-            blk = f[i:i + chunk]
+            blk = f[i : i + chunk]
             k = len(blk)
             V = np.asarray(self._vals(jnp.asarray(np.r_[blk, np.repeat(blk[-1:], chunk - k)])))[:k]
             for j in range(k):
@@ -208,29 +234,35 @@ class Coupling:
                         lu = splu(A)
                         break
                     except RuntimeError:
-                        fj = fj * (1 + 1e-9 * 10 ** k_try)
+                        fj = fj * (1 + 1e-9 * 10**k_try)
                         v = np.asarray(self._vals(jnp.full(chunk, fj)))[0]
                         A = csc_matrix((v[self.iA], self.A_indices, self.A_indptr), shape=(no, no))
                 else:
                     lu = splu(A)
-                B = np.zeros((no, n), complex); B[self.rB, self.cB] = v[self.iB]
-                C = np.zeros((n, no), complex); C[self.rC, self.cC] = v[self.iC]
-                Mfz = np.zeros((n, n), complex); Mfz[self.rM, self.cM] = v[self.iM]
+                B = np.zeros((no, n), complex)
+                B[self.rB, self.cB] = v[self.iB]
+                C = np.zeros((n, no), complex)
+                C[self.rC, self.cC] = v[self.iC]
+                Mfz = np.zeros((n, n), complex)
+                Mfz[self.rM, self.cM] = v[self.iM]
                 Y = lu.solve(B)
                 for _ in range(refine):
                     R = B - A @ Y
                     Y = Y + lu.solve(R)
                 res = np.linalg.norm(R) / max(np.linalg.norm(B), 1e-300)  # residual before last step
                 self.max_residual = max(self.max_residual, float(res))
-                X = Mfz - C @ Y                     # S_Fz
-                e = v[self.iE]                      # S_zF diagonal (z_i row, F_i column)
+                X = Mfz - C @ Y  # S_Fz
+                e = v[self.iE]  # S_zF diagonal (z_i row, F_i column)
                 chi = -1.0 / (self.m * (2 * np.pi * fj) ** 2)
-                s1 = e / chi                        # differometor sign/scale constant per mass
+                s1 = e / chi  # differometor sign/scale constant per mass
                 Ks.append(s1[:, None] * X)
                 scales.append(s1)
         return np.array(Ks), np.array(scales)
 
 
 def _signal_size(setup):
-    return sum(2 if d["component"] == "free_mass" else 1 for _, d in setup.nodes(data=True)
-               if d["component"] in ("free_mass", "signal"))
+    return sum(
+        2 if d["component"] == "free_mass" else 1
+        for _, d in setup.nodes(data=True)
+        if d["component"] in ("free_mass", "signal")
+    )

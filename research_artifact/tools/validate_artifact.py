@@ -33,9 +33,7 @@ EXPERIMENT_RE = re.compile(r"^## (E[A-Z0-9]+)\b", re.MULTILINE)
 PROOF_RE = re.compile(r"^- \*\*Proof:\*\*\s*(.+)$", re.MULTILINE)
 VERIFY_RE = re.compile(r"^- \*\*Verifies:\*\*\s*(.+)$", re.MULTILINE)
 POINTER_RE = re.compile(r"`(archive|source|artifact):([^`]+)`")
-SOURCE_INDEX_MAPPING_RE = re.compile(
-    r"^\|[^|\n]+\|\s*`([^`\n]+)`\s*\|$", re.MULTILINE
-)
+SOURCE_INDEX_MAPPING_RE = re.compile(r"^\|[^|\n]+\|\s*`([^`\n]+)`\s*\|$", re.MULTILINE)
 LIVE_EXPERIMENT = "live experiment"
 LIVE_PATH_TOKEN = "__no_live_experiment__"
 
@@ -94,16 +92,12 @@ def _validate_source_index(artifact: Path, source_members: set[str]) -> None:
     for target in SOURCE_INDEX_MAPPING_RE.findall(index_text):
         path = PurePosixPath(target)
         valid_target = target and not path.is_absolute() and ".." not in path.parts
-        resolves = target in source_members or any(
-            member.startswith(target) for member in source_members
-        )
+        resolves = target in source_members or any(member.startswith(target) for member in source_members)
         if not valid_target or not resolves:
             raise ArtifactError(f"missing source index mapping: {target}")
 
 
-def _validate_links(
-    artifact: Path, raw_members: set[str], source_members: set[str]
-) -> tuple[int, int]:
+def _validate_links(artifact: Path, raw_members: set[str], source_members: set[str]) -> tuple[int, int]:
     claims_text = (artifact / "logic/claims.md").read_text()
     experiments_text = (artifact / "logic/experiments.md").read_text()
     claims = set(CLAIM_RE.findall(claims_text))
@@ -133,12 +127,8 @@ def validate_artifact(artifact: Path) -> dict:
     missing = [relative for relative in REQUIRED if not (artifact / relative).is_file()]
     if missing:
         raise ArtifactError(f"missing required files: {missing}")
-    source_members = _validate_archive(
-        artifact, "src/source_snapshot.zip", "src/source_manifest.json"
-    )
-    raw_members = _validate_archive(
-        artifact, "evidence/raw_snapshot.zip", "evidence/manifest.json"
-    )
+    source_members = _validate_archive(artifact, "src/source_snapshot.zip", "src/source_manifest.json")
+    raw_members = _validate_archive(artifact, "evidence/raw_snapshot.zip", "evidence/manifest.json")
     _validate_source_index(artifact, source_members)
     claims, experiments = _validate_links(artifact, raw_members, source_members)
     return {

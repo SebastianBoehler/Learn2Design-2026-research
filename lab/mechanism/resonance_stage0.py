@@ -15,6 +15,7 @@ Per design (deep library v1 entry on its own topology, re-evaluated before use):
            single-cavity detuning of the best 8, lock of the best 8, burst of those 8
 Outputs one JSON per design; `resonance_stage0_summary` aggregates. Research only, no cloud.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -46,6 +47,7 @@ class Env:
         from differometor.components import power_detector
         from differometor.utils import calculate_powers
         from lab.mechanism.core import pair_index
+
         self.jnp = jnp
         p = self.problem = fastobj.make_problem(int(topology_seed))
         self.lb, self.ub = (np.asarray(b, float) for b in p.bounds)
@@ -82,7 +84,7 @@ class Env:
         X = np.atleast_2d(np.asarray(X, float))
         outs = []
         for i in range(0, len(X), chunk):
-            blk = X[i:i + chunk]
+            blk = X[i : i + chunk]
             m = len(blk)
             blk = np.concatenate([blk, np.repeat(blk[-1:], chunk - m, 0)]) if m < chunk else blk
             outs.append([np.asarray(o)[:m] for o in fn(self.jnp.asarray(blk))])
@@ -123,7 +125,7 @@ class Env:
             g *= np.minimum(1.0, CLIP / (np.linalg.norm(g, axis=1, keepdims=True) + 1e-12))
             m = B1 * m + (1 - B1) * g
             v = B2 * v + (1 - B2) * g * g
-            step = (m / (1 - B1 ** s)) / (np.sqrt(v / (1 - B2 ** s)) + EPS)
+            step = (m / (1 - B1**s)) / (np.sqrt(v / (1 - B2**s)) + EPS)
             z = z - LR * (LR_FINAL + (1 - LR_FINAL) * (1 - (s - 1) / steps)) * step
         _, sens, feas = self.value(self.lb + (self.ub - self.lb) / (1 + np.exp(-z)))
         best = np.where(feas & np.isfinite(sens), np.minimum(best, sens), best)
@@ -151,7 +153,8 @@ def checks(env, x, cavs):
     base = env.carrier_power(x)[0]
     lin = {}
     for s in (0.5, 2.0):
-        y = np.array(x, copy=True); y[env.lasers] *= s
+        y = np.array(x, copy=True)
+        y[env.lasers] *= s
         p = env.carrier_power(y)[0]
         hot = base > 1e-9 * base.max()
         lin[str(s)] = float(np.max(np.abs(p[hot] / (s * base[hot]) - 1)))
@@ -159,8 +162,15 @@ def checks(env, x, cavs):
     rows = []
     for c in cavs:
         m = meas[c["name"]]
-        rows.append(dict(cavity=c["name"], finesse=c["finesse"], hwhm_analytic=c["hwhm_analytic"],
-                         analytic_res_offset=float(RL.wrap90(-RL.psi(x, c))), **m))
+        rows.append(
+            dict(
+                cavity=c["name"],
+                finesse=c["finesse"],
+                hwhm_analytic=c["hwhm_analytic"],
+                analytic_res_offset=float(RL.wrap90(-RL.psi(x, c))),
+                **m,
+            )
+        )
     return lin, meas, rows
 
 
@@ -176,8 +186,7 @@ def run_design(env, entry, rng):
     lin, meas, cav_rows = checks(env, x, cavs)
     targets = {k: RL.target_of(m) for k, m in meas.items()}
     psi_true = {c["name"]: RL.psi(x, c) for c in cavs}
-    out.update(n_cavities=len(cavs), n_tunings=len(env.tunings), load_true=load_true, linearity=lin,
-               cavities=cav_rows)
+    out.update(n_cavities=len(cavs), n_tunings=len(env.tunings), load_true=load_true, linearity=lin, cavities=cav_rows)
     conds = {k: [] for k in ("C0", "C0p", "C1", "C2", "D1", "D2", "D2L")}
     starts = {"C2": [], "C0": []}
     lock_logs = []
@@ -220,7 +229,8 @@ def enumeration(env, x_true, xs, cavs, psi_true, meas):
         y = xs
         for b, c in zip(bits, lead):
             y = RL.set_psi(y, c, 90.0 * b, env.lb, env.ub)
-        pats.append(dict(bits=bits, detune=None)); rows.append(env.power_to(y, LOAD_ENUM)[0])
+        pats.append(dict(bits=bits, detune=None))
+        rows.append(env.power_to(y, LOAD_ENUM)[0])
     tot, sens, feas = env.value(np.array(rows))
     order = np.argsort(tot)
     true_rank = int(np.where([pats[i]["bits"] == true_bits for i in order])[0][0])
@@ -245,24 +255,33 @@ def enumeration(env, x_true, xs, cavs, psi_true, meas):
         locked.append(env.power_to(y, LOAD_ENUM)[0])
     ltot, lsens, lfeas = env.value(np.array(locked))
     burst = env.burst(np.array(locked))
-    return dict(r=len(lead), n_canonical=len(pats), n_detuned=len(det_pats), true_bits=list(true_bits),
-                true_rank=true_rank, canonical_best_total=float(tot[order[0]]),
-                canonical_true_total=float(tot[order[true_rank]]),
-                screen_best_total=float(all_tot[best[0]]),
-                best_detuned=bool(all_pats[best[0]]["detune"] is not None),
-                locked_loss=[float(v) if f else None for v, f in zip(lsens, lfeas)],
-                burst_best=burst.tolist())
+    return dict(
+        r=len(lead),
+        n_canonical=len(pats),
+        n_detuned=len(det_pats),
+        true_bits=list(true_bits),
+        true_rank=true_rank,
+        canonical_best_total=float(tot[order[0]]),
+        canonical_true_total=float(tot[order[true_rank]]),
+        screen_best_total=float(all_tot[best[0]]),
+        best_detuned=bool(all_pats[best[0]]["detune"] is not None),
+        locked_loss=[float(v) if f else None for v, f in zip(lsens, lfeas)],
+        burst_best=burst.tolist(),
+    )
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--library", required=True); ap.add_argument("--exclude", required=True)
-    ap.add_argument("--n", type=int, default=10); ap.add_argument("--shard", default="0/1")
+    ap.add_argument("--library", required=True)
+    ap.add_argument("--exclude", required=True)
+    ap.add_argument("--n", type=int, default=10)
+    ap.add_argument("--shard", default="0/1")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     exclude = {int(l.split()[0]) for l in open(a.exclude).read().splitlines()[:20] if l.strip()}
     k, n_sh = (int(v) for v in a.shard.split("/"))
-    out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
     quota, done = -(-a.n // n_sh), 0  # each shard takes its own candidates (j % n_sh == k) until its quota
     for j, entry in enumerate(library_designs(a.library, exclude, a.n)):
         if done >= quota:
@@ -280,6 +299,7 @@ def main():
         path.write_text(json.dumps(res, indent=1))
         done += not res.get("skipped")
         print(entry["topology_seed"], f"{res['seconds']:.0f}s", res.get("skipped", ""), flush=True)
+
 
 if __name__ == "__main__":
     main()

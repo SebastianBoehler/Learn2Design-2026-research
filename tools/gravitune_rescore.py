@@ -14,6 +14,7 @@ Mapping (verified against dataset/dataset.h5 on shared source_file/run_id):
   bounded vector:  lo + (hi - lo) * sigmoid(best_parameters), angle bound [0, 360]
                    (matches dataset.h5 bounded_params to 1.5e-9).
 """
+
 from __future__ import annotations
 
 import argparse
@@ -32,11 +33,13 @@ def _gt_imports(examples):
     sys.path.insert(0, examples)
     import h5_json
     import summarize_dataset
+
     return h5_json, summarize_dataset
 
 
 def scan(args):
     import h5py
+
     h5j, sd = _gt_imports(args.examples)
     runs, files = [], {}
     for p in sorted(glob.glob(f"{args.files}/*.h5")):
@@ -53,21 +56,31 @@ def scan(args):
                 loss = h5j.scalar_float(run, "loss_senspow")
                 if loss is None:
                     continue
-                runs.append(dict(file=name, run=rid, loss=loss,
-                                 loss_incoherent=h5j.scalar_float(run, "loss_incoherent_senspow"),
-                                 loss_optimized=h5j.scalar_float(run, "loss_optimized"),
-                                 complexity=h5j.scalar_float(run, "complexity"),
-                                 reoptimized=bool(e.get("initialized_from")),
-                                 nf=e.get("number_of_frequencies"), qamplfreq=e.get("qamplfreq"),
-                                 loss_mode=e.get("loss_mode"), noise_model=e.get("noise_model")))
+                runs.append(
+                    dict(
+                        file=name,
+                        run=rid,
+                        loss=loss,
+                        loss_incoherent=h5j.scalar_float(run, "loss_incoherent_senspow"),
+                        loss_optimized=h5j.scalar_float(run, "loss_optimized"),
+                        complexity=h5j.scalar_float(run, "complexity"),
+                        reoptimized=bool(e.get("initialized_from")),
+                        nf=e.get("number_of_frequencies"),
+                        qamplfreq=e.get("qamplfreq"),
+                        loss_mode=e.get("loss_mode"),
+                        noise_model=e.get("noise_model"),
+                    )
+                )
     Path(args.out).write_text(json.dumps(dict(runs=runs, files=files)))
     print(len(files), "files scanned;", len(runs), "broadband 3x3 runs")
 
 
 # ---- graph -> topology string ------------------------------------------------
 def _center_sig(g, rc):
-    return (g["nodes"][f"center{rc}"]["component"],
-            tuple(g["edges"][f"center{rc}_m{m}{rc}"]["source_port"] for m in "lrtb"))
+    return (
+        g["nodes"][f"center{rc}"]["component"],
+        tuple(g["edges"][f"center{rc}_m{m}{rc}"]["source_port"] for m in "lrtb"),
+    )
 
 
 def _bnd_sig(g, pos):
@@ -87,6 +100,7 @@ def _tables():
         c, b = topology_from_string(t, 3)
         d = uifo(size=3, mode="space_modulation", random=True, centers=c, boundaries=b)[0].to_data()
         return json.loads(d) if isinstance(d, str) else d
+
     ct = {_center_sig(graph(ch * 9 + "-SSLLLLLLLLLL"), "11"): ch for ch in _CENTER_TO_CHAR.values()}
     bt = {"laser": "L", "squeezer": "S", "detector": "D", "H": "H"}  # probing via a readout-less graph is random
     return ct, bt
@@ -94,8 +108,12 @@ def _tables():
 
 def to_topology(g, ct, bt):
     from dfbench.problems.uifo.uifo_problem import _boundary_positions, _interior_positions
-    return ("".join(ct[_center_sig(g, p)] for p in _interior_positions(3)) + "-"
-            + "".join(bt[_bnd_sig(g, p)] for p in _boundary_positions(3)))
+
+    return (
+        "".join(ct[_center_sig(g, p)] for p in _interior_positions(3))
+        + "-"
+        + "".join(bt[_bnd_sig(g, p)] for p in _boundary_positions(3))
+    )
 
 
 # ---- scoring ------------------------------------------------------------------
@@ -103,9 +121,11 @@ def make_problem(topology, band=None):
     """Competition UIFOProblem (band None/'broadband') or the differometor_fast GraviTune band grid."""
     if band in (None, "broadband"):
         from dfbench.problems import UIFOProblem
+
         return UIFOProblem(size=3, topology=topology, n_frequencies=50)
     from differometor_fast.grids import make_uifo_problem
     from differometor_fast.uifo import resolve_grid
+
     return make_uifo_problem(resolve_grid(band), size=3, topology=topology)
 
 
@@ -115,6 +135,7 @@ class Scorer:
 
     def score(self, topology, params):
         import jax.numpy as jnp
+
         if topology not in self.cache:
             self.cache.clear()
             prob = make_problem(topology, self.band)
@@ -129,9 +150,11 @@ class Scorer:
 def map_runs(args):
     """Walk runs by stored loss; keep the first --top that map onto a full 3x3 UIFOProblem."""
     import h5py
+
     h5j, _ = _gt_imports(args.examples)
     ct, bt = _tables()
     from dfbench.problems import UIFOProblem
+
     cands = sorted(json.loads(Path(args.scan).read_text())["runs"], key=lambda r: r["loss"])
     kept, skipped, probs = [], {"unmappable_graph": 0, "n_params_mismatch": 0}, {}
     for r in cands:
@@ -150,14 +173,15 @@ def map_runs(args):
         if t not in probs:
             prob = UIFOProblem(size=3, topology=t, n_frequencies=50)
             names = [prob._property_name_from_optimization_pair(p) for p in prob._optimization_pairs]
-            probs[t] = (np.array([0.0 if n == "angle" else prob.bounds[0][k] for k, n in enumerate(names)]),
-                        np.array([360.0 if n == "angle" else prob.bounds[1][k] for k, n in enumerate(names)]))
+            probs[t] = (
+                np.array([0.0 if n == "angle" else prob.bounds[0][k] for k, n in enumerate(names)]),
+                np.array([360.0 if n == "angle" else prob.bounds[1][k] for k, n in enumerate(names)]),
+            )
         lo, hi = probs[t]
         if len(raw) != len(lo):
             skipped["n_params_mismatch"] += 1
             continue
-        kept.append(dict(rank=len(kept) + 1, topology=t, **r,
-                         bounded=(lo + (hi - lo) / (1 + np.exp(-raw))).tolist()))
+        kept.append(dict(rank=len(kept) + 1, topology=t, **r, bounded=(lo + (hi - lo) / (1 + np.exp(-raw))).tolist()))
     Path(args.out).write_text(json.dumps(dict(kept=kept, skipped=skipped, walked=len(kept) + sum(skipped.values()))))
     print(len(kept), "kept; skipped", skipped, "(these were ranked above the cutoff)")
 
@@ -183,9 +207,11 @@ def _mode_graph(q, mode, full):
     the q graph without its signal nodes, plus one modulation signal per surviving laser
     (cloned from the template's signal of that mode, retargeted)."""
     import copy
+
     nodes = {k: copy.deepcopy(v) for k, v in q["nodes"].items() if v["component"] != "signal"}
-    proto = next(v for v in full[mode]["nodes"].values()
-                 if v["component"] == "signal" and v["target"].startswith("boundary"))
+    proto = next(
+        v for v in full[mode]["nodes"].values() if v["component"] == "signal" and v["target"].startswith("boundary")
+    )
     for k in [k for k, v in nodes.items() if v["component"] == "laser"]:
         sig = copy.deepcopy(proto)
         sig["target"] = k
@@ -201,9 +227,12 @@ def evaluate_graph(q, raw, bounds, jitter=(), band=None):
     from differometor.setups import Setup, constrain_inter_grid_cell_spaces, uifo
     from differometor.simulate import run_build_step
     from dfbench.problems.uifo.uifo_problem import topology_from_string
+
     c, b = topology_from_string(TEMPLATE, 3)
-    full = {m: uifo(size=3, mode=m, random=True, centers=c, boundaries=b)[0].to_data()
-            for m in ("amplitude_modulation", "frequency_modulation")}
+    full = {
+        m: uifo(size=3, mode=m, random=True, centers=c, boundaries=b)[0].to_data()
+        for m in ("amplitude_modulation", "frequency_modulation")
+    }
     pairs = constrain_inter_grid_cell_spaces(q["parameters"], OPT)
     if len(pairs) != len(raw):
         return dict(error=f"pairs {len(pairs)} != params {len(raw)}")
@@ -221,18 +250,29 @@ def evaluate_graph(q, raw, bounds, jitter=(), band=None):
     hi = np.array([bounds[name(p)][1] for p in pairs])
     vec = lo + (hi - lo) / (1 + np.exp(-raw))
     loss, aux = host.objective_function_aux(jnp.asarray(vec))
-    out = dict(rescored=float(loss), feasible=bool(aux["is_feasible"]), n_params=len(raw),
-               sens_loss=float(aux["sensitivity_loss"]), penalty=float(aux["penalty"]))
+    out = dict(
+        rescored=float(loss),
+        feasible=bool(aux["is_feasible"]),
+        n_params=len(raw),
+        sens_loss=float(aux["sensitivity_loss"]),
+        penalty=float(aux["penalty"]),
+    )
     if jitter:  # conditioning probe: relative parameter noise, 3 draws per scale
         rng = np.random.default_rng(0)
-        out["jitter"] = {str(sc): [float(host.objective_function(jnp.asarray(vec * (1 + sc * rng.standard_normal(vec.size)))))
-                                   for _ in range(3)] for sc in jitter}
+        out["jitter"] = {
+            str(sc): [
+                float(host.objective_function(jnp.asarray(vec * (1 + sc * rng.standard_normal(vec.size)))))
+                for _ in range(3)
+            ]
+            for sc in jitter
+        }
     return out
 
 
 def simplified(args):
     """Evaluate runs listed in --runs (json list of {file, run, loss}) with evaluate_graph."""
     import h5py
+
     h5j, _ = _gt_imports(args.examples)
     items = json.loads(Path(args.runs).read_text())
     k, n = map(int, args.shard.split("/"))
@@ -255,6 +295,7 @@ def simplified(args):
 
 def corpus(args):
     import h5py
+
     ds = h5py.File(REPO / "dataset/dataset.h5", "r")
     en = ds["entries"][:]
     order = np.argsort(en["loss"])[: args.top]
@@ -263,12 +304,22 @@ def corpus(args):
         if (rank - 1) % int(args.shard.split("/")[1]) != int(args.shard.split("/")[0]):
             continue
         e = en[i]
-        p = ds["bounded_params"][e["param_offset"]: e["param_offset"] + e["param_length"]]
+        p = ds["bounded_params"][e["param_offset"] : e["param_offset"] + e["param_length"]]
         t = e["topology_string"].decode()
         res = sc.score(t, p)
-        out.append(dict(rank=rank, index=int(i), topology=t, size=int(e["size"]), stored=float(e["loss"]),
-                        source_file=e["source_file"].decode(), run_id=e["run_id"].decode(),
-                        reoptimized=bool(e["initialized_from"]), **res))
+        out.append(
+            dict(
+                rank=rank,
+                index=int(i),
+                topology=t,
+                size=int(e["size"]),
+                stored=float(e["loss"]),
+                source_file=e["source_file"].decode(),
+                run_id=e["run_id"].decode(),
+                reoptimized=bool(e["initialized_from"]),
+                **res,
+            )
+        )
         print(rank, e["loss"], res, flush=True)
         Path(args.out).write_text(json.dumps(out))
 
@@ -276,17 +327,29 @@ def corpus(args):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name, fn in (("scan", scan), ("map", map_runs), ("rescore", rescore), ("simplified", simplified), ("corpus", corpus)):
+    for name, fn in (
+        ("scan", scan),
+        ("map", map_runs),
+        ("rescore", rescore),
+        ("simplified", simplified),
+        ("corpus", corpus),
+    ):
         s = sub.add_parser(name)
         s.set_defaults(fn=fn)
         s.add_argument("--out", required=True)
-        for flag, cmds in (("--examples", "scan map simplified"), ("--files", "scan map simplified"),
-                           ("--scan", "map"), ("--mapped", "rescore")):
+        for flag, cmds in (
+            ("--examples", "scan map simplified"),
+            ("--files", "scan map simplified"),
+            ("--scan", "map"),
+            ("--mapped", "rescore"),
+        ):
             if name in cmds.split():
                 s.add_argument(flag, required=True)
         if name == "simplified":
             s.add_argument("--runs", required=True)
-            s.add_argument("--jitter", action="store_true", help="also probe loss sensitivity to 1e-9/1e-7 relative noise")
+            s.add_argument(
+                "--jitter", action="store_true", help="also probe loss sensitivity to 1e-9/1e-7 relative noise"
+            )
         if name in ("rescore", "simplified", "corpus", "map"):
             s.add_argument("--top", type=int, default=100)
             s.add_argument("--shard", default="0/1")

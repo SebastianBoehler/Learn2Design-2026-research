@@ -18,6 +18,7 @@ Extra optimised parameters also set every mirror/beamsplitter `loss` (reflectivi
 (1-loss) normalisation), all free masses and all squeezer dB. A vacuum row (squeezers 0 dB, rigid masses)
 gives the shot-noise level used for finite photodetector efficiency.
 """
+
 from __future__ import annotations
 
 import numpy as np
@@ -57,6 +58,7 @@ class _Built:
 
     def __init__(self, S, base_pairs, extra, freqs, homodyne):
         from differometor.simulate import run_build_step
+
         self.n_base, self.extra = len(base_pairs), extra
         self.pos = {e: self.n_base + i for i, e in enumerate(extra)}
         pairs = list(base_pairs) + [list(e) for e in extra]
@@ -67,6 +69,7 @@ class _Built:
 
     def _one(self, xfull):
         from differometor.components import signal_detector
+
         c, s, n = simulate(**{**self.arrays, "optimized_parameters": xfull})
         sd = signal_detector(c, s)[self.meta[0]]
         return ((sd[0] - sd[1]) if self.homodyne else sd[0]), jnp.abs(n)
@@ -77,23 +80,31 @@ class Model:
 
     def __init__(self, setups, base_pairs, freqs, homodyne):
         from differometor.setups import Setup
+
         S0, S1, S2 = (Setup.from_data(s.to_data()) for s in setups)
         self.freqs = np.asarray(freqs).squeeze()
         self.base_pairs = base_pairs
-        self.members = [(c, q, j) for j, pr in enumerate(base_pairs)
-                        for c, q in (pr if isinstance(pr[0], (list, tuple)) else [pr])]
+        self.members = [
+            (c, q, j) for j, pr in enumerate(base_pairs) for c, q in (pr if isinstance(pr[0], (list, tuple)) else [pr])
+        ]
         in_base = set(_flat(base_pairs))
         lengths = {f"{u}_{v}": float(d["properties"].get("length", 1.0)) for u, v, d in S0.edges(data=True)}
-        sig = {d["target"]: (n, float(d["properties"].get("phase", 0.0))) for n, d in S0.nodes(data=True)
-               if d["component"] == "signal" and d["target"] in lengths}
+        sig = {
+            d["target"]: (n, float(d["properties"].get("phase", 0.0)))
+            for n, d in S0.nodes(data=True)
+            if d["component"] == "signal" and d["target"] in lengths
+        }
         self.spaces = list(sig)
         self.sign = np.array([1.0 if abs(sig[s][1]) < 90 else -1.0 for s in self.spaces])
         self.L0 = np.array([lengths[s] for s in self.spaces])
         for s in self.spaces:
             S0.nodes[sig[s][0]]["properties"]["phase"] = 0.0
         self.mirrors = self._sides(S0)
-        self.fixed_mass = {n[:-3]: float(d["properties"].get("mass", 1.0)) for n, d in S0.nodes(data=True)
-                           if d["component"] == "free_mass"}
+        self.fixed_mass = {
+            n[:-3]: float(d["properties"].get("mass", 1.0))
+            for n, d in S0.nodes(data=True)
+            if d["component"] == "free_mass"
+        }
         built = []
         for k, S in enumerate((S0, S1, S2)):
             ex = [(sig[s][0], "amplitude") for s in self.spaces] if k == 0 else []
@@ -119,7 +130,7 @@ class Model:
     # ---- parameter vectors -------------------------------------------------------------------
     def _vec(self, b, x, amps=None, loss=5e-6, sq_db=None, rigid=False):
         v = np.zeros(b.n_base + len(b.extra))
-        v[:b.n_base] = x
+        v[: b.n_base] = x
         for (c, q), j in b.pos.items():
             if q == "amplitude":
                 v[j] = amps[self._amp_index[c]] if amps is not None else 0.0
@@ -157,14 +168,18 @@ class Model:
         b0 = self.b[0]
         n = len(self.spaces)
         if b0.rows is None:  # signal DOFs are numbered in setup node order, like self.spaces
-            r = np.abs(np.asarray(rhs(b0.arrays, jnp.asarray(self._vec(b0, x, amps=np.arange(1, n + 1), loss=loss))))[0])
+            r = np.abs(
+                np.asarray(rhs(b0.arrays, jnp.asarray(self._vec(b0, x, amps=np.arange(1, n + 1), loss=loss))))[0]
+            )
             nz = np.nonzero(r)[0]
             assert len(nz) == n and np.allclose(r[nz], np.arange(1, n + 1)), "signal rows not in space order"
             b0.rows = nz
             b0.resp = jax.jit(lambda v: responses(b0.arrays, v, b0.rows, b0.meta[0], b0.homodyne))
         t = np.asarray(b0.resp(jnp.asarray(self._vec(b0, x, loss=loss))))
-        rows = [self._vec(b0, x, amps=self.sign, loss=loss, sq_db=sq_db),
-                self._vec(b0, x, amps=self.sign, loss=loss, sq_db=lambda d: 0.0, rigid=True)]
+        rows = [
+            self._vec(b0, x, amps=self.sign, loss=loss, sq_db=sq_db),
+            self._vec(b0, x, amps=self.sign, loss=loss, sq_db=lambda d: 0.0, rigid=True),
+        ]
         _, noise = (np.asarray(v) for v in b0.run(jnp.asarray(np.array(rows))))
         T = np.abs(self.sign @ t)
         ta = np.abs(np.asarray(self.b[1].run(jnp.asarray(self._vec(self.b[1], x, loss=loss, sq_db=sq_db)[None]))[0])[0])
@@ -193,8 +208,9 @@ class Model:
 def _finish(model, S0):
     sig_of = {d["target"]: n for n, d in S0.nodes(data=True) if d["component"] == "signal"}
     model._amp_index = {sig_of[s]: i for i, s in enumerate(model.spaces)}
-    model._fixed_db = {n: float(d["properties"].get("db", 0.0)) for n, d in S0.nodes(data=True)
-                       if d["component"] == "squeezer"}
+    model._fixed_db = {
+        n: float(d["properties"].get("db", 0.0)) for n, d in S0.nodes(data=True) if d["component"] == "squeezer"
+    }
     return model
 
 
@@ -205,6 +221,7 @@ def for_problem(problem):
 
 def for_voyager(freqs):
     from differometor.setups import voyager
+
     setups = [voyager(mode=k)[0] for k in ("space_modulation", "amplitude_modulation", "frequency_modulation")]
     m = Model(setups, [], freqs, True)
     return _finish(m, setups[0])

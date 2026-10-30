@@ -8,6 +8,7 @@ indices from the patched build then point at whatever earlier builds left in the
 results depend on process history (or fail: "Empty branch sequence"). Here the copy shares the original
 list, so the patched build registers exactly like the stock one.
 """
+
 import inspect
 import sys
 import types
