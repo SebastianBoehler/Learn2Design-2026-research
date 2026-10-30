@@ -63,11 +63,12 @@ def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def committed_files() -> dict[str, bytes]:
-    """Path -> bytes of every regular file committed at HEAD."""
+def committed_files() -> tuple[dict[str, bytes], dict[str, str]]:
+    """Path -> bytes (a symlink's bytes are its target) and path -> git mode for every blob at HEAD."""
     out = subprocess.run(["git", "ls-tree", "-r", "-z", "HEAD"], cwd=ROOT, check=True, capture_output=True).stdout
     entries = [e.split(b"\t", 1) for e in out.split(b"\0") if e]
     blobs = [(meta.split()[2].decode(), path.decode()) for meta, path in entries if meta.split()[1] == b"blob"]
+    modes = {path.decode(): meta.split()[0].decode() for meta, path in entries if meta.split()[1] == b"blob"}
     proc = subprocess.run(
         ["git", "cat-file", "--batch"],
         cwd=ROOT,
@@ -81,7 +82,7 @@ def committed_files() -> dict[str, bytes]:
         size = int(data[pos:header_end].split()[2])
         files[path] = data[header_end + 1 : header_end + 1 + size]
         pos = header_end + 1 + size + 1
-    return files
+    return files, modes
 
 
 def matches(path: str, patterns: list[str]) -> bool:
@@ -159,7 +160,7 @@ def main() -> int:
     if args.out.exists():
         sys.exit(f"{args.out} exists; choose a new directory")
 
-    files = committed_files()
+    files, modes = committed_files()
     public, origin, excluded = transform(files)
     rounds = fix_hashes(public, files, origin)
     leftovers = sorted(p for p, d in public.items() if FORBIDDEN.search(d) and not matches(p, FROZEN_ZIPS))
@@ -181,7 +182,13 @@ def main() -> int:
     for path, data in public.items():
         target = args.out / path
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(data)
+        mode = modes[origin[path]]
+        if mode == "120000":
+            target.symlink_to(data.decode())
+        else:
+            target.write_bytes(data)
+            if mode == "100755":
+                target.chmod(0o755)
     (args.out / "RELEASE_MANIFEST.json").write_text(json.dumps(manifest, indent=1) + "\n")
     print(f"{len(public)} files, {len(excluded)} excluded, {len(changed)} changed, leftovers: {len(leftovers)}")
 

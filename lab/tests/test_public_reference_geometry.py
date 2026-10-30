@@ -107,6 +107,7 @@ def test_paired_screen_requires_entire_candidates_but_reports_numeric_drift():
 
 
 def test_deployment_pointer_is_reserved_once_before_cloud_mutation(tmp_path):
+    pytest.importorskip('run_data.exp101.queue_night', reason='needs untracked raw data')
     from run_data.exp101.queue_night import publish_latest
     path=tmp_path/'latest.json'
     row=dict(name='owner',source='s',local_root='/local',remote_root='/remote')
@@ -147,6 +148,7 @@ def test_exp104_guard_rejects_delayed_start_before_payload(monkeypatch, instant,
 
 def test_exp104_smoke_has_same_start_guard_and_bound_script_hash(tmp_path):
     from lab.campaigns.mlcloud_smoke_plan import prepare_smoke_plan
+    pytest.importorskip('run_data.exp101.queue_night', reason='needs untracked raw data')
     from run_data.exp101.queue_night import guarded_smoke
     remote=Path('/mnt/lustre/work/gehler/gfh527/learn2design/exp092-fresh-geometry')
     spec=prepare_smoke_plan(tmp_path,task_id='exp092-fresh-geometry-smoke',

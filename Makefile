@@ -5,7 +5,7 @@ PYTEST = PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 $(PYTHON) -m pytest -q -o addopts=''
 
 # Code not frozen by recorded source hashes; campaign and experiment sources stay byte-identical.
 RUFF ?= ruff
-LINT_PATHS = tools/gravitune_*.py tools/release lab/tests/test_release_export.py research_artifact/tools concept_lab technical_report/citation_audit \
+LINT_PATHS = conftest.py tools/gravitune_*.py tools/release lab/tests/test_release_export.py research_artifact/tools concept_lab technical_report/citation_audit \
 	technical_report/submission-20261104 lab/realistic_noise lab/stability lab/mechanism lab/finesse_check
 
 lint:
