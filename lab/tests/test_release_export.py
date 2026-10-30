@@ -26,8 +26,8 @@ def test_scrub_and_relocation():
         "Thanks to Peter Gehler; keep my.journal as it is.\n"
     )
     out = export.rewrite_text(text)
-    assert "cd $WORK/learn2design && cat journal/day-review/log.md" in out
-    assert "user='<user>', account='<account>'; user <user>, account <account>; ~/x" in out
+    assert "cd /mnt/lustre/work/account/user/learn2design && cat journal/day-review/log.md" in out
+    assert "user='user', account='account'; user user, account account; /Users/user/x" in out
     assert "Peter Gehler" in out and "my.journal" in out
     assert not export.FORBIDDEN.search(out.encode())
 
@@ -49,7 +49,8 @@ def test_transform_excludes_scrubs_zips_and_keeps_frozen_zips():
     assert origin["journal/day/fused2/x.py"] == ".journal/day/fused2/x.py"
     assert public["journal/day/fused2/x.py"] == b"ROOT = 'journal/day'\n"
     assert (
-        zipfile.ZipFile(io.BytesIO(public["research_artifact/evidence/raw.zip"])).read("a.txt") == b"path $WORK/run\n"
+        zipfile.ZipFile(io.BytesIO(public["research_artifact/evidence/raw.zip"])).read("a.txt")
+        == b"path /mnt/lustre/work/account/user/run\n"
     )
     assert public["submissions/final-629/sub.zip"] == files["submissions/final-629/sub.zip"]
 

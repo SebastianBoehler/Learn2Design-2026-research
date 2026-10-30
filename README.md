@@ -89,7 +89,8 @@ The organizers' repository is MIT-licensed (© 2026 Artificial Scientist Lab). T
 package (`learn2design/`), validator (`tools/validate_submission.py`), docs (`docs/dfbench*`, `docs/scoring.md`,
 `docs/submission.md`, `docs/FAQ.md`), dataset (`dataset/`), round data (`competition_data/`)
 and the competition README, details PDF and media (`upstream/`) are theirs.
-See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+The public copy of this repository leaves out `dataset/dataset.h5` (75 MB); download it from the
+organizers' repository into `dataset/`. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Attribution, citation, licence
 

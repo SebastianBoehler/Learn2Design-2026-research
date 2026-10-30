@@ -44,16 +44,16 @@ EXCLUDE = [
 FROZEN_ZIPS = ["submissions/*.zip", "submissions/*/*.zip", "submissions/*/*/*.zip"]
 
 RELOCATE = [(re.compile(r"(?<![\w.~-])\.journal(?=[/\"'`)\s]|$)", re.M), "journal")]
-SCRUB = [
-    (re.compile(r"/mnt/lustre/work/gehler/gfh527"), "$WORK"),
-    (re.compile(r"/mnt/lustre/work/gehler/u\b"), "$WORK"),
-    (re.compile(r"/weka/gehler/gfh527"), "$WORK"),
-    (re.compile(r"/Users/sebastianboehler"), "~"),
-    (re.compile(r"sebastianboehler"), "<user>"),
-    (re.compile(r"(user|owner)gfh527"), r"\1 <user>"),
-    (re.compile(r"accountgehler"), "account <account>"),
-    (re.compile(r"gfh527"), "<user>"),
-    (re.compile(r"gehler"), "<account>"),  # lowercase only: the Slurm account, never the name Gehler
+SCRUB = [  # placeholders keep the shape of the originals, so path and identifier validators still apply
+    (re.compile(r"/mnt/lustre/work/gehler/gfh527"), "/mnt/lustre/work/account/user"),
+    (re.compile(r"/mnt/lustre/work/gehler/u\b"), "/mnt/lustre/work/account/user"),
+    (re.compile(r"/weka/gehler/gfh527"), "/weka/account/user"),
+    (re.compile(r"/Users/sebastianboehler"), "/Users/user"),
+    (re.compile(r"sebastianboehler"), "user"),
+    (re.compile(r"(user|owner)gfh527"), r"\1 user"),
+    (re.compile(r"accountgehler"), "account account"),
+    (re.compile(r"gfh527"), "user"),
+    (re.compile(r"gehler"), "account"),  # lowercase only: the Slurm account, never the name Gehler
 ]
 FORBIDDEN = re.compile(rb"gfh527|sebastianboehler|gehler")
 SHA256 = re.compile(r"\b[0-9a-f]{64}\b")
