@@ -1823,3 +1823,10 @@
   approach to build (population search over skeletons with fast re-solve); moves ≈ control → single flips are not enough
   (co-adapted), try paired/block moves or skeleton transplants. ≈ 20 jobs × ≤ 3 h on Galvani A100.
   Submitted 13:55 Berlin: Galvani 3026318–3026337 (l2d-dm1-*), list fused2/data/dm1-20261030/submitted.txt; skeleton_moves.py 9f4f0ac6…, dm1_chain.sh d231ed3c….
+- 18:00 Berlin (Oct 30): **DM1 read out** (human via the parent session: "Read out DM1"; all 20 jobs COMPLETED 0:0, raw in
+  fused2/data/dm1-20261030/raw/, SHA256SUMS). moves − control −0.015 (bootstrap 95 % CI −0.038 to +0.001, 7/20 better,
+  median 0.000); R4 −0.029 (2/10), R3 −0.0002 (5/10). Designs starting ≤ −0.5 (14) moved ≤ 0.004 against polish; the
+  mean is two unfinished R4 designs (c4 −0.486 → −0.669 vs −0.486; c6 −0.427 → −0.542 vs −0.427; coupler/open flips and one
+  4 km length). 51/64 accepted flips gain < 0.001 (mass flips on dark elements); no squeezer flip accepted; deepest final
+  −0.817. Reading (as predeclared): single flips are not enough for co-adapted deep designs; next probes are block moves
+  or skeleton transplants. Readout docs/research/2026-10-30-dm1-result.md. INIT1 untouched.

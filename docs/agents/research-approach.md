@@ -270,6 +270,11 @@ do not establish the hidden sampling law or predict leaderboard rank.
   of our 0.52 gap. Treat time-to-deep-basin (start selection and the first hour) as the main lever and throughput as
   secondary. S2fT's start selection is positional transplant plus a prior-ordered cap; test selectors before adding donors.
 
+- [DM1 skeleton flips (Oct 30)](../research/2026-10-30-dm1-result.md): from our 20 deepest designs, single discrete
+  flips (mirror, mass, length, laser, squeezer) with a 300-step re-solve match equal-cost polish (−0.015, CI −0.038 to
+  +0.001); deep designs (≤ −0.5) are locally optimal under single flips, and only two unfinished designs gained
+  (0.12–0.18). Do not expect single-flip local search to reach −0.9; test joint block moves or new starting classes.
+
 - [Resonance stage 0 (Oct 25)](../research/2026-10-25-resonance-stage0-result.md): on 10 deep
   designs with scrambled tunings, restoring the true state of every Fabry-Perot cavity (resonant,
   detuned or off-peak, locked on carrier power) recovers only about half of the damage, and no
