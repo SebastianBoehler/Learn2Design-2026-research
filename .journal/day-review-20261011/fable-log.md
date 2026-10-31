@@ -1860,3 +1860,29 @@
   stays; the start class is the limit. INIT1 not read out: 20/40 four-hour runs TIMEOUT at 4:55 (paired by topology:
   R4 c2/c3/c4/c5/c7/c10, R3 c1/c3/c8/c9), no result.json; accounting in data/init1-20261030/sacct.txt; rerun is the
   human's call. [Readout](../../docs/research/2026-10-31-dm2-ts1-result.md).
+- 10:50 Berlin (Oct 31): **INIT1 partial readout; INIT1b and NC1 predeclared, NOT submitted** (human via the parent
+  session: "both init1 and new class"; plans with costs first, launch only on approval). Raw: fused2/data/init1-20261030
+  (raw/ = runs-init1, e4-controls/, 151 files = Galvani). `init1_readout.py` (76a2d24a…) → readout-partial-20261031.txt.
+  * Stage A (all 20): S2fT-admitted best − oracle best +0.150 @300 (CI +0.089 to +0.224), +0.190 @1500; overlap 1.6/16;
+    Spearman merit@300 vs prior −0.01, donor loss −0.04, Hamming +0.12, S2fT audition +0.56.
+  * Stage B PARTIAL (10 topologies that did not overrun): oracle − control −0.119 (CI −0.208 to −0.048, 9/10), already
+    −0.129 at 15 min. R4 clean pairs 4/4 (−0.168; −0.072 without c9 whose control never reached the fused phase); R3
+    controls are Oct 18 E4 runs on the older core (≈1.46× fewer evaluations). Non-random subset (fewer lasers).
+  * Overruns: 14 silent (no main-loop output in 4.9 h: R4 c2/c3/c5/c7/c10, R3 c3/c9), 6 stalled after the 0.75
+    annealing-clone fork (R4 c4, R3 c1/c8). Not throughput, not topology alone (same R3 topologies finished on Oct 18–19),
+    not one node; all overrun topologies have ≥ 6 laser ports (finished mean 4.4). Cause open (stdout was buffered).
+  * **INIT1b** (`init1b_nc1_chain.sh` 872587ab…, `diag_run.py` 5990dbc7…: unbuffered, SIGUSR1 stack dumps every 5 min,
+    GPU sampling; CPU smoke: dumps and clean exit): D0 2 × 1 h S2fTX on R4 c2 and c4 (≤ 3 A100-h) → if a stall
+    reproduces, fix before rerunning; rerun the 20 overrun runs with the existing oracle libs, 6 h limit (≈ 85 A100-h,
+    ≤ 120); optional fresh lib-v4 R3 controls, 10 × 2 seeds (≈ 85 A100-h). Readout as Oct 30 13:05 over 20 topologies,
+    plus R4/R3 and laser-count splits.
+  * **NC1** (`nc_sweep.py` 1898c19f…): decision — do starts built by rules without our library reach deeper than library
+    transplants at equal cost? Arms uniform / skeleton (random class values) / power (all lasers 200 W, squeezers off,
+    4 km p 0.8, 200 kg p 0.9, mirrors wall/coupler/open 0.5/0.3/0.2), class values 2 % inside bounds; 1184 starts ×
+    300 steps, best 64 to 1500 per arm. Control: INIT1 stage A library sweep (same starts, steps, merit; exists).
+    Readout: per target best and 8th-best merit@1500 per arm − library, starts below 0; bootstrap CI over 20 targets,
+    wins. Calibration from the 10 finished pairs: 4 h ≈ merit@1500 − 0.18 (SD 0.10, less for deeper starts), so a class
+    with a path to −0.9 shows ≈ −0.75 at 1500 steps (library best mean −0.43); stage 2 (separate approval) = 4 h S2fTX
+    from that arm's 16 best starts on the 10 R4 topologies vs the oracle runs (≈ 43 A100-h); only feasible 4 h results
+    near −0.9, verified on the reference simulator, count. CPU smoke 8 starts × 10 steps per arm; 3 unit tests.
+    20 jobs × ≈ 2.2 h ≈ 44 A100-h (3 h limit). [Plans](../../docs/research/2026-10-31-init1-partial-and-plans.md).

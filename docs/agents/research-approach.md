@@ -275,6 +275,11 @@ do not establish the hidden sampling law or predict leaderboard rank.
   +0.001); deep designs (≤ −0.5) are locally optimal under single flips, and only two unfinished designs gained
   (0.12–0.18). Do not expect single-flip local search to reach −0.9.
 
+- [INIT1 partial (Oct 31)](../research/2026-10-31-init1-partial-and-plans.md): S2fT's lock priors and donor losses
+  do not predict how well a donor fits a new target (Spearman ≈ 0); a short audition does (+0.56). The prior-ordered
+  cap discards most good donors, and an oracle choice of 16 donors gains about 0.12 at 4 h, visible from 15 min (10 of
+  20 topologies, partial). Audition broadly before capping; do not rank donors by prior.
+
 - [DM2 block rebuilds and TS1 typed starts (Oct 31)](../research/2026-10-31-dm2-ts1-result.md): rebuilding a whole
   cell or port (random or same-type transplant, 600-step re-solve) beats equal-cost polish only slightly (−0.014, CI
   −0.031 to −0.001), never hurts, and equals single flips; gains sit on unfinished designs and are mostly boundary

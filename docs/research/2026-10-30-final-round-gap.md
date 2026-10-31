@@ -94,6 +94,8 @@ current library would buy.
     reference simulator.
   - No gain, but much deeper oracle starts, means the main loop rather than the start limits depth.
   - No gain and no deeper starts means the library content is the limit, and the next step is new donor sources.
+- *Partial result (10 of 20 topologies):* oracle selection gains −0.12 (CI −0.21 to −0.05), and priors do not predict fit
+  ([INIT1 partial](2026-10-31-init1-partial-and-plans.md)).
 - *Compute:* about 215 A100-hours on Galvani, about a day of wall-clock. Controls are reused where they exist: on
   Round 3, the e4 (lib-v4) and s2ftx (v1) runs with seeds 2026101701/02. One new lib-v4 control arm covers Round 4.
 
