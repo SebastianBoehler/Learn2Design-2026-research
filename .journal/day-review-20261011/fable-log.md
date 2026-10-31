@@ -1916,10 +1916,14 @@
   donor_mean −0.12 (CI −0.27 to +0.02); learned − s2ft +0.08 (CI +0.03 to +0.14); hybrid − audit20 −0.01 (CI −0.06 to
   +0.04). Spearman: donor_mean +0.10, learned +0.30, structure +0.29, audit20 +0.39. Transplant reconstruction exact;
   local differometor-fast differs from Galvani's (raw merit gaps ≤ 0.17 on poor designs), features unaffected.
-- 18:30 Berlin (Oct 31): **LP2 predeclared** (human: "Yes, test steering"; offline, no cluster or API). Question:
+- 18:25 Berlin (Oct 31): **LP2 predeclared** (human: "Yes, test steering"; offline, no cluster or API). Question:
   does the LP1 structure prior, trained only on library starts, rank NC1's rule-built starts by depth, so it could
   steer a generator outside the library? `fused2/lp2_steer.py` (protocol in its docstring, committed before the
   build and any fit): NC1 starts regenerated from their stored seeds; structure features only, class thresholds
   widened to 5 % (NC1 sits 2 % inside bounds); LP1's fixed trees trained leave-one-target-out on library starts;
   per arm rho, gain16 vs random 16, enrich64 and calibration, bootstrap CI over 20 targets. `lp1_features.py` gains
   an `eps` argument with the LP1 default unchanged.
+- 18:40 Berlin (Oct 31): **LP2 read out** as predeclared (after 9dfa8341). NC1 regeneration exact (8 starts per arm
+  on R4 c7). Per arm (uniform / skeleton / power): rho +0.011 / +0.013 / +0.025 (CIs −0.003..+0.025, −0.009..+0.033,
+  +0.005..+0.043); gain16 +0.015 / −0.031 / −0.123 (all CIs span 0); enrich64 0.048 / 0.066 / 0.063 (random 0.054);
+  predicted percentile 0.49–0.52 vs realised 0.89–0.93; audit20 rho +0.08 to +0.11. No transfer; no steering.

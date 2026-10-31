@@ -1,0 +1,37 @@
+target  0: uniform rho +0.02 gain16 +0.179 skeleton rho +0.10 gain16 +0.077 power rho +0.08 gain16 +0.110
+target  1: uniform rho +0.05 gain16 +0.269 skeleton rho +0.01 gain16 -0.287 power rho +0.06 gain16 -0.141
+target  2: uniform rho -0.04 gain16 -0.325 skeleton rho +0.09 gain16 -1.254 power rho +0.07 gain16 +0.125
+target  3: uniform rho +0.01 gain16 +0.105 skeleton rho -0.07 gain16 -0.134 power rho -0.06 gain16 -1.288
+target  4: uniform rho +0.02 gain16 -0.635 skeleton rho +0.00 gain16 -0.112 power rho +0.01 gain16 +0.020
+target  5: uniform rho +0.00 gain16 -0.291 skeleton rho -0.06 gain16 +0.539 power rho +0.01 gain16 -0.021
+target  6: uniform rho -0.01 gain16 -0.292 skeleton rho -0.08 gain16 +0.664 power rho -0.06 gain16 +0.309
+target  7: uniform rho -0.04 gain16 -0.182 skeleton rho +0.06 gain16 +0.310 power rho +0.06 gain16 -0.436
+target  8: uniform rho +0.07 gain16 +0.428 skeleton rho -0.04 gain16 -0.498 power rho +0.04 gain16 -0.486
+target  9: uniform rho -0.04 gain16 +0.587 skeleton rho +0.01 gain16 -0.128 power rho +0.05 gain16 -0.070
+target 10: uniform rho +0.02 gain16 -0.038 skeleton rho +0.03 gain16 -0.040 power rho +0.01 gain16 +0.117
+target 11: uniform rho +0.07 gain16 +0.328 skeleton rho +0.06 gain16 -0.197 power rho +0.05 gain16 +0.528
+target 12: uniform rho +0.02 gain16 +0.171 skeleton rho +0.01 gain16 -0.048 power rho -0.01 gain16 -0.330
+target 13: uniform rho -0.01 gain16 +0.173 skeleton rho -0.03 gain16 +0.201 power rho -0.02 gain16 +0.056
+target 14: uniform rho -0.01 gain16 -0.359 skeleton rho -0.02 gain16 +0.317 power rho -0.05 gain16 +0.063
+target 15: uniform rho +0.04 gain16 +0.281 skeleton rho +0.02 gain16 +0.181 power rho +0.06 gain16 +0.201
+target 16: uniform rho +0.03 gain16 -0.334 skeleton rho +0.04 gain16 +0.037 power rho +0.03 gain16 -0.181
+target 17: uniform rho -0.02 gain16 +0.065 skeleton rho +0.03 gain16 -0.009 power rho +0.06 gain16 -1.328
+target 18: uniform rho +0.00 gain16 -0.015 skeleton rho +0.03 gain16 -0.178 power rho +0.03 gain16 +0.231
+target 19: uniform rho +0.01 gain16 +0.175 skeleton rho +0.05 gain16 -0.068 power rho +0.07 gain16 +0.066
+
+== per arm over 20 targets (random enrich64 = 0.054) ==
+uniform   rho     mean +0.0105  CI -0.0030 .. +0.0246  median +0.0059  positive on 13/20
+          rho20   mean +0.08 (audit after 20 steps, for scale)
+          gain16  mean +0.0145  CI -0.1203 .. +0.1479  median +0.0850  model better on 9/20
+          enrich64 mean 0.048
+          calib   predicted percentile 0.49, realised among library 0.89
+skeleton  rho     mean +0.0126  CI -0.0085 .. +0.0330  median +0.0192  positive on 14/20
+          rho20   mean +0.11 (audit after 20 steps, for scale)
+          gain16  mean -0.0314  CI -0.2136 .. +0.1296  median -0.0439  model better on 12/20
+          enrich64 mean 0.066
+          calib   predicted percentile 0.52, realised among library 0.93
+power     rho     mean +0.0249  CI +0.0054 .. +0.0427  median +0.0383  positive on 15/20
+          rho20   mean +0.11 (audit after 20 steps, for scale)
+          gain16  mean -0.1227  CI -0.3415 .. +0.0598  median +0.0381  model better on 9/20
+          enrich64 mean 0.063
+          calib   predicted percentile 0.51, realised among library 0.93

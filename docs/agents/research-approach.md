@@ -298,7 +298,10 @@ do not establish the hidden sampling law or predict leaderboard rank.
   targets rank transplanted starts on an unseen target (Spearman +0.30; structure features alone +0.29, donor quality
   +0.10), so the post-transplant class structure predicts depth across topologies. Alone it trails a 20-step trial
   (+0.39) and S2fT's audition; as a shortlist (top 128, then 20 steps) it matches trialling every start at about a
-  ninth of the cost. Use it to cut audition cost, and test whether it can steer generated starts before building one.
+  ninth of the cost. Use it to cut audition cost. It does not transfer to generated starts
+  ([LP2](../research/2026-10-31-lp2-steering-result.md): Spearman +0.01 to +0.02 on NC1's rule-built starts, no gain
+  over random picks, scores them as average library starts), so it cannot steer a generator past the library; that
+  would need labels from outside the library (generate, trial briefly, refit).
 
 - [Resonance stage 0 (Oct 25)](../research/2026-10-25-resonance-stage0-result.md): on 10 deep
   designs with scrambled tunings, restoring the true state of every Fabry-Perot cavity (resonant,
