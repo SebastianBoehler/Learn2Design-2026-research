@@ -1959,3 +1959,10 @@
   call: batch 1 0.0071 s, 8 0.0278 s, 16 0.0467 s. Submitted Q2/Q3 sweeps 63060978 (R4 c1), 63060980 (R3 c2) and Q4
   co-scheduling 63060982 (R4 c1/c2/c4/c7 side by side, 1 h each); compare with `leonardo/q23_compare.py`. Q5 (80
   GPU-h replication) waits for Q2–Q4.
+- 23:00 Berlin (Oct 31): **Leonardo Q2–Q4 read out** (human: "Logged in, go"). 63060978/63060980/63060982 COMPLETED
+  0:0 on aifac_p02_1675; raw in `fused2/data/leonardo-q-20261031/` (SHA256SUMS equal to Leonardo side, sacct.txt,
+  q23-readout.txt). Step-0 merits equal to 2e-9; trajectories drift (merit@300 median |diff| 0.06–0.08), best@1500
+  R4 c1 −0.292 G / −0.273 L, R3 c2 −0.593 / −0.603; sweep 1.08–1.09× Galvani time. Q4: R4 c2 compiles in 85 s with 8
+  CPUs and reaches −0.428 (D0 hang = CPU-starved compile, most likely); R4 c4 same seeds −0.638 vs −0.613, 161 vs 167
+  evals/s with 4 runs per node. Q5 not submitted. GC1 interim (7/20 targets, not a readout): every arm ≈ +1 above the
+  library, no start below 0.
