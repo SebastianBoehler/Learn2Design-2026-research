@@ -1927,3 +1927,17 @@
   on R4 c7). Per arm (uniform / skeleton / power): rho +0.011 / +0.013 / +0.025 (CIs −0.003..+0.025, −0.009..+0.033,
   +0.005..+0.043); gain16 +0.015 / −0.031 / −0.123 (all CIs span 0); enrich64 0.048 / 0.066 / 0.063 (random 0.054);
   predicted percentile 0.49–0.52 vs realised 0.89–0.93; audit20 rho +0.08 to +0.11. No transfer; no steering.
+- 19:20 Berlin (Oct 31): **GC1 predeclared, not submitted** (human: "Yes" to pre-registering the gray-start and
+  power-flow ideas; Leonardo checked read-only: `AIFAC_P02_1675` live, 20261026–20270126, 40,000 local h, 0 used).
+  Decision: can structure emerge from continuation schedules instead of library donors? `fused2/gc_sweep.py`, NC1
+  budget per arm (1184 starts × 300 steps, best 64 to 1500 on the true objective): relax (NC1 uniform starts, same
+  seeds; power limits ×10 → ×1 log-linearly by step 200), grayplain (class coordinates u = sigmoid(N(0, 0.5)), rest
+  uniform), gray (+ hardening penalty λ·mean distance to the nearest class value, λ 0 → 2 over steps 100–300),
+  grayrelax (both). Updates follow the scheduled objective; best-so-far uses the true merit from the same forward pass
+  (equal evaluations). Tests (`test_gc_sweep.py`, CPU): gray starts, schedules, and the unscheduled evaluator equals
+  `make_grad_eval` in merit and gradient on R4 c7. CPU smoke (16 starts, 30 + 20 steps, 4 arms) ran end to end.
+  Readout `gc1_readout.py` (docstring): each arm − library; relax − NC1 uniform; grayplain − NC1 uniform; gray −
+  grayplain; grayrelax − gray; best and 8th-best merit@1500, starts below 0; bootstrap CI over 20 targets. Stage-2
+  bar as NC1 (≈ −0.75 at 1500). Launcher `gc1_chain.sh` (20 jobs, 4 h limit, ≈ 55 A100-h), awaiting approval of
+  where to run it. The power-flow constructor (PF1) needs a design pass on the power computation first; not
+  predeclared yet.
