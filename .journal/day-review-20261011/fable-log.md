@@ -1886,3 +1886,10 @@
     from that arm's 16 best starts on the 10 R4 topologies vs the oracle runs (≈ 43 A100-h); only feasible 4 h results
     near −0.9, verified on the reference simulator, count. CPU smoke 8 starts × 10 steps per arm; 3 unit tests.
     20 jobs × ≈ 2.2 h ≈ 44 A100-h (3 h limit). [Plans](../../docs/research/2026-10-31-init1-partial-and-plans.md).
+- 11:15 Berlin (Oct 31): **D0 and NC1 submitted** (human, verbatim: "D0 + NC1 first"; INIT1b rerun and ctl3 not
+  submitted). Uploaded nc_sweep.py 1898c19f…, diag_run.py 5990dbc7…, init1b_nc1_chain.sh 872587ab…, test_nc_sweep.py
+  (hashes equal on Galvani; dependencies init_sweep/skeleton_moves/s2ft_base/s2ftx/fused_runner/case lists equal to
+  the INIT1 copies; NC1 unit tests pass with Galvani's Python). Galvani a100-galvani/normal, queue otherwise empty:
+  D0 3029396 (r4 c2) and 3029397 (r4 c4), 1.5 h limit, `$R/fused2/runs-init1b/`; NC1 3029398–3029417 (r4 c1–c10,
+  r3 c1–c10), 3 h limit, `$R/fused2/runs-nc1/`. Lists in fused2/data/{init1b,nc1}-20261031/submitted.txt.
+  Expected: D0 ≈ 1.2 h after start; NC1 ≈ 2.2 h per job.
