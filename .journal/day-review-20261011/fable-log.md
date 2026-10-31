@@ -1927,7 +1927,7 @@
   on R4 c7). Per arm (uniform / skeleton / power): rho +0.011 / +0.013 / +0.025 (CIs −0.003..+0.025, −0.009..+0.033,
   +0.005..+0.043); gain16 +0.015 / −0.031 / −0.123 (all CIs span 0); enrich64 0.048 / 0.066 / 0.063 (random 0.054);
   predicted percentile 0.49–0.52 vs realised 0.89–0.93; audit20 rho +0.08 to +0.11. No transfer; no steering.
-- 19:20 Berlin (Oct 31): **GC1 predeclared, not submitted** (human: "Yes" to pre-registering the gray-start and
+- 19:10 Berlin (Oct 31): **GC1 predeclared, not submitted** (human: "Yes" to pre-registering the gray-start and
   power-flow ideas; Leonardo checked read-only: `AIFAC_P02_1675` live, 20261026–20270126, 40,000 local h, 0 used).
   Decision: can structure emerge from continuation schedules instead of library donors? `fused2/gc_sweep.py`, NC1
   budget per arm (1184 starts × 300 steps, best 64 to 1500 on the true objective): relax (NC1 uniform starts, same
