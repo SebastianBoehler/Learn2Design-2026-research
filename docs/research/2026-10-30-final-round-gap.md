@@ -111,6 +111,8 @@ so the fast solver is allowed in the method itself; we no longer treat it as a r
     moves (a whole cell or arm) and skeleton transplants.
 - *Compute:* about 20 jobs of up to 3 h each on Galvani A100.
 - *Result:* flips match polish on deep designs and finish only unfinished skeletons ([DM1 result](2026-10-30-dm1-result.md)).
+- *Follow-ups:* joint block rebuilds (DM2) do no better than flips, and type-matched transplant starts (TS1) are
+  worse than positional ones ([DM2/TS1 result](2026-10-31-dm2-ts1-result.md)).
 
 **3. Power-aware structural moves on deep designs.** This targets the ceiling term of roughly 0.1.
 - *Decision-changing check:* starting from our deepest power-saturated designs, compare moves that bring one more

@@ -1,0 +1,83 @@
+== DM2: block rebuilds vs equal-cost polish (final merit after 4 rounds) ==
+case        start   random  transpl  control   DM1 mv  accepted moves
+r4-c1     -0.4756  -0.4756  -0.4756  -0.4758  -0.4756  R - | T -
+r4-c2     -0.4392  -0.4590  -0.4619  -0.4575  -0.4504  R port30,port30,port43 | T port41<-196619468,port30<-872225868,port24<-1795982962
+r4-c3     -0.5465  -0.6149  -0.6167  -0.6158  -0.6159  R port10 | T port10<-837922359
+r4-c4     -0.4855  -0.6208  -0.5700  -0.4855  -0.6686  R cell33,port34,port34 | T port42<-1082220220,port42<-754262408,port10<-650941223,port24<-196619468
+r4-c5     -0.7114  -0.7114  -0.7114  -0.7114  -0.7114  R - | T -
+r4-c6     -0.4266  -0.5127  -0.4309  -0.4266  -0.5423  R cell22,cell31,port42,port03 | T port03<-98591154
+r4-c7     -0.6472  -0.6472  -0.6474  -0.6475  -0.6473  R - | T -
+r4-c8     -0.4684  -0.5085  -0.4685  -0.4685  -0.4684  R port42,port14 | T -
+r4-c9     -0.3880  -0.3880  -0.3881  -0.3882  -0.3880  R - | T -
+r4-c10    -0.8165  -0.8165  -0.8165  -0.8166  -0.8166  R - | T -
+r3-c1     -0.6786  -0.6786  -0.6819  -0.6787  -0.6789  R - | T port02<-837922359
+r3-c2     -0.8151  -0.8152  -0.8151  -0.8152  -0.8151  R - | T -
+r3-c3     -0.5864  -0.5864  -0.5864  -0.5865  -0.5864  R - | T -
+r3-c4     -0.5818  -0.5999  -0.5818  -0.5819  -0.5818  R port42,port41 | T -
+r3-c5     -0.5897  -0.5897  -0.5897  -0.5899  -0.5919  R - | T -
+r3-c6     -0.6080  -0.6080  -0.6080  -0.6081  -0.6081  R - | T -
+r3-c7     -0.7166  -0.7167  -0.7168  -0.7169  -0.7166  R - | T -
+r3-c8     -0.5921  -0.5922  -0.6480  -0.5922  -0.5923  R - | T port20<-1363760596,port42<-1211049875,port02<-1795982962
+r3-c9     -0.6194  -0.6194  -0.6195  -0.6195  -0.6196  R - | T -
+r3-c10    -0.5721  -0.5739  -0.5734  -0.5721  -0.5721  R port01 | T port01<-754262408
+-- all 20 (n=20)
+  random - control                   mean -0.0140  CI -0.0311 .. -0.0011  median +0.0001  better(<-0.001) 6/20  worse(>0.001) 0/20
+  transplant - control               mean -0.0077  CI -0.0184 .. -0.0004  median +0.0000  better(<-0.001) 6/20  worse(>0.001) 0/20
+  best block arm - control           mean -0.0172  CI -0.0345 .. -0.0038  median -0.0000  better(<-0.001) 8/20  worse(>0.001) 0/20
+  best block arm - DM1 moves         mean -0.0026  CI -0.0117 .. +0.0062  median -0.0000  better(<-0.001) 6/20  worse(>0.001) 3/20
+  control - start                    mean -0.0045  CI -0.0123 .. -0.0001  median -0.0001  better(<-0.001) 2/20  worse(>0.001) 0/20
+-- R4 10 (n=10)
+  random - control                   mean -0.0261  CI -0.0570 .. -0.0003  median +0.0001  better(<-0.001) 4/10  worse(>0.001) 0/10
+  transplant - control               mean -0.0093  CI -0.0263 .. -0.0002  median +0.0001  better(<-0.001) 3/10  worse(>0.001) 0/10
+  best block arm - control           mean -0.0266  CI -0.0573 .. -0.0014  median -0.0004  better(<-0.001) 4/10  worse(>0.001) 0/10
+  best block arm - DM1 moves         mean +0.0025  CI -0.0105 .. +0.0161  median -0.0000  better(<-0.001) 2/10  worse(>0.001) 2/10
+  control - start                    mean -0.0089  CI -0.0227 .. -0.0001  median -0.0002  better(<-0.001) 2/10  worse(>0.001) 0/10
+-- R3 10 (n=10)
+  random - control                   mean -0.0019  CI -0.0056 .. +0.0001  median +0.0000  better(<-0.001) 2/10  worse(>0.001) 0/10
+  transplant - control               mean -0.0060  CI -0.0173 .. +0.0000  median +0.0000  better(<-0.001) 3/10  worse(>0.001) 0/10
+  best block arm - control           mean -0.0078  CI -0.0192 .. -0.0003  median -0.0000  better(<-0.001) 4/10  worse(>0.001) 0/10
+  best block arm - DM1 moves         mean -0.0076  CI -0.0192 .. -0.0000  median -0.0001  better(<-0.001) 4/10  worse(>0.001) 1/10
+  control - start                    mean -0.0001  CI -0.0002 .. -0.0001  median -0.0001  better(<-0.001) 0/10  worse(>0.001) 0/10
+-- start <= -0.5 (n=14)
+  random - control                   mean -0.0013  CI -0.0040 .. +0.0002  median +0.0001  better(<-0.001) 2/14  worse(>0.001) 0/14
+  transplant - control               mean -0.0043  CI -0.0125 .. -0.0000  median +0.0000  better(<-0.001) 3/14  worse(>0.001) 0/14
+  best block arm - control           mean -0.0056  CI -0.0145 .. -0.0002  median +0.0000  better(<-0.001) 4/14  worse(>0.001) 0/14
+  best block arm - DM1 moves         mean -0.0055  CI -0.0142 .. -0.0000  median -0.0001  better(<-0.001) 4/14  worse(>0.001) 1/14
+  control - start                    mean -0.0050  CI -0.0150 .. -0.0001  median -0.0001  better(<-0.001) 1/14  worse(>0.001) 0/14
+-- start > -0.5 (n=6)
+  random - control                   mean -0.0437  CI -0.0886 .. -0.0068  median -0.0207  better(<-0.001) 4/6  worse(>0.001) 0/6
+  transplant - control               mean -0.0155  CI -0.0436 .. -0.0006  median -0.0021  better(<-0.001) 3/6  worse(>0.001) 0/6
+  best block arm - control           mean -0.0442  CI -0.0886 .. -0.0073  median -0.0222  better(<-0.001) 4/6  worse(>0.001) 0/6
+  best block arm - DM1 moves         mean +0.0043  CI -0.0172 .. +0.0269  median -0.0000  better(<-0.001) 2/6  worse(>0.001) 2/6
+  control - start                    mean -0.0032  CI -0.0093 .. -0.0001  median -0.0002  better(<-0.001) 1/6  worse(>0.001) 0/6
+deepest final merit any arm: -0.8166
+accepted moves gaining > 1e-3, by unit kind: {'random:port': 13, 'transplant:port': 14, 'random:cell': 3}
+
+== TS1: typed vs positional transplant starts ==
+case      pos best  typ best   pos 8th   typ 8th  d300 med  typ<pos  pos<0  typ<0
+r4-c1      -0.3816   -0.1054    0.2256    0.4222    0.5310     0.34      5      2
+r4-c2      -0.3715   -0.0915    0.0392    0.4054    0.3785     0.41      6      2
+r4-c3      -0.4862   -0.1770   -0.3534    0.3225    0.7100     0.28     20      2
+r4-c4      -0.6324   -0.4696   -0.4812    0.3393    0.7650     0.33     18      3
+r4-c5      -0.4449   -0.2228   -0.2166    0.0167    0.5617     0.32     26      7
+r4-c6      -0.2405   -0.1799   -0.1596    0.3042    0.0553     0.42     12      5
+r4-c7      -0.5111   -0.0458    0.0883    0.3618    0.3536     0.37      6      3
+r4-c8      -0.4068    0.2766    0.1218    0.4398    0.0005     0.47      3      0
+r4-c9      -0.0220    0.0270    0.3795    0.4084    0.0015     0.44      1      0
+r4-c10     -0.4665   -0.0823   -0.3156    0.3477    0.5129     0.32     24      3
+r3-c1      -0.4605   -0.1693   -0.2258    0.2912    0.5475     0.34     18      1
+r3-c2      -0.5783   -0.5049   -0.4601    0.3601    0.5989     0.36     21      3
+r3-c3      -0.4687   -0.0852   -0.3119    0.3945    0.0659     0.41     25      2
+r3-c4      -0.4851   -0.1347   -0.1806    0.3711    0.3401     0.36     11      1
+r3-c5      -0.1845   -0.2071    0.3024    0.4329   -0.0002     0.52      3      1
+r3-c6      -0.5473   -0.3457   -0.3024    0.2717    0.3914     0.37     24      1
+r3-c7      -0.2345   -0.3254    0.1104    0.3662    0.2285     0.37      4      1
+r3-c8      -0.3882   -0.0438   -0.1971    0.3786    0.5876     0.32     12      2
+r3-c9      -0.3754   -0.0522   -0.0896    0.3812    0.4140     0.38      8      1
+r3-c10     -0.4252   -0.0510    0.0434    0.4186    0.3133     0.41      7      1
+best@1500 typed - positional       mean +0.2561  CI +0.1784 .. +0.3336  median +0.2856  better(<-0.001) 2/20  worse(>0.001) 18/20
+8th@1500 typed - positional        mean +0.4509  CI +0.3525 .. +0.5463  median +0.4673  better(<-0.001) 0/20  worse(>0.001) 20/20
+median donor d@300 typed - pos     mean +0.3679  CI +0.2614 .. +0.4674  median +0.3849  better(<-0.001) 0/20  worse(>0.001) 18/20
+mean d@300, both merit<10 (n=20)   mean +0.5431  CI +0.4335 .. +0.6434  median +0.5419  better(<-0.001) 0/20  worse(>0.001) 20/20
+fraction of donors where typed is better at 300: mean 0.38 CI 0.35 .. 0.40
+origin of each arm's best start: {'pos:deep20': 2, 'typ:lib': 19, 'pos:lib': 18, 'typ:deep20': 1}

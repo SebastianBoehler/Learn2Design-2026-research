@@ -273,7 +273,14 @@ do not establish the hidden sampling law or predict leaderboard rank.
 - [DM1 skeleton flips (Oct 30)](../research/2026-10-30-dm1-result.md): from our 20 deepest designs, single discrete
   flips (mirror, mass, length, laser, squeezer) with a 300-step re-solve match equal-cost polish (−0.015, CI −0.038 to
   +0.001); deep designs (≤ −0.5) are locally optimal under single flips, and only two unfinished designs gained
-  (0.12–0.18). Do not expect single-flip local search to reach −0.9; test joint block moves or new starting classes.
+  (0.12–0.18). Do not expect single-flip local search to reach −0.9.
+
+- [DM2 block rebuilds and TS1 typed starts (Oct 31)](../research/2026-10-31-dm2-ts1-result.md): rebuilding a whole
+  cell or port (random or same-type transplant, 600-step re-solve) beats equal-cost polish only slightly (−0.014, CI
+  −0.031 to −0.001), never hurts, and equals single flips; gains sit on unfinished designs and are mostly boundary
+  ports, and −0.817 stays our ceiling. Moving a unit to a same-type position without its connecting spaces makes
+  transplant starts clearly worse (+0.26 best merit at 1500 steps), so keep positional transplants. Local structure
+  moves are a finishing tool for chains that lock shallow; reaching −0.9 needs a start class beyond our library.
 
 - [Resonance stage 0 (Oct 25)](../research/2026-10-25-resonance-stage0-result.md): on 10 deep
   designs with scrambled tunings, restoring the true state of every Fabry-Perot cavity (resonant,

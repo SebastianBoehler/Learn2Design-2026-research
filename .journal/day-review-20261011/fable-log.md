@@ -1851,3 +1851,12 @@
     (start class beyond our library) is the limit.
   Smoke-tested on CPU (DM2 1 round × 8 rows; TS1 6 donors). Nice 1000 so INIT1 keeps priority.
   Submitted 18:45 Berlin: DM2 Galvani 3027144–3027163 (l2d-dm2-*, 3.5 h limit), TS1 3027164–3027183 (l2d-ts1-*, 1.5 h limit), nice 1000; lists fused2/data/{dm2,ts1}-20261030/submitted.txt. Sources: cells.py 4092cff0…, block_moves.py 21766bd7…, ts_sweep.py 0b66c2a1…, dm2_ts1_chain.sh 388eaee1…, deep20.json d9a4c4b9… (all equal on Galvani). Expected: TS1 as slots free (≈ 21:00–01:00), DM2 ≈ 01:00–03:00.
+- 09:30 Berlin (Oct 31): **DM2 and TS1 read out** (human via the parent session: "Only DM2 and TS1"). All 40 jobs COMPLETED
+  0:0; raw in fused2/data/{dm2,ts1}-20261030/raw (hashes = Galvani), readout `fused2/dm2_ts1_readout.py` →
+  data/dm2-ts1-readout-20261031.txt. DM2: random − control −0.014 (CI −0.031 to −0.001), transplant − control −0.008
+  (−0.018 to −0.000), 0/20 worse; vs DM1 flips −0.003 (−0.012 to +0.006); gains on start > −0.5 designs and R3 c8
+  (−0.592 → −0.648, port transplants); deepest −0.817. TS1: typed − positional best@1500 +0.256 (+0.178 to +0.334),
+  8th +0.451, median donor Δ@300 +0.368; typed better on 2/20. Predeclared reading: neither lever; positional transplant
+  stays; the start class is the limit. INIT1 not read out: 20/40 four-hour runs TIMEOUT at 4:55 (paired by topology:
+  R4 c2/c3/c4/c5/c7/c10, R3 c1/c3/c8/c9), no result.json; accounting in data/init1-20261030/sacct.txt; rerun is the
+  human's call. [Readout](../../docs/research/2026-10-31-dm2-ts1-result.md).
