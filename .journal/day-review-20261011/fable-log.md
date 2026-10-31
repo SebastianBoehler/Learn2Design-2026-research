@@ -1899,7 +1899,7 @@
   0, 0/20 wins); 8th best +1.52 / +1.92 / +1.78; starts below 0 at 1500: library 45.1 of 64, arms 0. Far from the
   −0.75 bar; no stage 2. D0: c4 completed (−0.613 at 1 h, passed 0.75); c2 timed out with all 19 stack dumps at
   s2ftx.py:193 (first fused-kernel call in `_warmup`), GPU 0 % throughout. Read-only cluster access; nothing launched.
-- 18:05 Berlin (Oct 31): **LP1 predeclared** (human: "Yes, run it offline"; no cluster, no API). Question: can a start
+- 17:40 Berlin (Oct 31): **LP1 predeclared** (human: "Yes, run it offline"; no cluster, no API). Question: can a start
   prior learned on other targets pick deep starts on an unseen target, and does the start's structure carry signal
   beyond generic donor quality? Data: INIT1 stage A (20 targets × 1184 lib-v4 donors). `fused2/lp1_features.py`
   re-transplants every donor exactly as init_sweep.py (checked by recomputing raw merit on 8 donors per target) and
@@ -1910,3 +1910,9 @@
   of best merit@300 vs oracle with bootstrap CI over 20 targets; paired learned − s2ft/random/donor_mean,
   structure − donor_mean, hybrid − audit20. Secondary: Spearman, oracle overlap, best merit@1500. Model
   hyperparameters fixed in the script, no tuning on held-out targets.
+- 18:15 Berlin (Oct 31): **LP1 read out** as predeclared (readout 17:58–18:08, after a76d38b5). Regret vs oracle
+  (best of 16 at 300 steps): random +0.48, donor_mean +0.45, structure +0.33, learned +0.23, s2ft +0.15, audit20
+  +0.11, hybrid +0.10. learned − random −0.24 (20/20); learned − donor_mean −0.22 (CI −0.35 to −0.09); structure −
+  donor_mean −0.12 (CI −0.27 to +0.02); learned − s2ft +0.08 (CI +0.03 to +0.14); hybrid − audit20 −0.01 (CI −0.06 to
+  +0.04). Spearman: donor_mean +0.10, learned +0.30, structure +0.29, audit20 +0.39. Transplant reconstruction exact;
+  local differometor-fast differs from Galvani's (raw merit gaps ≤ 0.17 on poor designs), features unaffected.

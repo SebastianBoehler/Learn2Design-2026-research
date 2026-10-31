@@ -294,6 +294,12 @@ do not establish the hidden sampling law or predict leaderboard rank.
   instead of tuning start distributions. D0: INIT1's silent runs hang in the first fused-kernel call during warmup
   (GPU idle), so fix warmup before any rerun on those topologies.
 
+- [LP1 learned start prior (Oct 31)](../research/2026-10-31-lp1-learned-start-prior.md): trees trained on 19
+  targets rank transplanted starts on an unseen target (Spearman +0.30; structure features alone +0.29, donor quality
+  +0.10), so the post-transplant class structure predicts depth across topologies. Alone it trails a 20-step trial
+  (+0.39) and S2fT's audition; as a shortlist (top 128, then 20 steps) it matches trialling every start at about a
+  ninth of the cost. Use it to cut audition cost, and test whether it can steer generated starts before building one.
+
 - [Resonance stage 0 (Oct 25)](../research/2026-10-25-resonance-stage0-result.md): on 10 deep
   designs with scrambled tunings, restoring the true state of every Fabry-Perot cavity (resonant,
   detuned or off-peak, locked on carrier power) recovers only about half of the damage, and no
