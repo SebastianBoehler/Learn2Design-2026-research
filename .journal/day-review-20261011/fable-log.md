@@ -1916,3 +1916,10 @@
   donor_mean −0.12 (CI −0.27 to +0.02); learned − s2ft +0.08 (CI +0.03 to +0.14); hybrid − audit20 −0.01 (CI −0.06 to
   +0.04). Spearman: donor_mean +0.10, learned +0.30, structure +0.29, audit20 +0.39. Transplant reconstruction exact;
   local differometor-fast differs from Galvani's (raw merit gaps ≤ 0.17 on poor designs), features unaffected.
+- 18:30 Berlin (Oct 31): **LP2 predeclared** (human: "Yes, test steering"; offline, no cluster or API). Question:
+  does the LP1 structure prior, trained only on library starts, rank NC1's rule-built starts by depth, so it could
+  steer a generator outside the library? `fused2/lp2_steer.py` (protocol in its docstring, committed before the
+  build and any fit): NC1 starts regenerated from their stored seeds; structure features only, class thresholds
+  widened to 5 % (NC1 sits 2 % inside bounds); LP1's fixed trees trained leave-one-target-out on library starts;
+  per arm rho, gain16 vs random 16, enrich64 and calibration, bootstrap CI over 20 targets. `lp1_features.py` gains
+  an `eps` argument with the LP1 default unchanged.

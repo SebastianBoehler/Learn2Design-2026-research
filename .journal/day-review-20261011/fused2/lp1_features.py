@@ -34,20 +34,20 @@ def group(comp):
     return 'portmirror' if re.fullmatch(r'm\d\d(sus)?', comp) else 'cell'
 
 
-def cls(k, v, lo, hi):
+def cls(k, v, lo, hi, eps=0.02):
     u = (v - lo) / (hi - lo)
     c = kind(k)
     if c == 'reflectivity':
-        return 'open' if u < 0.02 else 'wall' if u > 0.98 else 'coupler' if abs(v - COUPLER_R) < 0.005 else 'mid'
+        return 'open' if u < eps else 'wall' if u > 1 - eps else 'coupler' if abs(v - COUPLER_R) < 0.005 else 'mid'
     if c in ('tuning', 'angle'):
         return None
-    return 'lo' if u < 0.02 else 'hi' if u > 0.98 else 'mid'
+    return 'lo' if u < eps else 'hi' if u > 1 - eps else 'mid'
 
 
-def features(x, keys, lb, ub):
+def features(x, keys, lb, ub, eps=0.02):
     f, comp_cls = Counter(), {}
     for k, v, lo, hi in zip(keys, x, lb, ub):
-        c = cls(k, v, lo, hi)
+        c = cls(k, v, lo, hi, eps)
         if c is None:
             continue
         comp, prop = k.split('|', 1)
