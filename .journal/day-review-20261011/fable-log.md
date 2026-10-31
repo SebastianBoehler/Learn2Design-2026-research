@@ -1893,3 +1893,9 @@
   D0 3029396 (r4 c2) and 3029397 (r4 c4), 1.5 h limit, `$R/fused2/runs-init1b/`; NC1 3029398–3029417 (r4 c1–c10,
   r3 c1–c10), 3 h limit, `$R/fused2/runs-nc1/`. Lists in fused2/data/{init1b,nc1}-20261031/submitted.txt.
   Expected: D0 ≈ 1.2 h after start; NC1 ≈ 2.2 h per job.
+- 17:35 Berlin (Oct 31): **NC1 and D0 read out** (human: "Yes, read out NC1"). Raw rsynced to
+  fused2/data/{nc1,init1b}-20261031/raw, 41 + 6 files equal to Galvani SHA-256; sacct.txt saved. NC1 per the
+  predeclared readout (`nc1_readout.py`): best − library +1.10 / +1.13 / +1.23 (uniform / skeleton / power, CIs exclude
+  0, 0/20 wins); 8th best +1.52 / +1.92 / +1.78; starts below 0 at 1500: library 45.1 of 64, arms 0. Far from the
+  −0.75 bar; no stage 2. D0: c4 completed (−0.613 at 1 h, passed 0.75); c2 timed out with all 19 stack dumps at
+  s2ftx.py:193 (first fused-kernel call in `_warmup`), GPU 0 % throughout. Read-only cluster access; nothing launched.

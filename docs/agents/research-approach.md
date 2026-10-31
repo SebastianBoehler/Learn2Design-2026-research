@@ -285,7 +285,14 @@ do not establish the hidden sampling law or predict leaderboard rank.
   −0.031 to −0.001), never hurts, and equals single flips; gains sit on unfinished designs and are mostly boundary
   ports, and −0.817 stays our ceiling. Moving a unit to a same-type position without its connecting spaces makes
   transplant starts clearly worse (+0.26 best merit at 1500 steps), so keep positional transplants. Local structure
-  moves are a finishing tool for chains that lock shallow; reaching −0.9 needs a start class beyond our library.
+  moves are a finishing tool for chains that lock shallow; reaching −0.9 needs a new source of structure.
+
+- [NC1 rule-built start classes (Oct 31)](../research/2026-10-31-nc1-d0-result.md): uniform, random-skeleton and
+  power-routing starts trail library transplants by 1.1–1.2 in best merit at 1500 steps on all 20 targets, and none
+  of their 3 × 64 continued starts on any target goes below 0 (library 45 of 64). Depth comes from transplanted solved
+  designs; a generic start prior does not recover the leaders' depth. Look for learned or physics-derived structure
+  instead of tuning start distributions. D0: INIT1's silent runs hang in the first fused-kernel call during warmup
+  (GPU idle), so fix warmup before any rerun on those topologies.
 
 - [Resonance stage 0 (Oct 25)](../research/2026-10-25-resonance-stage0-result.md): on 10 deep
   designs with scrambled tunings, restoring the true state of every Fabry-Perot cavity (resonant,
