@@ -1941,3 +1941,15 @@
   bar as NC1 (≈ −0.75 at 1500). Launcher `gc1_chain.sh` (20 jobs, 4 h limit, ≈ 55 A100-h), awaiting approval of
   where to run it. The power-flow constructor (PF1) needs a design pass on the power computation first; not
   predeclared yet.
+- 19:15 Berlin (Oct 31): **GC1 submitted on Galvani** (human, verbatim: "Okay, then please, yes, run on Galvani. And
+  in the meantime, set up Leonardo and do the first test runs there"). Preflight: queue empty; dependencies
+  (nc_sweep, init_sweep, skeleton_moves, s2ft_base, test_nc_sweep, case lists) hash-equal to local; uploaded
+  gc_sweep.py d3b5e4e9…, test_gc_sweep.py e29db312…, gc1_chain.sh 3038b621…, gc1_readout.py 93f63439… (hashes equal);
+  Galvani venv provides squashed_relu_penalty, thresholds 3.5e6/2e3/1e-2 and aux power_values; light tests pass with
+  Galvani's Python. Jobs 3031192–3031212 (r4 c1–c10, r3 c1–c10), list in fused2/data/gc1-20261031/.
+- 19:15 Berlin (Oct 31): **Leonardo 1675 qualification started.** Q0: venv (python/3.11.7 module, Galvani freeze,
+  jax 0.9.0.1 with cuda12 plugin, driver 535.274.02), dfbench 0.3.3 / differometor 0.0.5 / differometor-fast src /
+  fused2 code and assets copied from Galvani: 209 files hash-equal. Q1 smoke 63060632 (debug QOS, 15 min): devices,
+  parity on 64 R4 c1 donors vs INIT1 raw merits, batch 1/8/16 call times. Next: Q2/Q3 (init_sweep rerun on R4 c1 and
+  R3 c2 vs Galvani curves and timings), Q4 (four 1 h S2fTX side by side on one node incl. R4 c2). All on
+  aifac_p02_1675 only.
