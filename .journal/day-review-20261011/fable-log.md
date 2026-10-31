@@ -1953,3 +1953,9 @@
   parity on 64 R4 c1 donors vs INIT1 raw merits, batch 1/8/16 call times. Next: Q2/Q3 (init_sweep rerun on R4 c1 and
   R3 c2 vs Galvani curves and timings), Q4 (four 1 h S2fTX side by side on one node incl. R4 c2). All on
   aifac_p02_1675 only.
+- 19:35 Berlin (Oct 31): **Leonardo Q1 passed** (63060632, COMPLETED 4:20, account aifac_p02_1675; saldo not yet
+  updated). A100-SXM-64GB, driver 535.274.02, JAX sees CudaDevice 0. Parity on 64 R4 c1 donors vs INIT1 Galvani raw
+  merits: median |diff| 1.1e-6, max 0.15 (same pattern as the Mac re-evaluation; poor designs only). Fused objective
+  call: batch 1 0.0071 s, 8 0.0278 s, 16 0.0467 s. Submitted Q2/Q3 sweeps 63060978 (R4 c1), 63060980 (R3 c2) and Q4
+  co-scheduling 63060982 (R4 c1/c2/c4/c7 side by side, 1 h each); compare with `leonardo/q23_compare.py`. Q5 (80
+  GPU-h replication) waits for Q2–Q4.
