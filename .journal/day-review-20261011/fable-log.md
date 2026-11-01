@@ -1980,3 +1980,6 @@
   (27a904f8…). Four runs per node, 8 CPUs each; 4 jobs × 4 GPUs × ≤ 5 h ≈ 70 GPU-h on aifac_p02_1675 only. Readout
   `fused2/leonardo/q5_readout.py`: Leonardo − Galvani best per pair (mean, bootstrap CI, k/16), against the one-run spread
   on Galvani from seed pairs (orc-r3 sd 0.036, e4 sd 0.070), and the evals/s ratio. Effect sizes only.
+- Nov 1 Berlin: **Q5 submitted** on aifac_p02_1675: 63105259–63105262 (groups 0–3 of `leonardo/q5_cases.txt`, 4 runs
+  each), all PENDING (Priority). Uploaded q5 files and oracle libraries hash-equal; fused_runner/s2ftx/fused_kernel/
+  s2ft_base/lib-v4 on Leonardo equal to Galvani. Output `$L/runs/q5/`; raw goes to `fused2/data/leonardo-q5-20261101/raw/`.
