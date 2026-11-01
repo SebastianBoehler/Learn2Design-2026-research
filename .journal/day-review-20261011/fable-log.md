@@ -1989,3 +1989,6 @@
   mock-tested locally (job waits for all four), logs kept in `$L/runs/q5/launcher-bug-20261101/`. Resubmitted the same
   Q5 unchanged otherwise: 63111764/66/68/70 (PENDING) and a debug-QOS launcher smoke 63111762 (group 0, 60 s budget,
   output `$L/runs/q5-smoke/`). Runs, flags and readout unchanged.
+- Nov 1 Berlin: **Q5 launcher smoke passed** (63111762, debug QOS): all four group-0 runs started side by side, ran
+  580–600 s and wrote result.json (status success, 153–175 evals/s); the job waited for all four. The queued Q5 jobs
+  63111764/66/68/70 stay as submitted. Smoke output `$L/runs/q5-smoke/` (not part of the readout).
