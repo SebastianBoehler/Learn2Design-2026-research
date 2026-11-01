@@ -1983,3 +1983,9 @@
 - Nov 1 Berlin: **Q5 submitted** on aifac_p02_1675: 63105259–63105262 (groups 0–3 of `leonardo/q5_cases.txt`, 4 runs
   each), all PENDING (Priority). Uploaded q5 files and oracle libraries hash-equal; fused_runner/s2ftx/fused_kernel/
   s2ft_base/lib-v4 on Leonardo equal to Galvani. Output `$L/runs/q5/`; raw goes to `fused2/data/leonardo-q5-20261101/raw/`.
+- Nov 1 Berlin: **Q5 launcher bug, resubmitted** (human: "Logged in, go"). 63105259–63105262 started 11:32–11:40 UTC and
+  COMPLETED in 4–5 s without starting any run: the cases were piped into `while read`, so the background sruns lived in
+  a subshell that the job's `wait` did not see (cost ≈ 20 GPU-s). Fixed (process substitution, `--input=none`),
+  mock-tested locally (job waits for all four), logs kept in `$L/runs/q5/launcher-bug-20261101/`. Resubmitted the same
+  Q5 unchanged otherwise: 63111764/66/68/70 (PENDING) and a debug-QOS launcher smoke 63111762 (group 0, 60 s budget,
+  output `$L/runs/q5-smoke/`). Runs, flags and readout unchanged.
