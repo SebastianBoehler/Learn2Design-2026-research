@@ -1971,3 +1971,12 @@
   equal the committed sources. Every arm − library +0.99 to +1.11 (best@1500), 0/20, no start below 0. relax − NC1
   uniform +0.02 (−0.06..+0.09); grayplain − NC1 uniform −0.04 (best), −0.12 (8th, −0.19..−0.05); gray − grayplain
   −0.07 (−0.16..−0.00); grayrelax − gray +0.09 (+0.03..+0.15). Stage-2 bar not met; no confirmation run.
+- Nov 1 Berlin: **Q5 predeclared before any run** (human: "Yes, submit Q5"). Change from the Oct 31 sketch (ten R3
+  topologies × 2 seeds against E4): the E4 runs (Oct 19) used an older differometor-fast (share_core False, about 113
+  vs 160 evals/s), so a Leonardo rerun would confound cluster with simulator version. Q5 instead replicates the 16
+  completed INIT1 four-hour runs with today's code: ctl-r4 c1/c6/c8/c9 (lib-v4, official seeds) and orc-r3
+  c2/c4/c5/c6/c7/c10 × seeds 2026101701/02 (their oracle libraries, hash-equal copies). Same fused_runner flags
+  (`--k-steps 32 --commit-rows 4 --eval-equivalent --budget 14400`); fused_runner.py on Leonardo = Galvani
+  (27a904f8…). Four runs per node, 8 CPUs each; 4 jobs × 4 GPUs × ≤ 5 h ≈ 70 GPU-h on aifac_p02_1675 only. Readout
+  `fused2/leonardo/q5_readout.py`: Leonardo − Galvani best per pair (mean, bootstrap CI, k/16), against the one-run spread
+  on Galvani from seed pairs (orc-r3 sd 0.036, e4 sd 0.070), and the evals/s ratio. Effect sizes only.
