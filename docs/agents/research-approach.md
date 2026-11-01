@@ -292,7 +292,20 @@ do not establish the hidden sampling law or predict leaderboard rank.
   of their 3 × 64 continued starts on any target goes below 0 (library 45 of 64). Depth comes from transplanted solved
   designs; a generic start prior does not recover the leaders' depth. Look for learned or physics-derived structure
   instead of tuning start distributions. D0: INIT1's silent runs hang in the first fused-kernel call during warmup
-  (GPU idle), so fix warmup before any rerun on those topologies.
+  (GPU idle). With 8 CPUs the same topology compiles in 85 s and runs normally
+  ([Leonardo Q4](../research/2026-10-31-leonardo-qualification.md)), so give S2fTX runs 8 CPUs rather than 2.
+
+- [GC1 continuation schedules (Oct 31)](../research/2026-10-31-gc1-result.md): power-limit continuation, centred
+  "gray" starts, SIMP-style hardening and their combination all trail the library by 1.0–1.1 in best merit at 1500
+  steps on all 20 targets, and none of their starts goes below 0. Hardening and centred starts shift results by about
+  0.1 among generic starts; power relaxation does nothing, and on top of hardening it hurts. Schedules on a fixed
+  topology do not create the structure that transplants carry, so a new structure source has to put structure into
+  the start itself.
+
+- [Leonardo qualification (Oct 31)](../research/2026-10-31-leonardo-qualification.md): Leonardo computes the same
+  objective (step-0 merits equal to 2e-9), but CUDA 12 and 13 builds round differently and optimisation amplifies it,
+  so runs are not bit-reproducible across clusters and outcomes differ by a few hundredths. Keep paired arms on one
+  cluster. Four 8-CPU runs per Leonardo node cost about 4 % throughput each.
 
 - [LP1 learned start prior (Oct 31)](../research/2026-10-31-lp1-learned-start-prior.md): trees trained on 19
   targets rank transplanted starts on an unseen target (Spearman +0.30; structure features alone +0.29, donor quality

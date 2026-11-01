@@ -1966,3 +1966,8 @@
   CPUs and reaches −0.428 (D0 hang = CPU-starved compile, most likely); R4 c4 same seeds −0.638 vs −0.613, 161 vs 167
   evals/s with 4 runs per node. Q5 not submitted. GC1 interim (7/20 targets, not a readout): every arm ≈ +1 above the
   library, no start below 0.
+- Nov 1 Berlin: **GC1 read out** (human: "Yes, read out later" / "Logged in, go"). 3031192–3031212 COMPLETED 0:0;
+  raw in `fused2/data/gc1-20261031/` (SHA256SUMS equal to Galvani's, sacct.txt, readout-20261031.txt); code hashes
+  equal the committed sources. Every arm − library +0.99 to +1.11 (best@1500), 0/20, no start below 0. relax − NC1
+  uniform +0.02 (−0.06..+0.09); grayplain − NC1 uniform −0.04 (best), −0.12 (8th, −0.19..−0.05); gray − grayplain
+  −0.07 (−0.16..−0.00); grayrelax − gray +0.09 (+0.03..+0.15). Stage-2 bar not met; no confirmation run.
