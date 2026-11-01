@@ -1992,3 +1992,9 @@
 - Nov 1 Berlin: **Q5 launcher smoke passed** (63111762, debug QOS): all four group-0 runs started side by side, ran
   580–600 s and wrote result.json (status success, 153–175 evals/s); the job waited for all four. The queued Q5 jobs
   63111764/66/68/70 stay as submitted. Smoke output `$L/runs/q5-smoke/` (not part of the readout).
+- Nov 1 evening Berlin: **Q5 read out** (human earlier: "Yes, read out later"). 63111764/66/70 COMPLETED 4:12;
+  63111768 TIMEOUT: both R3 c6 runs (topology 196619468) silent after "Random seed" for 5 h (warmup hang with 8 CPUs);
+  the R3 c5 runs on the same node finished. Raw rsync'd to fused2/data/leonardo-q5-20261101/ (launcher-bug excluded),
+  SHA256SUMS equal, sacct saved. Deviation: q5_readout.py skips missing Leonardo results and prints them; no other
+  change. 14 pairs: mean −0.019 (CI −0.076..+0.028), median +0.016, deeper 6/14; evals ratio median 0.96. One-run
+  sd on Galvani 0.036 (orc) / 0.070 (e4). Note docs/research/2026-11-01-leonardo-q5-result.md.

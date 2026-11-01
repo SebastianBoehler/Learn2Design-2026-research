@@ -31,6 +31,9 @@ def load(p):
 def main():
     rows = []
     for c in CASES:
+        if not (L / c / 'result.json').exists():  # Nov 1: R3 c6 hung in warmup on Leonardo and wrote no result
+            print(f'{c:<22} no Leonardo result (excluded)')
+            continue
         g, lo = load(G / 'raw' / c / 'result.json'), load(L / c / 'result.json')
         assert (g['topology_seed'], g['optimizer_seed'], g['library']['sha256'], g['package_sha256']) == \
             (lo['topology_seed'], lo['optimizer_seed'], lo['library']['sha256'], lo['package_sha256']), c

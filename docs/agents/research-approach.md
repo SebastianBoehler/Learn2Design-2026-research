@@ -304,8 +304,11 @@ do not establish the hidden sampling law or predict leaderboard rank.
 
 - [Leonardo qualification (Oct 31)](../research/2026-10-31-leonardo-qualification.md): Leonardo computes the same
   objective (step-0 merits equal to 2e-9), but CUDA 12 and 13 builds round differently and optimisation amplifies it,
-  so runs are not bit-reproducible across clusters and outcomes differ by a few hundredths. Keep paired arms on one
-  cluster. Four 8-CPU runs per Leonardo node cost about 4 % throughput each.
+  so runs are not bit-reproducible across clusters and outcomes differ by a few hundredths. Four 8-CPU runs per
+  Leonardo node cost about 4 % throughput each. [Q5 (Nov 1)](../research/2026-11-01-leonardo-q5-result.md): 14
+  same-code four-hour pairs show no cluster offset (Leonardo − Galvani −0.019, CI −0.076 to +0.028). Reuse Galvani
+  controls only for effects clearly larger than that; keep pairs on one cluster for smaller ones. R3 c6 hung in
+  warmup on Leonardo with 8 CPUs, so smoke-compile every target before a campaign and fail fast on warmup.
 
 - [LP1 learned start prior (Oct 31)](../research/2026-10-31-lp1-learned-start-prior.md): trees trained on 19
   targets rank transplanted starts on an unseen target (Spearman +0.30; structure features alone +0.29, donor quality
