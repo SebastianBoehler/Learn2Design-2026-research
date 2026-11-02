@@ -302,6 +302,13 @@ do not establish the hidden sampling law or predict leaderboard rank.
   topology do not create the structure that transplants carry, so a new structure source has to put structure into
   the start itself.
 
+- [PF0 power census (Nov 1)](../research/2026-11-01-pf1-design.md): library endpoints are phase-locked (81 % of
+  tunings within 0.01° of a multiple of 180°), routed (every one has at least two arms above 3 MW, 16 of 20 in series
+  through a directional beamsplitter) and close to bang-bang; NC1 and GC1 finals are none of these (3–4 % resonant,
+  no series pair). In the sigmoid parametrisation Adam cannot find a lock hundredths of a degree wide from a mid-range
+  tuning, so a physics-built start has to write the lock in. Routing to megawatt arms works on R3 c2 only once the
+  tunings are resonant. [PF1](../research/2026-11-02-pf1-protocol.md) tests which ingredient closes the gap.
+
 - [Leonardo qualification (Oct 31)](../research/2026-10-31-leonardo-qualification.md): Leonardo computes the same
   objective (step-0 merits equal to 2e-9), but CUDA 12 and 13 builds round differently and optimisation amplifies it,
   so runs are not bit-reproducible across clusters and outcomes differ by a few hundredths. Four 8-CPU runs per

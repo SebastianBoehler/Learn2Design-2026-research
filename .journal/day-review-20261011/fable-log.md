@@ -1998,3 +1998,8 @@
   SHA256SUMS equal, sacct saved. Deviation: q5_readout.py skips missing Leonardo results and prints them; no other
   change. 14 pairs: mean −0.019 (CI −0.076..+0.028), median +0.016, deeper 6/14; evals ratio median 0.96. One-run
   sd on Galvani 0.036 (orc) / 0.070 (e4). Note docs/research/2026-11-01-leonardo-q5-result.md.
+- Nov 2 morning Berlin: **PF1 pre-registered** (human: "Yes, pre-register"). Protocol
+  docs/research/2026-11-02-pf1-protocol.md, readout fused2/pf1_readout.py, launcher fused2/leonardo/pf1.sbatch with
+  pf1_cases.txt (NC1's 20 targets). pf_sweep.py now draws NC1's own power starts (seed 20261031, arm index 2) so each
+  PF1 start is paired with an NC1 power start; dfbench imports in pf0_power_census.py made lazy (output unchanged).
+  Nothing submitted; launch (debug smoke, then 5 nodes) needs the human's go.
