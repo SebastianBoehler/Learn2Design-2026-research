@@ -15,7 +15,7 @@ TOP_MIN_U = 0.05  # RMS u-distance between dumped designs (= s2ft_base.LINEAGE_M
 
 def add_args(ap):
     g = ap.add_argument_group('zero-shot arms (defaults = S2fTX)')
-    g.add_argument('--start-sampler', default='uniform', choices=['uniform', 'physics', 'structure'])
+    g.add_argument('--start-sampler', default='uniform', choices=['uniform', 'physics', 'structure', 'resonant'])
     g.add_argument('--screen-scale', type=int, default=1, help='screen pool = scale x 1024 rows')
     g.add_argument('--natives', type=int, default=16, help='diverse natives kept from the screen')
     g.add_argument('--screen-cap', type=float, default=0.25, help='budget fraction the wide screen may use')
@@ -27,12 +27,14 @@ def add_args(ap):
     g.add_argument('--deflate-min-steps', type=int, default=50)
     g.add_argument('--allow-own-topology', action='store_true',
                    help="keep library entries of the target's own C4 orbit (self-generated libraries, Z2)")
+    g.add_argument('--native-slots', type=int, default=0,
+                   help='chains reserved for the best natives; the library walk fills the rest (mixed pools, H2H)')
     g.add_argument('--dump-top', type=int, default=0, help='write top_designs.json with the best N distinct designs')
 
 
 def zs_kwargs(a) -> dict:
     return dict(start_sampler=a.start_sampler, screen_scale=a.screen_scale, natives=a.natives, dedup=a.dedup,
-                deflate=a.deflate, allow_own_topology=a.allow_own_topology)
+                deflate=a.deflate, allow_own_topology=a.allow_own_topology, native_slots=a.native_slots)
 
 
 def make_algorithm(a, base_kwargs: dict):

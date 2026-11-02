@@ -6,6 +6,10 @@ Arms (fused_runner flags; protocol docs/research/2026-10-23-zero-shot-protocol.m
   Z4 MLSL dedup      Z3 + --dedup mlsl
   Z5 deflation       --deflate (B's start pipeline; restarts use the physics sampler)
   Z2 phase 2         --allow-own-topology (self-generated library, homotopy_runner.py)
+  H2H (Nov 2)        --start-sampler resonant (PF1's resonant starts); --native-slots K reserves K of the 16 chains
+                     for the best natives by audition merit and fills the rest by the library walk (mixed pools:
+                     resonant natives need ~300 steps to turn feasible, so a merit-only admission after the ~90-step
+                     audition never admits them)
 
 With every knob at its default, every overridden method delegates to S2fTX unchanged, and
 fused_runner instantiates plain S2fTX anyway (zero_shot_active), so default runs are bit-identical.
@@ -32,12 +36,12 @@ from s2ftx import S2fTX
 from zs_audition import wide_audition
 from zs_deflate import DEFLATE_HEIGHT, DEFLATE_MIN_STEPS, DEFLATE_PATIENCE, DEFLATE_SIGMA, deflate_main_loop
 
-SAMPLERS = ("uniform", "physics", "structure")
+SAMPLERS = ("uniform", "physics", "structure", "resonant")
 SCREEN_BLOCK = 1024
 SCREEN_CAP = 0.25
 
 DEFAULTS = dict(start_sampler="uniform", screen_scale=1, natives=N_CHAINS, dedup=None, deflate=False,
-                allow_own_topology=False)
+                allow_own_topology=False, native_slots=0)
 
 
 def zero_shot_active(**kw) -> bool:
@@ -48,7 +52,7 @@ class ZeroShot(S2fTX):
     algorithm_str = "s2ftx_zero_shot"
 
     def __init__(self, start_sampler="uniform", screen_scale=1, natives=N_CHAINS, dedup=None, deflate=False,
-                 allow_own_topology=False, screen_cap=SCREEN_CAP, deflate_sigma=DEFLATE_SIGMA,
+                 allow_own_topology=False, native_slots=0, screen_cap=SCREEN_CAP, deflate_sigma=DEFLATE_SIGMA,
                  deflate_height=DEFLATE_HEIGHT, deflate_patience=DEFLATE_PATIENCE, deflate_min_steps=DEFLATE_MIN_STEPS,
                  **kw):
         super().__init__(**kw)
@@ -60,17 +64,21 @@ class ZeroShot(S2fTX):
             raise ValueError(f"natives must be >= {N_CHAINS}")
         self.start_sampler, self.screen_scale, self.n_natives = start_sampler, int(screen_scale), int(natives)
         self.dedup, self.deflate, self.allow_own = dedup, bool(deflate), bool(allow_own_topology)
+        self.native_slots = int(native_slots)
+        if not 0 <= self.native_slots <= N_CHAINS:
+            raise ValueError(f"native_slots must be in [0, {N_CHAINS}]")
         self.screen_cap = float(screen_cap)
         self.deflate_sigma, self.deflate_height = float(deflate_sigma), float(deflate_height)
         self.deflate_patience, self.deflate_min_steps = float(deflate_patience), int(deflate_min_steps)
         self.wide = (start_sampler != "uniform" or self.screen_scale != 1 or self.n_natives != N_CHAINS
-                     or dedup is not None)
+                     or dedup is not None or self.native_slots > 0)
         if (self.deflate or self.wide) and self.chart_on:
             raise ValueError("the zero-shot wide path and --deflate need the chart off")
 
     def config(self) -> dict:
         return dict(start_sampler=self.start_sampler, screen_scale=self.screen_scale, natives=self.n_natives,
                     dedup=self.dedup, deflate=self.deflate, allow_own_topology=self.allow_own,
+                    native_slots=self.native_slots,
                     screen_cap=self.screen_cap, wide=self.wide,
                     deflate_sigma=self.deflate_sigma if self.deflate else None,
                     deflate_height=self.deflate_height if self.deflate else None,
@@ -87,12 +95,14 @@ class ZeroShot(S2fTX):
             target = str(self.obj.problem_spec["params"]["topology"])
             x, roles = S.structure_x(self.rng, self.keys, self.lb, self.ub, rows, target)
             self.stats.setdefault("structure_roles", roles)
+        elif sampler == "resonant":
+            x = S.resonant_x(self.rng, self.keys, self.lb, self.ub, rows)
         else:
             x = S.physics_x(self.rng, self.keys, self.lb, self.ub, rows)
         return self._to_y(x)
 
     def _restart_z(self):
-        return self._sample_z(1, "structure" if self.start_sampler == "structure" else "physics")[0]
+        return self._sample_z(1, self.start_sampler if self.start_sampler in ("structure", "resonant") else "physics")[0]
 
     # -- hooks -----------------------------------------------------------------------
     def _kick_pool(self, library, target, orbit):
@@ -164,7 +174,10 @@ class ZeroShot(S2fTX):
             order = np.argsort(aud["best"][:k], kind="stable")[:N_CHAINS]
             self._note("info", f"wide audition completed no rung ({aud['steps']} steps); best natives kept")
             return aud["best_z"][order], aud["best"][order]
-        chosen = admit(aud["best"], priors, topologies, is_library, aud["alive"], N_CHAINS)
+        chosen = admit(aud["best"], priors, topologies, is_library, aud["alive"], N_CHAINS - self.native_slots)
+        if self.native_slots:  # --native-slots: the best natives by audition merit take the reserved slots
+            nat = [i for i in np.argsort(aud["best"][:k], kind="stable") if i not in chosen][:self.native_slots]
+            chosen = sorted(chosen + [int(i) for i in nat], key=lambda i: aud["best"][i])
         if len(chosen) < N_CHAINS:  # tiny pool: fill with the best remaining candidates
             rest = [int(i) for i in np.argsort(aud["best"], kind="stable") if i not in chosen]
             chosen = sorted(chosen + rest[:N_CHAINS - len(chosen)], key=lambda i: aud["best"][i])

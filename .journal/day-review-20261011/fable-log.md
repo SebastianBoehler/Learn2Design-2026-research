@@ -2025,3 +2025,9 @@
   (63273622) was running when the Leonardo SSH certificate expired; screen group 4 waits for its check.
   Certificate renewed by the human; smoke group 4 (63273622) COMPLETED, 20/20 targets passed; screen group 4
   63277939 submitted. All five screen jobs PENDING (Priority).
+- Nov 2 night Berlin: **H2H pre-registered** (human: "Yes, after PZ1", then "queue them already or do we need these
+  intermediary results?"). Zero-shot path gained `--start-sampler resonant` (zs_samplers.resonant_x = PF1 resonly)
+  and `--native-slots K` (first draft `--admit-merit` admitted 0 resonant chains in a local 4-min run because they
+  need ~300 steps to turn feasible; replaced before any cluster run). Tests lab/tests/test_zero_shot.py 13 passed
+  incl. bitwise defaults. Protocol docs/research/2026-11-02-h2h-protocol.md, launcher leonardo/h2h.sbatch,
+  h2h_cases.txt (30 runs), readout h2h_readout.py. Not yet submitted.

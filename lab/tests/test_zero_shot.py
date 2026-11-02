@@ -94,6 +94,33 @@ def test_physics_sampler_bounds_and_marginals(problem):
     assert np.isfinite(z).all() and np.abs(z).max() <= 27.7
 
 
+def test_resonant_sampler_is_pf1_resonly(problem):
+    from nc_sweep import starts
+    from pf_sweep import TUNING_SAT
+    keys, lb, ub, _ = problem
+    x = S.resonant_x(np.random.default_rng(5), keys, lb, ub, 64)
+    ref = starts('power', keys, lb, ub, 64, np.random.default_rng(5), 0.02)
+    tun = np.array([S.prop_kind(k) == 'tuning' for k in keys])
+    assert np.array_equal(x[:, ~tun], ref[:, ~tun]) and np.all(x >= lb) and np.all(x <= ub)
+    assert np.allclose(np.abs(x[:, tun]), 360.0 * (1.0 - 2.0 * TUNING_SAT))
+    assert 0.3 < np.mean(x[:, tun] > 0) < 0.7
+
+
+def test_native_slots_flag_builds_wide_zero_shot():
+    import fused_runner
+    import zs_cli
+    from zero_shot import ZeroShot, zero_shot_active
+    a = fused_runner.build_parser().parse_args(['--topology-seed', '1', '--optimizer-seed', '2', '--budget', '10',
+                                                '--out', 'x', '--start-sampler', 'resonant', '--natives', '200',
+                                                '--native-slots', '8'])
+    alg, extra = zs_cli.make_algorithm(a, {})
+    assert type(alg).__name__ == 'ZeroShot' and extra['wide'] and extra['native_slots'] == 8
+    assert extra['start_sampler'] == 'resonant'
+    assert zero_shot_active(native_slots=8) and ZeroShot().native_slots == 0
+    with pytest.raises(ValueError):
+        ZeroShot(native_slots=17)
+
+
 def test_structure_sampler_rules(problem):
     keys, lb, ub, topo = problem
     rng = np.random.default_rng(1)

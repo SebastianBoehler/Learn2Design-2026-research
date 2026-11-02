@@ -24,6 +24,10 @@ active cell; two of its four sides become km arms and a third (if available) a l
 Sides whose far end is a detector / homodyne boundary are never used. With probability 0.5 a second
 circulator (if any) also gets an arm pair. Topologies without circulators use beamsplitter cells.
 Everything not named stays at its physics_x value (tunings stay uniform).
+
+resonant_x (H2H, Nov 2): PF1's resonly starts. NC1's power-class values (nc_sweep.starts 'power', margin 0.02), then
+every tuning at +-360 deg (random sign) 2e-6 of the range inside the bound: resonant for mirrors and protected by the
+sigmoid (docs/research/2026-11-02-pf1-result.md).
 """
 from __future__ import annotations
 
@@ -75,6 +79,15 @@ def physics_x(rng, keys, lb, ub, rows: int) -> np.ndarray:
         elif kind in ("length", "mass"):
             x[:, i] = _loguniform(rng, max(lb[i], 1e-12), ub[i], size=rows)
     return np.clip(x, lb, ub)
+
+
+def resonant_x(rng, keys, lb, ub, rows: int, margin: float = 0.02) -> np.ndarray:
+    from nc_sweep import starts
+    from pf_sweep import TUNING_SAT
+    x = starts("power", keys, np.asarray(lb, float), np.asarray(ub, float), rows, rng, margin)
+    tun = np.array([prop_kind(k) == "tuning" for k in keys])
+    x[:, tun] = np.where(rng.random((rows, tun.sum())) < 0.5, 1.0, -1.0) * 360.0 * (1.0 - 2.0 * TUNING_SAT)
+    return x
 
 
 # ----------------------------------------------------------------------------
