@@ -2019,3 +2019,7 @@
   **PZ1 pre-registered** (human: "Can we write our own ... and test with that?" and "also the follow ups sound
   nice"): pz_sweep.py 1cb703fb (chart / resmid / librand), pz1_readout.py d67dabe4, leonardo/pz1.sbatch 4a5bd2d8;
   pairing verified on R3 c2 at n = 1184. Not submitted.
+- Nov 2 late Berlin: **PZ1 launched on Leonardo** (human: "Yes, launch PZ1"). pz_sweep.py, pz1.sbatch copied; 10
+  files hash-equal incl. lib-v4.json. Debug smoke 63272983/86/87/88 COMPLETED, 16/16 targets, no errors; screen groups
+  0-3 submitted as their smoke passed: 63273623, 63273624, 63274101, 63274266 (aifac_p02_1675). Smoke group 4
+  (63273622) was running when the Leonardo SSH certificate expired; screen group 4 waits for its check.
