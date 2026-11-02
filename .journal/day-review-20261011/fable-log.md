@@ -2034,3 +2034,8 @@
   Correction: committed h2h_cases.txt had lost its flag column in the reorder; first smoke (63283295-98) ran
   plain S2fTX for every arm and is set aside (runs/h2h-smoke-noflags-20261102), 97/98 cancelled; file regenerated
   (1998a2a9) and checked line by line before resubmitting the smoke.
+- Nov 2 night Berlin: **KL1 pre-registered** (human: "keep pushing on this idea little more do and queue some runs",
+  after the weight-space-programming discussion). kl_sweep.py (role reader, knowledge library, arms marg / role /
+  roletun), kl1_readout.py, leonardo/kl1.sbatch; tests lab/tests/test_kl_sweep.py 3 passed; local R3 c2 check
+  fused2/data/kl1-local-20261102. H2H smoke cases 1-5 passed with intended settings; screen groups 0-3 queued
+  (63286852, 63286853, 63288476, 63288390).
