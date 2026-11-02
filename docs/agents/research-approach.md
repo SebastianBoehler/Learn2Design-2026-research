@@ -307,7 +307,12 @@ do not establish the hidden sampling law or predict leaderboard rank.
   through a directional beamsplitter) and close to bang-bang; NC1 and GC1 finals are none of these (3–4 % resonant,
   no series pair). In the sigmoid parametrisation Adam cannot find a lock hundredths of a degree wide from a mid-range
   tuning, so a physics-built start has to write the lock in. Routing to megawatt arms works on R3 c2 only once the
-  tunings are resonant. [PF1](../research/2026-11-02-pf1-protocol.md) tests which ingredient closes the gap.
+  tunings are resonant. [PF1 (Nov 2)](../research/2026-11-02-pf1-result.md): setting every tuning of NC1's power
+  starts to resonance closes 0.68 (CI 0.60 to 0.76) of their gap to library transplants at 1500 steps on 20/20
+  targets; a written-in series chain and a routing stage add nothing detectable. Start any library-free UIFO method
+  from resonant tunings. Routing follows the lock: resonant finals carry megawatt series arms like the library's
+  (2.2 legs above 3 MW, series pair in 90 %). The remaining 0.4 is a population effect (library 8th best below 0 on 19/20 targets,
+  resonant 8th best +0.17 to +0.37 everywhere), not lock or routing.
 
 - [Leonardo qualification (Oct 31)](../research/2026-10-31-leonardo-qualification.md): Leonardo computes the same
   objective (step-0 merits equal to 2e-9), but CUDA 12 and 13 builds round differently and optimisation amplifies it,

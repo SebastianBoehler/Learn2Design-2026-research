@@ -65,13 +65,17 @@ result rejects this constructor, not physics-built starts in general.
 ## Pre-run local check (R3 c2, CPU)
 
 Before writing this protocol we ran the committed `pf_sweep.py` (SHA-256 5ac388cc…) on the Mac CPU with the
-differometor-fast objective. It used R3 c2 only, the first 32 of NC1's power starts, 300 steps and the best 8
+differometor-fast objective. It used R3 c2 only, 32 power starts drawn with NC1's generator and seed, 300 steps and the best 8
 continued to 600 steps (`fused2/data/pf1-local-20261102/`). It checks that the arms run and are not dead by
 construction. It does not estimate the screen's result.
 
+*Correction, November 2 evening:* the NC1 generator's stream depends on the number of starts, so 32 starts drawn at
+n = 32 are not NC1's first 32 starts. The NC1 row is therefore the same distribution, not the same starts. The
+screen ran at n = 1184 and is paired exactly: step-0 merits match on R3 c2.
+
 | | best at 300 | best at 600 | feasible starts at 300 |
 |---|---|---|---|
-| NC1 power, the same 32 starts | 2.97 | — | 32/32 |
+| NC1 power, its first 32 starts | 2.97 | — | 32/32 |
 | resonly | 0.46 | 0.37 | 12/32 |
 | pfres | 0.40 | 0.36 | 11/32 |
 | pfroute | 0.70 | 0.44 | 32/32 |

@@ -2008,3 +2008,14 @@
   nc_sweep, skeleton_moves hash-equal). Debug smoke 63206282/84/85/86 and 63206837 (group 4 after the 4-job debug
   QOS limit) COMPLETED in 6.5 min each, 20/20 targets wrote results, no errors, R3 c6 included. Screen
   63208134/35/37/39 (groups 0-3, submitted as their smoke passed) and 63209107 (group 4), aifac_p02_1675 only.
+- Nov 2 evening Berlin: **PF1 read out** (human: "give me an update"). All 5 jobs COMPLETED 0:0 2:12–2:39; raw
+  rsync'd to fused2/data/pf1-20261102/ (45 files, SHA256SUMS equal; sacct saved); every result carries the committed
+  code hashes. Pre-registered readout unchanged: resonly closes 0.68 (CI 0.60..0.76) of NC1 power's gap to the
+  library (best, 1500 steps), pfres 0.63, pfroute 0.67; chain and routing add nothing detectable; all arms still
+  +0.39..+0.46 behind the library. Note docs/research/2026-11-02-pf1-result.md.
+- Nov 2 evening Berlin: PF1 census done (resonly 2.23 legs>3MW / series 0.90 / resonant 0.79; pfres, pfroute alike):
+  routing follows the lock. Correction to the PF1 local check: NC1's generator stream depends on n, so its 32 local
+  starts were not NC1's first 32 (same distribution); the n = 1184 screen is paired exactly (step-0 merits equal).
+  **PZ1 pre-registered** (human: "Can we write our own ... and test with that?" and "also the follow ups sound
+  nice"): pz_sweep.py 1cb703fb (chart / resmid / librand), pz1_readout.py d67dabe4, leonardo/pz1.sbatch 4a5bd2d8;
+  pairing verified on R3 c2 at n = 1184. Not submitted.

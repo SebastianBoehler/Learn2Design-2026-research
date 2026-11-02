@@ -1,0 +1,87 @@
+targets with a PF1 result: 20/20; missing: none
+
+case               library           ncpower           resonly             pfres           pfroute   (best / 8th at 1500)
+r4-c1       -0.292  -0.190     1.393   2.011    -0.056   0.306     0.159   0.314     0.075   0.371
+r4-c2       -0.392  -0.252     0.442   1.350     0.156   0.316     0.074   0.307     0.167   0.346
+r4-c3       -0.528  -0.410     0.652   1.517     0.035   0.271    -0.324   0.275    -0.045   0.275
+r4-c4       -0.631  -0.535     0.655   1.037    -0.124   0.235    -0.115   0.256    -0.077   0.261
+r4-c5       -0.452  -0.348     0.663   1.772    -0.060   0.265     0.249   0.291     0.096   0.266
+r4-c6       -0.339  -0.293     0.730   1.358    -0.344   0.263    -0.016   0.309    -0.141   0.266
+r4-c7       -0.414  -0.360     0.756   1.089    -0.390   0.264    -0.028   0.256    -0.539   0.298
+r4-c8       -0.346  -0.116     0.791   1.584    -0.149   0.317     0.273   0.327     0.047   0.337
+r4-c9       -0.216   0.133     0.684   1.391     0.279   0.332     0.029   0.317     0.223   0.321
+r4-c10      -0.469  -0.311     0.853   1.301    -0.139   0.182    -0.191   0.275    -0.052   0.174
+r3-c1       -0.447  -0.274     0.597   1.194     0.090   0.325     0.195   0.304     0.134   0.293
+r3-c2       -0.593  -0.514     0.490   1.217     0.026   0.341     0.265   0.351    -0.053   0.244
+r3-c3       -0.495  -0.302     0.692   1.209     0.103   0.319     0.107   0.315    -0.239   0.265
+r3-c4       -0.476  -0.254     0.808   1.409    -0.099   0.191    -0.114   0.276    -0.048   0.168
+r3-c5       -0.341  -0.245     1.169   1.955     0.120   0.351     0.260   0.355    -0.023   0.331
+r3-c6       -0.522  -0.346     0.639   1.195    -0.277   0.230    -0.340   0.235    -0.300   0.273
+r3-c7       -0.336  -0.247     0.956   1.545    -0.097   0.214    -0.194   0.222    -0.036   0.206
+r3-c8       -0.535  -0.296     0.722   1.611    -0.013   0.272     0.182   0.314     0.056   0.341
+r3-c9       -0.393  -0.293     1.431   2.401    -0.074   0.241    -0.097   0.286    -0.083   0.300
+r3-c10      -0.460  -0.264     0.763   1.783     0.176   0.350     0.143   0.334     0.191   0.345
+
+== differences at 300 steps (negative: first arm deeper) ==
+ resonly − library best  mean +0.5697  CI +0.5036 .. +0.6297  median +0.6077  first deeper on 0/20
+ resonly − library 8th   mean +0.5087  CI +0.4300 .. +0.5778  median +0.5461  first deeper on 0/20
+   pfres − library best  mean +0.5859  CI +0.5228 .. +0.6428  median +0.6023  first deeper on 0/20
+   pfres − library 8th   mean +0.5081  CI +0.4311 .. +0.5762  median +0.5432  first deeper on 0/20
+ pfroute − library best  mean +0.6206  CI +0.5577 .. +0.6765  median +0.6342  first deeper on 0/20
+ pfroute − library 8th   mean +0.5360  CI +0.4608 .. +0.6033  median +0.5724  first deeper on 0/20
+ resonly − ncpower best  mean -2.4113  CI -2.5841 .. -2.2388  median -2.4123  first deeper on 20/20
+ resonly − ncpower 8th   mean -3.0938  CI -3.2288 .. -2.9552  median -3.0859  first deeper on 20/20
+   pfres − ncpower best  mean -2.3951  CI -2.5790 .. -2.2064  median -2.5050  first deeper on 20/20
+   pfres − ncpower 8th   mean -3.0943  CI -3.2290 .. -2.9551  median -3.0966  first deeper on 20/20
+ pfroute − ncpower best  mean -2.3604  CI -2.5316 .. -2.1854  median -2.3501  first deeper on 20/20
+ pfroute − ncpower 8th   mean -3.0665  CI -3.2005 .. -2.9287  median -3.0753  first deeper on 20/20
+   pfres − resonly best  mean +0.0162  CI -0.0324 .. +0.0661  median +0.0079  first deeper on 8/20
+   pfres − resonly 8th   mean -0.0005  CI -0.0060 .. +0.0045  median -0.0017  first deeper on 11/20
+ pfroute − pfres   best  mean +0.0347  CI -0.0036 .. +0.0765  median +0.0278  first deeper on 5/20
+ pfroute − pfres   8th   mean +0.0278  CI +0.0192 .. +0.0388  median +0.0269  first deeper on 1/20
+  R4  resonly − library best mean +0.5057  CI +0.4043 .. +0.6066  median +0.4967
+  R3  resonly − library best mean +0.6336  CI +0.5892 .. +0.6830  median +0.6281
+  R4    pfres − library best mean +0.5730  CI +0.4834 .. +0.6533  median +0.5858
+  R3    pfres − library best mean +0.5987  CI +0.5127 .. +0.6750  median +0.6121
+  R4  pfroute − library best mean +0.5820  CI +0.4816 .. +0.6722  median +0.5790
+  R3  pfroute − library best mean +0.6592  CI +0.5989 .. +0.7191  median +0.6472
+
+== differences at 1500 steps (negative: first arm deeper) ==
+ resonly − library best  mean +0.3921  CI +0.3076 .. +0.4697  median +0.4263  first deeper on 1/20
+ resonly − library 8th   mean +0.5650  CI +0.5055 .. +0.6212  median +0.5720  first deeper on 0/20
+   pfres − library best  mean +0.4597  CI +0.3719 .. +0.5466  median +0.4585  first deeper on 0/20
+   pfres − library 8th   mean +0.5817  CI +0.5209 .. +0.6367  median +0.5922  first deeper on 0/20
+ pfroute − library best  mean +0.4016  CI +0.3190 .. +0.4734  median +0.4222  first deeper on 1/20
+ pfroute − library 8th   mean +0.5698  CI +0.5093 .. +0.6217  median +0.5847  first deeper on 0/20
+ resonly − ncpower best  mean -0.8360  CI -0.9783 .. -0.6975  median -0.8429  first deeper on 20/20
+ resonly − ncpower 8th   mean -1.2172  CI -1.3747 .. -1.0783  median -1.1688  first deeper on 20/20
+   pfres − ncpower best  mean -0.7684  CI -0.9119 .. -0.6316  median -0.7579  first deeper on 20/20
+   pfres − ncpower 8th   mean -1.2005  CI -1.3553 .. -1.0635  median -1.1039  first deeper on 20/20
+ pfroute − ncpower best  mean -0.8265  CI -0.9668 .. -0.6929  median -0.7998  first deeper on 20/20
+ pfroute − ncpower 8th   mean -1.2124  CI -1.3621 .. -1.0796  median -1.1840  first deeper on 20/20
+   pfres − resonly best  mean +0.0676  CI -0.0210 .. +0.1557  median +0.0068  first deeper on 9/20
+   pfres − resonly 8th   mean +0.0167  CI +0.0043 .. +0.0308  median +0.0081  first deeper on 6/20
+ pfroute − pfres   best  mean -0.0581  CI -0.1479 .. +0.0264  median -0.0232  first deeper on 10/20
+ pfroute − pfres   8th   mean -0.0119  CI -0.0335 .. +0.0080  median +0.0019  first deeper on 10/20
+  R4  resonly − library best mean +0.3288  CI +0.2008 .. +0.4472  median +0.3607
+  R3  resonly − library best mean +0.4554  CI +0.3648 .. +0.5421  median +0.4917
+  R4    pfres − library best mean +0.4190  CI +0.3254 .. +0.5165  median +0.4187
+  R3    pfres − library best mean +0.5004  CI +0.3581 .. +0.6383  median +0.6011
+  R4  pfroute − library best mean +0.3834  CI +0.2475 .. +0.4895  median +0.4278
+  R3  pfroute − library best mean +0.4198  CI +0.3282 .. +0.5147  median +0.3729
+
+== share of NC1 power's gap to the library closed, 1 − (arm − lib) / (ncpower − lib), on target means ==
+ resonly best  +0.681  CI +0.602 .. +0.755
+ resonly 8th   +0.683  CI +0.643 .. +0.719
+   pfres best  +0.626  CI +0.540 .. +0.702
+   pfres 8th   +0.674  CI +0.635 .. +0.710
+ pfroute best  +0.673  CI +0.600 .. +0.745
+ pfroute 8th   +0.680  CI +0.643 .. +0.714
+
+starts below 0 at 1500 (of 64 continued), mean over targets: library 45.1, ncpower 0.0, resonly 1.2, pfres 0.9, pfroute 1.4
+
+== finals census (best 16 per arm and target) ==
+  resonly  designs  320  legs>3MW mean 2.23  series pair 0.90  tunings within 0.01 deg of k*180 0.79
+  pfres    designs  320  legs>3MW mean 2.35  series pair 0.89  tunings within 0.01 deg of k*180 0.80
+  pfroute  designs  320  legs>3MW mean 2.16  series pair 0.93  tunings within 0.01 deg of k*180 0.79
+  PF0 reference: library 4 h 2.65 / 0.80 / 0.81; generic finals 0.14 / 0.00 / 0.03-0.04
