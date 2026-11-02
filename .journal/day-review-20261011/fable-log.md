@@ -2023,3 +2023,5 @@
   files hash-equal incl. lib-v4.json. Debug smoke 63272983/86/87/88 COMPLETED, 16/16 targets, no errors; screen groups
   0-3 submitted as their smoke passed: 63273623, 63273624, 63274101, 63274266 (aifac_p02_1675). Smoke group 4
   (63273622) was running when the Leonardo SSH certificate expired; screen group 4 waits for its check.
+  Certificate renewed by the human; smoke group 4 (63273622) COMPLETED, 20/20 targets passed; screen group 4
+  63277939 submitted. All five screen jobs PENDING (Priority).
