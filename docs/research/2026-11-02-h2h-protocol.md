@@ -71,4 +71,10 @@ These numbers only show that the code paths run. Tests: `lab/tests/test_zero_sho
 defaults' bitwise equality with S2fTX. Hashes: zero_shot.py bb3a2cfb…, zs_samplers.py
 6752029b…, zs_cli.py fe89b283…, fused_runner.py a712e53e… (unchanged),
 h2h_readout.py 31fff9cb…, h2h.sbatch cfab8a96…, h2h_cases.txt
-09247ff9….
+1998a2a9….
+
+*Correction before any screen run, November 2 night:* the committed `h2h_cases.txt` (09247ff9…) had lost its
+flag column when it was reordered by case. The first compile smoke (63283295–63283298) therefore ran every arm
+as plain S2fTX with the default library. Its outputs are kept in `$L/runs/h2h-smoke-noflags-20261102/` and
+are not used. The two jobs still running were cancelled. The file was regenerated with each arm's flags
+(1998a2a9…), checked line by line, and the smoke was repeated. Nothing else changed.

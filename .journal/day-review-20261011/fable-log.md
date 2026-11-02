@@ -2031,3 +2031,6 @@
   need ~300 steps to turn feasible; replaced before any cluster run). Tests lab/tests/test_zero_shot.py 13 passed
   incl. bitwise defaults. Protocol docs/research/2026-11-02-h2h-protocol.md, launcher leonardo/h2h.sbatch,
   h2h_cases.txt (30 runs), readout h2h_readout.py. Not yet submitted.
+  Correction: committed h2h_cases.txt had lost its flag column in the reorder; first smoke (63283295-98) ran
+  plain S2fTX for every arm and is set aside (runs/h2h-smoke-noflags-20261102), 97/98 cancelled; file regenerated
+  (1998a2a9) and checked line by line before resubmitting the smoke.
