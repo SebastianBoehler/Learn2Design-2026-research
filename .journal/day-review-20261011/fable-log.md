@@ -2039,3 +2039,5 @@
   roletun), kl1_readout.py, leonardo/kl1.sbatch; tests lab/tests/test_kl_sweep.py 3 passed; local R3 c2 check
   fused2/data/kl1-local-20261102. H2H smoke cases 1-5 passed with intended settings; screen groups 0-3 queued
   (63286852, 63286853, 63288476, 63288390).
+  Queued (all PENDING, Priority): PZ1 5 jobs, H2H 8 jobs (smoke 30/30 correct after the case-file fix), KL1 5 jobs
+  (smoke 20/20). About 230 A100-h on aifac_p02_1675 in total.
