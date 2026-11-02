@@ -2003,3 +2003,8 @@
   pf1_cases.txt (NC1's 20 targets). pf_sweep.py now draws NC1's own power starts (seed 20261031, arm index 2) so each
   PF1 start is paired with an NC1 power start; dfbench imports in pf0_power_census.py made lazy (output unchanged).
   Nothing submitted; launch (debug smoke, then 5 nodes) needs the human's go.
+- Nov 2 Berlin: **PF1 launched on Leonardo** (human: "Yes, launch PF1"). Code copied to $L/src/fused2 (pf_sweep.py
+  5ac388cc, pf0_power_census.py 6b8db2de, pf1.sbatch f76e7fc4, pf1_cases.txt 0e8e7da3; s2ft_base, init_sweep,
+  nc_sweep, skeleton_moves hash-equal). Debug smoke 63206282/84/85/86 and 63206837 (group 4 after the 4-job debug
+  QOS limit) COMPLETED in 6.5 min each, 20/20 targets wrote results, no errors, R3 c6 included. Screen
+  63208134/35/37/39 (groups 0-3, submitted as their smoke passed) and 63209107 (group 4), aifac_p02_1675 only.
