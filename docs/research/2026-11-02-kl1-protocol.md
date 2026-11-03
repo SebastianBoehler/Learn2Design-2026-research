@@ -85,3 +85,9 @@ We ran `kl_sweep.py` on the Mac CPU with the differometor-fast objective, using 
 - **Tests:** `lab/tests/test_kl_sweep.py`, 3 passed.
 - **Hashes:** kl_sweep.py f7740947…, kl1_readout.py 20050a1a…, kl1.sbatch
   3fb9d06b….
+
+*Change before any screen run, November 3:* the five screen jobs waited about 20 hours without starting
+(Slurm reason `PartitionConfig`, shared by about 6,900 jobs across the cluster). At the author's request their time
+limit was lowered from 5:00 to 3:15 with `scontrol update`, so they fit shorter gaps in the schedule. PF1 ran the same
+three-arm budget in 2:02–2:31 per node. The code, cases and readout are unchanged; a target cut off by the limit is
+reported missing.

@@ -64,3 +64,9 @@ We report effect sizes with intervals and no pass/fail cut.
 
 **Limits.** 1500 Adam steps, not four hours; one chart (S2fTC's scale 1e-10, mirrors only); uniform redraws for
 librand also detune the beamsplitter tunings, which PF1 set at ±360°, as in resonly.
+
+*Change before any screen run, November 3:* the five screen jobs waited about 20 hours without starting
+(Slurm reason `PartitionConfig`, shared by about 6,900 jobs across the cluster). At the author's request their time
+limit was lowered from 5:00 to 3:15 with `scontrol update`, so they fit shorter gaps in the schedule. PF1 ran the same
+three-arm budget in 2:02–2:31 per node. The code, cases and readout are unchanged; a target cut off by the limit is
+reported missing.

@@ -26,3 +26,4 @@ kl1-smoke 63292093 63292094 (debug, groups 2-3)
 kl1-smoke groups 0-1 COMPLETED (8/8 targets, every key has a role, 1184 donors); kl1 63292554 63292556 (screen groups 0-1); kl1-smoke 63292557 (group 4)
 kl1-smoke groups 2-3 COMPLETED (16/16 incl. r3-c6); kl1 63293614 63293615 (screen groups 2-3)
 kl1-smoke group 4 COMPLETED (20/20 targets, no errors); kl1 63293864 (screen group 4) -> all 5 KL1 screen jobs queued
+Nov 3 18:50 CET: all 18 PZ1/KL1/H2H screen jobs still PENDING (reason PartitionConfig since the morning, ~6,900 jobs cluster-wide share it). At the author's request, scontrol update TimeLimit=03:15:00 on pz1 63273623 63273624 63274101 63274266 63277939 and kl1 63292554 63292556 63293614 63293615 63293864 (was 5:00; PF1, same three-arm budget, needed 2:02-2:31 per node). H2H unchanged at 5:00. The sbatch files keep 5:00.
