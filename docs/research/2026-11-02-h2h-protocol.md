@@ -78,3 +78,9 @@ flag column when it was reordered by case. The first compile smoke (63283295–6
 as plain S2fTX with the default library. Its outputs are kept in `$L/runs/h2h-smoke-noflags-20261102/` and
 are not used. The two jobs still running were cancelled. The file was regenerated with each arm's flags
 (1998a2a9…), checked line by line, and the smoke was repeated. Nothing else changed.
+
+*Change before any screen run, November 4:* the eight screen jobs waited about 26 hours under Slurm reason
+`PartitionConfig`. The PZ1 and KL1 jobs left that state once their limits were lowered, so at the author's request the
+H2H limit was lowered from 5:00 to 4:30 with `scontrol update`. Four-hour Q5 jobs took 4:12–4:13. In the H2H smoke all
+three arms spent the same time outside the budget (about nine minutes), so a 4:30 limit leaves about 17 minutes of
+headroom. The code, cases and readout are unchanged; a run cut off by the limit is reported missing.
