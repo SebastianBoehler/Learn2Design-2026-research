@@ -2041,3 +2041,8 @@
   (63286852, 63286853, 63288476, 63288390).
   Queued (all PENDING, Priority): PZ1 5 jobs, H2H 8 jobs (smoke 30/30 correct after the case-file fix), KL1 5 jobs
   (smoke 20/20). About 230 A100-h on aifac_p02_1675 in total.
+- 2026-11-03/04: Leonardo held all 18 jobs ~24 h (PartitionConfig, ~6,900 jobs cluster-wide); time limits lowered at
+  the human's request (PZ1/KL1 3:15, H2H 4:30), protocols noted. PZ1 COMPLETED Nov 4 (20/20, hashes equal), read out
+  with pz1_readout.py: chart +0.30 of the gap but no lock (~10 % tunings resonant); resmid lost (share -0.50);
+  librand behind NC1 power (share -0.26): the library's advantage is its lock. Library mirror tunings 97 % beyond
+  ±300° (descriptive). docs/research/2026-11-04-pz1-result.md; data fused2/data/pz1-20261104.

@@ -313,6 +313,12 @@ do not establish the hidden sampling law or predict leaderboard rank.
   from resonant tunings. Routing follows the lock: resonant finals carry megawatt series arms like the library's
   (2.2 legs above 3 MW, series pair in 90 %). The remaining 0.4 is a population effect (library 8th best below 0 on 19/20 targets,
   resonant 8th best +0.17 to +0.37 everywhere), not lock or routing.
+  [PZ1 (Nov 4)](../research/2026-11-04-pz1-result.md): the lock must be written in and held at the bound. A log chart
+  for mirror tunings beats NC1 power on 20/20 targets but closes only 0.30 of the gap and leaves most tunings off
+  resonance. The same lock moved mid-box is lost, and ends behind NC1 power. Library transplants with redrawn
+  tunings also end behind NC1 power, so the lock carries all of the library's advantage. The library itself holds
+  97 % of its mirror tunings beyond ±300°. Write resonance at the bound, not mid-range, and do not rely on a
+  reparametrisation to find it.
 
 - [Leonardo qualification (Oct 31)](../research/2026-10-31-leonardo-qualification.md): Leonardo computes the same
   objective (step-0 merits equal to 2e-9), but CUDA 12 and 13 builds round differently and optimisation amplifies it,
