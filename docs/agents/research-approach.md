@@ -324,6 +324,10 @@ do not establish the hidden sampling law or predict leaderboard rank.
   (role closes 0.74 of the gap, resonly 0.68), and roles beat pooled property ranges by 0.17. The donors' own
   tunings, drawn one at a time, hurt (0.14) and the library stays 0.31 deeper on 20/20: about a quarter of its
   advantage is joint, and only a model of whole designs, not a per-coordinate table, can supply it.
+  [H2H (Nov 5)](../research/2026-11-05-h2h-result.md): at the official four hours on the ten Round 4 seeds, resonant
+  starts without a library trail S2fTX by 0.41 (CI 0.25 to 0.56, 0/10), and giving 8 chains to resonant natives
+  costs 0.06. S2fTX itself trails seament by 0.38 (0/10). 1500-step start effects do not predict four-hour depth
+  here; the gap to rank 1 is in the main loop, not the start.
 
 - [Leonardo qualification (Oct 31)](../research/2026-10-31-leonardo-qualification.md): Leonardo computes the same
   objective (step-0 merits equal to 2e-9), but CUDA 12 and 13 builds round differently and optimisation amplifies it,

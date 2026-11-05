@@ -2050,3 +2050,6 @@
   of the gap (resonly 0.68); role − marg −0.17; roletun − role +0.14; library − roletun −0.46; role − library +0.31
   on 20/20. Per-role knowledge adds a little; a quarter of the library advantage is joint.
   docs/research/2026-11-05-kl1-result.md; data fused2/data/kl1-20261105.
+- 2026-11-05: H2H COMPLETED (30/30 success, hashes equal), read out with h2h_readout.py: res − ctl +0.41, mix − ctl
+  +0.06, ctl − seament +0.38, ctl − s_boehler −0.14. Resonant starts do not carry to four hours; no arm near rank 1.
+  docs/research/2026-11-05-h2h-result.md; data fused2/data/h2h-20261105.
