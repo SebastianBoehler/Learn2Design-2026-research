@@ -2046,3 +2046,7 @@
   with pz1_readout.py: chart +0.30 of the gap but no lock (~10 % tunings resonant); resmid lost (share -0.50);
   librand behind NC1 power (share -0.26): the library's advantage is its lock. Library mirror tunings 97 % beyond
   ±300° (descriptive). docs/research/2026-11-04-pz1-result.md; data fused2/data/pz1-20261104.
+- 2026-11-05: KL1 COMPLETED (20/20, hashes equal), read out with kl1_readout.py: marg 0.60, role 0.74, roletun 0.63
+  of the gap (resonly 0.68); role − marg −0.17; roletun − role +0.14; library − roletun −0.46; role − library +0.31
+  on 20/20. Per-role knowledge adds a little; a quarter of the library advantage is joint.
+  docs/research/2026-11-05-kl1-result.md; data fused2/data/kl1-20261105.
