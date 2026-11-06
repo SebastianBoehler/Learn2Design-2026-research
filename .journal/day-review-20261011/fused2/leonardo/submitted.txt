@@ -32,3 +32,12 @@ gen1 code sync Nov 5: gen_sweep.py 01ee4319, gen1.sbatch b5915a3a and 7 inputs h
 gen1-smoke 63619465 (debug, group 0) and 63619466-63619469 (normal QOS, 0:30, groups 1-4; 3 of 4 debug slots taken by account 1636 jobs), GEN1_SMOKE=1, runs/gen1-smoke
 gen1-smoke 63619465-63619469 COMPLETED (4:07-4:21): 20/20 results, all three arms, finite merits, 1120-1184 donors, role coverage 0.60-0.62, gen_sweep.py 01ee4319
 gen1 63620901 63620902 63620903 63620904 63620905 (screen groups 0-4, normal QOS, 3:15, runs/gen1; human: "Yes, launch GEN1"); all PENDING (Priority) at submission
+nb1 code sync Nov 6: nbhd_sweep.py 8513a3b2, nb1.sbatch 52131da9 and 8 inputs hash-equal with the committed files (e60e9fab)
+nb1-smoke 63677265 63677267 63677268 63677270 (debug, groups 0-3) and 63677271 (normal QOS, 0:30, group 4), NB1_SMOKE=1, runs/nb1-smoke (human: "Yep launch / queue leonardo that's what the budget is for")
+Nov 6 16:40 EET: gen1 63620904 63620905 back in PartitionConfig at 3:15 (not changed)
+nb1-smoke 63677265-63677271 COMPLETED (3:59-4:34): 20/20 results, all three arms finite, 1120-1184 donors, role coverage 0.60-0.62, nbhd_sweep.py 8513a3b2
+nb1 63688308 63688309 63688310 63688311 63688312 (screen groups 0-4, normal QOS, 3:15, runs/nb1); all PENDING (Priority) at submission
+qr1 (corrected QAOA rerun, l2d-paper 4dcf41e, docs/2026-11-06-qaoa-rerun-protocol.md; human: "Yes, rerun QAOA") code sync Nov 6: $L/src/qaoa-rerun, 21 files hash-equal with l2d-paper pilot/qaoa_rerun/SHA256SUMS (rerun.py f3a2e3a3, jobs.txt a2e5b7f4); CPU only on booster nodes, 32 workers
+qr1-smoke 63694932 (debug, 0:30, K=0 N=1, first 32 lines of jobs.txt, runs/qr1-smoke)
+qr1-smoke 63694932 CANCELLED after 15:37 (CPU path: 11 runs, n=12 271-288 s per run on one core; GPU path chosen). qr1-smoke-gpu 63695643 (debug, QR_GPU=1, 32 workers over 4 A100s): 32/32 runs, 92-145 s per run at n=12-16, final losses equal to the CPU smoke's to 1e-13 on the 11 shared runs; job state FAILED 13:0 = SIGPIPE from `head` in smoke mode after all runs finished (launcher fixed, l2d-paper f627681)
+qr1 63695890 63695891 63695892 63695893 (screen K=0-3 N=4, QR_GPU=1, 32 workers, normal QOS, 3:00, runs/qr1; leonardo.sbatch 0c9ad62b, 21 files hash-equal with l2d-paper f627681 SHA256SUMS); all PENDING (Priority) at submission
