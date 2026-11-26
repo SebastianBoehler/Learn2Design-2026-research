@@ -12,6 +12,11 @@ F2 = ROOT / ".journal/day-review-20261011/fused2"
 DATA = F2 / "data/hx1-20261126"
 SUBMITTED = F2 / "leonardo/submitted.txt"
 CODE = ["evaluator.py", "context.py", "sandbox.py", "hx1.sbatch"]
+# One persistent master connection, opened while the short-lived SSH certificate is valid, carries every later
+# ssh/rsync call (the certificate is checked only at authentication).
+MUX = ["-o", "BatchMode=yes", "-o", "ControlMaster=auto", "-o", "ControlPath=~/.ssh/hx1-cm-%C",
+       "-o", "ControlPersist=24h", "-o", "ServerAliveInterval=30"]
+RSYNC_E = "ssh " + " ".join(MUX)
 
 
 def sh(cmd, timeout=180, check=True):
@@ -22,24 +27,26 @@ def sh(cmd, timeout=180, check=True):
 
 
 def ssh(remote, timeout=180, check=True):
-    return sh(["ssh", "-o", "BatchMode=yes", HOST, remote], timeout, check)
+    return sh(["ssh", *MUX, HOST, remote], timeout, check)
 
 
-def retry(f, *a, tries=6, **k):
+def retry(f, *a, tries=100, **k):
+    """Transport failures wait (up to about 8 h) instead of crashing: an expired certificate needs the owner."""
     for i in range(tries):
         try:
             return f(*a, **k)
-        except (RuntimeError, subprocess.TimeoutExpired):
+        except (RuntimeError, subprocess.TimeoutExpired) as e:
             if i == tries - 1:
                 raise
-            time.sleep(30 * (i + 1))
+            print(f"transport retry {i + 1}: {str(e)[:200]}", flush=True)
+            time.sleep(min(300, 30 * (i + 1)))
 
 
 def sync_code():
     ssh(f"mkdir -p {RSRC}/cands {RRUNS}/slurm")
     files = [str(HERE / f) for f in CODE] + [str(DATA / "train-v1.json")]
-    retry(sh, ["rsync", "-a", "--checksum", *files, f"{HOST}:{RSRC}/"], timeout=600)
-    retry(sh, ["rsync", "-a", "--checksum", str(HERE / "controls"), str(HERE / "smoke"), f"{HOST}:{RSRC}/"])
+    retry(sh, ["rsync", "-e", RSYNC_E, "-a", "--checksum", *files, f"{HOST}:{RSRC}/"], timeout=600)
+    retry(sh, ["rsync", "-e", RSYNC_E, "-a", "--checksum", str(HERE / "controls"), str(HERE / "smoke"), f"{HOST}:{RSRC}/"])
 
 
 def note(line):
@@ -58,7 +65,7 @@ def submit(batch, jobs, debug=True, minutes=30):
             dst.write_text(Path(cand).read_text())
         lines.append(f"{name} {seed} cands/{batch}/{dst.name} {bud}")
     (cdir / "jobs.txt").write_text("\n".join(lines) + "\n")
-    retry(sh, ["rsync", "-a", str(cdir), f"{HOST}:{RSRC}/cands/"])
+    retry(sh, ["rsync", "-e", RSYNC_E, "-a", str(cdir), f"{HOST}:{RSRC}/cands/"])
     qos = f"--qos=boost_qos_dbg --time=00:{minutes:02d}:00" if debug else f"--time={minutes // 60}:{minutes % 60:02d}:00"
     out = retry(ssh, f"cd {RSRC} && sbatch --parsable {qos} hx1.sbatch {RSRC}/cands/{batch}/jobs.txt {RRUNS}/{batch}")
     jid = out.strip().split(";")[0]
@@ -68,7 +75,7 @@ def submit(batch, jobs, debug=True, minutes=30):
 
 
 def state(jid):
-    out = retry(ssh, f"sacct -X -n -P -j {jid} -o State,Elapsed")
+    out = retry(ssh, f"sacct -X -n -P -j {jid} -o State,Elapsed")  # noqa: E501
     return out.strip().splitlines()[0].split("|") if out.strip() else ["PENDING", "00:00:00"]
 
 
@@ -83,7 +90,7 @@ def wait(jid, poll=60):
 def pull(batch):
     dst = DATA / "raw" / batch
     dst.mkdir(parents=True, exist_ok=True)
-    retry(sh, ["rsync", "-a", f"{HOST}:{RRUNS}/{batch}/", f"{dst}/"], timeout=600)
+    retry(sh, ["rsync", "-e", RSYNC_E, "-a", f"{HOST}:{RRUNS}/{batch}/", f"{dst}/"], timeout=600)
     return dst
 
 

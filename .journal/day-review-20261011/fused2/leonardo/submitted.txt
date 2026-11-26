@@ -43,3 +43,11 @@ qr1-smoke 63694932 CANCELLED after 15:37 (CPU path: 11 runs, n=12 271-288 s per 
 qr1 63695890 63695891 63695892 63695893 (screen K=0-3 N=4, QR_GPU=1, 32 workers, normal QOS, 3:00, runs/qr1; leonardo.sbatch 0c9ad62b, 21 files hash-equal with l2d-paper f627681 SHA256SUMS); all PENDING (Priority) at submission
 Nov 6 22:00 EET: at the author's request ("Yes, lower to 3:00"), scontrol update TimeLimit=03:00:00 on gen1 63620904 63620905 (were 3:15, held in PartitionConfig; reason None after the change). Completed GEN1 jobs 63620901-03 took 2:17-2:37. gen1.sbatch keeps 3:15.
 hv1 (HV1 halving multistart, docs/research/2026-11-26-hv1-protocol.md; human: "yes go with both, authed galvani and leonardo") smoke 65300321 (debug, 240 s budget, 4/4 results, compile ~178 s, ~190 designs/s per A100); screen 65300645 65300646 65300647 65300649 65300650 (normal, 1:30, runs/hv1), all PENDING (Priority) at submission; saldo 1675: 10,031 of 40,000 local h used
+hx1 smoke1: 65311661 (boost_qos_dbg, 20 min, 4 evals, runs/hx1/smoke1) submitted Nov 26 19:15 CET
+hx1 smoke1: 65311661 CANCELLED by us at 7:08 after 3/4 results (lib_halving ok 0.127 at 300 s, 25,362 rows, first eval 136 s; bad: error path ok; lowfi: 5/10-point grids build+eval 86 s, corr 0.999/1.000 with the 50-point merit on 42 feasible transplants); spin hung as expected (pre-watchdog evaluator)
+hx1 smoke2: 65311842 (boost_qos_dbg, 15 min, 2 evals, runs/hx1/smoke2) submitted Nov 26 19:23 CET
+hx1 r00: 65311846 (boost_qos_dbg, 30 min, 4 evals, runs/hx1/r00) submitted Nov 26 19:23 CET
+hx1 smoke2: 65311842 COMPLETED 5:05 (watchdog: never-evaluating candidate stopped at 210 s = budget 120 + 90, status overrun; prepare(train) path ran and ctx.prepared reached search)
+hx1 r00: 65311846 COMPLETED 00:16:28
+hx1 r01: 65312324 (boost_qos_dbg, 30 min, 4 evals, runs/hx1/r01) submitted Nov 26 19:41 CET
+hx1 r01: 65312324 COMPLETED 00:16:28
