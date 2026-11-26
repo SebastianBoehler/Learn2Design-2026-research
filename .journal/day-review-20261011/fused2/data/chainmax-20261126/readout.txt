@@ -1,0 +1,118 @@
+== topologies: longest admissible series chain (cap 8 legs) ==
+    611496581  FDDADCABE-SSSLSSHLSSSL  dbs 2  legs 24  lmax 2  max chains 12  lmax_any 8
+   1795982962  BAFACDCEC-SLSSLSHSLSSL  dbs 2  legs 24  lmax 2  max chains 12  lmax_any 8
+    754262408  CAHBGCABE-LSSSLLSSLLHL  dbs 3  legs 24  lmax 2  max chains 18  lmax_any 8
+   1082220220  BDHGBDBFE-LSSSSLSLLLDL  dbs 4  legs 24  lmax 3  max chains 9  lmax_any 8
+   1163171564  DFABFCEAB-DSLLLLLLLSLL  dbs 3  legs 24  lmax 3  max chains 9  lmax_any 8
+   1211049875  AAGGDCBFG-LHSLSSLSLLLL  dbs 4  legs 24  lmax 3  max chains 9  lmax_any 8
+    625039343  HCCDDECEE-SSSSLLLHLSSL  dbs 4  legs 24  lmax 4  max chains 9  lmax_any 8
+    650941223  FDHBBHADF-SSSSSLLSLDLS  dbs 4  legs 24  lmax 4  max chains 9  lmax_any 8
+     98591154  CGDGCHGHD-LLSLLSDLLLLL  dbs 5  legs 24  lmax 4  max chains 9  lmax_any 8
+   1410548495  FAGEHCFAG-LLLDLLSSSLLL  dbs 6  legs 24  lmax 4  max chains 27  lmax_any 8
+    239637960  AFAFHHDDH-SSSLLHLSSLSS  dbs 5  legs 24  lmax 5  max chains 18  lmax_any 8
+   1213347751  FHFDBEFEA-LLLSSSLSSLSD  dbs 6  legs 24  lmax 5  max chains 9  lmax_any 8
+     23618854  FADFCCFFA-DLLLLLSLSSSS  dbs 4  legs 24  lmax 5  max chains 9  lmax_any 8
+   1363760596  HDCGECBFA-SSLLSLLSLSHS  dbs 4  legs 24  lmax 5  max chains 9  lmax_any 8
+    837922359  BHCDFEHAF-SLSDSLLSLSLL  dbs 5  legs 24  lmax 5  max chains 9  lmax_any 8
+    196619468  FGEGHAGDG-SDSSLLLSSSSL  dbs 7  legs 24  lmax 6  max chains 54  lmax_any 8
+    791199028  FDFFFFAAB-LLSDSLLLSSLL  dbs 5  legs 24  lmax 6  max chains 9  lmax_any 8
+    872225868  DECCEGEFG-LSSSLDSLLLLS  dbs 6  legs 24  lmax 7  max chains 9  lmax_any 8
+   1982520823  EFFHHGHDC-LLSLSLHLLSSL  dbs 7  legs 24  lmax 8  max chains 27  lmax_any 8
+     18242685  EHHEFDGEB-LSLLLHLLSLSS  dbs 7  legs 24  lmax 8  max chains 27  lmax_any 8
+  lmax distribution: {np.int64(2): np.int64(3), np.int64(3): np.int64(3), np.int64(4): np.int64(4), np.int64(5): np.int64(5), np.int64(6): np.int64(2), np.int64(7): np.int64(1), np.int64(8): np.int64(2)}
+
+== long horizon (4h endpoints + stored R3): 206 designs on 20 topologies ==
+  chain3: realised chain mean 1.85, distribution {np.int64(0): np.int64(2), np.int64(1): np.int64(36), np.int64(2): np.int64(158), np.int64(3): np.int64(10)}; gap to lmax mean 2.40, at lmax 13%
+  chain1: realised chain mean 2.08, distribution {np.int64(1): np.int64(24), np.int64(2): np.int64(142), np.int64(3): np.int64(39), np.int64(4): np.int64(1)}; gap to lmax mean 2.17, at lmax 14%
+  chain3_any: realised chain mean 1.90, distribution {np.int64(0): np.int64(2), np.int64(1): np.int64(36), np.int64(2): np.int64(149), np.int64(3): np.int64(19)}; gap to lmax mean 6.10, at lmax 0%
+  deepest design per topology:
+     1982520823 loss -0.820  r4dff      lmax 8  chain3 2  chain1 2  any 2/8  n3 5  max 3.50 MW  ['mr12|ml13', 'mr13|m14']
+      650941223 loss -0.815  designs_r3 lmax 4  chain3 2  chain1 3  any 2/8  n3 2  max 3.50 MW  ['mr23|m24', 'mb23|mt33']
+      837922359 loss -0.723  h2h        lmax 5  chain3 2  chain1 2  any 2/8  n3 2  max 3.50 MW  ['mr12|ml13', 'm02|mt12']
+      239637960 loss -0.717  designs_r3 lmax 5  chain3 2  chain1 2  any 2/8  n3 2  max 3.50 MW  ['mr23|m24', 'mb13|mt23']
+       18242685 loss -0.711  r4dff      lmax 8  chain3 2  chain1 3  any 2/8  n3 2  max 3.50 MW  ['mr12|ml13', 'm02|mt12']
+     1213347751 loss -0.697  h2h        lmax 5  chain3 2  chain1 3  any 2/8  n3 2  max 3.50 MW  ['mr12|ml13', 'm02|mt12']
+      196619468 loss -0.697  init1      lmax 6  chain3 2  chain1 2  any 2/8  n3 2  max 3.50 MW  ['m10|ml11', 'm01|mt11']
+       98591154 loss -0.687  designs_r3 lmax 4  chain3 2  chain1 2  any 2/8  n3 2  max 3.50 MW  ['m20|ml21', 'mb11|mt21']
+     1363760596 loss -0.677  init1      lmax 5  chain3 1  chain1 2  any 1/8  n3 4  max 3.50 MW  None
+      872225868 loss -0.628  r4dff      lmax 7  chain3 2  chain1 2  any 2/8  n3 2  max 3.50 MW  ['mr31|ml32', 'mb32|m42']
+      791199028 loss -0.619  designs_r3 lmax 6  chain3 2  chain1 2  any 2/8  n3 2  max 3.49 MW  ['m20|ml21', 'mb21|mt31']
+     1795982962 loss -0.601  designs_r3 lmax 2  chain3 2  chain1 2  any 2/8  n3 2  max 3.50 MW  ['mr32|ml33', 'mb32|m42']
+     1410548495 loss -0.592  designs_r3 lmax 4  chain3 2  chain1 2  any 2/8  n3 2  max 3.50 MW  ['m20|ml21', 'mb11|mt21']
+     1163171564 loss -0.587  h2h        lmax 3  chain3 2  chain1 2  any 2/8  n3 2  max 3.50 MW  ['mr12|ml13', 'mb12|mt22']
+     1211049875 loss -0.586  designs_r3 lmax 3  chain3 2  chain1 2  any 2/8  n3 2  max 3.50 MW  ['m20|ml21', 'mb11|mt21']
+     1082220220 loss -0.572  designs_r3 lmax 3  chain3 1  chain1 2  any 1/8  n3 2  max 3.50 MW  None
+       23618854 loss -0.567  h2h        lmax 5  chain3 2  chain1 2  any 2/8  n3 2  max 3.50 MW  ['mr31|ml32', 'mb32|m42']
+      754262408 loss -0.561  init1      lmax 2  chain3 2  chain1 2  any 2/8  n3 3  max 3.50 MW  ['mr13|m14', 'm03|mt13']
+      611496581 loss -0.560  init1      lmax 2  chain3 2  chain1 2  any 2/8  n3 3  max 3.50 MW  ['mr33|m34', 'mb33|m43']
+      625039343 loss -0.543  init1      lmax 4  chain3 2  chain1 2  any 2/8  n3 3  max 3.50 MW  ['mr22|ml23', 'mb13|mt23']
+  deepest per topology: mean gap3 2.65, at lmax on 3/20; mean chain3 1.90
+  within-topology slope of loss per unit chain3: +0.030 (CI -0.047 .. +0.089)
+  within-topology slope of loss per unit chain1: -0.019 (CI -0.124 .. +0.070)
+  within-topology slope of loss per unit chain3_any: +0.027 (CI -0.027 .. +0.071)
+  within-topology slope of loss per unit gap3: -0.030 (CI -0.087 .. +0.045)
+  within-topology slope of loss per unit n3: +0.016 (CI -0.026 .. +0.064)
+  chain3 = 1 (36 designs): demeaned loss +0.001 (CI -0.055 .. +0.063)
+  chain3 = 2 (158 designs): demeaned loss -0.002 (CI -0.018 .. +0.009)
+  chain3 = 3 (10 designs): demeaned loss +0.054 (CI -0.038 .. +0.148)
+  chain3 of deepest quarter minus rest, mean over topologies: -0.057 (CI -0.253 .. +0.122)
+  between topologies, deepest loss per unit lmax: -0.027 (CI -0.040 .. -0.013)
+  between topologies, deepest loss per unit gap3 of that design: -0.027 (CI -0.040 .. -0.013)
+  between topologies, deepest loss per unit dbs count: -0.031 (CI -0.049 .. -0.013)
+  between topologies, deepest loss per log2 designs stored (selection): -0.003 (CI -0.049 .. +0.038)
+  corr(lmax, dbs) +0.87, corr(lmax, log2 n designs) -0.34
+
+== 1500-step finals (PF1/PZ1/KL1): 720 designs on 20 topologies ==
+  chain3: realised chain mean 1.26, distribution {np.int64(0): np.int64(204), np.int64(1): np.int64(137), np.int64(2): np.int64(368), np.int64(3): np.int64(10), np.int64(4): np.int64(1)}; gap to lmax mean 3.29, at lmax 8%
+  chain1: realised chain mean 1.51, distribution {np.int64(0): np.int64(124), np.int64(1): np.int64(153), np.int64(2): np.int64(398), np.int64(3): np.int64(39), np.int64(4): np.int64(6)}; gap to lmax mean 3.04, at lmax 9%
+  chain3_any: realised chain mean 1.30, distribution {np.int64(0): np.int64(204), np.int64(1): np.int64(112), np.int64(2): np.int64(389), np.int64(3): np.int64(14), np.int64(4): np.int64(1)}; gap to lmax mean 6.70, at lmax 0%
+  deepest design per topology:
+      837922359 loss -0.539  pf1        lmax 5  chain3 2  chain1 2  any 2/8  n3 2  max 3.47 MW  ['mr21|ml22', 'mb12|mt22']
+      625039343 loss -0.344  pf1        lmax 4  chain3 2  chain1 2  any 2/8  n3 2  max 3.41 MW  ['mr23|m24', 'mb13|mt23']
+      196619468 loss -0.340  pf1        lmax 6  chain3 2  chain1 2  any 2/8  n3 2  max 3.48 MW  ['mr22|ml23', 'mb22|mt32']
+      872225868 loss -0.324  pf1        lmax 7  chain3 2  chain1 3  any 2/8  n3 3  max 3.49 MW  ['mr22|ml23', 'mb23|mt33']
+     1410548495 loss -0.317  kl1        lmax 4  chain3 0  chain1 1  any 0/8  n3 0  max 2.19 MW  None
+       98591154 loss -0.266  kl1        lmax 4  chain3 0  chain1 1  any 0/8  n3 0  max 1.95 MW  None
+      754262408 loss -0.251  kl1        lmax 2  chain3 1  chain1 1  any 1/8  n3 2  max 3.49 MW  None
+     1211049875 loss -0.239  pf1        lmax 3  chain3 3  chain1 3  any 3/8  n3 3  max 3.49 MW  ['mr33|m34', 'mr32|ml33', 'mb32|m42']
+       18242685 loss -0.216  kl1        lmax 8  chain3 0  chain1 2  any 0/8  n3 0  max 2.56 MW  None
+      239637960 loss -0.194  pf1        lmax 5  chain3 2  chain1 3  any 2/8  n3 2  max 3.41 MW  ['mr22|ml23', 'mb22|mt32']
+     1982520823 loss -0.191  pf1        lmax 8  chain3 2  chain1 3  any 2/8  n3 3  max 3.49 MW  ['m30|ml31', 'mb31|m41']
+     1213347751 loss -0.156  kl1        lmax 5  chain3 1  chain1 2  any 1/8  n3 2  max 3.46 MW  None
+     1163171564 loss -0.143  kl1        lmax 3  chain3 1  chain1 1  any 1/8  n3 2  max 3.48 MW  None
+     1363760596 loss -0.114  pf1        lmax 5  chain3 2  chain1 2  any 2/8  n3 2  max 3.46 MW  ['m20|ml21', 'mb11|mt21']
+     1795982962 loss -0.112  kl1        lmax 2  chain3 0  chain1 2  any 0/8  n3 0  max 1.83 MW  None
+      650941223 loss -0.099  kl1        lmax 4  chain3 2  chain1 2  any 2/8  n3 2  max 3.48 MW  ['mr23|m24', 'mb23|mt33']
+      791199028 loss -0.097  pf1        lmax 6  chain3 2  chain1 2  any 2/8  n3 2  max 3.49 MW  ['mr21|ml22', 'mb12|mt22']
+       23618854 loss -0.071  kl1        lmax 5  chain3 2  chain1 3  any 2/8  n3 2  max 3.43 MW  ['m10|ml11', 'mb11|mt21']
+     1082220220 loss -0.041  kl1        lmax 3  chain3 0  chain1 2  any 0/8  n3 0  max 2.01 MW  None
+      611496581 loss -0.020  kl1        lmax 2  chain3 2  chain1 2  any 2/8  n3 2  max 3.33 MW  ['m10|ml11', 'mb11|mt21']
+  deepest per topology: mean gap3 3.15, at lmax on 2/20; mean chain3 1.40
+  within-topology slope of loss per unit chain3: -0.531 (CI -0.596 .. -0.466)
+  within-topology slope of loss per unit chain1: -0.614 (CI -0.684 .. -0.550)
+  within-topology slope of loss per unit chain3_any: -0.519 (CI -0.586 .. -0.456)
+  within-topology slope of loss per unit gap3: +0.531 (CI +0.466 .. +0.595)
+  within-topology slope of loss per unit n3: -0.428 (CI -0.488 .. -0.375)
+  chain3 = 0 (204 designs): demeaned loss +0.801 (CI +0.702 .. +0.906)
+  chain3 = 1 (137 designs): demeaned loss -0.226 (CI -0.260 .. -0.188)
+  chain3 = 2 (368 designs): demeaned loss -0.349 (CI -0.376 .. -0.322)
+  chain3 = 3 (10 designs): demeaned loss -0.390 (CI -0.500 .. -0.288)
+  chain3 of deepest quarter minus rest, mean over topologies: +0.469 (CI +0.287 .. +0.624)
+  between topologies, deepest loss per unit lmax: -0.018 (CI -0.046 .. +0.005)
+  between topologies, deepest loss per unit gap3 of that design: -0.013 (CI -0.042 .. +0.007)
+  between topologies, deepest loss per unit dbs count: -0.036 (CI -0.063 .. -0.012)
+  between topologies, deepest loss per log2 designs stored (selection): +0.006 (CI -0.050 .. +0.047)
+  corr(lmax, dbs) +0.87, corr(lmax, log2 n designs) +0.00
+
+== Round 4 leader (seament) final loss vs lmax, 10 topologies ==
+  r4-c9   lmax 2  leader -0.959
+  r4-c8   lmax 2  leader -0.944
+  r4-c2   lmax 3  leader -0.965
+  r4-c6   lmax 4  leader -0.835
+  r4-c7   lmax 5  leader -0.974
+  r4-c4   lmax 5  leader -0.967
+  r4-c1   lmax 5  leader -0.954
+  r4-c3   lmax 7  leader -0.897
+  r4-c5   lmax 8  leader -0.965
+  r4-c10  lmax 8  leader -0.887
+  slope per unit lmax: +0.004 (CI -0.008 .. +0.014)
