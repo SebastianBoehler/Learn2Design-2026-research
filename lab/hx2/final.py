@@ -47,20 +47,31 @@ def freeze(with_rawbest=False):
     print(json.dumps(sel, indent=1))
 
 
-def submit():
+def submit(poll=120):
+    """Throttled to the 12-job Galvani cap (owner, Nov 27); resumable from final-jobs.json."""
     sel = {k: v for k, v in json.loads(SEL.read_text()).items() if not k.startswith("_")}
-    rec = dict(jobs={})
-    cand = []
+    rec = json.loads(JOBS.read_text()) if JOBS.exists() else dict(jobs={})
+    todo = []
     for n, v in sel.items():
         assert sha(v["candidate"]) == v["sha256"], n
-        cand += [(f"{c}-{n}", t, v["candidate"], BUDGET, None) for c, t, _ in CASES]
-    for name, jid in zip([j[0] for j in cand], S.gal_submit("hx2-final-b0", cand, minutes=45)):
-        rec["jobs"][name] = dict(id=jid, batch="hx2-final-b0")
-    ctl = [(f"{c}-ctl", t, o, BUDGET, None) for c, t, o in CASES]
-    for name, jid in zip([j[0] for j in ctl], S.gal_submit("hx2-final-b1", ctl, minutes=60, mode="s2ftx")):
-        rec["jobs"][name] = dict(id=jid, batch="hx2-final-b1")
-    JOBS.write_text(json.dumps(rec, indent=1))
-    print(rec)
+        todo += [("hx1", (f"{c}-{n}", t, v["candidate"], BUDGET, None)) for c, t, _ in CASES]
+    todo += [("s2ftx", (f"{c}-ctl", t, o, BUDGET, None)) for c, t, o in CASES]
+    k = 0
+    while True:
+        todo = [(m, j) for m, j in todo if j[0] not in rec["jobs"]]
+        if not todo:
+            return
+        free = S.GAL_CAP - S.gal_mine()
+        mode = todo[0][0]
+        chunk = [j for m, j in todo if m == mode][:max(0, free)]
+        if chunk:
+            b = f"hx2-final-{mode}-{k:02d}"
+            k += 1
+            for j, jid in zip(chunk, S.gal_submit(b, chunk, minutes=60 if mode == "s2ftx" else 45, mode=mode)):
+                rec["jobs"][j[0]] = dict(id=jid, batch=b)
+            JOBS.write_text(json.dumps(rec, indent=1))
+            print(f"{time.strftime('%H:%M')} final submitted {len(rec['jobs'])}", flush=True)
+        time.sleep(poll)
 
 
 def wait(poll=600):

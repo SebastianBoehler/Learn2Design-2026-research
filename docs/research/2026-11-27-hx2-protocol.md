@@ -124,3 +124,20 @@ replicate per arm and is read descriptively.
   intervals; with n = 40 a null is weak evidence. It does not change Step 3's frozen controller.
 - Step 3 asks whether the measures-driven arm ends with a method that holds up on new topologies at least as well as
   HX1's best, and how its coverage (behaviour clusters, scaffold share) compares. One replicate; effect sizes only.
+
+## Deviation, November 27 (before any HX2 round was scored)
+
+Owner, verbatim: "Also shift then more runs to Galvani". Three delegates now share Leonardo's debug limit (HX2 round 1,
+65337445, waited on `QOSMaxJobsPerUserLimit`) and the normal queue barely moves; on Galvani HX2 may hold at most 12 jobs
+at once (shared per-user cap). Changes, all before any round-1 score:
+- *Rounds move to Galvani* (one A100 per evaluation, same controller, `HX2_SITE=galvani`). Leonardo 65337445 (pending)
+  was cancelled by exact ID; its worker proposal is kept as `rounds/r01-leonardo-abandoned.py` and round 1 is proposed
+  again. Round 0 is redone on Galvani (control on the hidden cases, control re-run on the development cases) so each
+  Thresholdout query and re-run compares runs from one cluster; the Leonardo round 0 (65336935, 1.10 A100-h) is kept
+  as `round0-leonardo.json` and not used. The development reference stays the mean of HX1's Leonardo control run and
+  the re-run; the cluster check of November 1 found no offset (−0.019, CI −0.076 to +0.028).
+- *Throttling:* Step 2 keeps at most 6 jobs queued (6 slots stay free for the rounds; at most 12 HX2 jobs in all). The
+  149 Step-2 jobs that were still pending were cancelled by exact ID (`step2-cancelled-20261127.txt`) and are
+  resubmitted under new batch names through the same controller; the 36 already running continue. The final test
+  submits in batches under the same cap. All four final arms stay on Galvani.
+- *Cost so far:* Step 2 evaluations take about 0.25 A100-hours each on Galvani, below the 0.28 assumed.

@@ -1,4 +1,5 @@
-"""HX2 development rounds (Step 3): one arm, 20 rounds, the HX2 controller, Leonardo debug QOS (HX1's cluster).
+"""HX2 development rounds (Step 3): one arm, 20 rounds, the HX2 controller. Galvani, one A100 per evaluation (moved
+from Leonardo debug QOS on Nov 27 at the owner's request; HX2_SITE=leonardo restores the original placement).
 
     .venv/bin/python lab/hx2/orchestrate.py round0       # control on the hidden cases + control re-run on dev cases
     .venv/bin/python lab/hx2/orchestrate.py rounds [N]   # rounds 1..N, resumes from data/hx2-20261127/rounds/
@@ -38,16 +39,24 @@ def step3_spent():
     return sum(v["gpu_h"] for v in json.loads(p.read_text()).values()) if p.exists() else 0.0
 
 
+SITE = os.environ.get("HX2_SITE", "galvani")  # owner, Nov 27: "shift then more runs to Galvani" (from round 1 on)
+
+
 def run(batch, jobs, gpus):
-    """Leonardo debug job; returns {name: record with bounds}, job id."""
+    """One evaluation per job on Galvani (default) or one Leonardo debug node; returns ({name: record}, job id)."""
+    def seed_of(n):
+        return SEEDS[n.rsplit("-", 1)[0] if n.endswith("-rr") else n]
+    if SITE == "galvani":
+        res, ids = S.gal_run(f"hx2-g-{batch[4:]}", jobs, LEDGER)
+        print(f"{batch}: galvani jobs {','.join(ids)}", flush=True)
+        return {n: with_bounds(r, seed_of(n)) for n, r in res.items()}, ",".join(ids)
     jid = S.leo_submit(batch, jobs, minutes=30, gpus=gpus)
     print(f"{batch}: job {jid}", flush=True)
     st, el = S.L.wait(jid)
     S.book(LEDGER, jid, S.L.gpu_hours(el, gpus), f"leonardo A100 ({gpus} GPUs, debug)")
     S.note(f"hx2 {batch}: {jid} {st} {el}")
     dst = S.L.pull(batch)
-    return {n: with_bounds(S.L.read_result(dst, n), SEEDS[n.rsplit('-', 1)[0] if n.endswith('-rr') else n])
-            for n, *_ in jobs}, jid
+    return {n: with_bounds(S.L.read_result(dst, n), seed_of(n)) for n, *_ in jobs}, jid
 
 
 def val(r):

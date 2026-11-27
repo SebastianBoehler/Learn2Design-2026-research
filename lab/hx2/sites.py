@@ -119,6 +119,31 @@ def gal_states(ids):
     return st
 
 
+GAL_CAP = int(os.environ.get("HX2_GAL_CAP", "12"))  # owner: at most 12 HX2 jobs on Galvani at once (Nov 27)
+
+
+def gal_mine(prefix="l2d-hx2-"):
+    """Number of this campaign's jobs in Galvani's queue (pending or running), by job-name prefix."""
+    out = G.retry(G.ssh, "squeue -u $USER -h -o %j")
+    return sum(1 for l in out.split() if l.startswith(prefix))
+
+
+def gal_run(batch, jobs, ledger, minutes=32, poll=60):
+    """Submit when the 12-job cap allows, wait for every job, book A100-hours, pull. Returns (results, ids)."""
+    while gal_mine() + len(jobs) > GAL_CAP:
+        time.sleep(poll)
+    ids = gal_submit(batch, jobs, minutes=minutes)
+    while True:
+        st = gal_states(ids)
+        if len(st) == len(ids) and all(s not in G.TERMINAL_WAIT for s, _ in st.values()):
+            break
+        time.sleep(poll)
+    for j, (s, sec) in st.items():
+        book(ledger, j, sec / 3600, "galvani A100 (1 GPU)")
+    dst = G.pull(batch)
+    return {n: G.read_result(dst, n) for n, *_ in jobs}, ids
+
+
 def book(ledger, key, gpu_h, hw):
     p = DATA / ledger
     d = json.loads(p.read_text()) if p.exists() else {}

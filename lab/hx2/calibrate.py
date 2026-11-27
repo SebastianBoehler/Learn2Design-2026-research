@@ -48,18 +48,37 @@ def job_list():
     return jobs
 
 
-def submit():
-    """Submits in chunks; resumable: names already in step2-jobs.json are skipped."""
+def submit(step2_cap=6, poll=120):
+    """Throttled (owner, Nov 27: at most 12 HX2 jobs on Galvani; 6 kept free for the HX2 rounds): keeps at most
+    step2_cap Step-2 jobs queued, books finished ones, resumable (names in step2-jobs.json are skipped)."""
+    import time
     rec = json.loads(JOBS.read_text()) if JOBS.exists() else dict(jobs={})
-    todo = [j for j in job_list() if j[0] not in rec["jobs"]]
-    for i in range(0, len(todo), 20):
-        chunk = todo[i:i + 20]
-        b = f"hx2-s2-b{len({v['batch'] for v in rec['jobs'].values()}):02d}"
-        ids = S.gal_submit(b, chunk, minutes=MINUTES)
-        for j, jid in zip(chunk, ids):
-            rec["jobs"][j[0]] = dict(id=jid, batch=b)
-        JOBS.write_text(json.dumps(rec, indent=1))
-        print(f"submitted {len(rec['jobs'])}/{len(job_list())}", flush=True)
+    while True:
+        todo = [j for j in job_list() if j[0] not in rec["jobs"]]
+        book_terminal(rec)
+        if not todo:
+            return
+        free = min(step2_cap - S.gal_mine("l2d-hx2-hx2-s2-"), S.GAL_CAP - S.gal_mine())
+        if free > 0:
+            chunk = todo[:free]
+            # fresh batch names: cancelled tasks keep their controller reservations (never reused)
+            b = f"hx2-s2-c{len({v['batch'] for v in rec['jobs'].values() if v['batch'].startswith('hx2-s2-c')}):03d}"
+            for j, jid in zip(chunk, S.gal_submit(b, chunk, minutes=MINUTES)):
+                rec["jobs"][j[0]] = dict(id=jid, batch=b)
+            JOBS.write_text(json.dumps(rec, indent=1))
+            print(f"{time.strftime('%H:%M')} submitted {len(rec['jobs'])}/{len(job_list())}, "
+                  f"{S.spent():.2f} A100-h booked", flush=True)
+        time.sleep(poll)
+
+
+def book_terminal(rec):
+    led = json.loads((S.DATA / LEDGER).read_text()) if (S.DATA / LEDGER).exists() else {}
+    ids = [v["id"] for v in rec["jobs"].values() if v["id"] not in led]
+    for k in range(0, len(ids), 100):
+        for jid, (st, sec) in S.gal_states(ids[k:k + 100]).items():
+            if st not in S.G.TERMINAL_WAIT:
+                S.book(LEDGER, jid, sec / 3600, "galvani A100 (1 GPU)")
+    return ids
 
 
 def wait(poll=600):
