@@ -90,16 +90,26 @@ def plan_mps_lowfi(budget=600):
     return lines
 
 
-def plan_det(eval_budget, ref_rate, lowfi_cost):
-    """D: budget mode, the same candidate and seed twice: steered c2 on GPUs 0 and 1 (solo), long c4 packed twice on
-    GPU 2 and once solo on GPU 3 (determinism across packing)."""
+def plan_det(eval_budget, ref_rate, lowfi_cost, copy_root=f"{RCACHE}/shared-copy"):
+    """D: budget mode, the same candidate and seed twice: steered c2 on GPUs 0 and 1 (solo; GPU 1 reads a byte copy of
+    the shared cache at another path, a cache-portability check), long c4 packed twice on GPU 2 and once solo on
+    GPU 3 (determinism across packing)."""
     x = f"--eval-budget {eval_budget} --ref-rate {ref_rate} --lowfi-cost {json.dumps(lowfi_cost, separators=(',', ':'))}"
     sh = f"{RCACHE}/shared"
     return ["0 1 det-steered-c2-a 2400 " + ev("steered", "c2", 600, sh, x),
-            "1 1 det-steered-c2-b 2400 " + ev("steered", "c2", 600, sh, x),
+            "1 1 det-steered-c2-b 2400 " + ev("steered", "c2", 600, copy_root or sh, x),
             "2 1 det-long-c4-p0 2400 " + ev("long", "c4", 600, sh, x),
             "2 1 det-long-c4-p1 2400 " + ev("long", "c4", 600, sh, x),
             "3 1 det-long-c4-solo 2400 " + ev("long", "c4", 600, sh, x)]
+
+
+def plan_det_xla(eval_budget, ref_rate, lowfi_cost):
+    """D follow-up under XLA_FLAGS=--xla_gpu_deterministic_ops=true (set at submit): each candidate twice, solo."""
+    x = f"--eval-budget {eval_budget} --ref-rate {ref_rate} --lowfi-cost {json.dumps(lowfi_cost, separators=(',', ':'))}"
+    sh = f"{RCACHE}/shared"
+    return [f"{g} 1 detx-{c}-{t}-{r} 1800 " + ev(c, t, 600, sh, x)
+            for g, (c, t, r) in enumerate((("steered", "c2", "a"), ("steered", "c2", "b"), ("long", "c4", "a"),
+                                           ("long", "c4", "b")))]
 
 
 def sync():

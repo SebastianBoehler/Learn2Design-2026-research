@@ -11,8 +11,10 @@ _spec.loader.exec_module(_hx1)
 HX1_TASK, parse = _hx1.TASK, _hx1.parse  # parse: same answer format
 
 # Filled from the HX3 checks; the brief states the official (cold) clock and the screen's (cached) clock separately.
-TIMING = dict(budget_min=10, first_eval_cold_s=150, first_eval_warm_s=60, full_batch_s=0.35,
-              lowfi_cost={5: 0.1, 10: 0.2, 25: 0.5})
+# Leonardo A100-64GB, Nov 27 (data/hx3-checks-20261127): first full evaluation 112-143 s cold, 23-25 s from a warm
+# same-topology cache; low-fi per-row cost vs 50 frequencies 0.11 / 0.20 / 0.51 (mean of four topologies).
+TIMING = dict(budget_min=10, first_eval_cold_s=140, first_eval_warm_s=25, full_batch_s=0.37,
+              lowfi_cost={5: 0.11, 10: 0.20, 25: 0.51})
 
 HX1_SCORE = """Your score: the best feasible merit the harness sees by 15 minutes of wall clock on one A100,
 averaged over two development topologies (other, held-out topologies are used later). Engine construction and XLA
@@ -24,8 +26,8 @@ is the objective: the leaders are near -0.87 by 15 minutes, and best-so-far only
 deep by minute {budget_min} rarely catches up. Engine construction and compile count against the budget. In
 development screens a shared compile cache brings the first full evaluation to about {first_eval_warm_s} s; on the
 official clock nothing is cached and it takes about {first_eval_cold_s} s, so do not spend the first minutes waiting
-for a schedule that assumes the cache. Several runs may share one GPU in screens; read ctx.elapsed()/ctx.remaining()
-instead of assuming a fixed throughput (in fixed-evaluation-budget screens they count evaluations, not seconds)."""
+for a schedule that assumes the cache. Read ctx.elapsed()/ctx.remaining() instead of assuming a fixed throughput
+(in fixed-evaluation-budget screens they count evaluations, not seconds)."""
 
 HX3_SECTION = """
 ## HX3 recommended structure (deep early; evidence, not dogma)
@@ -33,7 +35,7 @@ HX3_SECTION = """
   row (nfreq 5: {c5:.2f}, nfreq 25: {c25:.2f}) and ranks locked library transplants almost exactly as the 50-point merit
   does. Stage 2 re-ranks the survivors at full fidelity and refines them with ctx.eval_z; only full evaluations are
   scored, so finish stage 1 early enough for the full refinement to reach depth before minute {budget_min}. Each nfreq
-  compiles its own engine on first use: use one low-fi grid, not three.
+  compiles its own engine on first use (about 20 s cached, 100 s cold): use one low-fi grid, not three.
 - Deep design class. Every deep design we know is a series-arm circulator interferometer: the carrier passes two
   (best case three) kilometre arms at the 3.5 MW limit in series through a directional beamsplitter, a second
   circulator extracts the signal, and light mirrors on megawatt arms give internal ponderomotive squeezing. Injected

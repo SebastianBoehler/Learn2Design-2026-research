@@ -112,9 +112,10 @@ def lowfi_table():
 
 
 def det_table():
-    r = runs("d-det")
+    r = {**runs("d-det"), **runs("d-detx")}  # d-detx: XLA_FLAGS=--xla_gpu_deterministic_ops=true
     pairs = [("det-steered-c2-a", "det-steered-c2-b"), ("det-long-c4-p0", "det-long-c4-p1"),
-             ("det-long-c4-p0", "det-long-c4-solo")]
+             ("det-long-c4-p0", "det-long-c4-solo"), ("detx-steered-c2-a", "detx-steered-c2-b"),
+             ("detx-long-c4-a", "detx-long-c4-b")]
     out = []
     for a, b in pairs:
         if a in r and b in r:
@@ -133,7 +134,7 @@ def main():
     pack_rows, pack_summ = pack_table(cost)
     det = det_table()
     summary = dict(lowfi_cost_mean=cost, cache=cache_summ, packing=pack_summ, lowfi=lowfi, determinism=det,
-                   smi={b: {g: smi(b, g) for g in range(4)} for b in ("a-solo", "a-pack", "ac-mps-lowfi", "d-det")})
+                   smi={b: {g: smi(b, g) for g in range(4)} for b in ("a-solo", "a-pack", "ac-mps-lowfi", "d-det", "d-detx")})
     (DATA / "summary.json").write_text(json.dumps(dict(summary, cache_rows=cache_rows, pack_rows=pack_rows), indent=1))
     print("== B compile cache (wall s from clock start; probe candidate) ==")
     for row in cache_rows:

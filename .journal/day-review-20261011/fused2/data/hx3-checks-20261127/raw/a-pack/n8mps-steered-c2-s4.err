@@ -1,0 +1,28 @@
+UIFOProblem topology seed: 650941223
+/leonardo_work/AIFAC_P02_1675/l2d/venv/lib/python3.11/site-packages/jax/_src/compiler.py:783: UserWarning: Error reading persistent compilation cache entry for 'jit_broadcast_in_dim': error: Error -5 while decompressing data: incomplete or truncated stream
+  warnings.warn(
+/leonardo_work/AIFAC_P02_1675/l2d/venv/lib/python3.11/site-packages/jax/_src/compiler.py:783: UserWarning: Error reading persistent compilation cache entry for 'jit_broadcast_in_dim': error: Error -3 while decompressing data: unknown compression method
+  warnings.warn(
+/leonardo_work/AIFAC_P02_1675/l2d/venv/lib/python3.11/site-packages/jax/_src/compiler.py:783: UserWarning: Error reading persistent compilation cache entry for 'jit__squeeze': error: Error -5 while decompressing data: incomplete or truncated stream
+  warnings.warn(
+/leonardo_work/AIFAC_P02_1675/l2d/venv/lib/python3.11/site-packages/jax/_src/compiler.py:783: UserWarning: Error reading persistent compilation cache entry for 'jit__broadcast_arrays': error: Error -5 while decompressing data: incomplete or truncated stream
+  warnings.warn(
+/leonardo_work/AIFAC_P02_1675/l2d/venv/lib/python3.11/site-packages/jax/_src/compiler.py:783: UserWarning: Error reading persistent compilation cache entry for 'jit_ravel': error: Error -3 while decompressing data: unknown compression method
+  warnings.warn(
+/leonardo_work/AIFAC_P02_1675/l2d/venv/lib/python3.11/site-packages/jax/_src/compiler.py:783: UserWarning: Error reading persistent compilation cache entry for 'jit_convert_element_type': error: Error -5 while decompressing data: incomplete or truncated stream
+  warnings.warn(
+/leonardo_work/AIFAC_P02_1675/l2d/src/differometor-fast/src/differometor_fast/uifo.py:237: UserWarning: differometor_fast is verified on size-3 UIFO with 50 frequencies; got n_frequencies != 50
+  return patch_uifo_problem(prob, kind, share_core=share_core, carrier_refine=carrier_refine,
+/leonardo_work/AIFAC_P02_1675/l2d/src/differometor-fast/src/differometor_fast/uifo.py:190: UserWarning: differometor_fast is verified for 1 carrier sweep row and 50 signal sweep rows; got 1 and 10
+  check_problem_scope(problem, allow_unverified)
+/leonardo_work/AIFAC_P02_1675/l2d/src/differometor-fast/src/differometor_fast/uifo.py:202: UserWarning: differometor_fast is verified on size-3 UIFO with 50 frequencies; got n_frequencies != 50
+  core = make_eval_core(problem, kind, share_core, carrier_refine, core_refine, allow_unverified, engine,
+/leonardo_work/AIFAC_P02_1675/l2d/src/differometor-fast/src/differometor_fast/uifo.py:132: UserWarning: differometor_fast is verified for 1 carrier sweep row and 50 signal sweep rows; got 1 and 10
+  check_problem_scope(problem, allow_unverified, kind)
+W1127 15:47:36.094688  264021 bfc_allocator.cc:502] Allocator (GPU_0_bfc) ran out of memory trying to allocate 6.99GiB (rounded to 7501359360)requested by op 
+If the cause is memory fragmentation maybe the environment variable 'TF_GPU_ALLOCATOR=cuda_malloc_async' will improve the situation. 
+Current allocation summary follows.
+Current allocation summary follows.
+W1127 15:47:36.095072  264021 bfc_allocator.cc:513] ______________________________________________________________________________________________******
+E1127 15:47:36.095091  264021 pjrt_stream_executor_client.cc:2111] Execution of replica 0 failed: RESOURCE_EXHAUSTED: Out of memory while trying to allocate 6.99GiB. [tf-allocator-allocation-error='']
+FDHBBHADF-SSSSSLLSLDLS: error best None at {'300': None, '600': None} evals 0
