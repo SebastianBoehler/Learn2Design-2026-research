@@ -145,10 +145,15 @@ def one_round(rnd, recs, r0):
     mode, detail = K.next_mode(recs)
     prompt = (f"{task_text(controls_text())}\n{P.RULES}\n{P.archive(recs)}\n\nPropose your method for round {rnd} "
               f"of {ROUNDS}.{P.instruction(mode, detail, recs)}")
-    w = llm.call(prompt, WORKER, SYSTEM, f"worker:hx2:r{rnd}")
+    pp = OUT / f"r{rnd:02d}.proposal.json"  # saved before any job, so a restart reuses the proposal and its jobs
+    if pp.exists():
+        w = json.loads(pp.read_text())
+    else:
+        w = {k: v for k, v in llm.call(prompt, WORKER, SYSTEM, f"worker:hx2:r{rnd}").items() if k != "envelope"}
+        OUT.mkdir(parents=True, exist_ok=True)
+        pp.write_text(json.dumps(w))
     title, mech, code = parse(w["text"])
     cand = OUT / f"r{rnd:02d}.py"
-    OUT.mkdir(parents=True, exist_ok=True)
     cand.write_text(code or "")
     sha = hashlib.sha256((code or "").encode()).hexdigest()
     rec = dict(round=rnd, mode=mode, detail=detail, prompt=prompt, response=w["text"], worker_cost=w["cost"],

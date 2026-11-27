@@ -130,9 +130,15 @@ def gal_mine(prefix="l2d-hx2-"):
 
 def gal_run(batch, jobs, ledger, minutes=32, poll=60):
     """Submit when the 12-job cap allows, wait for every job, book A100-hours, pull. Returns (results, ids)."""
-    while gal_mine() + len(jobs) > GAL_CAP:
-        time.sleep(poll)
-    ids = gal_submit(batch, jobs, minutes=minutes)
+    pend = DATA / "pending" / f"{batch}.json"
+    if pend.exists():  # resume after a transport failure: wait on the jobs already submitted
+        ids = json.loads(pend.read_text())["ids"]
+    else:
+        while gal_mine() + len(jobs) > GAL_CAP:
+            time.sleep(poll)
+        ids = gal_submit(batch, jobs, minutes=minutes)
+        pend.parent.mkdir(parents=True, exist_ok=True)
+        pend.write_text(json.dumps(dict(ids=ids, jobs=[j[0] for j in jobs])))
     while True:
         st = gal_states(ids)
         if len(st) == len(ids) and all(s not in G.TERMINAL_WAIT for s, _ in st.values()):

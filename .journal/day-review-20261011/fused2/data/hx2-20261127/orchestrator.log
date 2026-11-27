@@ -1,0 +1,108 @@
+hx2-r00: job 65336935
+{
+ "job": "65336935",
+ "hidden": {
+  "r3-c5": -0.060837492973507816,
+  "r3-c8": -0.11323650261442658
+ },
+ "dev_runs": {
+  "r3-c2": [
+   -0.3340287451918939,
+   -0.34341328549773226
+  ],
+  "r3-c4": [
+   0.08762285687867077,
+   0.10740189907378389
+  ]
+ }
+}
+hx2-r01: job 65337445
+hx2-r00: galvani jobs 3171667,3171668,3171669,3171670
+{
+ "job": "3171667,3171668,3171669,3171670",
+ "hidden": {
+  "r3-c5": -0.10697713083808019,
+  "r3-c8": -0.12294192879900706
+ },
+ "dev_runs": {
+  "r3-c2": [
+   -0.3340287451918939,
+   -0.34816708805752095
+  ],
+  "r3-c4": [
+   0.08762285687867077,
+   -0.05621990027592903
+  ]
+ }
+}
+hx2-r01: galvani jobs 3171809,3171810,3171811,3171812
+hx2-r01-rr: galvani jobs 3171861,3171862
+r01 free: B1 novel=True [LOCK] Lock-preserving transplant halving: tunings frozen while the -> -0.3817748278597044 signal=False incumbent=False line=None
+after r01: step 3 3.62 A100-h, HX2 total 24.77, USD 0.15
+hx2-r02: galvani jobs 3171998,3171999,3172000,3172001
+hx2-r02-rr: galvani jobs 3172069,3172070
+r02 free: B2 novel=True [LOCK] Lock-snapped transplant race with a lock-width tuning chart  -> 0.46471805090357754 signal=True incumbent=True line=None
+after r02: step 3 5.14 A100-h, HX2 total 29.55, USD 0.27
+hx2-r03: galvani jobs 3172317,3172318,3172319,3172320
+hx2-r03-rr: galvani jobs 3172479,3172480
+r03 exploit: B3 novel=True [LIB] Lock-snapped transplant race with donor-diverse selection, a -> 0.37372616531126657 signal=True incumbent=True line=None
+after r03: step 3 6.65 A100-h, HX2 total 34.34, USD 0.35
+hx2-r04: galvani jobs 3172613,3172614,3172615,3172616
+hx2-r04-rr: galvani jobs 3172660,3172661
+r04 exploit: B4 novel=True [LOCK] Lock-snapped transplant race with a near-frozen-tuning first -> 0.2605692056664776 signal=True incumbent=False line=None
+after r04: step 3 8.16 A100-h, HX2 total 38.87, USD 0.45
+hx2-r05: galvani jobs 3172687,3172688,3172689,3172690
+r05 exploit: B4 novel=False [LOCK] Lock-snapped transplant race with per-row backtracking Adam  -> 0.8484646319794307 signal=True incumbent=None line=None
+after r05: step 3 9.17 A100-h, HX2 total 41.39, USD 0.56
+hx2-r06: galvani jobs 3172759,3172760,3172761,3172762
+hx2-r06-rr: galvani jobs 3172833,3172834
+r06 explore: B4 novel=False [POP] Component-block estimation-of-distribution search with Lamar -> -0.3311476260461491 signal=False incumbent=False line=1
+after r06: step 3 10.68 A100-h, HX2 total 46.17, USD 0.65
+hx2-r07: galvani jobs 3172927,3172928,3172929,3172930
+hx2-r07-rr: galvani jobs 3173097,3173098
+r07 nurture: B1 novel=False [POP] Frozen-lock halving, then block-recombination EDA with donor -> -0.42148532852839327 signal=False incumbent=False line=1
+after r07: step 3 12.19 A100-h, HX2 total 50.71, USD 0.75
+hx2-r08: galvani jobs 3173437,3173438,3173439,3173440
+hx2-r08-rr: galvani jobs 3173515,3173516
+r08 nurture: B1 novel=False [POP] Frozen-lock block-EDA with deepening bursts and stall-trigge -> -0.4229767278904906 signal=False incumbent=False line=1
+after r08: step 3 13.70 A100-h, HX2 total 55.24, USD 0.85
+hx2-r09: galvani jobs 3173627,3173628,3173629,3173630
+hx2-r09-rr: galvani jobs 3173685,3173686
+r09 exploit: B4 novel=False [LOCK] Lock-snapped transplant race with a frozen-resonance first p -> -0.07206587753392711 signal=True incumbent=True line=None
+after r09: step 3 15.21 A100-h, HX2 total 59.78, USD 0.95
+galvani transport retry 1: Command '['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20', 'mlcloud-galvani', 'sacct -X -n -P -j 3173745,3173746,3173747,3173748 -o JobID,State,Elapsed']' timed out after 180 seconds
+galvani transport retry 2: ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20', 'mlcloud-galvani', 'sacct -X -n -P -j 3173745,3173746,3173747,3173748 -o JobID,State,Elapsed']: 255 ssh: connect to host galvani-login.mlcloud
+galvani transport retry 3: ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20', 'mlcloud-galvani', 'sacct -X -n -P -j 3173745,3173746,3173747,3173748 -o JobID,State,Elapsed']: 255 ssh: connect to host galvani-login.mlcloud
+galvani transport retry 4: ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20', 'mlcloud-galvani', 'sacct -X -n -P -j 3173745,3173746,3173747,3173748 -o JobID,State,Elapsed']: 255 ssh: connect to host galvani-login.mlcloud
+galvani transport retry 5: ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20', 'mlcloud-galvani', 'sacct -X -n -P -j 3173745,3173746,3173747,3173748 -o JobID,State,Elapsed']: 255 ssh: connect to host galvani-login.mlcloud
+Traceback (most recent call last):
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/hx2/orchestrate.py", line 217, in <module>
+    {"round0": round0, "replay-v2": replay_v2, "rounds": lambda: rounds(int(sys.argv[2]) if len(sys.argv) > 2 else ROUNDS)}[sys.argv[1]]()
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/hx2/orchestrate.py", line 217, in <lambda>
+    {"round0": round0, "replay-v2": replay_v2, "rounds": lambda: rounds(int(sys.argv[2]) if len(sys.argv) > 2 else ROUNDS)}[sys.argv[1]]()
+                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/hx2/orchestrate.py", line 211, in rounds
+    recs.append(one_round(rnd, recs, r0))
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/hx2/orchestrate.py", line 166, in one_round
+    res, rec["job"] = run(f"hx2-r{rnd:02d}", [(c, s, str(cand), BUDGET, None) for c, s in DEV + HIDDEN], 4)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/hx2/orchestrate.py", line 50, in run
+    res, ids = S.gal_run(f"hx2-g-{batch[4:]}", jobs, LEDGER)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/hx2/sites.py", line 137, in gal_run
+    st = gal_states(ids)
+         ^^^^^^^^^^^^^^^
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/hx2/sites.py", line 114, in gal_states
+    out = G.retry(G.ssh, f"sacct -X -n -P -j {','.join(ids)} -o JobID,State,Elapsed")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/hx1/cluster_galvani.py", line 36, in retry
+    return f(*a, **k)
+           ^^^^^^^^^^
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/hx1/cluster_galvani.py", line 30, in ssh
+    return sh([*SSH, HOST, remote], timeout, check)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/hx1/cluster_galvani.py", line 25, in sh
+    raise RuntimeError(f"{cmd}: {p.returncode} {p.stderr[-800:]}")
+RuntimeError: ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20', 'mlcloud-galvani', 'sacct -X -n -P -j 3173745,3173746,3173747,3173748 -o JobID,State,Elapsed']: 255 ssh: connect to host galvani-login.mlcloud.uni-tuebingen.de port 2221: Operation timed out
+
