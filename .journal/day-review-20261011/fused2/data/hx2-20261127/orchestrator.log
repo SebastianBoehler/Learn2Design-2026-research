@@ -106,3 +106,76 @@ Traceback (most recent call last):
     raise RuntimeError(f"{cmd}: {p.returncode} {p.stderr[-800:]}")
 RuntimeError: ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20', 'mlcloud-galvani', 'sacct -X -n -P -j 3173745,3173746,3173747,3173748 -o JobID,State,Elapsed']: 255 ssh: connect to host galvani-login.mlcloud.uni-tuebingen.de port 2221: Operation timed out
 
+=== resume Fri Nov 27 15:47:40 CET 2026: round 10 only, then v3 ===
+hx2-r10: galvani jobs 3173745,3173746,3173747,3173748
+hx2-r10-rr: galvani jobs 3173828,3173829
+r10 exploit: B1 novel=False [MF] (title lost: the orchestrator stopped during the Galvani out -> -0.46425056782742047 signal=True incumbent=True line=None
+after r10: step 3 16.72 A100-h, HX2 total 65.08, USD 1.04
+=== v3 committed fee09152; rounds 11-20 Fri Nov 27 16:57:29 CET 2026 ===
+hx2-r11: galvani jobs 3173963,3173964,3173965,3173966
+r11 exploit: B1 novel=False [LOCK] Incumbent frozen-lock halving with a damped tuning learning  -> 0.038630576795735144 signal=False incumbent=None line=None
+after r11: step 3 17.73 A100-h, HX2 total 69.12, USD 1.12
+hx2-r12: galvani jobs 3174044,3174045,3174046,3174047
+r12 exploit: B1 novel=False [LOCK] Frozen-lock halving with a hedged release (each survivor kee -> -0.46154612809837225 signal=True incumbent=None line=None
+after r12: step 3 18.74 A100-h, HX2 total 71.64, USD 1.19
+hx2-r13: galvani jobs 3174093,3174094,3174095,3174096
+r13 explore: B4 novel=False [POP] Population Rprop with per-row monotone backtracking and bloc -> 0.9924467108985768 signal=False incumbent=None line=2
+after r13: step 3 19.75 A100-h, HX2 total 74.16, USD 1.29
+hx2-r14: galvani jobs 3174220,3174221,3174222,3174223
+r14 nurture: B4 novel=False [LOCK] Lock-preserving population Rprop with halving culls, block-c -> 1.153038801367475 signal=False incumbent=None line=2
+after r14: step 3 20.76 A100-h, HX2 total 75.16, USD 1.39
+hx2-r15: galvani jobs 3174235,3174236,3174237,3174238
+r15 nurture: B1 novel=False [LOCK] Frozen-lock population iRprop in the sigmoid chart, with tim -> 0.24887798170162662 signal=False incumbent=None line=2
+after r15: step 3 21.76 A100-h, HX2 total 76.17, USD 1.50
+hx2-r16: galvani jobs 3174278,3174279,3174280,3174281
+r16 exploit: B1 novel=False [MF] Frozen-lock transplant halving with a per-row learning-rate  -> -0.4423208517768005 signal=False incumbent=None line=None
+after r16: step 3 22.77 A100-h, HX2 total 78.44, USD 1.58
+hx2-r17: galvani jobs 3174293,3174294,3174295,3174296
+r17 exploit: B1 novel=False [MF] Frozen-lock transplant halving with a wider gradient-ranked  -> -0.46063900282539716 signal=False incumbent=None line=None
+after r17: step 3 23.78 A100-h, HX2 total 79.45, USD 1.65
+hx2-r18: galvani jobs 3174318,3174319,3174320,3174321
+r18 explore: B4 novel=False [QN] Few-lineage steepest descent with 64-point parallel line sea -> 1.9576275216996075 signal=False incumbent=None line=3
+after r18: step 3 24.80 A100-h, HX2 total 80.46, USD 1.73
+galvani transport retry 1: ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20', 'mlcloud-galvani', 'sacct -X -n -P -j 3174426,3174427,3174428,3174429 -o JobID,State,Elapsed']: 255 ssh: connect to host galvani-login.mlcloud
+galvani transport retry 2: ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20', 'mlcloud-galvani', 'sacct -X -n -P -j 3174426,3174427,3174428,3174429 -o JobID,State,Elapsed']: 255 ssh: connect to host galvani-login.mlcloud
+galvani transport retry 3: ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20', 'mlcloud-galvani', 'sacct -X -n -P -j 3174426,3174427,3174428,3174429 -o JobID,State,Elapsed']: 255 ssh: connect to host galvani-login.mlcloud
+galvani transport retry 4: ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20', 'mlcloud-galvani', 'sacct -X -n -P -j 3174426,3174427,3174428,3174429 -o JobID,State,Elapsed']: 255 ssh: connect to host galvani-login.mlcloud
+galvani transport retry 5: ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20', 'mlcloud-galvani', 'sacct -X -n -P -j 3174426,3174427,3174428,3174429 -o JobID,State,Elapsed']: 255 ssh: connect to host galvani-login.mlcloud
+Traceback (most recent call last):
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/hx2/orchestrate.py", line 236, in <module>
+    {"round0": round0, "replay-v2": replay_v2, "rounds": lambda: rounds(int(sys.argv[2]) if len(sys.argv) > 2 else ROUNDS)}[sys.argv[1]]()
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/hx2/orchestrate.py", line 236, in <lambda>
+    {"round0": round0, "replay-v2": replay_v2, "rounds": lambda: rounds(int(sys.argv[2]) if len(sys.argv) > 2 else ROUNDS)}[sys.argv[1]]()
+                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/hx2/orchestrate.py", line 230, in rounds
+    recs.append(one_round(rnd, recs, r0))
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/hx2/orchestrate.py", line 182, in one_round
+    res, rec["job"] = run(f"hx2-r{rnd:02d}", [(c, s, str(cand), BUDGET, None) for c, s in DEV + HIDDEN], 4)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/hx2/orchestrate.py", line 50, in run
+    res, ids = S.gal_run(f"hx2-g-{batch[4:]}", jobs, LEDGER)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/hx2/sites.py", line 143, in gal_run
+    st = gal_states(ids)
+         ^^^^^^^^^^^^^^^
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/hx2/sites.py", line 114, in gal_states
+    out = G.retry(G.ssh, f"sacct -X -n -P -j {','.join(ids)} -o JobID,State,Elapsed")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/hx1/cluster_galvani.py", line 37, in retry
+    return f(*a, **k)
+           ^^^^^^^^^^
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/hx1/cluster_galvani.py", line 31, in ssh
+    return sh([*SSH, HOST, remote], timeout, check)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/hx1/cluster_galvani.py", line 26, in sh
+    raise RuntimeError(f"{cmd}: {p.returncode} {p.stderr[-800:]}")
+RuntimeError: ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20', 'mlcloud-galvani', 'sacct -X -n -P -j 3174426,3174427,3174428,3174429 -o JobID,State,Elapsed']: 255 ssh: connect to host galvani-login.mlcloud.uni-tuebingen.de port 2221: Operation timed out
+
+=== resume Fri Nov 27 23:50:31 CET 2026 (galvani-login2) ===
+hx2-r19: galvani jobs 3174426,3174427,3174428,3174429
+r19 nurture: B4 novel=False [MF] Screened-then-line-searched frozen-lock lineages (Adam-ranke -> 0.6892701694915959 signal=False incumbent=None line=3
+after r19: step 3 25.81 A100-h, HX2 total 81.47, USD 1.86
+hx2-r20: galvani jobs 3174890,3174891,3174892,3174893
+r20 nurture: B4 novel=False [QN] Frozen-lock lineages with non-monotone parallel step-size en -> 0.41006712294217595 signal=False incumbent=None line=3
+after r20: step 3 26.82 A100-h, HX2 total 82.49, USD 1.96
