@@ -122,6 +122,23 @@ environment and the lane chain before the screen queue starts.
   every arm and ctl on the same nine; c2 is reported as not run. Queue: 54 lines (6 arms × 9 cases), cap 46 launches.
 - Spent before the screen: about 3.8 A100-hours on Leonardo and 2.5 on Galvani.
 
+## Third deviation, during the screen (November 28, 00:20 CET)
+
+Galvani was unreachable from the operator's machine from about 15:10 to 23:55 on November 27 (login1 down; the alias
+now points to login2); the lane chain kept running on the cluster. On reconnecting:
+- *R4 c3, c5, c7 and c10 never start on Galvani,* like c2: in every arm (ctl, global, never, thr03) the process prints
+  nothing after the seed lines, uses about 14 CPU-minutes in two hours (healthy runs use about 55) and is killed by
+  the job timer at 4:45 with an empty Python stack. On Leonardo all ten cases ran (H2H, the smoke).
+- *ctl-r4-c4 and global-r4-c4 were cut off* at 0.75 and 0.80 of the budget by the same timer (start-up on their nodes
+  took over an hour); never-r4-c4 finished. Under the protocol they are missing, not rerun, so c4 has no matched ctl.
+- *Action, at 00:20 CET:* the queue lines not yet launched for c3, c4, c5, c7 and c10 were removed under the queue
+  lock (`tasks.orig.txt` kept) so no further run is started that cannot finish or cannot be paired, and the launch cap
+  went from 46 to 44 to stay inside 210 A100-hours (135.5 Galvani A100-hours booked by then, running jobs included).
+  Five jobs already running on those cases (thr03 c3, c5, c7, c10 and never c10) are expected to be killed at 4:45;
+  they were not cancelled, because cancelling released jobs needs explicit approval.
+- Paired comparisons with ctl are therefore possible on at most four cases (c1, c6, c8, c9). The readout is unchanged
+  and reports whatever pairs exist; an interim readout was run at 00:20 on 11 finished runs.
+
 ## Readout (`lab/ct1/readout.py`, committed with this protocol)
 
 - At 15, 30, 60, 120 and 240 minutes on the run's objective clock: mean best feasible loss per arm; paired differences

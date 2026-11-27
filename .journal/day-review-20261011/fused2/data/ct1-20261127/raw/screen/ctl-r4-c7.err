@@ -1,0 +1,16 @@
+UIFOProblem topology seed: 837922359
+Random seed: 1088877625
+Fatal Python error: Aborted
+
+Current thread 0x00007fb96dfc0680 (most recent call first):
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/exp123-gentle-refinement-20260916-235735-fecfe302/venv/lib64/python3.11/site-packages/jax/_src/api.py", line 3130 in block_until_ready
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/ct1/fused2/s2ftx.py", line 193 in _warmup
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/ct1/src/algo.py", line 48 in _warmup
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/ct1/fused2/s2ftx.py", line 146 in optimize
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/ct1/fused2/fused_runner.py", line 162 in main
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/ct1/src/runner.py", line 61 in main
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/ct1/src/runner.py", line 65 in <module>
+
+Extension modules: numpy._core._multiarray_umath, numpy.linalg._umath_linalg, jaxlib.cpu_feature_guard, numpy.random._common, numpy.random.bit_generator, numpy.random._bounded_integers, numpy.random._pcg64, numpy.random._generator, numpy.random._mt19937, numpy.random._philox, numpy.random._sfc64, numpy.random.mtrand, PIL._imaging, kiwisolver._cext (total: 14)
+timeout: the monitored command dumped core
+exit 124
