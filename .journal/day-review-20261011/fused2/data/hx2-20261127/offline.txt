@@ -1,0 +1,50 @@
+HX2 Step 1 offline measures over 40 HX1 candidates (development runs, Round 3 c2/c4, 15 min)
+long: 20 candidates, 4 labelled families (dominant ('MF', 12)), lock-race scaffold 20/20, coarse grids 3/20, mean pairwise AST similarity 0.18, mean pairwise final-design distance 0.208, curve 0.282
+   mean pairwise code-embedding cosine 0.967
+   lock-race share by label: LIB 1/1, LOCK 6/6, MF 12/12, POP 1/1
+steered: 20 candidates, 12 labelled families (dominant ('MF', 6)), lock-race scaffold 18/20, coarse grids 10/20, mean pairwise AST similarity 0.05, mean pairwise final-design distance 0.460, curve 0.413
+   mean pairwise code-embedding cosine 0.890
+   lock-race share by label: CHART 1/2, DYN 1/1, FLOOD 1/1, GEN 1/1, GLOBAL 1/1, LIB 2/2, LOCK 1/1, MF 6/6, POP 2/2, QN 0/1, READOUT 1/1, SURR 1/1
+single-task gains (mean deeper than the library control, one case not): steered-r03, steered-r04, steered-r08, steered-r15
+closest final designs (nearest-neighbour RMS unit distance): long-r03 0.040, long-r04 0.040, long-r16 0.044, long-r20 0.044, long-r11 0.048, long-r14 0.048, long-r12 0.053, long-r07 0.057
+per candidate: name family dev | gain mean/worst | top share | AST max | emb max | lock-race lowfi | consts
+  long-r01    LOCK    +0.176 | +0.299/+0.542 | n/a | 0.14 | 0.959 | 1 0 | 24
+  steered-r01 LOCK    +0.362 | +0.485/+0.781 | n/a | 0.06 | 0.943 | 1 0 | 44
+  long-r02    MF      -0.277 | -0.154/-0.042 | 0.86 | 0.14 | 0.973 | 1 0 | 34
+  steered-r02 MF      -0.445 | -0.322/-0.199 | 0.69 | 0.06 | 0.931 | 1 1 | 30
+  long-r03    LOCK    -0.192 | -0.069/-0.001 | 1.0 | 0.36 | 0.997 | 1 0 | 41
+  steered-r03 SURR    -0.174 | -0.050/+0.007 | 1.0 | 0.05 | 0.884 | 1 0 | 61
+  long-r04    MF      -0.271 | -0.147/-0.015 | 0.95 | 0.36 | 0.997 | 1 0 | 46
+  steered-r04 GLOBAL  -0.201 | -0.078/+0.053 | 1.0 | 0.07 | 0.943 | 1 1 | 50
+  long-r05    MF      -0.355 | -0.232/-0.084 | 0.82 | 0.97 | 1.000 | 1 0 | 49
+  steered-r05 READOUT -0.401 | -0.278/-0.097 | 0.83 | 0.07 | 0.904 | 1 1 | 35
+  long-r06    MF      -0.429 | -0.306/-0.153 | 0.75 | 1.00 | 1.000 | 1 0 | 50
+  steered-r06 DYN     -0.120 | +0.003/+0.259 | 1.0 | 0.07 | 0.948 | 1 0 | 29
+  long-r07    MF      -0.367 | -0.243/-0.093 | 0.81 | 0.70 | 0.999 | 1 0 | 48
+  steered-r07 POP     -0.410 | -0.287/-0.248 | 0.57 | 0.05 | 0.952 | 1 0 | 40
+  long-r08    LOCK    -0.438 | -0.315/-0.177 | 0.72 | 1.00 | 1.000 | 1 0 | 50
+  steered-r08 GEN     -0.155 | -0.032/+0.080 | 1.0 | 0.05 | 0.866 | 1 0 | 62
+  long-r09    POP     -0.395 | -0.272/-0.103 | 0.81 | 0.31 | 0.989 | 1 0 | 56
+  steered-r09 CHART   -0.348 | -0.225/-0.163 | 0.64 | 0.06 | 0.947 | 1 0 | 36
+  long-r10    MF      -0.439 | -0.315/-0.181 | 0.71 | 0.97 | 0.996 | 1 0 | 37
+  steered-r10 LIB     -0.323 | -0.199/-0.096 | 0.76 | 0.05 | 0.948 | 1 1 | 28
+  long-r11    MF      -0.448 | -0.325/-0.190 | 0.71 | 0.97 | 0.996 | 1 0 | 39
+  steered-r11 FLOOD   +0.467 | +0.590/+0.667 | n/a | 0.06 | 0.931 | 1 1 | 38
+  long-r12    LOCK    -0.509 | -0.386/-0.278 | 0.64 | 0.62 | 0.993 | 1 0 | 40
+  steered-r12 LIB     -0.284 | -0.161/-0.028 | 0.91 | 0.05 | 0.939 | 1 0 | 32
+  long-r13    LOCK    -0.429 | -0.306/-0.158 | 0.74 | 0.62 | 0.995 | 1 0 | 41
+  steered-r13 QN      +1.318 | +1.441/+1.802 | n/a | 0.05 | 0.924 | 0 0 | 29
+  long-r14    LOCK    -0.457 | -0.334/-0.191 | 0.71 | 0.40 | 0.995 | 1 0 | 51
+  steered-r14 MF      -0.537 | -0.413/-0.239 | 0.71 | 0.22 | 0.957 | 1 1 | 37
+  long-r15    MF      -0.448 | -0.325/-0.186 | 0.71 | 0.37 | 0.989 | 1 0 | 45
+  steered-r15 MF      -0.254 | -0.131/+0.011 | 1.0 | 0.18 | 0.985 | 1 1 | 41
+  long-r16    MF      -0.473 | -0.350/-0.214 | 0.69 | 0.33 | 0.997 | 1 0 | 42
+  steered-r16 MF      -0.482 | -0.359/-0.195 | 0.73 | 0.22 | 0.972 | 1 1 | 53
+  long-r17    LIB     -0.452 | -0.329/-0.166 | 0.75 | 0.31 | 0.997 | 1 0 | 43
+  steered-r17 POP     -0.073 | +0.050/+0.060 | n/a | 0.06 | 0.942 | 1 0 | 28
+  long-r18    MF      -0.463 | -0.340/-0.196 | 0.71 | 0.62 | 0.990 | 1 1 | 63
+  steered-r18 MF      -0.426 | -0.303/-0.103 | 0.83 | 0.15 | 0.985 | 1 1 | 46
+  long-r19    MF      -0.451 | -0.328/-0.157 | 0.76 | 0.62 | 0.997 | 1 1 | 63
+  steered-r19 MF      -0.527 | -0.404/-0.249 | 0.69 | 0.18 | 0.981 | 1 1 | 43
+  long-r20    MF      -0.477 | -0.354/-0.209 | 0.7 | 0.61 | 0.997 | 1 1 | 55
+  steered-r20 CHART   +1.313 | +1.436/+1.689 | n/a | 0.07 | 0.948 | 0 0 | 22
