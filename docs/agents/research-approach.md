@@ -329,6 +329,14 @@ do not establish the hidden sampling law or predict leaderboard rank.
   costs 0.06. S2fTX itself trails seament by 0.38 (0/10). 1500-step start effects do not predict four-hour depth
   here; the gap to rank 1 is in the main loop, not the start.
 
+- [HX1 agent search (Nov 27)](../research/2026-11-26-hx1-result.md): 40 agent-written search methods (two arms, one
+  with assigned families and a stagnation switch) all converged on the lock plus a successive-halving race over
+  library transplants; assigned families widened coverage (12 vs 4 families) but none outside that recipe competed.
+  Coarse 5–10-point frequency grids track the 50-point merit (correlation 0.999 on locked transplants) and make a
+  cheap screen: the best method (10-frequency racing) is 0.14 deeper than S2fTX at 30 minutes on the Round 4 seeds,
+  level with seament and still 0.42 behind asuka. Use coarse grids for screening; do not expect method search alone to
+  reach the leaders' 15-minute depth.
+
 - [Leonardo qualification (Oct 31)](../research/2026-10-31-leonardo-qualification.md): Leonardo computes the same
   objective (step-0 merits equal to 2e-9), but CUDA 12 and 13 builds round differently and optimisation amplifies it,
   so runs are not bit-reproducible across clusters and outcomes differ by a few hundredths. Four 8-CPU runs per
