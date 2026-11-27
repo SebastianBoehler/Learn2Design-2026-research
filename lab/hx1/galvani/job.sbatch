@@ -28,7 +28,7 @@ if [ "$HX1_MODE" = hx1 ]; then
     --budget-s "$HX1_BUDGET" --train $H/train-v1.json --require-gpu --out "$HX1_OUT/$HX1_NAME.json" \
     2> "$HX1_OUT/$HX1_NAME.err"
 else
-  timeout --signal=KILL $((B + 900)) $V fused_runner.py --k-steps 32 --commit-rows 4 --eval-equivalent --budget "$B" \
+  timeout --signal=KILL $((B + 1800)) $V fused_runner.py --k-steps 32 --commit-rows 4 --eval-equivalent --budget "$B" \
     --topology-seed "$HX1_SEED" --optimizer-seed "$HX1_OSEED" --out "$HX1_OUT/$HX1_NAME" \
     --library assets/lib-v4.json > "$HX1_OUT/$HX1_NAME.err" 2>&1
 fi

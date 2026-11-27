@@ -95,3 +95,22 @@ modules, the GPU and the runtime probe before any replicate round.
 - Development scores still come from two cases; the extension and replicate select on the same noise as HX1.
 - Fresh-set comparisons are one run per method and case. Different clusters are never pooled in one comparison.
 - The leaders' checkpoints are H100 runs and conservative upper bounds; our clock includes engine construction.
+
+## Deviations (dated)
+
+- *November 27, morning: ctl batch on Galvani failed at start.* `fresh-gal-b1` (3171209–3171218) exited in 1 s
+  because the Galvani copy lacked `assets/endpoint_library.json` (a hashed `fused_runner.py` source, 42d4af1f). Copied
+  and resubmitted unchanged as `fresh-gal-b3` (3171517–3171526). No result was seen.
+- *November 27, about 09:00: A moved to Galvani* (owner: "Also shift then more runs to Galvani"; the Leonardo normal
+  queue held the three 4-h jobs 65335926/28/30, which were cancelled while pending and never started). A now runs on
+  Galvani A100s, one per run: steered-r14 (unchanged, sha256 1abced0f…) **and** the H2H ctl configuration (S2fTX +
+  lib-v4, H2H flags, 14,400 s budget, the official Round 4 optimizer seeds) on the same ten Round 4 seeds, so the
+  primary pair is on matched hardware. Leonardo's existing H2H ctl curves and the leaders are reported only as labelled
+  references. Readout unchanged otherwise (15/30/60/120/240 minutes, paired differences, bootstrap intervals, win
+  counts). Galvani S2fTX runs get a kill margin of 1,800 s after the budget (was 900 s) and a 5:30 limit, because
+  four-hour fused_runner runs took up to about 4:10 wall time on Leonardo.
+- *Galvani cap raised to 140 A100-hours; at most 12 of this task's jobs on Galvani at once* (shared per-user cap).
+  The submitter waits for free slots: development rounds may use all 12, A and held-out stages at most 8.
+  If the cap binds, priority is A, then replicate 2's rounds and fresh-set stage, then B's fresh-set stage. B's fresh
+  stage runs on Galvani (with steered-r14, long-r12 and ctl from the Galvani fresh table) if the cap allows; otherwise
+  on Leonardo with its own references. The B round loop stays on Leonardo's debug QOS, which is moving.

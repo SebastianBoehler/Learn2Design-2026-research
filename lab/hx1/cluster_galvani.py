@@ -60,7 +60,14 @@ def sync_code():
                f"{HOST}:{R}/fused2/assets/"], timeout=600)
 
 
-def submit(batch, jobs, debug=False, minutes=45, mode="hx1"):
+def mine():
+    """Number of this task's queued or running Galvani jobs (names l2d-hx1-*); the owner's cap is 12 at once."""
+    out = retry(ssh, "squeue -u $USER -h -o %j")
+    return sum(1 for l in out.split() if l.startswith("l2d-hx1-"))
+
+
+def submit(batch, jobs, debug=False, minutes=45, mode="hx1", cap=12):
+    """Each job waits until fewer than cap of this task's jobs are queued or running (rounds use 12, others 8)."""
     """jobs: [(name, seed, local candidate path, budget)] (mode hx1) or [(name, seed, oseed, budget)] (mode s2ftx)."""
     cdir = DATA / "cands" / batch
     cdir.mkdir(parents=True, exist_ok=True)
@@ -80,6 +87,8 @@ def submit(batch, jobs, debug=False, minutes=45, mode="hx1"):
         name, seed, cand, bud = l.split()
         oseed, cand = (cand, "-") if mode == "s2ftx" else ("0", cand)
         task = f"{batch}-{name}"
+        while mine() >= cap:
+            time.sleep(120)
         # one sbatch attempt per task: a transport failure here is not retried (the ledger/reserve would refuse)
         out = ssh(f"bash {RSRC}/submit.sh {task} {mode} {name} {seed} {oseed} {cand} {bud} {RRUNS}/{batch} {t}",
                   timeout=240)

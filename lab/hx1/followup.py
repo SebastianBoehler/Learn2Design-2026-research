@@ -104,6 +104,28 @@ def conf4h_submit():
     print(ids)
 
 
+def conf4h_galvani():
+    """A on Galvani (owner, Nov 27): steered-r14 and the H2H ctl configuration at 4 h on the ten R4 seeds, one A100
+    each, interleaved so both arms progress together; at most 8 of these jobs at once (rounds keep 4 slots)."""
+    import cluster_galvani as G
+    p = cand_path("steered-r14")
+    pj = D1 / "conf4h-gal-jobs.json"
+    rec = json.loads(pj.read_text()) if pj.exists() else dict(jobs=[])
+    done = {j[2] for j in rec["jobs"]}
+    for c, t, o in R4:
+        for kind in ("steered-r14", "ctl"):
+            b = f"c4g-{c}-{kind}"
+            if b in done:
+                continue
+            if kind == "ctl":
+                jid = G.submit(b, [(f"{c}-ctl", t, o, 14400)], minutes=330, mode="s2ftx", cap=8)
+            else:
+                jid = G.submit(b, [(f"{c}-steered-r14", t, str(p), 14400)], minutes=285, cap=8)
+            rec["jobs"].append((jid, 1, b))
+            pj.write_text(json.dumps(rec, indent=1))
+    print(rec)
+
+
 def stage_submit(where, which, names):
     S, jobs, ctl = site(where), [], []
     for n in names:
@@ -115,25 +137,23 @@ def stage_submit(where, which, names):
     tag = f"{which}-{where[:3]}"
     pj = D1 / f"stage-{tag}-jobs.json"
     rec = json.loads(pj.read_text()) if pj.exists() else dict(jobs=[])
-    k = len(rec["jobs"])
     if where == "galvani":
         for i, grp in enumerate((jobs, ctl)):
             if grp:
-                rec["jobs"].append((S.submit(f"{tag}-b{k + i}", grp, minutes=60 if i else 45,
-                                             mode="s2ftx" if i else "hx1"), 1))
+                b = f"{tag}-b{len(rec['jobs'])}"
+                rec["jobs"].append((S.submit(b, grp, minutes=60 if i else 45, mode="s2ftx" if i else "hx1"), 1, b))
     else:
         for grp, script, mins in ((jobs, "hx1.sbatch", 45), (ctl, "hx1ctl.sbatch", 55)):
             for i in range(0, len(grp), 4):
-                g = grp[i:i + 4]
-                rec["jobs"].append((S.submit(f"{tag}-b{len(rec['jobs'])}", g, debug=False, minutes=mins, gpus=len(g),
-                                             script=script), len(g)))
+                g, b = grp[i:i + 4], f"{tag}-b{len(rec['jobs'])}"
+                rec["jobs"].append((S.submit(b, g, debug=False, minutes=mins, gpus=len(g), script=script), len(g), b))
     pj.write_text(json.dumps(rec, indent=1))
     print(rec)
 
 
 def wait_jobs(where, pj, poll=300):
     S = site(where)
-    for jid, gpus in json.loads(pj.read_text())["jobs"]:
+    for jid, gpus, *_ in json.loads(pj.read_text())["jobs"]:
         if ledger(where).exists() and str(jid) in json.loads(ledger(where).read_text()):
             continue
         st, el = S.wait(jid, poll=poll)
@@ -152,9 +172,8 @@ def load_runs(where, prefix):
     """{run name: curve [(t, best)]} from every pulled batch whose name starts with prefix."""
     S, out = site(where), {}
     for pj in sorted(D1.glob(f"{prefix}*-jobs.json")):
-        n = len(json.loads(pj.read_text())["jobs"])
-        tag = pj.stem[len("stage-"):-len("-jobs")] if pj.stem.startswith("stage-") else "conf4h"
-        bnames = [f"{tag}-g{i}" for i in range(n)] if tag == "conf4h" else [f"{tag}-b{i}" for i in range(n)]
+        js = json.loads(pj.read_text())["jobs"]  # (job ids, gpus, batch name); conf4h batches are conf4h-g<i>
+        bnames = [j[2] if len(j) > 2 else f"conf4h-g{i}" for i, j in enumerate(js)]
         for b in bnames:
             dst = S.pull(b)
             for f in dst.glob("*.err"):
@@ -209,9 +228,12 @@ def table(curves, cs, names, others, marks):
 
 
 def conf4h_readout():
-    runs, ref = load_runs("leonardo", "conf4h"), refs_r4()
-    curves = {c: {**ref[c], "steered-r14": runs.get(f"{c}-steered-r14", [])} for c, _, _ in R4}
-    lines = table(curves, [c for c, _, _ in R4], ["steered-r14"], ["h2h-ctl", *LEADERS], MARKS4)
+    """Galvani pair (primary) plus Leonardo H2H ctl and the leaders as labelled references."""
+    runs, ref = load_runs("galvani", "conf4h-gal"), refs_r4()
+    curves = {c: {"leo-h2h-ctl": ref[c].get("h2h-ctl", []), **{k: v for k, v in ref[c].items() if k != "h2h-ctl"},
+                  "steered-r14": runs.get(f"{c}-steered-r14", []), "gal-ctl": runs.get(f"{c}-ctl", [])}
+              for c, _, _ in R4}
+    lines = table(curves, [c for c, _, _ in R4], ["steered-r14"], ["gal-ctl", "leo-h2h-ctl", *LEADERS], MARKS4)
     first = {c: (curves[c]["steered-r14"][0][0] if curves[c]["steered-r14"] else None) for c, _, _ in R4}
     lines.append(f"first full-fidelity feasible record (s): {first}")
     txt = "\n".join(lines)
@@ -263,7 +285,8 @@ def arms():
 if __name__ == "__main__":
     a = sys.argv[1:]
     {"conf4h-submit": conf4h_submit, "conf4h-wait": lambda: wait_jobs("leonardo", D1 / "conf4h-jobs.json", 600),
-     "conf4h-readout": conf4h_readout, "freeze": lambda: freeze(a[1]),
+     "conf4h-readout": conf4h_readout, "conf4h-galvani": conf4h_galvani,
+     "conf4h-gal-wait": lambda: wait_jobs("galvani", D1 / "conf4h-gal-jobs.json", 600), "freeze": lambda: freeze(a[1]),
      "stage-submit": lambda: stage_submit(a[1], a[2], a[3:]),
      "stage-wait": lambda: wait_jobs(a[1], D1 / f"stage-{a[2]}-{a[1][:3]}-jobs.json"),
      "stage-readout": lambda: stage_readout(a[1], a[2]), "arms": arms}[a[0]]()
