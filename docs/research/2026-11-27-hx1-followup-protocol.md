@@ -114,3 +114,14 @@ modules, the GPU and the runtime probe before any replicate round.
   If the cap binds, priority is A, then replicate 2's rounds and fresh-set stage, then B's fresh-set stage. B's fresh
   stage runs on Galvani (with steered-r14, long-r12 and ctl from the Galvani fresh table) if the cap allows; otherwise
   on Leonardo with its own references. The B round loop stays on Leonardo's debug QOS, which is moving.
+- *November 27, 10:30: S2fTX hangs in warmup on Galvani for about half the topologies, with 8 or 16 CPUs.* Five of
+  ten fresh ctl runs (fx-c1, c2, c6, c8, c10; `fresh-gal-b3`) never finished the fused-kernel warmup and were killed at
+  45 min; rerun with 16 CPUs (`fresh-gal-b4`, 3171888–3171893), fx-c1 again showed no warmup after 25 min (watchdog),
+  so the Q4 explanation (CPU-starved compile) does not hold on Galvani. HX1-evaluator runs (steered-r14, long-r12) are
+  unaffected on the same topologies. The S2fTX job script now stops a run whose warmup has not finished after 25 min.
+  Consequences: (i) A's Galvani ctl runs only on Round 4 topologies not known to hang there (c1, c6, c8, c9; INIT1 and
+  R4 c2 on Nov 27 hung on the rest; the R4 c2 ctl job 3171873 predates the watchdog and runs to its limit). The primary
+  A comparison is the matched Galvani pair on those cases; steered-r14 runs on all ten, and the Leonardo H2H ctl curves
+  give a labelled cross-cluster comparison on all ten (Q5: no S2fTX cluster offset, −0.019, CI −0.076 to +0.028).
+  (ii) The five fresh ctl runs that hung on Galvani run on Leonardo (`fresh-leo-b0/b1`, 65344159, 65344165, normal QOS);
+  the fresh table reports the Galvani-matched ctl pairs and the cross-cluster pairs separately.

@@ -1,13 +1,14 @@
 #!/bin/bash
 # HX1 follow-up Galvani controller (docs/operations/mlcloud.md contract): lock, nonce, no-clobber ledger, hash-checked
 # script bytes on stdin, held submit, scontrol verification, release of the exact job only.
-#   submit.sh TASK MODE NAME SEED OSEED CAND BUDGET OUT TIME     -> prints the job ID
+#   submit.sh TASK MODE NAME SEED OSEED CAND BUDGET OUT TIME [CPUS]   -> prints the job ID (CPUS default 8)
 set -euo pipefail
 umask 077
 R=/mnt/lustre/work/gehler/gfh527/learn2design/sb/hx1r2
 CTL=/mnt/lustre/work/gehler/gfh527/.learn2design/slurm-controller/hx1r2
 mkdir -p -m 700 "$CTL/ledger" "$CTL/reserve" "$R/slurm"
-TASK=$1 MODE=$2 NAME=$3 SEED=$4 OSEED=$5 CAND=$6 BUDGET=$7 OUT=$8 TIME=$9
+TASK=$1 MODE=$2 NAME=$3 SEED=$4 OSEED=$5 CAND=$6 BUDGET=$7 OUT=$8 TIME=$9 CPUS=${10:-8}
+[[ "$CPUS" =~ ^(8|16)$ ]] || { echo "bad cpus" >&2; exit 2; }
 [[ "$TASK" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "bad task" >&2; exit 2; }
 [[ "$OUT" == "$R/runs/"* ]] || { echo "out outside campaign" >&2; exit 2; }
 exec 9>"$CTL/lock-$TASK"; flock -n 9 || { echo "locked $TASK" >&2; exit 3; }
@@ -20,7 +21,7 @@ NONCE=hx1r2-$(python3 -c 'import uuid;print(uuid.uuid4().hex[:12])')
 squeue -u "$USER" -h -o "%k" | grep -qx -- "$NONCE" && { echo "nonce in queue" >&2; exit 6; }
 SCRIPT=$(cat "$R/src/job.sbatch"); SHA=$(printf '%s\n' "$SCRIPT" | sha256sum | cut -c1-64)
 OUTJ=$(printf '%s\n' "$SCRIPT" | sbatch --hold --parsable --account=gehler --partition=a100-galvani --qos=normal \
-  --comment="$NONCE" --job-name="l2d-hx1-$TASK" --time="$TIME" \
+  --comment="$NONCE" --job-name="l2d-hx1-$TASK" --time="$TIME" --cpus-per-task="$CPUS" --mem=$((8 * CPUS))G \
   --export=ALL,HX1_MODE="$MODE",HX1_NAME="$NAME",HX1_SEED="$SEED",HX1_OSEED="$OSEED",HX1_CAND="$CAND",HX1_BUDGET="$BUDGET",HX1_OUT="$OUT")
 JOB=${OUTJ%%;*}
 [[ "$JOB" =~ ^[0-9]+$ ]] || { echo "bad sbatch reply $OUTJ" >&2; exit 7; }

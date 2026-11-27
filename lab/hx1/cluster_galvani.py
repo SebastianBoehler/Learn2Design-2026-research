@@ -66,7 +66,7 @@ def mine():
     return sum(1 for l in out.split() if l.startswith("l2d-hx1-"))
 
 
-def submit(batch, jobs, debug=False, minutes=45, mode="hx1", cap=12):
+def submit(batch, jobs, debug=False, minutes=45, mode="hx1", cap=12, cpus=8):
     """Each job waits until fewer than cap of this task's jobs are queued or running (rounds use 12, others 8)."""
     """jobs: [(name, seed, local candidate path, budget)] (mode hx1) or [(name, seed, oseed, budget)] (mode s2ftx)."""
     cdir = DATA / "cands" / batch
@@ -90,12 +90,12 @@ def submit(batch, jobs, debug=False, minutes=45, mode="hx1", cap=12):
         while mine() >= cap:
             time.sleep(120)
         # one sbatch attempt per task: a transport failure here is not retried (the ledger/reserve would refuse)
-        out = ssh(f"bash {RSRC}/submit.sh {task} {mode} {name} {seed} {oseed} {cand} {bud} {RRUNS}/{batch} {t}",
+        out = ssh(f"bash {RSRC}/submit.sh {task} {mode} {name} {seed} {oseed} {cand} {bud} {RRUNS}/{batch} {t} {cpus}",
                   timeout=240)
         ids.append(out.strip().splitlines()[-1])
     jid = ",".join(ids)
     note(f"hx1r2 {batch}: {jid} (a100-galvani normal, {minutes} min, {len(jobs)} evals, {mode}, runs/{batch}) "
-         f"submitted {time.strftime('%b %d %H:%M %Z')}")
+         f"{cpus} CPUs, submitted {time.strftime('%b %d %H:%M %Z')}")
     return jid
 
 

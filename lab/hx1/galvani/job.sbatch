@@ -28,6 +28,10 @@ if [ "$HX1_MODE" = hx1 ]; then
     --budget-s "$HX1_BUDGET" --train $H/train-v1.json --require-gpu --out "$HX1_OUT/$HX1_NAME.json" \
     2> "$HX1_OUT/$HX1_NAME.err"
 else
+  # Warmup watchdog: a run whose fused-kernel warmup has not finished after 25 min is the Galvani compile hang
+  # (D0, Oct 31; 5 of 10 fresh ctl runs on Nov 27); stop it then instead of at the time limit.
+  ( sleep 1500; grep -q "warmup done" "$HX1_OUT/$HX1_NAME.err" 2>/dev/null \
+      || { echo "HX1 WATCHDOG: no warmup after 1500 s" >> "$HX1_OUT/$HX1_NAME.err"; pkill -KILL -f "out $HX1_OUT/$HX1_NAME " ; } ) &
   timeout --signal=KILL $((B + 1800)) $V fused_runner.py --k-steps 32 --commit-rows 4 --eval-equivalent --budget "$B" \
     --topology-seed "$HX1_SEED" --optimizer-seed "$HX1_OSEED" --out "$HX1_OUT/$HX1_NAME" \
     --library assets/lib-v4.json > "$HX1_OUT/$HX1_NAME.err" 2>&1

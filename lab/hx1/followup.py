@@ -24,6 +24,9 @@ FROZEN = {"steered-r14": "1abced0fd777b7ff86a46c32667a229b13541b90cddee94b8f809e
           "long-r12": "111f862dca262dbdfe371ce09205dcde1f827906b7becb0fbe47dc5a1ae54e9d"}
 LEADERS = ("seament", "asuka", "wzyfromhust")
 MARKS4 = (900, 1800, 3600, 7200, 14400)
+# Round 4 topologies whose S2fTX fused-kernel warmup hangs on Galvani (INIT1/D0, Oct 31; r4-c2 again on Nov 27):
+# no Galvani ctl there, the Leonardo H2H ctl curve is the labelled cross-cluster reference.
+GALVANI_S2FTX_HANG = {"r4-c2", "r4-c3", "r4-c4", "r4-c5", "r4-c7", "r4-c10"}
 
 
 def site(name):
@@ -115,7 +118,7 @@ def conf4h_galvani():
     for c, t, o in R4:
         for kind in ("steered-r14", "ctl"):
             b = f"c4g-{c}-{kind}"
-            if b in done:
+            if b in done or (kind == "ctl" and c in GALVANI_S2FTX_HANG):
                 continue
             if kind == "ctl":
                 jid = G.submit(b, [(f"{c}-ctl", t, o, 14400)], minutes=330, mode="s2ftx", cap=8)
@@ -124,6 +127,11 @@ def conf4h_galvani():
             rec["jobs"].append((jid, 1, b))
             pj.write_text(json.dumps(rec, indent=1))
     print(rec)
+
+
+def next_batch(rec, tag):
+    used = [int(j[2].rsplit("-b", 1)[1]) for j in rec["jobs"] if len(j) > 2]
+    return f"{tag}-b{max(used, default=-1) + 1}"
 
 
 def stage_submit(where, which, names):
@@ -140,12 +148,12 @@ def stage_submit(where, which, names):
     if where == "galvani":
         for i, grp in enumerate((jobs, ctl)):
             if grp:
-                b = f"{tag}-b{len(rec['jobs'])}"
+                b = next_batch(rec, tag)
                 rec["jobs"].append((S.submit(b, grp, minutes=60 if i else 45, mode="s2ftx" if i else "hx1"), 1, b))
     else:
         for grp, script, mins in ((jobs, "hx1.sbatch", 45), (ctl, "hx1ctl.sbatch", 55)):
             for i in range(0, len(grp), 4):
-                g, b = grp[i:i + 4], f"{tag}-b{len(rec['jobs'])}"
+                g, b = grp[i:i + 4], next_batch(rec, tag)
                 rec["jobs"].append((S.submit(b, g, debug=False, minutes=mins, gpus=len(g), script=script), len(g), b))
     pj.write_text(json.dumps(rec, indent=1))
     print(rec)
