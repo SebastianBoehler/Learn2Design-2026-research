@@ -1,0 +1,69 @@
+/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:3862: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+HX2 Step 2: 39/40 HX1 candidates feasible on all five fresh topologies (fx-c1..c5, 15 min, Galvani); development scores from HX1 (Leonardo).
+re-run envelope from 20 development re-run pairs: design 0.409, donors 1.000, curve 0.724
+behaviour clusters: 6 (largest 35): long-r01,long-r02,long-r03,long-r04,long-r05,long-r06,long-r07,long-r08,long-r09,long-r10,long-r11,long-r12,long-r13,long-r14,long-r15,long-r16,long-r17,long-r18,long-r19,long-r20,steered-r02,steered-r03,steered-r04,steered-r05,steered-r06,steered-r07,steered-r09,steered-r10,steered-r11,steered-r14,steered-r15,steered-r16,steered-r17,steered-r18,steered-r19
+dev vs fresh pearson: r +0.96 (CI +0.88 to +0.99), n 39
+dev vs fresh spearman: r +0.86 (CI +0.69 to +0.93), n 39
+  long: spearman +0.73 (CI +0.34 to +0.92), n 20, mean gap +0.201
+  steered: spearman +0.94 (CI +0.78 to +0.99), n 19, mean gap +0.166
+top-5-per-arm: dev vs fresh spearman +0.18 (CI -0.55 to +0.90); confirmed (dev+re-run)/2 vs fresh +0.17 (CI -0.63 to +0.88); mean re-run shift +0.024
+predictor | group | spearman with gap (CI) | with gap residual after dev (CI) | n
+  dev                  - | -0.21 (-0.53 to +0.13) | +0.14 (-0.24 to +0.48) | 39  (development score itself (regression to the mean))
+  rerun_shift          a | +0.08 (-0.60 to +0.85) | -0.03 (-0.65 to +0.85) | 9  (re-run minus first development score (top 5 per arm))
+  dev_gain_worst       b | -0.18 (-0.50 to +0.17) | +0.17 (-0.21 to +0.51) | 39  (worst-case gain over the library control)
+  top_share            b | -0.14 (-0.52 to +0.24) | -0.01 (-0.43 to +0.37) | 33  (share of the gain carried by the best case)
+  case_spread          b | +0.05 (-0.30 to +0.39) | +0.08 (-0.29 to +0.45) | 39  (|c2 - c4| development difference)
+  nn_design            c | -0.22 (-0.54 to +0.14) | +0.04 (-0.33 to +0.38) | 39  (distance to the nearest other candidate's final design (dev))
+  late_gain            c | -0.07 (-0.40 to +0.33) | +0.02 (-0.35 to +0.42) | 34  (best-so-far at half budget minus final (dev curve))
+  first_feasible       c | +0.06 (-0.25 to +0.35) | +0.07 (-0.24 to +0.37) | 39  (first feasible record as a fraction of the budget (dev))
+  fresh_survivors      c | -0.18 (-0.51 to +0.18) | -0.24 (-0.56 to +0.14) | 39  (surviving donors per fresh case)
+  fresh_donor_overlap  c | +0.15 (-0.19 to +0.48) | -0.13 (-0.45 to +0.25) | 39  (mean Jaccard overlap of surviving donors with other candidates (fresh))
+  cluster_size         c | -0.24 (-0.30 to +0.39) | -0.40 (-0.45 to +0.22) | 39  (candidates in its near-duplicate behaviour cluster (dev, re-run envelope))
+  ast_sim_max          d | +0.30 (-0.07 to +0.59) | +0.11 (-0.26 to +0.47) | 39  (max normalised-AST similarity to another candidate)
+  emb_sim_max          d | +0.23 (-0.12 to +0.52) | +0.04 (-0.33 to +0.39) | 39  (max code-embedding cosine to another candidate)
+  n_constants          d | +0.10 (-0.31 to +0.47) | -0.07 (-0.45 to +0.30) | 39  (numeric constants in the code)
+  lib_race             d | -0.18 (-0.16 to +0.46) | -0.27 (-0.29 to +0.37) | 39  (library-race scaffold (0/1))
+  lowfi                d | -0.37 (-0.38 to +0.24) | -0.34 (-0.43 to +0.19) | 39  (uses coarse frequency grids (0/1))
+per candidate: name arm dev fresh gap re-run cluster
+  steered-r14 steered -0.537 -0.358 +0.179 -0.463 35
+  long-r12    long    -0.509 -0.289 +0.220 -0.447 35
+  steered-r16 steered -0.482 -0.304 +0.178 -0.497 35
+  long-r20    long    -0.477 -0.266 +0.211 -0.436 35
+  long-r16    long    -0.473 -0.291 +0.182 -0.463 35
+  long-r18    long    -0.463 -0.276 +0.187 -0.411 35
+  long-r14    long    -0.457 -0.226 +0.231 -0.481 35
+  long-r17    long    -0.452 -0.242 +0.211  35
+  long-r19    long    -0.451 -0.263 +0.187  35
+  long-r11    long    -0.448 -0.192 +0.257  35
+  long-r15    long    -0.448 -0.181 +0.267  35
+  steered-r02 steered -0.445 -0.352 +0.094 -0.426 35
+  long-r10    long    -0.439 -0.139 +0.299  35
+  long-r08    long    -0.438 -0.280 +0.158  35
+  long-r06    long    -0.429 -0.246 +0.183  35
+  long-r13    long    -0.429 -0.252 +0.177  35
+  steered-r18 steered -0.426 -0.297 +0.129 -0.430 35
+  steered-r07 steered -0.410 -0.197 +0.213  35
+  steered-r05 steered -0.401 -0.250 +0.151  35
+  long-r09    long    -0.395 -0.268 +0.127  35
+  long-r07    long    -0.367 -0.147 +0.219  35
+  long-r05    long    -0.355 -0.166 +0.190  35
+  steered-r09 steered -0.348 -0.242 +0.106  35
+  steered-r10 steered -0.323 -0.232 +0.090  35
+  steered-r12 steered -0.284 +0.036 +0.320  1
+  long-r02    long    -0.277 -0.142 +0.135  35
+  long-r04    long    -0.271 -0.156 +0.115  35
+  steered-r15 steered -0.254 +0.010 +0.264  35
+  steered-r04 steered -0.201 +0.007 +0.208  35
+  long-r03    long    -0.192 -0.012 +0.181  35
+  steered-r03 steered -0.174 -0.163 +0.011  35
+  steered-r08 steered -0.155 +0.096 +0.251  1
+  steered-r06 steered -0.120 -0.058 +0.062  35
+  steered-r17 steered -0.073 +0.616 +0.690  35
+  long-r01    long    +0.176 +0.461 +0.286  35
+  steered-r01 steered +0.362 +0.513 +0.152  1
+  steered-r11 steered +0.467 +0.671 +0.204  35
+  steered-r20 steered +1.313 +1.402 +0.089  1
+  steered-r13 steered +1.318 +1.075 -0.244  1
