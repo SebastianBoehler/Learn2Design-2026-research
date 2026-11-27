@@ -106,3 +106,11 @@ def test_challenger_needs_feasible_runs_below_confirmed_incumbent():
     assert K.challenger(rec(2, {"c2": [-0.4], "c4": [-0.25]}), [r1])
     assert not K.challenger(rec(3, {"c2": [-0.4], "c4": [None]}), [r1])
     assert not K.challenger(rec(4, {"c2": [-0.2], "c4": [-0.2]}), [r1])
+
+
+def test_thresholdout_v2_reads_the_sign_of_the_hidden_gain():
+    t = Thresholdout(T=0.1, sigma=1e-6)
+    assert t.query_sign("agree", -0.20, -0.15) is True and t.spent == 0
+    assert t.query_sign("shrinks but holds", -0.60, -0.30) is True and t.spent == 1
+    assert t.query_sign("gone on hidden", -0.30, 0.10) is False and t.spent == 2
+    assert t.query_sign("no dev gain", 0.05, 0.02) is False

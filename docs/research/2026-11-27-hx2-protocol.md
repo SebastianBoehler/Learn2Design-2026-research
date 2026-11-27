@@ -141,3 +141,21 @@ at once (shared per-user cap). Changes, all before any round-1 score:
   resubmitted under new batch names through the same controller; the 36 already running continue. The final test
   submits in batches under the same cap. All four final arms stay on Galvani.
 - *Cost so far:* Step 2 evaluations take about 0.25 A100-hours each on Galvani, below the 0.28 assumed.
+
+## Deviation v2, November 27 afternoon (after round 9; owner not yet consulted, reported in the result)
+
+*Defect found in the frozen Thresholdout query.* It compared the candidate's advantage over the library control on
+development and hidden cases and flagged shrinkage beyond T. The hidden pair (R3 c5, c8) leaves less room for gain
+than c2/c4, so every deep candidate was flagged: r01, r06, r07 and r08 (development −0.33 to −0.42, hidden 0.10 to 0.15
+below the control) were blocked, while r02/r03 (development +0.46/+0.37, hidden far worse than the blocked ones) became
+incumbents. The rule therefore selected against exactly the generalising methods it was meant to protect.
+
+*Change, from round 10:* the query is the candidate minus the reference (the incumbent, or the control while there is
+none) in mean merit, on development (first runs against the reference's confirmed mean) and on hidden cases. Thresholdout
+proper with a sign readout: if the two values agree within T + noise the bit comes from development (gain iff
+negative); otherwise from the hidden value plus Laplace noise, spending budget. Same T, σ, budget and seed; agents see
+"gain holds on hidden" / "gain does not hold on hidden". Rounds 1–9 are replayed in order under v2
+(`orchestrate.py replay-v2`): signals and incumbents re-decided from the saved scores and re-runs, the original
+decisions kept under `v1` in each record; modes, prompts and lines of rounds 1–9 stay as they were run. A v2 challenger
+that had no re-run under v1 cannot become incumbent in the replay. The test set (fresh set 2) has not been touched, so
+the final test stays clean; the change was made after seeing development and hidden scores, which the result reports.

@@ -76,7 +76,7 @@ def decide_incumbent(rec, recs):
     """After the re-run: (becomes incumbent?, reason). The gate (confirmed mean lower, no worse on any case) and the
     Thresholdout bit (not flagged as failing to generalise) must both pass."""
     if rec.get("signal") is False:
-        return False, "Thresholdout: does not generalise"
+        return False, "Thresholdout: gain does not hold on hidden"
     inc = incumbent(recs)
     return M.gate(rec["runs"], inc["runs"] if inc else None)
 

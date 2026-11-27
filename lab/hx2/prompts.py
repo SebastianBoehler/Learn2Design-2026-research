@@ -8,7 +8,8 @@ import measures as M
 RULES = """
 ## How methods are judged in this run
 - Each method also runs on hidden topologies you never see. Per method you get one coarse, noisy bit: whether its
-  advantage over the library control holds there ("generalises") or shrinks beyond noise ("does not generalise").
+  development gain over the incumbent (or over the library control while there is no incumbent) also shows on the
+  hidden topologies ("gain holds on hidden") or not ("gain does not hold on hidden").
 - A method becomes the incumbent only if a re-run with a different seed confirms its development score and it is no
   worse than the incumbent on either development case. Gains on one case only do not count.
 - Methods are grouped by behaviour, not by description: the final designs they reach, which library donors survive
@@ -42,7 +43,7 @@ def archive(recs):
     for r in recs:
         runs = r.get("runs") or {}
         sc = ", ".join(f"{c} " + "/".join(fmt(x) for x in v) for c, v in runs.items()) or r.get("status", "?")
-        sig = {True: "generalises", False: "does not generalise", None: "n/a"}[r.get("signal")]
+        sig = {True: "gain holds on hidden", False: "gain does not hold on hidden", None: "n/a"}[r.get("signal")]
         out.append(f"- r{r['round']:02d} {r['mode']:8s} {('B' + str(r['cluster'])) if r.get('cluster') else '-':4s} "
                    f"{(r.get('title') or '(untitled)')[:80]} -> {sc}; {sig}" + ("; INCUMBENT" if r.get("incumbent")
                                                                               else ""))

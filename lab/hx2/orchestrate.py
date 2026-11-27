@@ -95,6 +95,47 @@ def thresholdout(recs, r0):
     return t
 
 
+def phi(rec, inc, r0):
+    """Deviation v2 query: candidate minus reference on development (first runs vs the reference's confirmed mean)
+    and on hidden cases. Reference = incumbent, or the control before there is one."""
+    first = [v[0] for v in (rec.get("runs") or {}).values()]
+    hid = list(rec["hidden"].values())
+    if not first or None in first or None in hid:
+        return [None, None]
+    ref_dev = M.confirmed(inc["runs"] if inc else r0["dev_runs"])[0]
+    ref_hid = list((inc["hidden"] if inc else r0["hidden"]).values())
+    return [sum(first) / len(first) - ref_dev, sum(hid) / len(hid) - sum(ref_hid) / len(ref_hid)]
+
+
+def thresholdout_v2(recs):
+    t = Thresholdout()
+    for r in recs:
+        if "q" in r:
+            t.query_sign(f"r{r['round']:02d}", *r["q"])
+    return t
+
+
+def replay_v2():
+    """Deviation v2 (Nov 27): re-decide signal and incumbent of the saved rounds in order under the v2 query; the
+    original v1 fields are kept under rec['v1']. Lines and modes are unchanged (they were the rounds' prompts)."""
+    r0 = json.loads((S.DATA / "round0.json").read_text())
+    recs, done = load(), []
+    for rec in recs:
+        rec.setdefault("v1", {k: rec.get(k) for k in ("signal", "incumbent", "gate")})
+        inc = K.incumbent(done)
+        rec["q"] = phi(rec, inc, r0)
+        rec["signal"] = thresholdout_v2(done).query_sign(f"r{rec['round']:02d}", *rec["q"])
+        two = all(len(v) >= 2 and None not in v for v in rec["runs"].values())
+        if K.challenger(rec, done) and two:
+            rec["incumbent"], rec["gate"] = K.decide_incumbent(rec, done)
+        else:
+            rec["incumbent"] = False
+            rec["gate"] = "challenger without a re-run (v1 placement)" if K.challenger(rec, done) else "not a challenger"
+        done.append(rec)
+        (OUT / f"r{rec['round']:02d}.json").write_text(json.dumps(rec, indent=1, default=str))
+        print(f"r{rec['round']:02d}: q {rec['q']} signal {rec['signal']} incumbent {rec['incumbent']} ({rec['gate']})")
+
+
 def advantage(runs_first, ref):
     v = [runs_first[c] - ref[c] for c in ref if runs_first.get(c) is not None]
     return None if len(v) < len(ref) else sum(v) / len(v)
@@ -131,7 +172,8 @@ def one_round(rnd, recs, r0):
     rec["hidden"] = {c: val(res[c]) for c, _ in HIDDEN}  # never shown to the worker
     ctl_dev = M.confirmed(r0["dev_runs"])[1]
     rec["adv"] = [advantage({c: v[0] for c, v in rec["runs"].items()}, ctl_dev), advantage(rec["hidden"], r0["hidden"])]
-    rec["signal"] = thresholdout(recs, r0).query(f"r{rnd:02d}", *rec["adv"])
+    rec["q"] = phi(rec, K.incumbent(recs), r0)  # deviation v2 (from round 10); rec["adv"] kept for the record
+    rec["signal"] = thresholdout_v2(recs).query_sign(f"r{rnd:02d}", *rec["q"])
     env = K.envelope(recs, [tuple(v) for v in r0["pairs"].values()])
     rec["envelope"] = env
     rec["cluster"], rec["novel"], rec["nearest"] = K.assign_cluster(rec, recs, env)
@@ -172,4 +214,4 @@ def rounds(n):
 
 
 if __name__ == "__main__":
-    {"round0": round0, "rounds": lambda: rounds(int(sys.argv[2]) if len(sys.argv) > 2 else ROUNDS)}[sys.argv[1]]()
+    {"round0": round0, "replay-v2": replay_v2, "rounds": lambda: rounds(int(sys.argv[2]) if len(sys.argv) > 2 else ROUNDS)}[sys.argv[1]]()

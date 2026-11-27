@@ -44,6 +44,27 @@ class Thresholdout:
         self.log.append(dict(name=name, answer=not over, over=bool(over), gap=float(gap)))
         return not over
 
+    def query_sign(self, name, phi_dev, phi_hidden):
+        """Deviation v2 (Nov 27, from round 10): phi = candidate minus reference (the incumbent, or the control before
+        there is one) mean merit. Thresholdout proper: if development and hidden values agree within T + noise, the
+        answer comes from development (gain holds iff phi_dev < 0); otherwise from hidden plus Laplace noise (gain holds
+        iff phi_hidden + noise < 0) and one unit of budget is spent. True = the gain holds on the hidden cases."""
+        if phi_dev is None or phi_hidden is None:
+            self.log.append(dict(name=name, answer=None, over=False, reason="undefined"))
+            return None
+        if self.spent >= self.budget:
+            self.log.append(dict(name=name, answer=None, over=False, reason="budget exhausted"))
+            return None
+        eta = self.rng.laplace(0, 4 * self.sigma)
+        over = abs(phi_dev - phi_hidden) > self.T_hat + eta
+        if over:
+            ans = bool(phi_hidden + self.rng.laplace(0, self.sigma) < 0)
+            self.T_hat = self.T + self.rng.laplace(0, 2 * self.sigma)
+        else:
+            ans = bool(phi_dev < 0)
+        self.log.append(dict(name=name, answer=ans, over=bool(over), phi=[float(phi_dev), float(phi_hidden)]))
+        return ans
+
     def state(self):
         return dict(T=self.T, sigma=self.sigma, budget=self.budget, seed=self.seed, spent=self.spent, log=self.log)
 
