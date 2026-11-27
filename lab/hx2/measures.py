@@ -22,9 +22,10 @@ def confirmed(per_case_runs):
     return (float(np.mean(list(pc.values()))) if pc else None), pc, (float(np.mean(noise)) if noise else None)
 
 
-def gate(challenger, incumbent):
+def gate(challenger, incumbent, tol=0.0):
     """Re-run gate with task balance: the challenger replaces the incumbent only if its confirmed mean is lower and it
-    is no worse on any development case (confirmed per-case means). Both are {case: [runs]}; incumbent may be None."""
+    is no worse on any development case by more than tol (confirmed per-case means; tol 0 until round 10, deviation v3
+    sets it to the measured re-run noise from round 11). Both are {case: [runs]}; incumbent may be None."""
     cm, cpc, _ = confirmed(challenger)
     if cm is None:
         return False, "no confirmed score"
@@ -34,12 +35,18 @@ def gate(challenger, incumbent):
     worst = max(cpc[c] - ipc[c] for c in ipc)
     if cm >= im:
         return False, f"confirmed mean {cm:+.4f} not below incumbent {im:+.4f}"
-    if worst > 0:
-        return False, f"single-task gain: worse by {worst:+.4f} on one case"
+    if worst > tol:
+        return False, f"single-task gain: worse by {worst:+.4f} on one case (tolerance {tol:.4f})"
     return True, f"confirmed {cm:+.4f} < {im:+.4f}, worst-case change {worst:+.4f}"
 
 
 # ---- (b) task balance -----------------------------------------------------------------------------------------
+def rerun_tolerance(pairs, q=95):
+    """Deviation v3: the q-th percentile (numpy linear) of |first - re-run| over (method, case) development pairs."""
+    d = [abs(a - b) for a, b in pairs if a is not None and b is not None]
+    return float(np.percentile(d, q)), len(d)
+
+
 def balance(per_case, ref):
     """Improvement over a reference per case (negative = deeper). Returns mean, worst (largest) change, the share of
     the total improvement carried by the best case, and a single-task flag (mean improves, worst case does not)."""

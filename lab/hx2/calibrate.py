@@ -54,7 +54,7 @@ def submit(step2_cap=6, poll=120):
     import time
     rec = json.loads(JOBS.read_text()) if JOBS.exists() else dict(jobs={})
     while True:
-        todo = [j for j in job_list() if j[0] not in rec["jobs"]]
+        todo = sorted((j for j in job_list() if j[0] not in rec["jobs"]), key=lambda j: not j[0].endswith("-rr"))
         book_terminal(rec)
         if not todo:
             return
@@ -111,6 +111,37 @@ def results():
     return out
 
 
+def v3():
+    """Deviation v3 tolerance: 95th percentile of |HX1 first run - Step-2 re-run| over the 20 (method, case)
+    development pairs (re-runs on Galvani, first runs on Leonardo). Refuses if any pair is missing."""
+    import time
+    import measures as M
+    sel = json.loads(SEL.read_text())
+    res = results()
+    d1 = {c["name"]: c for c in sel["candidates"]}
+    pairs, rows = [], []
+    for n in sel["rerun"]:
+        arm, rnd = n.split("-r")
+        orig = json.loads((S.F2 / f"data/hx1-20261126/rounds/r{int(rnd):02d}/{arm}.json").read_text())["per_case"]
+        for case in DEV:
+            a = (orig[case].get("best_at") or {}).get("900")
+            b = (res.get(f"{case}-{n}-rr", {}).get("best_at") or {}).get("900")
+            assert a is not None and b is not None, f"missing pair {n} {case}"
+            pairs.append((a, b))
+            rows.append(dict(method=n, case=case, first=a, rerun=b, abs_diff=abs(a - b)))
+    tol, k = M.rerun_tolerance(pairs, 95)
+    out = dict(statistic="95th percentile (numpy linear interpolation) of |first - re-run| best feasible merit at "
+                         "15 min over (method, case) development pairs: the five best HX1 candidates per arm, first run "
+                         "HX1 Leonardo, re-run Step 2 Galvani with optimizer seed 2027",
+               tolerance=tol, n_pairs=k, median=float(sorted(r["abs_diff"] for r in rows)[k // 2]),
+               pairs=rows, computed_utc=time.strftime("%FT%TZ", time.gmtime()), candidates_sha=
+               {n: d1[n]["sha256"] for n in sel["rerun"]})
+    p = S.DATA / "v3-tolerance.json"
+    assert not p.exists(), "v3 tolerance already set"
+    p.write_text(json.dumps(out, indent=1))
+    print(json.dumps({k: v for k, v in out.items() if k != "pairs"}, indent=1))
+
+
 if __name__ == "__main__":
-    {"freeze": freeze, "submit": submit, "wait": wait,
+    {"freeze": freeze, "submit": submit, "wait": wait, "v3": v3,
      "readout": lambda: __import__("calib_readout").main()}[sys.argv[1]]()

@@ -95,6 +95,17 @@ def thresholdout(recs, r0):
     return t
 
 
+V3_FROM = 11
+
+
+def v3_tolerance(rnd):
+    """Deviation v3 (owner, Nov 27): from round 11 the gate tolerates a per-case loss up to the Step-2 re-run noise
+    (v3-tolerance.json, committed before round 11 was scored). Rounds before 11 keep tolerance 0."""
+    if rnd < V3_FROM:
+        return 0.0
+    return float(json.loads((S.DATA / "v3-tolerance.json").read_text())["tolerance"])
+
+
 def phi(rec, inc, r0):
     """Deviation v2 query: candidate minus reference on development (first runs vs the reference's confirmed mean)
     and on hidden cases. Reference = incumbent, or the control before there is one."""
@@ -194,7 +205,7 @@ def one_round(rnd, recs, r0):
         if any(v[1] is None for v in rec["runs"].values()):
             rec["incumbent"], rec["gate"] = False, "re-run not feasible on every case"
         else:
-            rec["incumbent"], rec["gate"] = K.decide_incumbent(rec, recs)
+            rec["incumbent"], rec["gate"] = K.decide_incumbent(rec, recs, v3_tolerance(rnd))
     rec["line"] = K.line_for(mode, detail, rec, recs)
     (OUT / f"r{rnd:02d}.json").write_text(json.dumps(rec, indent=1, default=str))
     m = M.confirmed(rec["runs"])[0]
@@ -207,6 +218,9 @@ def rounds(n):
     r0 = json.loads((S.DATA / "round0.json").read_text())
     recs = load()
     for rnd in range(len(recs) + 1, n + 1):
+        if rnd >= V3_FROM and not (S.DATA / "v3-tolerance.json").exists():
+            print("stop: v3 tolerance not set before round 11", flush=True)
+            return
         if step3_spent() + 2.0 > STEP3_CAP:
             print(f"stop: step 3 at {step3_spent():.1f} A100-h", flush=True)
             return

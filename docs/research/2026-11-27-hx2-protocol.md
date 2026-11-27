@@ -142,7 +142,7 @@ at once (shared per-user cap). Changes, all before any round-1 score:
   submits in batches under the same cap. All four final arms stay on Galvani.
 - *Cost so far:* Step 2 evaluations take about 0.25 A100-hours each on Galvani, below the 0.28 assumed.
 
-## Deviation v2, November 27 afternoon (after round 9; owner not yet consulted, reported in the result)
+## Deviation v2, November 27 afternoon (after round 9; approved by the owner the same day)
 
 *Defect found in the frozen Thresholdout query.* It compared the candidate's advantage over the library control on
 development and hidden cases and flagged shrinkage beyond T. The hidden pair (R3 c5, c8) leaves less room for gain
@@ -159,3 +159,26 @@ negative); otherwise from the hidden value plus Laplace noise, spending budget. 
 decisions kept under `v1` in each record; modes, prompts and lines of rounds 1–9 stay as they were run. A v2 challenger
 that had no re-run under v1 cannot become incumbent in the replay. The test set (fresh set 2) has not been touched, so
 the final test stays clean; the change was made after seeing development and hidden scores, which the result reports.
+
+*Owner decision on v2 (November 27, relayed):* keep v2 as applied (incumbent-relative query from round 10, rounds 1–9
+replayed, the original decisions retained under `v1`).
+
+## Deviation v3, November 27 evening (owner decision; committed before round 11 was proposed or scored)
+
+The owner replaced the strict "no worse on either development case" rule with a tolerance equal to the measured
+re-run noise. Rounds 1–10 are not re-decided.
+
+- *Statistic, exactly:* the 95th percentile (numpy, linear interpolation) of |first run − re-run| of the best feasible
+  merit at 15 minutes over the 20 (method, case) development pairs of Step 2: the five best HX1 candidates per arm
+  on Round 3 c2 and c4, first runs from HX1 (Leonardo), re-runs from Step 2 (Galvani, optimizer seed 2027). Computed by
+  `lab/hx2/calibrate.py v3` into `hx2-20261127/v3-tolerance.json` once all 20 pairs were in.
+- *Value:* **τ = 0.1276** (n = 20; median 0.023; the sorted differences run 0.003 … 0.060, 0.100, 0.127, 0.144, so the
+  value is set by the two largest pairs and is a lenient tolerance). The pairs mix clusters (Leonardo first runs,
+  Galvani re-runs), so τ includes any cluster offset.
+- *Rule from round 11:* a re-run-confirmed challenger becomes the incumbent if its confirmed mean is below the
+  incumbent's, no development case is worse than the incumbent's confirmed per-case mean by more than τ, and the v2
+  Thresholdout bit does not say the gain fails on hidden cases. The orchestrator refuses to run round 11 without this
+  file (`orchestrate.py`, `V3_FROM = 11`).
+- *Information only, not applied:* under τ, r07 (worse on c4 by 0.006) and r08 (by 0.029) would have passed the gate;
+  r07 (confirmed −0.421) would have replaced r01 (−0.382) in round 7 and r08 (−0.423) would have replaced r07 in round
+  8. The actual incumbent after round 10 is r10 (confirmed −0.464).

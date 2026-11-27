@@ -114,3 +114,12 @@ def test_thresholdout_v2_reads_the_sign_of_the_hidden_gain():
     assert t.query_sign("shrinks but holds", -0.60, -0.30) is True and t.spent == 1
     assert t.query_sign("gone on hidden", -0.30, 0.10) is False and t.spent == 2
     assert t.query_sign("no dev gain", 0.05, 0.02) is False
+
+
+def test_v3_tolerance_admits_gains_within_rerun_noise():
+    inc = {"c2": [-0.5, -0.5], "c4": [-0.3, -0.3]}
+    ch = {"c2": [-0.6, -0.6], "c4": [-0.29, -0.29]}
+    assert not M.gate(ch, inc)[0]
+    assert M.gate(ch, inc, tol=0.02)[0]
+    tol, n = M.rerun_tolerance([(0.0, 0.1), (0.0, -0.02), (0.5, 0.5), (None, 1.0)], q=50)
+    assert n == 3 and abs(tol - 0.02) < 1e-12
