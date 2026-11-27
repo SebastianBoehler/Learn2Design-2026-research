@@ -107,3 +107,33 @@ def test_controller_explore_after_stagnation_and_exploit():
 def test_parse():
     t, m, c = parse("TITLE: A\nMECHANISM: does B.\n\n```python\ndef search(ctx):\n    pass\n```")
     assert t == "A" and m == "does B." and c.startswith("def search")
+
+
+def test_galvani_batch_state_aggregates(monkeypatch):
+    import cluster_galvani as G
+    rows = "11|COMPLETED|00:16:00\n12|RUNNING|00:05:00\n"
+    monkeypatch.setattr(G, "retry", lambda f, *a, **k: rows)
+    assert G.state("11,12")[0] == "RUNNING"
+    rows = "11|COMPLETED|00:16:00\n12|COMPLETED|01:05:30\n"
+    st, el = G.state("11,12")
+    assert st == "COMPLETED" and el == "01:21:30" and abs(G.gpu_hours(el) - 1.358333) < 1e-5
+    assert G.state("11,12,13")[0] == "PENDING"  # a job not yet visible in accounting keeps the batch waiting
+
+
+def test_followup_table_pairs_only_shared_cases():
+    import followup as F
+    cur = {"a": {"x": [(10, -0.5)], "y": [(10, -0.2)]}, "b": {"x": [(10, -0.4)], "y": [(10, -0.1)]},
+           "c": {"x": [(10, -0.3)], "y": [(10, -0.2)]}, "d": {"x": [], "y": [(10, 0.0)]}}
+    txt = "\n".join(F.table(cur, list(cur), ["x"], ["y"], (900,)))
+    assert "x - y: n 3 mean -0.233" in txt and "deeper on 3/3" in txt and "over 3/4" in txt
+
+
+def test_seed_session_total_from_ledger(tmp_path, monkeypatch):
+    import json as _json
+    import llm
+    p = tmp_path / "ledger.jsonl"
+    p.write_text("\n".join(_json.dumps(dict(t=i, tag=f"worker:long:r{i}", cost=0.1, cost_reported=0.1 * i))
+                           for i in (1, 2, 3)) + "\n")
+    monkeypatch.setattr(llm, "LEDGER", p)
+    llm.seed_session_total("S", "worker:long:")
+    assert abs(llm._SESSION_TOTAL.pop("S") - 0.3) < 1e-12

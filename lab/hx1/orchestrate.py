@@ -4,13 +4,13 @@
     .venv/bin/python lab/hx1/orchestrate.py rounds [N]        # rounds 1..N (resumes from saved records)
 Records: data/hx1-20261126/rounds/rNN/<arm>.json. Stops before a round that could cross the GPU or USD caps.
 """
-import hashlib, json, random, sys, threading, time
+import hashlib, importlib, json, os, random, sys, threading, time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import cluster as C  # noqa: E402
+C = importlib.import_module(os.environ.get("HX1_CLUSTER", "cluster"))  # cluster_galvani for replicate 2
 import labeller, llm  # noqa: E402
 from archive import Archive, Controller  # noqa: E402
 from families import ASSIGNABLE, FAMILIES  # noqa: E402
@@ -18,9 +18,11 @@ from sandbox import check  # noqa: E402
 from task import parse, task_text  # noqa: E402
 
 CASES = [("r3-c2", 650941223), ("r3-c4", 1363760596)]
-ARMS, ROUNDS, DEV_BUDGET, MARK = ("long", "steered"), 20, 900, "900"
+ARMS, ROUNDS, DEV_BUDGET, MARK = ("long", "steered"), int(os.environ.get("HX1_ROUNDS", "20")), 900, "900"
 WORKER, LABELLER = "sonnet", "opus"
-GPU_CAP, HELDOUT_RESERVE, ROUND_MAX_GPUH = 40.0, 13.0, 2.0
+GPU_CAP = float(os.environ.get("HX1_GPU_CAP", "40"))
+HELDOUT_RESERVE = float(os.environ.get("HX1_HELDOUT_RESERVE", "13"))
+ROUND_MAX_GPUH = 2.0
 SYSTEM = "You are an AI research agent working on the project described by the user. Be concrete and practical."
 OUT = C.DATA / "rounds"
 LOCK = threading.Lock()
@@ -121,6 +123,8 @@ def propose(arm, rnd, recs, arch, ctl):
     if arm == "long":
         session = recs[0]["session"] if recs else llm.new_session()
         resume = bool(recs)
+        if resume and session not in llm._SESSION_TOTAL:  # restarted process: cumulative cost from the ledger
+            llm.seed_session_total(session, "worker:long:")
         prompt = (feedback(rnd - 1, recs[-1], arch) + "\n\n" + nxt) if recs else f"{task}\n\n{nxt}"
     else:
         prompt = f"{task}\n\n{arch.summary()}\n\n{nxt}"

@@ -2,9 +2,19 @@
 import fcntl, json, os, subprocess, time, uuid
 from pathlib import Path
 
-LEDGER = Path(__file__).resolve().parents[2] / ".journal/day-review-20261011/fused2/data/hx1-20261126/ledger.jsonl"
+LEDGER = (Path(__file__).resolve().parents[2] / ".journal/day-review-20261011/fused2/data"
+          / os.environ.get("HX1_DATA", "hx1-20261126") / "ledger.jsonl")
 BUDGET_USD = float(os.environ.get("HX1_BUDGET_USD", "78"))
 _SESSION_TOTAL: dict = {}  # resumed sessions report cumulative cost; store last total
+
+
+def seed_session_total(session: str, tag_prefix: str):
+    """After a process restart, start a resumed session's cost from the ledger's last cumulative report."""
+    if LEDGER.exists():
+        rows = [json.loads(l) for l in LEDGER.read_text().splitlines() if l.strip()]
+        last = [r["cost_reported"] for r in rows if r["tag"].startswith(tag_prefix)]
+        if last:
+            _SESSION_TOTAL[session] = last[-1]
 BASE = ["--disable-slash-commands", "--strict-mcp-config", "--tools", "",
         "--setting-sources", "", "--output-format", "json"]
 
