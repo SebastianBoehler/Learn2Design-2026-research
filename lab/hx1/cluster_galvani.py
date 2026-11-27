@@ -16,6 +16,7 @@ RSRC, RRUNS = f"{R}/src", f"{R}/runs"
 HERE = Path(__file__).resolve().parent
 SSH = ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=20"]
 RSYNC_E = "ssh -o BatchMode=yes -o ConnectTimeout=20"
+SUFFIX = os.environ.get("HX1_BATCH_SUFFIX", "")  # rerun of a round whose first attempt lost its record (r20 -> r20b)
 TERMINAL_WAIT = ("PENDING", "RUNNING", "REQUEUED", "CONFIGURING", "COMPLETING", "SUSPENDED")
 
 
@@ -68,6 +69,7 @@ def mine():
 
 def submit(batch, jobs, debug=False, minutes=45, mode="hx1", cap=12, cpus=8):
     """Each job waits until fewer than cap of this task's jobs are queued or running (rounds use 12, others 8)."""
+    batch += SUFFIX
     """jobs: [(name, seed, local candidate path, budget)] (mode hx1) or [(name, seed, oseed, budget)] (mode s2ftx)."""
     cdir = DATA / "cands" / batch
     cdir.mkdir(parents=True, exist_ok=True)
@@ -126,6 +128,7 @@ def wait(jid, poll=60):
 
 
 def pull(batch):
+    batch += SUFFIX
     dst = DATA / "raw" / batch
     dst.mkdir(parents=True, exist_ok=True)
     retry(sh, ["rsync", "-e", RSYNC_E, "-a", f"{HOST}:{RRUNS}/{batch}/", f"{dst}/"], timeout=600)

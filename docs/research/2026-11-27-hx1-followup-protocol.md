@@ -127,9 +127,11 @@ modules, the GPU and the runtime probe before any replicate round.
   the fresh table reports the Galvani-matched ctl pairs and the cross-cluster pairs separately.
 - *November 27, about 15:15: Galvani login unreachable* (TCP to galvani-login:2221 times out; the SSH master is gone).
   The replicate-2 orchestrator stopped while waiting for round 20 (jobs 3173720–3173724 were submitted and keep running
-  under Slurm), and the A submitter stopped after 9 of 14 jobs (steered-r14 on R4 c1–c6, ctl on c1, c2, c6; steered-r14
-  on c7–c10 and ctl on c8, c9 not submitted). The Galvani part is paused until the owner re-authenticates; no retry
-  loop. Submitted Galvani jobs are read out when the login returns.
+  under Slurm), and the A submitter stopped after 12 of 14 jobs (steered-r14 on R4 c9 and c10 and ctl on c9 not yet
+  submitted). The login returned at about 15:45. Round 20 was rerun from its proposal step under the batch name
+  `r20b`; the first attempt's candidates (`rounds/r20-attempt1/`) and results (`raw/r20-attempt1/`, jobs 3173720–
+  3173724, all COMPLETED) are kept but not scored, because their proposal records were lost with the process. The
+  A submitter resumed with the remaining jobs.
 - *B's fresh stage moves to Leonardo, as one table.* Both arms set a new development best in rounds 21–40 (long r40
   −0.523 vs r12 −0.509; steered r25 −0.549 vs r14 −0.537; frozen as ext-long 96e59058…, ext-steered e63b71eb…). With
   Galvani down, the fresh-set comparison for B runs entirely on Leonardo (normal QOS): ext-long, ext-steered,
