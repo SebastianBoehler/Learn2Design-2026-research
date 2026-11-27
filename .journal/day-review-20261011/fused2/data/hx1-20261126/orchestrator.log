@@ -1,0 +1,124 @@
+r00: job 65311846
+{
+ "lib_halving": {
+  "score": -0.12320294415661157,
+  "per_case": {
+   "r3-c2": {
+    "300": 0.12737962376288445,
+    "600": -0.23091255292541685,
+    "900": -0.3340287451918939
+   },
+   "r3-c4": {
+    "300": 0.3735466728948933,
+    "600": 0.25624089342938866,
+    "900": 0.08762285687867077
+   }
+  },
+  "status": {
+   "r3-c2": "ok",
+   "r3-c4": "ok"
+  },
+  "job": "65311846"
+ },
+ "resonly_halving": {
+  "score": 0.7800870979006402,
+  "per_case": {
+   "r3-c2": {
+    "300": 2.116424850195364,
+    "600": 1.339594711865047,
+    "900": 0.9293062189069824
+   },
+   "r3-c4": {
+    "300": 2.265628157337173,
+    "600": 1.2783514124079174,
+    "900": 0.6308679768942981
+   }
+  },
+  "status": {
+   "r3-c2": "ok",
+   "r3-c4": "ok"
+  },
+  "job": "65311846"
+ }
+}
+r01: job 65312324
+r01 long: [LOCK] Transplant population with a frozen resonance lock, then thawed tuning -> 0.17552389112982236 (ok)
+r01 steered: [LOCK] Lock-pinned transplant search: tunings held on the resonance lattice,  -> 0.3615211146518553 (ok)
+after r01: GPU 3.01 h, USD 0.18
+--- restart Thu Nov 26 19:58:54 CET 2026 with persistent SSH master and patient retry (cluster.py)
+r02: job 65312684
+r02 long: [MF] Throughput-timed successive halving over the whole library with damped -> -0.2772700127044152 (ok)
+r02 steered: [MF] Coarse-to-fine frequency halving over lock-preserving library transpla -> -0.44514228876747525 (ok)
+after r02: GPU 4.11 h, USD 0.38
+r03: job 65313525
+r03 long: [LOCK] Throughput-timed halving, then low-rate refinement with accept-if-bett -> -0.19245781588909075 (ok)
+r03 steered: [SURR] Learned start-to-outcome ranker over crossover children of refined loc -> -0.17356035869182238 (ok)
+after r03: GPU 5.23 h, USD 0.56
+r04: job 65313973
+r04 long: [MF] Round-2 halving schedule with one long decaying-rate final run and sin -> -0.2705707791118629 (ok)
+r04 steered: [GLOBAL] Low-fidelity-screened lock-preserving transplants refined by annealed  -> -0.2008630348554694 (ok)
+after r04: GPU 6.32 h, USD 0.71
+r05: job 65314828
+r05 long: [MF] Donor-loss-prioritised halving: fewer candidates, about twice the step -> -0.35545086286869787 (ok)
+r05 steered: [READOUT] Readout-angle sweeps on lock-preserving transplants, screened at low f -> -0.4010453169767345 (ok)
+after r05: GPU 7.40 h, USD 0.87
+r06: job 65315209
+r06 long: [MF] Tighter donor-prioritised halving: 448 candidates, 128 survivors, long -> -0.42949106308522805 (ok)
+r06 steered: [DYN] Annealed preconditioned Langevin chains on lock-pinned library transpl -> -0.11980584287111029 (ok)
+after r06: GPU 8.48 h, USD 1.01
+r07: job 65315568
+r07 long: [MF] Three-stage halving 256 → 128 → 64 with full-length decaying Adam at e -> -0.36659367473692644 (ok)
+r07 steered: [POP] Memetic component-crossover / differential-evolution search over lock- -> -0.41015001975625426 (ok)
+after r07: GPU 9.56 h, USD 1.15
+r08: job 65316368
+r08 long: [LOCK] Round-6 schedule with stronger tuning damping (0.10) -> -0.43829266327240923 (ok)
+r08 steered: [GEN] Self-refitting loss-weighted VAE over transplanted library designs, sa -> -0.1549301126410599 (ok)
+after r08: GPU 10.64 h, USD 1.34
+r09: job 65316741
+r09 long: [POP] Round-8 pipeline with a component-block crossover stage in place of th -> -0.3952838426319345 (ok)
+r09 steered: [CHART] Log-detuning chart: tunings as anchor + w·sinh(u) around the nearest r -> -0.3480790676593599 (ok)
+after r09: GPU 11.72 h, USD 1.51
+r10: job 65317358
+r10 long: [MF] Continuous successive halving on one Adam trajectory (448 → 320 → 192  -> -0.4385381122548112 (ok)
+r10 steered: [LIB] Resonance-locked, role-sharpened component-crossover starts with frequ -> -0.3225048185312592 (ok)
+after r10: GPU 12.80 h, USD 1.68
+r11: job 65317810
+r11 long: [MF] Wider and longer continuous halving ladder (640 → 384 → 256 → 128 → 64 -> -0.448316314374294 (ok)
+r11 steered: [FLOOD] Falling-threshold Adam chains on lock-preserving transplants, screened -> 0.466948428100209 (ok)
+after r11: GPU 13.88 h, USD 1.83
+r12: job 65318292
+r12 long: [LOCK] Round-11 ladder with a faster initial rate and accept-if-better bound  -> -0.5091675339412752 (ok)
+r12 steered: [LIB] Role-wise crossover screening of lock-preserving library transplants a -> -0.28381781490890257 (ok)
+after r12: GPU 14.97 h, USD 2.00
+r13: job 65318805
+r13 long: [LOCK] Per-rung accept-if-better resonance and bound snapping on a faster-sta -> -0.42925228031612717 (ok)
+r13 steered: [QN] Batched safeguarded L-BFGS with per-row trust caps on frozen-lock libr -> 1.3182695359533523 (ok)
+after r13: GPU 16.04 h, USD 2.17
+r14: job 65319305
+r14 long: [LOCK] Round-12 ladder with graded multi-threshold accept-if-better snaps in  -> -0.45705357403075664 (ok)
+r14 steered: [MF] Three-rung racing of lock-pinned library transplants (all transplants  -> -0.5366760365619168 (ok)
+after r14: GPU 17.15 h, USD 2.32
+r15: job 65320215
+r15 long: [MF] Round-12 ladder with per-row hyperparameters (tuning damping, rate mul -> -0.44782515723313493 (ok)
+r15 steered: [MF] Carried-state three-rung racing of all lock-pinned transplants, with a -> -0.2544286459975471 (ok)
+after r15: GPU 18.23 h, USD 2.48
+r16: job 65320974
+r16 long: [MF] Round-12 ladder with novelty-filtered survivor selection at every cut -> -0.4733747428355911 (ok)
+r16 steered: [MF] Donor-prioritised three-rung low-fidelity racing of lock-pinned transp -> -0.4821264375437806 (ok)
+after r16: GPU 19.31 h, USD 2.65
+r17: job 65321575
+r17 long: [LIB] Novelty-filtered ladder on a pool of 512 low-loss donors plus jittered -> -0.45209774500546196 (ok)
+r17 steered: [POP] Elite-span subspace descent with tunings frozen on the library's reson -> -0.07310106300460638 (ok)
+after r17: GPU 20.39 h, USD 2.82
+r18: job 65322275
+r18 long: [MF] Low-fidelity pre-ranking of 1,024 donors (10 frequencies) feeding a fu -> -0.4631688352184683 (ok)
+r18 steered: [MF] Time-budgeted three-rung 10-frequency racing of all lock-pinned transp -> -0.42637474812366394 (ok)
+after r18: GPU 21.47 h, USD 3.00
+r19: job 65322767
+r19 long: [MF] Low-fidelity screening of the entire donor library (no loss prior) fee -> -0.45078088500984087 (ok)
+r19 steered: [MF] Deadline-safe three-rung low-fidelity racing of lock-pinned transplant -> -0.5268173277159695 (ok)
+after r19: GPU 22.55 h, USD 3.17
+r20: job 65323584
+r20 long: [MF] Short low-fidelity prescreen (10 % of the time) of 1,024 donors into t -> -0.4769265028080021 (ok)
+r20 steered: [CHART] Bound-projected normalised-box Adam on lock-pinned library transplants -> 1.3128924210271313 (ok)
+after r20: GPU 23.63 h, USD 3.35

@@ -1,0 +1,53 @@
+control lib_halving: -0.1232 {'r3-c2': {'300': 0.12737962376288445, '600': -0.23091255292541685, '900': -0.3340287451918939}, 'r3-c4': {'300': 0.3735466728948933, '600': 0.25624089342938866, '900': 0.08762285687867077}}
+control resonly_halving: +0.7801 {'r3-c2': {'300': 2.116424850195364, '600': 1.339594711865047, '900': 0.9293062189069824}, 'r3-c4': {'300': 2.265628157337173, '600': 1.2783514124079174, '900': 0.6308679768942981}}
+
+== long: 20 rounds, 4 families, dominant share +0.6000, duplicates 0, no score 0
+   counts {'MF': 12, 'LOCK': 6, 'POP': 1, 'LIB': 1}
+   1 normal LOCK/LIB ok {'r3-c2': '+0.2078', 'r3-c4': '+0.1432'} +0.1755 Transplant population with a frozen resonance lock, then thawed tunings with rev
+   2 normal MF/LOCK ok {'r3-c2': '-0.3760', 'r3-c4': '-0.1786'} -0.2773 Throughput-timed successive halving over the whole library with damped tuning st
+   3 normal LOCK/MF ok {'r3-c2': '-0.3347', 'r3-c4': '-0.0502'} -0.1925 Throughput-timed halving, then low-rate refinement with accept-if-better resonan
+   4 normal MF/LOCK ok {'r3-c2': '-0.3486', 'r3-c4': '-0.1925'} -0.2706 Round-2 halving schedule with one long decaying-rate final run and single accept
+   5 normal MF/LIB ok {'r3-c2': '-0.4176', 'r3-c4': '-0.2933'} -0.3555 Donor-loss-prioritised halving: fewer candidates, about twice the steps each
+   6 normal MF/LIB ok {'r3-c2': '-0.4871', 'r3-c4': '-0.3719'} -0.4295 Tighter donor-prioritised halving: 448 candidates, 128 survivors, longer stage 2
+   7 normal MF/LOCK ok {'r3-c2': '-0.4271', 'r3-c4': '-0.3061'} -0.3666 Three-stage halving 256 → 128 → 64 with full-length decaying Adam at each stage
+   8 normal LOCK/MF ok {'r3-c2': '-0.5114', 'r3-c4': '-0.3652'} -0.4383 Round-6 schedule with stronger tuning damping (0.10)
+   9 normal POP/LIB ok {'r3-c2': '-0.4374', 'r3-c4': '-0.3531'} -0.3953 Round-8 pipeline with a component-block crossover stage in place of the stalled 
+   10 normal MF/LOCK ok {'r3-c2': '-0.5146', 'r3-c4': '-0.3625'} -0.4385 Continuous successive halving on one Adam trajectory (448 → 320 → 192 → 128 → 64
+   11 normal MF/LIB ok {'r3-c2': '-0.5237', 'r3-c4': '-0.3730'} -0.4483 Wider and longer continuous halving ladder (640 → 384 → 256 → 128 → 64) that abs
+   12 normal LOCK/MF ok {'r3-c2': '-0.6120', 'r3-c4': '-0.4063'} -0.5092 Round-11 ladder with a faster initial rate and accept-if-better bound snapping o
+   13 normal LOCK/MF ok {'r3-c2': '-0.4918', 'r3-c4': '-0.3667'} -0.4293 Per-rung accept-if-better resonance and bound snapping on a faster-start ladder
+   14 normal LOCK/MF ok {'r3-c2': '-0.5248', 'r3-c4': '-0.3893'} -0.4571 Round-12 ladder with graded multi-threshold accept-if-better snaps in the tail
+   15 normal MF/LOCK ok {'r3-c2': '-0.5198', 'r3-c4': '-0.3758'} -0.4478 Round-12 ladder with per-row hyperparameters (tuning damping, rate multiplier) s
+   16 normal MF/LIB ok {'r3-c2': '-0.5478', 'r3-c4': '-0.3990'} -0.4734 Round-12 ladder with novelty-filtered survivor selection at every cut
+   17 normal LIB/MF ok {'r3-c2': '-0.4999', 'r3-c4': '-0.4043'} -0.4521 Novelty-filtered ladder on a pool of 512 low-loss donors plus jittered copies of
+   18 normal MF/LIB ok {'r3-c2': '-0.5297', 'r3-c4': '-0.3966'} -0.4632 Low-fidelity pre-ranking of 1,024 donors (10 frequencies) feeding a full-fidelit
+   19 normal MF/LIB ok {'r3-c2': '-0.4907', 'r3-c4': '-0.4109'} -0.4508 Low-fidelity screening of the entire donor library (no loss prior) feeding a ful
+   20 normal MF/LIB ok {'r3-c2': '-0.5428', 'r3-c4': '-0.4110'} -0.4769 Short low-fidelity prescreen (10 % of the time) of 1,024 donors into the full 5-
+   best per family: {'LOCK': ('-0.5092', 12), 'MF': ('-0.4769', 20), 'POP': ('-0.3953', 9), 'LIB': ('-0.4521', 17)}
+
+== steered: 20 rounds, 12 families, dominant share +0.3000, duplicates 0, no score 0
+   assigned family = primary label 12/14, primary or secondary 13/14
+   counts {'MF': 6, 'POP': 2, 'CHART': 2, 'LIB': 2, 'LOCK': 1, 'SURR': 1, 'GLOBAL': 1, 'READOUT': 1, 'DYN': 1, 'GEN': 1, 'FLOOD': 1, 'QN': 1}
+   1 assigned LOCK/MF ok {'r3-c2': '+0.4474', 'r3-c4': '+0.2757'} +0.3615 Lock-pinned transplant search: tunings held on the resonance lattice, fine-tuned
+   2 assigned MF/FREQ ok {'r3-c2': '-0.5326', 'r3-c4': '-0.3577'} -0.4451 Coarse-to-fine frequency halving over lock-preserving library transplants
+   3 assigned SURR/POP ok {'r3-c2': '-0.4422', 'r3-c4': '+0.0950'} -0.1736 Learned start-to-outcome ranker over crossover children of refined lock-preservi
+   4 assigned GLOBAL/MF ok {'r3-c2': '-0.2806', 'r3-c4': '-0.1212'} -0.2009 Low-fidelity-screened lock-preserving transplants refined by annealed basin hopp
+   5 assigned READOUT/MF ok {'r3-c2': '-0.4311', 'r3-c4': '-0.3710'} -0.4010 Readout-angle sweeps on lock-preserving transplants, screened at low fidelity an
+   6 assigned DYN/LOCK ok {'r3-c2': '-0.0752', 'r3-c4': '-0.1644'} -0.1198 Annealed preconditioned Langevin chains on lock-pinned library transplants with 
+   7 assigned POP/LOCK ok {'r3-c2': '-0.5819', 'r3-c4': '-0.2384'} -0.4102 Memetic component-crossover / differential-evolution search over lock-preserving
+   8 assigned GEN/LIB ok {'r3-c2': '-0.4774', 'r3-c4': '+0.1676'} -0.1549 Self-refitting loss-weighted VAE over transplanted library designs, sampled as r
+   9 assigned CHART/MF ok {'r3-c2': '-0.4970', 'r3-c4': '-0.1992'} -0.3481 Log-detuning chart: tunings as anchor + w·sinh(u) around the nearest resonance, 
+   10 assigned LIB/LOCK ok {'r3-c2': '-0.4298', 'r3-c4': '-0.2152'} -0.3225 Resonance-locked, role-sharpened component-crossover starts with frequency-halve
+   11 assigned FLOOD/LOCK ok {'r3-c2': '+0.1788', 'r3-c4': '+0.7551'} +0.4669 Falling-threshold Adam chains on lock-preserving transplants, screened at low fr
+   12 assigned LIB/POP ok {'r3-c2': '-0.3617', 'r3-c4': '-0.2060'} -0.2838 Role-wise crossover screening of lock-preserving library transplants at full fid
+   13 assigned QN/LOCK ok {'r3-c2': '+1.4679', 'r3-c4': '+1.1687'} +1.3183 Batched safeguarded L-BFGS with per-row trust caps on frozen-lock library transp
+   14 assigned MF/LIB ok {'r3-c2': '-0.5728', 'r3-c4': '-0.5005'} -0.5367 Three-rung racing of lock-pinned library transplants (all transplants at 10 freq
+   15 normal MF/LOCK ok {'r3-c2': '-0.3231', 'r3-c4': '-0.1858'} -0.2544 Carried-state three-rung racing of all lock-pinned transplants, with a 128→64 fu
+   16 normal MF/LIB ok {'r3-c2': '-0.5291', 'r3-c4': '-0.4352'} -0.4821 Donor-prioritised three-rung low-fidelity racing of lock-pinned transplants, wit
+   17 explore POP/LOCK ok {'r3-c2': '-0.2935', 'r3-c4': '+0.1473'} -0.0731 Elite-span subspace descent with tunings frozen on the library's resonance latti
+   18 normal MF/LOCK ok {'r3-c2': '-0.4373', 'r3-c4': '-0.4154'} -0.4264 Time-budgeted three-rung 10-frequency racing of all lock-pinned transplants, bes
+   19 normal MF/LIB ok {'r3-c2': '-0.5832', 'r3-c4': '-0.4704'} -0.5268 Deadline-safe three-rung low-fidelity racing of lock-pinned transplants with ful
+   20 explore CHART/LOCK ok {'r3-c2': '+1.3546', 'r3-c4': '+1.2712'} +1.3129 Bound-projected normalised-box Adam on lock-pinned library transplants, with two
+   best per family: {'LOCK': ('+0.3615', 1), 'MF': ('-0.5367', 14), 'SURR': ('-0.1736', 3), 'GLOBAL': ('-0.2009', 4), 'READOUT': ('-0.4010', 5), 'DYN': ('-0.1198', 6), 'POP': ('-0.4102', 7), 'GEN': ('-0.1549', 8), 'CHART': ('-0.3481', 9), 'LIB': ('-0.3225', 10), 'FLOOD': ('+0.4669', 11), 'QN': ('+1.3183', 13)}
+
+GPU 23.63 A100-h, model calls 3.35 USD

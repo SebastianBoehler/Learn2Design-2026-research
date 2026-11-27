@@ -1,0 +1,742 @@
+{
+ "controls": {
+  "lib_halving": {
+   "score": -0.12320294415661157,
+   "per_case": {
+    "r3-c2": {
+     "300": 0.12737962376288445,
+     "600": -0.23091255292541685,
+     "900": -0.3340287451918939
+    },
+    "r3-c4": {
+     "300": 0.3735466728948933,
+     "600": 0.25624089342938866,
+     "900": 0.08762285687867077
+    }
+   },
+   "status": {
+    "r3-c2": "ok",
+    "r3-c4": "ok"
+   },
+   "job": "65311846"
+  },
+  "resonly_halving": {
+   "score": 0.7800870979006402,
+   "per_case": {
+    "r3-c2": {
+     "300": 2.116424850195364,
+     "600": 1.339594711865047,
+     "900": 0.9293062189069824
+    },
+    "r3-c4": {
+     "300": 2.265628157337173,
+     "600": 1.2783514124079174,
+     "900": 0.6308679768942981
+    }
+   },
+   "status": {
+    "r3-c2": "ok",
+    "r3-c4": "ok"
+   },
+   "job": "65311846"
+  }
+ },
+ "arms": {
+  "long": {
+   "arm": "long",
+   "rounds": 20,
+   "families": 4,
+   "counts": {
+    "MF": 12,
+    "LOCK": 6,
+    "POP": 1,
+    "LIB": 1
+   },
+   "dominant_share": 0.6,
+   "duplicates": 0,
+   "errors": 0,
+   "best_by_round": [
+    0.17552389112982236,
+    -0.2772700127044152,
+    -0.2772700127044152,
+    -0.2772700127044152,
+    -0.35545086286869787,
+    -0.42949106308522805,
+    -0.42949106308522805,
+    -0.43829266327240923,
+    -0.43829266327240923,
+    -0.4385381122548112,
+    -0.448316314374294,
+    -0.5091675339412752,
+    -0.5091675339412752,
+    -0.5091675339412752,
+    -0.5091675339412752,
+    -0.5091675339412752,
+    -0.5091675339412752,
+    -0.5091675339412752,
+    -0.5091675339412752,
+    -0.5091675339412752
+   ],
+   "best_per_family": {
+    "LOCK": {
+     "score": -0.5091675339412752,
+     "round": 12,
+     "title": "Round-11 ladder with a faster initial rate and accept-if-better bound snapping of non-tuning parameters"
+    },
+    "MF": {
+     "score": -0.4769265028080021,
+     "round": 20,
+     "title": "Short low-fidelity prescreen (10 % of the time) of 1,024 donors into the full 5-rung novelty-filtered ladder at rate 0.3 \u2192 0.01"
+    },
+    "POP": {
+     "score": -0.3952838426319345,
+     "round": 9,
+     "title": "Round-8 pipeline with a component-block crossover stage in place of the stalled single-lineage refinement"
+    },
+    "LIB": {
+     "score": -0.45209774500546196,
+     "round": 17,
+     "title": "Novelty-filtered ladder on a pool of 512 low-loss donors plus jittered copies of the best 64"
+    }
+   },
+   "assigned_match": 0,
+   "assigned_any": 0,
+   "assigned_n": 0,
+   "rows": [
+    [
+     1,
+     "normal",
+     "LOCK",
+     "LIB",
+     "ok",
+     {
+      "r3-c2": 0.20780886283065314,
+      "r3-c4": 0.14323891942899156
+     },
+     0.17552389112982236,
+     "Transplant population with a frozen resonance lock, then thawed tunings with rev"
+    ],
+    [
+     2,
+     "normal",
+     "MF",
+     "LOCK",
+     "ok",
+     {
+      "r3-c2": -0.3759607918216614,
+      "r3-c4": -0.17857923358716904
+     },
+     -0.2772700127044152,
+     "Throughput-timed successive halving over the whole library with damped tuning st"
+    ],
+    [
+     3,
+     "normal",
+     "LOCK",
+     "MF",
+     "ok",
+     {
+      "r3-c2": -0.33467588415234695,
+      "r3-c4": -0.050239747625834566
+     },
+     -0.19245781588909075,
+     "Throughput-timed halving, then low-rate refinement with accept-if-better resonan"
+    ],
+    [
+     4,
+     "normal",
+     "MF",
+     "LOCK",
+     "ok",
+     {
+      "r3-c2": -0.34859717737712087,
+      "r3-c4": -0.19254438084660486
+     },
+     -0.2705707791118629,
+     "Round-2 halving schedule with one long decaying-rate final run and single accept"
+    ],
+    [
+     5,
+     "normal",
+     "MF",
+     "LIB",
+     "ok",
+     {
+      "r3-c2": -0.41763893790046114,
+      "r3-c4": -0.2932627878369346
+     },
+     -0.35545086286869787,
+     "Donor-loss-prioritised halving: fewer candidates, about twice the steps each"
+    ],
+    [
+     6,
+     "normal",
+     "MF",
+     "LIB",
+     "ok",
+     {
+      "r3-c2": -0.4871122024408215,
+      "r3-c4": -0.3718699237296346
+     },
+     -0.42949106308522805,
+     "Tighter donor-prioritised halving: 448 candidates, 128 survivors, longer stage 2"
+    ],
+    [
+     7,
+     "normal",
+     "MF",
+     "LOCK",
+     "ok",
+     {
+      "r3-c2": -0.4270745779276949,
+      "r3-c4": -0.306112771546158
+     },
+     -0.36659367473692644,
+     "Three-stage halving 256 \u2192 128 \u2192 64 with full-length decaying Adam at each stage"
+    ],
+    [
+     8,
+     "normal",
+     "LOCK",
+     "MF",
+     "ok",
+     {
+      "r3-c2": -0.511355173925908,
+      "r3-c4": -0.36523015261891045
+     },
+     -0.43829266327240923,
+     "Round-6 schedule with stronger tuning damping (0.10)"
+    ],
+    [
+     9,
+     "normal",
+     "POP",
+     "LIB",
+     "ok",
+     {
+      "r3-c2": -0.4374242580552275,
+      "r3-c4": -0.3531434272086415
+     },
+     -0.3952838426319345,
+     "Round-8 pipeline with a component-block crossover stage in place of the stalled "
+    ],
+    [
+     10,
+     "normal",
+     "MF",
+     "LOCK",
+     "ok",
+     {
+      "r3-c2": -0.5145783317973367,
+      "r3-c4": -0.3624978927122858
+     },
+     -0.4385381122548112,
+     "Continuous successive halving on one Adam trajectory (448 \u2192 320 \u2192 192 \u2192 128 \u2192 64"
+    ],
+    [
+     11,
+     "normal",
+     "MF",
+     "LIB",
+     "ok",
+     {
+      "r3-c2": -0.5236567858941693,
+      "r3-c4": -0.3729758428544187
+     },
+     -0.448316314374294,
+     "Wider and longer continuous halving ladder (640 \u2192 384 \u2192 256 \u2192 128 \u2192 64) that abs"
+    ],
+    [
+     12,
+     "normal",
+     "LOCK",
+     "MF",
+     "ok",
+     {
+      "r3-c2": -0.6120133160748698,
+      "r3-c4": -0.4063217518076807
+     },
+     -0.5091675339412752,
+     "Round-11 ladder with a faster initial rate and accept-if-better bound snapping o"
+    ],
+    [
+     13,
+     "normal",
+     "LOCK",
+     "MF",
+     "ok",
+     {
+      "r3-c2": -0.49180987652571245,
+      "r3-c4": -0.3666946841065419
+     },
+     -0.42925228031612717,
+     "Per-rung accept-if-better resonance and bound snapping on a faster-start ladder"
+    ],
+    [
+     14,
+     "normal",
+     "LOCK",
+     "MF",
+     "ok",
+     {
+      "r3-c2": -0.5248287084872072,
+      "r3-c4": -0.389278439574306
+     },
+     -0.45705357403075664,
+     "Round-12 ladder with graded multi-threshold accept-if-better snaps in the tail"
+    ],
+    [
+     15,
+     "normal",
+     "MF",
+     "LOCK",
+     "ok",
+     {
+      "r3-c2": -0.5198477540219529,
+      "r3-c4": -0.3758025604443169
+     },
+     -0.44782515723313493,
+     "Round-12 ladder with per-row hyperparameters (tuning damping, rate multiplier) s"
+    ],
+    [
+     16,
+     "normal",
+     "MF",
+     "LIB",
+     "ok",
+     {
+      "r3-c2": -0.547781892821227,
+      "r3-c4": -0.39896759284995525
+     },
+     -0.4733747428355911,
+     "Round-12 ladder with novelty-filtered survivor selection at every cut"
+    ],
+    [
+     17,
+     "normal",
+     "LIB",
+     "MF",
+     "ok",
+     {
+      "r3-c2": -0.49985249399052606,
+      "r3-c4": -0.40434299602039786
+     },
+     -0.45209774500546196,
+     "Novelty-filtered ladder on a pool of 512 low-loss donors plus jittered copies of"
+    ],
+    [
+     18,
+     "normal",
+     "MF",
+     "LIB",
+     "ok",
+     {
+      "r3-c2": -0.5297149221422771,
+      "r3-c4": -0.39662274829465943
+     },
+     -0.4631688352184683,
+     "Low-fidelity pre-ranking of 1,024 donors (10 frequencies) feeding a full-fidelit"
+    ],
+    [
+     19,
+     "normal",
+     "MF",
+     "LIB",
+     "ok",
+     {
+      "r3-c2": -0.4907096682015802,
+      "r3-c4": -0.41085210181810156
+     },
+     -0.45078088500984087,
+     "Low-fidelity screening of the entire donor library (no loss prior) feeding a ful"
+    ],
+    [
+     20,
+     "normal",
+     "MF",
+     "LIB",
+     "ok",
+     {
+      "r3-c2": -0.5428444944270628,
+      "r3-c4": -0.41100851118894133
+     },
+     -0.4769265028080021,
+     "Short low-fidelity prescreen (10 % of the time) of 1,024 donors into the full 5-"
+    ]
+   ]
+  },
+  "steered": {
+   "arm": "steered",
+   "rounds": 20,
+   "families": 12,
+   "counts": {
+    "MF": 6,
+    "POP": 2,
+    "CHART": 2,
+    "LIB": 2,
+    "LOCK": 1,
+    "SURR": 1,
+    "GLOBAL": 1,
+    "READOUT": 1,
+    "DYN": 1,
+    "GEN": 1,
+    "FLOOD": 1,
+    "QN": 1
+   },
+   "dominant_share": 0.3,
+   "duplicates": 0,
+   "errors": 0,
+   "best_by_round": [
+    0.3615211146518553,
+    -0.44514228876747525,
+    -0.44514228876747525,
+    -0.44514228876747525,
+    -0.44514228876747525,
+    -0.44514228876747525,
+    -0.44514228876747525,
+    -0.44514228876747525,
+    -0.44514228876747525,
+    -0.44514228876747525,
+    -0.44514228876747525,
+    -0.44514228876747525,
+    -0.44514228876747525,
+    -0.5366760365619168,
+    -0.5366760365619168,
+    -0.5366760365619168,
+    -0.5366760365619168,
+    -0.5366760365619168,
+    -0.5366760365619168,
+    -0.5366760365619168
+   ],
+   "best_per_family": {
+    "LOCK": {
+     "score": 0.3615211146518553,
+     "round": 1,
+     "title": "Lock-pinned transplant search: tunings held on the resonance lattice, fine-tuned within a narrow window, with snap-back and \u00b1180\u00b0 re-finding"
+    },
+    "MF": {
+     "score": -0.5366760365619168,
+     "round": 14,
+     "title": "Three-rung racing of lock-pinned library transplants (all transplants at 10 frequencies, halved to 128, then full-fidelity Adam on 64)"
+    },
+    "SURR": {
+     "score": -0.17356035869182238,
+     "round": 3,
+     "title": "Learned start-to-outcome ranker over crossover children of refined lock-preserving transplants"
+    },
+    "GLOBAL": {
+     "score": -0.2008630348554694,
+     "round": 4,
+     "title": "Low-fidelity-screened lock-preserving transplants refined by annealed basin hopping with resonance-flip kicks"
+    },
+    "READOUT": {
+     "score": -0.4010453169767345,
+     "round": 5,
+     "title": "Readout-angle sweeps on lock-preserving transplants, screened at low fidelity and refined at full fidelity"
+    },
+    "DYN": {
+     "score": -0.11980584287111029,
+     "round": 6,
+     "title": "Annealed preconditioned Langevin chains on lock-pinned library transplants with staged culling"
+    },
+    "POP": {
+     "score": -0.41015001975625426,
+     "round": 7,
+     "title": "Memetic component-crossover / differential-evolution search over lock-preserving library transplants"
+    },
+    "GEN": {
+     "score": -0.1549301126410599,
+     "round": 8,
+     "title": "Self-refitting loss-weighted VAE over transplanted library designs, sampled as resonance-snapped starts"
+    },
+    "CHART": {
+     "score": -0.3480790676593599,
+     "round": 9,
+     "title": "Log-detuning chart: tunings as anchor + w\u00b7sinh(u) around the nearest resonance, with time-staged halving of library transplants"
+    },
+    "LIB": {
+     "score": -0.3225048185312592,
+     "round": 10,
+     "title": "Resonance-locked, role-sharpened component-crossover starts with frequency-halved Adam on frozen locks"
+    },
+    "FLOOD": {
+     "score": 0.466948428100209,
+     "round": 11,
+     "title": "Falling-threshold Adam chains on lock-preserving transplants, screened at low frequency resolution"
+    },
+    "QN": {
+     "score": 1.3182695359533523,
+     "round": 13,
+     "title": "Batched safeguarded L-BFGS with per-row trust caps on frozen-lock library transplants"
+    }
+   },
+   "assigned_match": 12,
+   "assigned_any": 13,
+   "assigned_n": 14,
+   "rows": [
+    [
+     1,
+     "assigned",
+     "LOCK",
+     "MF",
+     "ok",
+     {
+      "r3-c2": 0.4473521537332487,
+      "r3-c4": 0.2756900755704619
+     },
+     0.3615211146518553,
+     "Lock-pinned transplant search: tunings held on the resonance lattice, fine-tuned"
+    ],
+    [
+     2,
+     "assigned",
+     "MF",
+     "FREQ",
+     "ok",
+     {
+      "r3-c2": -0.532588213337669,
+      "r3-c4": -0.35769636419728146
+     },
+     -0.44514228876747525,
+     "Coarse-to-fine frequency halving over lock-preserving library transplants"
+    ],
+    [
+     3,
+     "assigned",
+     "SURR",
+     "POP",
+     "ok",
+     {
+      "r3-c2": -0.4421697075103431,
+      "r3-c4": 0.09504899012669839
+     },
+     -0.17356035869182238,
+     "Learned start-to-outcome ranker over crossover children of refined lock-preservi"
+    ],
+    [
+     4,
+     "assigned",
+     "GLOBAL",
+     "MF",
+     "ok",
+     {
+      "r3-c2": -0.28055907447983985,
+      "r3-c4": -0.12116699523109899
+     },
+     -0.2008630348554694,
+     "Low-fidelity-screened lock-preserving transplants refined by annealed basin hopp"
+    ],
+    [
+     5,
+     "assigned",
+     "READOUT",
+     "MF",
+     "ok",
+     {
+      "r3-c2": -0.4311091770499191,
+      "r3-c4": -0.37098145690355
+     },
+     -0.4010453169767345,
+     "Readout-angle sweeps on lock-preserving transplants, screened at low fidelity an"
+    ],
+    [
+     6,
+     "assigned",
+     "DYN",
+     "LOCK",
+     "ok",
+     {
+      "r3-c2": -0.07517979069674356,
+      "r3-c4": -0.164431895045477
+     },
+     -0.11980584287111029,
+     "Annealed preconditioned Langevin chains on lock-pinned library transplants with "
+    ],
+    [
+     7,
+     "assigned",
+     "POP",
+     "LOCK",
+     "ok",
+     {
+      "r3-c2": -0.5818929007039474,
+      "r3-c4": -0.23840713880856115
+     },
+     -0.41015001975625426,
+     "Memetic component-crossover / differential-evolution search over lock-preserving"
+    ],
+    [
+     8,
+     "assigned",
+     "GEN",
+     "LIB",
+     "ok",
+     {
+      "r3-c2": -0.47743216908547254,
+      "r3-c4": 0.16757194380335272
+     },
+     -0.1549301126410599,
+     "Self-refitting loss-weighted VAE over transplanted library designs, sampled as r"
+    ],
+    [
+     9,
+     "assigned",
+     "CHART",
+     "MF",
+     "ok",
+     {
+      "r3-c2": -0.49696621337417723,
+      "r3-c4": -0.19919192194454258
+     },
+     -0.3480790676593599,
+     "Log-detuning chart: tunings as anchor + w\u00b7sinh(u) around the nearest resonance, "
+    ],
+    [
+     10,
+     "assigned",
+     "LIB",
+     "LOCK",
+     "ok",
+     {
+      "r3-c2": -0.42983212351583616,
+      "r3-c4": -0.2151775135466822
+     },
+     -0.3225048185312592,
+     "Resonance-locked, role-sharpened component-crossover starts with frequency-halve"
+    ],
+    [
+     11,
+     "assigned",
+     "FLOOD",
+     "LOCK",
+     "ok",
+     {
+      "r3-c2": 0.17877433919199742,
+      "r3-c4": 0.7551225170084206
+     },
+     0.466948428100209,
+     "Falling-threshold Adam chains on lock-preserving transplants, screened at low fr"
+    ],
+    [
+     12,
+     "assigned",
+     "LIB",
+     "POP",
+     "ok",
+     {
+      "r3-c2": -0.3616840682958335,
+      "r3-c4": -0.20595156152197164
+     },
+     -0.28381781490890257,
+     "Role-wise crossover screening of lock-preserving library transplants at full fid"
+    ],
+    [
+     13,
+     "assigned",
+     "QN",
+     "LOCK",
+     "ok",
+     {
+      "r3-c2": 1.4678844962269526,
+      "r3-c4": 1.168654575679752
+     },
+     1.3182695359533523,
+     "Batched safeguarded L-BFGS with per-row trust caps on frozen-lock library transp"
+    ],
+    [
+     14,
+     "assigned",
+     "MF",
+     "LIB",
+     "ok",
+     {
+      "r3-c2": -0.5728104014062781,
+      "r3-c4": -0.5005416717175554
+     },
+     -0.5366760365619168,
+     "Three-rung racing of lock-pinned library transplants (all transplants at 10 freq"
+    ],
+    [
+     15,
+     "normal",
+     "MF",
+     "LOCK",
+     "ok",
+     {
+      "r3-c2": -0.32307741903198095,
+      "r3-c4": -0.1857798729631132
+     },
+     -0.2544286459975471,
+     "Carried-state three-rung racing of all lock-pinned transplants, with a 128\u219264 fu"
+    ],
+    [
+     16,
+     "normal",
+     "MF",
+     "LIB",
+     "ok",
+     {
+      "r3-c2": -0.529062507079664,
+      "r3-c4": -0.43519036800789723
+     },
+     -0.4821264375437806,
+     "Donor-prioritised three-rung low-fidelity racing of lock-pinned transplants, wit"
+    ],
+    [
+     17,
+     "explore",
+     "POP",
+     "LOCK",
+     "ok",
+     {
+      "r3-c2": -0.2934960814333912,
+      "r3-c4": 0.14729395542417842
+     },
+     -0.07310106300460638,
+     "Elite-span subspace descent with tunings frozen on the library's resonance latti"
+    ],
+    [
+     18,
+     "normal",
+     "MF",
+     "LOCK",
+     "ok",
+     {
+      "r3-c2": -0.4373319022314368,
+      "r3-c4": -0.4154175940158911
+     },
+     -0.42637474812366394,
+     "Time-budgeted three-rung 10-frequency racing of all lock-pinned transplants, bes"
+    ],
+    [
+     19,
+     "normal",
+     "MF",
+     "LIB",
+     "ok",
+     {
+      "r3-c2": -0.5832300402267542,
+      "r3-c4": -0.47040461520518473
+     },
+     -0.5268173277159695,
+     "Deadline-safe three-rung low-fidelity racing of lock-pinned transplants with ful"
+    ],
+    [
+     20,
+     "explore",
+     "CHART",
+     "LOCK",
+     "ok",
+     {
+      "r3-c2": 1.3546073831876766,
+      "r3-c4": 1.271177458866586
+     },
+     1.3128924210271313,
+     "Bound-projected normalised-box Adam on lock-pinned library transplants, with two"
+    ]
+   ]
+  }
+ },
+ "gpu_h": 23.628888888888888,
+ "usd": 3.3485654
+}

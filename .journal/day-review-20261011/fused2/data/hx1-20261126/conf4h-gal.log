@@ -1,0 +1,60 @@
+galvani transport retry 1: ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20', 'mlcloud-galvani', 'squeue -u $USER -h -o %j']: 255 mux_client_request_session: read from master failed: Broken pipe
+ssh: connect to host galv
+galvani transport retry 2: ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20', 'mlcloud-galvani', 'squeue -u $USER -h -o %j']: 255 ssh: connect to host galvani-login.mlcloud.uni-tuebingen.de port 2221: Operation timed out
+galvani transport retry 3: ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20', 'mlcloud-galvani', 'squeue -u $USER -h -o %j']: 255 ssh: connect to host galvani-login.mlcloud.uni-tuebingen.de port 2221: Operation timed out
+galvani transport retry 4: ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20', 'mlcloud-galvani', 'squeue -u $USER -h -o %j']: 255 ssh: connect to host galvani-login.mlcloud.uni-tuebingen.de port 2221: Operation timed out
+galvani transport retry 5: ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20', 'mlcloud-galvani', 'squeue -u $USER -h -o %j']: 255 ssh: connect to host galvani-login.mlcloud.uni-tuebingen.de port 2221: Operation timed out
+Traceback (most recent call last):
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/hx1/followup.py", line 295, in <module>
+    if r["score"] is not None and (best is None or r["score"] < best):
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/hx1/followup.py", line 126, in conf4h_galvani
+    jid = G.submit(b, [(f"{c}-steered-r14", t, str(p), 14400)], minutes=285, cap=8)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/hx1/cluster_galvani.py", line 90, in submit
+    while mine() >= cap:
+          ^^^^^^
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/hx1/cluster_galvani.py", line 65, in mine
+    out = retry(ssh, "squeue -u $USER -h -o %j")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/hx1/cluster_galvani.py", line 36, in retry
+    return f(*a, **k)
+           ^^^^^^^^^^
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/hx1/cluster_galvani.py", line 30, in ssh
+    return sh([*SSH, HOST, remote], timeout, check)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/hx1/cluster_galvani.py", line 25, in sh
+    raise RuntimeError(f"{cmd}: {p.returncode} {p.stderr[-800:]}")
+RuntimeError: ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20', 'mlcloud-galvani', 'squeue -u $USER -h -o %j']: 255 ssh: connect to host galvani-login.mlcloud.uni-tuebingen.de port 2221: Operation timed out
+
+{'jobs': [['3171870', 1, 'c4g-r4-c1-steered-r14'], ['3171871', 1, 'c4g-r4-c1-ctl'], ['3171872', 1, 'c4g-r4-c2-steered-r14'], ['3171873', 1, 'c4g-r4-c2-ctl'], ['3172275', 1, 'c4g-r4-c3-steered-r14'], ['3172398', 1, 'c4g-r4-c4-steered-r14'], ['3172470', 1, 'c4g-r4-c5-steered-r14'], ['3172471', 1, 'c4g-r4-c6-steered-r14'], ['3173508', 1, 'c4g-r4-c6-ctl'], ['3173566', 1, 'c4g-r4-c7-steered-r14'], ['3173567', 1, 'c4g-r4-c8-steered-r14'], ['3173722', 1, 'c4g-r4-c8-ctl'], ('3173830', 1, 'c4g-r4-c9-steered-r14'), ('3173831', 1, 'c4g-r4-c9-ctl'), ('3173832', 1, 'c4g-r4-c10-steered-r14')]}
+galvani transport retry 1: ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20', 'mlcloud-galvani', 'sacct -X -n -P -j 3173831 -o JobID,State,Elapsed']: 255 ssh: connect to host galvani-login.mlcloud.uni-tuebingen.de port 2
+galvani transport retry 2: ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20', 'mlcloud-galvani', 'sacct -X -n -P -j 3173831 -o JobID,State,Elapsed']: 255 ssh: connect to host galvani-login.mlcloud.uni-tuebingen.de port 2
+galvani transport retry 3: ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20', 'mlcloud-galvani', 'sacct -X -n -P -j 3173831 -o JobID,State,Elapsed']: 255 ssh: connect to host galvani-login.mlcloud.uni-tuebingen.de port 2
+galvani transport retry 4: ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20', 'mlcloud-galvani', 'sacct -X -n -P -j 3173831 -o JobID,State,Elapsed']: 255 ssh: connect to host galvani-login.mlcloud.uni-tuebingen.de port 2
+galvani transport retry 5: ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20', 'mlcloud-galvani', 'sacct -X -n -P -j 3173831 -o JobID,State,Elapsed']: 255 ssh: connect to host galvani-login.mlcloud.uni-tuebingen.de port 2
+Traceback (most recent call last):
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/hx1/followup.py", line 312, in <module>
+    {"conf4h-submit": conf4h_submit, "conf4h-wait": lambda: wait_jobs("leonardo", D1 / "conf4h-jobs.json", 600),
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/hx1/followup.py", line 314, in <lambda>
+    "conf4h-gal-wait": lambda: wait_jobs("galvani", D1 / "conf4h-gal-jobs.json", 600), "freeze": lambda: freeze(a[1]),
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/hx1/followup.py", line 167, in wait_jobs
+    st, el = S.wait(jid, poll=poll)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/hx1/cluster_galvani.py", line 124, in wait
+    st, el = state(jid)
+             ^^^^^^^^^^
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/hx1/cluster_galvani.py", line 111, in state
+    out = retry(ssh, f"sacct -X -n -P -j {jid} -o JobID,State,Elapsed")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/hx1/cluster_galvani.py", line 37, in retry
+    return f(*a, **k)
+           ^^^^^^^^^^
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/hx1/cluster_galvani.py", line 31, in ssh
+    return sh([*SSH, HOST, remote], timeout, check)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/hx1/cluster_galvani.py", line 26, in sh
+    raise RuntimeError(f"{cmd}: {p.returncode} {p.stderr[-800:]}")
+RuntimeError: ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20', 'mlcloud-galvani', 'sacct -X -n -P -j 3173831 -o JobID,State,Elapsed']: 255 ssh: connect to host galvani-login.mlcloud.uni-tuebingen.de port 2221: Operation timed out
+

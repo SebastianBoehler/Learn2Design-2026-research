@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/hx1r2/fused2/fused_runner.py", line 221, in <module>
+    main()
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/hx1r2/fused2/fused_runner.py", line 123, in main
+    package_sha256=sha_files(SOURCES), worker_start_utc=now())
+                   ^^^^^^^^^^^^^^^^^^
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/hx1r2/fused2/fused_runner.py", line 38, in sha_files
+    h.update(p.encode()); h.update((Path(HERE) / p).read_bytes())
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/pathlib.py", line 1050, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/lustre/work/gehler/gfh527/learn2design/sb/hx1r2/fused2/assets/endpoint_library.json'
