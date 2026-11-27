@@ -1,0 +1,4 @@
+ct1 galvani smoke (queue smoke): 3171660 global-r4-c1 1080 s, chained never-r4-c2 600 s; a100-galvani normal, 45 min, 1 GPU; submitted Nov 27 09:06 CET via lab/ct1/galvani/submit.sh
+ct1 galvani smoke: 3171660 COMPLETED 00:38:04 galvani-cn227 -> chained 3171855 COMPLETED 00:30:02 galvani-cn211; queue empty
+ct1 galvani smoke note: both smoke runs hit the job's own timeout (budget+1200 s): global reached prog 0.93 (Galvani spent ~21 min outside the budget), never-r4-c2 printed nothing after 'Random seed' in 1800 s. job.sbatch grace raised to 2700 s with SIGABRT+faulthandler; lane time 5:00. smoke2: 3172473 ctl-r4-c2 300 s, 1:15 limit, submitted Nov 27 10:59 CET
+ct1 galvani smoke2 3172473 COMPLETED 00:50:03: ctl-r4-c2 hung before warmup output for 50 min (SIGABRT, no Python frame: inside native code), as R4 c2 did with 2 CPUs on Leonardo (Q4). smoke3: ctl-r4-c2 with 16 CPUs/96G, 300 s, grace 1500 s

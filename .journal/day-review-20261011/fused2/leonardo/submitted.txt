@@ -125,3 +125,5 @@ hx1 r25: 65341064 COMPLETED 00:16:25
 hx1 r26: 65342152 (boost_qos_dbg, 30 min, 4 evals, 4 GPUs, runs/hx1/r26) submitted Nov 27 10:18 CET
 hx1 fresh-leo-b0: 65344159 (normal, 55 min, 4 evals, 4 GPUs, runs/hx1/fresh-leo-b0) submitted Nov 27 10:29 CET
 hx1 fresh-leo-b1: 65344165 (normal, 55 min, 1 evals, 1 GPUs, runs/hx1/fresh-leo-b1) submitted Nov 27 10:29 CET
+ct1 det-check2 65339304 FAILED 00:20:18: ctl_equal false (first divergence: deme-A kick at step 52 chose different chains, before any CT1-specific code acts). Diagnostics: 65346911 (GPU, S2fTX vs S2fTX), 65346912 (CPU, S2fTX vs CT1 ctl), boost_qos_dbg 30 min, submitted Nov 27 11:00 CET
+ct1 det-check: 65346911 (GPU S2fTX vs S2fTX) FAILED = not equal (GPU nondeterminism, kick at step 52 differs); 65346912 (CPU S2fTX vs CT1 ctl) COMPLETED, ctl_equal true
