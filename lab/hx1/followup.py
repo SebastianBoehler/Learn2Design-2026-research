@@ -266,6 +266,23 @@ def stage_readout(where, which):
     print(txt)
 
 
+def fresh_readout():
+    """Fresh set: Galvani runs (primary, matched) plus Leonardo runs labelled leo-* (cross-cluster)."""
+    cs = [c for c, _, _ in cases("fresh")]
+    curves = {c: {} for c in cs}
+    for where, pre in (("galvani", ""), ("leonardo", "leo-")):
+        if not (D1 / f"stage-fresh-{where[:3]}-jobs.json").exists():
+            continue
+        for k, cur in load_runs(where, f"stage-fresh-{where[:3]}").items():
+            c = next((c for c in cs if k.startswith(c + "-")), None)
+            if c and cur:
+                curves[c][pre + k[len(c) + 1:]] = cur
+    names = sorted({n for c in cs for n in curves[c]})
+    txt = "\n".join(table(curves, cs, [n for n in names if not n.startswith("leo-")], names, (900, 1800)))
+    (D1 / "readout-fresh.txt").write_text(txt + "\n")
+    print(txt)
+
+
 def arms():
     """Per replicate and arm: cumulative families, dominant share and best score after every round."""
     out = {}
@@ -297,4 +314,4 @@ if __name__ == "__main__":
      "conf4h-gal-wait": lambda: wait_jobs("galvani", D1 / "conf4h-gal-jobs.json", 600), "freeze": lambda: freeze(a[1]),
      "stage-submit": lambda: stage_submit(a[1], a[2], a[3:]),
      "stage-wait": lambda: wait_jobs(a[1], D1 / f"stage-{a[2]}-{a[1][:3]}-jobs.json"),
-     "stage-readout": lambda: stage_readout(a[1], a[2]), "arms": arms}[a[0]]()
+     "stage-readout": lambda: stage_readout(a[1], a[2]), "arms": arms, "fresh-readout": fresh_readout}[a[0]]()
