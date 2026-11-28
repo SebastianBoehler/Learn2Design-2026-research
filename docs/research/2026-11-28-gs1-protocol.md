@@ -1,0 +1,88 @@
+# GS1 protocol: does global search first beat the submitted method on all ten Round 4 cases? (pre-registered November 28, 2026)
+
+Written and committed before any scored GS1 run. Owner, November 28: "we should find a good global search approach …
+let's push on that". Later the same day the owner lifted the GPU caps ("no GPU caps per run or campaign any more")
+and allowed Galvani for topologies that start there, with each paired comparison kept on one cluster. Exploration only;
+Codabench is not touched.
+
+## Question
+
+CT1 ([result](2026-11-28-ct1-result.md)) found that racing the whole library plus 256 fresh starts on the 10-frequency
+grid until 40 % of the budget, then committing (arm `global`), ended 0.28 deeper than our submitted method (ctl, S2fTX
+committing at 0.33) at four hours, deeper on 4/4. That rests on four Galvani cases (c1, c6, c8, c9). HX1 replicate 2's
+rep2-long (coarse-grid screen of all transplants, then a long low-fidelity descent with a full-fidelity step every 24
+steps) reached −0.627 at 30 minutes on fresh set 1. GS1 asks, on one cluster and all ten Round 4 cases:
+
+1. How large is global40 − ctl at 15/30/60/120/240 minutes?
+2. Does committing at 0.58 after the racing (global40-c58, both CT1 levers) add anything beyond global40?
+3. Is 40 % near the right racing fraction (global25, global60)?
+4. How does rep2-long do on Round 4 at 30 minutes and at four hours, against ctl on the same schedule?
+
+## Arms (Leonardo `aifac_p02_1675` only, `boost_usr_prod`, QOS normal; ten R4 topologies with their official optimizer seeds)
+
+All S2fTX/CT1 runs use H2H ctl's flags (`--k-steps 32 --commit-rows 4 --eval-equivalent --library assets/lib-v4.json`),
+four runs per node, one A100 and 8 CPUs each (H2H's layout). Code: `lab/gs1/` (`gs1.sbatch`, `campaign.py`,
+`readout.py`) around CT1's runner (`lab/ct1/`, sources hash-equal on Leonardo, Galvani and in this checkout:
+algo a7abe63a, global_phase 308be35b, policy 5ac3f68b, runner 18a7b775; frozen steered-r14 1abced0f; fused2 s2ftx
+2de01ef6, s2ft_base def2719d, fused_runner a712e53e, lib-v4 f0c9d97c; package 746892453742…).
+
+| arm | budget | what runs | source |
+|---|---|---|---|
+| ctl | 4 h | S2fTX, commit at 0.33 if locked | **reused**: Leonardo H2H ctl curves (`data/h2h-20261105`), see below |
+| global40 | 4 h | CT1 `global`: steered-r14 racing to 0.40, S2fTX from its 16 best distinct points, checks 0.40–0.58, commit below −0.3 (fallback at 0.58) | new |
+| global40-c58 | 4 h | global40 with threshold −9, which never fires, so it commits at the 0.58 fallback (if anything is locked) | new |
+| global25 | 4 h | racing to 0.25, checks 0.25, 0.33 … 0.58, threshold −0.3 | new |
+| global60 | 4 h | racing to 0.60, single check at 0.60 (commit if locked) | new |
+| rep2-long-4h | 4 h | `cands/followup/rep2-long.py` (c4e591e3…) through HX1's evaluator (`lab/hx1/evaluator.py` 8c7c6aff) | new |
+| ctl30 | 30 min | S2fTX + lib-v4 on its own 30-minute schedule | new |
+| rep2-long-30 | 30 min | the same rep2-long file at 1,800 s | **reused**: HX1 follow-up Round 4 second look (`r4-leo-b5…b7`, jobs 65367841–65367843, COMPLETED Nov 27; pulled and committed in d4d9a333, read there as −0.561) |
+
+Also at 30 minutes: ctl30 on HX2 fresh set 2's tx-c5, tx-c6, tx-c8 and tx-c10, where HX2's Galvani ctl is missing.
+Optional arm 6 of the brief: the cap was lifted, so both fraction variants (25 % and 60 %) run, giving three points of
+the fraction curve instead of two.
+
+*Why ctl is reused.* The H2H ctl runs (Nov 4–5, jobs 63286852–63292091) used the same package hash, flags, seeds,
+partition, account and node layout. CT1 policy ctl is bit-identical to S2fTX on CPU (CT1 smoke 65346912); on GPU two
+runs of the same seed already differ, so a rerun would be another draw, not a better control. Same-method noise is
+about 0.1 per case at four hours (CT1: thr03 pseudo-replicates differed from ctl by −0.18, +0.05 and −0.01).
+
+*Why rep2-long-30 is reused.* Same frozen file (sha256 checked in `campaign.py`), same evaluator, budget and seeds,
+same cluster; it is rep2-long's own 30-minute run.
+
+*Clock caveat.* HX1's evaluator clock includes engine construction and compile (about 2–4 minutes on Leonardo); the
+S2fTX/CT1 curves start at their objective clock. rep2-long is therefore read slightly conservatively. Not corrected.
+
+## Galvani (modest, owner-allowed; never paired across clusters)
+
+Two arms on the four cases where CT1 has a Galvani ctl and global (c1, c6, c8, c9), through CT1's Galvani lane
+chain (`lab/ct1/galvani/`, unchanged; queue `gs1`, at most 3 lanes, task file `plan/galvani-tasks.txt`):
+`g40rep` (global40 again: a same-method replicate of CT1's Galvani global) and `g40c58`. Paired only with CT1's Galvani
+runs: g40rep − ct1-global is the run-to-run spread of the global arm itself; g40c58 − ct1-global and g40c58 − g40rep
+repeat question 2 on a second cluster. R4 c2/c3/c5/c7/c10 hang before warmup on Galvani and are not run there.
+
+## Readout (`lab/gs1/readout.py`, committed with this protocol)
+
+- At 15, 30, 60, 120 and 240 minutes: mean best feasible loss per arm and per case; paired differences with bootstrap
+  95 % CI over cases (4,000 resamples, seed 20261128) and the number of cases where the first method is deeper:
+  every 4-h arm − ctl and − seament/asuka/wzyfromhust (official Round 4 checkpoints, H100, conservative upper bounds);
+  global40-c58, global25, global60 and rep2-long-4h − global40; rep2-long-30 − ctl30; ctl30 − ctl at 15/30 min.
+- By construction the global arms have no full-fidelity merit before their racing hands over full-fidelity rows
+  (about 0.2–0.5 of the racing window); their early marks are missing, not zero.
+- Per CT1 run: commit time, rule or fallback, best and lead at commit, distinct locked lineages, racing best.
+- Galvani block as above; HX2 block: Leonardo ctl30 on the four tx cases next to HX2's Galvani arms (cross-cluster,
+  descriptive only).
+- Effect sizes with intervals, no pass/fail cut. Differences of about 0.1 or less per case are within the same-method
+  noise floor and are read as "not resolved", whatever their sign.
+- A run that fails is reported missing. A run lost to infrastructure (never started, node failure) may be resubmitted
+  once before the readout and is labelled; nothing is rerun because of its score.
+
+## Launch and limits
+
+- Smoke (not scored): Leonardo debug job 65408556: global40-c58 on c1 and global60 on c9 at 1,080 s (racing path), rep2-long
+  on c1 at 600 s, ctl30 on c9 at 300 s; checks launcher, kinds, flags and output paths.
+- Main: `campaign.py submit leo-4h` (13 node jobs, 4:40 limit, lines ordered by case so a node runs several arms on the
+  same topology) and `submit leo-30` (4 jobs, 1:05 limit). Expected about 215 A100-h on Leonardo (50 × ~4.25 h + 14 ×
+  ~0.75 h) and about 37 on Galvani (8 × ~4.6 h). No cap (owner); hours are booked in `gpu_ledger_*.json` and reported.
+- Never touched: HV1 65300645–65300650, all `r11e*` jobs, `fusion-fulltargets045`, the HX3 delegate's jobs and any other
+  job not recorded in `data/gs1-20261128/jobs.json` or the Galvani `gs1` queue. Account `aifac_p02_1675` only, never 1636.
+- Data: `.journal/day-review-20261011/fused2/data/gs1-20261128/` (plan, jobs, raw, ledger, readout).
