@@ -6,6 +6,7 @@
 #     kind ct1  -> lab/ct1/runner.py with H2H ctl's S2fTX flags plus [flags] (frozen/ -> $L/src/ct1/frozen/)
 #     kind ctl  -> fused2/fused_runner.py with H2H ctl's flags (S2fTX + lib-v4 on its own schedule)
 #     kind hx1  -> lab/hx1/evaluator.py on candidate [flags] (path relative to $L/src/gs1)
+#     kind ann  -> lab/gs1/runner_anneal.py (CT1 runner, racing replaced by anneal.py) with H2H's flags plus [flags]
 # Smoke: sbatch --qos=boost_qos_dbg --time=00:30:00 gs1.sbatch smoke.txt runs/gs1/smoke
 #SBATCH --job-name=l2d-gs1
 #SBATCH --account=aifac_p02_1675
@@ -31,7 +32,7 @@ O=$L/$2
 mkdir -p $O
 cd $L/src/fused2
 { date -u +%FT%TZ; hostname; echo "job $SLURM_JOB_ID"; nvidia-smi -L;
-  sha256sum $C/*.py $C/frozen/*.py $H/evaluator.py $H/context.py $H/sandbox.py $H/train-v1.json $G/cands/*.py \
+  sha256sum $C/*.py $C/frozen/*.py $H/evaluator.py $H/context.py $H/sandbox.py $H/train-v1.json $G/cands/*.py $G/anneal.py $G/runner_anneal.py \
     s2ftx.py s2ft_base.py fused_runner.py assets/lib-v4.json; } > $O/probe-$SLURM_JOB_ID.txt
 S2="--k-steps 32 --commit-rows 4 --eval-equivalent --library assets/lib-v4.json"
 while read -r name kind t o bud rest; do
@@ -39,6 +40,8 @@ while read -r name kind t o bud rest; do
   case $kind in
     ct1) cmd=(python $C/runner.py --topology-seed $t --optimizer-seed $o --out $O/$name $S2 --budget $bud
               ${rest//frozen\//$C\/frozen\/}) ;;
+    ann) cmd=(env GS1_CT1_DIR=$C python $G/runner_anneal.py --topology-seed $t --optimizer-seed $o --out $O/$name $S2
+              --budget $bud ${rest//gs1\//$G\/}) ;;
     ctl) cmd=(python fused_runner.py --topology-seed $t --optimizer-seed $o --out $O/$name $S2 --budget $bud) ;;
     hx1) cmd=(python $H/evaluator.py --candidate $G/$rest --topology-seed $t --budget-s $bud --train $H/train-v1.json
               --require-gpu --out $O/$name.json) ;;

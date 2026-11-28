@@ -95,3 +95,32 @@ repeat question 2 on a second cluster. R4 c2/c3/c5/c7/c10 hang before warmup on 
 - *Leonardo main* (QOS normal): leo-4h-b0…b12 = 65409202–65409221, leo-30-b0…b3 = 65409224–65409228 (`jobs.json`).
 - *Galvani* (CT1 lane chain, queue `gs1`, 3 lanes): g40rep-r4-c1 3175460, g40c58-r4-c1 3175461, g40rep-r4-c6 3175462;
   later lanes launch themselves.
+
+## Addendum: arm anneal40 (November 28, owner request; committed before any anneal40 run is scored)
+
+Owner request, relayed: add "anneal40", global40 with the racing replaced by a physics-style global stage at the same
+budget split, then the same commit and refinement. HX1's Langevin and flooding results were single 15-minute agent
+attempts; this is the built-for-purpose test. Question: does a properly built annealing stage match or beat racing?
+
+- *Code:* `lab/gs1/anneal.py` (sha256 57a9b291…, pinned in `lab/gs1/runner_anneal.py`), run through CT1's runner
+  unchanged with policy `global --global-frac 0.40 --threshold -0.3`; only the racing module is swapped (its hash is
+  recorded as `ct1.global_phase.steered_sha256`). Everything after 0.40 (16 distinct hand-over points, checks
+  0.40–0.58, S2fTX refinement) is global40's.
+- *Start:* global40's start set: lib-v4 transplants outside the target's C4 orbit plus the same 256 resonant fresh
+  starts (tunings at resonance), capped at 1024 and padded to 64 as in steered-r14.
+- *Stage 1 (low fidelity, until half of the window after the 10-frequency engine compiles):* all chains in parallel on
+  the 10-frequency grid. z ← z − lr·(Adam direction) + σ(t)·N(0, 1) on non-tuning coordinates, tunings frozen as in the
+  racing, per-row Adam step counts. Evaporation: the racing's cuts, after every 50 steps at lr 0.1 keep max(128, n/2)
+  by the block's best while more than 128 remain; then blocks of 40 steps at lr 0.06.
+- *Stage 2 (full fidelity, rest of the window):* the racing's re-rank to 64, its lr 0.12 → 0.015 and tuning steps ×
+  0.3, with the same noise and water cycle. Kept so that the arms differ in dynamics only, not in the fidelity schedule.
+- *Temperature:* T = σ², geometric from σ0² to σ0²·1e-4 over the 0–0.40 window (σ ends at 0.01·σ0).
+- *Calibration (R3 c2, not Round 4; Leonardo debug job 65414690, not scored):* RMS per free coordinate of the first ten
+  low-fi Adam steps (lr 0.1, no noise) of the start pool: 0.069, 0.060, 0.056, 0.053, 0.051, 0.049, 0.047, 0.046,
+  0.045, 0.043; median 0.0496. **σ0 = 0.05.**
+- *Water cycle:* every 100 s the worst 16 chains (running best) restart at the best 16 plus 0.1·N(0, 1) on non-tuning
+  coordinates, Adam state and step count reset (rep2-long's refresh).
+- *Runs:* the ten R4 cases on Leonardo (`plan/leo-ann.txt`, three node jobs, 4:40 limit), paired with H2H ctl and GS1
+  global40 on the same cluster. One smoke on R3 c2 at 1,080 s (debug, not scored) runs alongside. No Galvani leg.
+- *Readout:* `lab/gs1/readout.py` adds anneal40 to the Leonardo table with anneal40 − global40 and anneal40 − ctl
+  (and − leaders) at 15/30/60/120/240 min, paired bootstrap CIs, no pass/fail cut; ≈0.1 per case is the noise floor.

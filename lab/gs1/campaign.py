@@ -35,6 +35,9 @@ ARMS_4H = {
     "global25": ("ct1", 14400, f"--policy global --global-frac 0.25 --threshold -0.3 {STEERED}"),
     "global60": ("ct1", 14400, f"--policy global --global-frac 0.60 --threshold -0.3 {STEERED}"),
 }
+# Addendum (Nov 28, owner): anneal40 = global40 with lab/gs1/anneal.py in place of the racing (runner_anneal.py).
+ANNEAL = ("ann", 14400, "--policy global --global-frac 0.40 --threshold -0.3 --steered gs1/anneal.py")
+R3C2 = ("r3-c2", 650941223, 887131975)  # calibration topology (development, not Round 4)
 GALVANI_CASES = ("r4-c1", "r4-c6", "r4-c8", "r4-c9")  # the four CT1 cases with a Galvani ctl and global
 GALVANI_ARMS = {"g40rep": "--policy global --global-frac 0.40 --threshold -0.3",
                 "g40c58": "--policy global --global-frac 0.40 --threshold -9"}
@@ -63,7 +66,10 @@ def plan_lines():
              line(f"global60-{c9}", "ct1", t9, o9, 1080, ARMS_4H["global60"][2]),
              line(f"rep2-long-{c1}", "hx1", t1, o1, 600, "cands/rep2-long.py"),
              line(f"ctl30-{c9}", "ctl", t9, o9, 300)]
-    return {"leo-4h": four, "leo-30": thirty, "smoke": smoke}
+    ann = [line(f"anneal40-{c}", ANNEAL[0], t, o, ANNEAL[1], ANNEAL[2]) for c, t, o in R4]
+    cal = [line(f"anneal-cal-{R3C2[0]}", "ann", R3C2[1], R3C2[2], 900, ANNEAL[2]),
+           line(f"anneal40-smoke-{R3C2[0]}", "ann", R3C2[1], R3C2[2], 1080, ANNEAL[2])]
+    return {"leo-4h": four, "leo-30": thirty, "smoke": smoke, "leo-ann": ann, "ann-cal": cal[:1], "ann-smoke": cal[1:]}
 
 
 def groups(lines, n=4):
@@ -86,16 +92,16 @@ def plan():
 
 def sync():
     HX.ssh(f"mkdir -p {RSRC}/cands {RSRC}/jobs {RRUNS}/slurm && chmod 700 {RSRC} {RRUNS}")
-    HX.retry(HX.sh, ["rsync", "-e", HX.RSYNC_E, "-a", "--checksum", str(HERE / "gs1.sbatch"),
+    HX.retry(HX.sh, ["rsync", "-e", HX.RSYNC_E, "-a", "--checksum", str(HERE / "gs1.sbatch"), str(HERE / "anneal.py"), str(HERE / "runner_anneal.py"),
                      str(PLAN / "cands"), f"{HX.HOST}:{RSRC}/"], timeout=600)
 
 
-def submit(which, debug=False):
+def submit(which, debug=False, env=""):
     sync()
     rec = json.loads(JOBS.read_text()) if JOBS.exists() else dict(jobs=[])
     done = {j["batch"] for j in rec["jobs"]}
     lines = (PLAN / f"{which}.txt").read_text().splitlines()
-    mins = dict(smoke=30, **{"leo-30": 65, "leo-4h": 280})[which]
+    mins = {"smoke": 30, "ann-cal": 30, "ann-smoke": 30, "leo-30": 65, "leo-4h": 280, "leo-ann": 280}[which]
     for i, g in enumerate(groups(lines)):
         batch = f"{which}-b{i}"
         if batch in done:
@@ -105,6 +111,8 @@ def submit(which, debug=False):
         HX.retry(HX.sh, ["rsync", "-e", HX.RSYNC_E, "-a", str(jf), f"{HX.HOST}:{RSRC}/jobs/"])
         n = len(g)
         q = f"--qos=boost_qos_dbg --time=00:{mins:02d}:00" if debug else f"--time={mins // 60}:{mins % 60:02d}:00"
+        if env:
+            q += f" --export=ALL,{env}"
         if n != 4:
             q += f" --ntasks={n} --gres=gpu:{n} --mem={60 * n}G"
         out = HX.retry(HX.ssh, f"cd {RSRC} && sbatch --parsable {q} gs1.sbatch {RSRC}/jobs/{jf.name} runs/gs1/{batch}")
@@ -173,5 +181,5 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     cmds = {"plan": plan, "status": status, "wait": wait, "pull": pull, "ledger": ledger,
             "galvani-queue": galvani_queue,
-            "submit": lambda: submit(a[1], "--debug" in a)}
+            "submit": lambda: submit(a[1], "--debug" in a, "GS1_ANNEAL_CALIBRATE=1" if a[1] == "ann-cal" else "")}
     cmds[a[0]]()

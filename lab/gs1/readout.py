@@ -23,9 +23,9 @@ F2 = HERE.parents[1] / ".journal/day-review-20261011/fused2"
 DATA = F2 / "data/gs1-20261128"
 MARKS = (900, 1800, 3600, 7200, 14400)
 LEADERS = ("seament", "asuka", "wzyfromhust")
-ARMS4 = ("global40", "global40-c58", "rep2-long-4h", "global25", "global60")
+ARMS4 = ("global40", "global40-c58", "rep2-long-4h", "global25", "global60", "anneal40")
 PAIRS4 = [(a, "h2h-ctl") for a in ARMS4] + [(a, b) for a in ARMS4 for b in LEADERS] + [("h2h-ctl", b) for b in LEADERS] + [
-    ("global40-c58", "global40"), ("global25", "global40"), ("global60", "global40"), ("rep2-long-4h", "global40"),
+    ("global40-c58", "global40"), ("global25", "global40"), ("global60", "global40"), ("rep2-long-4h", "global40"), ("anneal40", "global40"),
     ("rep2-long-30", "ctl30"), ("rep2-long-30", "rep2-long-4h"), ("ctl30", "h2h-ctl"), ("rep2-long-30", "asuka"),
     ("ctl30", "asuka")]
 PAIRS_G = [("g40rep", "ct1-global"), ("g40c58", "ct1-global"), ("g40c58", "g40rep"), ("g40rep", "ct1-ctl"),
