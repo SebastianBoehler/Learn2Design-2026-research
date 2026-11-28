@@ -86,3 +86,12 @@ repeat question 2 on a second cluster. R4 c2/c3/c5/c7/c10 hang before warmup on 
 - Never touched: HV1 65300645–65300650, all `r11e*` jobs, `fusion-fulltargets045`, the HX3 delegate's jobs and any other
   job not recorded in `data/gs1-20261128/jobs.json` or the Galvani `gs1` queue. Account `aifac_p02_1675` only, never 1636.
 - Data: `.journal/day-review-20261011/fused2/data/gs1-20261128/` (plan, jobs, raw, ledger, readout).
+
+## Launch record (November 28, after the protocol commit bb746f26)
+
+- *Smoke 65408556* (debug, 4 A100, COMPLETED 0:32): all four kinds ran to `success`. global40-c58 on c1 raced to
+  −0.31, then committed at the 0.58 fallback as designed (best −0.58 at 1,080 s); global60 on c9 handed over at 0.60
+  with nothing locked, so it did not commit; rep2-long c1 at 600 s −0.29; ctl30 c9 at 300 s +0.05. Raw `raw/smoke-b0/`.
+- *Leonardo main* (QOS normal): leo-4h-b0…b12 = 65409202–65409221, leo-30-b0…b3 = 65409224–65409228 (`jobs.json`).
+- *Galvani* (CT1 lane chain, queue `gs1`, 3 lanes): g40rep-r4-c1 3175460, g40c58-r4-c1 3175461, g40rep-r4-c6 3175462;
+  later lanes launch themselves.
