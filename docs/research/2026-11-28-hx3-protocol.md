@@ -111,3 +111,11 @@ steered-r14's full-fidelity Adam refinement, and the brief says so.
   context.
 - Development score is a filter, not a ranker (HX2 Step 2). Good methods lost about 0.17–0.20 on new topologies.
 - The ctl clock starts at its first evaluation, while ours includes engine construction and compile. That favours ctl.
+
+## Deviation 1, November 28 evening (infrastructure; decided before any rerun score)
+
+In final-test job 65424399, two of its four nodes (lrdn2416, lrdn3238) refused every step launch ("Communication
+connection failure"). Eight runs never started: V1-top1 on f3-c3, c4, c7, c8 and V1-top2 on f3-c1–c4. The other
+92 runs (every other method, rep2-long and ctl) completed. Exactly those eight plan lines run again unchanged (same
+code, budget, no cache, Leonardo normal QOS) as job 65439599 (`final-7`). The decision depends only on the launch
+failure, not on any score. The readout before the rerun is kept as `readout-final-pre-rerun.txt`.
