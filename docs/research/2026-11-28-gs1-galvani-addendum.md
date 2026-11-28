@@ -84,4 +84,15 @@ after checking each is PENDING, named `l2d-gs1`, ours (owner instruction). Finis
 
 ## Launch record
 
-Recorded after launch, in a separate commit.
+- *Smoke:* rounds a–c as above (Galvani 3176082 venv; 3176083–3176090, 3176131–3176144). The CUDA 13 control
+  3176139 is left to its kill timer, which dumps its stack.
+- *Main (after 050495cc):* 30 lanes started 20:32 UTC from `plan/galvani-g-tasks.txt`: c1…c7 all arms, c8 ctl and
+  global40 = jobs 3176170–3176199 (`raw/galvani-g-gs1g/queue/launched.txt`). The other ten lines launch from
+  finishing lanes. At launch HX4 had also queued 20 Galvani jobs, so our total was above the 36-job QOS cap. Slurm
+  holds the excess pending; nothing was cancelled. Galvani is slow (cooling, ~380 pending jobs): the first six GS1-G
+  runs started about 1 h 50 min after submission.
+- *Leonardo cancellation (21:25 UTC):* with the smoke good and six GS1-G runs RUNNING (c1 all arms, c2 ctl and
+  global40), the fourteen pending Leonardo GS1 jobs 65409202, 65409204–65409209, 65409212, 65409214, 65409217,
+  65409219, 65409220, 65415636 and 65415643 were each re-checked (`l2d-gs1`, user sboehler, PENDING, account
+  aifac_p02_1675) and cancelled by exact ID; sacct shows CANCELLED, elapsed 0 (`leonardo-cancel-precheck.txt`,
+  `leonardo-cancel.txt`). No other job was touched.
