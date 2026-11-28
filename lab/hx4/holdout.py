@@ -22,7 +22,7 @@ JOBS, CK = DATA / "galvani-jobs.json", DATA / "checkpoints"
 R = "/mnt/lustre/work/gehler/gfh527/learn2design/sb/hx4"
 RSRC, RRUNS, RF2 = f"{R}/src", f"{R}/runs", f"{R}/fused2"
 LIB = "assets/lib-v5.json"
-CAP, BUDGET, MINUTES, OPT_SEEDS, MARK = 20, 1800, 50, (1, 2), "1800"
+CAP, BUDGET, MINUTES, OPT_SEEDS, MARK = 36, 1800, 50, (1, 2), "1800"  # owner Nov 28 evening: 36 across campaigns
 HX3 = ["evaluator.py", "budget.py", "jaxcache.py", "blocks.py"]
 _LOCK = threading.Lock()
 

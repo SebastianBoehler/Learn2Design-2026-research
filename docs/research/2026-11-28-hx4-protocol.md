@@ -128,3 +128,11 @@ does not exercise (one backend compile of about 75 s): its first full evaluation
 the now fully warm cache (batch `ref2`, same lines); `ref2.json` replaces `ref.json` as the reference; the null round
 and rounds 1–2 are rescored against it (old values kept as `paired_ref1`); the worker's controls show the rescored
 null. The loop was paused after round 2 for this. `ref.json` and its raw stay as recorded.
+
+## Operational note (November 28, evening; owner)
+
+The Galvani concurrency cap across all our campaigns is now 36 (GS1-G moves its four-hour arms there). The holdout
+launcher's cap follows (`holdout.CAP`). The owner allowed moving the per-round scoring to Galvani with its own
+reference; HX4 stays on Leonardo: debug jobs start within minutes, a round takes about 15 minutes, and the warm cache
+and reference exist there, while Galvani's A100-PCIE nodes would need a new warm cache and reference and would compete
+with GS1-G for slots. The holdout reference on fresh set 4 (20 Galvani runs) is complete.
