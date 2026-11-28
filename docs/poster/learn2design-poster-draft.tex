@@ -1,0 +1,166 @@
+\documentclass{article}
+\usepackage[paperwidth=610mm,paperheight=850mm,margin=0mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Arial}
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\definecolor{ink}{HTML}{333333}
+\definecolor{muted}{HTML}{505050}
+\definecolor{light}{HTML}{F6F4F1}
+\definecolor{rulegray}{HTML}{D5D1CA}
+\definecolor{ours}{HTML}{A11E3B}
+\definecolor{first}{HTML}{343840}
+\definecolor{second}{HTML}{456C84}
+\definecolor{third}{HTML}{776242}
+\definecolor{early}{HTML}{F8EDF0}
+
+\newif\ifshowunilogo
+\showunilogotrue % Change to \showunilogofalse to remove the logo.
+\newif\ifshowcomputelogos
+\showcomputelogostrue % Change to \showcomputelogosfalse to remove the footer marks.
+\ifdefined\LogoOff\showunilogofalse\showcomputelogosfalse\fi
+
+\newcommand{\fsize}[2]{\fontsize{#1pt}{#2pt}\selectfont}
+\newcommand{\place}[4]{%
+  \node[anchor=north west,inner sep=0] at
+    ([xshift=#1mm,yshift=-#2mm]current page.north west)
+    {\begin{minipage}[t]{#3mm}\raggedright #4\end{minipage}};%
+}
+\newcommand{\stage}[3]{%
+  \place{#1}{390}{128}{\fsize{34}{40}\bfseries\textcolor{ours}{#2}\par
+    \vspace{3mm}{\fsize{25}{31}\mdseries\color{ink}#3\par}}%
+}
+\newcommand{\block}[5]{%
+  \fill[#5] ([xshift=#1mm,yshift=-#2mm]current page.north west)
+    rectangle ([xshift=#3mm,yshift=-#4mm]current page.north west);%
+}
+\newcommand{\hairline}[3]{%
+  \draw[rulegray,line width=0.55mm]
+    ([xshift=#1mm,yshift=-#3mm]current page.north west) --
+    ([xshift=#2mm,yshift=-#3mm]current page.north west);%
+}
+
+\newsavebox{\checkpointplot}
+
+\begin{document}
+\color{ink}
+
+% Exact published checkpoint means, rounded to seven decimal places.
+% Source: organizer Round 4 checkpoint_summary.csv at f071e0b2.
+\sbox{\checkpointplot}{%
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=342mm,height=105mm,scale only axis,
+      xmin=8,xmax=245,ymin=-1.02,ymax=0.52,
+      xtick={15,30,60,120,180,240},xticklabels={15,30,60,120,180,240},
+      ytick={-1,-0.5,0,0.5},yticklabels={−1.0,−0.5,0.0,+0.5},
+      axis x line*=bottom,axis y line*=left,axis line style={muted,line width=0.55mm},
+      tick align=outside,major tick length=2mm,tick style={muted,line width=0.45mm},
+      tick label style={font=\fsize{21}{24},text=muted},
+      ymajorgrids,major grid style={rulegray,line width=0.4mm},
+      legend columns=4,
+      legend style={
+        at={(0,-0.23)},anchor=north west,draw=none,fill=none,
+        font=\fsize{19}{22},inner xsep=0pt,/tikz/every even column/.append style={column sep=4mm}
+      },
+      legend cell align=left,
+      every axis plot/.append style={line cap=round,line join=round}
+    ]
+      \fill[early] (axis cs:8,-1.02) rectangle (axis cs:30,0.52);
+      \draw[rulegray,line width=0.4mm] (axis cs:8,0) -- (axis cs:245,0);
+      \addplot[ours,line width=1.25mm,mark=*,mark size=1.85mm] coordinates
+        {(15,0.3342011) (30,-0.0520151) (60,-0.1781446) (120,-0.3025830) (180,-0.3465122) (240,-0.4184066)};
+      \addlegendentry{Submission}
+      \addplot[first,line width=0.85mm,mark=square*,mark size=1.35mm] coordinates
+        {(15,-0.0415721) (30,-0.4652011) (60,-0.7827400) (120,-0.9198068) (180,-0.9298041) (240,-0.9347385)};
+      \addlegendentry{seament}
+      \addplot[second,densely dashed,line width=0.62mm,mark=triangle*,mark size=1.3mm] coordinates
+        {(15,-0.8720352) (30,-0.8939200) (60,-0.9078882) (120,-0.9116646) (180,-0.9130374) (240,-0.9146587)};
+      \addlegendentry{asuka}
+      \addplot[third,densely dotted,line width=0.62mm,mark=o,mark size=1.05mm] coordinates
+        {(15,-0.8551167) (30,-0.8872692) (60,-0.8988680) (120,-0.9005823) (180,-0.9034025) (240,-0.9035985)};
+      \addlegendentry{wzyfromhust}
+    \end{axis}
+  \end{tikzpicture}%
+}
+
+\begin{tikzpicture}[remember picture,overlay]
+  \block{0}{0}{610}{7}{ours}
+  \place{28}{28}{401}{\fsize{97}{94}\bfseries
+    From solved designs\\to unseen detectors\par}
+  \ifshowunilogo
+    % Full wordmark and palm, sourced from the university's public website.
+    \place{427}{29}{155}{\includegraphics[width=\linewidth]{assets/university-tuebingen.pdf}}
+  \fi
+  \place{28}{106}{554}{\fsize{40}{46}
+    A search method for gravitational-wave interferometers\par}
+  \place{28}{137}{346}{\color{muted}\fsize{29}{34}
+    Sebastian Böhler · University of Tübingen\par}
+  \place{374}{137}{208}{\color{muted}\fsize{27}{32}
+    \makebox[\linewidth][r]{Learn2Design 2026 · NeurIPS Sydney}\par}
+  \hairline{28}{582}{160}
+
+  \place{28}{174}{554}{\fsize{33}{41}\color{muted}
+    Each optical layout is fixed. We tune about 200 parameters within power limits,
+    with four hours on one H100 per topology.\par}
+  \place{28}{212}{554}{\fsize{54}{59}\bfseries The submitted method\par}
+
+  \place{28}{241}{554}{\includegraphics[width=\linewidth]{assets/search-landscape.pdf}}
+
+  % Method settings checked against the frozen upload (Codabench 629).
+  \stage{28}{Transfer}{
+    Map component settings from 800 library entries built from 278 designs
+    and their exact rotations. Skip donors equivalent to the target layout.}
+  \stage{170}{Audition}{
+    Test up to 203 transferred starts and 16 random starts. Give donors
+    20 Adam steps, then 30 and 40 more to the best survivors.}
+  \stage{312}{Refine}{
+    Admit 16 chains by loss and donor priors. Run two groups of eight
+    and replenish weak chains with fresh donors.}
+  \stage{454}{Commit}{
+    From 33\% of the budget, a feasible negative loss triggers a commit to
+    up to two lineages. At 75\%, keep the leader and a copy whose step size falls to 0.002.}
+  \hairline{28}{582}{499}
+
+  \place{28}{516}{554}{\fsize{51}{56}\bfseries Where the gap opens\par}
+  \place{28}{542}{394}{\fsize{22}{27}\color{muted}Mean best feasible loss (lower is better)\par}
+  \node[anchor=north west,inner sep=0] at
+    ([xshift=28mm,yshift=-563mm]current page.north west) {\usebox{\checkpointplot}};
+  \place{151}{682}{132}{\centering\fsize{20}{24}\color{muted}Elapsed time (min)\par}
+
+  \block{426}{552}{582}{702}{light}
+  \place{438}{565}{132}{\color{ours}\fsize{70}{76}\bfseries −0.418\par}
+  \place{438}{597}{132}{\fsize{26}{32}\color{muted}Final mean loss\par}
+  \place{438}{615}{133}{\fsize{40}{46}\bfseries 13th of 110\par}
+  \place{438}{645}{132}{\fsize{25}{32}
+    \textbf{At 15 minutes}\par\vspace{2mm}
+    \textcolor{ours}{\textbf{+0.33}} our method\par
+    \textbf{−0.87 / −0.86} 2nd and 3rd place\par}
+
+  \place{28}{711}{554}{\fsize{22}{28}\color{muted}
+    Early checkpoints are upper bounds.\par}
+
+  % Separate post-deadline experiments: PF1 at 1,500 steps; H2H at four hours.
+  \block{28}{732}{582}{793}{light}
+  \place{38}{739}{535}{\fsize{35}{39}\bfseries Post-deadline tests of resonance\par}
+  \place{38}{758}{533}{\fsize{27}{34}
+    Setting mirror tunings to resonance closed \textbf{68\%} of the gap from power-only starts to library starts after
+    1,500 Adam steps (20 topologies). At four hours, resonance-only starts still trailed library starts
+    by \textbf{0.41 loss units} (10 topologies).\par}
+
+  \hairline{28}{582}{804}
+  \place{28}{813}{325}{\fsize{18.5}{24}\color{muted}
+    We used Tübingen ML Cloud and thank EuroHPC JU for access to Leonardo at CINECA.\par}
+  \ifshowcomputelogos
+    \place{379}{813}{89}{\centering
+      \includegraphics[width=\linewidth,height=20mm,keepaspectratio]{assets/tuebingen-ai-center.pdf}}
+    \place{491}{813}{91}{\centering
+      \includegraphics[width=\linewidth,height=20mm,keepaspectratio]{assets/eurohpc-ju.pdf}}
+  \fi
+\end{tikzpicture}
+\null
+\end{document}
