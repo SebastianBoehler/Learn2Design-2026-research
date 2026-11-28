@@ -3,3 +3,52 @@ r01 normal: Wide race of transplants plus fresh resonant starts, then unfreeze, 
 r02: job 65435017 (24 runs, 6 nodes)
 r02 normal: Earlier-commit race with 128→64 full-fidelity rerank (round-1 mechanis -> -0.0224 (CI -0.072 to +0.021; deeper on 6/12 topologies) | best r2 -0.0224 (CI -0.072 to +0.021; deeper on 6/12 topologies) | GPU 19.6 A100-h, USD 0.11
 r03: job 65440205 (24 runs, 6 nodes)
+r03 normal: Round-2 race with an earlier full-fidelity cut to 64 and a longer desc -> -0.0139 (CI -0.041 to +0.012; deeper on 7/12 topologies) | best r2 -0.0313 (CI -0.075 to +0.010; deeper on 6/12 topologies) | GPU 38.7 A100-h, USD 0.15
+r04: job 65441106 (24 runs, 6 nodes)
+r04 normal: Round-2 race with the full-fidelity compile paid up front, a wider sur -> -0.0186 (CI -0.049 to +0.011; deeper on 7/12 topologies) | best r2 -0.0313 (CI -0.075 to +0.010; deeper on 6/12 topologies) | GPU 43.2 A100-h, USD 0.20
+r05: job 65441998 (24 runs, 6 nodes)
+r05 diversify: Frozen-tuning race, then an unfrozen water-cycle with component crosso -> -0.0199 (CI -0.065 to +0.023; deeper on 5/12 topologies) | best r2 -0.0313 (CI -0.075 to +0.010; deeper on 6/12 topologies) | GPU 47.7 A100-h, USD 0.27
+r06: job 65442777 (24 runs, 6 nodes)
+r06 exploit: Time-scheduled frozen-tuning race, then an unfrozen water-cycle with a -> +0.0299 (CI -0.018 to +0.077; deeper on 4/12 topologies) | best r2 -0.0313 (CI -0.075 to +0.010; deeper on 6/12 topologies) | GPU 52.1 A100-h, USD 0.33
+r07: job 65443590 (24 runs, 6 nodes)
+r07 normal: Round-2 race with a wider, later-reranked pool, budget-aware rerank ti -> -0.0221 (CI -0.054 to +0.009; deeper on 8/12 topologies) | best r2 -0.0313 (CI -0.075 to +0.010; deeper on 6/12 topologies) | GPU 56.6 A100-h, USD 0.38
+r08: job 65444381 (24 runs, 6 nodes)
+r08 diversify: Race, then lock-hop descent: paired parent/mutant rows with 180° tunin -> none (no value on 3 pair(s): r3-c2-s1, r3-c2-s2, r3-c3-s2) | best r2 -0.0313 (CI -0.075 to +0.010; deeper on 6/12 topologies) | GPU 61.0 A100-h, USD 0.45
+r09: job 65445050 (24 runs, 6 nodes)
+r09 exploit: Lock-hop descent with early full-fidelity compile, a time-guarded loop -> +0.0055 (CI -0.040 to +0.052; deeper on 5/12 topologies) | best r2 -0.0313 (CI -0.075 to +0.010; deeper on 6/12 topologies) | GPU 65.5 A100-h, USD 0.51
+r10: job 65446113 (24 runs, 6 nodes)
+r10 normal: Round-2 race with a gentler tuning unfreeze and a deadline-guarded ful -> -0.0057 (CI -0.030 to +0.018; deeper on 6/12 topologies) | best r2 -0.0313 (CI -0.075 to +0.010; deeper on 6/12 topologies) | GPU 70.0 A100-h, USD 0.55
+h-ck1-f4-c1-s1 3176150
+h-ck1-f4-c1-s2 3176151
+h-ck1-f4-c2-s1 3176152
+h-ck1-f4-c2-s2 3176153
+h-ck1-f4-c3-s1 3176154
+h-ck1-f4-c3-s2 3176155
+h-ck1-f4-c4-s1 3176156
+h-ck1-f4-c4-s2 3176157
+h-ck1-f4-c5-s1 3176158
+h-ck1-f4-c5-s2 3176159
+h-ck1-f4-c6-s1 3176160
+h-ck1-f4-c6-s2 3176161
+h-ck1-f4-c7-s1 3176162
+h-ck1-f4-c7-s2 3176163
+h-ck1-f4-c8-s1 3176164
+h-ck1-f4-c8-s2 3176165
+h-ck1-f4-c9-s1 3176166
+h-ck1-f4-c9-s2 3176167
+h-ck1-f4-c10-s1 3176168
+h-ck1-f4-c10-s2 3176169
+r11: job 65446859 (24 runs, 6 nodes)
+r11 diversify: Wide 5-frequency pre-screen of about 3,000 resonant starts, then a 10- -> +0.0643 (CI +0.036 to +0.095; deeper on 1/12 topologies) | best r2 -0.0313 (CI -0.075 to +0.010; deeper on 6/12 topologies) | GPU 74.5 A100-h, USD 0.61
+r12: job 65447999 (24 runs, 6 nodes)
+r12 exploit: Transplant-protected race with a moderate fresh pool, full-fidelity co -> -0.0379 (CI -0.078 to -0.003; deeper on 8/12 topologies) | best r12 -0.0379 (CI -0.078 to -0.003; deeper on 8/12 topologies) | GPU 78.9 A100-h, USD 0.66
+r13: job 65448686 (24 runs, 6 nodes)
+r13 normal: Round-12 race with a staged survivor cut (160→96→64) and a full-fideli -> -0.0351 (CI -0.057 to -0.011; deeper on 10/12 topologies) | best r12 -0.0379 (CI -0.078 to -0.003; deeper on 8/12 topologies) | GPU 83.4 A100-h, USD 0.71
+r14: job 65449444 (24 runs, 6 nodes)
+r14 normal: Round-12 race with a 128-row full-fidelity rerank and a duplicate-reje -> -0.0490 (CI -0.087 to -0.013; deeper on 10/12 topologies) | best r14 -0.0490 (CI -0.087 to -0.013; deeper on 10/12 topologies) | GPU 88.0 A100-h, USD 0.76
+r15: job 65450145 (24 runs, 6 nodes)
+r15 normal: Round-14 race with a shorter 10-frequency phase and a full-fidelity po -> -0.0317 (CI -0.074 to +0.008; deeper on 9/12 topologies) | best r14 -0.0490 (CI -0.087 to -0.013; deeper on 10/12 topologies) | GPU 92.4 A100-h, USD 0.82
+r16: job 65450881 (24 runs, 6 nodes)
+r16 normal: Round-14 race with a wider survivor floor and a descent that includes  -> +0.0020 (CI -0.030 to +0.034; deeper on 7/12 topologies) | best r14 -0.0490 (CI -0.087 to -0.013; deeper on 10/12 topologies) | GPU 96.9 A100-h, USD 0.87
+r17: job 65451747 (24 runs, 6 nodes)
+checkpoint 1 (r2): +0.0497 (CI +0.024 to +0.077; deeper on 1/10 topologies) at 1800 s; fails=True
