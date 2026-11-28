@@ -1,0 +1,4 @@
+p1-c5 3900 runner.py -- --topology-seed 18242685 --optimizer-seed 846678775 --designs @S/starts.jsonl --budget 3000 --out @R/p1-c5
+r2-1-c5 3900 runner.py --margin 2 --scope all -- --topology-seed 18242685 --optimizer-seed 846678775 --designs @S/starts.jsonl --budget 3000 --out @R/r2-1-c5
+r2h-1-c5 3900 runner.py --margin 2 --scope hard -- --topology-seed 18242685 --optimizer-seed 846678775 --designs @S/starts.jsonl --budget 3000 --out @R/r2h-1-c5
+h-c5 3900 runner.py -- --topology-seed 18242685 --optimizer-seed 846678775 --designs @S/hop-designs.jsonl --budget 3000 --out @R/h-c5 --min-u 0

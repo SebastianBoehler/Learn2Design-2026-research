@@ -1,0 +1,4 @@
+smoke-p1-c10 1500 runner.py -- --topology-seed 1982520823 --optimizer-seed 677695510 --designs @S/starts.jsonl --budget 300 --out @R/smoke-p1-c10
+smoke-r2-c10 1500 runner.py --margin 2 --scope all -- --topology-seed 1982520823 --optimizer-seed 677695510 --designs @S/starts.jsonl --budget 300 --out @R/smoke-r2-c10
+smoke-h-c10 1500 runner.py -- --topology-seed 1982520823 --optimizer-seed 677695510 --designs @S/hop-designs.jsonl --budget 300 --out @R/smoke-h-c10 --min-u 0
+smoke-rp-c10 1500 stages.py --from @S/smoke-r.json --margins 1.6,1.0 --stage-budget 120 --out @R/smoke-rp-c10 -- --topology-seed 1982520823 --optimizer-seed 677695512 --lr-start 0.005 --lr-end 0.0002
