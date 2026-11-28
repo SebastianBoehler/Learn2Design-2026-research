@@ -12,8 +12,7 @@
 - *Raw:* `.journal/day-review-20261011/fused2/data/hx1-20261126/` (B, stages, A) and `data/hx1r2-20261127/` (replicate 2).
 - *Cost:* Leonardo 71.0 A100-h (B rounds 22.0, stages 49.1; cap 120). Galvani 110.7 A100-h (replicate-2 rounds 19.7,
   stages and A 91.0; cap 140). Model calls 4.60 USD (B) + 3.67 USD (replicate 2) = 8.27 USD (caps 25 + 15, total 40).
-- *Not yet read out:* the Round 4 second look (ext and replicate-2 bests at 30 min, Leonardo). All ten batches
-  COMPLETED; only one was pulled before the Leonardo certificate expired.
+- *Round 4 second look:* read out on November 28 after the Leonardo re-login (`readout-r4-second-look.txt`); finding 5.
 
 ## What we learned
 
@@ -52,6 +51,16 @@
    - *Arms:* "steered generalises, long-context narrows" does not hold. With two replicates per arm, the better arm
      differs by replicate, so the arm comparison stays descriptive.
 
+5. **Round 4 second look (Leonardo, 30 minutes; Round 4 was looked at once before, so this is secondary).**
+   - Rep2-long averages −0.561, the deepest of all HX1 methods on Round 4: deeper than steered-r14 on 9/10 (−0.089,
+     CI −0.153 to −0.040), level with seament (−0.096, CI −0.306 to +0.118, 5/10) and 0.33 behind asuka (0/10). At
+     15 minutes it reaches −0.394, 0.08 deeper than H2H ctl (8/10) and 0.48 behind asuka.
+   - Against H2H ctl every new best looks deeper (rep2-long −0.229, ext-steered −0.124, ext-long −0.082), but that
+     control is S2fTX's four-hour schedule read at 30 minutes; finding 2 shows the gap shrinks against a 30-minute
+     schedule, so these numbers overstate the lead.
+   - Ext-steered (−0.456) and ext-long (−0.415) are level with or behind steered-r14 (−0.472), consistent with the
+     fresh set. Rep2-steered reaches −0.416.
+
 ## What it means
 
 - **Coarse-grid screening plus long low-fidelity descent is the one lever with a fresh-topology effect.** Rep2-long
@@ -63,9 +72,8 @@
 - **More rounds of the same harness are not worth buying.** Rounds 21–40 cost 22 A100-h and 4.60 USD for no held-out gain.
   A second replicate cost about the same and found the best method, so variance between runs matters more than run length.
 
-**Decision needed.** Whether to confirm rep2-long: Round 4 at 30 minutes and four hours, on one cluster against a
-control on its own schedule. The pulled-but-unread Round 4 second look gives its 30-minute R4 value once Leonardo
-is re-authenticated.
+**Next.** The rep2-long confirmation (Round 4 at 30 minutes and four hours against a control on its own schedule) is
+part of the separate GS1 campaign.
 
 **Limits.**
 - Rep2-long was selected on two development cases and tested once on ten fresh topologies; one run per case.
