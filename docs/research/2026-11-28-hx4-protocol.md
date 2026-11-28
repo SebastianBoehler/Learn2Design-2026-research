@@ -1,7 +1,7 @@
 # HX4 protocol: a paired, narrowed agent search over rep2-long's global stage (November 28, 2026)
 
 Pre-registration, committed before any HX4 job is submitted. Code `lab/hx4/` (`frame.py`, `brief.py`, `score.py`,
-`campaign.py`, `orchestrate.py`, `holdout.py`, `fresh_cases4.py`, `hx4.sbatch`, `galvani/`); tests
+`hx4_campaign.py`, `hx4_controller.py`, `orchestrate.py`, `holdout.py`, `fresh_cases4.py`, `hx4.sbatch`, `galvani/`); tests
 `lab/tests/test_hx4.py`; raw data, plans and ledgers `.journal/day-review-20261011/fused2/data/hx4-20261128/`.
 
 ## Owner decisions (November 28)

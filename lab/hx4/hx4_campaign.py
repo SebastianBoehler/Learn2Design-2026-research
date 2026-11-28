@@ -2,7 +2,7 @@
 wait, book, pull. Transport from lab/hx1/cluster.py. Touches only l2d-hx4 jobs it submitted itself, by job ID.
 Remote code in src/hx4 (the HX3 evaluator files, unchanged, plus lab/hx1 core); runs in runs/hx4; cache cache/hx4.
 
-    .venv/bin/python lab/hx4/campaign.py sync | cases | state JOBID
+    .venv/bin/python lab/hx4/hx4_campaign.py sync | cases | state JOBID
 """
 import hashlib
 import importlib.util

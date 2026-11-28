@@ -16,10 +16,11 @@ sys.path.insert(0, str(HERE))
 import llm  # noqa: E402  (lab/hx1)
 from sandbox import check  # noqa: E402
 import brief, frame  # noqa: E402
-import campaign as K  # noqa: E402
+import hx4_campaign as K  # noqa: E402
+from hx4_controller import incumbent, next_mode  # noqa: E402,F401
 import score as SC  # noqa: E402
 
-WORKER, USD_RESERVE, PATIENCE, EVERY = "sonnet", 1.5, 2, 10
+WORKER, USD_RESERVE, EVERY = "sonnet", 1.5, 10
 SYSTEM = "You are an AI research agent working on the project described by the user. Be concrete and practical."
 OUT = K.DATA / "rounds"
 NODES = 6  # 24 runs, one per A100
@@ -101,27 +102,6 @@ def controls_text():
 
 def load():
     return [json.loads(p.read_text()) for p in sorted(OUT.glob("r[0-9][0-9].json"))]
-
-
-def incumbent(recs):
-    ok = [r for r in recs if r["paired"]["score"] is not None]
-    return min(ok, key=lambda r: (r["paired"]["score"], r["round"])) if ok else None
-
-
-def next_mode(recs):
-    """Pre-registered controller: normal (refine the incumbent); after PATIENCE consecutive rounds without a new best,
-    one diversify round; after a diversify round that did not become the incumbent, one exploit round on it."""
-    if not recs:
-        return "normal"
-    last, inc = recs[-1], incumbent(recs)
-    if last["mode"] == "diversify":
-        return "normal" if inc is last else "exploit"
-    stale = 0
-    for r in reversed(recs):
-        if r["mode"] == "diversify" or (inc is not None and r is inc):
-            break
-        stale += 1
-    return "diversify" if stale >= PATIENCE else "normal"
 
 
 def archive_text(recs):

@@ -148,9 +148,7 @@ def test_paired_score_and_stop_rule():
 
 
 def test_controller_modes():
-    import os
-    os.environ.setdefault("HX1_DATA", "hx4-20261128")
-    import orchestrate as O
+    import hx4_controller as O
 
     def rec(r, mode, s):
         return dict(round=r, mode=mode, paired=dict(score=s))
