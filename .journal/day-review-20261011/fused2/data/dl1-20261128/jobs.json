@@ -1,0 +1,51 @@
+{
+ "jobs": [
+  {
+   "batch": "smoke-b0",
+   "id": "65420995",
+   "gpus": 1,
+   "runs": [
+    "r3-c2-rep2-long-v5"
+   ],
+   "qos": "--qos=boost_qos_dbg --time=00:20:00 --ntasks=1 --gres=gpu:1 --mem=60G",
+   "submitted": "2026-11-28T14:24:15+0100"
+  },
+  {
+   "batch": "r4-b0",
+   "id": "65421603",
+   "gpus": 4,
+   "runs": [
+    "r4-c1-rep2-long-v5",
+    "r4-c2-rep2-long-v5",
+    "r4-c3-rep2-long-v5",
+    "r4-c4-rep2-long-v5"
+   ],
+   "qos": "--time=00:40:00",
+   "submitted": "2026-11-28T14:37:50+0100"
+  },
+  {
+   "batch": "r4-b1",
+   "id": "65421608",
+   "gpus": 4,
+   "runs": [
+    "r4-c5-rep2-long-v5",
+    "r4-c6-rep2-long-v5",
+    "r4-c7-rep2-long-v5",
+    "r4-c8-rep2-long-v5"
+   ],
+   "qos": "--time=00:40:00",
+   "submitted": "2026-11-28T14:37:55+0100"
+  },
+  {
+   "batch": "r4-b2",
+   "id": "65421613",
+   "gpus": 2,
+   "runs": [
+    "r4-c9-rep2-long-v5",
+    "r4-c10-rep2-long-v5"
+   ],
+   "qos": "--time=00:40:00 --ntasks=2 --gres=gpu:2 --mem=120G",
+   "submitted": "2026-11-28T14:37:57+0100"
+  }
+ ]
+}
