@@ -136,3 +136,11 @@ launcher's cap follows (`holdout.CAP`). The owner allowed moving the per-round s
 reference; HX4 stays on Leonardo: debug jobs start within minutes, a round takes about 15 minutes, and the warm cache
 and reference exist there, while Galvani's A100-PCIE nodes would need a new warm cache and reference and would compete
 with GS1-G for slots. The holdout reference on fresh set 4 (20 Galvani runs) is complete.
+
+## Deviation v2 (November 28, 22:30 Berlin; before round 15 is proposed): FL1 fidelity evidence in the brief
+
+FL1's deep-region fidelity check (`docs/research/2026-11-28-fl1-protocol.md`, job 65446794) found that at deep
+endpoints the 10-frequency grid ranks designs only loosely (best by 10 can be 20th by the full merit; gradient cosine
+0.73–0.83) while 25 frequencies track closely (0.97–0.98). The GOAL section's fidelity sentence was correct only for
+screening depth; it now states both, from the round after the loop restarts (the restart happens between rounds).
+The frame, the levers and the score are unchanged; the 25-frequency grid was already allowed and warmed.

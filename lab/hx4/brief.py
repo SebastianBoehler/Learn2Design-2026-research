@@ -36,8 +36,10 @@ topologies. The other strong method, CT1 `global`, races every transplant plus 2
 10-frequency grid (successive halving, tunings frozen) until 40 % of the budget and then commits; at four hours it
 ended 0.28 deeper than our tuned baseline, and committing later instead of exploring more gained only about 0.1.
 What we know about the levers: the 10-frequency grid costs about 0.20 of a full row and ranks designs like the full
-merit (rank correlation >= 0.993; the full top 16 always sits inside the low-fi top 32); exploring more before the
-commit is the big lever; methods tuned on few topologies lose about 0.17-0.20 on new ones. An earlier study of this
+merit at screening depth (rank correlation >= 0.993; the full top 16 always sits inside the low-fi top 32), but at
+deep endpoints it ranks only loosely (the best row by the 10-frequency merit can be about 20th by the full merit;
+gradient cosine with the full gradient 0.73-0.83) while the 25-frequency grid tracks the full merit closely (0.97-0.98;
+a separate check of ours, FL1); exploring more before the commit is the big lever; methods tuned on few topologies lose about 0.17-0.20 on new ones. An earlier study of this
 kind rebuilt a rep2-long-level method within three rounds and then stayed flat within the noise of its 8-topology
 score; that is why this study fixes everything after the global stage and scores in pairs.
 """
