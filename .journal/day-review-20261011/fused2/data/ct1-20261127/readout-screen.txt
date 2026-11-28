@@ -1,10 +1,10 @@
-CT1 readout; margin 0.08; missing runs: ['thr03-r4-c1 (absent)', 'thr05-r4-c1 (absent)', 'rel-r4-c1 (absent)', 'ctl-r4-c3 (absent)', 'thr03-r4-c3 (absent)', 'thr05-r4-c3 (absent)', 'rel-r4-c3 (absent)', 'never-r4-c3 (absent)', 'global-r4-c3 (absent)', 'ctl-r4-c4 (absent)', 'thr03-r4-c4 (absent)', 'thr05-r4-c4 (absent)', 'rel-r4-c4 (absent)', 'global-r4-c4 (absent)', 'ctl-r4-c5 (absent)', 'thr03-r4-c5 (absent)', 'thr05-r4-c5 (absent)', 'rel-r4-c5 (absent)', 'never-r4-c5 (absent)', 'global-r4-c5 (absent)', 'thr05-r4-c6 (absent)', 'rel-r4-c6 (absent)', 'ctl-r4-c7 (absent)', 'thr03-r4-c7 (absent)', 'thr05-r4-c7 (absent)', 'rel-r4-c7 (absent)', 'never-r4-c7 (absent)', 'global-r4-c7 (absent)', 'thr03-r4-c8 (absent)', 'thr05-r4-c8 (absent)', 'rel-r4-c8 (absent)', 'never-r4-c8 (absent)', 'thr03-r4-c9 (absent)', 'thr05-r4-c9 (absent)', 'rel-r4-c9 (absent)', 'never-r4-c9 (absent)', 'ctl-r4-c10 (absent)', 'thr03-r4-c10 (absent)', 'thr05-r4-c10 (absent)', 'rel-r4-c10 (absent)', 'never-r4-c10 (absent)', 'global-r4-c10 (absent)']
+CT1 readout; margin 0.08; missing runs: ['ctl-r4-c3 (absent)', 'thr03-r4-c3 (absent)', 'thr05-r4-c3 (absent)', 'rel-r4-c3 (absent)', 'never-r4-c3 (absent)', 'global-r4-c3 (absent)', 'ctl-r4-c4 (absent)', 'thr03-r4-c4 (absent)', 'thr05-r4-c4 (absent)', 'rel-r4-c4 (absent)', 'global-r4-c4 (absent)', 'ctl-r4-c5 (absent)', 'thr03-r4-c5 (absent)', 'thr05-r4-c5 (absent)', 'rel-r4-c5 (absent)', 'never-r4-c5 (absent)', 'global-r4-c5 (absent)', 'ctl-r4-c7 (absent)', 'thr03-r4-c7 (absent)', 'thr05-r4-c7 (absent)', 'rel-r4-c7 (absent)', 'never-r4-c7 (absent)', 'global-r4-c7 (absent)', 'ctl-r4-c10 (absent)', 'thr03-r4-c10 (absent)', 'thr05-r4-c10 (absent)', 'rel-r4-c10 (absent)', 'never-r4-c10 (absent)', 'global-r4-c10 (absent)']
 -- at 15 min
    ctl          mean -0.109 (4/9)  -0.13 . . . -0.29 . -0.11 +0.10 .
-   thr03        mean -0.292 (1/9)  . . . . -0.29 . . . .
-   thr05        none  . . . . . . . . .
-   rel          none  . . . . . . . . .
-   never        mean -0.324 (3/9)  -0.17 . -0.46 . -0.34 . . . .
+   thr03        mean -0.159 (4/9)  -0.27 . . . -0.29 . -0.17 +0.09 .
+   thr05        mean -0.115 (4/9)  -0.18 . . . -0.35 . -0.03 +0.09 .
+   rel          mean -0.115 (4/9)  -0.12 . . . -0.31 . -0.11 +0.09 .
+   never        mean -0.216 (5/9)  -0.17 . -0.46 . -0.34 . -0.10 -0.01 .
    global       none  . . . . . . . . .
    h2h-ctl      mean -0.305 (9/9)  -0.22 -0.34 -0.55 -0.42 -0.36 -0.32 -0.14 -0.02 -0.37
    seament      mean +0.028 (9/9)  +0.01 +0.02 +0.14 +0.14 +0.32 -0.88 +0.45 -0.51 +0.56
@@ -14,16 +14,32 @@ CT1 readout; margin 0.08; missing runs: ['thr03-r4-c1 (absent)', 'thr05-r4-c1 (a
    ctl - seament: -0.176 (CI -0.586 to +0.316), ctl deeper 3/4
    ctl - asuka: +0.734 (CI +0.645 to +0.794), ctl deeper 0/4
    ctl - wzyfromhust: +0.725 (CI +0.630 to +0.815), ctl deeper 0/4
-   never - h2h-ctl: +0.053 (CI +0.024 to +0.091), never deeper 0/3
-   never - seament: -0.481 (CI -0.656 to -0.183), never deeper 3/3
-   never - asuka: +0.580 (CI +0.443 to +0.744), never deeper 0/3
-   never - wzyfromhust: +0.555 (CI +0.409 to +0.713), never deeper 0/3
+   thr03 - ctl: -0.050 (CI -0.102 to -0.003), thr03 deeper 3/4
+   thr03 - h2h-ctl: +0.028 (CI -0.039 to +0.094), thr03 deeper 2/4
+   thr03 - seament: -0.226 (CI -0.616 to +0.300), thr03 deeper 3/4
+   thr03 - asuka: +0.684 (CI +0.621 to +0.761), thr03 deeper 0/4
+   thr03 - wzyfromhust: +0.675 (CI +0.603 to +0.790), thr03 deeper 0/4
+   thr05 - ctl: -0.006 (CI -0.052 to +0.052), thr05 deeper 3/4
+   thr05 - h2h-ctl: +0.071 (CI +0.026 to +0.117), thr05 deeper 0/4
+   thr05 - seament: -0.182 (CI -0.571 to +0.333), thr05 deeper 3/4
+   thr05 - asuka: +0.728 (CI +0.606 to +0.816), thr05 deeper 0/4
+   thr05 - wzyfromhust: +0.719 (CI +0.597 to +0.818), thr05 deeper 0/4
+   rel - ctl: -0.007 (CI -0.016 to +0.003), rel deeper 2/4
+   rel - h2h-ctl: +0.071 (CI +0.041 to +0.100), rel deeper 0/4
+   rel - seament: -0.183 (CI -0.596 to +0.306), rel deeper 3/4
+   rel - asuka: +0.727 (CI +0.632 to +0.791), rel deeper 0/4
+   rel - wzyfromhust: +0.718 (CI +0.617 to +0.805), rel deeper 0/4
+   never - ctl: -0.045 (CI -0.093 to +0.002), never deeper 3/4
+   never - h2h-ctl: +0.044 (CI +0.022 to +0.069), never deeper 0/5
+   never - seament: -0.298 (CI -0.613 to +0.131), never deeper 4/5
+   never - asuka: +0.640 (CI +0.525 to +0.743), never deeper 0/5
+   never - wzyfromhust: +0.625 (CI +0.498 to +0.728), never deeper 0/5
 -- at 30 min
    ctl          mean -0.131 (4/9)  -0.14 . . . -0.30 . -0.18 +0.09 .
-   thr03        mean -0.298 (1/9)  . . . . -0.30 . . . .
-   thr05        none  . . . . . . . . .
-   rel          none  . . . . . . . . .
-   never        mean -0.341 (3/9)  -0.18 . -0.48 . -0.36 . . . .
+   thr03        mean -0.188 (4/9)  -0.28 . . . -0.30 . -0.24 +0.07 .
+   thr05        mean -0.129 (4/9)  -0.19 . . . -0.38 . -0.03 +0.08 .
+   rel          mean -0.146 (4/9)  -0.17 . . . -0.33 . -0.18 +0.09 .
+   never        mean -0.253 (5/9)  -0.18 . -0.48 . -0.36 . -0.23 -0.01 .
    global       none  . . . . . . . . .
    h2h-ctl      mean -0.327 (9/9)  -0.22 -0.38 -0.59 -0.44 -0.36 -0.34 -0.16 -0.03 -0.42
    seament      mean -0.417 (9/9)  -0.56 -0.32 -0.39 -0.79 -0.16 -0.91 +0.01 -0.67 +0.02
@@ -33,16 +49,32 @@ CT1 readout; margin 0.08; missing runs: ['thr03-r4-c1 (absent)', 'thr05-r4-c1 (a
    ctl - seament: +0.212 (CI -0.163 to +0.586), ctl deeper 2/4
    ctl - asuka: +0.740 (CI +0.641 to +0.839), ctl deeper 0/4
    ctl - wzyfromhust: +0.741 (CI +0.628 to +0.878), ctl deeper 0/4
-   never - h2h-ctl: +0.051 (CI +0.000 to +0.113), never deeper 0/3
-   never - seament: +0.026 (CI -0.207 to +0.375), never deeper 2/3
-   never - asuka: +0.564 (CI +0.428 to +0.735), never deeper 0/3
-   never - wzyfromhust: +0.543 (CI +0.400 to +0.707), never deeper 0/3
+   thr03 - ctl: -0.057 (CI -0.110 to -0.010), thr03 deeper 3/4
+   thr03 - h2h-ctl: +0.006 (CI -0.071 to +0.084), thr03 deeper 2/4
+   thr03 - seament: +0.155 (CI -0.197 to +0.517), thr03 deeper 2/4
+   thr03 - asuka: +0.683 (CI +0.606 to +0.806), thr03 deeper 0/4
+   thr03 - wzyfromhust: +0.684 (CI +0.596 to +0.843), thr03 deeper 0/4
+   thr05 - ctl: +0.002 (CI -0.067 to +0.098), thr05 deeper 3/4
+   thr05 - h2h-ctl: +0.066 (CI +0.006 to +0.125), thr05 deeper 1/4
+   thr05 - seament: +0.214 (CI -0.130 to +0.557), thr05 deeper 2/4
+   thr05 - asuka: +0.742 (CI +0.599 to +0.864), thr05 deeper 0/4
+   thr05 - wzyfromhust: +0.743 (CI +0.588 to +0.884), thr05 deeper 0/4
+   rel - ctl: -0.014 (CI -0.027 to -0.001), rel deeper 3/4
+   rel - h2h-ctl: +0.049 (CI +0.003 to +0.099), rel deeper 1/4
+   rel - seament: +0.197 (CI -0.178 to +0.573), rel deeper 2/4
+   rel - asuka: +0.725 (CI +0.612 to +0.837), rel deeper 0/4
+   rel - wzyfromhust: +0.727 (CI +0.599 to +0.876), rel deeper 0/4
+   never - ctl: -0.065 (CI -0.089 to -0.047), never deeper 4/4
+   never - h2h-ctl: +0.022 (CI -0.031 to +0.076), never deeper 1/5
+   never - seament: +0.099 (CI -0.196 to +0.427), never deeper 3/5
+   never - asuka: +0.625 (CI +0.510 to +0.737), never deeper 0/5
+   never - wzyfromhust: +0.621 (CI +0.486 to +0.750), never deeper 0/5
 -- at 60 min
    ctl          mean -0.155 (4/9)  -0.17 . . . -0.31 . -0.21 +0.07 .
-   thr03        mean -0.315 (1/9)  . . . . -0.31 . . . .
-   thr05        none  . . . . . . . . .
-   rel          none  . . . . . . . . .
-   never        mean -0.354 (3/9)  -0.19 . -0.48 . -0.39 . . . .
+   thr03        mean -0.211 (4/9)  -0.31 . . . -0.31 . -0.29 +0.07 .
+   thr05        mean -0.150 (4/9)  -0.20 . . . -0.44 . -0.03 +0.08 .
+   rel          mean -0.170 (4/9)  -0.20 . . . -0.34 . -0.21 +0.07 .
+   never        mean -0.277 (5/9)  -0.19 . -0.48 . -0.39 . -0.29 -0.03 .
    global       mean -0.341 (4/9)  -0.36 . . . -0.48 . -0.34 -0.18 .
    h2h-ctl      mean -0.348 (9/9)  -0.24 -0.43 -0.59 -0.44 -0.37 -0.37 -0.21 -0.04 -0.45
    seament      mean -0.765 (9/9)  -0.89 -0.58 -0.82 -0.93 -0.48 -0.93 -0.64 -0.85 -0.77
@@ -52,10 +84,26 @@ CT1 readout; margin 0.08; missing runs: ['thr03-r4-c1 (absent)', 'thr05-r4-c1 (a
    ctl - seament: +0.560 (CI +0.297 to +0.823), ctl deeper 0/4
    ctl - asuka: +0.732 (CI +0.624 to +0.857), ctl deeper 0/4
    ctl - wzyfromhust: +0.726 (CI +0.613 to +0.869), ctl deeper 0/4
-   never - h2h-ctl: +0.050 (CI -0.014 to +0.113), never deeper 1/3
-   never - seament: +0.378 (CI +0.097 to +0.697), never deeper 0/3
-   never - asuka: +0.559 (CI +0.442 to +0.727), never deeper 0/3
-   never - wzyfromhust: +0.534 (CI +0.400 to +0.699), never deeper 0/3
+   thr03 - ctl: -0.056 (CI -0.108 to -0.003), thr03 deeper 3/4
+   thr03 - h2h-ctl: +0.005 (CI -0.074 to +0.084), thr03 deeper 2/4
+   thr03 - seament: +0.504 (CI +0.258 to +0.773), thr03 deeper 0/4
+   thr03 - asuka: +0.676 (CI +0.589 to +0.833), thr03 deeper 0/4
+   thr03 - wzyfromhust: +0.670 (CI +0.579 to +0.844), thr03 deeper 0/4
+   thr05 - ctl: +0.006 (CI -0.096 to +0.128), thr05 deeper 2/4
+   thr05 - h2h-ctl: +0.066 (CI -0.023 to +0.145), thr05 deeper 1/4
+   thr05 - seament: +0.566 (CI +0.204 to +0.844), thr05 deeper 0/4
+   thr05 - asuka: +0.738 (CI +0.554 to +0.888), thr05 deeper 0/4
+   thr05 - wzyfromhust: +0.732 (CI +0.547 to +0.892), thr05 deeper 0/4
+   rel - ctl: -0.015 (CI -0.028 to -0.003), rel deeper 3/4
+   rel - h2h-ctl: +0.046 (CI +0.005 to +0.092), rel deeper 1/4
+   rel - seament: +0.545 (CI +0.283 to +0.803), rel deeper 0/4
+   rel - asuka: +0.717 (CI +0.599 to +0.853), rel deeper 0/4
+   rel - wzyfromhust: +0.711 (CI +0.589 to +0.865), rel deeper 0/4
+   never - ctl: -0.071 (CI -0.100 to -0.039), never deeper 4/4
+   never - h2h-ctl: +0.014 (CI -0.044 to +0.075), never deeper 2/5
+   never - seament: +0.459 (CI +0.244 to +0.674), never deeper 0/5
+   never - asuka: +0.617 (CI +0.500 to +0.734), never deeper 0/5
+   never - wzyfromhust: +0.604 (CI +0.479 to +0.737), never deeper 0/5
    global - ctl: -0.186 (CI -0.230 to -0.146), global deeper 4/4
    global - h2h-ctl: -0.125 (CI -0.136 to -0.114), global deeper 4/4
    global - seament: +0.374 (CI +0.133 to +0.600), global deeper 0/4
@@ -63,10 +111,10 @@ CT1 readout; margin 0.08; missing runs: ['thr03-r4-c1 (absent)', 'thr05-r4-c1 (a
    global - wzyfromhust: +0.540 (CI +0.439 to +0.647), global deeper 0/4
 -- at 120 min
    ctl          mean -0.211 (4/9)  -0.20 . . . -0.35 . -0.34 +0.04 .
-   thr03        mean -0.347 (1/9)  . . . . -0.35 . . . .
-   thr05        none  . . . . . . . . .
-   rel          none  . . . . . . . . .
-   never        mean -0.415 (3/9)  -0.26 . -0.58 . -0.40 . . . .
+   thr03        mean -0.245 (4/9)  -0.34 . . . -0.35 . -0.34 +0.05 .
+   thr05        mean -0.252 (4/9)  -0.23 . . . -0.46 . -0.35 +0.04 .
+   rel          mean -0.242 (4/9)  -0.28 . . . -0.39 . -0.34 +0.04 .
+   never        mean -0.328 (5/9)  -0.26 . -0.58 . -0.40 . -0.33 -0.06 .
    global       mean -0.554 (4/9)  -0.59 . . . -0.66 . -0.48 -0.49 .
    h2h-ctl      mean -0.402 (9/9)  -0.32 -0.48 -0.62 -0.50 -0.41 -0.41 -0.27 -0.08 -0.54
    seament      mean -0.915 (9/9)  -0.95 -0.87 -0.94 -0.96 -0.79 -0.96 -0.93 -0.95 -0.89
@@ -76,10 +124,26 @@ CT1 readout; margin 0.08; missing runs: ['thr03-r4-c1 (absent)', 'thr05-r4-c1 (a
    ctl - seament: +0.696 (CI +0.519 to +0.896), ctl deeper 0/4
    ctl - asuka: +0.680 (CI +0.553 to +0.807), ctl deeper 0/4
    ctl - wzyfromhust: +0.672 (CI +0.545 to +0.815), ctl deeper 0/4
-   never - h2h-ctl: +0.034 (CI +0.009 to +0.056), never deeper 0/3
-   never - seament: +0.478 (CI +0.355 to +0.690), never deeper 0/3
-   never - asuka: +0.505 (CI +0.353 to +0.662), never deeper 0/3
-   never - wzyfromhust: +0.474 (CI +0.297 to +0.631), never deeper 0/3
+   thr03 - ctl: -0.034 (CI -0.103 to +0.005), thr03 deeper 2/4
+   thr03 - h2h-ctl: +0.024 (CI -0.049 to +0.096), thr03 deeper 2/4
+   thr03 - seament: +0.662 (CI +0.484 to +0.901), thr03 deeper 0/4
+   thr03 - asuka: +0.646 (CI +0.550 to +0.813), thr03 deeper 0/4
+   thr03 - wzyfromhust: +0.638 (CI +0.541 to +0.822), thr03 deeper 0/4
+   thr05 - ctl: -0.041 (CI -0.091 to -0.011), thr05 deeper 4/4
+   thr05 - h2h-ctl: +0.017 (CI -0.070 to +0.103), thr05 deeper 2/4
+   thr05 - seament: +0.655 (CI +0.426 to +0.887), thr05 deeper 0/4
+   thr05 - asuka: +0.639 (CI +0.488 to +0.798), thr05 deeper 0/4
+   thr05 - wzyfromhust: +0.631 (CI +0.479 to +0.805), thr05 deeper 0/4
+   rel - ctl: -0.031 (CI -0.063 to +0.000), rel deeper 2/4
+   rel - h2h-ctl: +0.026 (CI -0.044 to +0.096), rel deeper 1/4
+   rel - seament: +0.665 (CI +0.466 to +0.896), rel deeper 0/4
+   rel - asuka: +0.649 (CI +0.532 to +0.807), rel deeper 0/4
+   rel - wzyfromhust: +0.640 (CI +0.523 to +0.814), rel deeper 0/4
+   never - ctl: -0.054 (CI -0.090 to -0.015), never deeper 3/4
+   never - h2h-ctl: +0.010 (CI -0.033 to +0.041), never deeper 1/5
+   never - seament: +0.584 (CI +0.417 to +0.752), never deeper 0/5
+   never - asuka: +0.572 (CI +0.441 to +0.701), never deeper 0/5
+   never - wzyfromhust: +0.553 (CI +0.403 to +0.699), never deeper 0/5
    global - ctl: -0.343 (CI -0.478 to -0.203), global deeper 4/4
    global - h2h-ctl: -0.286 (CI -0.371 to -0.226), global deeper 4/4
    global - seament: +0.352 (CI +0.210 to +0.458), global deeper 0/4
@@ -87,10 +151,10 @@ CT1 readout; margin 0.08; missing runs: ['thr03-r4-c1 (absent)', 'thr05-r4-c1 (a
    global - wzyfromhust: +0.328 (CI +0.267 to +0.387), global deeper 0/4
 -- at 240 min
    ctl          mean -0.365 (4/9)  -0.30 . . . -0.45 . -0.56 -0.15 .
-   thr03        mean -0.447 (1/9)  . . . . -0.45 . . . .
-   thr05        none  . . . . . . . . .
-   rel          none  . . . . . . . . .
-   never        mean -0.561 (3/9)  -0.50 . -0.64 . -0.54 . . . .
+   thr03        mean -0.401 (4/9)  -0.48 . . . -0.45 . -0.51 -0.16 .
+   thr05        mean -0.466 (4/9)  -0.33 . . . -0.57 . -0.58 -0.38 .
+   rel          mean -0.448 (4/9)  -0.49 . . . -0.55 . -0.56 -0.19 .
+   never        mean -0.459 (5/9)  -0.50 . -0.64 . -0.54 . -0.46 -0.15 .
    global       mean -0.647 (4/9)  -0.71 . . . -0.69 . -0.56 -0.63 .
    h2h-ctl      mean -0.560 (9/9)  -0.54 -0.58 -0.70 -0.61 -0.53 -0.72 -0.45 -0.22 -0.69
    seament      mean -0.931 (9/9)  -0.95 -0.90 -0.97 -0.97 -0.83 -0.97 -0.94 -0.96 -0.89
@@ -100,10 +164,26 @@ CT1 readout; margin 0.08; missing runs: ['thr03-r4-c1 (absent)', 'thr05-r4-c1 (a
    ctl - seament: +0.558 (CI +0.387 to +0.729), ctl deeper 0/4
    ctl - asuka: +0.533 (CI +0.395 to +0.671), ctl deeper 0/4
    ctl - wzyfromhust: +0.521 (CI +0.386 to +0.656), ctl deeper 0/4
-   never - h2h-ctl: +0.027 (CI -0.011 to +0.059), never deeper 1/3
-   never - seament: +0.358 (CI +0.295 to +0.450), never deeper 0/3
-   never - asuka: +0.368 (CI +0.298 to +0.444), never deeper 0/3
-   never - wzyfromhust: +0.331 (CI +0.240 to +0.398), never deeper 0/3
+   thr03 - ctl: -0.036 (CI -0.133 to +0.031), thr03 deeper 2/4
+   thr03 - h2h-ctl: +0.033 (CI -0.032 to +0.075), thr03 deeper 1/4
+   thr03 - seament: +0.522 (CI +0.409 to +0.706), thr03 deeper 0/4
+   thr03 - asuka: +0.497 (CI +0.400 to +0.630), thr03 deeper 0/4
+   thr03 - wzyfromhust: +0.485 (CI +0.389 to +0.632), thr03 deeper 0/4
+   thr05 - ctl: -0.102 (CI -0.181 to -0.023), thr05 deeper 4/4
+   thr05 - h2h-ctl: -0.032 (CI -0.146 to +0.123), thr05 deeper 3/4
+   thr05 - seament: +0.457 (CI +0.312 to +0.601), thr05 deeper 0/4
+   thr05 - asuka: +0.431 (CI +0.319 to +0.548), thr05 deeper 0/4
+   thr05 - wzyfromhust: +0.419 (CI +0.311 to +0.527), thr05 deeper 0/4
+   rel - ctl: -0.083 (CI -0.147 to -0.022), rel deeper 3/4
+   rel - h2h-ctl: -0.013 (CI -0.073 to +0.039), rel deeper 2/4
+   rel - seament: +0.475 (CI +0.328 to +0.671), rel deeper 0/4
+   rel - asuka: +0.450 (CI +0.341 to +0.580), rel deeper 0/4
+   rel - wzyfromhust: +0.438 (CI +0.333 to +0.588), rel deeper 0/4
+   never - ctl: -0.050 (CI -0.150 to +0.050), never deeper 3/4
+   never - h2h-ctl: +0.028 (CI -0.002 to +0.058), never deeper 2/5
+   never - seament: +0.473 (CI +0.339 to +0.646), never deeper 0/5
+   never - asuka: +0.446 (CI +0.340 to +0.579), never deeper 0/5
+   never - wzyfromhust: +0.425 (CI +0.303 to +0.577), never deeper 0/5
    global - ctl: -0.283 (CI -0.444 to -0.103), global deeper 4/4
    global - h2h-ctl: -0.213 (CI -0.348 to -0.126), global deeper 4/4
    global - seament: +0.276 (CI +0.192 to +0.354), global deeper 0/4
@@ -114,10 +194,23 @@ CT1 readout; margin 0.08; missing runs: ['thr03-r4-c1 (absent)', 'thr05-r4-c1 (a
    ctl    r4-c6   galvani-cn211 job 3172776 commit prog 0.330 (79 min) best -0.322 lead 0.010 rule; lineages at commit 65
    ctl    r4-c8   galvani-cn226 job 3172778 commit prog 0.330 (79 min) best -0.256 lead 0.085 rule; lineages at commit 29
    ctl    r4-c9   galvani-cn202 job 3172779 no commit; lineages by end 5
+   thr03  r4-c1   galvani-cn219 job 3174778 commit prog 0.330 (79 min) best -0.323 lead 0.106 rule; lineages at commit 53
    thr03  r4-c6   = Galvani ctl (its rule fires at ctl's own 0.33 check)
+   thr03  r4-c8   galvani-cn222 job 3174805 commit prog 0.330 (79 min) best -0.303 lead 0.096 rule; lineages at commit 32
+   thr03  r4-c9   galvani-cn222 job 3174808 no commit; lineages by end 5
+   thr05  r4-c1   galvani-cn202 job 3175190 commit prog 0.580 (139 min) best -0.234 lead 0.059 fallback; lineages at commit 46
+   thr05  r4-c6   galvani-cn202 job 3175214 commit prog 0.580 (139 min) best -0.476 lead 0.123 fallback; lineages at commit 102
+   thr05  r4-c8   galvani-cn222 job 3175304 commit prog 0.580 (139 min) best -0.373 lead 0.240 fallback; lineages at commit 19
+   thr05  r4-c9   galvani-cn202 job 3175307 commit prog 0.580 (139 min) best -0.043 lead 0.043 fallback; lineages at commit 2
+   rel    r4-c1   galvani-cn227 job 3174810 commit prog 0.480 (115 min) best -0.264 lead 0.089 rule; lineages at commit 49
+   rel    r4-c6   galvani-cn205 job 3175004 commit prog 0.580 (139 min) best -0.404 lead 0.040 fallback; lineages at commit 98
+   rel    r4-c8   = Galvani ctl (its rule fires at ctl's own 0.33 check)
+   rel    r4-c9   galvani-cn205 job 3175086 no commit; lineages by end 5
    never  r4-c1   galvani-cn219 job 3174055 no commit; lineages by end 72
    never  r4-c4   galvani-cn232 job 3174062 no commit; lineages by end 108
    never  r4-c6   galvani-cn225 job 3174073 no commit; lineages by end 121
+   never  r4-c8   galvani-cn205 job 3174751 no commit; lineages by end 37
+   never  r4-c9   galvani-cn205 job 3174753 no commit; lineages by end 6
    global r4-c1   galvani-cn205 job 3172781 commit prog 0.400 (96 min) best -0.588 lead 0.163 rule; lineages at commit 16; racing best -0.5875560353563004 handoff 16 distinct, 57 locked lineages, evals 522816 + lowfi 2357824
    global r4-c6   galvani-cn240 job 3173949 commit prog 0.400 (96 min) best -0.660 lead 0.122 rule; lineages at commit 16; racing best -0.6602748790399363 handoff 16 distinct, 58 locked lineages, evals 537536 + lowfi 2388544
    global r4-c8   galvani-cn205 job 3173962 commit prog 0.400 (96 min) best -0.477 lead 0.121 rule; lineages at commit 14; racing best -0.47696651736800916 handoff 16 distinct, 14 locked lineages, evals 442560 + lowfi 2091584
