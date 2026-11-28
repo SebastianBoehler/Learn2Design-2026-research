@@ -118,3 +118,13 @@ the stop rule.
 Development: about 4.5 A100-h per round (24 runs of ~11 min), about 180 A100-h for 40 rounds, plus warm-up, reference
 and null (about 10). Holdout: about 15 A100-h for the reference and per checkpoint (about 75 in total). Model calls:
 about 0.1–0.3 USD per round. GPU in `gpu_ledger.json` (Leonardo) and `gpu_ledger_galvani.json`; USD in `ledger.jsonl`.
+
+## Deviation v1 (November 28, about 17:40 Berlin; found by us, before round 2 was read): reference rerun
+
+The reference job (65427408) ran right after the warm-up and missed one compile-cache entry per run that `warm.py`
+does not exercise (one backend compile of about 75 s): its first full evaluation came at about 204 s against about
+127 s for the null round (65428160, 0 misses), and it made about 13 % fewer full evaluations. The null round scored
+−0.020 (CI −0.035 to −0.006), a clock artefact of that miss, not same-code noise. Change: rep2-long is rerun once on
+the now fully warm cache (batch `ref2`, same lines); `ref2.json` replaces `ref.json` as the reference; the null round
+and rounds 1–2 are rescored against it (old values kept as `paired_ref1`); the worker's controls show the rescored
+null. The loop was paused after round 2 for this. `ref.json` and its raw stay as recorded.

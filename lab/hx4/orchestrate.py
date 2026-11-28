@@ -50,23 +50,42 @@ def warmup():
               "cache", (r.get("cache") or {}).get("state"), flush=True)
 
 
-def ref():
-    """rep2-long verbatim (c4e591e3) with lib-v5 on every (topology, optimizer seed): run once, reused every round."""
+def ref(batch="ref"):
+    """rep2-long verbatim (c4e591e3) with lib-v5 on every (topology, optimizer seed): run once, reused every round.
+    Deviation v1: batch ref2 reruns it on the fully warm cache (ref had one compile-cache miss per run)."""
     K.sync()
     src = K.DATA / "cands" / "ref-src" / "rep2-long.py"
     src.parent.mkdir(parents=True, exist_ok=True)
     src.write_text(frame.rep2_code())
-    d = K.stage_cands("ref", {"rep2-long.py": src})
-    jid, st, dst = K.run("ref", K.dev_lines("ref", f"{d}/rep2-long.py"), NODES, tag="hx4 ref")
-    pc = results(dst, "ref")
-    rec = dict(job=jid, state=st, sha256=frame.REP2_SHA, per_run=slim(pc, dst, "ref"),
+    d = K.stage_cands(batch, {"rep2-long.py": src})
+    jid, st, dst = K.run(batch, K.dev_lines(batch, f"{d}/rep2-long.py"), NODES, tag=f"hx4 {batch}")
+    pc = results(dst, batch)
+    rec = dict(job=jid, state=st, sha256=frame.REP2_SHA, per_run=slim(pc, dst, batch),
                best_at={k: r.get("best_at") for k, r in pc.items()})
-    (K.DATA / "ref.json").write_text(json.dumps(rec, indent=1, default=str))
+    (K.DATA / f"{batch}.json").write_text(json.dumps(rec, indent=1, default=str))
     print({k: (r.get("status"), (r.get("best_at") or {}).get("600")) for k, r in pc.items()})
 
 
 def ref_best_at():
-    return json.loads((K.DATA / "ref.json").read_text())["best_at"]
+    p = K.DATA / "ref2.json"  # deviation v1: the warm-cache reference replaces ref.json once it exists
+    return json.loads((p if p.exists() else K.DATA / "ref.json").read_text())["best_at"]
+
+
+def rescore():
+    """Deviation v1: rescore the null round and every scored round against ref2; the ref values stay as *_ref1."""
+    paths = [K.DATA / "null.json"] + sorted(OUT.glob("r[0-9][0-9].json"))
+    for p in paths:
+        r = json.loads(p.read_text())
+        ba = {k: v.get("best_at") for k, v in r["per_run"].items()}
+        if "paired_ref1" not in r:
+            r["paired_ref1"] = r["paired"]
+            if "paired_300" in r:
+                r["paired_300_ref1"] = r["paired_300"]
+        r["paired"] = SC.paired(ba, ref_best_at())
+        if "paired_300" in r:
+            r["paired_300"] = SC.paired(ba, ref_best_at(), "300")
+        p.write_text(json.dumps(r, indent=1, default=str))
+        print(p.stem, "ref1", SC.fmt(r["paired_ref1"]), "| ref2", SC.fmt(r["paired"]), flush=True)
 
 
 def null():
@@ -214,5 +233,5 @@ def rounds(n):
 
 
 if __name__ == "__main__":
-    {"warmup": warmup, "ref": ref, "null": null,
+    {"warmup": warmup, "ref": ref, "ref2": lambda: ref("ref2"), "rescore": rescore, "null": null,
      "rounds": lambda: rounds(int(sys.argv[2]) if len(sys.argv) > 2 else 40)}[sys.argv[1]]()
