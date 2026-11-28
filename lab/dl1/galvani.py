@@ -71,7 +71,7 @@ def check():
 
 def plan(which):
     if which == "smoke":
-        return [("smoke", "r3-c2-v5", 650941223, "v5", 600, 20)]
+        return [("smoke2", "r3-c2-v5", 650941223, "v5", 600, 20)]  # smoke (3175648) ran seed 0: argument bug, fixed
     return [("r4", f"{c}-{arm}", t, arm, 1800, 45) for c, t in R4 for arm in ("v4", "v5")]
 
 
@@ -91,10 +91,12 @@ def submit(which):
         while ours() >= CAP:
             time.sleep(120)
         # one sbatch attempt per task (the controller's reserve/ledger refuses a second one)
-        out = G.ssh(f"bash {RSRC}/submit.sh {task} hx1 {name}-rep2-long 0 0 cands/rep2-long.py {bud} {RRUNS}/{batch} "
+        out = G.ssh(f"bash {RSRC}/submit.sh {task} hx1 {name}-rep2-long {seed} 0 cands/rep2-long.py {bud} {RRUNS}/{batch} "
                     f"00:{mins:02d}:00 8 {LIBS[arm]}", timeout=240)
         jid = out.strip().splitlines()[-1]
         assert jid.isdigit(), out
+        led = json.loads(G.ssh(f"cat /mnt/lustre/work/gehler/gfh527/.learn2design/slurm-controller/dl1/ledger/{task}.json"))
+        assert int(led["topology_seed"]) == seed and led["library"] == LIBS[arm], led
         rec["jobs"].append(dict(task=task, batch=batch, name=f"{name}-rep2-long", arm=arm, topology_seed=seed, id=jid,
                                 library=LIBS[arm], budget=bud, submitted=time.strftime("%Y-%m-%dT%H:%M:%S%z")))
         JOBS.write_text(json.dumps(rec, indent=1))
