@@ -1,0 +1,1131 @@
+{
+ "variant": "V1",
+ "round": 5,
+ "mode": "normal",
+ "banned": null,
+ "prompt": "You design SEARCH METHODS for an optical interferometer design benchmark (Learn2Design 2026, UIFO).\n\n\n## Problem\nA target is a fixed 3x3 \"universal interferometer\" topology (cells and boundary ports such as lasers L, squeezers S,\ndetectors D, homodyne H). About 185-195 continuous parameters: mirror reflectivities, tunings (microscopic phase, in\ndegrees, bounds +-360), masses, space lengths, laser powers, squeezing dB, angles. The merit is the official broadband\nloss (log-sensitivity relative to a reference; lower is better) when the design is feasible, and 1000 + penalty when it\nviolates a constraint (e.g. the 3.5 MW power limit). Only feasible merits count. Your score: the best feasible merit the harness sees by 10 minutes of wall clock on one A100,\naveraged over eight development topologies (the 5-minute value is logged too). Methods are later tested on new\ntopologies with a 30-minute budget, so read ctx.budget, ctx.elapsed() and ctx.remaining() rather than assuming 600 s.\nEngine construction and compile count against the budget: in development a shared compile cache brings the first full\nevaluation to about 25 s (the first 10-frequency call to about 40 s); on the held-out test nothing is cached and the\nfirst full evaluation comes at about 140 s. A batch of 64 rows of merit+gradient takes about 0.37 s once compiled.\n\n## The goal of this study: global search that gets deep early\nYou are improving the GLOBAL stage of the search: what the method does before it commits to a few designs and\nrefines them. Two methods are the strongest we know, and both are global searches on a coarse frequency grid:\n- CT1 `global` (racing, then commit): race every library transplant plus 256 fresh resonant starts on the\n  10-frequency grid (successive halving with tunings frozen, steered-r14 below) until 40 % of the budget, then hand\n  the 16 best distinct points to a full-fidelity refinement. At four hours it ended 0.28 deeper than our tuned\n  baseline on every one of four topologies, and reached by 96 minutes the depth the baseline reaches at four hours.\n  Committing later instead of exploring more gained only about 0.1.\n- rep2-long (low-frequency-grid descent with periodic full-fidelity steps): screen all deduplicated transplants on the\n  10-frequency grid, cut to 192 and then 64, then run Adam on the 10-frequency grid with one full-fidelity step every\n  24 steps and a periodic refresh of the worst rows from the best. On ten new topologies it averaged -0.627 at 30\n  minutes, 0.17 deeper than steered-r14 and about 0.08 deeper than the tuned baseline at its own 30-minute schedule.\nWhat we know about the levers: the 10-frequency grid costs about 0.20 of a full row and ranks designs like the full\nmerit (rank correlation >= 0.993; the full top 16 always sits inside the low-fi top 32); exploring more before the\ncommit is the big lever; methods tuned on few topologies lose about 0.17-0.20 on new ones. Improve the global stage\nitself: coverage (how many and which starts), the starting set (library, fresh starts, recombinations), the low-fi\nschedule (grid, step counts, cuts, refreshes) and when and how to switch to full fidelity. Retuning the racing\nconstants alone is not the goal.\n\n## Related work (verified summaries)\n- AlphaEvolve (Novikov et al., 2025) and ShinkaEvolve (Lange et al., 2025, sample-efficient: island archives, novelty\n  rejection of near-duplicate programs, bandit LLM choice) evolve whole programs against an evaluator.\n- FML-bench (Zou et al., v2 2026): a greedy hill-climber nearly matches tree search; an agent that switches to broader\n  exploration when progress stalls was best; early convergence and focused exploration predicted final performance.\n\n## Interface: write ONE Python module\nImports allowed: numpy, scipy, jax, math, itertools, functools, collections, heapq, random, dataclasses, typing,\nbisect, statistics, time, re. No file or network access, no names starting with \"_\" as attributes, no\nopen/exec/eval/getattr/setattr/globals. Define `search(ctx)`; it runs until the budget ends (evaluations then raise a\nBaseException you must not catch; do not catch BaseException). Optionally define `prepare(train)`: it runs once before\nthe clock (max 600 s, its time is recorded as training cost) and its return value is `ctx.prepared`. `train` is a list\nof solved designs {\"topology\": str, \"kv\": {key: value}, \"loss\": float, \"source\": \"lib-v4\"|\"dataset\"} from other\ntopologies (all Round 3/4 case topologies and their rotations removed): ~940 of our library designs plus the 820\npublic dataset's 3x3 designs with loss below 0 (MIT). `ctx`:\n- ctx.dim, ctx.keys (list of \"'component'|'property'\" strings), ctx.kinds (per key: reflectivity, tuning, mass,\n  length, power, db, angle, ...), ctx.roles (per key: physical role tuple from the topology, or None), ctx.lb, ctx.ub,\n  ctx.topology (topology string), ctx.tuning_mask, ctx.rng (numpy Generator), ctx.budget, ctx.elapsed(),\n  ctx.remaining(), ctx.best() -> (best feasible merit seen by the harness, its bounded vector).\n- ctx.eval_z(Z) -> (merits (n,), grads (n, dim)) in the sigmoid chart x = lb + (ub - lb) * sigmoid(z). Rows are\n  padded to multiples of 64, so batch in multiples of 64. ctx.eval_x(X) does the same for bounded rows (gradient still\n  w.r.t. z). ctx.to_z(X), ctx.to_x(Z) convert.\n- ctx.eval_z_lowfi(Z, nfreq) with nfreq in (5, 10, 25): the same loss on a coarse grid of nfreq frequencies over the\n  same band (the full objective uses 50; cost scales roughly with the number of frequencies). Never scored; the first\n  call per nfreq builds and compiles a second engine inside your budget (minutes). This is a research facility, not\n  part of the official challenge API.\n- ctx.library: designs from other topologies (excluding this target's rotations), dicts with \"topology\", \"kv\",\n  \"loss\"; ctx.transplant(entry) -> bounded vector for this target (by key; missing keys get the donor's median for\n  that property); ctx.transplant_all() -> array of all.\n- ctx.resonate(X, signs=None) -> copy of X with every tuning at the resonant bound +-360 (sign kept, or given).\n- ctx.adam(m, v, g, t) -> (m, v, direction) (step: z -= lr * direction); ctx.lr(s, total): linear 0.2 -> 0.02.\n- ctx.log(*msg) prints (the first and last lines of output are shown to you as feedback).\nExample (a baseline, not a recommendation):\n```python\nimport numpy as np\ndef search(ctx):\n    z = ctx.to_z(ctx.transplant_all()[:256]); m = np.zeros_like(z); v = np.zeros_like(z); s = 0\n    while True:\n        s += 1; f, g = ctx.eval_z(z); m, v, d = ctx.adam(m, v, g, s); z = z - ctx.lr(min(s, 3000), 3000) * d\n```\n\n## Code bases you may build on (verbatim, both run unchanged in this harness)\n### rep2-long\n```python\nimport numpy as np\n\n\ndef search(ctx):\n    T0 = ctx.elapsed()\n    total = max(ctx.remaining(), 60.0)\n    lb = np.asarray(ctx.lb, float)\n    ub = np.asarray(ctx.ub, float)\n    span = ub - lb\n    tm = np.asarray(ctx.tuning_mask, bool)\n    rng = ctx.rng\n    eps = np.where(tm, 2e-7, 1e-6)\n    lo = lb + eps * span\n    hi = ub - eps * span\n\n    X0 = np.asarray(ctx.transplant_all(), float).copy()\n    N0 = X0.shape[0]\n    d = np.abs(X0 - 180.0 * np.round(X0 / 180.0))\n    sn = tm[None, :] & (d < 0.3)\n    X0[sn] = 180.0 * np.round(X0[sn] / 180.0)\n    X0 = np.clip(X0, lo, hi)\n\n    seen, keep = set(), []\n    for i in range(N0):\n        k = np.round(X0[i], 3).tobytes()\n        if k in seen:\n            continue\n        seen.add(k)\n        keep.append(i)\n    XU = X0[np.array(keep)]\n    nU = XU.shape[0]\n    r = (-nU) % 64\n    if r:\n        XU = np.concatenate([XU, XU[np.arange(r) % nU]], 0)\n\n    z = np.nan_to_num(np.asarray(ctx.to_z(XU), float))\n    m = np.zeros_like(z)\n    v = np.zeros_like(z)\n    s = 0\n    best = np.full(z.shape[0], 1e9)      # full-fidelity running best\n    bestlow = np.full(z.shape[0], 1e9)   # low-fidelity running best\n\n    use_low = True\n    tc = ctx.elapsed()\n    try:\n        ctx.eval_z_lowfi(z[:64], 10)\n        ctx.log(\"lowfi compile seconds\", round(ctx.elapsed() - tc, 1))\n    except Exception:\n        use_low = False\n\n    def lr_now():\n        f = min(1.0, (ctx.elapsed() - T0) / total)\n        return 0.2 * (1 - f) + 0.02 * f\n\n    def step_rows(lowfi):\n        nonlocal z, m, v, s, best, bestlow\n        s += 1\n        fs, gs = [], []\n        for i in range(0, z.shape[0], 64):\n            if lowfi:\n                f, g = ctx.eval_z_lowfi(z[i:i + 64], 10)\n            else:\n                f, g = ctx.eval_z(z[i:i + 64])\n            fs.append(np.asarray(f))\n            gs.append(np.asarray(g))\n        f = np.concatenate(fs)\n        f = np.where(np.isfinite(f), f, 1e9)\n        g = np.nan_to_num(np.concatenate(gs))\n        if lowfi:\n            bestlow = np.minimum(bestlow, f)\n        else:\n            best = np.minimum(best, f)\n            bestlow = np.minimum(bestlow, f)\n        m, v, dr = ctx.adam(m, v, g, s)\n        z = z - lr_now() * np.asarray(dr)\n        return f\n\n    def cut(k, key):\n        nonlocal z, m, v, best, bestlow\n        o = np.argsort(key)[:k]\n        z, m, v, best, bestlow = z[o], m[o], v[o], best[o], bestlow[o]\n\n    # probe all rows\n    for _ in range(30):\n        if ctx.elapsed() > T0 + 0.30 * total:\n            break\n        step_rows(use_low)\n    cut(192, bestlow)\n    ctx.log(\"probe done\", float(bestlow.min()), \"t\", round(ctx.elapsed() - T0, 1))\n\n    for _ in range(60):\n        if ctx.elapsed() > T0 + 0.38 * total:\n            break\n        step_rows(use_low)\n    cut(64, bestlow)\n    best[:] = 1e9\n    step_rows(False)\n    ctx.log(\"cut to 64, full merit\", float(best.min()), \"t\", round(ctx.elapsed() - T0, 1))\n\n    last = ctx.elapsed()\n    k = 0\n    while True:\n        k += 1\n        step_rows(use_low and (k % 24 != 0) and ctx.remaining() > 30.0)\n        if ctx.elapsed() - last > 100.0 and ctx.remaining() > 60.0:\n            last = ctx.elapsed()\n            o = np.argsort(best)\n            tp, bad = o[:16], o[-16:]\n            z[bad] = z[tp] + 0.1 * rng.standard_normal((16, z.shape[1]))\n            m[bad] = 0.0\n            v[bad] = 0.0\n            best[bad] = 1e9\n            bestlow[bad] = 1e9\n            ctx.log(\"refresh\", float(best.min()))\n```\n### steered-r14\n```python\nimport numpy as np\n\ndef search(ctx):\n    lb = np.asarray(ctx.lb, float); ub = np.asarray(ctx.ub, float)\n    span = ub - lb\n    tm = np.asarray(ctx.tuning_mask, bool)\n    X = np.asarray(ctx.transplant_all(), float)\n    X = np.clip(X, lb + 1e-6 * span, ub - 1e-6 * span)\n    Z = np.clip(np.asarray(ctx.to_z(X), float), -14, 14)\n    Z = np.nan_to_num(Z)\n    # order by donor loss is unknown here; keep all, cap at 1024 by random subset\n    n = Z.shape[0]\n    if n > 1024:\n        idx = ctx.rng.choice(n, 1024, replace=False)\n        Z = Z[idx]\n    def pad(A):\n        r = (-A.shape[0]) % 64\n        if r:\n            A = np.concatenate([A, A[ctx.rng.integers(0, A.shape[0], r)]], 0)\n        return A\n    Z = pad(Z)\n\n    def ev(z, fid):\n        if fid >= 50:\n            f, g = ctx.eval_z(z)\n        else:\n            f, g = ctx.eval_z_lowfi(z, fid)\n        f = np.nan_to_num(np.asarray(f, float), nan=1e3, posinf=1e3, neginf=1e3)\n        g = np.nan_to_num(np.asarray(g, float))\n        return f, g\n\n    def race(z, steps, fid, freeze, lr, m=None, v=None):\n        if m is None:\n            m = np.zeros_like(z); v = np.zeros_like(z)\n        best = np.full(z.shape[0], np.inf)\n        bz = z.copy()\n        for s in range(1, steps + 1):\n            f, g = ev(z, fid)\n            imp = f < best\n            best = np.where(imp, f, best)\n            bz[imp] = z[imp]\n            if freeze:\n                g = g.copy(); g[:, tm] = 0.0\n            m, v, d = ctx.adam(m, v, g, s)\n            step = lr * d\n            if not freeze:\n                step = step.copy(); step[:, tm] *= 0.3\n            z = np.clip(z - step, -14, 14)\n            if ctx.remaining() < 2:\n                break\n        return z, best, bz, m, v\n\n    def top(z, score, k):\n        o = np.argsort(score)[:k]\n        return o\n\n    use_low = ctx.remaining() > 330\n    FID = 10\n    if use_low:\n        t0 = ctx.elapsed()\n        # first call builds the low-fidelity engine\n        ev(Z[:64], FID)\n        t_switch = ctx.elapsed() + 0.5 * ctx.remaining()\n        pool = Z\n        while pool.shape[0] > 128 and ctx.elapsed() < t_switch:\n            z, best, bz, m, v = race(pool, 50, FID, True, 0.1)\n            k = max(128, pool.shape[0] // 2)\n            o = top(z, best, k)\n            pool = z[o]\n            ctx.log(\"rung\", pool.shape[0], float(np.min(best)))\n        # extra low-fi steps on the 128 survivors until switch time\n        while ctx.elapsed() < t_switch - 15 and pool.shape[0] >= 64:\n            z, best, bz, m, v = race(pool, 40, FID, True, 0.06)\n            pool = z\n        pool = pad(pool)\n    else:\n        pool = Z[:256]\n        pool = pad(pool)\n\n    # full fidelity: re-rank, then 64 survivors\n    f, _ = ev(pool, 50)\n    o = top(pool, f, 64)\n    pool = pool[o]\n    m = np.zeros_like(pool); v = np.zeros_like(pool)\n    tstart = ctx.elapsed()\n    dur = max(ctx.remaining(), 1.0)\n    s = 0\n    while True:\n        s += 1\n        f, g = ev(pool, 50)\n        frac = min((ctx.elapsed() - tstart) / dur, 1.0)\n        lr = 0.12 * (1 - frac) + 0.015\n        m, v, d = ctx.adam(m, v, g, s)\n        step = lr * d\n        step[:, tm] *= 0.3\n        pool = np.clip(pool - step, -14, 14)\n```\n\n## Answer format\nTITLE: <one line>\nMECHANISM: <2-5 sentences: the key idea and why it should reach the deep basin early>\nthen exactly one ```python block with the complete module.\n\n## Controls on the same evaluation (development score, 10 min)\n- code base rep2-long (verbatim): -0.5108\n- code base steered-r14 (verbatim): -0.4359\n- ctx.blocks composition 'rep2-long as stages': -0.4935\n- ctx.blocks composition 'CT1-style racing, then commit and refine': -0.4253\n\n\nBest development score so far: -0.4879\nMethod families tried (count, best score):\n- MF (multi-fidelity, reduced-model screening or racing): 4 tried, best -0.4879\nApproaches tried (round, family, title -> score):\n- r1 [MF] Wide low-fi screen with resonant/recombined starts, component-crossover refills, and time- -> -0.4701\n- r2 [MF] Narrower low-fi funnel with diversity-aware cuts and a full-fidelity re-rank, then deep re -> -0.4502\n- r3 [MF] rep2-long funnel with a resonant-start top-up and budget-scaled commit and tail -> -0.4879\n- r4 [MF] rep2-long funnel with a three-rung cut and a full-fidelity re-rank of the 192 survivors -> -0.4841\n\nResult of the round-4 method (rep2-long funnel with a three-rung cut and a full-fidelity re-rank of the 192 su):\n- r3-c1: status ok, best feasible merit at 5/10 min -0.2900/-0.4552, 16320 full rows, 397248 low-fi rows, first full evaluation at 252.12 s\n- r3-c2: status ok, best feasible merit at 5/10 min -0.4341/-0.6660, 14912 full rows, 369600 low-fi rows, first full evaluation at 252.58 s\n- r3-c3: status ok, best feasible merit at 5/10 min -0.3397/-0.5383, 13568 full rows, 331520 low-fi rows, first full evaluation at 253.31 s\n- r3-c4: status ok, best feasible merit at 5/10 min -0.3693/-0.4951, 15488 full rows, 372864 low-fi rows, first full evaluation at 252.21 s\n- r3-c5: status ok, best feasible merit at 5/10 min -0.2020/-0.3026, 12608 full rows, 312640 low-fi rows, first full evaluation at 253.41 s\n- r3-c7: status ok, best feasible merit at 5/10 min -0.3465/-0.5280, 15680 full rows, 379584 low-fi rows, first full evaluation at 252.22 s\n- r3-c8: status ok, best feasible merit at 5/10 min -0.3397/-0.4686, 15680 full rows, 387328 low-fi rows, first full evaluation at 252.32 s\n- r3-c9: status ok, best feasible merit at 5/10 min -0.2282/-0.4193, 17600 full rows, 418048 low-fi rows, first full evaluation at 251.95 s\n  output tail (r3-c1): UIFOProblem topology seed: 98591154\n[   42.0s] lowfi compile seconds 22.9\n[  123.7s] rung 512 0.17819327191406764 0.18\n[  193.5s] rung 192 -0.057709899412623646 0.3\n[  252.8s] rerank, 64 kept -0.07882786732466762 0.4\n[  350.1s] refresh -0.3533056187910691\n[  447.0s] refresh -0.39748372044418673\n\nDevelopment score: -0.4841.\n\nPropose your method for round 5 of 10.\nRefine and strengthen this method (the current best approach), keeping its mechanism:\n```python\nimport numpy as np\n\n\ndef search(ctx):\n    T0 = ctx.elapsed()\n    total = max(ctx.remaining(), 60.0)\n    lb = np.asarray(ctx.lb, float)\n    ub = np.asarray(ctx.ub, float)\n    span = ub - lb\n    tm = np.asarray(ctx.tuning_mask, bool)\n    rng = ctx.rng\n    eps = np.where(tm, 2e-7, 1e-6)\n    lo = lb + eps * span\n    hi = ub - eps * span\n    D = ctx.dim\n\n    cid = {}\n    comp = np.zeros(D, int)\n    for j, k in enumerate(ctx.keys):\n        comp[j] = cid.setdefault(str(k).split(\"|\")[0], len(cid))\n    nc = len(cid)\n\n    X0 = np.asarray(ctx.transplant_all(), float).copy()\n    dd = np.abs(X0 - 180.0 * np.round(X0 / 180.0))\n    sn = tm[None, :] & (dd < 0.3)\n    X0[sn] = 180.0 * np.round(X0[sn] / 180.0)\n    X0 = np.clip(X0, lo, hi)\n    seen, keep = set(), []\n    for i in range(X0.shape[0]):\n        kk = np.round(X0[i], 3).tobytes()\n        if kk in seen:\n            continue\n        seen.add(kk)\n        keep.append(i)\n    XU = X0[np.array(keep)]\n    nU = XU.shape[0]\n\n    # modest top-up: resonated donors (tuning signs kept)\n    try:\n        XR = np.asarray(ctx.resonate(XU[rng.integers(0, nU, 128)].copy()), float)\n        XR = np.clip(XR, lo, hi)\n        XS = np.concatenate([XU, XR], 0)\n    except Exception:\n        XS = XU\n    r = (-XS.shape[0]) % 64\n    if r:\n        XS = np.concatenate([XS, XS[np.arange(r) % XS.shape[0]]], 0)\n\n    z = np.clip(np.nan_to_num(np.asarray(ctx.to_z(XS), float)), -14, 14)\n    m = np.zeros_like(z)\n    v = np.zeros_like(z)\n    s = 0\n    best = np.full(z.shape[0], 1e9)\n    bestlow = np.full(z.shape[0], 1e9)\n\n    use_low = True\n    tc = ctx.elapsed()\n    try:\n        ctx.eval_z_lowfi(z[:64], 10)\n        ctx.log(\"lowfi compile seconds\", round(ctx.elapsed() - tc, 1))\n    except Exception:\n        use_low = False\n\n    def frac():\n        return (ctx.elapsed() - T0) / total\n\n    def lr_now():\n        f = min(1.0, frac())\n        return 0.2 * (1 - f) + 0.02 * f\n\n    def step_rows(lowfi):\n        nonlocal z, m, v, s, best, bestlow\n        s += 1\n        fs, gs = [], []\n        for i in range(0, z.shape[0], 64):\n            if lowfi:\n                f, g = ctx.eval_z_lowfi(z[i:i + 64], 10)\n            else:\n                f, g = ctx.eval_z(z[i:i + 64])\n            fs.append(np.asarray(f, float))\n            gs.append(np.asarray(g, float))\n        f = np.concatenate(fs)\n        f = np.where(np.isfinite(f), f, 1e9)\n        g = np.nan_to_num(np.concatenate(gs))\n        bestlow = np.minimum(bestlow, f)\n        if not lowfi:\n            best = np.minimum(best, f)\n        m, v, dr = ctx.adam(m, v, g, s)\n        z = np.clip(z - lr_now() * np.asarray(dr), -14, 14)\n        return f\n\n    def cut(k, key):\n        nonlocal z, m, v, best, bestlow\n        o = np.argsort(key)[:k]\n        z, m, v, best, bestlow = z[o], m[o], v[o], best[o], bestlow[o]\n\n    # probe on all rows (rep2 schedule: no early cuts)\n    while frac() < 0.30:\n        step_rows(use_low)\n    cut(192, bestlow)\n    ctx.log(\"probe done\", float(bestlow.min()), round(frac(), 2))\n\n    while frac() < 0.38:\n        step_rows(use_low)\n    cut(64, bestlow)\n    best[:] = 1e9\n    step_rows(False)\n    ctx.log(\"cut to 64 full\", float(best.min()), round(frac(), 2))\n\n    tail = max(30.0, 0.06 * total)\n    last = ctx.elapsed()\n    k = 0\n    while True:\n        k += 1\n        late = ctx.remaining() < tail\n        step_rows(use_low and (not late) and (k % 24 != 0))\n        if (not late) and ctx.elapsed() - last > total / 6.0 and ctx.remaining() > 2 * tail:\n            last = ctx.elapsed()\n            o = np.argsort(best)\n            tp, bad = o[:16], o[-16:]\n            z[bad[:8]] = z[tp[:8]] + 0.1 * rng.standard_normal((8, D))\n            ia = rng.choice(tp, 8)\n            ib = rng.choice(tp, 8)\n            msk = rng.random((8, nc)) < 0.5\n            z[bad[8:]] = np.where(msk[:, comp], z[ia], z[ib])\n            m[bad] = 0.0\n            v[bad] = 0.0\n            best[bad] = 1e9\n            bestlow[bad] = 1e9\n            ctx.log(\"refresh\", float(best.min()))\n\n```",
+ "prompt_sha256": "d6eb6a5d99239b0c7adde4300f1802a5a1aa6eaaef720b8d429ff72859930548",
+ "response": "TITLE: rep2-long funnel kept close to verbatim, with refreshes seeded from best-iterate points\n\nMECHANISM: Rounds 1\u20134 each added something to rep2-long (resonated top-up rows, clipping, diversity cuts, extra reranks), and none beat it (-0.5108 against our best -0.4879). So this round keeps the rep2-long schedule exactly: deduplicated transplants, 10-frequency Adam, cuts to 192 at 30% and to 64 at 38%, and a full-fidelity step every 24 steps. The top-up and the \u00b114 clip are dropped, since they cost low-fi rows per step and may have moved the trajectory. The one change is that each row stores the z where its best full-fidelity merit occurred. Periodic refreshes of the 16 worst rows then restart from those best-iterate points, with half mutated and half recombined by component crossover. Plain current z can already have drifted past the best point after a few low-fi steps. A short all-full-fidelity tail guarantees the harness sees full merits at the end. Everything is scaled by `total`, so the schedule carries over to the 30-minute test.\n\n```python\nimport numpy as np\n\n\ndef search(ctx):\n    T0 = ctx.elapsed()\n    total = max(ctx.remaining(), 60.0)\n    lb = np.asarray(ctx.lb, float)\n    ub = np.asarray(ctx.ub, float)\n    tm = np.asarray(ctx.tuning_mask, bool)\n    span = ub - lb\n    rng = ctx.rng\n    eps = np.where(tm, 2e-7, 1e-6)\n    lo = lb + eps * span\n    hi = ub - eps * span\n    D = ctx.dim\n\n    cid = {}\n    comp = np.zeros(D, int)\n    for j, k in enumerate(ctx.keys):\n        comp[j] = cid.setdefault(str(k).split(\"|\")[0], len(cid))\n    nc = len(cid)\n\n    X0 = np.asarray(ctx.transplant_all(), float).copy()\n    N0 = X0.shape[0]\n    d0 = np.abs(X0 - 180.0 * np.round(X0 / 180.0))\n    sn = tm[None, :] & (d0 < 0.3)\n    X0[sn] = 180.0 * np.round(X0[sn] / 180.0)\n    X0 = np.clip(X0, lo, hi)\n\n    seen, keep = set(), []\n    for i in range(N0):\n        kk = np.round(X0[i], 3).tobytes()\n        if kk in seen:\n            continue\n        seen.add(kk)\n        keep.append(i)\n    XU = X0[np.array(keep)]\n    nU = XU.shape[0]\n    r = (-nU) % 64\n    if r:\n        XU = np.concatenate([XU, XU[np.arange(r) % nU]], 0)\n\n    z = np.nan_to_num(np.asarray(ctx.to_z(XU), float))\n    m = np.zeros_like(z)\n    v = np.zeros_like(z)\n    bz = z.copy()\n    s = 0\n    best = np.full(z.shape[0], 1e9)\n    bestlow = np.full(z.shape[0], 1e9)\n\n    use_low = True\n    tc = ctx.elapsed()\n    try:\n        ctx.eval_z_lowfi(z[:64], 10)\n        ctx.log(\"lowfi compile seconds\", round(ctx.elapsed() - tc, 1))\n    except Exception:\n        use_low = False\n\n    def frac():\n        return (ctx.elapsed() - T0) / total\n\n    def lr_now():\n        f = min(1.0, frac())\n        return 0.2 * (1 - f) + 0.02 * f\n\n    def step_rows(lowfi):\n        nonlocal z, m, v, s, best, bestlow, bz\n        s += 1\n        fs, gs = [], []\n        for i in range(0, z.shape[0], 64):\n            if lowfi:\n                f, g = ctx.eval_z_lowfi(z[i:i + 64], 10)\n            else:\n                f, g = ctx.eval_z(z[i:i + 64])\n            fs.append(np.asarray(f, float))\n            gs.append(np.asarray(g, float))\n        f = np.concatenate(fs)\n        f = np.where(np.isfinite(f), f, 1e9)\n        g = np.nan_to_num(np.concatenate(gs))\n        if lowfi:\n            bestlow = np.minimum(bestlow, f)\n        else:\n            imp = f < best\n            bz[imp] = z[imp]\n            best = np.minimum(best, f)\n            bestlow = np.minimum(bestlow, f)\n        m, v, dr = ctx.adam(m, v, g, s)\n        z = z - lr_now() * np.asarray(dr)\n        return f\n\n    def cut(k, key):\n        nonlocal z, m, v, best, bestlow, bz\n        o = np.argsort(key)[:k]\n        z, m, v, best, bestlow, bz = z[o], m[o], v[o], best[o], bestlow[o], bz[o]\n\n    while frac() < 0.30:\n        step_rows(use_low)\n    cut(192, bestlow)\n    ctx.log(\"probe done\", float(bestlow.min()), round(frac(), 2))\n\n    while frac() < 0.38:\n        step_rows(use_low)\n    cut(64, bestlow)\n    best[:] = 1e9\n    step_rows(False)\n    ctx.log(\"cut to 64 full\", float(best.min()), round(frac(), 2))\n\n    tail = max(30.0, 0.05 * total)\n    period = total / 6.0\n    last = ctx.elapsed()\n    k = 0\n    while True:\n        k += 1\n        late = ctx.remaining() < tail\n        step_rows(use_low and (not late) and (k % 24 != 0))\n        if (not late) and ctx.elapsed() - last > period and ctx.remaining() > 2 * tail:\n            last = ctx.elapsed()\n            o = np.argsort(best)\n            tp, bad = o[:16], o[-16:]\n            z[bad[:8]] = bz[tp[:8]] + 0.1 * rng.standard_normal((8, D))\n            ia = rng.choice(tp, 8)\n            ib = rng.choice(tp, 8)\n            msk = rng.random((8, nc)) < 0.5\n            z[bad[8:]] = np.where(msk[:, comp], bz[ia], bz[ib])\n            m[bad] = 0.0\n            v[bad] = 0.0\n            best[bad] = 1e9\n            bestlow[bad] = 1e9\n            bz[bad] = z[bad]\n            ctx.log(\"refresh\", float(best.min()))\n```",
+ "worker_cost": 0.06602559999999999,
+ "usage": {
+  "input_tokens": 11850,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 4129,
+  "output_tokens_details": {
+   "thinking_tokens": 1856
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 11850,
+    "output_tokens": 4129,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "title": "rep2-long funnel kept close to verbatim, with refreshes seeded from best-iterate points",
+ "mechanism": "Rounds 1\u20134 each added something to rep2-long (resonated top-up rows, clipping, diversity cuts, extra reranks), and none beat it (-0.5108 against our best -0.4879). So this round keeps the rep2-long schedule exactly: deduplicated transplants, 10-frequency Adam, cuts to 192 at 30% and to 64 at 38%, and a full-fidelity step every 24 steps. The top-up and the \u00b114 clip are dropped, since they cost low-fi rows per step and may have moved the trajectory. The one change is that each row stores the z where its best full-fidelity merit occurred. Periodic refreshes of the 16 worst rows then restart from those best-iterate points, with half mutated and half recombined by component crossover. Plain current z can already have drifted past the best point after a few low-fi steps. A short all-full-fidelity tail guarantees the harness sees full merits at the end. Everything is scaled by `total`, so the schedule carries over to the 30-minute test.",
+ "candidate": "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/.journal/day-review-20261011/fused2/data/hx3-20261128/rounds/r05/V1.py",
+ "code_sha256": "feb8a81ea02d2b6f31464fb4640396ba603735da4b5268b6aff6c1923c8d4a79",
+ "check": null,
+ "label": {
+  "code": "MF",
+  "secondary": "POP",
+  "confidence": "medium",
+  "raw": "```json\n{\"code\": \"MF\", \"secondary\": \"POP\", \"confidence\": \"medium\"}\n```",
+  "cost": 0.0279078
+ },
+ "per_case": {
+  "r3-c1": {
+   "schema": "learn2design.hx3.eval.v1",
+   "candidate": "/leonardo_work/AIFAC_P02_1675/l2d/src/hx3c/cands/r05-a/V1.py",
+   "topology_seed": 98591154,
+   "budget_s": 600.0,
+   "opt_seed": null,
+   "candidate_sha256": "feb8a81ea02d2b6f31464fb4640396ba603735da4b5268b6aff6c1923c8d4a79",
+   "host": "lrdn0810.leonardo.local",
+   "job_id": "65413227",
+   "start_utc": "2026-11-28T11:10:37.449695+00:00",
+   "pack": {
+    "HX3_PACK_N": null,
+    "HX3_PACK_SLOT": null,
+    "HX3_MPS": null,
+    "CUDA_VISIBLE_DEVICES": "0",
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "XLA_FLAGS": null,
+    "SLURM_JOB_ID": "65413227",
+    "SLURM_STEP_ID": "1",
+    "SLURM_CPUS_PER_TASK": "8"
+   },
+   "clock_mode": "wall",
+   "eval_budget": null,
+   "ref_rate": null,
+   "lowfi_cost": {
+    "5": 0.1,
+    "10": 0.2,
+    "25": 0.5
+   },
+   "devices": [
+    "cuda:0"
+   ],
+   "import_s": 69.6,
+   "prepare_s": 0.0,
+   "target": "CGDGCHGHD-LLSLLSDLLLLL",
+   "dim": 185,
+   "library_n": 1160,
+   "setup_s": 21.3,
+   "status": "ok",
+   "error": null,
+   "elapsed_s": 600.2,
+   "wall_s": 600.2,
+   "first_eval_s": 254.09,
+   "first_lowfi_s": {
+    "10": 44.21
+   },
+   "lowfi_build_s": {
+    "10": 7.87
+   },
+   "evals": 15360,
+   "lowfi_evals": 399232,
+   "lowfi_by_nfreq": {
+    "10": 399232
+   },
+   "equiv": 95206.4,
+   "best": -0.5406106844052698,
+   "best_at": {
+    "300": -0.2933704882831513,
+    "600": -0.5406106844052698
+   },
+   "stdout_head": "UIFOProblem topology seed: 98591154\n[   44.2s] lowfi compile seconds 22.6\n[  195.1s] probe done -0.10160502739762507 0.3\n[  254.1s] cut to 64 full -0.1816513444212645 0.4\n[  350.5s] refresh -0.3097514543434811\n[  447.1s] refresh -0.43911161619460304\n",
+   "stdout_tail": "UIFOProblem topology seed: 98591154\n[   44.2s] lowfi compile seconds 22.6\n[  195.1s] probe done -0.10160502739762507 0.3\n[  254.1s] cut to 64 full -0.1816513444212645 0.4\n[  350.5s] refresh -0.3097514543434811\n[  447.1s] refresh -0.43911161619460304\n",
+   "cache": {
+    "state": "warm",
+    "dir": "/leonardo_work/AIFAC_P02_1675/l2d/cache/hx3c/shared/3909043ea8be69bf",
+    "key": "3909043ea8be69bf",
+    "identity": {
+     "packages": {
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1",
+      "jax-cuda12-plugin": "0.9.0.1",
+      "jax-cuda12-pjrt": "0.9.0.1",
+      "dfbench": "0.3.3",
+      "differometor": "0.0.5",
+      "numpy": "2.4.6"
+     },
+     "code": "88258692e8a2cf21e88f460fa05c4d9a45a88d04a7f2ac8281b575bad512c7b6",
+     "device": "NVIDIA A100-SXM-64GB",
+     "extra": {
+      "chunk": 64,
+      "x64": true
+     }
+    },
+    "mode": "difo-startup",
+    "entries_before": 1848,
+    "hits": 823,
+    "misses": 0,
+    "hit_rate": 1.0,
+    "events": {
+     "/jax/compilation_cache/tasks_using_cache": 1,
+     "/jax/compilation_cache/compile_requests_use_cache": 823,
+     "/jax/compilation_cache/cache_hits": 823
+    },
+    "durations": {
+     "/jax/core/compile/jaxpr_trace_duration": [
+      21978,
+      27.67
+     ],
+     "/jax/core/compile/jaxpr_to_mlir_module_duration": [
+      823,
+      7.38
+     ],
+     "/jax/compilation_cache/compile_time_saved_sec": [
+      823,
+      149.77
+     ],
+     "/jax/compilation_cache/cache_retrieval_time_sec": [
+      823,
+      15.23
+     ],
+     "/jax/core/compile/backend_compile_duration": [
+      823,
+      15.59
+     ]
+    },
+    "entries_after": 1872
+   },
+   "finished_utc": "2026-11-28T11:21:47.504837+00:00",
+   "code_sha256": {
+    "s2ft_base.py": "def2719d27d4f9236e1ad2089fcd78416c2d092da91e2ae38255b1e0c16cd601",
+    "skeleton_moves.py": "9f4f0ac693eac7d22da95ae301f13204a7aa596174338c8f99600595010f465c",
+    "kl_sweep.py": "f7740947a500cd9dc05f1710fe2ecf1bb068dfc565a1cab4a8d6bca672d5da2e",
+    "assets/lib-v4.json": "f0c9d97c09d10b769b0da0b0194ddbde58fc6d2d57238c2299898e82af70bdd0",
+    "evaluator.py": "e19f586d639a4fc37c028679cc5fc9d1bb334a86cb598c51dee7a01d770d2cc9",
+    "budget.py": "12684618094a523d238fd407bcba87c7ad4a8df84622327e7b1bb08d2676686d",
+    "jaxcache.py": "11a70d94efea2ee808d1713c03cff2154407bc55395543628333655d6e3c2a19",
+    "blocks.py": "f38cd9bf47a6f26b4b3825f6da0cea77ffc1d9811b19b584d49191b3561e6cab",
+    "context.py": "69615e8e2a7499d5bf6432076b8a71d57708a5000ba9bf06d0c8c802779e1880",
+    "sandbox.py": "d681be56a31cc9b89a374c5844eb8f0aeea635a49bc940ab4f3c6264cb5d384b"
+   }
+  },
+  "r3-c2": {
+   "schema": "learn2design.hx3.eval.v1",
+   "candidate": "/leonardo_work/AIFAC_P02_1675/l2d/src/hx3c/cands/r05-a/V1.py",
+   "topology_seed": 650941223,
+   "budget_s": 600.0,
+   "opt_seed": null,
+   "candidate_sha256": "feb8a81ea02d2b6f31464fb4640396ba603735da4b5268b6aff6c1923c8d4a79",
+   "host": "lrdn1183.leonardo.local",
+   "job_id": "65413227",
+   "start_utc": "2026-11-28T11:10:37.449717+00:00",
+   "pack": {
+    "HX3_PACK_N": null,
+    "HX3_PACK_SLOT": null,
+    "HX3_MPS": null,
+    "CUDA_VISIBLE_DEVICES": "0",
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "XLA_FLAGS": null,
+    "SLURM_JOB_ID": "65413227",
+    "SLURM_STEP_ID": "2",
+    "SLURM_CPUS_PER_TASK": "8"
+   },
+   "clock_mode": "wall",
+   "eval_budget": null,
+   "ref_rate": null,
+   "lowfi_cost": {
+    "5": 0.1,
+    "10": 0.2,
+    "25": 0.5
+   },
+   "devices": [
+    "cuda:0"
+   ],
+   "import_s": 69.8,
+   "prepare_s": 0.0,
+   "target": "FDHBBHADF-SSSSSLLSLDLS",
+   "dim": 193,
+   "library_n": 1162,
+   "setup_s": 21.1,
+   "status": "ok",
+   "error": null,
+   "elapsed_s": 600.3,
+   "wall_s": 600.3,
+   "first_eval_s": 253.67,
+   "first_lowfi_s": {
+    "10": 44.14
+   },
+   "lowfi_build_s": {
+    "10": 7.75
+   },
+   "evals": 14080,
+   "lowfi_evals": 372864,
+   "lowfi_by_nfreq": {
+    "10": 372864
+   },
+   "equiv": 88652.8,
+   "best": -0.6103627833034105,
+   "best_at": {
+    "300": -0.447386751578843,
+    "600": -0.6103627833034105
+   },
+   "stdout_head": "UIFOProblem topology seed: 650941223\n[   44.1s] lowfi compile seconds 22.6\n[  196.0s] probe done -0.36484963970458467 0.3\n[  253.7s] cut to 64 full -0.34594479280311824 0.4\n[  350.5s] refresh -0.5089378465507233\n[  447.3s] refresh -0.5560008052002738\n",
+   "stdout_tail": "UIFOProblem topology seed: 650941223\n[   44.1s] lowfi compile seconds 22.6\n[  196.0s] probe done -0.36484963970458467 0.3\n[  253.7s] cut to 64 full -0.34594479280311824 0.4\n[  350.5s] refresh -0.5089378465507233\n[  447.3s] refresh -0.5560008052002738\n",
+   "cache": {
+    "state": "warm",
+    "dir": "/leonardo_work/AIFAC_P02_1675/l2d/cache/hx3c/shared/3909043ea8be69bf",
+    "key": "3909043ea8be69bf",
+    "identity": {
+     "packages": {
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1",
+      "jax-cuda12-plugin": "0.9.0.1",
+      "jax-cuda12-pjrt": "0.9.0.1",
+      "dfbench": "0.3.3",
+      "differometor": "0.0.5",
+      "numpy": "2.4.6"
+     },
+     "code": "88258692e8a2cf21e88f460fa05c4d9a45a88d04a7f2ac8281b575bad512c7b6",
+     "device": "NVIDIA A100-SXM-64GB",
+     "extra": {
+      "chunk": 64,
+      "x64": true
+     }
+    },
+    "mode": "difo-startup",
+    "entries_before": 1848,
+    "hits": 823,
+    "misses": 0,
+    "hit_rate": 1.0,
+    "events": {
+     "/jax/compilation_cache/tasks_using_cache": 1,
+     "/jax/compilation_cache/compile_requests_use_cache": 823,
+     "/jax/compilation_cache/cache_hits": 823
+    },
+    "durations": {
+     "/jax/core/compile/jaxpr_trace_duration": [
+      22073,
+      28.24
+     ],
+     "/jax/core/compile/jaxpr_to_mlir_module_duration": [
+      823,
+      7.28
+     ],
+     "/jax/compilation_cache/compile_time_saved_sec": [
+      823,
+      148.57
+     ],
+     "/jax/compilation_cache/cache_retrieval_time_sec": [
+      823,
+      15.43
+     ],
+     "/jax/core/compile/backend_compile_duration": [
+      823,
+      15.81
+     ]
+    },
+    "entries_after": 1872
+   },
+   "finished_utc": "2026-11-28T11:21:47.788072+00:00",
+   "code_sha256": {
+    "s2ft_base.py": "def2719d27d4f9236e1ad2089fcd78416c2d092da91e2ae38255b1e0c16cd601",
+    "skeleton_moves.py": "9f4f0ac693eac7d22da95ae301f13204a7aa596174338c8f99600595010f465c",
+    "kl_sweep.py": "f7740947a500cd9dc05f1710fe2ecf1bb068dfc565a1cab4a8d6bca672d5da2e",
+    "assets/lib-v4.json": "f0c9d97c09d10b769b0da0b0194ddbde58fc6d2d57238c2299898e82af70bdd0",
+    "evaluator.py": "e19f586d639a4fc37c028679cc5fc9d1bb334a86cb598c51dee7a01d770d2cc9",
+    "budget.py": "12684618094a523d238fd407bcba87c7ad4a8df84622327e7b1bb08d2676686d",
+    "jaxcache.py": "11a70d94efea2ee808d1713c03cff2154407bc55395543628333655d6e3c2a19",
+    "blocks.py": "f38cd9bf47a6f26b4b3825f6da0cea77ffc1d9811b19b584d49191b3561e6cab",
+    "context.py": "69615e8e2a7499d5bf6432076b8a71d57708a5000ba9bf06d0c8c802779e1880",
+    "sandbox.py": "d681be56a31cc9b89a374c5844eb8f0aeea635a49bc940ab4f3c6264cb5d384b"
+   }
+  },
+  "r3-c3": {
+   "schema": "learn2design.hx3.eval.v1",
+   "candidate": "/leonardo_work/AIFAC_P02_1675/l2d/src/hx3c/cands/r05-a/V1.py",
+   "topology_seed": 1211049875,
+   "budget_s": 600.0,
+   "opt_seed": null,
+   "candidate_sha256": "feb8a81ea02d2b6f31464fb4640396ba603735da4b5268b6aff6c1923c8d4a79",
+   "host": "lrdn1908.leonardo.local",
+   "job_id": "65413227",
+   "start_utc": "2026-11-28T11:10:37.449786+00:00",
+   "pack": {
+    "HX3_PACK_N": null,
+    "HX3_PACK_SLOT": null,
+    "HX3_MPS": null,
+    "CUDA_VISIBLE_DEVICES": "0",
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "XLA_FLAGS": null,
+    "SLURM_JOB_ID": "65413227",
+    "SLURM_STEP_ID": "3",
+    "SLURM_CPUS_PER_TASK": "8"
+   },
+   "clock_mode": "wall",
+   "eval_budget": null,
+   "ref_rate": null,
+   "lowfi_cost": {
+    "5": 0.1,
+    "10": 0.2,
+    "25": 0.5
+   },
+   "devices": [
+    "cuda:0"
+   ],
+   "import_s": 69.6,
+   "prepare_s": 0.0,
+   "target": "AAGGDCBFG-LHSLSSLSLLLL",
+   "dim": 192,
+   "library_n": 1164,
+   "setup_s": 21.3,
+   "status": "ok",
+   "error": null,
+   "elapsed_s": 600.3,
+   "wall_s": 600.3,
+   "first_eval_s": 254.92,
+   "first_lowfi_s": {
+    "10": 45.2
+   },
+   "lowfi_build_s": {
+    "10": 7.78
+   },
+   "evals": 12800,
+   "lowfi_evals": 333632,
+   "lowfi_by_nfreq": {
+    "10": 333632
+   },
+   "equiv": 79526.4,
+   "best": -0.592734662688648,
+   "best_at": {
+    "300": -0.27966179034189137,
+    "600": -0.592734662688648
+   },
+   "stdout_head": "UIFOProblem topology seed: 1211049875\n[   45.2s] lowfi compile seconds 23.4\n[  196.4s] probe done 0.06019892159642777 0.3\n[  254.9s] cut to 64 full -0.1559012767613652 0.4\n[  351.4s] refresh -0.312194912020221\n[  447.9s] refresh -0.5260641081063752\n",
+   "stdout_tail": "UIFOProblem topology seed: 1211049875\n[   45.2s] lowfi compile seconds 23.4\n[  196.4s] probe done 0.06019892159642777 0.3\n[  254.9s] cut to 64 full -0.1559012767613652 0.4\n[  351.4s] refresh -0.312194912020221\n[  447.9s] refresh -0.5260641081063752\n",
+   "cache": {
+    "state": "warm",
+    "dir": "/leonardo_work/AIFAC_P02_1675/l2d/cache/hx3c/shared/3909043ea8be69bf",
+    "key": "3909043ea8be69bf",
+    "identity": {
+     "packages": {
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1",
+      "jax-cuda12-plugin": "0.9.0.1",
+      "jax-cuda12-pjrt": "0.9.0.1",
+      "dfbench": "0.3.3",
+      "differometor": "0.0.5",
+      "numpy": "2.4.6"
+     },
+     "code": "88258692e8a2cf21e88f460fa05c4d9a45a88d04a7f2ac8281b575bad512c7b6",
+     "device": "NVIDIA A100-SXM-64GB",
+     "extra": {
+      "chunk": 64,
+      "x64": true
+     }
+    },
+    "mode": "difo-startup",
+    "entries_before": 1848,
+    "hits": 823,
+    "misses": 0,
+    "hit_rate": 1.0,
+    "events": {
+     "/jax/compilation_cache/tasks_using_cache": 1,
+     "/jax/compilation_cache/compile_requests_use_cache": 823,
+     "/jax/compilation_cache/cache_hits": 823
+    },
+    "durations": {
+     "/jax/core/compile/jaxpr_trace_duration": [
+      22567,
+      30.7
+     ],
+     "/jax/core/compile/jaxpr_to_mlir_module_duration": [
+      823,
+      7.54
+     ],
+     "/jax/compilation_cache/compile_time_saved_sec": [
+      823,
+      135.57
+     ],
+     "/jax/compilation_cache/cache_retrieval_time_sec": [
+      823,
+      15.43
+     ],
+     "/jax/core/compile/backend_compile_duration": [
+      823,
+      15.8
+     ]
+    },
+    "entries_after": 1872
+   },
+   "finished_utc": "2026-11-28T11:21:47.612926+00:00",
+   "code_sha256": {
+    "s2ft_base.py": "def2719d27d4f9236e1ad2089fcd78416c2d092da91e2ae38255b1e0c16cd601",
+    "skeleton_moves.py": "9f4f0ac693eac7d22da95ae301f13204a7aa596174338c8f99600595010f465c",
+    "kl_sweep.py": "f7740947a500cd9dc05f1710fe2ecf1bb068dfc565a1cab4a8d6bca672d5da2e",
+    "assets/lib-v4.json": "f0c9d97c09d10b769b0da0b0194ddbde58fc6d2d57238c2299898e82af70bdd0",
+    "evaluator.py": "e19f586d639a4fc37c028679cc5fc9d1bb334a86cb598c51dee7a01d770d2cc9",
+    "budget.py": "12684618094a523d238fd407bcba87c7ad4a8df84622327e7b1bb08d2676686d",
+    "jaxcache.py": "11a70d94efea2ee808d1713c03cff2154407bc55395543628333655d6e3c2a19",
+    "blocks.py": "f38cd9bf47a6f26b4b3825f6da0cea77ffc1d9811b19b584d49191b3561e6cab",
+    "context.py": "69615e8e2a7499d5bf6432076b8a71d57708a5000ba9bf06d0c8c802779e1880",
+    "sandbox.py": "d681be56a31cc9b89a374c5844eb8f0aeea635a49bc940ab4f3c6264cb5d384b"
+   }
+  },
+  "r3-c4": {
+   "schema": "learn2design.hx3.eval.v1",
+   "candidate": "/leonardo_work/AIFAC_P02_1675/l2d/src/hx3c/cands/r05-a/V1.py",
+   "topology_seed": 1363760596,
+   "budget_s": 600.0,
+   "opt_seed": null,
+   "candidate_sha256": "feb8a81ea02d2b6f31464fb4640396ba603735da4b5268b6aff6c1923c8d4a79",
+   "host": "lrdn0810.leonardo.local",
+   "job_id": "65413227",
+   "start_utc": "2026-11-28T11:10:37.725820+00:00",
+   "pack": {
+    "HX3_PACK_N": null,
+    "HX3_PACK_SLOT": null,
+    "HX3_MPS": null,
+    "CUDA_VISIBLE_DEVICES": "0",
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "XLA_FLAGS": null,
+    "SLURM_JOB_ID": "65413227",
+    "SLURM_STEP_ID": "5",
+    "SLURM_CPUS_PER_TASK": "8"
+   },
+   "clock_mode": "wall",
+   "eval_budget": null,
+   "ref_rate": null,
+   "lowfi_cost": {
+    "5": 0.1,
+    "10": 0.2,
+    "25": 0.5
+   },
+   "devices": [
+    "cuda:0"
+   ],
+   "import_s": 69.4,
+   "prepare_s": 0.0,
+   "target": "HDCGECBFA-SSLLSLLSLSHS",
+   "dim": 194,
+   "library_n": 1176,
+   "setup_s": 21.3,
+   "status": "ok",
+   "error": null,
+   "elapsed_s": 600.0,
+   "wall_s": 600.0,
+   "first_eval_s": 253.8,
+   "first_lowfi_s": {
+    "10": 44.11
+   },
+   "lowfi_build_s": {
+    "10": 7.73
+   },
+   "evals": 14528,
+   "lowfi_evals": 375296,
+   "lowfi_by_nfreq": {
+    "10": 375296
+   },
+   "equiv": 89587.2,
+   "best": -0.5444984898195195,
+   "best_at": {
+    "300": -0.42777185236605875,
+    "600": -0.5444984898195195
+   },
+   "stdout_head": "UIFOProblem topology seed: 1363760596\n[   44.1s] lowfi compile seconds 22.3\n[  196.3s] probe done -0.1257568994904449 0.3\n[  253.8s] cut to 64 full -0.23020742780422349 0.4\n[  350.3s] refresh -0.47400518202770886\n[  446.8s] refresh -0.49441467089218877\n",
+   "stdout_tail": "UIFOProblem topology seed: 1363760596\n[   44.1s] lowfi compile seconds 22.3\n[  196.3s] probe done -0.1257568994904449 0.3\n[  253.8s] cut to 64 full -0.23020742780422349 0.4\n[  350.3s] refresh -0.47400518202770886\n[  446.8s] refresh -0.49441467089218877\n",
+   "cache": {
+    "state": "warm",
+    "dir": "/leonardo_work/AIFAC_P02_1675/l2d/cache/hx3c/shared/3909043ea8be69bf",
+    "key": "3909043ea8be69bf",
+    "identity": {
+     "packages": {
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1",
+      "jax-cuda12-plugin": "0.9.0.1",
+      "jax-cuda12-pjrt": "0.9.0.1",
+      "dfbench": "0.3.3",
+      "differometor": "0.0.5",
+      "numpy": "2.4.6"
+     },
+     "code": "88258692e8a2cf21e88f460fa05c4d9a45a88d04a7f2ac8281b575bad512c7b6",
+     "device": "NVIDIA A100-SXM-64GB",
+     "extra": {
+      "chunk": 64,
+      "x64": true
+     }
+    },
+    "mode": "difo-startup",
+    "entries_before": 1848,
+    "hits": 823,
+    "misses": 0,
+    "hit_rate": 1.0,
+    "events": {
+     "/jax/compilation_cache/tasks_using_cache": 1,
+     "/jax/compilation_cache/compile_requests_use_cache": 823,
+     "/jax/compilation_cache/cache_hits": 823
+    },
+    "durations": {
+     "/jax/core/compile/jaxpr_trace_duration": [
+      21745,
+      27.19
+     ],
+     "/jax/core/compile/jaxpr_to_mlir_module_duration": [
+      823,
+      7.24
+     ],
+     "/jax/compilation_cache/compile_time_saved_sec": [
+      823,
+      127.95
+     ],
+     "/jax/compilation_cache/cache_retrieval_time_sec": [
+      823,
+      15.05
+     ],
+     "/jax/core/compile/backend_compile_duration": [
+      823,
+      15.41
+     ]
+    },
+    "entries_after": 1872
+   },
+   "finished_utc": "2026-11-28T11:21:47.361602+00:00",
+   "code_sha256": {
+    "s2ft_base.py": "def2719d27d4f9236e1ad2089fcd78416c2d092da91e2ae38255b1e0c16cd601",
+    "skeleton_moves.py": "9f4f0ac693eac7d22da95ae301f13204a7aa596174338c8f99600595010f465c",
+    "kl_sweep.py": "f7740947a500cd9dc05f1710fe2ecf1bb068dfc565a1cab4a8d6bca672d5da2e",
+    "assets/lib-v4.json": "f0c9d97c09d10b769b0da0b0194ddbde58fc6d2d57238c2299898e82af70bdd0",
+    "evaluator.py": "e19f586d639a4fc37c028679cc5fc9d1bb334a86cb598c51dee7a01d770d2cc9",
+    "budget.py": "12684618094a523d238fd407bcba87c7ad4a8df84622327e7b1bb08d2676686d",
+    "jaxcache.py": "11a70d94efea2ee808d1713c03cff2154407bc55395543628333655d6e3c2a19",
+    "blocks.py": "f38cd9bf47a6f26b4b3825f6da0cea77ffc1d9811b19b584d49191b3561e6cab",
+    "context.py": "69615e8e2a7499d5bf6432076b8a71d57708a5000ba9bf06d0c8c802779e1880",
+    "sandbox.py": "d681be56a31cc9b89a374c5844eb8f0aeea635a49bc940ab4f3c6264cb5d384b"
+   }
+  },
+  "r3-c5": {
+   "schema": "learn2design.hx3.eval.v1",
+   "candidate": "/leonardo_work/AIFAC_P02_1675/l2d/src/hx3c/cands/r05-a/V1.py",
+   "topology_seed": 1795982962,
+   "budget_s": 600.0,
+   "opt_seed": null,
+   "candidate_sha256": "feb8a81ea02d2b6f31464fb4640396ba603735da4b5268b6aff6c1923c8d4a79",
+   "host": "lrdn2413.leonardo.local",
+   "job_id": "65413227",
+   "start_utc": "2026-11-28T11:10:38.516518+00:00",
+   "pack": {
+    "HX3_PACK_N": null,
+    "HX3_PACK_SLOT": null,
+    "HX3_MPS": null,
+    "CUDA_VISIBLE_DEVICES": "0",
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "XLA_FLAGS": null,
+    "SLURM_JOB_ID": "65413227",
+    "SLURM_STEP_ID": "4",
+    "SLURM_CPUS_PER_TASK": "8"
+   },
+   "clock_mode": "wall",
+   "eval_budget": null,
+   "ref_rate": null,
+   "lowfi_cost": {
+    "5": 0.1,
+    "10": 0.2,
+    "25": 0.5
+   },
+   "devices": [
+    "cuda:0"
+   ],
+   "import_s": 68.6,
+   "prepare_s": 0.0,
+   "target": "BAFACDCEC-SLSSLSHSLSSL",
+   "dim": 201,
+   "library_n": 1120,
+   "setup_s": 21.4,
+   "status": "ok",
+   "error": null,
+   "elapsed_s": 600.1,
+   "wall_s": 600.1,
+   "first_eval_s": 255.31,
+   "first_lowfi_s": {
+    "10": 45.76
+   },
+   "lowfi_build_s": {
+    "10": 7.55
+   },
+   "evals": 11904,
+   "lowfi_evals": 314304,
+   "lowfi_by_nfreq": {
+    "10": 314304
+   },
+   "equiv": 74764.8,
+   "best": -0.3674606263285666,
+   "best_at": {
+    "300": -0.23070922825636253,
+    "600": -0.3674606263285666
+   },
+   "stdout_head": "UIFOProblem topology seed: 1795982962\n[   45.8s] lowfi compile seconds 23.8\n[  195.5s] probe done -0.0003488584127045891 0.3\n[  255.3s] cut to 64 full -0.1376261599668382 0.4\n[  351.8s] refresh -0.2612255934214132\n[  448.3s] refresh -0.26962933938794054\n",
+   "stdout_tail": "UIFOProblem topology seed: 1795982962\n[   45.8s] lowfi compile seconds 23.8\n[  195.5s] probe done -0.0003488584127045891 0.3\n[  255.3s] cut to 64 full -0.1376261599668382 0.4\n[  351.8s] refresh -0.2612255934214132\n[  448.3s] refresh -0.26962933938794054\n",
+   "cache": {
+    "state": "warm",
+    "dir": "/leonardo_work/AIFAC_P02_1675/l2d/cache/hx3c/shared/3909043ea8be69bf",
+    "key": "3909043ea8be69bf",
+    "identity": {
+     "packages": {
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1",
+      "jax-cuda12-plugin": "0.9.0.1",
+      "jax-cuda12-pjrt": "0.9.0.1",
+      "dfbench": "0.3.3",
+      "differometor": "0.0.5",
+      "numpy": "2.4.6"
+     },
+     "code": "88258692e8a2cf21e88f460fa05c4d9a45a88d04a7f2ac8281b575bad512c7b6",
+     "device": "NVIDIA A100-SXM-64GB",
+     "extra": {
+      "chunk": 64,
+      "x64": true
+     }
+    },
+    "mode": "difo-startup",
+    "entries_before": 1848,
+    "hits": 823,
+    "misses": 0,
+    "hit_rate": 1.0,
+    "events": {
+     "/jax/compilation_cache/tasks_using_cache": 1,
+     "/jax/compilation_cache/compile_requests_use_cache": 823,
+     "/jax/compilation_cache/cache_hits": 823
+    },
+    "durations": {
+     "/jax/core/compile/jaxpr_trace_duration": [
+      22803,
+      31.05
+     ],
+     "/jax/core/compile/jaxpr_to_mlir_module_duration": [
+      823,
+      7.49
+     ],
+     "/jax/compilation_cache/compile_time_saved_sec": [
+      823,
+      139.39
+     ],
+     "/jax/compilation_cache/cache_retrieval_time_sec": [
+      823,
+      15.61
+     ],
+     "/jax/core/compile/backend_compile_duration": [
+      823,
+      16.0
+     ]
+    },
+    "entries_after": 1872
+   },
+   "finished_utc": "2026-11-28T11:21:47.458767+00:00",
+   "code_sha256": {
+    "s2ft_base.py": "def2719d27d4f9236e1ad2089fcd78416c2d092da91e2ae38255b1e0c16cd601",
+    "skeleton_moves.py": "9f4f0ac693eac7d22da95ae301f13204a7aa596174338c8f99600595010f465c",
+    "kl_sweep.py": "f7740947a500cd9dc05f1710fe2ecf1bb068dfc565a1cab4a8d6bca672d5da2e",
+    "assets/lib-v4.json": "f0c9d97c09d10b769b0da0b0194ddbde58fc6d2d57238c2299898e82af70bdd0",
+    "evaluator.py": "e19f586d639a4fc37c028679cc5fc9d1bb334a86cb598c51dee7a01d770d2cc9",
+    "budget.py": "12684618094a523d238fd407bcba87c7ad4a8df84622327e7b1bb08d2676686d",
+    "jaxcache.py": "11a70d94efea2ee808d1713c03cff2154407bc55395543628333655d6e3c2a19",
+    "blocks.py": "f38cd9bf47a6f26b4b3825f6da0cea77ffc1d9811b19b584d49191b3561e6cab",
+    "context.py": "69615e8e2a7499d5bf6432076b8a71d57708a5000ba9bf06d0c8c802779e1880",
+    "sandbox.py": "d681be56a31cc9b89a374c5844eb8f0aeea635a49bc940ab4f3c6264cb5d384b"
+   }
+  },
+  "r3-c7": {
+   "schema": "learn2design.hx3.eval.v1",
+   "candidate": "/leonardo_work/AIFAC_P02_1675/l2d/src/hx3c/cands/r05-a/V1.py",
+   "topology_seed": 239637960,
+   "budget_s": 600.0,
+   "opt_seed": null,
+   "candidate_sha256": "feb8a81ea02d2b6f31464fb4640396ba603735da4b5268b6aff6c1923c8d4a79",
+   "host": "lrdn1183.leonardo.local",
+   "job_id": "65413227",
+   "start_utc": "2026-11-28T11:10:38.126134+00:00",
+   "pack": {
+    "HX3_PACK_N": null,
+    "HX3_PACK_SLOT": null,
+    "HX3_MPS": null,
+    "CUDA_VISIBLE_DEVICES": "0",
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "XLA_FLAGS": null,
+    "SLURM_JOB_ID": "65413227",
+    "SLURM_STEP_ID": "6",
+    "SLURM_CPUS_PER_TASK": "8"
+   },
+   "clock_mode": "wall",
+   "eval_budget": null,
+   "ref_rate": null,
+   "lowfi_cost": {
+    "5": 0.1,
+    "10": 0.2,
+    "25": 0.5
+   },
+   "devices": [
+    "cuda:0"
+   ],
+   "import_s": 69.2,
+   "prepare_s": 0.0,
+   "target": "AFAFHHDDH-SSSLLHLSSLSS",
+   "dim": 192,
+   "library_n": 1161,
+   "setup_s": 21.1,
+   "status": "ok",
+   "error": null,
+   "elapsed_s": 600.2,
+   "wall_s": 600.2,
+   "first_eval_s": 253.39,
+   "first_lowfi_s": {
+    "10": 43.64
+   },
+   "lowfi_build_s": {
+    "10": 7.77
+   },
+   "evals": 14848,
+   "lowfi_evals": 383040,
+   "lowfi_by_nfreq": {
+    "10": 383040
+   },
+   "equiv": 91456.0,
+   "best": -0.498750409890331,
+   "best_at": {
+    "300": -0.3709355176386951,
+    "600": -0.498750409890331
+   },
+   "stdout_head": "UIFOProblem topology seed: 239637960\n[   43.6s] lowfi compile seconds 22.1\n[  195.7s] probe done -0.2599556050622711 0.3\n[  253.4s] cut to 64 full -0.1484756610448955 0.4\n[  349.9s] refresh -0.37387577681843975\n[  446.4s] refresh -0.42510572464962254\n",
+   "stdout_tail": "UIFOProblem topology seed: 239637960\n[   43.6s] lowfi compile seconds 22.1\n[  195.7s] probe done -0.2599556050622711 0.3\n[  253.4s] cut to 64 full -0.1484756610448955 0.4\n[  349.9s] refresh -0.37387577681843975\n[  446.4s] refresh -0.42510572464962254\n",
+   "cache": {
+    "state": "warm",
+    "dir": "/leonardo_work/AIFAC_P02_1675/l2d/cache/hx3c/shared/3909043ea8be69bf",
+    "key": "3909043ea8be69bf",
+    "identity": {
+     "packages": {
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1",
+      "jax-cuda12-plugin": "0.9.0.1",
+      "jax-cuda12-pjrt": "0.9.0.1",
+      "dfbench": "0.3.3",
+      "differometor": "0.0.5",
+      "numpy": "2.4.6"
+     },
+     "code": "88258692e8a2cf21e88f460fa05c4d9a45a88d04a7f2ac8281b575bad512c7b6",
+     "device": "NVIDIA A100-SXM-64GB",
+     "extra": {
+      "chunk": 64,
+      "x64": true
+     }
+    },
+    "mode": "difo-startup",
+    "entries_before": 1848,
+    "hits": 823,
+    "misses": 0,
+    "hit_rate": 1.0,
+    "events": {
+     "/jax/compilation_cache/tasks_using_cache": 1,
+     "/jax/compilation_cache/compile_requests_use_cache": 823,
+     "/jax/compilation_cache/cache_hits": 823
+    },
+    "durations": {
+     "/jax/core/compile/jaxpr_trace_duration": [
+      21698,
+      26.51
+     ],
+     "/jax/core/compile/jaxpr_to_mlir_module_duration": [
+      823,
+      7.43
+     ],
+     "/jax/compilation_cache/compile_time_saved_sec": [
+      823,
+      134.91
+     ],
+     "/jax/compilation_cache/cache_retrieval_time_sec": [
+      823,
+      15.09
+     ],
+     "/jax/core/compile/backend_compile_duration": [
+      823,
+      15.46
+     ]
+    },
+    "entries_after": 1872
+   },
+   "finished_utc": "2026-11-28T11:21:47.753650+00:00",
+   "code_sha256": {
+    "s2ft_base.py": "def2719d27d4f9236e1ad2089fcd78416c2d092da91e2ae38255b1e0c16cd601",
+    "skeleton_moves.py": "9f4f0ac693eac7d22da95ae301f13204a7aa596174338c8f99600595010f465c",
+    "kl_sweep.py": "f7740947a500cd9dc05f1710fe2ecf1bb068dfc565a1cab4a8d6bca672d5da2e",
+    "assets/lib-v4.json": "f0c9d97c09d10b769b0da0b0194ddbde58fc6d2d57238c2299898e82af70bdd0",
+    "evaluator.py": "e19f586d639a4fc37c028679cc5fc9d1bb334a86cb598c51dee7a01d770d2cc9",
+    "budget.py": "12684618094a523d238fd407bcba87c7ad4a8df84622327e7b1bb08d2676686d",
+    "jaxcache.py": "11a70d94efea2ee808d1713c03cff2154407bc55395543628333655d6e3c2a19",
+    "blocks.py": "f38cd9bf47a6f26b4b3825f6da0cea77ffc1d9811b19b584d49191b3561e6cab",
+    "context.py": "69615e8e2a7499d5bf6432076b8a71d57708a5000ba9bf06d0c8c802779e1880",
+    "sandbox.py": "d681be56a31cc9b89a374c5844eb8f0aeea635a49bc940ab4f3c6264cb5d384b"
+   }
+  },
+  "r3-c8": {
+   "schema": "learn2design.hx3.eval.v1",
+   "candidate": "/leonardo_work/AIFAC_P02_1675/l2d/src/hx3c/cands/r05-a/V1.py",
+   "topology_seed": 1410548495,
+   "budget_s": 600.0,
+   "opt_seed": null,
+   "candidate_sha256": "feb8a81ea02d2b6f31464fb4640396ba603735da4b5268b6aff6c1923c8d4a79",
+   "host": "lrdn1908.leonardo.local",
+   "job_id": "65413227",
+   "start_utc": "2026-11-28T11:10:38.649795+00:00",
+   "pack": {
+    "HX3_PACK_N": null,
+    "HX3_PACK_SLOT": null,
+    "HX3_MPS": null,
+    "CUDA_VISIBLE_DEVICES": "0",
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "XLA_FLAGS": null,
+    "SLURM_JOB_ID": "65413227",
+    "SLURM_STEP_ID": "7",
+    "SLURM_CPUS_PER_TASK": "8"
+   },
+   "clock_mode": "wall",
+   "eval_budget": null,
+   "ref_rate": null,
+   "lowfi_cost": {
+    "5": 0.1,
+    "10": 0.2,
+    "25": 0.5
+   },
+   "devices": [
+    "cuda:0"
+   ],
+   "import_s": 68.4,
+   "prepare_s": 0.0,
+   "target": "FAGEHCFAG-LLLDLLSSSLLL",
+   "dim": 183,
+   "library_n": 1160,
+   "setup_s": 21.3,
+   "status": "ok",
+   "error": null,
+   "elapsed_s": 600.3,
+   "wall_s": 600.3,
+   "first_eval_s": 254.8,
+   "first_lowfi_s": {
+    "10": 44.32
+   },
+   "lowfi_build_s": {
+    "10": 7.81
+   },
+   "evals": 14784,
+   "lowfi_evals": 389248,
+   "lowfi_by_nfreq": {
+    "10": 389248
+   },
+   "equiv": 92633.6,
+   "best": -0.44482440535545326,
+   "best_at": {
+    "300": -0.3172495254081883,
+    "600": -0.44482440535545326
+   },
+   "stdout_head": "UIFOProblem topology seed: 1410548495\n[   44.3s] lowfi compile seconds 22.6\n[  195.4s] probe done 0.045742634911950415 0.3\n[  254.8s] cut to 64 full -0.2135828550761422 0.4\n[  351.4s] refresh -0.32798463064068145\n[  448.1s] refresh -0.3419813297987655\n",
+   "stdout_tail": "UIFOProblem topology seed: 1410548495\n[   44.3s] lowfi compile seconds 22.6\n[  195.4s] probe done 0.045742634911950415 0.3\n[  254.8s] cut to 64 full -0.2135828550761422 0.4\n[  351.4s] refresh -0.32798463064068145\n[  448.1s] refresh -0.3419813297987655\n",
+   "cache": {
+    "state": "warm",
+    "dir": "/leonardo_work/AIFAC_P02_1675/l2d/cache/hx3c/shared/3909043ea8be69bf",
+    "key": "3909043ea8be69bf",
+    "identity": {
+     "packages": {
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1",
+      "jax-cuda12-plugin": "0.9.0.1",
+      "jax-cuda12-pjrt": "0.9.0.1",
+      "dfbench": "0.3.3",
+      "differometor": "0.0.5",
+      "numpy": "2.4.6"
+     },
+     "code": "88258692e8a2cf21e88f460fa05c4d9a45a88d04a7f2ac8281b575bad512c7b6",
+     "device": "NVIDIA A100-SXM-64GB",
+     "extra": {
+      "chunk": 64,
+      "x64": true
+     }
+    },
+    "mode": "difo-startup",
+    "entries_before": 1848,
+    "hits": 824,
+    "misses": 0,
+    "hit_rate": 1.0,
+    "events": {
+     "/jax/compilation_cache/tasks_using_cache": 1,
+     "/jax/compilation_cache/compile_requests_use_cache": 824,
+     "/jax/compilation_cache/cache_hits": 824
+    },
+    "durations": {
+     "/jax/core/compile/jaxpr_trace_duration": [
+      22144,
+      28.72
+     ],
+     "/jax/core/compile/jaxpr_to_mlir_module_duration": [
+      824,
+      7.33
+     ],
+     "/jax/compilation_cache/compile_time_saved_sec": [
+      824,
+      145.24
+     ],
+     "/jax/compilation_cache/cache_retrieval_time_sec": [
+      824,
+      15.76
+     ],
+     "/jax/core/compile/backend_compile_duration": [
+      824,
+      16.12
+     ]
+    },
+    "entries_after": 1872
+   },
+   "finished_utc": "2026-11-28T11:21:47.616324+00:00",
+   "code_sha256": {
+    "s2ft_base.py": "def2719d27d4f9236e1ad2089fcd78416c2d092da91e2ae38255b1e0c16cd601",
+    "skeleton_moves.py": "9f4f0ac693eac7d22da95ae301f13204a7aa596174338c8f99600595010f465c",
+    "kl_sweep.py": "f7740947a500cd9dc05f1710fe2ecf1bb068dfc565a1cab4a8d6bca672d5da2e",
+    "assets/lib-v4.json": "f0c9d97c09d10b769b0da0b0194ddbde58fc6d2d57238c2299898e82af70bdd0",
+    "evaluator.py": "e19f586d639a4fc37c028679cc5fc9d1bb334a86cb598c51dee7a01d770d2cc9",
+    "budget.py": "12684618094a523d238fd407bcba87c7ad4a8df84622327e7b1bb08d2676686d",
+    "jaxcache.py": "11a70d94efea2ee808d1713c03cff2154407bc55395543628333655d6e3c2a19",
+    "blocks.py": "f38cd9bf47a6f26b4b3825f6da0cea77ffc1d9811b19b584d49191b3561e6cab",
+    "context.py": "69615e8e2a7499d5bf6432076b8a71d57708a5000ba9bf06d0c8c802779e1880",
+    "sandbox.py": "d681be56a31cc9b89a374c5844eb8f0aeea635a49bc940ab4f3c6264cb5d384b"
+   }
+  },
+  "r3-c9": {
+   "schema": "learn2design.hx3.eval.v1",
+   "candidate": "/leonardo_work/AIFAC_P02_1675/l2d/src/hx3c/cands/r05-a/V1.py",
+   "topology_seed": 791199028,
+   "budget_s": 600.0,
+   "opt_seed": null,
+   "candidate_sha256": "feb8a81ea02d2b6f31464fb4640396ba603735da4b5268b6aff6c1923c8d4a79",
+   "host": "lrdn2413.leonardo.local",
+   "job_id": "65413227",
+   "start_utc": "2026-11-28T11:10:39.152380+00:00",
+   "pack": {
+    "HX3_PACK_N": null,
+    "HX3_PACK_SLOT": null,
+    "HX3_MPS": null,
+    "CUDA_VISIBLE_DEVICES": "0",
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "XLA_FLAGS": null,
+    "SLURM_JOB_ID": "65413227",
+    "SLURM_STEP_ID": "8",
+    "SLURM_CPUS_PER_TASK": "8"
+   },
+   "clock_mode": "wall",
+   "eval_budget": null,
+   "ref_rate": null,
+   "lowfi_cost": {
+    "5": 0.1,
+    "10": 0.2,
+    "25": 0.5
+   },
+   "devices": [
+    "cuda:0"
+   ],
+   "import_s": 67.9,
+   "prepare_s": 0.0,
+   "target": "FDFFFFAAB-LLSDSLLLSSLL",
+   "dim": 187,
+   "library_n": 1148,
+   "setup_s": 21.3,
+   "status": "ok",
+   "error": null,
+   "elapsed_s": 600.1,
+   "wall_s": 600.1,
+   "first_eval_s": 253.54,
+   "first_lowfi_s": {
+    "10": 42.97
+   },
+   "lowfi_build_s": {
+    "10": 7.84
+   },
+   "evals": 16512,
+   "lowfi_evals": 421504,
+   "lowfi_by_nfreq": {
+    "10": 421504
+   },
+   "equiv": 100812.8,
+   "best": -0.46837320102827684,
+   "best_at": {
+    "300": -0.2941821191683717,
+    "600": -0.46837320102827684
+   },
+   "stdout_head": "UIFOProblem topology seed: 791199028\n[   43.0s] lowfi compile seconds 21.3\n[  196.0s] probe done -0.15628236518483196 0.3\n[  253.5s] cut to 64 full -0.24595041622593816 0.4\n[  350.3s] refresh -0.32552284530173653\n[  446.8s] refresh -0.41412589417354256\n",
+   "stdout_tail": "UIFOProblem topology seed: 791199028\n[   43.0s] lowfi compile seconds 21.3\n[  196.0s] probe done -0.15628236518483196 0.3\n[  253.5s] cut to 64 full -0.24595041622593816 0.4\n[  350.3s] refresh -0.32552284530173653\n[  446.8s] refresh -0.41412589417354256\n",
+   "cache": {
+    "state": "warm",
+    "dir": "/leonardo_work/AIFAC_P02_1675/l2d/cache/hx3c/shared/3909043ea8be69bf",
+    "key": "3909043ea8be69bf",
+    "identity": {
+     "packages": {
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1",
+      "jax-cuda12-plugin": "0.9.0.1",
+      "jax-cuda12-pjrt": "0.9.0.1",
+      "dfbench": "0.3.3",
+      "differometor": "0.0.5",
+      "numpy": "2.4.6"
+     },
+     "code": "88258692e8a2cf21e88f460fa05c4d9a45a88d04a7f2ac8281b575bad512c7b6",
+     "device": "NVIDIA A100-SXM-64GB",
+     "extra": {
+      "chunk": 64,
+      "x64": true
+     }
+    },
+    "mode": "difo-startup",
+    "entries_before": 1848,
+    "hits": 823,
+    "misses": 0,
+    "hit_rate": 1.0,
+    "events": {
+     "/jax/compilation_cache/tasks_using_cache": 1,
+     "/jax/compilation_cache/compile_requests_use_cache": 823,
+     "/jax/compilation_cache/cache_hits": 823
+    },
+    "durations": {
+     "/jax/core/compile/jaxpr_trace_duration": [
+      21418,
+      25.71
+     ],
+     "/jax/core/compile/jaxpr_to_mlir_module_duration": [
+      823,
+      7.13
+     ],
+     "/jax/compilation_cache/compile_time_saved_sec": [
+      823,
+      147.06
+     ],
+     "/jax/compilation_cache/cache_retrieval_time_sec": [
+      823,
+      14.94
+     ],
+     "/jax/core/compile/backend_compile_duration": [
+      823,
+      15.29
+     ]
+    },
+    "entries_after": 1872
+   },
+   "finished_utc": "2026-11-28T11:21:47.401454+00:00",
+   "code_sha256": {
+    "s2ft_base.py": "def2719d27d4f9236e1ad2089fcd78416c2d092da91e2ae38255b1e0c16cd601",
+    "skeleton_moves.py": "9f4f0ac693eac7d22da95ae301f13204a7aa596174338c8f99600595010f465c",
+    "kl_sweep.py": "f7740947a500cd9dc05f1710fe2ecf1bb068dfc565a1cab4a8d6bca672d5da2e",
+    "assets/lib-v4.json": "f0c9d97c09d10b769b0da0b0194ddbde58fc6d2d57238c2299898e82af70bdd0",
+    "evaluator.py": "e19f586d639a4fc37c028679cc5fc9d1bb334a86cb598c51dee7a01d770d2cc9",
+    "budget.py": "12684618094a523d238fd407bcba87c7ad4a8df84622327e7b1bb08d2676686d",
+    "jaxcache.py": "11a70d94efea2ee808d1713c03cff2154407bc55395543628333655d6e3c2a19",
+    "blocks.py": "f38cd9bf47a6f26b4b3825f6da0cea77ffc1d9811b19b584d49191b3561e6cab",
+    "context.py": "69615e8e2a7499d5bf6432076b8a71d57708a5000ba9bf06d0c8c802779e1880",
+    "sandbox.py": "d681be56a31cc9b89a374c5844eb8f0aeea635a49bc940ab4f3c6264cb5d384b"
+   }
+  }
+ },
+ "score": -0.5084519078524344,
+ "score5": -0.3326584091301953,
+ "job": "65413227",
+ "batch": "r05-a",
+ "clock": "cached",
+ "status": "ok",
+ "controller": {
+  "round": 5,
+  "mode": "normal",
+  "family": "MF",
+  "new_family": false,
+  "improved": true,
+  "beats_own": true,
+  "since_progress": 0,
+  "next": "normal",
+  "banned": null
+ }
+}

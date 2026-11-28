@@ -1,0 +1,1083 @@
+{
+ "variant": "V4",
+ "round": 7,
+ "mode": "normal",
+ "banned": null,
+ "prompt": "You design SEARCH METHODS for an optical interferometer design benchmark (Learn2Design 2026, UIFO).\n\n\n## Problem\nA target is a fixed 3x3 \"universal interferometer\" topology (cells and boundary ports such as lasers L, squeezers S,\ndetectors D, homodyne H). About 185-195 continuous parameters: mirror reflectivities, tunings (microscopic phase, in\ndegrees, bounds +-360), masses, space lengths, laser powers, squeezing dB, angles. The merit is the official broadband\nloss (log-sensitivity relative to a reference; lower is better) when the design is feasible, and 1000 + penalty when it\nviolates a constraint (e.g. the 3.5 MW power limit). Only feasible merits count. Your score: the best feasible merit the harness sees by 10 minutes of wall clock on one A100,\naveraged over eight development topologies (the 5-minute value is logged too). Methods are later tested on new\ntopologies with a 30-minute budget, so read ctx.budget, ctx.elapsed() and ctx.remaining() rather than assuming 600 s.\nEngine construction and compile count against the budget: in development a shared compile cache brings the first full\nevaluation to about 25 s (the first 10-frequency call to about 40 s); on the held-out test nothing is cached and the\nfirst full evaluation comes at about 140 s. A batch of 64 rows of merit+gradient takes about 0.37 s once compiled.\n\n## Related work (verified summaries)\n- AlphaEvolve (Novikov et al., 2025) and ShinkaEvolve (Lange et al., 2025, sample-efficient: island archives, novelty\n  rejection of near-duplicate programs, bandit LLM choice) evolve whole programs against an evaluator.\n- FML-bench (Zou et al., v2 2026): a greedy hill-climber nearly matches tree search; an agent that switches to broader\n  exploration when progress stalls was best; early convergence and focused exploration predicted final performance.\n\n## Interface: write ONE Python module\nImports allowed: numpy, scipy, jax, math, itertools, functools, collections, heapq, random, dataclasses, typing,\nbisect, statistics, time, re. No file or network access, no names starting with \"_\" as attributes, no\nopen/exec/eval/getattr/setattr/globals. Define `search(ctx)`; it runs until the budget ends (evaluations then raise a\nBaseException you must not catch; do not catch BaseException). Optionally define `prepare(train)`: it runs once before\nthe clock (max 600 s, its time is recorded as training cost) and its return value is `ctx.prepared`. `train` is a list\nof solved designs {\"topology\": str, \"kv\": {key: value}, \"loss\": float, \"source\": \"lib-v4\"|\"dataset\"} from other\ntopologies (all Round 3/4 case topologies and their rotations removed): ~940 of our library designs plus the 820\npublic dataset's 3x3 designs with loss below 0 (MIT). `ctx`:\n- ctx.dim, ctx.keys (list of \"'component'|'property'\" strings), ctx.kinds (per key: reflectivity, tuning, mass,\n  length, power, db, angle, ...), ctx.roles (per key: physical role tuple from the topology, or None), ctx.lb, ctx.ub,\n  ctx.topology (topology string), ctx.tuning_mask, ctx.rng (numpy Generator), ctx.budget, ctx.elapsed(),\n  ctx.remaining(), ctx.best() -> (best feasible merit seen by the harness, its bounded vector).\n- ctx.eval_z(Z) -> (merits (n,), grads (n, dim)) in the sigmoid chart x = lb + (ub - lb) * sigmoid(z). Rows are\n  padded to multiples of 64, so batch in multiples of 64. ctx.eval_x(X) does the same for bounded rows (gradient still\n  w.r.t. z). ctx.to_z(X), ctx.to_x(Z) convert.\n- ctx.eval_z_lowfi(Z, nfreq) with nfreq in (5, 10, 25): the same loss on a coarse grid of nfreq frequencies over the\n  same band (the full objective uses 50; cost scales roughly with the number of frequencies). Never scored; the first\n  call per nfreq builds and compiles a second engine inside your budget (minutes). This is a research facility, not\n  part of the official challenge API.\n- ctx.library: designs from other topologies (excluding this target's rotations), dicts with \"topology\", \"kv\",\n  \"loss\"; ctx.transplant(entry) -> bounded vector for this target (by key; missing keys get the donor's median for\n  that property); ctx.transplant_all() -> array of all.\n- ctx.resonate(X, signs=None) -> copy of X with every tuning at the resonant bound +-360 (sign kept, or given).\n- ctx.adam(m, v, g, t) -> (m, v, direction) (step: z -= lr * direction); ctx.lr(s, total): linear 0.2 -> 0.02.\n- ctx.log(*msg) prints (the first and last lines of output are shown to you as feedback).\nExample (a baseline, not a recommendation):\n```python\nimport numpy as np\ndef search(ctx):\n    z = ctx.to_z(ctx.transplant_all()[:256]); m = np.zeros_like(z); v = np.zeros_like(z); s = 0\n    while True:\n        s += 1; f, g = ctx.eval_z(z); m, v, d = ctx.adam(m, v, g, s); z = z - ctx.lr(min(s, 3000), 3000) * d\n```\n\n## Answer format\nTITLE: <one line>\nMECHANISM: <2-5 sentences: the key idea and why it should reach the deep basin early>\nthen exactly one ```python block with the complete module.\n\n\nBest development score so far: -0.3121\nMethod families tried (count, best score):\n- MF (multi-fidelity, reduced-model screening or racing): 3 tried, best -0.3121\n- POP (population/evolutionary search): 2 tried, best -0.3105\n- QN (quasi-Newton or second-order local search): 1 tried, best +1.0923\nApproaches tried (round, family, title -> score):\n- r1 [POP] Screen-all-transplants, then time-scheduled batched Adam with elite-respawn and stall-trig -> -0.2681\n- r2 [MF] Short-Adam race over screened transplants, then time-scheduled batched Adam with crossover -> -0.3121\n- r3 [POP] Protected-age Adam race-and-respawn over screened transplants, with a deeper low-lr tail -> -0.3105\n- r4 [MF] Protected-age Adam race-and-respawn with rank-fair culling and a deeper low-lr tail -> -0.2923\n- r5 [QN] Per-row monotone adaptive-step Adam with elite differential-evolution respawn -> +1.0923\n- r6 [MF] Time-scheduled Adam race over screened transplants and their resonant twins, with elite cr -> +0.9467\n\nResult of the round-6 method (Time-scheduled Adam race over screened transplants and their resonant twins, wit):\n- r3-c1: status ok, best feasible merit at 5/10 min +1.0014/+0.7553, 101440 full rows, 0 low-fi rows, first full evaluation at 39.02 s\n- r3-c2: status ok, best feasible merit at 5/10 min +1.2547/+0.9006, 90304 full rows, 0 low-fi rows, first full evaluation at 39.14 s\n- r3-c3: status ok, best feasible merit at 5/10 min +1.1183/+0.7634, 83200 full rows, 0 low-fi rows, first full evaluation at 39.31 s\n- r3-c4: status ok, best feasible merit at 5/10 min +1.5368/+1.0434, 97216 full rows, 0 low-fi rows, first full evaluation at 39.01 s\n- r3-c5: status ok, best feasible merit at 5/10 min +1.0562/+0.7553, 76224 full rows, 0 low-fi rows, first full evaluation at 39.82 s\n- r3-c7: status ok, best feasible merit at 5/10 min +1.8302/+1.0071, 98624 full rows, 0 low-fi rows, first full evaluation at 38.95 s\n- r3-c8: status ok, best feasible merit at 5/10 min +1.4554/+1.1790, 94912 full rows, 0 low-fi rows, first full evaluation at 39.05 s\n- r3-c9: status ok, best feasible merit at 5/10 min +1.5217/+1.1699, 112576 full rows, 0 low-fi rows, first full evaluation at 38.96 s\n  output tail (r3-c1): 92 lr 0.1637\n[  181.5s] step 163 u 0.276 rows 128 best 1.6823744648988603 lr 0.1416\n[  241.3s] step 313 u 0.38 rows 64 best 1.4705985781675925 lr 0.1196\n[  301.6s] step 483 u 0.484 rows 64 best 1.3085129628570922 lr 0.0976\n[  361.8s] step 653 u 0.588 rows 64 best 1.1806871515485335 lr 0.0755\n[  422.1s] step 823 u 0.692 rows 64 best 0.9594492878841075 lr 0.0535\n[  482.3s] step 993 u 0.796 rows 64 best 0.917173507889147 lr 0.0314\n[  542.5s] step 1163 u 0.9 rows 64 best 0.7933500037057397 lr 0.015\n\nDevelopment score: +0.9467.\n\nPropose your method for round 7 of 10.\nRefine and strengthen this method (the current best approach), keeping its mechanism:\n```python\nimport numpy as np\n\n\ndef search(ctx):\n    rng = ctx.rng\n    B = 64\n    lb = np.asarray(ctx.lb, float)\n    ub = np.asarray(ctx.ub, float)\n    span = ub - lb\n    eps = 1e-6\n    tm = np.asarray(ctx.tuning_mask, bool)\n    dim = ctx.dim\n\n    def clipx(X):\n        return np.clip(X, lb + eps * span, ub - eps * span)\n\n    def clean(f, g):\n        f = np.asarray(f, float).copy()\n        g = np.asarray(g, float).copy()\n        bad = ~np.isfinite(f)\n        f[bad] = 1e9\n        g[~np.isfinite(g)] = 0.0\n        g[bad] = 0.0\n        return f, g\n\n    b1, b2, e = 0.9, 0.999, 1e-8\n\n    # ---- candidate pool: transplants and resonant twins\n    try:\n        T = np.asarray(ctx.transplant_all(), float)\n    except Exception:\n        T = np.zeros((0, dim))\n    if T.ndim != 2 or T.shape[0] == 0:\n        T = clipx(lb + span * rng.random((B, dim)))\n    T = clipx(T)\n    try:\n        R = clipx(np.asarray(ctx.resonate(T), float))\n        C = np.concatenate([T, R], 0)\n    except Exception:\n        C = T\n    Cz = np.clip(np.asarray(ctx.to_z(C), float), -12, 12)\n\n    # ---- screening\n    n = Cz.shape[0]\n    Cz = Cz[rng.permutation(n)]\n    scr = np.full(n, 1e9)\n    i = 0\n    t_limit = 0.12 * ctx.budget\n    t_first = None\n    while i < n and (i == 0 or ctx.elapsed() < t_limit):\n        blk = Cz[i:i + B]\n        k = blk.shape[0]\n        if k < B:\n            blk = np.concatenate([blk, Cz[:B - k]], 0)\n        f, _ = ctx.eval_z(blk)\n        if t_first is None:\n            t_first = ctx.elapsed()\n        f, _ = clean(f, np.zeros((B, dim)))\n        scr[i:i + k] = f[:k]\n        i += B\n    done = min(i, n)\n    t_start = t_first if t_first is not None else ctx.elapsed()\n    horizon = max(1.0, ctx.budget - t_start)\n\n    def frac_now():\n        return min(1.0, max(0.0, (ctx.elapsed() - t_start) / horizon))\n\n    idx = np.argsort(scr[:done])\n    top = idx[:192]\n    rest = idx[192:]\n    extra = rng.choice(rest, size=min(64, len(rest)), replace=False) if len(rest) else np.array([], int)\n    pool = np.concatenate([top, extra]).astype(int)\n    if len(pool) < B:\n        pool = np.concatenate([pool, rng.integers(0, done, B - len(pool))])\n    nblk = int(np.ceil(len(pool) / B))\n    # pad pool to multiple of B\n    if len(pool) % B:\n        pool = np.concatenate([pool, rng.choice(pool, nblk * B - len(pool))])\n\n    # ---- short Adam race over pool blocks\n    race_steps = 25\n    race_best_f = np.full(len(pool), 1e9)\n    race_best_z = Cz[pool].copy()\n    race_deadline = 0.30 * ctx.budget\n    for b in range(nblk):\n        if b > 0 and ctx.elapsed() > race_deadline:\n            break\n        sl = slice(b * B, (b + 1) * B)\n        Zb = Cz[pool[sl]].copy()\n        mb = np.zeros_like(Zb)\n        vb = np.zeros_like(Zb)\n        for s in range(1, race_steps + 1):\n            f, g = ctx.eval_z(Zb)\n            f, g = clean(f, g)\n            imp = f < race_best_f[sl]\n            race_best_f[sl][imp] = f[imp]\n            tmp = race_best_z[sl]\n            tmp[imp] = Zb[imp]\n            race_best_z[sl] = tmp\n            mb = b1 * mb + (1 - b1) * g\n            vb = b2 * vb + (1 - b2) * g * g\n            mh = mb / (1 - b1 ** s)\n            vh = vb / (1 - b2 ** s)\n            Zb = np.clip(Zb - 0.15 * mh / (np.sqrt(vh) + e), -12, 12)\n        f, _ = ctx.eval_z(Zb)\n        f, _ = clean(f, np.zeros((B, dim)))\n        imp = f < race_best_f[sl]\n        race_best_f[sl][imp] = f[imp]\n        tmp = race_best_z[sl]\n        tmp[imp] = Zb[imp]\n        race_best_z[sl] = tmp\n\n    order = np.argsort(race_best_f)\n    # unique by pool index to avoid duplicate padding\n    seen = set()\n    sel_rows = []\n    for j in order:\n        key = int(pool[j])\n        if key in seen:\n            continue\n        seen.add(key)\n        sel_rows.append(j)\n        if len(sel_rows) >= B:\n            break\n    Z = race_best_z[sel_rows].copy()\n    if Z.shape[0] < B:\n        add = Z[rng.integers(0, Z.shape[0], B - Z.shape[0])] + 0.2 * rng.standard_normal((B - Z.shape[0], dim))\n        Z = np.concatenate([Z, add], 0)\n    Z = np.clip(Z[:B], -12, 12)\n    unused = [j for j in range(done) if j not in seen]\n    rng.shuffle(unused)\n\n    m = np.zeros_like(Z)\n    v = np.zeros_like(Z)\n    st = np.zeros(B)\n    bestf = np.full(B, 1e9)\n    bestz = Z.copy()\n    age = np.zeros(B)\n\n    it = 0\n    stall = 0\n    hist = []\n    round_len = 40\n    polished = False\n    while True:\n        it += 1\n        fr = frac_now()\n        lr = 0.2 * (1 - fr) + 0.02 * fr\n        f, g = ctx.eval_z(Z)\n        f, g = clean(f, g)\n        imp = f < bestf\n        bestf[imp] = f[imp]\n        bestz[imp] = Z[imp]\n        st += 1\n        age += 1\n        m = b1 * m + (1 - b1) * g\n        v = b2 * v + (1 - b2) * g * g\n        mh = m / (1 - b1 ** st)[:, None]\n        vh = v / (1 - b2 ** st)[:, None]\n        Z = np.clip(Z - lr * mh / (np.sqrt(vh) + e), -12, 12)\n\n        # final polish: half the rows restart around the global best\n        if (not polished) and fr > 0.92:\n            polished = True\n            try:\n                bx = np.asarray(ctx.best()[1], float)\n                bz = np.clip(np.asarray(ctx.to_z(clipx(bx[None, :])), float)[0], -12, 12)\n                rank = np.argsort(bestf)\n                for k, w in enumerate(rank[-(B // 2):]):\n                    sc = 0.01 * (1 + 3 * (k / (B // 2)))\n                    Z[w] = np.clip(bz + sc * rng.standard_normal(dim), -12, 12)\n                    m[w] = 0\n                    v[w] = 0\n                    st[w] = 0\n                    age[w] = 0\n                    bestf[w] = 1e9\n                bestz[rank[-1]] = bz\n            except Exception:\n                pass\n\n        if it % round_len == 0 and not polished:\n            cur = ctx.best()[0]\n            hist.append(cur)\n            if len(hist) >= 4 and hist[-4] - cur < 1e-3 * max(1.0, abs(cur)):\n                stall = min(stall + 1, 5)\n            else:\n                stall = max(stall - 1, 0)\n            rank = np.argsort(bestf)\n            nrep = B // 4 + (B // 4) * (stall >= 2)\n            elite = rank[:8]\n            worst = rank[-nrep:]\n            dead = np.where((bestf >= 1000) & (age > 3 * round_len))[0]\n            worst = np.unique(np.concatenate([worst, dead]))\n            sigma = 0.15 * (1 + stall) * (1 - 0.5 * fr)\n            for w in worst:\n                r = rng.random()\n                if stall >= 2 and r < 0.3 and len(unused) > 0:\n                    z0 = Cz[unused.pop()].copy() + 0.1 * rng.standard_normal(dim)\n                elif r < 0.5:\n                    # uniform crossover of two elites plus light noise\n                    a, b = rng.choice(elite, 2, replace=False)\n                    cm = rng.random(dim) < 0.5\n                    z0 = np.where(cm, bestz[a], bestz[b]) + 0.03 * rng.standard_normal(dim)\n                elif stall >= 3 and r < 0.65:\n                    z0 = bestz[rng.choice(elite)].copy()\n                    sel_t = tm & (rng.random(dim) < 0.2)\n                    z0[sel_t] = -z0[sel_t] + 0.3 * rng.standard_normal(int(sel_t.sum()))\n                else:\n                    z0 = bestz[rng.choice(elite)].copy()\n                    mask = rng.random(dim) < 0.3\n                    nz = rng.standard_normal(dim) * sigma\n                    nz[tm] *= 2.0\n                    z0 = z0 + mask * nz\n                Z[w] = np.clip(z0, -12, 12)\n                m[w] = 0\n                v[w] = 0\n                st[w] = 0\n                age[w] = 0\n                bestf[w] = 1e9\n            ctx.log(\"it\", it, \"best\", cur, \"stall\", stall, \"t\", round(ctx.elapsed(), 1))\n\n```",
+ "prompt_sha256": "4d3f354be229b59c6b534e0d38e985108c8c7c6dbb905498db54b7d545413b2e",
+ "response": "TITLE: Transplant-only Adam race with a small resonant-twin hedge, then time-scheduled Adam with age-protected, late-frozen respawn\n\nMECHANISM: The code you showed is the r6 variant, which scored +0.9467. The best scores, r2 at -0.3121 and r3 at -0.3105, did not use resonant twins. I could not see their code, so this is an inference from the scores. In r6 the twins make up half of the screened pool, and the race and Adam rows end up in shallow resonant basins; best merit at 180 s was still +1.68 and fell only slowly. So I keep the r2 mechanism (screen, short race, then time-scheduled batched Adam with elite crossover) and make the pool transplant-only. Twins enter only as 32 extra race rows built from the top-32 screened transplants, so the race decides on them fairly.\n\nRespawn is gentler. Only rows older than one round can be replaced, and replacements are crossovers or small perturbations of elites. Respawn stops at 85% of the time horizon so the low-lr tail can converge. A final polish restarts only the worst 16 rows around the global best. All schedules use fractions of ctx.budget, so they scale to the 30-minute test.\n\n```python\nimport numpy as np\n\n\ndef search(ctx):\n    rng = ctx.rng\n    B = 64\n    lb = np.asarray(ctx.lb, float)\n    ub = np.asarray(ctx.ub, float)\n    span = ub - lb\n    eps = 1e-6\n    tm = np.asarray(ctx.tuning_mask, bool)\n    dim = ctx.dim\n    b1, b2, e = 0.9, 0.999, 1e-8\n\n    def clipx(X):\n        return np.clip(X, lb + eps * span, ub - eps * span)\n\n    def clean(f, g):\n        f = np.asarray(f, float).copy()\n        g = np.asarray(g, float).copy()\n        bad = ~np.isfinite(f)\n        f[bad] = 1e9\n        g[~np.isfinite(g)] = 0.0\n        g[bad] = 0.0\n        return f, g\n\n    def tz(X):\n        return np.clip(np.asarray(ctx.to_z(clipx(X)), float), -12, 12)\n\n    # ---- candidate pool: transplants only\n    try:\n        T = np.asarray(ctx.transplant_all(), float)\n    except Exception:\n        T = np.zeros((0, dim))\n    if T.ndim != 2 or T.shape[0] == 0:\n        T = lb + span * rng.random((B, dim))\n    T = clipx(T[rng.permutation(T.shape[0])])\n    Cz = tz(T)\n    n = Cz.shape[0]\n\n    # ---- screening\n    scr = np.full(n, 1e9)\n    i = 0\n    t_limit = 0.10 * ctx.budget\n    t_first = None\n    while i < n and (i == 0 or ctx.elapsed() < t_limit):\n        blk = Cz[i:i + B]\n        k = blk.shape[0]\n        if k < B:\n            blk = np.concatenate([blk, Cz[:B - k]], 0)\n        f, _ = ctx.eval_z(blk)\n        if t_first is None:\n            t_first = ctx.elapsed()\n        f, _ = clean(f, np.zeros((B, dim)))\n        scr[i:i + k] = f[:k]\n        i += B\n    done = min(i, n)\n    t_start = t_first if t_first is not None else ctx.elapsed()\n    horizon = max(1.0, ctx.budget - t_start)\n\n    def frac_now():\n        return min(1.0, max(0.0, (ctx.elapsed() - t_start) / horizon))\n\n    idx = np.argsort(scr[:done])\n    top = idx[:192]\n    rest = idx[192:]\n    nrand = min(32, len(rest))\n    extra = rng.choice(rest, size=nrand, replace=False) if nrand else np.array([], int)\n    P = [Cz[top], Cz[extra]]\n    # resonant twins of the best screened transplants (small hedge)\n    try:\n        tw_src = T[idx[:32]]\n        P.append(tz(np.asarray(ctx.resonate(tw_src), float)))\n    except Exception:\n        pass\n    P = np.concatenate(P, 0)\n    if P.shape[0] < B:\n        P = np.concatenate([P, Cz[rng.integers(0, done, B - P.shape[0])]], 0)\n    if P.shape[0] % B:\n        need = B - P.shape[0] % B\n        P = np.concatenate([P, P[rng.integers(0, P.shape[0], need)]], 0)\n    npool = P.shape[0]\n    nblk = npool // B\n\n    # ---- short Adam race\n    race_steps = 30\n    rbf = np.full(npool, 1e9)\n    rbz = P.copy()\n    race_deadline = 0.28 * ctx.budget\n    for b in range(nblk):\n        if b > 0 and ctx.elapsed() > race_deadline:\n            break\n        lo, hi = b * B, (b + 1) * B\n        Zb = P[lo:hi].copy()\n        mb = np.zeros_like(Zb)\n        vb = np.zeros_like(Zb)\n        for s in range(1, race_steps + 2):\n            f, g = ctx.eval_z(Zb)\n            f, g = clean(f, g)\n            cur_f = rbf[lo:hi]\n            imp = f < cur_f\n            cur_f[imp] = f[imp]\n            rbf[lo:hi] = cur_f\n            cz = rbz[lo:hi]\n            cz[imp] = Zb[imp]\n            rbz[lo:hi] = cz\n            if s > race_steps:\n                break\n            mb = b1 * mb + (1 - b1) * g\n            vb = b2 * vb + (1 - b2) * g * g\n            mh = mb / (1 - b1 ** s)\n            vh = vb / (1 - b2 ** s)\n            Zb = np.clip(Zb - 0.15 * mh / (np.sqrt(vh) + e), -12, 12)\n\n    order = np.argsort(rbf)[:B]\n    Z = rbz[order].copy()\n    unused = [j for j in idx[192:]]\n    rng.shuffle(unused)\n\n    m = np.zeros_like(Z)\n    v = np.zeros_like(Z)\n    st = np.zeros(B)\n    bestf = np.full(B, 1e9)\n    bestz = Z.copy()\n    age = np.zeros(B)\n\n    it = 0\n    stall = 0\n    hist = []\n    round_len = 50\n    polished = False\n\n    def reset(w, z0):\n        Z[w] = np.clip(z0, -12, 12)\n        m[w] = 0\n        v[w] = 0\n        st[w] = 0\n        age[w] = 0\n        bestf[w] = 1e9\n\n    while True:\n        it += 1\n        fr = frac_now()\n        lr = 0.2 * (1 - fr) + 0.02 * fr\n        f, g = ctx.eval_z(Z)\n        f, g = clean(f, g)\n        imp = f < bestf\n        bestf[imp] = f[imp]\n        bestz[imp] = Z[imp]\n        st += 1\n        age += 1\n        m = b1 * m + (1 - b1) * g\n        v = b2 * v + (1 - b2) * g * g\n        mh = m / (1 - b1 ** st)[:, None]\n        vh = v / (1 - b2 ** st)[:, None]\n        Z = np.clip(Z - lr * mh / (np.sqrt(vh) + e), -12, 12)\n\n        if (not polished) and fr > 0.92:\n            polished = True\n            try:\n                bx = np.asarray(ctx.best()[1], float)\n                bz = tz(bx[None, :])[0]\n                rank = np.argsort(bestf)\n                for k, w in enumerate(rank[-(B // 4):]):\n                    sc = 0.01 * (1 + 3 * k / (B // 4))\n                    reset(w, bz + sc * rng.standard_normal(dim))\n                bestz[rank[-1]] = bz\n            except Exception:\n                pass\n\n        if it % round_len == 0 and not polished and fr < 0.85:\n            cur = ctx.best()[0]\n            hist.append(cur)\n            if len(hist) >= 4 and hist[-4] - cur < 1e-3 * max(1.0, abs(cur)):\n                stall = min(stall + 1, 5)\n            else:\n                stall = max(stall - 1, 0)\n            elite = np.argsort(bestf)[:8]\n            score = np.where(age >= round_len, bestf, -1.0)\n            nrep = B // 4 + (B // 4) * (stall >= 2)\n            worst = [w for w in np.argsort(score)[-nrep:] if age[w] >= round_len]\n            sigma = 0.12 * (1 + 0.5 * stall) * (1 - 0.5 * fr)\n            for w in worst:\n                r = rng.random()\n                if stall >= 2 and r < 0.25 and len(unused) > 0:\n                    z0 = Cz[unused.pop()] + 0.1 * rng.standard_normal(dim)\n                elif r < 0.5:\n                    a, c = rng.choice(elite, 2, replace=False)\n                    cm = rng.random(dim) < 0.5\n                    z0 = np.where(cm, bestz[a], bestz[c]) + 0.03 * rng.standard_normal(dim)\n                else:\n                    z0 = bestz[rng.choice(elite)].copy()\n                    mask = rng.random(dim) < 0.3\n                    nz = rng.standard_normal(dim) * sigma\n                    nz[tm] *= 2.0\n                    z0 = z0 + mask * nz\n                reset(w, z0)\n            ctx.log(\"it\", it, \"best\", cur, \"stall\", stall, \"t\", round(ctx.elapsed(), 1))\n```",
+ "worker_cost": 0.0748979,
+ "usage": {
+  "input_tokens": 9614,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 5486,
+  "output_tokens_details": {
+   "thinking_tokens": 2100
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 9614,
+    "output_tokens": 5486,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "title": "Transplant-only Adam race with a small resonant-twin hedge, then time-scheduled Adam with age-protected, late-frozen respawn",
+ "mechanism": "The code you showed is the r6 variant, which scored +0.9467. The best scores, r2 at -0.3121 and r3 at -0.3105, did not use resonant twins. I could not see their code, so this is an inference from the scores. In r6 the twins make up half of the screened pool, and the race and Adam rows end up in shallow resonant basins; best merit at 180 s was still +1.68 and fell only slowly. So I keep the r2 mechanism (screen, short race, then time-scheduled batched Adam with elite crossover) and make the pool transplant-only. Twins enter only as 32 extra race rows built from the top-32 screened transplants, so the race decides on them fairly.",
+ "candidate": "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/.journal/day-review-20261011/fused2/data/hx3-20261128/rounds/r07/V4.py",
+ "code_sha256": "9347dcb0366dbe4b0a32810ae13f9f0661a1444b5552d0b06efac9bfbf573296",
+ "check": null,
+ "label": {
+  "code": "MF",
+  "secondary": "POP",
+  "confidence": "medium",
+  "raw": "{\"code\": \"MF\", \"secondary\": \"POP\", \"confidence\": \"medium\"}",
+  "cost": 0.033115
+ },
+ "per_case": {
+  "r3-c1": {
+   "schema": "learn2design.hx3.eval.v1",
+   "candidate": "/leonardo_work/AIFAC_P02_1675/l2d/src/hx3c/cands/r07-a/V4.py",
+   "topology_seed": 98591154,
+   "budget_s": 600.0,
+   "opt_seed": null,
+   "candidate_sha256": "9347dcb0366dbe4b0a32810ae13f9f0661a1444b5552d0b06efac9bfbf573296",
+   "host": "lrdn1006.leonardo.local",
+   "job_id": "65415169",
+   "start_utc": "2026-11-28T12:01:56.091495+00:00",
+   "pack": {
+    "HX3_PACK_N": null,
+    "HX3_PACK_SLOT": null,
+    "HX3_MPS": null,
+    "CUDA_VISIBLE_DEVICES": "0",
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "XLA_FLAGS": null,
+    "SLURM_JOB_ID": "65415169",
+    "SLURM_STEP_ID": "9",
+    "SLURM_CPUS_PER_TASK": "8"
+   },
+   "clock_mode": "wall",
+   "eval_budget": null,
+   "ref_rate": null,
+   "lowfi_cost": {
+    "5": 0.1,
+    "10": 0.2,
+    "25": 0.5
+   },
+   "devices": [
+    "cuda:0"
+   ],
+   "import_s": 66.5,
+   "prepare_s": 0.0,
+   "target": "CGDGCHGHD-LLSLLSDLLLLL",
+   "dim": 185,
+   "library_n": 1160,
+   "setup_s": 22.0,
+   "status": "ok",
+   "error": null,
+   "elapsed_s": 600.1,
+   "wall_s": 600.1,
+   "first_eval_s": 39.32,
+   "first_lowfi_s": {},
+   "lowfi_build_s": {},
+   "evals": 101248,
+   "lowfi_evals": 0,
+   "lowfi_by_nfreq": {},
+   "equiv": 101248.0,
+   "best": -0.22142678880351518,
+   "best_at": {
+    "300": -0.12608757034890944,
+    "600": -0.22118117849550753
+   },
+   "stdout_head": "[  107.4s] it 50 best 0.29041670104346506 stall 0 t 107.4\n[  125.2s] it 100 best 0.09707068748803885 stall 0 t 125.2\n[  142.9s] it 150 best 0.009589657917654888 stall 0 t 142.9\n[  160.6s] it 200 best -0.012092103672411442 stall 0 t 160.6\n[  178.4s] it 250 best -0.04616756704958222 stall 0 t 178.4\n[  196.1s] it 300 best -0.0630701213174959 stall 0 t 196.1\n[  213.8s] it 350 best -0.08378888293885436 stall 0 t 213.8\n[  231.6s] it 400 best -0.09788735523908583 stall 0 t 231.6\n[  249.3s] it 450 best -0.09788735523908583 stall 0 t 249.3\n[  267.1s] it 500 best -0.12608757034890944 stall 0 t 267.1\n[  284.8s] it 550 best -0.12608757034890944 stall 0 t 284.8\n[  302.5s] it 600 best -0.12608757034890944 stall 0 t 302.5\n[  320.3s] it 650 best -0.1488272094137411 stall 0 t 320.3\n[  338.0s] it 700 best -0.1488272094137411 stall 0 t 338.0\n[  355.7s] it 750 best -0.1488272094137411 stall 0 t 355.7\n[  373.5s] it 800 best -0.1488272094137411 stall 1 t 373.5\n[  391.2s] it 850 best -0.15869919897981466 stall 0 t 391.2\n[  408.9s] it 900 best -0.15869919897981466 stall 0 t 408.9\n[  426.7s] it 950 best -0.1748459557331747 stall 0 t 426.7\n[  444.4s] it 1000 best -0.17760291896795558 stall 0 t 444.4\n[  462.1s] it 1050 best -0.1801569555786914 stall 0 t 462.1\n[  479.9s] it 1100 best -0.18585751596350927 stall 0 t 479.9\n[  497.6s] it 1150 best -0.19344211986935178 stall 0 t 497.6\n[  515.3s] it 1200 best -0.19707888038987809 stall 0 t 515.3\n",
+   "stdout_tail": "[  107.4s] it 50 best 0.29041670104346506 stall 0 t 107.4\n[  125.2s] it 100 best 0.09707068748803885 stall 0 t 125.2\n[  142.9s] it 150 best 0.009589657917654888 stall 0 t 142.9\n[  160.6s] it 200 best -0.012092103672411442 stall 0 t 160.6\n[  178.4s] it 250 best -0.04616756704958222 stall 0 t 178.4\n[  196.1s] it 300 best -0.0630701213174959 stall 0 t 196.1\n[  213.8s] it 350 best -0.08378888293885436 stall 0 t 213.8\n[  231.6s] it 400 best -0.09788735523908583 stall 0 t 231.6\n[  249.3s] it 450 best -0.09788735523908583 stall 0 t 249.3\n[  267.1s] it 500 best -0.12608757034890944 stall 0 t 267.1\n[  284.8s] it 550 best -0.12608757034890944 stall 0 t 284.8\n[  302.5s] it 600 best -0.12608757034890944 stall 0 t 302.5\n[  320.3s] it 650 best -0.1488272094137411 stall 0 t 320.3\n[  338.0s] it 700 best -0.1488272094137411 stall 0 t 338.0\n[  355.7s] it 750 best -0.1488272094137411 stall 0 t 355.7\n[  373.5s] it 800 best -0.1488272094137411 stall 1 t 373.5\n[  391.2s] it 850 best -0.15869919897981466 stall 0 t 391.2\n[  408.9s] it 900 best -0.15869919897981466 stall 0 t 408.9\n[  426.7s] it 950 best -0.1748459557331747 stall 0 t 426.7\n[  444.4s] it 1000 best -0.17760291896795558 stall 0 t 444.4\n[  462.1s] it 1050 best -0.1801569555786914 stall 0 t 462.1\n[  479.9s] it 1100 best -0.18585751596350927 stall 0 t 479.9\n[  497.6s] it 1150 best -0.19344211986935178 stall 0 t 497.6\n[  515.3s] it 1200 best -0.19707888038987809 stall 0 t 515.3\n",
+   "cache": {
+    "state": "warm",
+    "dir": "/leonardo_work/AIFAC_P02_1675/l2d/cache/hx3c/shared/3909043ea8be69bf",
+    "key": "3909043ea8be69bf",
+    "identity": {
+     "packages": {
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1",
+      "jax-cuda12-plugin": "0.9.0.1",
+      "jax-cuda12-pjrt": "0.9.0.1",
+      "dfbench": "0.3.3",
+      "differometor": "0.0.5",
+      "numpy": "2.4.6"
+     },
+     "code": "88258692e8a2cf21e88f460fa05c4d9a45a88d04a7f2ac8281b575bad512c7b6",
+     "device": "NVIDIA A100-SXM-64GB",
+     "extra": {
+      "chunk": 64,
+      "x64": true
+     }
+    },
+    "mode": "difo-startup",
+    "entries_before": 1960,
+    "hits": 574,
+    "misses": 0,
+    "hit_rate": 1.0,
+    "events": {
+     "/jax/compilation_cache/tasks_using_cache": 1,
+     "/jax/compilation_cache/compile_requests_use_cache": 574,
+     "/jax/compilation_cache/cache_hits": 574
+    },
+    "durations": {
+     "/jax/core/compile/jaxpr_trace_duration": [
+      13037,
+      17.12
+     ],
+     "/jax/core/compile/jaxpr_to_mlir_module_duration": [
+      574,
+      5.43
+     ],
+     "/jax/compilation_cache/compile_time_saved_sec": [
+      574,
+      75.14
+     ],
+     "/jax/compilation_cache/cache_retrieval_time_sec": [
+      574,
+      11.86
+     ],
+     "/jax/core/compile/backend_compile_duration": [
+      574,
+      12.1
+     ]
+    },
+    "entries_after": 1984
+   },
+   "finished_utc": "2026-11-28T12:13:02.941411+00:00",
+   "code_sha256": {
+    "s2ft_base.py": "def2719d27d4f9236e1ad2089fcd78416c2d092da91e2ae38255b1e0c16cd601",
+    "skeleton_moves.py": "9f4f0ac693eac7d22da95ae301f13204a7aa596174338c8f99600595010f465c",
+    "kl_sweep.py": "f7740947a500cd9dc05f1710fe2ecf1bb068dfc565a1cab4a8d6bca672d5da2e",
+    "assets/lib-v4.json": "f0c9d97c09d10b769b0da0b0194ddbde58fc6d2d57238c2299898e82af70bdd0",
+    "evaluator.py": "e19f586d639a4fc37c028679cc5fc9d1bb334a86cb598c51dee7a01d770d2cc9",
+    "budget.py": "12684618094a523d238fd407bcba87c7ad4a8df84622327e7b1bb08d2676686d",
+    "jaxcache.py": "11a70d94efea2ee808d1713c03cff2154407bc55395543628333655d6e3c2a19",
+    "blocks.py": "f38cd9bf47a6f26b4b3825f6da0cea77ffc1d9811b19b584d49191b3561e6cab",
+    "context.py": "69615e8e2a7499d5bf6432076b8a71d57708a5000ba9bf06d0c8c802779e1880",
+    "sandbox.py": "d681be56a31cc9b89a374c5844eb8f0aeea635a49bc940ab4f3c6264cb5d384b"
+   }
+  },
+  "r3-c2": {
+   "schema": "learn2design.hx3.eval.v1",
+   "candidate": "/leonardo_work/AIFAC_P02_1675/l2d/src/hx3c/cands/r07-a/V4.py",
+   "topology_seed": 650941223,
+   "budget_s": 600.0,
+   "opt_seed": null,
+   "candidate_sha256": "9347dcb0366dbe4b0a32810ae13f9f0661a1444b5552d0b06efac9bfbf573296",
+   "host": "lrdn1030.leonardo.local",
+   "job_id": "65415169",
+   "start_utc": "2026-11-28T12:01:56.595458+00:00",
+   "pack": {
+    "HX3_PACK_N": null,
+    "HX3_PACK_SLOT": null,
+    "HX3_MPS": null,
+    "CUDA_VISIBLE_DEVICES": "0",
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "XLA_FLAGS": null,
+    "SLURM_JOB_ID": "65415169",
+    "SLURM_STEP_ID": "10",
+    "SLURM_CPUS_PER_TASK": "8"
+   },
+   "clock_mode": "wall",
+   "eval_budget": null,
+   "ref_rate": null,
+   "lowfi_cost": {
+    "5": 0.1,
+    "10": 0.2,
+    "25": 0.5
+   },
+   "devices": [
+    "cuda:0"
+   ],
+   "import_s": 66.0,
+   "prepare_s": 0.0,
+   "target": "FDHBBHADF-SSSSSLLSLDLS",
+   "dim": 193,
+   "library_n": 1162,
+   "setup_s": 21.9,
+   "status": "ok",
+   "error": null,
+   "elapsed_s": 600.3,
+   "wall_s": 600.3,
+   "first_eval_s": 39.48,
+   "first_lowfi_s": {},
+   "lowfi_build_s": {},
+   "evals": 90240,
+   "lowfi_evals": 0,
+   "lowfi_by_nfreq": {},
+   "equiv": 90240.0,
+   "best": -0.424699696595056,
+   "best_at": {
+    "300": -0.25323231541322294,
+    "600": -0.424699696595056
+   },
+   "stdout_head": "[  115.9s] it 50 best 0.30532850731211086 stall 0 t 115.9\n[  135.8s] it 100 best 0.30532850731211086 stall 0 t 135.8\n[  155.7s] it 150 best 0.2969169597864816 stall 0 t 155.7\n[  175.6s] it 200 best 0.21293828171215418 stall 0 t 175.6\n[  195.5s] it 250 best 0.1286656447844709 stall 0 t 195.5\n[  215.4s] it 300 best 0.0412165566377199 stall 0 t 215.4\n[  235.3s] it 350 best -0.12515925604841116 stall 0 t 235.3\n[  255.2s] it 400 best -0.14185415160980624 stall 0 t 255.2\n[  275.1s] it 450 best -0.17120031753089135 stall 0 t 275.1\n[  295.0s] it 500 best -0.17805386861041697 stall 0 t 295.0\n[  314.9s] it 550 best -0.25323231541322294 stall 0 t 314.9\n[  334.8s] it 600 best -0.25323231541322294 stall 0 t 334.8\n[  354.7s] it 650 best -0.3182820125464114 stall 0 t 354.7\n[  374.6s] it 700 best -0.33750004256195226 stall 0 t 374.6\n[  394.5s] it 750 best -0.3515495552599026 stall 0 t 394.5\n[  414.4s] it 800 best -0.36829840365007543 stall 0 t 414.4\n[  434.3s] it 850 best -0.36829840365007543 stall 0 t 434.3\n[  454.2s] it 900 best -0.3752628152061678 stall 0 t 454.2\n[  474.1s] it 950 best -0.39002129671325414 stall 0 t 474.1\n[  494.0s] it 1000 best -0.39002129671325414 stall 0 t 494.0\n[  513.9s] it 1050 best -0.39002129671325414 stall 0 t 513.9\n",
+   "stdout_tail": "[  115.9s] it 50 best 0.30532850731211086 stall 0 t 115.9\n[  135.8s] it 100 best 0.30532850731211086 stall 0 t 135.8\n[  155.7s] it 150 best 0.2969169597864816 stall 0 t 155.7\n[  175.6s] it 200 best 0.21293828171215418 stall 0 t 175.6\n[  195.5s] it 250 best 0.1286656447844709 stall 0 t 195.5\n[  215.4s] it 300 best 0.0412165566377199 stall 0 t 215.4\n[  235.3s] it 350 best -0.12515925604841116 stall 0 t 235.3\n[  255.2s] it 400 best -0.14185415160980624 stall 0 t 255.2\n[  275.1s] it 450 best -0.17120031753089135 stall 0 t 275.1\n[  295.0s] it 500 best -0.17805386861041697 stall 0 t 295.0\n[  314.9s] it 550 best -0.25323231541322294 stall 0 t 314.9\n[  334.8s] it 600 best -0.25323231541322294 stall 0 t 334.8\n[  354.7s] it 650 best -0.3182820125464114 stall 0 t 354.7\n[  374.6s] it 700 best -0.33750004256195226 stall 0 t 374.6\n[  394.5s] it 750 best -0.3515495552599026 stall 0 t 394.5\n[  414.4s] it 800 best -0.36829840365007543 stall 0 t 414.4\n[  434.3s] it 850 best -0.36829840365007543 stall 0 t 434.3\n[  454.2s] it 900 best -0.3752628152061678 stall 0 t 454.2\n[  474.1s] it 950 best -0.39002129671325414 stall 0 t 474.1\n[  494.0s] it 1000 best -0.39002129671325414 stall 0 t 494.0\n[  513.9s] it 1050 best -0.39002129671325414 stall 0 t 513.9\n",
+   "cache": {
+    "state": "warm",
+    "dir": "/leonardo_work/AIFAC_P02_1675/l2d/cache/hx3c/shared/3909043ea8be69bf",
+    "key": "3909043ea8be69bf",
+    "identity": {
+     "packages": {
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1",
+      "jax-cuda12-plugin": "0.9.0.1",
+      "jax-cuda12-pjrt": "0.9.0.1",
+      "dfbench": "0.3.3",
+      "differometor": "0.0.5",
+      "numpy": "2.4.6"
+     },
+     "code": "88258692e8a2cf21e88f460fa05c4d9a45a88d04a7f2ac8281b575bad512c7b6",
+     "device": "NVIDIA A100-SXM-64GB",
+     "extra": {
+      "chunk": 64,
+      "x64": true
+     }
+    },
+    "mode": "difo-startup",
+    "entries_before": 1960,
+    "hits": 574,
+    "misses": 0,
+    "hit_rate": 1.0,
+    "events": {
+     "/jax/compilation_cache/tasks_using_cache": 1,
+     "/jax/compilation_cache/compile_requests_use_cache": 574,
+     "/jax/compilation_cache/cache_hits": 574
+    },
+    "durations": {
+     "/jax/core/compile/jaxpr_trace_duration": [
+      13177,
+      17.36
+     ],
+     "/jax/core/compile/jaxpr_to_mlir_module_duration": [
+      574,
+      5.55
+     ],
+     "/jax/compilation_cache/compile_time_saved_sec": [
+      574,
+      76.33
+     ],
+     "/jax/compilation_cache/cache_retrieval_time_sec": [
+      574,
+      11.67
+     ],
+     "/jax/core/compile/backend_compile_duration": [
+      574,
+      11.96
+     ]
+    },
+    "entries_after": 1984
+   },
+   "finished_utc": "2026-11-28T12:13:03.159529+00:00",
+   "code_sha256": {
+    "s2ft_base.py": "def2719d27d4f9236e1ad2089fcd78416c2d092da91e2ae38255b1e0c16cd601",
+    "skeleton_moves.py": "9f4f0ac693eac7d22da95ae301f13204a7aa596174338c8f99600595010f465c",
+    "kl_sweep.py": "f7740947a500cd9dc05f1710fe2ecf1bb068dfc565a1cab4a8d6bca672d5da2e",
+    "assets/lib-v4.json": "f0c9d97c09d10b769b0da0b0194ddbde58fc6d2d57238c2299898e82af70bdd0",
+    "evaluator.py": "e19f586d639a4fc37c028679cc5fc9d1bb334a86cb598c51dee7a01d770d2cc9",
+    "budget.py": "12684618094a523d238fd407bcba87c7ad4a8df84622327e7b1bb08d2676686d",
+    "jaxcache.py": "11a70d94efea2ee808d1713c03cff2154407bc55395543628333655d6e3c2a19",
+    "blocks.py": "f38cd9bf47a6f26b4b3825f6da0cea77ffc1d9811b19b584d49191b3561e6cab",
+    "context.py": "69615e8e2a7499d5bf6432076b8a71d57708a5000ba9bf06d0c8c802779e1880",
+    "sandbox.py": "d681be56a31cc9b89a374c5844eb8f0aeea635a49bc940ab4f3c6264cb5d384b"
+   }
+  },
+  "r3-c3": {
+   "schema": "learn2design.hx3.eval.v1",
+   "candidate": "/leonardo_work/AIFAC_P02_1675/l2d/src/hx3c/cands/r07-a/V4.py",
+   "topology_seed": 1211049875,
+   "budget_s": 600.0,
+   "opt_seed": null,
+   "candidate_sha256": "9347dcb0366dbe4b0a32810ae13f9f0661a1444b5552d0b06efac9bfbf573296",
+   "host": "lrdn1034.leonardo.local",
+   "job_id": "65415169",
+   "start_utc": "2026-11-28T12:01:57.095185+00:00",
+   "pack": {
+    "HX3_PACK_N": null,
+    "HX3_PACK_SLOT": null,
+    "HX3_MPS": null,
+    "CUDA_VISIBLE_DEVICES": "0",
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "XLA_FLAGS": null,
+    "SLURM_JOB_ID": "65415169",
+    "SLURM_STEP_ID": "11",
+    "SLURM_CPUS_PER_TASK": "8"
+   },
+   "clock_mode": "wall",
+   "eval_budget": null,
+   "ref_rate": null,
+   "lowfi_cost": {
+    "5": 0.1,
+    "10": 0.2,
+    "25": 0.5
+   },
+   "devices": [
+    "cuda:0"
+   ],
+   "import_s": 65.5,
+   "prepare_s": 0.0,
+   "target": "AAGGDCBFG-LHSLSSLSLLLL",
+   "dim": 192,
+   "library_n": 1164,
+   "setup_s": 22.0,
+   "status": "ok",
+   "error": null,
+   "elapsed_s": 600.2,
+   "wall_s": 600.2,
+   "first_eval_s": 39.67,
+   "first_lowfi_s": {},
+   "lowfi_build_s": {},
+   "evals": 83200,
+   "lowfi_evals": 0,
+   "lowfi_by_nfreq": {},
+   "equiv": 83200.0,
+   "best": -0.40343338250780186,
+   "best_at": {
+    "300": -0.16348155538288553,
+    "600": -0.40343338250780186
+   },
+   "stdout_head": "[  122.5s] it 50 best 0.17327314250225853 stall 0 t 122.5\n[  144.1s] it 100 best 0.1569327760499929 stall 0 t 144.1\n[  165.7s] it 150 best -0.035915382970376095 stall 0 t 165.7\n[  187.3s] it 200 best -0.09348648312088244 stall 0 t 187.3\n[  208.8s] it 250 best -0.16252725107429297 stall 0 t 208.8\n[  230.4s] it 300 best -0.16348155538288553 stall 0 t 230.4\n[  252.0s] it 350 best -0.16348155538288553 stall 0 t 252.0\n[  273.6s] it 400 best -0.16348155538288553 stall 1 t 273.6\n[  295.1s] it 450 best -0.16348155538288553 stall 2 t 295.1\n[  316.7s] it 500 best -0.18391326437946837 stall 1 t 316.7\n[  338.3s] it 550 best -0.21162129390702816 stall 0 t 338.3\n[  359.9s] it 600 best -0.2415440129494735 stall 0 t 359.9\n[  381.4s] it 650 best -0.25517822223440684 stall 0 t 381.4\n[  403.0s] it 700 best -0.25517822223440684 stall 0 t 403.0\n[  424.6s] it 750 best -0.2643389505700421 stall 0 t 424.6\n[  446.2s] it 800 best -0.27157187387148946 stall 0 t 446.2\n[  467.7s] it 850 best -0.2895881959905609 stall 0 t 467.7\n[  489.3s] it 900 best -0.2993136766521197 stall 0 t 489.3\n[  510.9s] it 950 best -0.34043087158293 stall 0 t 510.9\n",
+   "stdout_tail": "[  122.5s] it 50 best 0.17327314250225853 stall 0 t 122.5\n[  144.1s] it 100 best 0.1569327760499929 stall 0 t 144.1\n[  165.7s] it 150 best -0.035915382970376095 stall 0 t 165.7\n[  187.3s] it 200 best -0.09348648312088244 stall 0 t 187.3\n[  208.8s] it 250 best -0.16252725107429297 stall 0 t 208.8\n[  230.4s] it 300 best -0.16348155538288553 stall 0 t 230.4\n[  252.0s] it 350 best -0.16348155538288553 stall 0 t 252.0\n[  273.6s] it 400 best -0.16348155538288553 stall 1 t 273.6\n[  295.1s] it 450 best -0.16348155538288553 stall 2 t 295.1\n[  316.7s] it 500 best -0.18391326437946837 stall 1 t 316.7\n[  338.3s] it 550 best -0.21162129390702816 stall 0 t 338.3\n[  359.9s] it 600 best -0.2415440129494735 stall 0 t 359.9\n[  381.4s] it 650 best -0.25517822223440684 stall 0 t 381.4\n[  403.0s] it 700 best -0.25517822223440684 stall 0 t 403.0\n[  424.6s] it 750 best -0.2643389505700421 stall 0 t 424.6\n[  446.2s] it 800 best -0.27157187387148946 stall 0 t 446.2\n[  467.7s] it 850 best -0.2895881959905609 stall 0 t 467.7\n[  489.3s] it 900 best -0.2993136766521197 stall 0 t 489.3\n[  510.9s] it 950 best -0.34043087158293 stall 0 t 510.9\n",
+   "cache": {
+    "state": "warm",
+    "dir": "/leonardo_work/AIFAC_P02_1675/l2d/cache/hx3c/shared/3909043ea8be69bf",
+    "key": "3909043ea8be69bf",
+    "identity": {
+     "packages": {
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1",
+      "jax-cuda12-plugin": "0.9.0.1",
+      "jax-cuda12-pjrt": "0.9.0.1",
+      "dfbench": "0.3.3",
+      "differometor": "0.0.5",
+      "numpy": "2.4.6"
+     },
+     "code": "88258692e8a2cf21e88f460fa05c4d9a45a88d04a7f2ac8281b575bad512c7b6",
+     "device": "NVIDIA A100-SXM-64GB",
+     "extra": {
+      "chunk": 64,
+      "x64": true
+     }
+    },
+    "mode": "difo-startup",
+    "entries_before": 1960,
+    "hits": 574,
+    "misses": 0,
+    "hit_rate": 1.0,
+    "events": {
+     "/jax/compilation_cache/tasks_using_cache": 1,
+     "/jax/compilation_cache/compile_requests_use_cache": 574,
+     "/jax/compilation_cache/cache_hits": 574
+    },
+    "durations": {
+     "/jax/core/compile/jaxpr_trace_duration": [
+      13632,
+      18.42
+     ],
+     "/jax/core/compile/jaxpr_to_mlir_module_duration": [
+      574,
+      5.62
+     ],
+     "/jax/compilation_cache/compile_time_saved_sec": [
+      574,
+      70.64
+     ],
+     "/jax/compilation_cache/cache_retrieval_time_sec": [
+      574,
+      11.36
+     ],
+     "/jax/core/compile/backend_compile_duration": [
+      574,
+      11.64
+     ]
+    },
+    "entries_after": 1984
+   },
+   "finished_utc": "2026-11-28T12:13:03.018086+00:00",
+   "code_sha256": {
+    "s2ft_base.py": "def2719d27d4f9236e1ad2089fcd78416c2d092da91e2ae38255b1e0c16cd601",
+    "skeleton_moves.py": "9f4f0ac693eac7d22da95ae301f13204a7aa596174338c8f99600595010f465c",
+    "kl_sweep.py": "f7740947a500cd9dc05f1710fe2ecf1bb068dfc565a1cab4a8d6bca672d5da2e",
+    "assets/lib-v4.json": "f0c9d97c09d10b769b0da0b0194ddbde58fc6d2d57238c2299898e82af70bdd0",
+    "evaluator.py": "e19f586d639a4fc37c028679cc5fc9d1bb334a86cb598c51dee7a01d770d2cc9",
+    "budget.py": "12684618094a523d238fd407bcba87c7ad4a8df84622327e7b1bb08d2676686d",
+    "jaxcache.py": "11a70d94efea2ee808d1713c03cff2154407bc55395543628333655d6e3c2a19",
+    "blocks.py": "f38cd9bf47a6f26b4b3825f6da0cea77ffc1d9811b19b584d49191b3561e6cab",
+    "context.py": "69615e8e2a7499d5bf6432076b8a71d57708a5000ba9bf06d0c8c802779e1880",
+    "sandbox.py": "d681be56a31cc9b89a374c5844eb8f0aeea635a49bc940ab4f3c6264cb5d384b"
+   }
+  },
+  "r3-c4": {
+   "schema": "learn2design.hx3.eval.v1",
+   "candidate": "/leonardo_work/AIFAC_P02_1675/l2d/src/hx3c/cands/r07-a/V4.py",
+   "topology_seed": 1363760596,
+   "budget_s": 600.0,
+   "opt_seed": null,
+   "candidate_sha256": "9347dcb0366dbe4b0a32810ae13f9f0661a1444b5552d0b06efac9bfbf573296",
+   "host": "lrdn1036.leonardo.local",
+   "job_id": "65415169",
+   "start_utc": "2026-11-28T12:01:57.598864+00:00",
+   "pack": {
+    "HX3_PACK_N": null,
+    "HX3_PACK_SLOT": null,
+    "HX3_MPS": null,
+    "CUDA_VISIBLE_DEVICES": "0",
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "XLA_FLAGS": null,
+    "SLURM_JOB_ID": "65415169",
+    "SLURM_STEP_ID": "12",
+    "SLURM_CPUS_PER_TASK": "8"
+   },
+   "clock_mode": "wall",
+   "eval_budget": null,
+   "ref_rate": null,
+   "lowfi_cost": {
+    "5": 0.1,
+    "10": 0.2,
+    "25": 0.5
+   },
+   "devices": [
+    "cuda:0"
+   ],
+   "import_s": 65.0,
+   "prepare_s": 0.0,
+   "target": "HDCGECBFA-SSLLSLLSLSHS",
+   "dim": 194,
+   "library_n": 1176,
+   "setup_s": 22.0,
+   "status": "ok",
+   "error": null,
+   "elapsed_s": 600.1,
+   "wall_s": 600.1,
+   "first_eval_s": 39.34,
+   "first_lowfi_s": {},
+   "lowfi_build_s": {},
+   "evals": 97024,
+   "lowfi_evals": 0,
+   "lowfi_by_nfreq": {},
+   "equiv": 97024.0,
+   "best": -0.39860486202208767,
+   "best_at": {
+    "300": -0.15478046110405147,
+    "600": -0.39860486202208767
+   },
+   "stdout_head": "[  110.4s] it 50 best 0.7014645372249362 stall 0 t 110.4\n[  128.9s] it 100 best 0.4764012586666363 stall 0 t 128.9\n[  147.4s] it 150 best 0.4305514228720035 stall 0 t 147.4\n[  165.9s] it 200 best 0.2663363827757209 stall 0 t 165.9\n[  184.5s] it 250 best 0.20654271638390284 stall 0 t 184.5\n[  203.0s] it 300 best 0.13721126093064906 stall 0 t 203.0\n[  221.5s] it 350 best 0.0909214225478749 stall 0 t 221.5\n[  240.0s] it 400 best 0.012045340222742848 stall 0 t 240.0\n[  258.5s] it 450 best 0.002897761272456694 stall 0 t 258.5\n[  277.0s] it 500 best -0.03325155816980928 stall 0 t 277.0\n[  295.5s] it 550 best -0.045883741175636414 stall 0 t 295.5\n[  314.0s] it 600 best -0.15478046110405147 stall 0 t 314.0\n[  332.5s] it 650 best -0.15578288524321585 stall 0 t 332.5\n[  351.0s] it 700 best -0.18565714431154967 stall 0 t 351.0\n[  369.6s] it 750 best -0.23618384553932345 stall 0 t 369.6\n[  388.1s] it 800 best -0.25235741448867893 stall 0 t 388.1\n[  406.6s] it 850 best -0.25235741448867893 stall 0 t 406.6\n[  425.1s] it 900 best -0.27675120479915427 stall 0 t 425.1\n[  443.6s] it 950 best -0.3095894464653306 stall 0 t 443.6\n[  462.1s] it 1000 best -0.3194512546113905 stall 0 t 462.1\n[  480.6s] it 1050 best -0.33343839956539484 stall 0 t 480.6\n[  499.1s] it 1100 best -0.3449098639508162 stall 0 t 499.1\n",
+   "stdout_tail": "[  110.4s] it 50 best 0.7014645372249362 stall 0 t 110.4\n[  128.9s] it 100 best 0.4764012586666363 stall 0 t 128.9\n[  147.4s] it 150 best 0.4305514228720035 stall 0 t 147.4\n[  165.9s] it 200 best 0.2663363827757209 stall 0 t 165.9\n[  184.5s] it 250 best 0.20654271638390284 stall 0 t 184.5\n[  203.0s] it 300 best 0.13721126093064906 stall 0 t 203.0\n[  221.5s] it 350 best 0.0909214225478749 stall 0 t 221.5\n[  240.0s] it 400 best 0.012045340222742848 stall 0 t 240.0\n[  258.5s] it 450 best 0.002897761272456694 stall 0 t 258.5\n[  277.0s] it 500 best -0.03325155816980928 stall 0 t 277.0\n[  295.5s] it 550 best -0.045883741175636414 stall 0 t 295.5\n[  314.0s] it 600 best -0.15478046110405147 stall 0 t 314.0\n[  332.5s] it 650 best -0.15578288524321585 stall 0 t 332.5\n[  351.0s] it 700 best -0.18565714431154967 stall 0 t 351.0\n[  369.6s] it 750 best -0.23618384553932345 stall 0 t 369.6\n[  388.1s] it 800 best -0.25235741448867893 stall 0 t 388.1\n[  406.6s] it 850 best -0.25235741448867893 stall 0 t 406.6\n[  425.1s] it 900 best -0.27675120479915427 stall 0 t 425.1\n[  443.6s] it 950 best -0.3095894464653306 stall 0 t 443.6\n[  462.1s] it 1000 best -0.3194512546113905 stall 0 t 462.1\n[  480.6s] it 1050 best -0.33343839956539484 stall 0 t 480.6\n[  499.1s] it 1100 best -0.3449098639508162 stall 0 t 499.1\n",
+   "cache": {
+    "state": "warm",
+    "dir": "/leonardo_work/AIFAC_P02_1675/l2d/cache/hx3c/shared/3909043ea8be69bf",
+    "key": "3909043ea8be69bf",
+    "identity": {
+     "packages": {
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1",
+      "jax-cuda12-plugin": "0.9.0.1",
+      "jax-cuda12-pjrt": "0.9.0.1",
+      "dfbench": "0.3.3",
+      "differometor": "0.0.5",
+      "numpy": "2.4.6"
+     },
+     "code": "88258692e8a2cf21e88f460fa05c4d9a45a88d04a7f2ac8281b575bad512c7b6",
+     "device": "NVIDIA A100-SXM-64GB",
+     "extra": {
+      "chunk": 64,
+      "x64": true
+     }
+    },
+    "mode": "difo-startup",
+    "entries_before": 1960,
+    "hits": 574,
+    "misses": 0,
+    "hit_rate": 1.0,
+    "events": {
+     "/jax/compilation_cache/tasks_using_cache": 1,
+     "/jax/compilation_cache/compile_requests_use_cache": 574,
+     "/jax/compilation_cache/cache_hits": 574
+    },
+    "durations": {
+     "/jax/core/compile/jaxpr_trace_duration": [
+      12828,
+      16.44
+     ],
+     "/jax/core/compile/jaxpr_to_mlir_module_duration": [
+      574,
+      5.77
+     ],
+     "/jax/compilation_cache/compile_time_saved_sec": [
+      574,
+      68.03
+     ],
+     "/jax/compilation_cache/cache_retrieval_time_sec": [
+      574,
+      11.97
+     ],
+     "/jax/core/compile/backend_compile_duration": [
+      574,
+      12.2
+     ]
+    },
+    "entries_after": 1984
+   },
+   "finished_utc": "2026-11-28T12:13:02.932521+00:00",
+   "code_sha256": {
+    "s2ft_base.py": "def2719d27d4f9236e1ad2089fcd78416c2d092da91e2ae38255b1e0c16cd601",
+    "skeleton_moves.py": "9f4f0ac693eac7d22da95ae301f13204a7aa596174338c8f99600595010f465c",
+    "kl_sweep.py": "f7740947a500cd9dc05f1710fe2ecf1bb068dfc565a1cab4a8d6bca672d5da2e",
+    "assets/lib-v4.json": "f0c9d97c09d10b769b0da0b0194ddbde58fc6d2d57238c2299898e82af70bdd0",
+    "evaluator.py": "e19f586d639a4fc37c028679cc5fc9d1bb334a86cb598c51dee7a01d770d2cc9",
+    "budget.py": "12684618094a523d238fd407bcba87c7ad4a8df84622327e7b1bb08d2676686d",
+    "jaxcache.py": "11a70d94efea2ee808d1713c03cff2154407bc55395543628333655d6e3c2a19",
+    "blocks.py": "f38cd9bf47a6f26b4b3825f6da0cea77ffc1d9811b19b584d49191b3561e6cab",
+    "context.py": "69615e8e2a7499d5bf6432076b8a71d57708a5000ba9bf06d0c8c802779e1880",
+    "sandbox.py": "d681be56a31cc9b89a374c5844eb8f0aeea635a49bc940ab4f3c6264cb5d384b"
+   }
+  },
+  "r3-c5": {
+   "schema": "learn2design.hx3.eval.v1",
+   "candidate": "/leonardo_work/AIFAC_P02_1675/l2d/src/hx3c/cands/r07-a/V4.py",
+   "topology_seed": 1795982962,
+   "budget_s": 600.0,
+   "opt_seed": null,
+   "candidate_sha256": "9347dcb0366dbe4b0a32810ae13f9f0661a1444b5552d0b06efac9bfbf573296",
+   "host": "lrdn1006.leonardo.local",
+   "job_id": "65415169",
+   "start_utc": "2026-11-28T12:01:58.104431+00:00",
+   "pack": {
+    "HX3_PACK_N": null,
+    "HX3_PACK_SLOT": null,
+    "HX3_MPS": null,
+    "CUDA_VISIBLE_DEVICES": "0",
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "XLA_FLAGS": null,
+    "SLURM_JOB_ID": "65415169",
+    "SLURM_STEP_ID": "13",
+    "SLURM_CPUS_PER_TASK": "8"
+   },
+   "clock_mode": "wall",
+   "eval_budget": null,
+   "ref_rate": null,
+   "lowfi_cost": {
+    "5": 0.1,
+    "10": 0.2,
+    "25": 0.5
+   },
+   "devices": [
+    "cuda:0"
+   ],
+   "import_s": 64.5,
+   "prepare_s": 0.0,
+   "target": "BAFACDCEC-SLSSLSHSLSSL",
+   "dim": 201,
+   "library_n": 1120,
+   "setup_s": 22.0,
+   "status": "ok",
+   "error": null,
+   "elapsed_s": 600.1,
+   "wall_s": 600.1,
+   "first_eval_s": 40.11,
+   "first_lowfi_s": {},
+   "lowfi_build_s": {},
+   "evals": 76096,
+   "lowfi_evals": 0,
+   "lowfi_by_nfreq": {},
+   "equiv": 76096.0,
+   "best": -0.21030044740013878,
+   "best_at": {
+    "300": -0.0880159667232191,
+    "600": -0.2093374365822846
+   },
+   "stdout_head": "[  130.1s] it 50 best 0.5348189097712097 stall 0 t 130.1\n[  153.7s] it 100 best 0.1943677342101281 stall 0 t 153.7\n[  177.3s] it 150 best 0.01628625796451157 stall 0 t 177.3\n[  200.9s] it 200 best 0.015218455640820567 stall 0 t 200.9\n[  224.4s] it 250 best 0.015218455640820567 stall 0 t 224.4\n[  248.0s] it 300 best -0.04190575924877558 stall 0 t 248.0\n[  271.6s] it 350 best -0.07303051493834048 stall 0 t 271.6\n[  295.1s] it 400 best -0.08260825858013483 stall 0 t 295.1\n[  318.7s] it 450 best -0.0880159667232191 stall 0 t 318.7\n[  342.3s] it 500 best -0.11487590501737806 stall 0 t 342.3\n[  365.8s] it 550 best -0.11487590501737806 stall 0 t 365.8\n[  389.4s] it 600 best -0.12688384579410503 stall 0 t 389.4\n[  413.0s] it 650 best -0.14519218917943671 stall 0 t 413.0\n[  436.5s] it 700 best -0.15009530329537263 stall 0 t 436.5\n[  460.1s] it 750 best -0.16541538139620837 stall 0 t 460.1\n[  483.7s] it 800 best -0.16764671802628744 stall 0 t 483.7\n[  507.3s] it 850 best -0.17337441115473978 stall 0 t 507.3\n",
+   "stdout_tail": "[  130.1s] it 50 best 0.5348189097712097 stall 0 t 130.1\n[  153.7s] it 100 best 0.1943677342101281 stall 0 t 153.7\n[  177.3s] it 150 best 0.01628625796451157 stall 0 t 177.3\n[  200.9s] it 200 best 0.015218455640820567 stall 0 t 200.9\n[  224.4s] it 250 best 0.015218455640820567 stall 0 t 224.4\n[  248.0s] it 300 best -0.04190575924877558 stall 0 t 248.0\n[  271.6s] it 350 best -0.07303051493834048 stall 0 t 271.6\n[  295.1s] it 400 best -0.08260825858013483 stall 0 t 295.1\n[  318.7s] it 450 best -0.0880159667232191 stall 0 t 318.7\n[  342.3s] it 500 best -0.11487590501737806 stall 0 t 342.3\n[  365.8s] it 550 best -0.11487590501737806 stall 0 t 365.8\n[  389.4s] it 600 best -0.12688384579410503 stall 0 t 389.4\n[  413.0s] it 650 best -0.14519218917943671 stall 0 t 413.0\n[  436.5s] it 700 best -0.15009530329537263 stall 0 t 436.5\n[  460.1s] it 750 best -0.16541538139620837 stall 0 t 460.1\n[  483.7s] it 800 best -0.16764671802628744 stall 0 t 483.7\n[  507.3s] it 850 best -0.17337441115473978 stall 0 t 507.3\n",
+   "cache": {
+    "state": "warm",
+    "dir": "/leonardo_work/AIFAC_P02_1675/l2d/cache/hx3c/shared/3909043ea8be69bf",
+    "key": "3909043ea8be69bf",
+    "identity": {
+     "packages": {
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1",
+      "jax-cuda12-plugin": "0.9.0.1",
+      "jax-cuda12-pjrt": "0.9.0.1",
+      "dfbench": "0.3.3",
+      "differometor": "0.0.5",
+      "numpy": "2.4.6"
+     },
+     "code": "88258692e8a2cf21e88f460fa05c4d9a45a88d04a7f2ac8281b575bad512c7b6",
+     "device": "NVIDIA A100-SXM-64GB",
+     "extra": {
+      "chunk": 64,
+      "x64": true
+     }
+    },
+    "mode": "difo-startup",
+    "entries_before": 1960,
+    "hits": 574,
+    "misses": 0,
+    "hit_rate": 1.0,
+    "events": {
+     "/jax/compilation_cache/tasks_using_cache": 1,
+     "/jax/compilation_cache/compile_requests_use_cache": 574,
+     "/jax/compilation_cache/cache_hits": 574
+    },
+    "durations": {
+     "/jax/core/compile/jaxpr_trace_duration": [
+      13895,
+      19.08
+     ],
+     "/jax/core/compile/jaxpr_to_mlir_module_duration": [
+      574,
+      5.53
+     ],
+     "/jax/compilation_cache/compile_time_saved_sec": [
+      574,
+      72.96
+     ],
+     "/jax/compilation_cache/cache_retrieval_time_sec": [
+      574,
+      11.04
+     ],
+     "/jax/core/compile/backend_compile_duration": [
+      574,
+      11.3
+     ]
+    },
+    "entries_after": 1984
+   },
+   "finished_utc": "2026-11-28T12:13:02.949382+00:00",
+   "code_sha256": {
+    "s2ft_base.py": "def2719d27d4f9236e1ad2089fcd78416c2d092da91e2ae38255b1e0c16cd601",
+    "skeleton_moves.py": "9f4f0ac693eac7d22da95ae301f13204a7aa596174338c8f99600595010f465c",
+    "kl_sweep.py": "f7740947a500cd9dc05f1710fe2ecf1bb068dfc565a1cab4a8d6bca672d5da2e",
+    "assets/lib-v4.json": "f0c9d97c09d10b769b0da0b0194ddbde58fc6d2d57238c2299898e82af70bdd0",
+    "evaluator.py": "e19f586d639a4fc37c028679cc5fc9d1bb334a86cb598c51dee7a01d770d2cc9",
+    "budget.py": "12684618094a523d238fd407bcba87c7ad4a8df84622327e7b1bb08d2676686d",
+    "jaxcache.py": "11a70d94efea2ee808d1713c03cff2154407bc55395543628333655d6e3c2a19",
+    "blocks.py": "f38cd9bf47a6f26b4b3825f6da0cea77ffc1d9811b19b584d49191b3561e6cab",
+    "context.py": "69615e8e2a7499d5bf6432076b8a71d57708a5000ba9bf06d0c8c802779e1880",
+    "sandbox.py": "d681be56a31cc9b89a374c5844eb8f0aeea635a49bc940ab4f3c6264cb5d384b"
+   }
+  },
+  "r3-c7": {
+   "schema": "learn2design.hx3.eval.v1",
+   "candidate": "/leonardo_work/AIFAC_P02_1675/l2d/src/hx3c/cands/r07-a/V4.py",
+   "topology_seed": 239637960,
+   "budget_s": 600.0,
+   "opt_seed": null,
+   "candidate_sha256": "9347dcb0366dbe4b0a32810ae13f9f0661a1444b5552d0b06efac9bfbf573296",
+   "host": "lrdn1030.leonardo.local",
+   "job_id": "65415169",
+   "start_utc": "2026-11-28T12:01:58.611673+00:00",
+   "pack": {
+    "HX3_PACK_N": null,
+    "HX3_PACK_SLOT": null,
+    "HX3_MPS": null,
+    "CUDA_VISIBLE_DEVICES": "0",
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "XLA_FLAGS": null,
+    "SLURM_JOB_ID": "65415169",
+    "SLURM_STEP_ID": "14",
+    "SLURM_CPUS_PER_TASK": "8"
+   },
+   "clock_mode": "wall",
+   "eval_budget": null,
+   "ref_rate": null,
+   "lowfi_cost": {
+    "5": 0.1,
+    "10": 0.2,
+    "25": 0.5
+   },
+   "devices": [
+    "cuda:0"
+   ],
+   "import_s": 64.0,
+   "prepare_s": 0.0,
+   "target": "AFAFHHDDH-SSSLLHLSSLSS",
+   "dim": 192,
+   "library_n": 1161,
+   "setup_s": 21.9,
+   "status": "ok",
+   "error": null,
+   "elapsed_s": 600.0,
+   "wall_s": 600.0,
+   "first_eval_s": 39.31,
+   "first_lowfi_s": {},
+   "lowfi_build_s": {},
+   "evals": 98560,
+   "lowfi_evals": 0,
+   "lowfi_by_nfreq": {},
+   "equiv": 98560.0,
+   "best": -0.09612490522921396,
+   "best_at": {
+    "300": 0.09234214061273877,
+    "600": -0.09612490522921396
+   },
+   "stdout_head": "[  109.3s] it 50 best 0.7320879110071127 stall 0 t 109.3\n[  127.5s] it 100 best 0.4407040745534334 stall 0 t 127.5\n[  145.7s] it 150 best 0.3011964612605124 stall 0 t 145.7\n[  164.0s] it 200 best 0.22801224110645124 stall 0 t 164.0\n[  182.2s] it 250 best 0.20837469161701275 stall 0 t 182.2\n[  200.4s] it 300 best 0.14225658919616377 stall 0 t 200.4\n[  218.6s] it 350 best 0.14225658919616377 stall 0 t 218.6\n[  236.8s] it 400 best 0.12193947971418649 stall 0 t 236.8\n[  255.0s] it 450 best 0.10481567506160655 stall 0 t 255.0\n[  273.3s] it 500 best 0.1043178135717018 stall 0 t 273.2\n[  291.5s] it 550 best 0.09234214061273877 stall 0 t 291.5\n[  309.7s] it 600 best 0.07810407768726811 stall 0 t 309.7\n[  327.9s] it 650 best 0.04476805508727139 stall 0 t 327.9\n[  346.1s] it 700 best 0.012169634342648488 stall 0 t 346.1\n[  364.3s] it 750 best 0.012169634342648488 stall 0 t 364.3\n[  382.6s] it 800 best -0.0003757360110403507 stall 0 t 382.6\n[  400.8s] it 850 best -0.0164954078846233 stall 0 t 400.8\n[  419.0s] it 900 best -0.0362244150557848 stall 0 t 419.0\n[  437.2s] it 950 best -0.0385029166597999 stall 0 t 437.2\n[  455.4s] it 1000 best -0.04974393371420732 stall 0 t 455.4\n[  473.6s] it 1050 best -0.05715753741346671 stall 0 t 473.6\n[  491.8s] it 1100 best -0.06565758824145937 stall 0 t 491.8\n[  510.1s] it 1150 best -0.07623124105567179 stall 0 t 510.1\n",
+   "stdout_tail": "[  109.3s] it 50 best 0.7320879110071127 stall 0 t 109.3\n[  127.5s] it 100 best 0.4407040745534334 stall 0 t 127.5\n[  145.7s] it 150 best 0.3011964612605124 stall 0 t 145.7\n[  164.0s] it 200 best 0.22801224110645124 stall 0 t 164.0\n[  182.2s] it 250 best 0.20837469161701275 stall 0 t 182.2\n[  200.4s] it 300 best 0.14225658919616377 stall 0 t 200.4\n[  218.6s] it 350 best 0.14225658919616377 stall 0 t 218.6\n[  236.8s] it 400 best 0.12193947971418649 stall 0 t 236.8\n[  255.0s] it 450 best 0.10481567506160655 stall 0 t 255.0\n[  273.3s] it 500 best 0.1043178135717018 stall 0 t 273.2\n[  291.5s] it 550 best 0.09234214061273877 stall 0 t 291.5\n[  309.7s] it 600 best 0.07810407768726811 stall 0 t 309.7\n[  327.9s] it 650 best 0.04476805508727139 stall 0 t 327.9\n[  346.1s] it 700 best 0.012169634342648488 stall 0 t 346.1\n[  364.3s] it 750 best 0.012169634342648488 stall 0 t 364.3\n[  382.6s] it 800 best -0.0003757360110403507 stall 0 t 382.6\n[  400.8s] it 850 best -0.0164954078846233 stall 0 t 400.8\n[  419.0s] it 900 best -0.0362244150557848 stall 0 t 419.0\n[  437.2s] it 950 best -0.0385029166597999 stall 0 t 437.2\n[  455.4s] it 1000 best -0.04974393371420732 stall 0 t 455.4\n[  473.6s] it 1050 best -0.05715753741346671 stall 0 t 473.6\n[  491.8s] it 1100 best -0.06565758824145937 stall 0 t 491.8\n[  510.1s] it 1150 best -0.07623124105567179 stall 0 t 510.1\n",
+   "cache": {
+    "state": "warm",
+    "dir": "/leonardo_work/AIFAC_P02_1675/l2d/cache/hx3c/shared/3909043ea8be69bf",
+    "key": "3909043ea8be69bf",
+    "identity": {
+     "packages": {
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1",
+      "jax-cuda12-plugin": "0.9.0.1",
+      "jax-cuda12-pjrt": "0.9.0.1",
+      "dfbench": "0.3.3",
+      "differometor": "0.0.5",
+      "numpy": "2.4.6"
+     },
+     "code": "88258692e8a2cf21e88f460fa05c4d9a45a88d04a7f2ac8281b575bad512c7b6",
+     "device": "NVIDIA A100-SXM-64GB",
+     "extra": {
+      "chunk": 64,
+      "x64": true
+     }
+    },
+    "mode": "difo-startup",
+    "entries_before": 1960,
+    "hits": 574,
+    "misses": 0,
+    "hit_rate": 1.0,
+    "events": {
+     "/jax/compilation_cache/tasks_using_cache": 1,
+     "/jax/compilation_cache/compile_requests_use_cache": 574,
+     "/jax/compilation_cache/cache_hits": 574
+    },
+    "durations": {
+     "/jax/core/compile/jaxpr_trace_duration": [
+      12790,
+      16.23
+     ],
+     "/jax/core/compile/jaxpr_to_mlir_module_duration": [
+      574,
+      5.79
+     ],
+     "/jax/compilation_cache/compile_time_saved_sec": [
+      574,
+      68.17
+     ],
+     "/jax/compilation_cache/cache_retrieval_time_sec": [
+      574,
+      11.83
+     ],
+     "/jax/core/compile/backend_compile_duration": [
+      574,
+      12.11
+     ]
+    },
+    "entries_after": 1984
+   },
+   "finished_utc": "2026-11-28T12:13:02.890253+00:00",
+   "code_sha256": {
+    "s2ft_base.py": "def2719d27d4f9236e1ad2089fcd78416c2d092da91e2ae38255b1e0c16cd601",
+    "skeleton_moves.py": "9f4f0ac693eac7d22da95ae301f13204a7aa596174338c8f99600595010f465c",
+    "kl_sweep.py": "f7740947a500cd9dc05f1710fe2ecf1bb068dfc565a1cab4a8d6bca672d5da2e",
+    "assets/lib-v4.json": "f0c9d97c09d10b769b0da0b0194ddbde58fc6d2d57238c2299898e82af70bdd0",
+    "evaluator.py": "e19f586d639a4fc37c028679cc5fc9d1bb334a86cb598c51dee7a01d770d2cc9",
+    "budget.py": "12684618094a523d238fd407bcba87c7ad4a8df84622327e7b1bb08d2676686d",
+    "jaxcache.py": "11a70d94efea2ee808d1713c03cff2154407bc55395543628333655d6e3c2a19",
+    "blocks.py": "f38cd9bf47a6f26b4b3825f6da0cea77ffc1d9811b19b584d49191b3561e6cab",
+    "context.py": "69615e8e2a7499d5bf6432076b8a71d57708a5000ba9bf06d0c8c802779e1880",
+    "sandbox.py": "d681be56a31cc9b89a374c5844eb8f0aeea635a49bc940ab4f3c6264cb5d384b"
+   }
+  },
+  "r3-c8": {
+   "schema": "learn2design.hx3.eval.v1",
+   "candidate": "/leonardo_work/AIFAC_P02_1675/l2d/src/hx3c/cands/r07-a/V4.py",
+   "topology_seed": 1410548495,
+   "budget_s": 600.0,
+   "opt_seed": null,
+   "candidate_sha256": "9347dcb0366dbe4b0a32810ae13f9f0661a1444b5552d0b06efac9bfbf573296",
+   "host": "lrdn1034.leonardo.local",
+   "job_id": "65415169",
+   "start_utc": "2026-11-28T12:01:59.110596+00:00",
+   "pack": {
+    "HX3_PACK_N": null,
+    "HX3_PACK_SLOT": null,
+    "HX3_MPS": null,
+    "CUDA_VISIBLE_DEVICES": "0",
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "XLA_FLAGS": null,
+    "SLURM_JOB_ID": "65415169",
+    "SLURM_STEP_ID": "15",
+    "SLURM_CPUS_PER_TASK": "8"
+   },
+   "clock_mode": "wall",
+   "eval_budget": null,
+   "ref_rate": null,
+   "lowfi_cost": {
+    "5": 0.1,
+    "10": 0.2,
+    "25": 0.5
+   },
+   "devices": [
+    "cuda:0"
+   ],
+   "import_s": 63.5,
+   "prepare_s": 0.0,
+   "target": "FAGEHCFAG-LLLDLLSSSLLL",
+   "dim": 183,
+   "library_n": 1160,
+   "setup_s": 21.9,
+   "status": "ok",
+   "error": null,
+   "elapsed_s": 600.1,
+   "wall_s": 600.1,
+   "first_eval_s": 39.37,
+   "first_lowfi_s": {},
+   "lowfi_build_s": {},
+   "evals": 94976,
+   "lowfi_evals": 0,
+   "lowfi_by_nfreq": {},
+   "equiv": 94976.0,
+   "best": -0.27675539749918093,
+   "best_at": {
+    "300": -0.17375746535864045,
+    "600": -0.27675539749918093
+   },
+   "stdout_head": "[  112.0s] it 50 best 0.5808110683396117 stall 0 t 112.0\n[  130.9s] it 100 best 0.3071951629286053 stall 0 t 130.9\n[  149.8s] it 150 best 0.08727563997231347 stall 0 t 149.8\n[  168.7s] it 200 best -0.015983480509387093 stall 0 t 168.7\n[  187.6s] it 250 best -0.07295478228565626 stall 0 t 187.6\n[  206.5s] it 300 best -0.0951177870712287 stall 0 t 206.5\n[  225.4s] it 350 best -0.10606436317098686 stall 0 t 225.4\n[  244.4s] it 400 best -0.11948611141006107 stall 0 t 244.4\n[  263.3s] it 450 best -0.14900274720311416 stall 0 t 263.3\n[  282.2s] it 500 best -0.15000862654965316 stall 0 t 282.2\n[  301.1s] it 550 best -0.17375746535864045 stall 0 t 301.1\n[  320.0s] it 600 best -0.17375746535864045 stall 0 t 320.0\n[  338.9s] it 650 best -0.18414054469317648 stall 0 t 338.9\n[  357.8s] it 700 best -0.2027493175351193 stall 0 t 357.8\n[  376.7s] it 750 best -0.2027493175351193 stall 0 t 376.7\n[  395.6s] it 800 best -0.20719967868112535 stall 0 t 395.6\n[  414.5s] it 850 best -0.21548807271211395 stall 0 t 414.5\n[  433.4s] it 900 best -0.2290940313507261 stall 0 t 433.4\n[  452.3s] it 950 best -0.2290940313507261 stall 0 t 452.3\n[  471.2s] it 1000 best -0.24068077066902444 stall 0 t 471.2\n[  490.1s] it 1050 best -0.24449859286159192 stall 0 t 490.1\n[  509.0s] it 1100 best -0.25048456849973716 stall 0 t 509.0\n",
+   "stdout_tail": "[  112.0s] it 50 best 0.5808110683396117 stall 0 t 112.0\n[  130.9s] it 100 best 0.3071951629286053 stall 0 t 130.9\n[  149.8s] it 150 best 0.08727563997231347 stall 0 t 149.8\n[  168.7s] it 200 best -0.015983480509387093 stall 0 t 168.7\n[  187.6s] it 250 best -0.07295478228565626 stall 0 t 187.6\n[  206.5s] it 300 best -0.0951177870712287 stall 0 t 206.5\n[  225.4s] it 350 best -0.10606436317098686 stall 0 t 225.4\n[  244.4s] it 400 best -0.11948611141006107 stall 0 t 244.4\n[  263.3s] it 450 best -0.14900274720311416 stall 0 t 263.3\n[  282.2s] it 500 best -0.15000862654965316 stall 0 t 282.2\n[  301.1s] it 550 best -0.17375746535864045 stall 0 t 301.1\n[  320.0s] it 600 best -0.17375746535864045 stall 0 t 320.0\n[  338.9s] it 650 best -0.18414054469317648 stall 0 t 338.9\n[  357.8s] it 700 best -0.2027493175351193 stall 0 t 357.8\n[  376.7s] it 750 best -0.2027493175351193 stall 0 t 376.7\n[  395.6s] it 800 best -0.20719967868112535 stall 0 t 395.6\n[  414.5s] it 850 best -0.21548807271211395 stall 0 t 414.5\n[  433.4s] it 900 best -0.2290940313507261 stall 0 t 433.4\n[  452.3s] it 950 best -0.2290940313507261 stall 0 t 452.3\n[  471.2s] it 1000 best -0.24068077066902444 stall 0 t 471.2\n[  490.1s] it 1050 best -0.24449859286159192 stall 0 t 490.1\n[  509.0s] it 1100 best -0.25048456849973716 stall 0 t 509.0\n",
+   "cache": {
+    "state": "warm",
+    "dir": "/leonardo_work/AIFAC_P02_1675/l2d/cache/hx3c/shared/3909043ea8be69bf",
+    "key": "3909043ea8be69bf",
+    "identity": {
+     "packages": {
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1",
+      "jax-cuda12-plugin": "0.9.0.1",
+      "jax-cuda12-pjrt": "0.9.0.1",
+      "dfbench": "0.3.3",
+      "differometor": "0.0.5",
+      "numpy": "2.4.6"
+     },
+     "code": "88258692e8a2cf21e88f460fa05c4d9a45a88d04a7f2ac8281b575bad512c7b6",
+     "device": "NVIDIA A100-SXM-64GB",
+     "extra": {
+      "chunk": 64,
+      "x64": true
+     }
+    },
+    "mode": "difo-startup",
+    "entries_before": 1960,
+    "hits": 575,
+    "misses": 0,
+    "hit_rate": 1.0,
+    "events": {
+     "/jax/compilation_cache/tasks_using_cache": 1,
+     "/jax/compilation_cache/compile_requests_use_cache": 575,
+     "/jax/compilation_cache/cache_hits": 575
+    },
+    "durations": {
+     "/jax/core/compile/jaxpr_trace_duration": [
+      13212,
+      17.66
+     ],
+     "/jax/core/compile/jaxpr_to_mlir_module_duration": [
+      575,
+      5.51
+     ],
+     "/jax/compilation_cache/compile_time_saved_sec": [
+      575,
+      74.25
+     ],
+     "/jax/compilation_cache/cache_retrieval_time_sec": [
+      575,
+      11.75
+     ],
+     "/jax/core/compile/backend_compile_duration": [
+      575,
+      12.02
+     ]
+    },
+    "entries_after": 1984
+   },
+   "finished_utc": "2026-11-28T12:13:02.932036+00:00",
+   "code_sha256": {
+    "s2ft_base.py": "def2719d27d4f9236e1ad2089fcd78416c2d092da91e2ae38255b1e0c16cd601",
+    "skeleton_moves.py": "9f4f0ac693eac7d22da95ae301f13204a7aa596174338c8f99600595010f465c",
+    "kl_sweep.py": "f7740947a500cd9dc05f1710fe2ecf1bb068dfc565a1cab4a8d6bca672d5da2e",
+    "assets/lib-v4.json": "f0c9d97c09d10b769b0da0b0194ddbde58fc6d2d57238c2299898e82af70bdd0",
+    "evaluator.py": "e19f586d639a4fc37c028679cc5fc9d1bb334a86cb598c51dee7a01d770d2cc9",
+    "budget.py": "12684618094a523d238fd407bcba87c7ad4a8df84622327e7b1bb08d2676686d",
+    "jaxcache.py": "11a70d94efea2ee808d1713c03cff2154407bc55395543628333655d6e3c2a19",
+    "blocks.py": "f38cd9bf47a6f26b4b3825f6da0cea77ffc1d9811b19b584d49191b3561e6cab",
+    "context.py": "69615e8e2a7499d5bf6432076b8a71d57708a5000ba9bf06d0c8c802779e1880",
+    "sandbox.py": "d681be56a31cc9b89a374c5844eb8f0aeea635a49bc940ab4f3c6264cb5d384b"
+   }
+  },
+  "r3-c9": {
+   "schema": "learn2design.hx3.eval.v1",
+   "candidate": "/leonardo_work/AIFAC_P02_1675/l2d/src/hx3c/cands/r07-a/V4.py",
+   "topology_seed": 791199028,
+   "budget_s": 600.0,
+   "opt_seed": null,
+   "candidate_sha256": "9347dcb0366dbe4b0a32810ae13f9f0661a1444b5552d0b06efac9bfbf573296",
+   "host": "lrdn1036.leonardo.local",
+   "job_id": "65415169",
+   "start_utc": "2026-11-28T12:02:01.493179+00:00",
+   "pack": {
+    "HX3_PACK_N": null,
+    "HX3_PACK_SLOT": null,
+    "HX3_MPS": null,
+    "CUDA_VISIBLE_DEVICES": "0",
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "XLA_FLAGS": null,
+    "SLURM_JOB_ID": "65415169",
+    "SLURM_STEP_ID": "16",
+    "SLURM_CPUS_PER_TASK": "8"
+   },
+   "clock_mode": "wall",
+   "eval_budget": null,
+   "ref_rate": null,
+   "lowfi_cost": {
+    "5": 0.1,
+    "10": 0.2,
+    "25": 0.5
+   },
+   "devices": [
+    "cuda:0"
+   ],
+   "import_s": 61.1,
+   "prepare_s": 0.0,
+   "target": "FDFFFFAAB-LLSDSLLLSSLL",
+   "dim": 187,
+   "library_n": 1148,
+   "setup_s": 22.0,
+   "status": "ok",
+   "error": null,
+   "elapsed_s": 600.0,
+   "wall_s": 600.0,
+   "first_eval_s": 39.29,
+   "first_lowfi_s": {},
+   "lowfi_build_s": {},
+   "evals": 112384,
+   "lowfi_evals": 0,
+   "lowfi_by_nfreq": {},
+   "equiv": 112384.0,
+   "best": -0.36107805199798476,
+   "best_at": {
+    "300": -0.23750490430200435,
+    "600": -0.36107805199798476
+   },
+   "stdout_head": "[  100.3s] it 50 best 0.4170484007007185 stall 0 t 100.3\n[  116.3s] it 100 best -0.007829620965957643 stall 0 t 116.3\n[  132.3s] it 150 best -0.0430286965403739 stall 0 t 132.3\n[  148.3s] it 200 best -0.0914699039923703 stall 0 t 148.3\n[  164.3s] it 250 best -0.1271803839937401 stall 0 t 164.3\n[  180.2s] it 300 best -0.1552208808726639 stall 0 t 180.2\n[  196.2s] it 350 best -0.1658819763154622 stall 0 t 196.2\n[  212.2s] it 400 best -0.1969065015508651 stall 0 t 212.2\n[  228.2s] it 450 best -0.21062796874665737 stall 0 t 228.2\n[  244.1s] it 500 best -0.22879031824010715 stall 0 t 244.1\n[  260.1s] it 550 best -0.22879031824010715 stall 0 t 260.1\n[  276.1s] it 600 best -0.23706961631620949 stall 0 t 276.1\n[  292.1s] it 650 best -0.23706961631620949 stall 0 t 292.1\n[  308.0s] it 700 best -0.24001470099090205 stall 0 t 308.0\n[  324.0s] it 750 best -0.2474780251819922 stall 0 t 324.0\n[  340.0s] it 800 best -0.25633752808600485 stall 0 t 340.0\n[  356.0s] it 850 best -0.26409983444522384 stall 0 t 356.0\n[  371.9s] it 900 best -0.2708700828669559 stall 0 t 371.9\n[  387.9s] it 950 best -0.2708700828669559 stall 0 t 387.9\n[  403.9s] it 1000 best -0.2722427304124067 stall 0 t 403.9\n[  419.9s] it 1050 best -0.2809932745623425 stall 0 t 419.9\n[  435.8s] it 1100 best -0.28353594997176507 stall 0 t 435.8\n[  451.8s] it 1150 best -0.2972108453607882 stall 0 t 451.8\n[  467.8s] it 1200 best -0.3020119835357131 stall 0 t 467.8\n[  483.8s] it 1250 best -0.3039170208209186 stall 0 t 483.8\n[  499.7s] it 1300 best -0.3187046349839577 stall 0 t 499.7\n[  515.7s] it 1350 best -0.3187046349839577 stall 0 t 515.7\n",
+   "stdout_tail": "[  100.3s] it 50 best 0.4170484007007185 stall 0 t 100.3\n[  116.3s] it 100 best -0.007829620965957643 stall 0 t 116.3\n[  132.3s] it 150 best -0.0430286965403739 stall 0 t 132.3\n[  148.3s] it 200 best -0.0914699039923703 stall 0 t 148.3\n[  164.3s] it 250 best -0.1271803839937401 stall 0 t 164.3\n[  180.2s] it 300 best -0.1552208808726639 stall 0 t 180.2\n[  196.2s] it 350 best -0.1658819763154622 stall 0 t 196.2\n[  212.2s] it 400 best -0.1969065015508651 stall 0 t 212.2\n[  228.2s] it 450 best -0.21062796874665737 stall 0 t 228.2\n[  244.1s] it 500 best -0.22879031824010715 stall 0 t 244.1\n[  260.1s] it 550 best -0.22879031824010715 stall 0 t 260.1\n[  276.1s] it 600 best -0.23706961631620949 stall 0 t 276.1\n[  292.1s] it 650 best -0.23706961631620949 stall 0 t 292.1\n[  308.0s] it 700 best -0.24001470099090205 stall 0 t 308.0\n[  324.0s] it 750 best -0.2474780251819922 stall 0 t 324.0\n[  340.0s] it 800 best -0.25633752808600485 stall 0 t 340.0\n[  356.0s] it 850 best -0.26409983444522384 stall 0 t 356.0\n[  371.9s] it 900 best -0.2708700828669559 stall 0 t 371.9\n[  387.9s] it 950 best -0.2708700828669559 stall 0 t 387.9\n[  403.9s] it 1000 best -0.2722427304124067 stall 0 t 403.9\n[  419.9s] it 1050 best -0.2809932745623425 stall 0 t 419.9\n[  435.8s] it 1100 best -0.28353594997176507 stall 0 t 435.8\n[  451.8s] it 1150 best -0.2972108453607882 stall 0 t 451.8\n[  467.8s] it 1200 best -0.3020119835357131 stall 0 t 467.8\n[  483.8s] it 1250 best -0.3039170208209186 stall 0 t 483.8\n[  499.7s] it 1300 best -0.3187046349839577 stall 0 t 499.7\n[  515.7s] it 1350 best -0.3187046349839577 stall 0 t 515.7\n",
+   "cache": {
+    "state": "warm",
+    "dir": "/leonardo_work/AIFAC_P02_1675/l2d/cache/hx3c/shared/3909043ea8be69bf",
+    "key": "3909043ea8be69bf",
+    "identity": {
+     "packages": {
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1",
+      "jax-cuda12-plugin": "0.9.0.1",
+      "jax-cuda12-pjrt": "0.9.0.1",
+      "dfbench": "0.3.3",
+      "differometor": "0.0.5",
+      "numpy": "2.4.6"
+     },
+     "code": "88258692e8a2cf21e88f460fa05c4d9a45a88d04a7f2ac8281b575bad512c7b6",
+     "device": "NVIDIA A100-SXM-64GB",
+     "extra": {
+      "chunk": 64,
+      "x64": true
+     }
+    },
+    "mode": "difo-startup",
+    "entries_before": 1960,
+    "hits": 574,
+    "misses": 0,
+    "hit_rate": 1.0,
+    "events": {
+     "/jax/compilation_cache/tasks_using_cache": 1,
+     "/jax/compilation_cache/compile_requests_use_cache": 574,
+     "/jax/compilation_cache/cache_hits": 574
+    },
+    "durations": {
+     "/jax/core/compile/jaxpr_trace_duration": [
+      12495,
+      15.79
+     ],
+     "/jax/core/compile/jaxpr_to_mlir_module_duration": [
+      574,
+      5.48
+     ],
+     "/jax/compilation_cache/compile_time_saved_sec": [
+      574,
+      72.26
+     ],
+     "/jax/compilation_cache/cache_retrieval_time_sec": [
+      574,
+      12.74
+     ],
+     "/jax/core/compile/backend_compile_duration": [
+      574,
+      12.97
+     ]
+    },
+    "entries_after": 1984
+   },
+   "finished_utc": "2026-11-28T12:13:02.884640+00:00",
+   "code_sha256": {
+    "s2ft_base.py": "def2719d27d4f9236e1ad2089fcd78416c2d092da91e2ae38255b1e0c16cd601",
+    "skeleton_moves.py": "9f4f0ac693eac7d22da95ae301f13204a7aa596174338c8f99600595010f465c",
+    "kl_sweep.py": "f7740947a500cd9dc05f1710fe2ecf1bb068dfc565a1cab4a8d6bca672d5da2e",
+    "assets/lib-v4.json": "f0c9d97c09d10b769b0da0b0194ddbde58fc6d2d57238c2299898e82af70bdd0",
+    "evaluator.py": "e19f586d639a4fc37c028679cc5fc9d1bb334a86cb598c51dee7a01d770d2cc9",
+    "budget.py": "12684618094a523d238fd407bcba87c7ad4a8df84622327e7b1bb08d2676686d",
+    "jaxcache.py": "11a70d94efea2ee808d1713c03cff2154407bc55395543628333655d6e3c2a19",
+    "blocks.py": "f38cd9bf47a6f26b4b3825f6da0cea77ffc1d9811b19b584d49191b3561e6cab",
+    "context.py": "69615e8e2a7499d5bf6432076b8a71d57708a5000ba9bf06d0c8c802779e1880",
+    "sandbox.py": "d681be56a31cc9b89a374c5844eb8f0aeea635a49bc940ab4f3c6264cb5d384b"
+   }
+  }
+ },
+ "score": -0.29890186386613965,
+ "score5": -0.13806476225252431,
+ "job": "65415169",
+ "batch": "r07-a",
+ "clock": "cached",
+ "status": "ok",
+ "controller": {
+  "round": 7,
+  "mode": "normal",
+  "family": "MF",
+  "new_family": false,
+  "improved": false,
+  "beats_own": false,
+  "since_progress": 2,
+  "next": "explore",
+  "banned": "MF"
+ }
+}

@@ -1,0 +1,1131 @@
+{
+ "variant": "V3",
+ "round": 9,
+ "mode": "explore",
+ "banned": "POP",
+ "prompt": "You design SEARCH METHODS for an optical interferometer design benchmark (Learn2Design 2026, UIFO).\n\n\n## Problem\nA target is a fixed 3x3 \"universal interferometer\" topology (cells and boundary ports such as lasers L, squeezers S,\ndetectors D, homodyne H). About 185-195 continuous parameters: mirror reflectivities, tunings (microscopic phase, in\ndegrees, bounds +-360), masses, space lengths, laser powers, squeezing dB, angles. The merit is the official broadband\nloss (log-sensitivity relative to a reference; lower is better) when the design is feasible, and 1000 + penalty when it\nviolates a constraint (e.g. the 3.5 MW power limit). Only feasible merits count. Your score: the best feasible merit the harness sees by 10 minutes of wall clock on one A100,\naveraged over eight development topologies (the 5-minute value is logged too). Methods are later tested on new\ntopologies with a 30-minute budget, so read ctx.budget, ctx.elapsed() and ctx.remaining() rather than assuming 600 s.\nEngine construction and compile count against the budget: in development a shared compile cache brings the first full\nevaluation to about 25 s (the first 10-frequency call to about 40 s); on the held-out test nothing is cached and the\nfirst full evaluation comes at about 140 s. A batch of 64 rows of merit+gradient takes about 0.37 s once compiled.\n\n## The goal of this study: global search that gets deep early\nYou are improving the GLOBAL stage of the search: what the method does before it commits to a few designs and\nrefines them. Two methods are the strongest we know, and both are global searches on a coarse frequency grid:\n- CT1 `global` (racing, then commit): race every library transplant plus 256 fresh resonant starts on the\n  10-frequency grid (successive halving with tunings frozen, steered-r14 below) until 40 % of the budget, then hand\n  the 16 best distinct points to a full-fidelity refinement. At four hours it ended 0.28 deeper than our tuned\n  baseline on every one of four topologies, and reached by 96 minutes the depth the baseline reaches at four hours.\n  Committing later instead of exploring more gained only about 0.1.\n- rep2-long (low-frequency-grid descent with periodic full-fidelity steps): screen all deduplicated transplants on the\n  10-frequency grid, cut to 192 and then 64, then run Adam on the 10-frequency grid with one full-fidelity step every\n  24 steps and a periodic refresh of the worst rows from the best. On ten new topologies it averaged -0.627 at 30\n  minutes, 0.17 deeper than steered-r14 and about 0.08 deeper than the tuned baseline at its own 30-minute schedule.\nWhat we know about the levers: the 10-frequency grid costs about 0.20 of a full row and ranks designs like the full\nmerit (rank correlation >= 0.993; the full top 16 always sits inside the low-fi top 32); exploring more before the\ncommit is the big lever; methods tuned on few topologies lose about 0.17-0.20 on new ones. Improve the global stage\nitself: coverage (how many and which starts), the starting set (library, fresh starts, recombinations), the low-fi\nschedule (grid, step counts, cuts, refreshes) and when and how to switch to full fidelity. Retuning the racing\nconstants alone is not the goal.\n\n## Related work (verified summaries)\n- AlphaEvolve (Novikov et al., 2025) and ShinkaEvolve (Lange et al., 2025, sample-efficient: island archives, novelty\n  rejection of near-duplicate programs, bandit LLM choice) evolve whole programs against an evaluator.\n- FML-bench (Zou et al., v2 2026): a greedy hill-climber nearly matches tree search; an agent that switches to broader\n  exploration when progress stalls was best; early convergence and focused exploration predicted final performance.\n\n## Interface: write ONE Python module\nImports allowed: numpy, scipy, jax, math, itertools, functools, collections, heapq, random, dataclasses, typing,\nbisect, statistics, time, re. No file or network access, no names starting with \"_\" as attributes, no\nopen/exec/eval/getattr/setattr/globals. Define `search(ctx)`; it runs until the budget ends (evaluations then raise a\nBaseException you must not catch; do not catch BaseException). Optionally define `prepare(train)`: it runs once before\nthe clock (max 600 s, its time is recorded as training cost) and its return value is `ctx.prepared`. `train` is a list\nof solved designs {\"topology\": str, \"kv\": {key: value}, \"loss\": float, \"source\": \"lib-v4\"|\"dataset\"} from other\ntopologies (all Round 3/4 case topologies and their rotations removed): ~940 of our library designs plus the 820\npublic dataset's 3x3 designs with loss below 0 (MIT). `ctx`:\n- ctx.dim, ctx.keys (list of \"'component'|'property'\" strings), ctx.kinds (per key: reflectivity, tuning, mass,\n  length, power, db, angle, ...), ctx.roles (per key: physical role tuple from the topology, or None), ctx.lb, ctx.ub,\n  ctx.topology (topology string), ctx.tuning_mask, ctx.rng (numpy Generator), ctx.budget, ctx.elapsed(),\n  ctx.remaining(), ctx.best() -> (best feasible merit seen by the harness, its bounded vector).\n- ctx.eval_z(Z) -> (merits (n,), grads (n, dim)) in the sigmoid chart x = lb + (ub - lb) * sigmoid(z). Rows are\n  padded to multiples of 64, so batch in multiples of 64. ctx.eval_x(X) does the same for bounded rows (gradient still\n  w.r.t. z). ctx.to_z(X), ctx.to_x(Z) convert.\n- ctx.eval_z_lowfi(Z, nfreq) with nfreq in (5, 10, 25): the same loss on a coarse grid of nfreq frequencies over the\n  same band (the full objective uses 50; cost scales roughly with the number of frequencies). Never scored; the first\n  call per nfreq builds and compiles a second engine inside your budget (minutes). This is a research facility, not\n  part of the official challenge API.\n- ctx.library: designs from other topologies (excluding this target's rotations), dicts with \"topology\", \"kv\",\n  \"loss\"; ctx.transplant(entry) -> bounded vector for this target (by key; missing keys get the donor's median for\n  that property); ctx.transplant_all() -> array of all.\n- ctx.resonate(X, signs=None) -> copy of X with every tuning at the resonant bound +-360 (sign kept, or given).\n- ctx.adam(m, v, g, t) -> (m, v, direction) (step: z -= lr * direction); ctx.lr(s, total): linear 0.2 -> 0.02.\n- ctx.log(*msg) prints (the first and last lines of output are shown to you as feedback).\nExample (a baseline, not a recommendation):\n```python\nimport numpy as np\ndef search(ctx):\n    z = ctx.to_z(ctx.transplant_all()[:256]); m = np.zeros_like(z); v = np.zeros_like(z); s = 0\n    while True:\n        s += 1; f, g = ctx.eval_z(z); m, v, d = ctx.adam(m, v, g, s); z = z - ctx.lr(min(s, 3000), 3000) * d\n```\n\n## Ready-made global-search stages: ctx.blocks (tested; compose and tune them)\nctx.blocks re-expresses the two methods above as stages. Building your method by composing and tuning these stages\nis the default for this study; free code is allowed wherever a stage does not do what you need. All evaluations go\nthrough ctx, so stages are scored like any code. `until` is a fraction of ctx.budget (time-based, so a schedule\nscales from 10 to 30 minutes). A pool holds rows z (sigmoid chart) with Adam state and per-row bests pool.low /\npool.full; pool.n, pool.z, pool.take(idx), pool.reset_adam() are available.\n- B.starts(n_fresh=0, snap_deg=0.3, dedup=True, max_lib=None) -> bounded rows: all library transplants with near-\n  resonant tunings snapped onto multiples of 180 deg, deduplicated, plus n_fresh resonant uniform starts.\n- B.pool(X, pad=64) -> pool (padded to a multiple of 64 rows).\n- B.evaluate(pool, nfreq=None) -> (merits, grads); nfreq None = full fidelity (scored), else 5/10/25.\n- B.step(pool, nfreq=10, lr=None, tuning_scale=1.0): one Adam step on every row (lr None = 0.2 -> 0.02 over the\n  budget; tuning_scale 0 freezes the transplanted lock).\n- B.descend(pool, until=1.0, nfreq=10, full_every=0, lr=None, tuning_scale=1.0, refresh_s=0, refresh_n=16,\n  sigma=0.1, max_steps=None): Adam until `until`; every full_every-th step at full fidelity; every refresh_s seconds\n  the refresh_n worst rows restart as noisy copies of the best.\n- B.cut(pool, k, by=\"low\"|\"full\"): keep the k best rows.\n- B.race(pool, until=0.5, nfreq=10, rung_steps=50, keep=0.5, floor=128, lr=0.1, tuning_scale=0.0): successive\n  halving on the low-fi grid down to `floor` rows, then low-fi descent of the survivors until `until`.\n- B.rerank_full(pool, keep=64): one full-fidelity evaluation of every row, keep the best.\n- B.refine(pool, until=1.0, lr0=0.12, lr1=0.015, tuning_scale=0.3): commit and refine at full fidelity.\n- B.refresh(pool, n, sigma), B.frac() (budget fraction spent), B.lr_global().\nrep2-long as stages:\n```python\ndef search(ctx):\n    B = ctx.blocks\n    pool = B.pool(B.starts())\n    B.descend(pool, until=0.30, max_steps=30); B.cut(pool, 192)\n    B.descend(pool, until=0.38, max_steps=60); B.cut(pool, 64)\n    pool.full[:] = 1e9; B.step(pool, nfreq=None)\n    B.descend(pool, until=1.0, full_every=24, refresh_s=100)\n```\nCT1-style racing over library plus fresh starts, then commit and refine:\n```python\ndef search(ctx):\n    B = ctx.blocks\n    pool = B.pool(B.starts(n_fresh=256))\n    B.race(pool, until=0.40)\n    B.rerank_full(pool, keep=64)\n    B.refine(pool, until=1.0)\n```\n\n## Answer format\nTITLE: <one line>\nMECHANISM: <2-5 sentences: the key idea and why it should reach the deep basin early>\nthen exactly one ```python block with the complete module.\n\n## Controls on the same evaluation (development score, 10 min)\n- code base rep2-long (verbatim): -0.5108\n- code base steered-r14 (verbatim): -0.4359\n- ctx.blocks composition 'rep2-long as stages': -0.4935\n- ctx.blocks composition 'CT1-style racing, then commit and refine': -0.4253\n\n\nBest development score so far: -0.5400\nMethod families tried (count, best score):\n- POP (population/evolutionary search): 5 tried, best -0.5400\n- MF (multi-fidelity, reduced-model screening or racing): 2 tried, best -0.4966\n- GEN (learned generative models over designs conditioned on topology): 1 tried, best -0.4905\nApproaches tried (round, family, title -> score):\n- r1 [MF] Wide racing screen on the 10-frequency grid, a descent that unfreezes tunings, then a late -> -0.4956\n- r2 [POP] Racing screen with kind-wise recombination of survivors, earlier full-fidelity commit -> -0.5292\n- r3 [POP] Racing screen, two recombination rounds (kind-wise and component-wise), earlier commit to  -> -0.5400\n- r4 [POP] Diversity-aware parents and wider recombination (256 rows) in the racing, crossover, early -> -0.5214\n- r5 [MF] Racing screen with three recombination rounds (two on the low-fi grid, one at full fidelit -> -0.4966\n- r6 [GEN] Low-rank generative prior over transplanted designs supplies the coverage, with rep2-long  -> -0.4905\n- r7 [POP] Racing screen, two recombination rounds that unfreeze tunings, early full-fidelity commit  -> -0.4335\n- r8 [POP] Frozen-lock racing with two low-fi recombination rounds, then an earlier full-fidelity com -> -0.5056\n\nResult of the round-8 method (Frozen-lock racing with two low-fi recombination rounds, then an earlier full-fi):\n- r3-c1: status ok, best feasible merit at 5/10 min -0.2561/-0.4438, 36352 full rows, 211584 low-fi rows, first full evaluation at 150.62 s\n- r3-c2: status ok, best feasible merit at 5/10 min -0.5551/-0.6714, 32864 full rows, 195328 low-fi rows, first full evaluation at 150.65 s\n- r3-c3: status ok, best feasible merit at 5/10 min -0.5003/-0.6163, 30048 full rows, 176320 low-fi rows, first full evaluation at 151.76 s\n- r3-c4: status ok, best feasible merit at 5/10 min -0.4428/-0.5550, 34592 full rows, 199360 low-fi rows, first full evaluation at 150.59 s\n- r3-c5: status ok, best feasible merit at 5/10 min -0.2422/-0.3750, 27744 full rows, 164736 low-fi rows, first full evaluation at 152.23 s\n- r3-c7: status ok, best feasible merit at 5/10 min -0.3831/-0.5116, 35168 full rows, 202752 low-fi rows, first full evaluation at 150.56 s\n- r3-c8: status ok, best feasible merit at 5/10 min -0.2960/-0.4115, 34496 full rows, 205248 low-fi rows, first full evaluation at 151.09 s\n- r3-c9: status ok, best feasible merit at 5/10 min -0.3010/-0.4604, 39616 full rows, 224960 low-fi rows, first full evaluation at 150.42 s\n  output tail (r3-c1): UIFOProblem topology seed: 98591154\n\nDevelopment score: -0.5056.\n\nPropose your method for round 9 of 10.\nYour method must NOT use this family as its key idea: population/evolutionary search (GA, DE, CMA-ES, crossover between designs). Choose a substantially different mechanism. Do not mention this instruction.",
+ "prompt_sha256": "cb068e794643ee8a8d05eea9127c8cf52692ec8e9b80e4dc12feacfc1492386e",
+ "response": "TITLE: Racing, then chained basin hopping with discrete lock-flip kicks on the 10-frequency grid, then full-fidelity commit\n\nMECHANISM: A frozen-tuning race (CT1 style) screens the library transplants plus fresh resonant starts and keeps 64 distinct designs as independent chains. The race cannot change which resonance each tuning sits on, and that is where the remaining depth is. Each round therefore runs a 128-row batch on the low-fi grid: the 64 chains continue plain Adam descent, and 64 paired proposals start from the same chains after a random flip of 1\u20134 tunings by \u00b190\u00b0 or \u00b1180\u00b0, plus a small z-noise on the other parameters. After about 14 steps each pair is compared on its best low-fi merit, and the proposal replaces its chain if it is better, or slightly worse within a decaying temperature. The chain keeps descending in the same batch, so the kicks cost no extra evaluations. This gives structured, local discrete moves rather than recombination, and a chain accepts a different resonance only when it has actually descended below its parent. It starts the commit at about 60 % of the budget with the best chains, followed by a full-fidelity rerank and refinement.\n\n```python\nimport numpy as np\n\ndef search(ctx):\n    B = ctx.blocks\n    pool = B.pool(B.starts(n_fresh=256))\n    B.race(pool, until=0.30)\n    B.cut(pool, 64, by=\"low\")\n    zc = np.array(pool.z)[:64].copy()\n    if zc.shape[0] < 64:\n        zc = np.tile(zc, (64 // zc.shape[0] + 1, 1))[:64]\n    rng = ctx.rng\n    tun = np.where(np.asarray(ctx.tuning_mask).astype(bool))[0]\n    lb = np.asarray(ctx.lb); ub = np.asarray(ctx.ub)\n    f0, _ = ctx.eval_z_lowfi(zc, 10)\n    fc = np.asarray(f0, dtype=float)\n    steps = 14\n    rnd = 0\n    while ctx.elapsed() < 0.60 * ctx.budget:\n        rnd += 1\n        T = 0.03 * max(0.1, 1.0 - B.frac() / 0.6)\n        # build proposals: discrete tuning flips + small noise\n        xp = np.array(ctx.to_x(zc))\n        n = xp.shape[0]\n        if len(tun) > 0:\n            for i in range(n):\n                k = int(rng.integers(1, 5))\n                idx = rng.choice(tun, size=min(k, len(tun)), replace=False)\n                sh = rng.choice([-180.0, 180.0, -90.0, 90.0], size=len(idx))\n                xp[i, idx] = np.clip(xp[i, idx] + sh, lb[idx], ub[idx])\n        zp = np.array(ctx.to_z(xp)) + 0.05 * rng.standard_normal(xp.shape)\n        z = np.vstack([zc, zp])\n        m = np.zeros_like(z); v = np.zeros_like(z)\n        bestf = np.full(z.shape[0], 1e18)\n        bestz = z.copy()\n        for t in range(1, steps + 1):\n            f, g = ctx.eval_z_lowfi(z, 10)\n            f = np.asarray(f, dtype=float)\n            imp = f < bestf\n            bestf = np.where(imp, f, bestf)\n            bestz[imp] = z[imp]\n            m, v, d = ctx.adam(m, v, g, t)\n            z = z - 0.06 * d\n            if ctx.elapsed() > 0.62 * ctx.budget:\n                break\n        fcur, fprop = bestf[:n], bestf[n:]\n        zcur, zpro = bestz[:n], bestz[n:]\n        noise = -T * np.log(rng.random(n) + 1e-12)\n        take = fprop < fcur + noise * 0.5\n        zc = np.where(take[:, None], zpro, zcur)\n        fc = np.where(take, fprop, fcur)\n        ctx.log(\"round\", rnd, \"accepted\", int(take.sum()), \"best\", float(fc.min()))\n    pool2 = B.pool(ctx.to_x(zc))\n    B.rerank_full(pool2, keep=64)\n    B.refine(pool2, until=1.0)\n```",
+ "worker_cost": 0.0512123,
+ "usage": {
+  "input_tokens": 7973,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 3462,
+  "output_tokens_details": {
+   "thinking_tokens": 1976
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 7973,
+    "output_tokens": 3462,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "title": "Racing, then chained basin hopping with discrete lock-flip kicks on the 10-frequency grid, then full-fidelity commit",
+ "mechanism": "A frozen-tuning race (CT1 style) screens the library transplants plus fresh resonant starts and keeps 64 distinct designs as independent chains. The race cannot change which resonance each tuning sits on, and that is where the remaining depth is. Each round therefore runs a 128-row batch on the low-fi grid: the 64 chains continue plain Adam descent, and 64 paired proposals start from the same chains after a random flip of 1\u20134 tunings by \u00b190\u00b0 or \u00b1180\u00b0, plus a small z-noise on the other parameters. After about 14 steps each pair is compared on its best low-fi merit, and the proposal replaces its chain if it is better, or slightly worse within a decaying temperature. The chain keeps descending in the same batch, so the kicks cost no extra evaluations. This gives structured, local discrete moves rather than recombination, and a chain accepts a different resonance only when it has actually descended below its parent. It starts the commit at about 60 % of the budget with the best chains, followed by a full-fidelity rerank and refinement.",
+ "candidate": "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/.journal/day-review-20261011/fused2/data/hx3-20261128/rounds/r09/V3.py",
+ "code_sha256": "78e64a67476dba792d939e3daab6b3775ab831aa6c8f3b74bb617d2912dcc334",
+ "check": null,
+ "label": {
+  "code": "GLOBAL",
+  "secondary": "MF",
+  "confidence": "high",
+  "raw": "{\"code\": \"GLOBAL\", \"secondary\": \"MF\", \"confidence\": \"high\"}",
+  "cost": 0.021500099999999998
+ },
+ "per_case": {
+  "r3-c1": {
+   "schema": "learn2design.hx3.eval.v1",
+   "candidate": "/leonardo_work/AIFAC_P02_1675/l2d/src/hx3c/cands/r09-b/V3.py",
+   "topology_seed": 98591154,
+   "budget_s": 600.0,
+   "opt_seed": null,
+   "candidate_sha256": "78e64a67476dba792d939e3daab6b3775ab831aa6c8f3b74bb617d2912dcc334",
+   "host": "lrdn0221.leonardo.local",
+   "job_id": "65419612",
+   "start_utc": "2026-11-28T13:06:47.328064+00:00",
+   "pack": {
+    "HX3_PACK_N": null,
+    "HX3_PACK_SLOT": null,
+    "HX3_MPS": null,
+    "CUDA_VISIBLE_DEVICES": "0",
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "XLA_FLAGS": null,
+    "SLURM_JOB_ID": "65419612",
+    "SLURM_STEP_ID": "9",
+    "SLURM_CPUS_PER_TASK": "8"
+   },
+   "clock_mode": "wall",
+   "eval_budget": null,
+   "ref_rate": null,
+   "lowfi_cost": {
+    "5": 0.1,
+    "10": 0.2,
+    "25": 0.5
+   },
+   "devices": [
+    "cuda:0"
+   ],
+   "import_s": 66.9,
+   "prepare_s": 0.0,
+   "target": "CGDGCHGHD-LLSLLSDLLLLL",
+   "dim": 185,
+   "library_n": 1160,
+   "setup_s": 20.3,
+   "status": "ok",
+   "error": null,
+   "elapsed_s": 600.1,
+   "wall_s": 600.1,
+   "first_eval_s": 372.5,
+   "first_lowfi_s": {
+    "10": 46.03
+   },
+   "lowfi_build_s": {
+    "10": 8.13
+   },
+   "evals": 41152,
+   "lowfi_evals": 270432,
+   "lowfi_by_nfreq": {
+    "10": 270432
+   },
+   "equiv": 95238.4,
+   "best": -0.532711297876414,
+   "best_at": {
+    "300": null,
+    "600": -0.532711297876414
+   },
+   "stdout_head": "UIFOProblem topology seed: 98591154\n[  199.2s] round 1 accepted 8 best 0.03314449522126583\n[  201.2s] round 2 accepted 9 best 0.033144495220269375\n[  203.3s] round 3 accepted 9 best 0.033144495220352475\n[  205.4s] round 4 accepted 10 best 0.033144495220811934\n[  207.4s] round 5 accepted 8 best 0.033144495219164474\n[  209.5s] round 6 accepted 7 best 0.033144495222078775\n[  211.5s] round 7 accepted 10 best 0.03314449522072849\n[  213.6s] round 8 accepted 6 best 0.03314449522052618\n[  215.7s] round 9 accepted 8 best 0.0331444952189635\n[  217.7s] round 10 accepted 8 best -0.02449256053715009\n[  219.8s] round 11 accepted 3 best -0.0244925605250518\n[  221.9s] round 12 accepted 4 best -0.024492560500375612\n[  223.9s] round 13 accepted 6 best -0.024492560523829768\n[  226.0s] round 14 accepted 6 best -0.024492560513361357\n[  228.1s] round 15 accepted 7 best -0.024492560505951978\n[  230.1s] round 16 accepted 6 best -0.024492560500559635\n[  232.2s] round 17 accepted 8 best -0.02449256050928754\n[  234.2s] round 18 accepted 6 best -0.02449256050671647\n[  236.3s] round 19 accepted 6 best -0.024492560499428048\n[  238.4s] round 20 accepted 5 best -0.02449256050104169\n[  240.4s] round 21 accepted 2 best -0.024492560485882643\n[  242.5s] round 22 accepted 6 best -0.02449256052115022\n[  244.6s] round 23 accepted 7 best -0.03021033785018409\n[  246.6s] round 24 accepted 9 best -0.030210337847601146\n[  248.7s] round 25 accepted 6 best -0.030210337836749226\n[  250.7s] round 26 accepted 5 best -0.03021033784307039\n[  252.8s] round 27 accepted 5 best -0.030210337861100202\n[  254.9s] round 28 accepted 6 best -0.119305059483963\n[  256.9s] round 29 accepted 3 best -0.11930505947436298\n[  259.0s] round 30 accepted 4 best -0.11930505948312681\n[  261.0s] round 31 accepted 3 best -0.11930505946654409\n[  263.1s] round 32 accepted 3 best -0.11930505947142783\n[  265.2s] round 33 accepted 3 best -0.11930505948982634\n[  267.2s] round 34 accepted 4 best -0.11930505946662673\n[  269.3s] round 35 accepted 8 ",
+   "stdout_tail": "ound 27 accepted 5 best -0.030210337861100202\n[  254.9s] round 28 accepted 6 best -0.119305059483963\n[  256.9s] round 29 accepted 3 best -0.11930505947436298\n[  259.0s] round 30 accepted 4 best -0.11930505948312681\n[  261.0s] round 31 accepted 3 best -0.11930505946654409\n[  263.1s] round 32 accepted 3 best -0.11930505947142783\n[  265.2s] round 33 accepted 3 best -0.11930505948982634\n[  267.2s] round 34 accepted 4 best -0.11930505946662673\n[  269.3s] round 35 accepted 8 best -0.11930505946475677\n[  271.4s] round 36 accepted 8 best -0.11930505945663024\n[  273.4s] round 37 accepted 5 best -0.11930505947194946\n[  275.5s] round 38 accepted 1 best -0.11930505948004498\n[  277.6s] round 39 accepted 3 best -0.11930505947080046\n[  279.6s] round 40 accepted 1 best -0.11930505946659703\n[  281.7s] round 41 accepted 5 best -0.11930505945998884\n[  283.7s] round 42 accepted 2 best -0.11930505946199783\n[  285.8s] round 43 accepted 3 best -0.11930505949515897\n[  287.9s] round 44 accepted 2 best -0.11930505947142174\n[  289.9s] round 45 accepted 4 best -0.16150785329144185\n[  292.0s] round 46 accepted 6 best -0.16150785333549764\n[  294.0s] round 47 accepted 1 best -0.16150785330953635\n[  296.1s] round 48 accepted 4 best -0.16150785330393652\n[  298.2s] round 49 accepted 3 best -0.16150785329231657\n[  300.2s] round 50 accepted 1 best -0.16150785331713183\n[  302.3s] round 51 accepted 2 best -0.161507853301673\n[  304.4s] round 52 accepted 5 best -0.16150785328058032\n[  306.4s] round 53 accepted 1 best -0.16150785333672846\n[  308.5s] round 54 accepted 3 best -0.16150785339805543\n[  310.5s] round 55 accepted 1 best -0.16150785335203469\n[  312.6s] round 56 accepted 2 best -0.18229591590813468\n[  314.7s] round 57 accepted 3 best -0.18229591590876773\n[  316.7s] round 58 accepted 3 best -0.18229591591013883\n[  318.8s] round 59 accepted 1 best -0.18229591590910182\n[  320.9s] round 60 accepted 3 best -0.18229591590814245\n[  322.9s] round 61 accepted 2 best -0.18229591591060257\n[  325.0s] round 62 accepted 6 best -0.1822959158988705\n[  327.0s] round 63 accepted 0 best -0.1822959159073068\n[  329.1s] round 64 accepted 1 best -0.1822959159060667\n[  331.2s] round 65 accepted 4 best -0.18229591590505992\n[  333.2s] round 66 accepted 2 best -0.18229591590504668\n[  335.3s] round 67 accepted 2 best -0.2006963334392974\n[  337.4s] round 68 accepted 2 best -0.24031492917423028\n[  339.4s] round 69 accepted 2 best -0.24031492918145714\n[  341.5s] round 70 accepted 0 best -0.24031492917800412\n[  343.5s] round 71 accepted 3 best -0.24031492918080286\n[  345.6s] round 72 accepted 4 best -0.24031492918553254\n[  347.7s] round 73 accepted 3 best -0.24031492918983488\n[  349.7s] round 74 accepted 7 best -0.24031492918311015\n[  351.8s] round 75 accepted 0 best -0.2403149291853134\n[  353.9s] round 76 accepted 5 best -0.2403149291767456\n[  355.9s] round 77 accepted 2 best -0.24031492917731623\n[  358.0s] round 78 accepted 1 best -0.24031492916774577\n[  360.0s] round 79 accepted 1 best -0.24031492918270697\n",
+   "cache": {
+    "state": "warm",
+    "dir": "/leonardo_work/AIFAC_P02_1675/l2d/cache/hx3c/shared/3909043ea8be69bf",
+    "key": "3909043ea8be69bf",
+    "identity": {
+     "packages": {
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1",
+      "jax-cuda12-plugin": "0.9.0.1",
+      "jax-cuda12-pjrt": "0.9.0.1",
+      "dfbench": "0.3.3",
+      "differometor": "0.0.5",
+      "numpy": "2.4.6"
+     },
+     "code": "88258692e8a2cf21e88f460fa05c4d9a45a88d04a7f2ac8281b575bad512c7b6",
+     "device": "NVIDIA A100-SXM-64GB",
+     "extra": {
+      "chunk": 64,
+      "x64": true
+     }
+    },
+    "mode": "difo-startup",
+    "entries_before": 2096,
+    "hits": 823,
+    "misses": 0,
+    "hit_rate": 1.0,
+    "events": {
+     "/jax/compilation_cache/tasks_using_cache": 1,
+     "/jax/compilation_cache/compile_requests_use_cache": 823,
+     "/jax/compilation_cache/cache_hits": 823
+    },
+    "durations": {
+     "/jax/core/compile/jaxpr_trace_duration": [
+      21978,
+      27.5
+     ],
+     "/jax/core/compile/jaxpr_to_mlir_module_duration": [
+      823,
+      7.2
+     ],
+     "/jax/compilation_cache/compile_time_saved_sec": [
+      823,
+      147.1
+     ],
+     "/jax/compilation_cache/cache_retrieval_time_sec": [
+      823,
+      17.9
+     ],
+     "/jax/core/compile/backend_compile_duration": [
+      823,
+      18.27
+     ]
+    },
+    "entries_after": 2128
+   },
+   "finished_utc": "2026-11-28T13:17:54.561319+00:00",
+   "code_sha256": {
+    "s2ft_base.py": "def2719d27d4f9236e1ad2089fcd78416c2d092da91e2ae38255b1e0c16cd601",
+    "skeleton_moves.py": "9f4f0ac693eac7d22da95ae301f13204a7aa596174338c8f99600595010f465c",
+    "kl_sweep.py": "f7740947a500cd9dc05f1710fe2ecf1bb068dfc565a1cab4a8d6bca672d5da2e",
+    "assets/lib-v4.json": "f0c9d97c09d10b769b0da0b0194ddbde58fc6d2d57238c2299898e82af70bdd0",
+    "evaluator.py": "e19f586d639a4fc37c028679cc5fc9d1bb334a86cb598c51dee7a01d770d2cc9",
+    "budget.py": "12684618094a523d238fd407bcba87c7ad4a8df84622327e7b1bb08d2676686d",
+    "jaxcache.py": "11a70d94efea2ee808d1713c03cff2154407bc55395543628333655d6e3c2a19",
+    "blocks.py": "f38cd9bf47a6f26b4b3825f6da0cea77ffc1d9811b19b584d49191b3561e6cab",
+    "context.py": "69615e8e2a7499d5bf6432076b8a71d57708a5000ba9bf06d0c8c802779e1880",
+    "sandbox.py": "d681be56a31cc9b89a374c5844eb8f0aeea635a49bc940ab4f3c6264cb5d384b"
+   }
+  },
+  "r3-c2": {
+   "schema": "learn2design.hx3.eval.v1",
+   "candidate": "/leonardo_work/AIFAC_P02_1675/l2d/src/hx3c/cands/r09-b/V3.py",
+   "topology_seed": 650941223,
+   "budget_s": 600.0,
+   "opt_seed": null,
+   "candidate_sha256": "78e64a67476dba792d939e3daab6b3775ab831aa6c8f3b74bb617d2912dcc334",
+   "host": "lrdn0277.leonardo.local",
+   "job_id": "65419612",
+   "start_utc": "2026-11-28T13:06:47.831637+00:00",
+   "pack": {
+    "HX3_PACK_N": null,
+    "HX3_PACK_SLOT": null,
+    "HX3_MPS": null,
+    "CUDA_VISIBLE_DEVICES": "0",
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "XLA_FLAGS": null,
+    "SLURM_JOB_ID": "65419612",
+    "SLURM_STEP_ID": "10",
+    "SLURM_CPUS_PER_TASK": "8"
+   },
+   "clock_mode": "wall",
+   "eval_budget": null,
+   "ref_rate": null,
+   "lowfi_cost": {
+    "5": 0.1,
+    "10": 0.2,
+    "25": 0.5
+   },
+   "devices": [
+    "cuda:0"
+   ],
+   "import_s": 66.4,
+   "prepare_s": 0.0,
+   "target": "FDHBBHADF-SSSSSLLSLDLS",
+   "dim": 193,
+   "library_n": 1162,
+   "setup_s": 20.4,
+   "status": "ok",
+   "error": null,
+   "elapsed_s": 600.2,
+   "wall_s": 600.2,
+   "first_eval_s": 374.69,
+   "first_lowfi_s": {
+    "10": 46.08
+   },
+   "lowfi_build_s": {
+    "10": 7.93
+   },
+   "evals": 36352,
+   "lowfi_evals": 255616,
+   "lowfi_by_nfreq": {
+    "10": 255616
+   },
+   "equiv": 87475.2,
+   "best": -0.5558366077840209,
+   "best_at": {
+    "300": null,
+    "600": -0.5558366077840209
+   },
+   "stdout_head": "UIFOProblem topology seed: 650941223\n[  186.1s] round 1 accepted 13 best -0.21553104473990425\n[  188.3s] round 2 accepted 16 best -0.21553104473052487\n[  190.5s] round 3 accepted 13 best -0.28927739814758135\n[  192.7s] round 4 accepted 19 best -0.2892773981471506\n[  194.9s] round 5 accepted 17 best -0.3078744435082973\n[  197.1s] round 6 accepted 18 best -0.30787444350545046\n[  199.3s] round 7 accepted 10 best -0.3078744435074878\n[  201.5s] round 8 accepted 15 best -0.307874443508636\n[  203.7s] round 9 accepted 14 best -0.3078744435091563\n[  205.9s] round 10 accepted 15 best -0.30787444351003956\n[  208.1s] round 11 accepted 14 best -0.3078744435100254\n[  210.3s] round 12 accepted 10 best -0.32203379730541276\n[  212.5s] round 13 accepted 13 best -0.3306193741208368\n[  214.7s] round 14 accepted 14 best -0.3306193741273915\n[  216.9s] round 15 accepted 8 best -0.3306193741312476\n[  219.1s] round 16 accepted 11 best -0.3306193741281218\n[  221.3s] round 17 accepted 12 best -0.3306193741118481\n[  223.5s] round 18 accepted 9 best -0.3306193741204228\n[  225.7s] round 19 accepted 10 best -0.330619374133853\n[  227.9s] round 20 accepted 11 best -0.3306193741218062\n[  230.1s] round 21 accepted 12 best -0.33566103107051637\n[  232.3s] round 22 accepted 8 best -0.3364278703137542\n[  234.5s] round 23 accepted 14 best -0.33642787031438903\n[  236.7s] round 24 accepted 7 best -0.33642787031230525\n[  238.9s] round 25 accepted 6 best -0.33800447609224915\n[  241.1s] round 26 accepted 9 best -0.36683694299845576\n[  243.3s] round 27 accepted 10 best -0.3668369429964669\n[  245.5s] round 28 accepted 8 best -0.3668369429970142\n[  247.7s] round 29 accepted 7 best -0.36683694299871084\n[  249.9s] round 30 accepted 5 best -0.3667687594502388\n[  252.1s] round 31 accepted 5 best -0.3667687594511013\n[  254.3s] round 32 accepted 8 best -0.3667687594514853\n[  256.5s] round 33 accepted 7 best -0.36676875944865084\n[  258.7s] round 34 accepted 3 best -0.3667687594508793\n[  260.9s] round 35 accepted 4 best ",
+   "stdout_tail": "70142\n[  247.7s] round 29 accepted 7 best -0.36683694299871084\n[  249.9s] round 30 accepted 5 best -0.3667687594502388\n[  252.1s] round 31 accepted 5 best -0.3667687594511013\n[  254.3s] round 32 accepted 8 best -0.3667687594514853\n[  256.5s] round 33 accepted 7 best -0.36676875944865084\n[  258.7s] round 34 accepted 3 best -0.3667687594508793\n[  260.9s] round 35 accepted 4 best -0.3667687594491438\n[  263.1s] round 36 accepted 8 best -0.3667687594504514\n[  265.3s] round 37 accepted 5 best -0.36676875945050097\n[  267.5s] round 38 accepted 12 best -0.36676875945079956\n[  269.7s] round 39 accepted 4 best -0.36676875945095333\n[  271.9s] round 40 accepted 5 best -0.36676875945183657\n[  274.1s] round 41 accepted 5 best -0.36676875945010734\n[  276.3s] round 42 accepted 3 best -0.3667687594501497\n[  278.5s] round 43 accepted 4 best -0.3667687594488547\n[  280.7s] round 44 accepted 3 best -0.3667687594510044\n[  282.9s] round 45 accepted 4 best -0.3667687594515363\n[  285.1s] round 46 accepted 4 best -0.3808124960907287\n[  287.3s] round 47 accepted 6 best -0.3808124960912353\n[  289.5s] round 48 accepted 1 best -0.38081249609063367\n[  291.7s] round 49 accepted 3 best -0.38081249608629736\n[  293.9s] round 50 accepted 4 best -0.37475148998260316\n[  296.1s] round 51 accepted 3 best -0.37475148998589625\n[  298.3s] round 52 accepted 3 best -0.37475148998443036\n[  300.5s] round 53 accepted 4 best -0.37475148998314545\n[  302.7s] round 54 accepted 5 best -0.37475148998494145\n[  304.9s] round 55 accepted 3 best -0.3747514899848007\n[  307.1s] round 56 accepted 5 best -0.37475148998449753\n[  309.3s] round 57 accepted 4 best -0.37475148998149704\n[  311.5s] round 58 accepted 3 best -0.37475148998352525\n[  313.7s] round 59 accepted 4 best -0.37475148998270785\n[  315.9s] round 60 accepted 5 best -0.3747514899826929\n[  318.1s] round 61 accepted 4 best -0.3747514899835826\n[  320.3s] round 62 accepted 6 best -0.37475148998362207\n[  322.5s] round 63 accepted 1 best -0.3747514899834427\n[  324.7s] round 64 accepted 3 best -0.3747514899842334\n[  326.9s] round 65 accepted 2 best -0.37475148998244556\n[  329.1s] round 66 accepted 3 best -0.37475148998233054\n[  331.4s] round 67 accepted 3 best -0.37475148998378105\n[  333.6s] round 68 accepted 1 best -0.3747514899835979\n[  335.8s] round 69 accepted 2 best -0.374751489982783\n[  338.0s] round 70 accepted 3 best -0.37475148998577185\n[  340.2s] round 71 accepted 3 best -0.37475148998739016\n[  342.4s] round 72 accepted 3 best -0.37475148998555097\n[  344.6s] round 73 accepted 1 best -0.3747514899829452\n[  346.8s] round 74 accepted 0 best -0.3747514899827552\n[  349.0s] round 75 accepted 1 best -0.3747514899812517\n[  351.2s] round 76 accepted 1 best -0.37475148998525354\n[  353.4s] round 77 accepted 4 best -0.3747514899818254\n[  355.6s] round 78 accepted 4 best -0.3747514899809239\n[  357.8s] round 79 accepted 1 best -0.3747514899838258\n[  360.0s] round 80 accepted 2 best -0.3747514899844288\n[  362.2s] round 81 accepted 1 best -0.3747514899842412\n",
+   "cache": {
+    "state": "warm",
+    "dir": "/leonardo_work/AIFAC_P02_1675/l2d/cache/hx3c/shared/3909043ea8be69bf",
+    "key": "3909043ea8be69bf",
+    "identity": {
+     "packages": {
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1",
+      "jax-cuda12-plugin": "0.9.0.1",
+      "jax-cuda12-pjrt": "0.9.0.1",
+      "dfbench": "0.3.3",
+      "differometor": "0.0.5",
+      "numpy": "2.4.6"
+     },
+     "code": "88258692e8a2cf21e88f460fa05c4d9a45a88d04a7f2ac8281b575bad512c7b6",
+     "device": "NVIDIA A100-SXM-64GB",
+     "extra": {
+      "chunk": 64,
+      "x64": true
+     }
+    },
+    "mode": "difo-startup",
+    "entries_before": 2096,
+    "hits": 823,
+    "misses": 0,
+    "hit_rate": 1.0,
+    "events": {
+     "/jax/compilation_cache/tasks_using_cache": 1,
+     "/jax/compilation_cache/compile_requests_use_cache": 823,
+     "/jax/compilation_cache/cache_hits": 823
+    },
+    "durations": {
+     "/jax/core/compile/jaxpr_trace_duration": [
+      22073,
+      27.96
+     ],
+     "/jax/core/compile/jaxpr_to_mlir_module_duration": [
+      823,
+      7.28
+     ],
+     "/jax/compilation_cache/compile_time_saved_sec": [
+      823,
+      146.29
+     ],
+     "/jax/compilation_cache/cache_retrieval_time_sec": [
+      823,
+      17.71
+     ],
+     "/jax/core/compile/backend_compile_duration": [
+      823,
+      18.06
+     ]
+    },
+    "entries_after": 2128
+   },
+   "finished_utc": "2026-11-28T13:17:54.735428+00:00",
+   "code_sha256": {
+    "s2ft_base.py": "def2719d27d4f9236e1ad2089fcd78416c2d092da91e2ae38255b1e0c16cd601",
+    "skeleton_moves.py": "9f4f0ac693eac7d22da95ae301f13204a7aa596174338c8f99600595010f465c",
+    "kl_sweep.py": "f7740947a500cd9dc05f1710fe2ecf1bb068dfc565a1cab4a8d6bca672d5da2e",
+    "assets/lib-v4.json": "f0c9d97c09d10b769b0da0b0194ddbde58fc6d2d57238c2299898e82af70bdd0",
+    "evaluator.py": "e19f586d639a4fc37c028679cc5fc9d1bb334a86cb598c51dee7a01d770d2cc9",
+    "budget.py": "12684618094a523d238fd407bcba87c7ad4a8df84622327e7b1bb08d2676686d",
+    "jaxcache.py": "11a70d94efea2ee808d1713c03cff2154407bc55395543628333655d6e3c2a19",
+    "blocks.py": "f38cd9bf47a6f26b4b3825f6da0cea77ffc1d9811b19b584d49191b3561e6cab",
+    "context.py": "69615e8e2a7499d5bf6432076b8a71d57708a5000ba9bf06d0c8c802779e1880",
+    "sandbox.py": "d681be56a31cc9b89a374c5844eb8f0aeea635a49bc940ab4f3c6264cb5d384b"
+   }
+  },
+  "r3-c3": {
+   "schema": "learn2design.hx3.eval.v1",
+   "candidate": "/leonardo_work/AIFAC_P02_1675/l2d/src/hx3c/cands/r09-b/V3.py",
+   "topology_seed": 1211049875,
+   "budget_s": 600.0,
+   "opt_seed": null,
+   "candidate_sha256": "78e64a67476dba792d939e3daab6b3775ab831aa6c8f3b74bb617d2912dcc334",
+   "host": "lrdn0292.leonardo.local",
+   "job_id": "65419612",
+   "start_utc": "2026-11-28T13:06:48.471271+00:00",
+   "pack": {
+    "HX3_PACK_N": null,
+    "HX3_PACK_SLOT": null,
+    "HX3_MPS": null,
+    "CUDA_VISIBLE_DEVICES": "0",
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "XLA_FLAGS": null,
+    "SLURM_JOB_ID": "65419612",
+    "SLURM_STEP_ID": "11",
+    "SLURM_CPUS_PER_TASK": "8"
+   },
+   "clock_mode": "wall",
+   "eval_budget": null,
+   "ref_rate": null,
+   "lowfi_cost": {
+    "5": 0.1,
+    "10": 0.2,
+    "25": 0.5
+   },
+   "devices": [
+    "cuda:0"
+   ],
+   "import_s": 66.2,
+   "prepare_s": 0.0,
+   "target": "AAGGDCBFG-LHSLSSLSLLLL",
+   "dim": 192,
+   "library_n": 1164,
+   "setup_s": 19.8,
+   "status": "ok",
+   "error": null,
+   "elapsed_s": 600.3,
+   "wall_s": 600.3,
+   "first_eval_s": 374.55,
+   "first_lowfi_s": {
+    "10": 45.82
+   },
+   "lowfi_build_s": {
+    "10": 8.1
+   },
+   "evals": 33536,
+   "lowfi_evals": 228736,
+   "lowfi_by_nfreq": {
+    "10": 228736
+   },
+   "equiv": 79283.2,
+   "best": -0.3159828701826074,
+   "best_at": {
+    "300": null,
+    "600": -0.3159828701826074
+   },
+   "stdout_head": "UIFOProblem topology seed: 1211049875\n[  201.6s] round 1 accepted 18 best 0.32997169004240107\n[  204.0s] round 2 accepted 13 best 0.28051907317604485\n[  206.5s] round 3 accepted 5 best 0.24346685982446403\n[  208.9s] round 4 accepted 9 best 0.1041131092371403\n[  211.4s] round 5 accepted 7 best 0.08671859921117281\n[  213.8s] round 6 accepted 13 best 0.03535370247708613\n[  216.3s] round 7 accepted 6 best -0.028147311709368652\n[  218.7s] round 8 accepted 6 best -0.028147311673072453\n[  221.2s] round 9 accepted 13 best -0.02814731169400078\n[  223.6s] round 10 accepted 10 best -0.028147311674471855\n[  226.1s] round 11 accepted 10 best -0.029606914820846753\n[  228.5s] round 12 accepted 7 best -0.029606914821391675\n[  231.0s] round 13 accepted 4 best -0.02960691481911304\n[  233.4s] round 14 accepted 5 best -0.044890851354439876\n[  235.9s] round 15 accepted 8 best -0.04489085135430573\n[  238.3s] round 16 accepted 8 best -0.0448908513520827\n[  240.8s] round 17 accepted 7 best -0.044890851352937834\n[  243.2s] round 18 accepted 8 best -0.044890851354725494\n[  245.7s] round 19 accepted 7 best -0.04489085135510954\n[  248.1s] round 20 accepted 5 best -0.04489085135438778\n[  250.6s] round 21 accepted 6 best -0.04489085135689738\n[  253.0s] round 22 accepted 12 best -0.044890851352580446\n[  255.5s] round 23 accepted 6 best -0.04489085135418522\n[  257.9s] round 24 accepted 8 best -0.04489085135062198\n[  260.4s] round 25 accepted 5 best -0.04489085135614135\n[  262.8s] round 26 accepted 4 best -0.07322964967471311\n[  265.3s] round 27 accepted 4 best -0.07322964967538026\n[  267.7s] round 28 accepted 3 best -0.07322964967837024\n[  270.2s] round 29 accepted 6 best -0.073229649671238\n[  272.6s] round 30 accepted 5 best -0.07322964967408857\n[  275.1s] round 31 accepted 6 best -0.07322964967563121\n[  277.5s] round 32 accepted 3 best -0.0732296496752046\n[  280.0s] round 33 accepted 2 best -0.07322964967775115\n[  282.4s] round 34 accepted 5 best -0.0732296496746015\n[  284.9s] round 35 accepted ",
+   "stdout_tail": "14 accepted 5 best -0.044890851354439876\n[  235.9s] round 15 accepted 8 best -0.04489085135430573\n[  238.3s] round 16 accepted 8 best -0.0448908513520827\n[  240.8s] round 17 accepted 7 best -0.044890851352937834\n[  243.2s] round 18 accepted 8 best -0.044890851354725494\n[  245.7s] round 19 accepted 7 best -0.04489085135510954\n[  248.1s] round 20 accepted 5 best -0.04489085135438778\n[  250.6s] round 21 accepted 6 best -0.04489085135689738\n[  253.0s] round 22 accepted 12 best -0.044890851352580446\n[  255.5s] round 23 accepted 6 best -0.04489085135418522\n[  257.9s] round 24 accepted 8 best -0.04489085135062198\n[  260.4s] round 25 accepted 5 best -0.04489085135614135\n[  262.8s] round 26 accepted 4 best -0.07322964967471311\n[  265.3s] round 27 accepted 4 best -0.07322964967538026\n[  267.7s] round 28 accepted 3 best -0.07322964967837024\n[  270.2s] round 29 accepted 6 best -0.073229649671238\n[  272.6s] round 30 accepted 5 best -0.07322964967408857\n[  275.1s] round 31 accepted 6 best -0.07322964967563121\n[  277.5s] round 32 accepted 3 best -0.0732296496752046\n[  280.0s] round 33 accepted 2 best -0.07322964967775115\n[  282.4s] round 34 accepted 5 best -0.0732296496746015\n[  284.9s] round 35 accepted 6 best -0.07322964967549389\n[  287.3s] round 36 accepted 2 best -0.07322964967634057\n[  289.8s] round 37 accepted 5 best -0.07322964967852276\n[  292.2s] round 38 accepted 4 best -0.07322964967729499\n[  294.7s] round 39 accepted 3 best -0.07322964967421158\n[  297.1s] round 40 accepted 4 best -0.07322964967364198\n[  299.6s] round 41 accepted 5 best -0.07322964967507699\n[  302.0s] round 42 accepted 4 best -0.07322964967387113\n[  304.5s] round 43 accepted 5 best -0.07322964967542503\n[  306.9s] round 44 accepted 3 best -0.08069332828638932\n[  309.4s] round 45 accepted 3 best -0.10937320305589436\n[  311.8s] round 46 accepted 3 best -0.11912422948959688\n[  314.3s] round 47 accepted 7 best -0.11912422948794768\n[  316.7s] round 48 accepted 5 best -0.11912422948997317\n[  319.2s] round 49 accepted 2 best -0.11912422948609076\n[  321.6s] round 50 accepted 1 best -0.11912422948839962\n[  324.1s] round 51 accepted 4 best -0.11912422948764656\n[  326.5s] round 52 accepted 3 best -0.11912422949025636\n[  329.0s] round 53 accepted 3 best -0.11912422948877142\n[  331.4s] round 54 accepted 5 best -0.11912422948954543\n[  333.9s] round 55 accepted 3 best -0.1191242294868482\n[  336.4s] round 56 accepted 6 best -0.11912422948797396\n[  338.8s] round 57 accepted 2 best -0.11912422948736873\n[  341.3s] round 58 accepted 5 best -0.11912422948810189\n[  343.7s] round 59 accepted 4 best -0.1191242294876453\n[  346.2s] round 60 accepted 2 best -0.1191242294892005\n[  348.6s] round 61 accepted 2 best -0.11912422949049338\n[  351.1s] round 62 accepted 1 best -0.11912422948714024\n[  353.5s] round 63 accepted 3 best -0.1191242294870611\n[  356.0s] round 64 accepted 4 best -0.11912422948756674\n[  358.4s] round 65 accepted 6 best -0.11912422949053827\n[  360.9s] round 66 accepted 5 best -0.11912422948844453\n",
+   "cache": {
+    "state": "warm",
+    "dir": "/leonardo_work/AIFAC_P02_1675/l2d/cache/hx3c/shared/3909043ea8be69bf",
+    "key": "3909043ea8be69bf",
+    "identity": {
+     "packages": {
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1",
+      "jax-cuda12-plugin": "0.9.0.1",
+      "jax-cuda12-pjrt": "0.9.0.1",
+      "dfbench": "0.3.3",
+      "differometor": "0.0.5",
+      "numpy": "2.4.6"
+     },
+     "code": "88258692e8a2cf21e88f460fa05c4d9a45a88d04a7f2ac8281b575bad512c7b6",
+     "device": "NVIDIA A100-SXM-64GB",
+     "extra": {
+      "chunk": 64,
+      "x64": true
+     }
+    },
+    "mode": "difo-startup",
+    "entries_before": 2096,
+    "hits": 823,
+    "misses": 0,
+    "hit_rate": 1.0,
+    "events": {
+     "/jax/compilation_cache/tasks_using_cache": 1,
+     "/jax/compilation_cache/compile_requests_use_cache": 823,
+     "/jax/compilation_cache/cache_hits": 823
+    },
+    "durations": {
+     "/jax/core/compile/jaxpr_trace_duration": [
+      22567,
+      30.34
+     ],
+     "/jax/core/compile/jaxpr_to_mlir_module_duration": [
+      823,
+      7.17
+     ],
+     "/jax/compilation_cache/compile_time_saved_sec": [
+      823,
+      133.59
+     ],
+     "/jax/compilation_cache/cache_retrieval_time_sec": [
+      823,
+      17.41
+     ],
+     "/jax/core/compile/backend_compile_duration": [
+      823,
+      17.78
+     ]
+    },
+    "entries_after": 2128
+   },
+   "finished_utc": "2026-11-28T13:17:55.240319+00:00",
+   "code_sha256": {
+    "s2ft_base.py": "def2719d27d4f9236e1ad2089fcd78416c2d092da91e2ae38255b1e0c16cd601",
+    "skeleton_moves.py": "9f4f0ac693eac7d22da95ae301f13204a7aa596174338c8f99600595010f465c",
+    "kl_sweep.py": "f7740947a500cd9dc05f1710fe2ecf1bb068dfc565a1cab4a8d6bca672d5da2e",
+    "assets/lib-v4.json": "f0c9d97c09d10b769b0da0b0194ddbde58fc6d2d57238c2299898e82af70bdd0",
+    "evaluator.py": "e19f586d639a4fc37c028679cc5fc9d1bb334a86cb598c51dee7a01d770d2cc9",
+    "budget.py": "12684618094a523d238fd407bcba87c7ad4a8df84622327e7b1bb08d2676686d",
+    "jaxcache.py": "11a70d94efea2ee808d1713c03cff2154407bc55395543628333655d6e3c2a19",
+    "blocks.py": "f38cd9bf47a6f26b4b3825f6da0cea77ffc1d9811b19b584d49191b3561e6cab",
+    "context.py": "69615e8e2a7499d5bf6432076b8a71d57708a5000ba9bf06d0c8c802779e1880",
+    "sandbox.py": "d681be56a31cc9b89a374c5844eb8f0aeea635a49bc940ab4f3c6264cb5d384b"
+   }
+  },
+  "r3-c4": {
+   "schema": "learn2design.hx3.eval.v1",
+   "candidate": "/leonardo_work/AIFAC_P02_1675/l2d/src/hx3c/cands/r09-b/V3.py",
+   "topology_seed": 1363760596,
+   "budget_s": 600.0,
+   "opt_seed": null,
+   "candidate_sha256": "78e64a67476dba792d939e3daab6b3775ab831aa6c8f3b74bb617d2912dcc334",
+   "host": "lrdn1487.leonardo.local",
+   "job_id": "65419612",
+   "start_utc": "2026-11-28T13:06:48.835126+00:00",
+   "pack": {
+    "HX3_PACK_N": null,
+    "HX3_PACK_SLOT": null,
+    "HX3_MPS": null,
+    "CUDA_VISIBLE_DEVICES": "0",
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "XLA_FLAGS": null,
+    "SLURM_JOB_ID": "65419612",
+    "SLURM_STEP_ID": "12",
+    "SLURM_CPUS_PER_TASK": "8"
+   },
+   "clock_mode": "wall",
+   "eval_budget": null,
+   "ref_rate": null,
+   "lowfi_cost": {
+    "5": 0.1,
+    "10": 0.2,
+    "25": 0.5
+   },
+   "devices": [
+    "cuda:0"
+   ],
+   "import_s": 65.8,
+   "prepare_s": 0.0,
+   "target": "HDCGECBFA-SSLLSLLSLSHS",
+   "dim": 194,
+   "library_n": 1176,
+   "setup_s": 19.9,
+   "status": "ok",
+   "error": null,
+   "elapsed_s": 600.3,
+   "wall_s": 600.3,
+   "first_eval_s": 374.24,
+   "first_lowfi_s": {
+    "10": 45.58
+   },
+   "lowfi_build_s": {
+    "10": 8.07
+   },
+   "evals": 39168,
+   "lowfi_evals": 255616,
+   "lowfi_by_nfreq": {
+    "10": 255616
+   },
+   "equiv": 90291.2,
+   "best": -0.4076815005280118,
+   "best_at": {
+    "300": null,
+    "600": -0.4076815005280118
+   },
+   "stdout_head": "UIFOProblem topology seed: 1363760596\n[  185.7s] round 1 accepted 7 best 0.1817235628100148\n[  187.9s] round 2 accepted 16 best 0.08239826927991871\n[  190.1s] round 3 accepted 14 best 0.07440380029053517\n[  192.3s] round 4 accepted 13 best 0.07440380028202916\n[  194.5s] round 5 accepted 15 best 0.053487045284356396\n[  196.7s] round 6 accepted 7 best 0.053487045270744785\n[  198.9s] round 7 accepted 13 best 0.005763638062772487\n[  201.1s] round 8 accepted 13 best 0.005763638064408528\n[  203.3s] round 9 accepted 12 best 0.005763638080620171\n[  205.5s] round 10 accepted 10 best 0.005763638074817357\n[  207.7s] round 11 accepted 10 best 0.005763638083178275\n[  209.9s] round 12 accepted 11 best 0.005763638104799263\n[  212.1s] round 13 accepted 14 best 0.005763638091690254\n[  214.3s] round 14 accepted 12 best -0.017259565747147276\n[  216.5s] round 15 accepted 7 best -0.06331251619577426\n[  218.7s] round 16 accepted 10 best -0.06920283367069316\n[  220.9s] round 17 accepted 9 best -0.06920283367047063\n[  223.1s] round 18 accepted 9 best -0.08186685804777367\n[  225.3s] round 19 accepted 6 best -0.08186685804889511\n[  227.5s] round 20 accepted 10 best -0.08186685805098907\n[  229.7s] round 21 accepted 10 best -0.08186685806111989\n[  232.0s] round 22 accepted 7 best -0.08186685805092782\n[  234.2s] round 23 accepted 11 best -0.08186685804054714\n[  236.4s] round 24 accepted 11 best -0.0818668580536818\n[  238.6s] round 25 accepted 7 best -0.0818668580489274\n[  240.8s] round 26 accepted 10 best -0.08186685804258947\n[  243.0s] round 27 accepted 9 best -0.08186685803908887\n[  245.2s] round 28 accepted 5 best -0.08186685803252923\n[  247.4s] round 29 accepted 8 best -0.08186685805039598\n[  249.6s] round 30 accepted 16 best -0.08186685805437181\n[  251.8s] round 31 accepted 13 best -0.0818668580397519\n[  254.0s] round 32 accepted 5 best -0.0841887697966841\n[  256.2s] round 33 accepted 8 best -0.08418876978126076\n[  258.4s] round 34 accepted 4 best -0.08418876979851458\n[  260.6s] round 35 a",
+   "stdout_tail": " 29 accepted 8 best -0.08186685805039598\n[  249.6s] round 30 accepted 16 best -0.08186685805437181\n[  251.8s] round 31 accepted 13 best -0.0818668580397519\n[  254.0s] round 32 accepted 5 best -0.0841887697966841\n[  256.2s] round 33 accepted 8 best -0.08418876978126076\n[  258.4s] round 34 accepted 4 best -0.08418876979851458\n[  260.6s] round 35 accepted 5 best -0.08418876977903333\n[  262.8s] round 36 accepted 10 best -0.08418876977959908\n[  265.0s] round 37 accepted 12 best -0.08418876979221696\n[  267.2s] round 38 accepted 9 best -0.0841887697973003\n[  269.4s] round 39 accepted 6 best -0.08418876978252438\n[  271.6s] round 40 accepted 7 best -0.08418876979336219\n[  273.8s] round 41 accepted 5 best -0.08418876979315769\n[  276.0s] round 42 accepted 7 best -0.08418876978452472\n[  278.2s] round 43 accepted 6 best -0.08418876978468197\n[  280.4s] round 44 accepted 3 best -0.08418876979576664\n[  282.6s] round 45 accepted 4 best -0.08418876979098955\n[  284.8s] round 46 accepted 4 best -0.08418876978400747\n[  287.0s] round 47 accepted 6 best -0.0841887697882884\n[  289.2s] round 48 accepted 8 best -0.0841887697898959\n[  291.4s] round 49 accepted 8 best -0.08418876979025565\n[  293.6s] round 50 accepted 9 best -0.0841887697810415\n[  295.8s] round 51 accepted 4 best -0.08418876977279721\n[  298.0s] round 52 accepted 4 best -0.10281280932796442\n[  300.3s] round 53 accepted 2 best -0.1028128093283448\n[  302.5s] round 54 accepted 6 best -0.10281280933522996\n[  304.7s] round 55 accepted 8 best -0.10281280932664734\n[  306.9s] round 56 accepted 5 best -0.10281280933608375\n[  309.1s] round 57 accepted 1 best -0.10281280932799103\n[  311.3s] round 58 accepted 7 best -0.10281280932996142\n[  313.5s] round 59 accepted 4 best -0.10281280932441153\n[  315.7s] round 60 accepted 3 best -0.10281280933445001\n[  317.9s] round 61 accepted 5 best -0.10284773719444773\n[  320.1s] round 62 accepted 3 best -0.10284773719043945\n[  322.3s] round 63 accepted 3 best -0.10284773717698018\n[  324.5s] round 64 accepted 1 best -0.10284773718663526\n[  326.7s] round 65 accepted 4 best -0.10284773719301328\n[  328.9s] round 66 accepted 3 best -0.10284773719097623\n[  331.1s] round 67 accepted 5 best -0.10284773719472227\n[  333.3s] round 68 accepted 4 best -0.10284773718809177\n[  335.5s] round 69 accepted 3 best -0.10284773718502307\n[  337.7s] round 70 accepted 2 best -0.10284773718370498\n[  339.9s] round 71 accepted 3 best -0.10284773718690031\n[  342.1s] round 72 accepted 2 best -0.10284773718731843\n[  344.3s] round 73 accepted 0 best -0.1028477372070048\n[  346.5s] round 74 accepted 2 best -0.10284773719219607\n[  348.7s] round 75 accepted 2 best -0.10284773719479008\n[  350.9s] round 76 accepted 2 best -0.10284773719080578\n[  353.1s] round 77 accepted 4 best -0.10284773719533034\n[  355.3s] round 78 accepted 2 best -0.10284773719272469\n[  357.5s] round 79 accepted 4 best -0.10284773719427648\n[  359.7s] round 80 accepted 2 best -0.1028477371891336\n[  361.9s] round 81 accepted 4 best -0.10284773719428664\n",
+   "cache": {
+    "state": "warm",
+    "dir": "/leonardo_work/AIFAC_P02_1675/l2d/cache/hx3c/shared/3909043ea8be69bf",
+    "key": "3909043ea8be69bf",
+    "identity": {
+     "packages": {
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1",
+      "jax-cuda12-plugin": "0.9.0.1",
+      "jax-cuda12-pjrt": "0.9.0.1",
+      "dfbench": "0.3.3",
+      "differometor": "0.0.5",
+      "numpy": "2.4.6"
+     },
+     "code": "88258692e8a2cf21e88f460fa05c4d9a45a88d04a7f2ac8281b575bad512c7b6",
+     "device": "NVIDIA A100-SXM-64GB",
+     "extra": {
+      "chunk": 64,
+      "x64": true
+     }
+    },
+    "mode": "difo-startup",
+    "entries_before": 2096,
+    "hits": 823,
+    "misses": 0,
+    "hit_rate": 1.0,
+    "events": {
+     "/jax/compilation_cache/tasks_using_cache": 1,
+     "/jax/compilation_cache/compile_requests_use_cache": 823,
+     "/jax/compilation_cache/cache_hits": 823
+    },
+    "durations": {
+     "/jax/core/compile/jaxpr_trace_duration": [
+      21745,
+      26.93
+     ],
+     "/jax/core/compile/jaxpr_to_mlir_module_duration": [
+      823,
+      6.97
+     ],
+     "/jax/compilation_cache/compile_time_saved_sec": [
+      823,
+      125.06
+     ],
+     "/jax/compilation_cache/cache_retrieval_time_sec": [
+      823,
+      17.94
+     ],
+     "/jax/core/compile/backend_compile_duration": [
+      823,
+      18.3
+     ]
+    },
+    "entries_after": 2128
+   },
+   "finished_utc": "2026-11-28T13:17:55.180751+00:00",
+   "code_sha256": {
+    "s2ft_base.py": "def2719d27d4f9236e1ad2089fcd78416c2d092da91e2ae38255b1e0c16cd601",
+    "skeleton_moves.py": "9f4f0ac693eac7d22da95ae301f13204a7aa596174338c8f99600595010f465c",
+    "kl_sweep.py": "f7740947a500cd9dc05f1710fe2ecf1bb068dfc565a1cab4a8d6bca672d5da2e",
+    "assets/lib-v4.json": "f0c9d97c09d10b769b0da0b0194ddbde58fc6d2d57238c2299898e82af70bdd0",
+    "evaluator.py": "e19f586d639a4fc37c028679cc5fc9d1bb334a86cb598c51dee7a01d770d2cc9",
+    "budget.py": "12684618094a523d238fd407bcba87c7ad4a8df84622327e7b1bb08d2676686d",
+    "jaxcache.py": "11a70d94efea2ee808d1713c03cff2154407bc55395543628333655d6e3c2a19",
+    "blocks.py": "f38cd9bf47a6f26b4b3825f6da0cea77ffc1d9811b19b584d49191b3561e6cab",
+    "context.py": "69615e8e2a7499d5bf6432076b8a71d57708a5000ba9bf06d0c8c802779e1880",
+    "sandbox.py": "d681be56a31cc9b89a374c5844eb8f0aeea635a49bc940ab4f3c6264cb5d384b"
+   }
+  },
+  "r3-c5": {
+   "schema": "learn2design.hx3.eval.v1",
+   "candidate": "/leonardo_work/AIFAC_P02_1675/l2d/src/hx3c/cands/r09-b/V3.py",
+   "topology_seed": 1795982962,
+   "budget_s": 600.0,
+   "opt_seed": null,
+   "candidate_sha256": "78e64a67476dba792d939e3daab6b3775ab831aa6c8f3b74bb617d2912dcc334",
+   "host": "lrdn0221.leonardo.local",
+   "job_id": "65419612",
+   "start_utc": "2026-11-28T13:06:49.343060+00:00",
+   "pack": {
+    "HX3_PACK_N": null,
+    "HX3_PACK_SLOT": null,
+    "HX3_MPS": null,
+    "CUDA_VISIBLE_DEVICES": "0",
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "XLA_FLAGS": null,
+    "SLURM_JOB_ID": "65419612",
+    "SLURM_STEP_ID": "13",
+    "SLURM_CPUS_PER_TASK": "8"
+   },
+   "clock_mode": "wall",
+   "eval_budget": null,
+   "ref_rate": null,
+   "lowfi_cost": {
+    "5": 0.1,
+    "10": 0.2,
+    "25": 0.5
+   },
+   "devices": [
+    "cuda:0"
+   ],
+   "import_s": 64.9,
+   "prepare_s": 0.0,
+   "target": "BAFACDCEC-SLSSLSHSLSSL",
+   "dim": 201,
+   "library_n": 1120,
+   "setup_s": 20.3,
+   "status": "ok",
+   "error": null,
+   "elapsed_s": 600.4,
+   "wall_s": 600.4,
+   "first_eval_s": 374.34,
+   "first_lowfi_s": {
+    "10": 46.97
+   },
+   "lowfi_build_s": {
+    "10": 8.01
+   },
+   "evals": 30720,
+   "lowfi_evals": 216768,
+   "lowfi_by_nfreq": {
+    "10": 216768
+   },
+   "equiv": 74073.6,
+   "best": -0.2680897723428889,
+   "best_at": {
+    "300": null,
+    "600": -0.2680897723428889
+   },
+   "stdout_head": "UIFOProblem topology seed: 1795982962\n[  202.6s] round 1 accepted 19 best 0.12428180640865008\n[  205.2s] round 2 accepted 16 best 0.1020295363531124\n[  207.7s] round 3 accepted 17 best 0.0013270188591622658\n[  210.3s] round 4 accepted 20 best -0.003360235641386239\n[  212.9s] round 5 accepted 9 best -0.003360235641245918\n[  215.5s] round 6 accepted 16 best -0.0033602356412099133\n[  218.1s] round 7 accepted 16 best -0.003360235641331694\n[  220.7s] round 8 accepted 9 best 0.0038321264132972046\n[  223.3s] round 9 accepted 16 best 0.00383212641297509\n[  225.9s] round 10 accepted 10 best 0.0038321264135448233\n[  228.5s] round 11 accepted 9 best 0.0038321264137911094\n[  231.1s] round 12 accepted 14 best 0.0033369491582322833\n[  233.7s] round 13 accepted 13 best 0.011589490363380296\n[  236.3s] round 14 accepted 7 best 0.011589490363305444\n[  238.9s] round 15 accepted 10 best 0.011589490364201283\n[  241.5s] round 16 accepted 12 best 0.011589490363425138\n[  244.1s] round 17 accepted 12 best 0.01158949036293463\n[  246.7s] round 18 accepted 10 best 0.006592885177112329\n[  249.3s] round 19 accepted 11 best 0.0014656369189968933\n[  251.8s] round 20 accepted 15 best -0.0075131293273211835\n[  254.4s] round 21 accepted 9 best -0.0075131292663516815\n[  257.0s] round 22 accepted 5 best -0.007513129320628503\n[  259.6s] round 23 accepted 8 best -0.007513129361686216\n[  262.2s] round 24 accepted 8 best -0.00751312930394582\n[  264.8s] round 25 accepted 11 best -0.007513129404259017\n[  267.4s] round 26 accepted 3 best -0.007513129305267702\n[  270.0s] round 27 accepted 5 best -0.007513129311834155\n[  272.6s] round 28 accepted 9 best -0.007513129283777742\n[  275.2s] round 29 accepted 5 best -0.007513129232307014\n[  277.8s] round 30 accepted 8 best -0.007513129172103023\n[  280.4s] round 31 accepted 4 best -0.007513129320512901\n[  283.0s] round 32 accepted 9 best -0.007513129217726905\n[  285.6s] round 33 accepted 8 best -0.014826651861185342\n[  288.2s] round 34 accepted 9 best -0.0148266518609",
+   "stdout_tail": " 228.5s] round 11 accepted 9 best 0.0038321264137911094\n[  231.1s] round 12 accepted 14 best 0.0033369491582322833\n[  233.7s] round 13 accepted 13 best 0.011589490363380296\n[  236.3s] round 14 accepted 7 best 0.011589490363305444\n[  238.9s] round 15 accepted 10 best 0.011589490364201283\n[  241.5s] round 16 accepted 12 best 0.011589490363425138\n[  244.1s] round 17 accepted 12 best 0.01158949036293463\n[  246.7s] round 18 accepted 10 best 0.006592885177112329\n[  249.3s] round 19 accepted 11 best 0.0014656369189968933\n[  251.8s] round 20 accepted 15 best -0.0075131293273211835\n[  254.4s] round 21 accepted 9 best -0.0075131292663516815\n[  257.0s] round 22 accepted 5 best -0.007513129320628503\n[  259.6s] round 23 accepted 8 best -0.007513129361686216\n[  262.2s] round 24 accepted 8 best -0.00751312930394582\n[  264.8s] round 25 accepted 11 best -0.007513129404259017\n[  267.4s] round 26 accepted 3 best -0.007513129305267702\n[  270.0s] round 27 accepted 5 best -0.007513129311834155\n[  272.6s] round 28 accepted 9 best -0.007513129283777742\n[  275.2s] round 29 accepted 5 best -0.007513129232307014\n[  277.8s] round 30 accepted 8 best -0.007513129172103023\n[  280.4s] round 31 accepted 4 best -0.007513129320512901\n[  283.0s] round 32 accepted 9 best -0.007513129217726905\n[  285.6s] round 33 accepted 8 best -0.014826651861185342\n[  288.2s] round 34 accepted 9 best -0.014826651860955204\n[  290.8s] round 35 accepted 5 best -0.01482665186151912\n[  293.4s] round 36 accepted 6 best -0.014826651861326774\n[  295.9s] round 37 accepted 7 best -0.014826651860851754\n[  298.5s] round 38 accepted 4 best -0.01482665186194402\n[  301.1s] round 39 accepted 10 best -0.014826651861929148\n[  303.7s] round 40 accepted 5 best -0.014826651861446334\n[  306.3s] round 41 accepted 5 best -0.01482665186079365\n[  308.9s] round 42 accepted 5 best -0.014826651860049217\n[  311.5s] round 43 accepted 6 best -0.014826651861429974\n[  314.1s] round 44 accepted 4 best -0.022292607032079737\n[  316.7s] round 45 accepted 4 best -0.022292607032511316\n[  319.3s] round 46 accepted 5 best -0.035987672678857295\n[  321.9s] round 47 accepted 7 best -0.03598767267801661\n[  324.5s] round 48 accepted 5 best -0.04993978465854776\n[  327.1s] round 49 accepted 7 best -0.0499397846592573\n[  329.7s] round 50 accepted 5 best -0.04993978465834068\n[  332.3s] round 51 accepted 1 best -0.04993978465867985\n[  334.8s] round 52 accepted 2 best -0.04993978465963181\n[  337.4s] round 53 accepted 5 best -0.04993978465839084\n[  340.0s] round 54 accepted 2 best -0.04993978465862792\n[  342.6s] round 55 accepted 1 best -0.04993978465881708\n[  345.2s] round 56 accepted 4 best -0.049939784657960375\n[  347.8s] round 57 accepted 4 best -0.04993978465889792\n[  350.4s] round 58 accepted 3 best -0.04993978465799705\n[  353.0s] round 59 accepted 6 best -0.04993978465808914\n[  355.6s] round 60 accepted 2 best -0.04993978465842189\n[  358.2s] round 61 accepted 0 best -0.04993978465906045\n[  360.8s] round 62 accepted 4 best -0.049939784658948466\n",
+   "cache": {
+    "state": "warm",
+    "dir": "/leonardo_work/AIFAC_P02_1675/l2d/cache/hx3c/shared/3909043ea8be69bf",
+    "key": "3909043ea8be69bf",
+    "identity": {
+     "packages": {
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1",
+      "jax-cuda12-plugin": "0.9.0.1",
+      "jax-cuda12-pjrt": "0.9.0.1",
+      "dfbench": "0.3.3",
+      "differometor": "0.0.5",
+      "numpy": "2.4.6"
+     },
+     "code": "88258692e8a2cf21e88f460fa05c4d9a45a88d04a7f2ac8281b575bad512c7b6",
+     "device": "NVIDIA A100-SXM-64GB",
+     "extra": {
+      "chunk": 64,
+      "x64": true
+     }
+    },
+    "mode": "difo-startup",
+    "entries_before": 2096,
+    "hits": 823,
+    "misses": 0,
+    "hit_rate": 1.0,
+    "events": {
+     "/jax/compilation_cache/tasks_using_cache": 1,
+     "/jax/compilation_cache/compile_requests_use_cache": 823,
+     "/jax/compilation_cache/cache_hits": 823
+    },
+    "durations": {
+     "/jax/core/compile/jaxpr_trace_duration": [
+      22803,
+      30.7
+     ],
+     "/jax/core/compile/jaxpr_to_mlir_module_duration": [
+      823,
+      7.8
+     ],
+     "/jax/compilation_cache/compile_time_saved_sec": [
+      823,
+      138.15
+     ],
+     "/jax/compilation_cache/cache_retrieval_time_sec": [
+      823,
+      16.85
+     ],
+     "/jax/core/compile/backend_compile_duration": [
+      823,
+      17.24
+     ]
+    },
+    "entries_after": 2128
+   },
+   "finished_utc": "2026-11-28T13:17:54.876766+00:00",
+   "code_sha256": {
+    "s2ft_base.py": "def2719d27d4f9236e1ad2089fcd78416c2d092da91e2ae38255b1e0c16cd601",
+    "skeleton_moves.py": "9f4f0ac693eac7d22da95ae301f13204a7aa596174338c8f99600595010f465c",
+    "kl_sweep.py": "f7740947a500cd9dc05f1710fe2ecf1bb068dfc565a1cab4a8d6bca672d5da2e",
+    "assets/lib-v4.json": "f0c9d97c09d10b769b0da0b0194ddbde58fc6d2d57238c2299898e82af70bdd0",
+    "evaluator.py": "e19f586d639a4fc37c028679cc5fc9d1bb334a86cb598c51dee7a01d770d2cc9",
+    "budget.py": "12684618094a523d238fd407bcba87c7ad4a8df84622327e7b1bb08d2676686d",
+    "jaxcache.py": "11a70d94efea2ee808d1713c03cff2154407bc55395543628333655d6e3c2a19",
+    "blocks.py": "f38cd9bf47a6f26b4b3825f6da0cea77ffc1d9811b19b584d49191b3561e6cab",
+    "context.py": "69615e8e2a7499d5bf6432076b8a71d57708a5000ba9bf06d0c8c802779e1880",
+    "sandbox.py": "d681be56a31cc9b89a374c5844eb8f0aeea635a49bc940ab4f3c6264cb5d384b"
+   }
+  },
+  "r3-c7": {
+   "schema": "learn2design.hx3.eval.v1",
+   "candidate": "/leonardo_work/AIFAC_P02_1675/l2d/src/hx3c/cands/r09-b/V3.py",
+   "topology_seed": 239637960,
+   "budget_s": 600.0,
+   "opt_seed": null,
+   "candidate_sha256": "78e64a67476dba792d939e3daab6b3775ab831aa6c8f3b74bb617d2912dcc334",
+   "host": "lrdn0277.leonardo.local",
+   "job_id": "65419612",
+   "start_utc": "2026-11-28T13:06:49.846522+00:00",
+   "pack": {
+    "HX3_PACK_N": null,
+    "HX3_PACK_SLOT": null,
+    "HX3_MPS": null,
+    "CUDA_VISIBLE_DEVICES": "0",
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "XLA_FLAGS": null,
+    "SLURM_JOB_ID": "65419612",
+    "SLURM_STEP_ID": "14",
+    "SLURM_CPUS_PER_TASK": "8"
+   },
+   "clock_mode": "wall",
+   "eval_budget": null,
+   "ref_rate": null,
+   "lowfi_cost": {
+    "5": 0.1,
+    "10": 0.2,
+    "25": 0.5
+   },
+   "devices": [
+    "cuda:0"
+   ],
+   "import_s": 64.4,
+   "prepare_s": 0.0,
+   "target": "AFAFHHDDH-SSSLLHLSSLSS",
+   "dim": 192,
+   "library_n": 1161,
+   "setup_s": 20.2,
+   "status": "ok",
+   "error": null,
+   "elapsed_s": 600.1,
+   "wall_s": 600.1,
+   "first_eval_s": 374.36,
+   "first_lowfi_s": {
+    "10": 45.95
+   },
+   "lowfi_build_s": {
+    "10": 8.09
+   },
+   "evals": 39680,
+   "lowfi_evals": 259200,
+   "lowfi_by_nfreq": {
+    "10": 259200
+   },
+   "equiv": 91520.0,
+   "best": -0.37376800305434005,
+   "best_at": {
+    "300": null,
+    "600": -0.37376800305434005
+   },
+   "stdout_head": "UIFOProblem topology seed: 239637960\n[  183.9s] round 1 accepted 11 best 0.2811485977660731\n[  186.0s] round 2 accepted 19 best 0.028487575870775095\n[  188.2s] round 3 accepted 18 best 0.028487575871113127\n[  190.4s] round 4 accepted 13 best 0.02848757586808466\n[  192.5s] round 5 accepted 9 best 0.028487575867350602\n[  194.7s] round 6 accepted 9 best 0.028487575870037304\n[  196.9s] round 7 accepted 10 best 0.024647823720281993\n[  199.0s] round 8 accepted 12 best -0.06096387281204792\n[  201.2s] round 9 accepted 12 best -0.0609638728151511\n[  203.4s] round 10 accepted 10 best -0.0744678358733304\n[  205.5s] round 11 accepted 5 best -0.07446783590346046\n[  207.7s] round 12 accepted 9 best -0.07446783590069371\n[  209.9s] round 13 accepted 3 best -0.07446783587956189\n[  212.1s] round 14 accepted 8 best -0.07446783585711526\n[  214.2s] round 15 accepted 3 best -0.07446783589693605\n[  216.4s] round 16 accepted 4 best -0.07446783587767336\n[  218.6s] round 17 accepted 8 best -0.0744678358857599\n[  220.7s] round 18 accepted 6 best -0.07446783587085884\n[  222.9s] round 19 accepted 6 best -0.07446783588422422\n[  225.1s] round 20 accepted 10 best -0.0744678358572282\n[  227.2s] round 21 accepted 8 best -0.07446783587190779\n[  229.4s] round 22 accepted 9 best -0.07446783588587982\n[  231.6s] round 23 accepted 6 best -0.07446783589524156\n[  233.8s] round 24 accepted 2 best -0.07446783588317622\n[  235.9s] round 25 accepted 5 best -0.0744678358655042\n[  238.1s] round 26 accepted 4 best -0.07446783585914606\n[  240.3s] round 27 accepted 5 best -0.0744678358824677\n[  242.4s] round 28 accepted 5 best -0.07002504544057335\n[  244.6s] round 29 accepted 7 best -0.11553859678290138\n[  246.8s] round 30 accepted 4 best -0.15067310446284454\n[  249.0s] round 31 accepted 7 best -0.1506731044644365\n[  251.1s] round 32 accepted 4 best -0.15067310447329355\n[  253.3s] round 33 accepted 2 best -0.1506731044678411\n[  255.5s] round 34 accepted 6 best -0.15067310447052973\n[  257.6s] round 35 accepted 3 best ",
+   "stdout_tail": "4\n[  249.0s] round 31 accepted 7 best -0.1506731044644365\n[  251.1s] round 32 accepted 4 best -0.15067310447329355\n[  253.3s] round 33 accepted 2 best -0.1506731044678411\n[  255.5s] round 34 accepted 6 best -0.15067310447052973\n[  257.6s] round 35 accepted 3 best -0.15067310446331575\n[  259.8s] round 36 accepted 1 best -0.15067310446773363\n[  262.0s] round 37 accepted 7 best -0.15067310446339793\n[  264.1s] round 38 accepted 3 best -0.15067310446099594\n[  266.3s] round 39 accepted 6 best -0.15067310446080828\n[  268.5s] round 40 accepted 4 best -0.1506731044627091\n[  270.7s] round 41 accepted 6 best -0.15067310446360202\n[  272.8s] round 42 accepted 7 best -0.15067310446369717\n[  275.0s] round 43 accepted 1 best -0.15067310445945703\n[  277.2s] round 44 accepted 3 best -0.1506731044623762\n[  279.3s] round 45 accepted 1 best -0.1506731044642352\n[  281.5s] round 46 accepted 5 best -0.1506731044670698\n[  283.7s] round 47 accepted 2 best -0.15067310446147944\n[  285.8s] round 48 accepted 6 best -0.1521918049602156\n[  288.0s] round 49 accepted 5 best -0.15568427097080165\n[  290.2s] round 50 accepted 6 best -0.15568427097056386\n[  292.4s] round 51 accepted 3 best -0.1556842710501678\n[  294.5s] round 52 accepted 1 best -0.15568427102769544\n[  296.7s] round 53 accepted 1 best -0.15568427098300575\n[  298.9s] round 54 accepted 3 best -0.1556842709746512\n[  301.0s] round 55 accepted 1 best -0.1908402640590936\n[  303.2s] round 56 accepted 3 best -0.19084026408822816\n[  305.4s] round 57 accepted 2 best -0.19084026405588547\n[  307.5s] round 58 accepted 5 best -0.190840264065137\n[  309.7s] round 59 accepted 4 best -0.19084026405830834\n[  311.9s] round 60 accepted 1 best -0.1908402640636925\n[  314.0s] round 61 accepted 3 best -0.19084026406554389\n[  316.2s] round 62 accepted 8 best -0.19084026407810648\n[  318.4s] round 63 accepted 2 best -0.1908402640487944\n[  320.6s] round 64 accepted 3 best -0.19084026408872853\n[  322.7s] round 65 accepted 1 best -0.1908402640761119\n[  324.9s] round 66 accepted 3 best -0.19554484117182422\n[  327.1s] round 67 accepted 1 best -0.19554484113733217\n[  329.2s] round 68 accepted 4 best -0.19554484117987295\n[  331.4s] round 69 accepted 5 best -0.19554484117251528\n[  333.6s] round 70 accepted 3 best -0.1955448411594356\n[  335.8s] round 71 accepted 3 best -0.19554484115584275\n[  337.9s] round 72 accepted 2 best -0.1955448411698848\n[  340.1s] round 73 accepted 3 best -0.1955448411709944\n[  342.3s] round 74 accepted 2 best -0.1955448411524256\n[  344.4s] round 75 accepted 2 best -0.19554484117096899\n[  346.6s] round 76 accepted 8 best -0.19554484115839202\n[  348.8s] round 77 accepted 0 best -0.1955448411630475\n[  350.9s] round 78 accepted 2 best -0.19554484115982668\n[  353.1s] round 79 accepted 5 best -0.19554484117316617\n[  355.3s] round 80 accepted 4 best -0.1955448411651946\n[  357.4s] round 81 accepted 2 best -0.1955448411756123\n[  359.6s] round 82 accepted 1 best -0.1955448411747308\n[  361.8s] round 83 accepted 3 best -0.19554484115864937\n",
+   "cache": {
+    "state": "warm",
+    "dir": "/leonardo_work/AIFAC_P02_1675/l2d/cache/hx3c/shared/3909043ea8be69bf",
+    "key": "3909043ea8be69bf",
+    "identity": {
+     "packages": {
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1",
+      "jax-cuda12-plugin": "0.9.0.1",
+      "jax-cuda12-pjrt": "0.9.0.1",
+      "dfbench": "0.3.3",
+      "differometor": "0.0.5",
+      "numpy": "2.4.6"
+     },
+     "code": "88258692e8a2cf21e88f460fa05c4d9a45a88d04a7f2ac8281b575bad512c7b6",
+     "device": "NVIDIA A100-SXM-64GB",
+     "extra": {
+      "chunk": 64,
+      "x64": true
+     }
+    },
+    "mode": "difo-startup",
+    "entries_before": 2096,
+    "hits": 823,
+    "misses": 0,
+    "hit_rate": 1.0,
+    "events": {
+     "/jax/compilation_cache/tasks_using_cache": 1,
+     "/jax/compilation_cache/compile_requests_use_cache": 823,
+     "/jax/compilation_cache/cache_hits": 823
+    },
+    "durations": {
+     "/jax/core/compile/jaxpr_trace_duration": [
+      21698,
+      27.06
+     ],
+     "/jax/core/compile/jaxpr_to_mlir_module_duration": [
+      823,
+      7.23
+     ],
+     "/jax/compilation_cache/compile_time_saved_sec": [
+      823,
+      131.99
+     ],
+     "/jax/compilation_cache/cache_retrieval_time_sec": [
+      823,
+      18.01
+     ],
+     "/jax/core/compile/backend_compile_duration": [
+      823,
+      18.36
+     ]
+    },
+    "entries_after": 2128
+   },
+   "finished_utc": "2026-11-28T13:17:54.649522+00:00",
+   "code_sha256": {
+    "s2ft_base.py": "def2719d27d4f9236e1ad2089fcd78416c2d092da91e2ae38255b1e0c16cd601",
+    "skeleton_moves.py": "9f4f0ac693eac7d22da95ae301f13204a7aa596174338c8f99600595010f465c",
+    "kl_sweep.py": "f7740947a500cd9dc05f1710fe2ecf1bb068dfc565a1cab4a8d6bca672d5da2e",
+    "assets/lib-v4.json": "f0c9d97c09d10b769b0da0b0194ddbde58fc6d2d57238c2299898e82af70bdd0",
+    "evaluator.py": "e19f586d639a4fc37c028679cc5fc9d1bb334a86cb598c51dee7a01d770d2cc9",
+    "budget.py": "12684618094a523d238fd407bcba87c7ad4a8df84622327e7b1bb08d2676686d",
+    "jaxcache.py": "11a70d94efea2ee808d1713c03cff2154407bc55395543628333655d6e3c2a19",
+    "blocks.py": "f38cd9bf47a6f26b4b3825f6da0cea77ffc1d9811b19b584d49191b3561e6cab",
+    "context.py": "69615e8e2a7499d5bf6432076b8a71d57708a5000ba9bf06d0c8c802779e1880",
+    "sandbox.py": "d681be56a31cc9b89a374c5844eb8f0aeea635a49bc940ab4f3c6264cb5d384b"
+   }
+  },
+  "r3-c8": {
+   "schema": "learn2design.hx3.eval.v1",
+   "candidate": "/leonardo_work/AIFAC_P02_1675/l2d/src/hx3c/cands/r09-b/V3.py",
+   "topology_seed": 1410548495,
+   "budget_s": 600.0,
+   "opt_seed": null,
+   "candidate_sha256": "78e64a67476dba792d939e3daab6b3775ab831aa6c8f3b74bb617d2912dcc334",
+   "host": "lrdn0292.leonardo.local",
+   "job_id": "65419612",
+   "start_utc": "2026-11-28T13:06:50.346419+00:00",
+   "pack": {
+    "HX3_PACK_N": null,
+    "HX3_PACK_SLOT": null,
+    "HX3_MPS": null,
+    "CUDA_VISIBLE_DEVICES": "0",
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "XLA_FLAGS": null,
+    "SLURM_JOB_ID": "65419612",
+    "SLURM_STEP_ID": "15",
+    "SLURM_CPUS_PER_TASK": "8"
+   },
+   "clock_mode": "wall",
+   "eval_budget": null,
+   "ref_rate": null,
+   "lowfi_cost": {
+    "5": 0.1,
+    "10": 0.2,
+    "25": 0.5
+   },
+   "devices": [
+    "cuda:0"
+   ],
+   "import_s": 64.3,
+   "prepare_s": 0.0,
+   "target": "FAGEHCFAG-LLLDLLSSSLLL",
+   "dim": 183,
+   "library_n": 1160,
+   "setup_s": 19.8,
+   "status": "ok",
+   "error": null,
+   "elapsed_s": 600.3,
+   "wall_s": 600.3,
+   "first_eval_s": 374.69,
+   "first_lowfi_s": {
+    "10": 45.68
+   },
+   "lowfi_build_s": {
+    "10": 8.17
+   },
+   "evals": 38208,
+   "lowfi_evals": 266848,
+   "lowfi_by_nfreq": {
+    "10": 266848
+   },
+   "equiv": 91577.6,
+   "best": -0.22439701810739043,
+   "best_at": {
+    "300": null,
+    "600": -0.2236106294051993
+   },
+   "stdout_head": "UIFOProblem topology seed: 1410548495\n[  201.8s] round 1 accepted 12 best 0.10178506459926161\n[  203.9s] round 2 accepted 14 best 0.07567313955840331\n[  206.0s] round 3 accepted 14 best 0.07155718920540088\n[  208.1s] round 4 accepted 14 best 0.049939251626132934\n[  210.2s] round 5 accepted 9 best 0.049939251626093556\n[  212.3s] round 6 accepted 10 best 0.04993925162595006\n[  214.4s] round 7 accepted 7 best 0.04993925162577904\n[  216.6s] round 8 accepted 9 best 0.04993925162567897\n[  218.7s] round 9 accepted 6 best 0.04993925162588614\n[  220.8s] round 10 accepted 9 best 0.04993925162616937\n[  222.9s] round 11 accepted 6 best 0.04993925162628698\n[  225.0s] round 12 accepted 4 best 0.04993925162599496\n[  227.1s] round 13 accepted 5 best 0.04993925162638159\n[  229.2s] round 14 accepted 5 best 0.049939251626880905\n[  231.3s] round 15 accepted 11 best 0.0499392516265208\n[  233.4s] round 16 accepted 7 best 0.04993925162566454\n[  235.5s] round 17 accepted 4 best 0.049939251626834796\n[  237.6s] round 18 accepted 6 best 0.04993925162605538\n[  239.7s] round 19 accepted 7 best 0.04993925162600878\n[  241.8s] round 20 accepted 5 best 0.049939251625675266\n[  243.9s] round 21 accepted 3 best 0.049939251626496275\n[  246.0s] round 22 accepted 7 best 0.04993925162561755\n[  248.1s] round 23 accepted 3 best 0.049939251625906525\n[  250.2s] round 24 accepted 8 best 0.049939251625970696\n[  252.3s] round 25 accepted 10 best 0.049939251625900974\n[  254.4s] round 26 accepted 7 best 0.04993925162591237\n[  256.5s] round 27 accepted 7 best 0.04602110110823635\n[  258.6s] round 28 accepted 7 best 0.046021101108357935\n[  260.7s] round 29 accepted 5 best 0.027834271366818826\n[  262.8s] round 30 accepted 5 best 0.027834271366896004\n[  264.9s] round 31 accepted 6 best 0.023274903141861772\n[  267.0s] round 32 accepted 2 best 0.02327490313815292\n[  269.1s] round 33 accepted 5 best 0.023274903139716595\n[  271.2s] round 34 accepted 4 best 0.00811727258538003\n[  273.3s] round 35 accepted 4 best 0.008117272",
+   "stdout_tail": ".049939251625900974\n[  254.4s] round 26 accepted 7 best 0.04993925162591237\n[  256.5s] round 27 accepted 7 best 0.04602110110823635\n[  258.6s] round 28 accepted 7 best 0.046021101108357935\n[  260.7s] round 29 accepted 5 best 0.027834271366818826\n[  262.8s] round 30 accepted 5 best 0.027834271366896004\n[  264.9s] round 31 accepted 6 best 0.023274903141861772\n[  267.0s] round 32 accepted 2 best 0.02327490313815292\n[  269.1s] round 33 accepted 5 best 0.023274903139716595\n[  271.2s] round 34 accepted 4 best 0.00811727258538003\n[  273.3s] round 35 accepted 4 best 0.008117272584755062\n[  275.4s] round 36 accepted 4 best 0.008117272585317274\n[  277.5s] round 37 accepted 4 best 0.008117272584725554\n[  279.6s] round 38 accepted 6 best 0.00811727258476721\n[  281.7s] round 39 accepted 6 best 0.008117272584946674\n[  283.8s] round 40 accepted 7 best 0.008117272585430031\n[  285.9s] round 41 accepted 3 best 0.008117272584821237\n[  288.0s] round 42 accepted 7 best 0.008117272584896765\n[  290.1s] round 43 accepted 4 best 0.008117272585600304\n[  292.2s] round 44 accepted 4 best 0.008117272584840405\n[  294.3s] round 45 accepted 3 best 0.008117272584442451\n[  296.5s] round 46 accepted 3 best 0.008117272584606072\n[  298.6s] round 47 accepted 2 best 0.008117272584776536\n[  300.7s] round 48 accepted 3 best 0.008117272584976512\n[  302.8s] round 49 accepted 3 best 0.008117272584566166\n[  304.9s] round 50 accepted 3 best 0.008117272585260049\n[  307.0s] round 51 accepted 3 best 0.008117272584850302\n[  309.1s] round 52 accepted 2 best 0.008117272584831218\n[  311.2s] round 53 accepted 5 best 0.008117272584997516\n[  313.3s] round 54 accepted 4 best 0.008117272584622207\n[  315.4s] round 55 accepted 1 best 0.008117272584881846\n[  317.5s] round 56 accepted 2 best -0.0029670292557331945\n[  319.6s] round 57 accepted 4 best -0.0029670292530733946\n[  321.7s] round 58 accepted 5 best -0.002967029267720345\n[  323.8s] round 59 accepted 1 best -0.002967029256721038\n[  325.9s] round 60 accepted 4 best -0.002967029269401306\n[  328.0s] round 61 accepted 2 best -0.002967029260622256\n[  330.1s] round 62 accepted 1 best -0.0029670292625600726\n[  332.2s] round 63 accepted 1 best -0.002967029264246374\n[  334.3s] round 64 accepted 2 best -0.002967029263948484\n[  336.4s] round 65 accepted 2 best -0.0029670292637167086\n[  338.5s] round 66 accepted 3 best -0.0029670292624771224\n[  340.6s] round 67 accepted 1 best -0.0029670292517703757\n[  342.7s] round 68 accepted 2 best -0.013409249742864345\n[  344.8s] round 69 accepted 3 best -0.02014342478392773\n[  346.9s] round 70 accepted 0 best -0.02014342477998889\n[  349.0s] round 71 accepted 2 best -0.020143424781745075\n[  351.1s] round 72 accepted 4 best -0.03480552648685428\n[  353.2s] round 73 accepted 0 best -0.0348055264728576\n[  355.3s] round 74 accepted 3 best -0.034805526479671944\n[  357.4s] round 75 accepted 4 best -0.03480552648898644\n[  359.5s] round 76 accepted 4 best -0.03480552647958494\n[  361.7s] round 77 accepted 1 best -0.034805526477802384\n",
+   "cache": {
+    "state": "warm",
+    "dir": "/leonardo_work/AIFAC_P02_1675/l2d/cache/hx3c/shared/3909043ea8be69bf",
+    "key": "3909043ea8be69bf",
+    "identity": {
+     "packages": {
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1",
+      "jax-cuda12-plugin": "0.9.0.1",
+      "jax-cuda12-pjrt": "0.9.0.1",
+      "dfbench": "0.3.3",
+      "differometor": "0.0.5",
+      "numpy": "2.4.6"
+     },
+     "code": "88258692e8a2cf21e88f460fa05c4d9a45a88d04a7f2ac8281b575bad512c7b6",
+     "device": "NVIDIA A100-SXM-64GB",
+     "extra": {
+      "chunk": 64,
+      "x64": true
+     }
+    },
+    "mode": "difo-startup",
+    "entries_before": 2096,
+    "hits": 824,
+    "misses": 0,
+    "hit_rate": 1.0,
+    "events": {
+     "/jax/compilation_cache/tasks_using_cache": 1,
+     "/jax/compilation_cache/compile_requests_use_cache": 824,
+     "/jax/compilation_cache/cache_hits": 824
+    },
+    "durations": {
+     "/jax/core/compile/jaxpr_trace_duration": [
+      22144,
+      28.33
+     ],
+     "/jax/core/compile/jaxpr_to_mlir_module_duration": [
+      824,
+      7.0
+     ],
+     "/jax/compilation_cache/compile_time_saved_sec": [
+      824,
+      143.3
+     ],
+     "/jax/compilation_cache/cache_retrieval_time_sec": [
+      824,
+      17.7
+     ],
+     "/jax/core/compile/backend_compile_duration": [
+      824,
+      18.06
+     ]
+    },
+    "entries_after": 2128
+   },
+   "finished_utc": "2026-11-28T13:17:55.184486+00:00",
+   "code_sha256": {
+    "s2ft_base.py": "def2719d27d4f9236e1ad2089fcd78416c2d092da91e2ae38255b1e0c16cd601",
+    "skeleton_moves.py": "9f4f0ac693eac7d22da95ae301f13204a7aa596174338c8f99600595010f465c",
+    "kl_sweep.py": "f7740947a500cd9dc05f1710fe2ecf1bb068dfc565a1cab4a8d6bca672d5da2e",
+    "assets/lib-v4.json": "f0c9d97c09d10b769b0da0b0194ddbde58fc6d2d57238c2299898e82af70bdd0",
+    "evaluator.py": "e19f586d639a4fc37c028679cc5fc9d1bb334a86cb598c51dee7a01d770d2cc9",
+    "budget.py": "12684618094a523d238fd407bcba87c7ad4a8df84622327e7b1bb08d2676686d",
+    "jaxcache.py": "11a70d94efea2ee808d1713c03cff2154407bc55395543628333655d6e3c2a19",
+    "blocks.py": "f38cd9bf47a6f26b4b3825f6da0cea77ffc1d9811b19b584d49191b3561e6cab",
+    "context.py": "69615e8e2a7499d5bf6432076b8a71d57708a5000ba9bf06d0c8c802779e1880",
+    "sandbox.py": "d681be56a31cc9b89a374c5844eb8f0aeea635a49bc940ab4f3c6264cb5d384b"
+   }
+  },
+  "r3-c9": {
+   "schema": "learn2design.hx3.eval.v1",
+   "candidate": "/leonardo_work/AIFAC_P02_1675/l2d/src/hx3c/cands/r09-b/V3.py",
+   "topology_seed": 791199028,
+   "budget_s": 600.0,
+   "opt_seed": null,
+   "candidate_sha256": "78e64a67476dba792d939e3daab6b3775ab831aa6c8f3b74bb617d2912dcc334",
+   "host": "lrdn1487.leonardo.local",
+   "job_id": "65419612",
+   "start_utc": "2026-11-28T13:06:51.003832+00:00",
+   "pack": {
+    "HX3_PACK_N": null,
+    "HX3_PACK_SLOT": null,
+    "HX3_MPS": null,
+    "CUDA_VISIBLE_DEVICES": "0",
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "XLA_FLAGS": null,
+    "SLURM_JOB_ID": "65419612",
+    "SLURM_STEP_ID": "16",
+    "SLURM_CPUS_PER_TASK": "8"
+   },
+   "clock_mode": "wall",
+   "eval_budget": null,
+   "ref_rate": null,
+   "lowfi_cost": {
+    "5": 0.1,
+    "10": 0.2,
+    "25": 0.5
+   },
+   "devices": [
+    "cuda:0"
+   ],
+   "import_s": 63.6,
+   "prepare_s": 0.0,
+   "target": "FDFFFFAAB-LLSDSLLLSSLL",
+   "dim": 187,
+   "library_n": 1148,
+   "setup_s": 19.9,
+   "status": "ok",
+   "error": null,
+   "elapsed_s": 600.3,
+   "wall_s": 600.3,
+   "first_eval_s": 372.66,
+   "first_lowfi_s": {
+    "10": 45.58
+   },
+   "lowfi_build_s": {
+    "10": 8.15
+   },
+   "evals": 45696,
+   "lowfi_evals": 284544,
+   "lowfi_by_nfreq": {
+    "10": 284544
+   },
+   "equiv": 102604.8,
+   "best": -0.3813133740216324,
+   "best_at": {
+    "300": null,
+    "600": -0.3813133740216324
+   },
+   "stdout_head": "UIFOProblem topology seed: 791199028\n[  185.1s] round 1 accepted 10 best 0.05829329973565126\n[  187.0s] round 2 accepted 16 best 0.035436643754190714\n[  189.0s] round 3 accepted 13 best -0.08136692853252675\n[  191.0s] round 4 accepted 12 best -0.10365964502727013\n[  193.0s] round 5 accepted 8 best -0.10365964502539052\n[  194.9s] round 6 accepted 10 best -0.1025841465765717\n[  196.9s] round 7 accepted 14 best -0.12197545023087226\n[  198.9s] round 8 accepted 9 best -0.12197545023165009\n[  200.8s] round 9 accepted 10 best -0.12197545023040601\n[  202.8s] round 10 accepted 10 best -0.12197545023495243\n[  204.8s] round 11 accepted 5 best -0.12197545023336354\n[  206.8s] round 12 accepted 5 best -0.12197545024021653\n[  208.7s] round 13 accepted 9 best -0.12197545023113324\n[  210.7s] round 14 accepted 10 best -0.11908405960238158\n[  212.7s] round 15 accepted 6 best -0.1306871582180675\n[  214.6s] round 16 accepted 10 best -0.13068715822812849\n[  216.6s] round 17 accepted 10 best -0.1306871582638016\n[  218.6s] round 18 accepted 7 best -0.13068715826584926\n[  220.6s] round 19 accepted 15 best -0.11559106807275217\n[  222.5s] round 20 accepted 9 best -0.1350760319694859\n[  224.5s] round 21 accepted 7 best -0.11951357926391469\n[  226.5s] round 22 accepted 7 best -0.119513579266529\n[  228.5s] round 23 accepted 6 best -0.11951357926532216\n[  230.4s] round 24 accepted 15 best -0.11951357926407238\n[  232.4s] round 25 accepted 10 best -0.11951357926531381\n[  234.4s] round 26 accepted 7 best -0.11951357926613744\n[  236.3s] round 27 accepted 6 best -0.11951357926359006\n[  238.3s] round 28 accepted 5 best -0.11951357926392357\n[  240.3s] round 29 accepted 9 best -0.11951357926585837\n[  242.3s] round 30 accepted 9 best -0.11951357926683442\n[  244.2s] round 31 accepted 3 best -0.11951357926167194\n[  246.2s] round 32 accepted 12 best -0.11951357926601501\n[  248.2s] round 33 accepted 3 best -0.11951357926205484\n[  250.1s] round 34 accepted 8 best -0.1195135792660165\n[  252.1s] round 35 accepte",
+   "stdout_tail": "0s] round 38 accepted 4 best -0.132498373976132\n[  260.0s] round 39 accepted 3 best -0.1324983739755941\n[  262.0s] round 40 accepted 4 best -0.13249837398189565\n[  263.9s] round 41 accepted 5 best -0.1324983739846017\n[  265.9s] round 42 accepted 4 best -0.13249837398742334\n[  267.9s] round 43 accepted 3 best -0.13249837398960423\n[  269.9s] round 44 accepted 6 best -0.13249837398037143\n[  271.8s] round 45 accepted 2 best -0.13249837399086603\n[  273.8s] round 46 accepted 6 best -0.13249837397855532\n[  275.8s] round 47 accepted 8 best -0.13882669643240306\n[  277.7s] round 48 accepted 5 best -0.13882669643298381\n[  279.7s] round 49 accepted 5 best -0.13882669642533713\n[  281.7s] round 50 accepted 3 best -0.13882669642286155\n[  283.7s] round 51 accepted 3 best -0.14472701084072384\n[  285.6s] round 52 accepted 4 best -0.14472701083310327\n[  287.6s] round 53 accepted 6 best -0.1447270108523063\n[  289.6s] round 54 accepted 7 best -0.14472701084189174\n[  291.5s] round 55 accepted 3 best -0.14472701085109393\n[  293.5s] round 56 accepted 2 best -0.14472701082973125\n[  295.5s] round 57 accepted 5 best -0.1447270108368345\n[  297.5s] round 58 accepted 3 best -0.14472701084691306\n[  299.4s] round 59 accepted 1 best -0.144727010844159\n[  301.4s] round 60 accepted 4 best -0.1447270108354861\n[  303.4s] round 61 accepted 5 best -0.14472701083238665\n[  305.3s] round 62 accepted 2 best -0.14472701084553716\n[  307.3s] round 63 accepted 3 best -0.14472701083172637\n[  309.3s] round 64 accepted 2 best -0.1447270108333532\n[  311.3s] round 65 accepted 3 best -0.1447270108405296\n[  313.2s] round 66 accepted 4 best -0.14472701084126585\n[  315.2s] round 67 accepted 6 best -0.14472701084850004\n[  317.2s] round 68 accepted 2 best -0.14472701081785094\n[  319.1s] round 69 accepted 2 best -0.14472701085287684\n[  321.1s] round 70 accepted 4 best -0.14472701085394082\n[  323.1s] round 71 accepted 4 best -0.14472701082873715\n[  325.1s] round 72 accepted 3 best -0.14472701084706935\n[  327.0s] round 73 accepted 3 best -0.14472701085160283\n[  329.0s] round 74 accepted 5 best -0.14472701083288958\n[  331.0s] round 75 accepted 4 best -0.14472701084353676\n[  332.9s] round 76 accepted 6 best -0.1447270108419354\n[  334.9s] round 77 accepted 1 best -0.14472701084389097\n[  336.9s] round 78 accepted 1 best -0.14472701083722558\n[  338.9s] round 79 accepted 3 best -0.14472701084810688\n[  340.8s] round 80 accepted 1 best -0.14472701083158634\n[  342.8s] round 81 accepted 4 best -0.14472701084380418\n[  344.8s] round 82 accepted 0 best -0.14472701085206963\n[  346.7s] round 83 accepted 3 best -0.1447270108244172\n[  348.7s] round 84 accepted 1 best -0.17152594957234138\n[  350.7s] round 85 accepted 2 best -0.17358242665412343\n[  352.7s] round 86 accepted 2 best -0.17686079248792294\n[  354.6s] round 87 accepted 6 best -0.1768306056190276\n[  356.6s] round 88 accepted 1 best -0.17683060561795882\n[  358.6s] round 89 accepted 2 best -0.17683060561254327\n[  360.6s] round 90 accepted 3 best -0.17683060561421748\n",
+   "cache": {
+    "state": "warm",
+    "dir": "/leonardo_work/AIFAC_P02_1675/l2d/cache/hx3c/shared/3909043ea8be69bf",
+    "key": "3909043ea8be69bf",
+    "identity": {
+     "packages": {
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1",
+      "jax-cuda12-plugin": "0.9.0.1",
+      "jax-cuda12-pjrt": "0.9.0.1",
+      "dfbench": "0.3.3",
+      "differometor": "0.0.5",
+      "numpy": "2.4.6"
+     },
+     "code": "88258692e8a2cf21e88f460fa05c4d9a45a88d04a7f2ac8281b575bad512c7b6",
+     "device": "NVIDIA A100-SXM-64GB",
+     "extra": {
+      "chunk": 64,
+      "x64": true
+     }
+    },
+    "mode": "difo-startup",
+    "entries_before": 2096,
+    "hits": 823,
+    "misses": 0,
+    "hit_rate": 1.0,
+    "events": {
+     "/jax/compilation_cache/tasks_using_cache": 1,
+     "/jax/compilation_cache/compile_requests_use_cache": 823,
+     "/jax/compilation_cache/cache_hits": 823
+    },
+    "durations": {
+     "/jax/core/compile/jaxpr_trace_duration": [
+      21418,
+      25.35
+     ],
+     "/jax/core/compile/jaxpr_to_mlir_module_duration": [
+      823,
+      6.81
+     ],
+     "/jax/compilation_cache/compile_time_saved_sec": [
+      823,
+      143.25
+     ],
+     "/jax/compilation_cache/cache_retrieval_time_sec": [
+      823,
+      18.75
+     ],
+     "/jax/core/compile/backend_compile_duration": [
+      823,
+      19.11
+     ]
+    },
+    "entries_after": 2128
+   },
+   "finished_utc": "2026-11-28T13:17:55.126163+00:00",
+   "code_sha256": {
+    "s2ft_base.py": "def2719d27d4f9236e1ad2089fcd78416c2d092da91e2ae38255b1e0c16cd601",
+    "skeleton_moves.py": "9f4f0ac693eac7d22da95ae301f13204a7aa596174338c8f99600595010f465c",
+    "kl_sweep.py": "f7740947a500cd9dc05f1710fe2ecf1bb068dfc565a1cab4a8d6bca672d5da2e",
+    "assets/lib-v4.json": "f0c9d97c09d10b769b0da0b0194ddbde58fc6d2d57238c2299898e82af70bdd0",
+    "evaluator.py": "e19f586d639a4fc37c028679cc5fc9d1bb334a86cb598c51dee7a01d770d2cc9",
+    "budget.py": "12684618094a523d238fd407bcba87c7ad4a8df84622327e7b1bb08d2676686d",
+    "jaxcache.py": "11a70d94efea2ee808d1713c03cff2154407bc55395543628333655d6e3c2a19",
+    "blocks.py": "f38cd9bf47a6f26b4b3825f6da0cea77ffc1d9811b19b584d49191b3561e6cab",
+    "context.py": "69615e8e2a7499d5bf6432076b8a71d57708a5000ba9bf06d0c8c802779e1880",
+    "sandbox.py": "d681be56a31cc9b89a374c5844eb8f0aeea635a49bc940ab4f3c6264cb5d384b"
+   }
+  }
+ },
+ "score": -0.38237425689938936,
+ "score5": null,
+ "job": "65419612",
+ "batch": "r09-b",
+ "clock": "cached",
+ "status": "ok",
+ "controller": {
+  "round": 9,
+  "mode": "explore",
+  "family": "GLOBAL",
+  "new_family": true,
+  "improved": false,
+  "beats_own": true,
+  "since_progress": 0,
+  "next": "exploit",
+  "banned": null
+ }
+}

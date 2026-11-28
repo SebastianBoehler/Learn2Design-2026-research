@@ -1,0 +1,1131 @@
+{
+ "variant": "V3",
+ "round": 7,
+ "mode": "exploit",
+ "banned": null,
+ "prompt": "You design SEARCH METHODS for an optical interferometer design benchmark (Learn2Design 2026, UIFO).\n\n\n## Problem\nA target is a fixed 3x3 \"universal interferometer\" topology (cells and boundary ports such as lasers L, squeezers S,\ndetectors D, homodyne H). About 185-195 continuous parameters: mirror reflectivities, tunings (microscopic phase, in\ndegrees, bounds +-360), masses, space lengths, laser powers, squeezing dB, angles. The merit is the official broadband\nloss (log-sensitivity relative to a reference; lower is better) when the design is feasible, and 1000 + penalty when it\nviolates a constraint (e.g. the 3.5 MW power limit). Only feasible merits count. Your score: the best feasible merit the harness sees by 10 minutes of wall clock on one A100,\naveraged over eight development topologies (the 5-minute value is logged too). Methods are later tested on new\ntopologies with a 30-minute budget, so read ctx.budget, ctx.elapsed() and ctx.remaining() rather than assuming 600 s.\nEngine construction and compile count against the budget: in development a shared compile cache brings the first full\nevaluation to about 25 s (the first 10-frequency call to about 40 s); on the held-out test nothing is cached and the\nfirst full evaluation comes at about 140 s. A batch of 64 rows of merit+gradient takes about 0.37 s once compiled.\n\n## The goal of this study: global search that gets deep early\nYou are improving the GLOBAL stage of the search: what the method does before it commits to a few designs and\nrefines them. Two methods are the strongest we know, and both are global searches on a coarse frequency grid:\n- CT1 `global` (racing, then commit): race every library transplant plus 256 fresh resonant starts on the\n  10-frequency grid (successive halving with tunings frozen, steered-r14 below) until 40 % of the budget, then hand\n  the 16 best distinct points to a full-fidelity refinement. At four hours it ended 0.28 deeper than our tuned\n  baseline on every one of four topologies, and reached by 96 minutes the depth the baseline reaches at four hours.\n  Committing later instead of exploring more gained only about 0.1.\n- rep2-long (low-frequency-grid descent with periodic full-fidelity steps): screen all deduplicated transplants on the\n  10-frequency grid, cut to 192 and then 64, then run Adam on the 10-frequency grid with one full-fidelity step every\n  24 steps and a periodic refresh of the worst rows from the best. On ten new topologies it averaged -0.627 at 30\n  minutes, 0.17 deeper than steered-r14 and about 0.08 deeper than the tuned baseline at its own 30-minute schedule.\nWhat we know about the levers: the 10-frequency grid costs about 0.20 of a full row and ranks designs like the full\nmerit (rank correlation >= 0.993; the full top 16 always sits inside the low-fi top 32); exploring more before the\ncommit is the big lever; methods tuned on few topologies lose about 0.17-0.20 on new ones. Improve the global stage\nitself: coverage (how many and which starts), the starting set (library, fresh starts, recombinations), the low-fi\nschedule (grid, step counts, cuts, refreshes) and when and how to switch to full fidelity. Retuning the racing\nconstants alone is not the goal.\n\n## Related work (verified summaries)\n- AlphaEvolve (Novikov et al., 2025) and ShinkaEvolve (Lange et al., 2025, sample-efficient: island archives, novelty\n  rejection of near-duplicate programs, bandit LLM choice) evolve whole programs against an evaluator.\n- FML-bench (Zou et al., v2 2026): a greedy hill-climber nearly matches tree search; an agent that switches to broader\n  exploration when progress stalls was best; early convergence and focused exploration predicted final performance.\n\n## Interface: write ONE Python module\nImports allowed: numpy, scipy, jax, math, itertools, functools, collections, heapq, random, dataclasses, typing,\nbisect, statistics, time, re. No file or network access, no names starting with \"_\" as attributes, no\nopen/exec/eval/getattr/setattr/globals. Define `search(ctx)`; it runs until the budget ends (evaluations then raise a\nBaseException you must not catch; do not catch BaseException). Optionally define `prepare(train)`: it runs once before\nthe clock (max 600 s, its time is recorded as training cost) and its return value is `ctx.prepared`. `train` is a list\nof solved designs {\"topology\": str, \"kv\": {key: value}, \"loss\": float, \"source\": \"lib-v4\"|\"dataset\"} from other\ntopologies (all Round 3/4 case topologies and their rotations removed): ~940 of our library designs plus the 820\npublic dataset's 3x3 designs with loss below 0 (MIT). `ctx`:\n- ctx.dim, ctx.keys (list of \"'component'|'property'\" strings), ctx.kinds (per key: reflectivity, tuning, mass,\n  length, power, db, angle, ...), ctx.roles (per key: physical role tuple from the topology, or None), ctx.lb, ctx.ub,\n  ctx.topology (topology string), ctx.tuning_mask, ctx.rng (numpy Generator), ctx.budget, ctx.elapsed(),\n  ctx.remaining(), ctx.best() -> (best feasible merit seen by the harness, its bounded vector).\n- ctx.eval_z(Z) -> (merits (n,), grads (n, dim)) in the sigmoid chart x = lb + (ub - lb) * sigmoid(z). Rows are\n  padded to multiples of 64, so batch in multiples of 64. ctx.eval_x(X) does the same for bounded rows (gradient still\n  w.r.t. z). ctx.to_z(X), ctx.to_x(Z) convert.\n- ctx.eval_z_lowfi(Z, nfreq) with nfreq in (5, 10, 25): the same loss on a coarse grid of nfreq frequencies over the\n  same band (the full objective uses 50; cost scales roughly with the number of frequencies). Never scored; the first\n  call per nfreq builds and compiles a second engine inside your budget (minutes). This is a research facility, not\n  part of the official challenge API.\n- ctx.library: designs from other topologies (excluding this target's rotations), dicts with \"topology\", \"kv\",\n  \"loss\"; ctx.transplant(entry) -> bounded vector for this target (by key; missing keys get the donor's median for\n  that property); ctx.transplant_all() -> array of all.\n- ctx.resonate(X, signs=None) -> copy of X with every tuning at the resonant bound +-360 (sign kept, or given).\n- ctx.adam(m, v, g, t) -> (m, v, direction) (step: z -= lr * direction); ctx.lr(s, total): linear 0.2 -> 0.02.\n- ctx.log(*msg) prints (the first and last lines of output are shown to you as feedback).\nExample (a baseline, not a recommendation):\n```python\nimport numpy as np\ndef search(ctx):\n    z = ctx.to_z(ctx.transplant_all()[:256]); m = np.zeros_like(z); v = np.zeros_like(z); s = 0\n    while True:\n        s += 1; f, g = ctx.eval_z(z); m, v, d = ctx.adam(m, v, g, s); z = z - ctx.lr(min(s, 3000), 3000) * d\n```\n\n## Ready-made global-search stages: ctx.blocks (tested; compose and tune them)\nctx.blocks re-expresses the two methods above as stages. Building your method by composing and tuning these stages\nis the default for this study; free code is allowed wherever a stage does not do what you need. All evaluations go\nthrough ctx, so stages are scored like any code. `until` is a fraction of ctx.budget (time-based, so a schedule\nscales from 10 to 30 minutes). A pool holds rows z (sigmoid chart) with Adam state and per-row bests pool.low /\npool.full; pool.n, pool.z, pool.take(idx), pool.reset_adam() are available.\n- B.starts(n_fresh=0, snap_deg=0.3, dedup=True, max_lib=None) -> bounded rows: all library transplants with near-\n  resonant tunings snapped onto multiples of 180 deg, deduplicated, plus n_fresh resonant uniform starts.\n- B.pool(X, pad=64) -> pool (padded to a multiple of 64 rows).\n- B.evaluate(pool, nfreq=None) -> (merits, grads); nfreq None = full fidelity (scored), else 5/10/25.\n- B.step(pool, nfreq=10, lr=None, tuning_scale=1.0): one Adam step on every row (lr None = 0.2 -> 0.02 over the\n  budget; tuning_scale 0 freezes the transplanted lock).\n- B.descend(pool, until=1.0, nfreq=10, full_every=0, lr=None, tuning_scale=1.0, refresh_s=0, refresh_n=16,\n  sigma=0.1, max_steps=None): Adam until `until`; every full_every-th step at full fidelity; every refresh_s seconds\n  the refresh_n worst rows restart as noisy copies of the best.\n- B.cut(pool, k, by=\"low\"|\"full\"): keep the k best rows.\n- B.race(pool, until=0.5, nfreq=10, rung_steps=50, keep=0.5, floor=128, lr=0.1, tuning_scale=0.0): successive\n  halving on the low-fi grid down to `floor` rows, then low-fi descent of the survivors until `until`.\n- B.rerank_full(pool, keep=64): one full-fidelity evaluation of every row, keep the best.\n- B.refine(pool, until=1.0, lr0=0.12, lr1=0.015, tuning_scale=0.3): commit and refine at full fidelity.\n- B.refresh(pool, n, sigma), B.frac() (budget fraction spent), B.lr_global().\nrep2-long as stages:\n```python\ndef search(ctx):\n    B = ctx.blocks\n    pool = B.pool(B.starts())\n    B.descend(pool, until=0.30, max_steps=30); B.cut(pool, 192)\n    B.descend(pool, until=0.38, max_steps=60); B.cut(pool, 64)\n    pool.full[:] = 1e9; B.step(pool, nfreq=None)\n    B.descend(pool, until=1.0, full_every=24, refresh_s=100)\n```\nCT1-style racing over library plus fresh starts, then commit and refine:\n```python\ndef search(ctx):\n    B = ctx.blocks\n    pool = B.pool(B.starts(n_fresh=256))\n    B.race(pool, until=0.40)\n    B.rerank_full(pool, keep=64)\n    B.refine(pool, until=1.0)\n```\n\n## Answer format\nTITLE: <one line>\nMECHANISM: <2-5 sentences: the key idea and why it should reach the deep basin early>\nthen exactly one ```python block with the complete module.\n\n## Controls on the same evaluation (development score, 10 min)\n- code base rep2-long (verbatim): -0.5108\n- code base steered-r14 (verbatim): -0.4359\n- ctx.blocks composition 'rep2-long as stages': -0.4935\n- ctx.blocks composition 'CT1-style racing, then commit and refine': -0.4253\n\n\nBest development score so far: -0.5400\nMethod families tried (count, best score):\n- POP (population/evolutionary search): 3 tried, best -0.5400\n- MF (multi-fidelity, reduced-model screening or racing): 2 tried, best -0.4966\n- GEN (learned generative models over designs conditioned on topology): 1 tried, best -0.4905\nApproaches tried (round, family, title -> score):\n- r1 [MF] Wide racing screen on the 10-frequency grid, a descent that unfreezes tunings, then a late -> -0.4956\n- r2 [POP] Racing screen with kind-wise recombination of survivors, earlier full-fidelity commit -> -0.5292\n- r3 [POP] Racing screen, two recombination rounds (kind-wise and component-wise), earlier commit to  -> -0.5400\n- r4 [POP] Diversity-aware parents and wider recombination (256 rows) in the racing, crossover, early -> -0.5214\n- r5 [MF] Racing screen with three recombination rounds (two on the low-fi grid, one at full fidelit -> -0.4966\n- r6 [GEN] Low-rank generative prior over transplanted designs supplies the coverage, with rep2-long  -> -0.4905\n\nResult of the round-6 method (Low-rank generative prior over transplanted designs supplies the coverage, with ):\n- r3-c1: status ok, best feasible merit at 5/10 min -0.2153/-0.3724, 15040 full rows, 398656 low-fi rows, first full evaluation at 119.96 s\n- r3-c2: status ok, best feasible merit at 5/10 min -0.4904/-0.6519, 13824 full rows, 370240 low-fi rows, first full evaluation at 124.65 s\n- r3-c3: status ok, best feasible merit at 5/10 min -0.2580/-0.4841, 12224 full rows, 334144 low-fi rows, first full evaluation at 133.49 s\n- r3-c4: status ok, best feasible merit at 5/10 min -0.3910/-0.5090, 14016 full rows, 375360 low-fi rows, first full evaluation at 124.25 s\n- r3-c5: status ok, best feasible merit at 5/10 min -0.1899/-0.3205, 11456 full rows, 315072 low-fi rows, first full evaluation at 135.15 s\n- r3-c7: status ok, best feasible merit at 5/10 min -0.3590/-0.5486, 14336 full rows, 382016 low-fi rows, first full evaluation at 122.86 s\n- r3-c8: status ok, best feasible merit at 5/10 min -0.4245/-0.5985, 14592 full rows, 388416 low-fi rows, first full evaluation at 122.0 s\n- r3-c9: status ok, best feasible merit at 5/10 min -0.3199/-0.4390, 16064 full rows, 420288 low-fi rows, first full evaluation at 115.02 s\n  output tail (r3-c1): UIFOProblem topology seed: 98591154\n\nDevelopment score: -0.4905.\n\nPropose your method for round 7 of 10.",
+ "prompt_sha256": "54495dd8b2c7ad2c1be610233e54e3dfaea65a03f64e394170d5cde09d06c7fe",
+ "response": "TITLE: Racing screen, two recombination rounds that unfreeze tunings, early full-fidelity commit with a late recombination refresh\n\nMECHANISM: Racing on the 10-frequency grid with frozen tunings gives wide coverage cheaply (all transplants plus 256 resonant starts). Kind-wise and component-wise crossover of the top survivors then builds designs that no single donor contains: a good mass/length set from one parent combined with a good reflectivity/tuning set from another. The children are descended on the low-fi grid with tunings unfrozen, where the full rank correlation (>=0.993) makes selection reliable. A second crossover round feeds the best children back in. The commit to full fidelity happens at about 38 % of the budget, and the 64 survivors are refined with a short refresh from the best late on. I judged the ordering from the earlier rounds: r3's two recombination rounds gave the best score so far, and this version keeps that structure while stretching the low-fi phase over a more diverse set. I have not run it.\n\n```python\nimport numpy as np\n\n\ndef _groups(ctx):\n    kinds = {}\n    comps = {}\n    for i, k in enumerate(ctx.keys):\n        kinds.setdefault(str(ctx.kinds[i]), []).append(i)\n        comps.setdefault(k.split(\"|\")[0], []).append(i)\n    return [np.array(v) for v in kinds.values()], [np.array(v) for v in comps.values()]\n\n\ndef _children(ctx, Z, n, kind_groups, comp_groups, sigma=0.05):\n    rng = ctx.rng\n    P = Z.shape[0]\n    w = 1.0 / (1.0 + np.arange(P))\n    w = w / w.sum()\n    out = np.empty((n, Z.shape[1]))\n    for c in range(n):\n        groups = kind_groups if c % 2 == 0 else comp_groups\n        a, b = rng.choice(P, size=2, replace=False, p=w)\n        row = Z[a].copy()\n        for g in groups:\n            if rng.random() < 0.5:\n                row[g] = Z[b][g]\n        row = row + sigma * rng.standard_normal(row.shape) * (rng.random(row.shape) < 0.1)\n        out[c] = row\n    return out\n\n\ndef _top(pool, k):\n    n = pool.n\n    low = np.asarray(pool.low)[:n]\n    idx = np.argsort(low)[:k]\n    return np.asarray(pool.z)[idx]\n\n\ndef _recombine(ctx, B, pool, n_parents, n_children, n_keep, kg, cg):\n    parents = _top(pool, n_parents)\n    kept = _top(pool, n_keep)\n    kids = _children(ctx, parents, n_children, kg, cg)\n    Z = np.vstack([kept, kids])\n    return B.pool(ctx.to_x(Z))\n\n\ndef search(ctx):\n    B = ctx.blocks\n    kg, cg = _groups(ctx)\n\n    pool = B.pool(B.starts(n_fresh=256))\n    B.race(pool, until=0.20)\n\n    # recombination round 1 (low-fi, tunings unfrozen)\n    pool = _recombine(ctx, B, pool, 24, 128, 64, kg, cg)\n    B.descend(pool, until=0.29, nfreq=10, max_steps=60, lr=0.1)\n\n    # recombination round 2\n    pool = _recombine(ctx, B, pool, 24, 128, 64, kg, cg)\n    B.descend(pool, until=0.37, nfreq=10, max_steps=60, lr=0.08)\n\n    # commit to full fidelity\n    B.cut(pool, 128)\n    B.rerank_full(pool, keep=64)\n    B.refine(pool, until=0.75, lr0=0.12, lr1=0.03, tuning_scale=0.5)\n\n    # late refresh: worst rows restart from the best, then finish\n    B.refresh(pool, 16, 0.05)\n    B.refine(pool, until=1.0, lr0=0.04, lr1=0.01, tuning_scale=0.3)\n```",
+ "worker_cost": 0.041049999999999996,
+ "usage": {
+  "input_tokens": 7795,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 2483,
+  "output_tokens_details": {
+   "thinking_tokens": 1104
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 7795,
+    "output_tokens": 2483,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "title": "Racing screen, two recombination rounds that unfreeze tunings, early full-fidelity commit with a late recombination refresh",
+ "mechanism": "Racing on the 10-frequency grid with frozen tunings gives wide coverage cheaply (all transplants plus 256 resonant starts). Kind-wise and component-wise crossover of the top survivors then builds designs that no single donor contains: a good mass/length set from one parent combined with a good reflectivity/tuning set from another. The children are descended on the low-fi grid with tunings unfrozen, where the full rank correlation (>=0.993) makes selection reliable. A second crossover round feeds the best children back in. The commit to full fidelity happens at about 38 % of the budget, and the 64 survivors are refined with a short refresh from the best late on. I judged the ordering from the earlier rounds: r3's two recombination rounds gave the best score so far, and this version keeps that structure while stretching the low-fi phase over a more diverse set. I have not run it.",
+ "candidate": "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/.journal/day-review-20261011/fused2/data/hx3-20261128/rounds/r07/V3.py",
+ "code_sha256": "9a8f9a9ded4d3bb630a47d0c551ed85df7ba150fc635b9293b6bdc39d7f7ac07",
+ "check": null,
+ "label": {
+  "code": "POP",
+  "secondary": "MF",
+  "confidence": "medium",
+  "raw": "{\"code\": \"POP\", \"secondary\": \"MF\", \"confidence\": \"medium\"}",
+  "cost": 0.020532
+ },
+ "per_case": {
+  "r3-c1": {
+   "schema": "learn2design.hx3.eval.v1",
+   "candidate": "/leonardo_work/AIFAC_P02_1675/l2d/src/hx3c/cands/r07-b/V3.py",
+   "topology_seed": 98591154,
+   "budget_s": 600.0,
+   "opt_seed": null,
+   "candidate_sha256": "9a8f9a9ded4d3bb630a47d0c551ed85df7ba150fc635b9293b6bdc39d7f7ac07",
+   "host": "lrdn0328.leonardo.local",
+   "job_id": "65416037",
+   "start_utc": "2026-11-28T12:18:44.173719+00:00",
+   "pack": {
+    "HX3_PACK_N": null,
+    "HX3_PACK_SLOT": null,
+    "HX3_MPS": null,
+    "CUDA_VISIBLE_DEVICES": "0",
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "XLA_FLAGS": null,
+    "SLURM_JOB_ID": "65416037",
+    "SLURM_STEP_ID": "9",
+    "SLURM_CPUS_PER_TASK": "8"
+   },
+   "clock_mode": "wall",
+   "eval_budget": null,
+   "ref_rate": null,
+   "lowfi_cost": {
+    "5": 0.1,
+    "10": 0.2,
+    "25": 0.5
+   },
+   "devices": [
+    "cuda:0"
+   ],
+   "import_s": 77.8,
+   "prepare_s": 0.0,
+   "target": "CGDGCHGHD-LLSLLSDLLLLL",
+   "dim": 185,
+   "library_n": 1160,
+   "setup_s": 22.4,
+   "status": "ok",
+   "error": null,
+   "elapsed_s": 601.1,
+   "wall_s": 601.1,
+   "first_eval_s": 170.86,
+   "first_lowfi_s": {
+    "10": 47.21
+   },
+   "lowfi_build_s": {
+    "10": 7.76
+   },
+   "evals": 77504,
+   "lowfi_evals": 96640,
+   "lowfi_by_nfreq": {
+    "10": 96640
+   },
+   "equiv": 96832.0,
+   "best": -0.3342268348975028,
+   "best_at": {
+    "300": -0.23906745959770156,
+    "600": -0.3342268348975028
+   },
+   "stdout_head": "UIFOProblem topology seed: 98591154\n",
+   "stdout_tail": "UIFOProblem topology seed: 98591154\n",
+   "cache": {
+    "state": "warm",
+    "dir": "/leonardo_work/AIFAC_P02_1675/l2d/cache/hx3c/shared/3909043ea8be69bf",
+    "key": "3909043ea8be69bf",
+    "identity": {
+     "packages": {
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1",
+      "jax-cuda12-plugin": "0.9.0.1",
+      "jax-cuda12-pjrt": "0.9.0.1",
+      "dfbench": "0.3.3",
+      "differometor": "0.0.5",
+      "numpy": "2.4.6"
+     },
+     "code": "88258692e8a2cf21e88f460fa05c4d9a45a88d04a7f2ac8281b575bad512c7b6",
+     "device": "NVIDIA A100-SXM-64GB",
+     "extra": {
+      "chunk": 64,
+      "x64": true
+     }
+    },
+    "mode": "difo-startup",
+    "entries_before": 1984,
+    "hits": 823,
+    "misses": 0,
+    "hit_rate": 1.0,
+    "events": {
+     "/jax/compilation_cache/tasks_using_cache": 1,
+     "/jax/compilation_cache/compile_requests_use_cache": 823,
+     "/jax/compilation_cache/cache_hits": 823
+    },
+    "durations": {
+     "/jax/core/compile/jaxpr_trace_duration": [
+      21978,
+      26.98
+     ],
+     "/jax/core/compile/jaxpr_to_mlir_module_duration": [
+      823,
+      8.7
+     ],
+     "/jax/compilation_cache/compile_time_saved_sec": [
+      823,
+      148.11
+     ],
+     "/jax/compilation_cache/cache_retrieval_time_sec": [
+      823,
+      16.89
+     ],
+     "/jax/core/compile/backend_compile_duration": [
+      823,
+      17.31
+     ]
+    },
+    "entries_after": 2016
+   },
+   "finished_utc": "2026-11-28T12:30:03.348311+00:00",
+   "code_sha256": {
+    "s2ft_base.py": "def2719d27d4f9236e1ad2089fcd78416c2d092da91e2ae38255b1e0c16cd601",
+    "skeleton_moves.py": "9f4f0ac693eac7d22da95ae301f13204a7aa596174338c8f99600595010f465c",
+    "kl_sweep.py": "f7740947a500cd9dc05f1710fe2ecf1bb068dfc565a1cab4a8d6bca672d5da2e",
+    "assets/lib-v4.json": "f0c9d97c09d10b769b0da0b0194ddbde58fc6d2d57238c2299898e82af70bdd0",
+    "evaluator.py": "e19f586d639a4fc37c028679cc5fc9d1bb334a86cb598c51dee7a01d770d2cc9",
+    "budget.py": "12684618094a523d238fd407bcba87c7ad4a8df84622327e7b1bb08d2676686d",
+    "jaxcache.py": "11a70d94efea2ee808d1713c03cff2154407bc55395543628333655d6e3c2a19",
+    "blocks.py": "f38cd9bf47a6f26b4b3825f6da0cea77ffc1d9811b19b584d49191b3561e6cab",
+    "context.py": "69615e8e2a7499d5bf6432076b8a71d57708a5000ba9bf06d0c8c802779e1880",
+    "sandbox.py": "d681be56a31cc9b89a374c5844eb8f0aeea635a49bc940ab4f3c6264cb5d384b"
+   }
+  },
+  "r3-c2": {
+   "schema": "learn2design.hx3.eval.v1",
+   "candidate": "/leonardo_work/AIFAC_P02_1675/l2d/src/hx3c/cands/r07-b/V3.py",
+   "topology_seed": 650941223,
+   "budget_s": 600.0,
+   "opt_seed": null,
+   "candidate_sha256": "9a8f9a9ded4d3bb630a47d0c551ed85df7ba150fc635b9293b6bdc39d7f7ac07",
+   "host": "lrdn0345.leonardo.local",
+   "job_id": "65416037",
+   "start_utc": "2026-11-28T12:18:44.651638+00:00",
+   "pack": {
+    "HX3_PACK_N": null,
+    "HX3_PACK_SLOT": null,
+    "HX3_MPS": null,
+    "CUDA_VISIBLE_DEVICES": "0",
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "XLA_FLAGS": null,
+    "SLURM_JOB_ID": "65416037",
+    "SLURM_STEP_ID": "10",
+    "SLURM_CPUS_PER_TASK": "8"
+   },
+   "clock_mode": "wall",
+   "eval_budget": null,
+   "ref_rate": null,
+   "lowfi_cost": {
+    "5": 0.1,
+    "10": 0.2,
+    "25": 0.5
+   },
+   "devices": [
+    "cuda:0"
+   ],
+   "import_s": 77.3,
+   "prepare_s": 0.0,
+   "target": "FDHBBHADF-SSSSSLLSLDLS",
+   "dim": 193,
+   "library_n": 1162,
+   "setup_s": 22.4,
+   "status": "ok",
+   "error": null,
+   "elapsed_s": 600.1,
+   "wall_s": 600.1,
+   "first_eval_s": 178.74,
+   "first_lowfi_s": {
+    "10": 47.35
+   },
+   "lowfi_build_s": {
+    "10": 7.72
+   },
+   "evals": 67840,
+   "lowfi_evals": 96640,
+   "lowfi_by_nfreq": {
+    "10": 96640
+   },
+   "equiv": 87168.0,
+   "best": -0.5713293833295259,
+   "best_at": {
+    "300": -0.47386757328413337,
+    "600": -0.5713293833295259
+   },
+   "stdout_head": "UIFOProblem topology seed: 650941223\n",
+   "stdout_tail": "UIFOProblem topology seed: 650941223\n",
+   "cache": {
+    "state": "warm",
+    "dir": "/leonardo_work/AIFAC_P02_1675/l2d/cache/hx3c/shared/3909043ea8be69bf",
+    "key": "3909043ea8be69bf",
+    "identity": {
+     "packages": {
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1",
+      "jax-cuda12-plugin": "0.9.0.1",
+      "jax-cuda12-pjrt": "0.9.0.1",
+      "dfbench": "0.3.3",
+      "differometor": "0.0.5",
+      "numpy": "2.4.6"
+     },
+     "code": "88258692e8a2cf21e88f460fa05c4d9a45a88d04a7f2ac8281b575bad512c7b6",
+     "device": "NVIDIA A100-SXM-64GB",
+     "extra": {
+      "chunk": 64,
+      "x64": true
+     }
+    },
+    "mode": "difo-startup",
+    "entries_before": 1984,
+    "hits": 823,
+    "misses": 0,
+    "hit_rate": 1.0,
+    "events": {
+     "/jax/compilation_cache/tasks_using_cache": 1,
+     "/jax/compilation_cache/compile_requests_use_cache": 823,
+     "/jax/compilation_cache/cache_hits": 823
+    },
+    "durations": {
+     "/jax/core/compile/jaxpr_trace_duration": [
+      22073,
+      27.69
+     ],
+     "/jax/core/compile/jaxpr_to_mlir_module_duration": [
+      823,
+      8.78
+     ],
+     "/jax/compilation_cache/compile_time_saved_sec": [
+      823,
+      147.14
+     ],
+     "/jax/compilation_cache/cache_retrieval_time_sec": [
+      823,
+      16.86
+     ],
+     "/jax/core/compile/backend_compile_duration": [
+      823,
+      17.3
+     ]
+    },
+    "entries_after": 2016
+   },
+   "finished_utc": "2026-11-28T12:30:02.322452+00:00",
+   "code_sha256": {
+    "s2ft_base.py": "def2719d27d4f9236e1ad2089fcd78416c2d092da91e2ae38255b1e0c16cd601",
+    "skeleton_moves.py": "9f4f0ac693eac7d22da95ae301f13204a7aa596174338c8f99600595010f465c",
+    "kl_sweep.py": "f7740947a500cd9dc05f1710fe2ecf1bb068dfc565a1cab4a8d6bca672d5da2e",
+    "assets/lib-v4.json": "f0c9d97c09d10b769b0da0b0194ddbde58fc6d2d57238c2299898e82af70bdd0",
+    "evaluator.py": "e19f586d639a4fc37c028679cc5fc9d1bb334a86cb598c51dee7a01d770d2cc9",
+    "budget.py": "12684618094a523d238fd407bcba87c7ad4a8df84622327e7b1bb08d2676686d",
+    "jaxcache.py": "11a70d94efea2ee808d1713c03cff2154407bc55395543628333655d6e3c2a19",
+    "blocks.py": "f38cd9bf47a6f26b4b3825f6da0cea77ffc1d9811b19b584d49191b3561e6cab",
+    "context.py": "69615e8e2a7499d5bf6432076b8a71d57708a5000ba9bf06d0c8c802779e1880",
+    "sandbox.py": "d681be56a31cc9b89a374c5844eb8f0aeea635a49bc940ab4f3c6264cb5d384b"
+   }
+  },
+  "r3-c3": {
+   "schema": "learn2design.hx3.eval.v1",
+   "candidate": "/leonardo_work/AIFAC_P02_1675/l2d/src/hx3c/cands/r07-b/V3.py",
+   "topology_seed": 1211049875,
+   "budget_s": 600.0,
+   "opt_seed": null,
+   "candidate_sha256": "9a8f9a9ded4d3bb630a47d0c551ed85df7ba150fc635b9293b6bdc39d7f7ac07",
+   "host": "lrdn0368.leonardo.local",
+   "job_id": "65416037",
+   "start_utc": "2026-11-28T12:18:45.614138+00:00",
+   "pack": {
+    "HX3_PACK_N": null,
+    "HX3_PACK_SLOT": null,
+    "HX3_MPS": null,
+    "CUDA_VISIBLE_DEVICES": "0",
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "XLA_FLAGS": null,
+    "SLURM_JOB_ID": "65416037",
+    "SLURM_STEP_ID": "11",
+    "SLURM_CPUS_PER_TASK": "8"
+   },
+   "clock_mode": "wall",
+   "eval_budget": null,
+   "ref_rate": null,
+   "lowfi_cost": {
+    "5": 0.1,
+    "10": 0.2,
+    "25": 0.5
+   },
+   "devices": [
+    "cuda:0"
+   ],
+   "import_s": 76.4,
+   "prepare_s": 0.0,
+   "target": "AAGGDCBFG-LHSLSSLSLLLL",
+   "dim": 192,
+   "library_n": 1164,
+   "setup_s": 22.4,
+   "status": "ok",
+   "error": null,
+   "elapsed_s": 600.1,
+   "wall_s": 600.1,
+   "first_eval_s": 193.11,
+   "first_lowfi_s": {
+    "10": 47.46
+   },
+   "lowfi_build_s": {
+    "10": 7.75
+   },
+   "evals": 60416,
+   "lowfi_evals": 96640,
+   "lowfi_by_nfreq": {
+    "10": 96640
+   },
+   "equiv": 79744.0,
+   "best": -0.4161448814093741,
+   "best_at": {
+    "300": -0.23537908757557247,
+    "600": -0.4160628687899311
+   },
+   "stdout_head": "UIFOProblem topology seed: 1211049875\n",
+   "stdout_tail": "UIFOProblem topology seed: 1211049875\n",
+   "cache": {
+    "state": "warm",
+    "dir": "/leonardo_work/AIFAC_P02_1675/l2d/cache/hx3c/shared/3909043ea8be69bf",
+    "key": "3909043ea8be69bf",
+    "identity": {
+     "packages": {
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1",
+      "jax-cuda12-plugin": "0.9.0.1",
+      "jax-cuda12-pjrt": "0.9.0.1",
+      "dfbench": "0.3.3",
+      "differometor": "0.0.5",
+      "numpy": "2.4.6"
+     },
+     "code": "88258692e8a2cf21e88f460fa05c4d9a45a88d04a7f2ac8281b575bad512c7b6",
+     "device": "NVIDIA A100-SXM-64GB",
+     "extra": {
+      "chunk": 64,
+      "x64": true
+     }
+    },
+    "mode": "difo-startup",
+    "entries_before": 1984,
+    "hits": 823,
+    "misses": 0,
+    "hit_rate": 1.0,
+    "events": {
+     "/jax/compilation_cache/tasks_using_cache": 1,
+     "/jax/compilation_cache/compile_requests_use_cache": 823,
+     "/jax/compilation_cache/cache_hits": 823
+    },
+    "durations": {
+     "/jax/core/compile/jaxpr_trace_duration": [
+      22567,
+      29.84
+     ],
+     "/jax/core/compile/jaxpr_to_mlir_module_duration": [
+      823,
+      8.85
+     ],
+     "/jax/compilation_cache/compile_time_saved_sec": [
+      823,
+      134.5
+     ],
+     "/jax/compilation_cache/cache_retrieval_time_sec": [
+      823,
+      16.5
+     ],
+     "/jax/core/compile/backend_compile_duration": [
+      823,
+      16.92
+     ]
+    },
+    "entries_after": 2016
+   },
+   "finished_utc": "2026-11-28T12:30:02.309778+00:00",
+   "code_sha256": {
+    "s2ft_base.py": "def2719d27d4f9236e1ad2089fcd78416c2d092da91e2ae38255b1e0c16cd601",
+    "skeleton_moves.py": "9f4f0ac693eac7d22da95ae301f13204a7aa596174338c8f99600595010f465c",
+    "kl_sweep.py": "f7740947a500cd9dc05f1710fe2ecf1bb068dfc565a1cab4a8d6bca672d5da2e",
+    "assets/lib-v4.json": "f0c9d97c09d10b769b0da0b0194ddbde58fc6d2d57238c2299898e82af70bdd0",
+    "evaluator.py": "e19f586d639a4fc37c028679cc5fc9d1bb334a86cb598c51dee7a01d770d2cc9",
+    "budget.py": "12684618094a523d238fd407bcba87c7ad4a8df84622327e7b1bb08d2676686d",
+    "jaxcache.py": "11a70d94efea2ee808d1713c03cff2154407bc55395543628333655d6e3c2a19",
+    "blocks.py": "f38cd9bf47a6f26b4b3825f6da0cea77ffc1d9811b19b584d49191b3561e6cab",
+    "context.py": "69615e8e2a7499d5bf6432076b8a71d57708a5000ba9bf06d0c8c802779e1880",
+    "sandbox.py": "d681be56a31cc9b89a374c5844eb8f0aeea635a49bc940ab4f3c6264cb5d384b"
+   }
+  },
+  "r3-c4": {
+   "schema": "learn2design.hx3.eval.v1",
+   "candidate": "/leonardo_work/AIFAC_P02_1675/l2d/src/hx3c/cands/r07-b/V3.py",
+   "topology_seed": 1363760596,
+   "budget_s": 600.0,
+   "opt_seed": null,
+   "candidate_sha256": "9a8f9a9ded4d3bb630a47d0c551ed85df7ba150fc635b9293b6bdc39d7f7ac07",
+   "host": "lrdn0383.leonardo.local",
+   "job_id": "65416037",
+   "start_utc": "2026-11-28T12:18:46.069997+00:00",
+   "pack": {
+    "HX3_PACK_N": null,
+    "HX3_PACK_SLOT": null,
+    "HX3_MPS": null,
+    "CUDA_VISIBLE_DEVICES": "0",
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "XLA_FLAGS": null,
+    "SLURM_JOB_ID": "65416037",
+    "SLURM_STEP_ID": "12",
+    "SLURM_CPUS_PER_TASK": "8"
+   },
+   "clock_mode": "wall",
+   "eval_budget": null,
+   "ref_rate": null,
+   "lowfi_cost": {
+    "5": 0.1,
+    "10": 0.2,
+    "25": 0.5
+   },
+   "devices": [
+    "cuda:0"
+   ],
+   "import_s": 75.9,
+   "prepare_s": 0.0,
+   "target": "HDCGECBFA-SSLLSLLSLSHS",
+   "dim": 194,
+   "library_n": 1176,
+   "setup_s": 22.4,
+   "status": "ok",
+   "error": null,
+   "elapsed_s": 600.7,
+   "wall_s": 600.7,
+   "first_eval_s": 178.35,
+   "first_lowfi_s": {
+    "10": 47.22
+   },
+   "lowfi_build_s": {
+    "10": 7.71
+   },
+   "evals": 73024,
+   "lowfi_evals": 96640,
+   "lowfi_by_nfreq": {
+    "10": 96640
+   },
+   "equiv": 92352.0,
+   "best": -0.48165053898345217,
+   "best_at": {
+    "300": -0.3798892862775081,
+    "600": -0.48165053898345217
+   },
+   "stdout_head": "UIFOProblem topology seed: 1363760596\n",
+   "stdout_tail": "UIFOProblem topology seed: 1363760596\n",
+   "cache": {
+    "state": "warm",
+    "dir": "/leonardo_work/AIFAC_P02_1675/l2d/cache/hx3c/shared/3909043ea8be69bf",
+    "key": "3909043ea8be69bf",
+    "identity": {
+     "packages": {
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1",
+      "jax-cuda12-plugin": "0.9.0.1",
+      "jax-cuda12-pjrt": "0.9.0.1",
+      "dfbench": "0.3.3",
+      "differometor": "0.0.5",
+      "numpy": "2.4.6"
+     },
+     "code": "88258692e8a2cf21e88f460fa05c4d9a45a88d04a7f2ac8281b575bad512c7b6",
+     "device": "NVIDIA A100-SXM-64GB",
+     "extra": {
+      "chunk": 64,
+      "x64": true
+     }
+    },
+    "mode": "difo-startup",
+    "entries_before": 1984,
+    "hits": 823,
+    "misses": 0,
+    "hit_rate": 1.0,
+    "events": {
+     "/jax/compilation_cache/tasks_using_cache": 1,
+     "/jax/compilation_cache/compile_requests_use_cache": 823,
+     "/jax/compilation_cache/cache_hits": 823
+    },
+    "durations": {
+     "/jax/core/compile/jaxpr_trace_duration": [
+      21745,
+      26.78
+     ],
+     "/jax/core/compile/jaxpr_to_mlir_module_duration": [
+      823,
+      8.64
+     ],
+     "/jax/compilation_cache/compile_time_saved_sec": [
+      823,
+      126.1
+     ],
+     "/jax/compilation_cache/cache_retrieval_time_sec": [
+      823,
+      16.9
+     ],
+     "/jax/core/compile/backend_compile_duration": [
+      823,
+      17.3
+     ]
+    },
+    "entries_after": 2016
+   },
+   "finished_utc": "2026-11-28T12:30:02.927056+00:00",
+   "code_sha256": {
+    "s2ft_base.py": "def2719d27d4f9236e1ad2089fcd78416c2d092da91e2ae38255b1e0c16cd601",
+    "skeleton_moves.py": "9f4f0ac693eac7d22da95ae301f13204a7aa596174338c8f99600595010f465c",
+    "kl_sweep.py": "f7740947a500cd9dc05f1710fe2ecf1bb068dfc565a1cab4a8d6bca672d5da2e",
+    "assets/lib-v4.json": "f0c9d97c09d10b769b0da0b0194ddbde58fc6d2d57238c2299898e82af70bdd0",
+    "evaluator.py": "e19f586d639a4fc37c028679cc5fc9d1bb334a86cb598c51dee7a01d770d2cc9",
+    "budget.py": "12684618094a523d238fd407bcba87c7ad4a8df84622327e7b1bb08d2676686d",
+    "jaxcache.py": "11a70d94efea2ee808d1713c03cff2154407bc55395543628333655d6e3c2a19",
+    "blocks.py": "f38cd9bf47a6f26b4b3825f6da0cea77ffc1d9811b19b584d49191b3561e6cab",
+    "context.py": "69615e8e2a7499d5bf6432076b8a71d57708a5000ba9bf06d0c8c802779e1880",
+    "sandbox.py": "d681be56a31cc9b89a374c5844eb8f0aeea635a49bc940ab4f3c6264cb5d384b"
+   }
+  },
+  "r3-c5": {
+   "schema": "learn2design.hx3.eval.v1",
+   "candidate": "/leonardo_work/AIFAC_P02_1675/l2d/src/hx3c/cands/r07-b/V3.py",
+   "topology_seed": 1795982962,
+   "budget_s": 600.0,
+   "opt_seed": null,
+   "candidate_sha256": "9a8f9a9ded4d3bb630a47d0c551ed85df7ba150fc635b9293b6bdc39d7f7ac07",
+   "host": "lrdn0328.leonardo.local",
+   "job_id": "65416037",
+   "start_utc": "2026-11-28T12:18:46.184917+00:00",
+   "pack": {
+    "HX3_PACK_N": null,
+    "HX3_PACK_SLOT": null,
+    "HX3_MPS": null,
+    "CUDA_VISIBLE_DEVICES": "0",
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "XLA_FLAGS": null,
+    "SLURM_JOB_ID": "65416037",
+    "SLURM_STEP_ID": "13",
+    "SLURM_CPUS_PER_TASK": "8"
+   },
+   "clock_mode": "wall",
+   "eval_budget": null,
+   "ref_rate": null,
+   "lowfi_cost": {
+    "5": 0.1,
+    "10": 0.2,
+    "25": 0.5
+   },
+   "devices": [
+    "cuda:0"
+   ],
+   "import_s": 75.8,
+   "prepare_s": 0.0,
+   "target": "BAFACDCEC-SLSSLSHSLSSL",
+   "dim": 201,
+   "library_n": 1120,
+   "setup_s": 22.6,
+   "status": "ok",
+   "error": null,
+   "elapsed_s": 601.1,
+   "wall_s": 601.1,
+   "first_eval_s": 197.2,
+   "first_lowfi_s": {
+    "10": 48.12
+   },
+   "lowfi_build_s": {
+    "10": 7.55
+   },
+   "evals": 54720,
+   "lowfi_evals": 93440,
+   "lowfi_by_nfreq": {
+    "10": 93440
+   },
+   "equiv": 73408.0,
+   "best": -0.3203528337056028,
+   "best_at": {
+    "300": -0.2467442420505466,
+    "600": -0.3203528337056028
+   },
+   "stdout_head": "UIFOProblem topology seed: 1795982962\n",
+   "stdout_tail": "UIFOProblem topology seed: 1795982962\n",
+   "cache": {
+    "state": "warm",
+    "dir": "/leonardo_work/AIFAC_P02_1675/l2d/cache/hx3c/shared/3909043ea8be69bf",
+    "key": "3909043ea8be69bf",
+    "identity": {
+     "packages": {
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1",
+      "jax-cuda12-plugin": "0.9.0.1",
+      "jax-cuda12-pjrt": "0.9.0.1",
+      "dfbench": "0.3.3",
+      "differometor": "0.0.5",
+      "numpy": "2.4.6"
+     },
+     "code": "88258692e8a2cf21e88f460fa05c4d9a45a88d04a7f2ac8281b575bad512c7b6",
+     "device": "NVIDIA A100-SXM-64GB",
+     "extra": {
+      "chunk": 64,
+      "x64": true
+     }
+    },
+    "mode": "difo-startup",
+    "entries_before": 1984,
+    "hits": 823,
+    "misses": 0,
+    "hit_rate": 1.0,
+    "events": {
+     "/jax/compilation_cache/tasks_using_cache": 1,
+     "/jax/compilation_cache/compile_requests_use_cache": 823,
+     "/jax/compilation_cache/cache_hits": 823
+    },
+    "durations": {
+     "/jax/core/compile/jaxpr_trace_duration": [
+      22803,
+      30.74
+     ],
+     "/jax/core/compile/jaxpr_to_mlir_module_duration": [
+      823,
+      8.85
+     ],
+     "/jax/compilation_cache/compile_time_saved_sec": [
+      823,
+      138.68
+     ],
+     "/jax/compilation_cache/cache_retrieval_time_sec": [
+      823,
+      16.32
+     ],
+     "/jax/core/compile/backend_compile_duration": [
+      823,
+      16.76
+     ]
+    },
+    "entries_after": 2016
+   },
+   "finished_utc": "2026-11-28T12:30:03.348406+00:00",
+   "code_sha256": {
+    "s2ft_base.py": "def2719d27d4f9236e1ad2089fcd78416c2d092da91e2ae38255b1e0c16cd601",
+    "skeleton_moves.py": "9f4f0ac693eac7d22da95ae301f13204a7aa596174338c8f99600595010f465c",
+    "kl_sweep.py": "f7740947a500cd9dc05f1710fe2ecf1bb068dfc565a1cab4a8d6bca672d5da2e",
+    "assets/lib-v4.json": "f0c9d97c09d10b769b0da0b0194ddbde58fc6d2d57238c2299898e82af70bdd0",
+    "evaluator.py": "e19f586d639a4fc37c028679cc5fc9d1bb334a86cb598c51dee7a01d770d2cc9",
+    "budget.py": "12684618094a523d238fd407bcba87c7ad4a8df84622327e7b1bb08d2676686d",
+    "jaxcache.py": "11a70d94efea2ee808d1713c03cff2154407bc55395543628333655d6e3c2a19",
+    "blocks.py": "f38cd9bf47a6f26b4b3825f6da0cea77ffc1d9811b19b584d49191b3561e6cab",
+    "context.py": "69615e8e2a7499d5bf6432076b8a71d57708a5000ba9bf06d0c8c802779e1880",
+    "sandbox.py": "d681be56a31cc9b89a374c5844eb8f0aeea635a49bc940ab4f3c6264cb5d384b"
+   }
+  },
+  "r3-c7": {
+   "schema": "learn2design.hx3.eval.v1",
+   "candidate": "/leonardo_work/AIFAC_P02_1675/l2d/src/hx3c/cands/r07-b/V3.py",
+   "topology_seed": 239637960,
+   "budget_s": 600.0,
+   "opt_seed": null,
+   "candidate_sha256": "9a8f9a9ded4d3bb630a47d0c551ed85df7ba150fc635b9293b6bdc39d7f7ac07",
+   "host": "lrdn0345.leonardo.local",
+   "job_id": "65416037",
+   "start_utc": "2026-11-28T12:18:46.667083+00:00",
+   "pack": {
+    "HX3_PACK_N": null,
+    "HX3_PACK_SLOT": null,
+    "HX3_MPS": null,
+    "CUDA_VISIBLE_DEVICES": "0",
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "XLA_FLAGS": null,
+    "SLURM_JOB_ID": "65416037",
+    "SLURM_STEP_ID": "14",
+    "SLURM_CPUS_PER_TASK": "8"
+   },
+   "clock_mode": "wall",
+   "eval_budget": null,
+   "ref_rate": null,
+   "lowfi_cost": {
+    "5": 0.1,
+    "10": 0.2,
+    "25": 0.5
+   },
+   "devices": [
+    "cuda:0"
+   ],
+   "import_s": 75.3,
+   "prepare_s": 0.0,
+   "target": "AFAFHHDDH-SSSLLHLSSLSS",
+   "dim": 192,
+   "library_n": 1161,
+   "setup_s": 22.4,
+   "status": "ok",
+   "error": null,
+   "elapsed_s": 600.0,
+   "wall_s": 600.0,
+   "first_eval_s": 176.04,
+   "first_lowfi_s": {
+    "10": 47.2
+   },
+   "lowfi_build_s": {
+    "10": 7.74
+   },
+   "evals": 74496,
+   "lowfi_evals": 96640,
+   "lowfi_by_nfreq": {
+    "10": 96640
+   },
+   "equiv": 93824.0,
+   "best": -0.4824081071289774,
+   "best_at": {
+    "300": -0.3769191996456292,
+    "600": -0.4824081071289774
+   },
+   "stdout_head": "UIFOProblem topology seed: 239637960\n",
+   "stdout_tail": "UIFOProblem topology seed: 239637960\n",
+   "cache": {
+    "state": "warm",
+    "dir": "/leonardo_work/AIFAC_P02_1675/l2d/cache/hx3c/shared/3909043ea8be69bf",
+    "key": "3909043ea8be69bf",
+    "identity": {
+     "packages": {
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1",
+      "jax-cuda12-plugin": "0.9.0.1",
+      "jax-cuda12-pjrt": "0.9.0.1",
+      "dfbench": "0.3.3",
+      "differometor": "0.0.5",
+      "numpy": "2.4.6"
+     },
+     "code": "88258692e8a2cf21e88f460fa05c4d9a45a88d04a7f2ac8281b575bad512c7b6",
+     "device": "NVIDIA A100-SXM-64GB",
+     "extra": {
+      "chunk": 64,
+      "x64": true
+     }
+    },
+    "mode": "difo-startup",
+    "entries_before": 1984,
+    "hits": 823,
+    "misses": 0,
+    "hit_rate": 1.0,
+    "events": {
+     "/jax/compilation_cache/tasks_using_cache": 1,
+     "/jax/compilation_cache/compile_requests_use_cache": 823,
+     "/jax/compilation_cache/cache_hits": 823
+    },
+    "durations": {
+     "/jax/core/compile/jaxpr_trace_duration": [
+      21698,
+      26.25
+     ],
+     "/jax/core/compile/jaxpr_to_mlir_module_duration": [
+      823,
+      8.98
+     ],
+     "/jax/compilation_cache/compile_time_saved_sec": [
+      823,
+      133.03
+     ],
+     "/jax/compilation_cache/cache_retrieval_time_sec": [
+      823,
+      16.97
+     ],
+     "/jax/core/compile/backend_compile_duration": [
+      823,
+      17.4
+     ]
+    },
+    "entries_after": 2016
+   },
+   "finished_utc": "2026-11-28T12:30:02.255116+00:00",
+   "code_sha256": {
+    "s2ft_base.py": "def2719d27d4f9236e1ad2089fcd78416c2d092da91e2ae38255b1e0c16cd601",
+    "skeleton_moves.py": "9f4f0ac693eac7d22da95ae301f13204a7aa596174338c8f99600595010f465c",
+    "kl_sweep.py": "f7740947a500cd9dc05f1710fe2ecf1bb068dfc565a1cab4a8d6bca672d5da2e",
+    "assets/lib-v4.json": "f0c9d97c09d10b769b0da0b0194ddbde58fc6d2d57238c2299898e82af70bdd0",
+    "evaluator.py": "e19f586d639a4fc37c028679cc5fc9d1bb334a86cb598c51dee7a01d770d2cc9",
+    "budget.py": "12684618094a523d238fd407bcba87c7ad4a8df84622327e7b1bb08d2676686d",
+    "jaxcache.py": "11a70d94efea2ee808d1713c03cff2154407bc55395543628333655d6e3c2a19",
+    "blocks.py": "f38cd9bf47a6f26b4b3825f6da0cea77ffc1d9811b19b584d49191b3561e6cab",
+    "context.py": "69615e8e2a7499d5bf6432076b8a71d57708a5000ba9bf06d0c8c802779e1880",
+    "sandbox.py": "d681be56a31cc9b89a374c5844eb8f0aeea635a49bc940ab4f3c6264cb5d384b"
+   }
+  },
+  "r3-c8": {
+   "schema": "learn2design.hx3.eval.v1",
+   "candidate": "/leonardo_work/AIFAC_P02_1675/l2d/src/hx3c/cands/r07-b/V3.py",
+   "topology_seed": 1410548495,
+   "budget_s": 600.0,
+   "opt_seed": null,
+   "candidate_sha256": "9a8f9a9ded4d3bb630a47d0c551ed85df7ba150fc635b9293b6bdc39d7f7ac07",
+   "host": "lrdn0368.leonardo.local",
+   "job_id": "65416037",
+   "start_utc": "2026-11-28T12:18:47.188524+00:00",
+   "pack": {
+    "HX3_PACK_N": null,
+    "HX3_PACK_SLOT": null,
+    "HX3_MPS": null,
+    "CUDA_VISIBLE_DEVICES": "0",
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "XLA_FLAGS": null,
+    "SLURM_JOB_ID": "65416037",
+    "SLURM_STEP_ID": "15",
+    "SLURM_CPUS_PER_TASK": "8"
+   },
+   "clock_mode": "wall",
+   "eval_budget": null,
+   "ref_rate": null,
+   "lowfi_cost": {
+    "5": 0.1,
+    "10": 0.2,
+    "25": 0.5
+   },
+   "devices": [
+    "cuda:0"
+   ],
+   "import_s": 74.8,
+   "prepare_s": 0.0,
+   "target": "FAGEHCFAG-LLLDLLSSSLLL",
+   "dim": 183,
+   "library_n": 1160,
+   "setup_s": 22.4,
+   "status": "ok",
+   "error": null,
+   "elapsed_s": 600.2,
+   "wall_s": 600.2,
+   "first_eval_s": 173.41,
+   "first_lowfi_s": {
+    "10": 47.29
+   },
+   "lowfi_build_s": {
+    "10": 7.75
+   },
+   "evals": 72256,
+   "lowfi_evals": 96640,
+   "lowfi_by_nfreq": {
+    "10": 96640
+   },
+   "equiv": 91584.0,
+   "best": -0.38589159971008924,
+   "best_at": {
+    "300": -0.261821632737704,
+    "600": -0.38589159971008924
+   },
+   "stdout_head": "UIFOProblem topology seed: 1410548495\n",
+   "stdout_tail": "UIFOProblem topology seed: 1410548495\n",
+   "cache": {
+    "state": "warm",
+    "dir": "/leonardo_work/AIFAC_P02_1675/l2d/cache/hx3c/shared/3909043ea8be69bf",
+    "key": "3909043ea8be69bf",
+    "identity": {
+     "packages": {
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1",
+      "jax-cuda12-plugin": "0.9.0.1",
+      "jax-cuda12-pjrt": "0.9.0.1",
+      "dfbench": "0.3.3",
+      "differometor": "0.0.5",
+      "numpy": "2.4.6"
+     },
+     "code": "88258692e8a2cf21e88f460fa05c4d9a45a88d04a7f2ac8281b575bad512c7b6",
+     "device": "NVIDIA A100-SXM-64GB",
+     "extra": {
+      "chunk": 64,
+      "x64": true
+     }
+    },
+    "mode": "difo-startup",
+    "entries_before": 1984,
+    "hits": 824,
+    "misses": 0,
+    "hit_rate": 1.0,
+    "events": {
+     "/jax/compilation_cache/tasks_using_cache": 1,
+     "/jax/compilation_cache/compile_requests_use_cache": 824,
+     "/jax/compilation_cache/cache_hits": 824
+    },
+    "durations": {
+     "/jax/core/compile/jaxpr_trace_duration": [
+      22144,
+      27.99
+     ],
+     "/jax/core/compile/jaxpr_to_mlir_module_duration": [
+      824,
+      8.68
+     ],
+     "/jax/compilation_cache/compile_time_saved_sec": [
+      824,
+      144.06
+     ],
+     "/jax/compilation_cache/cache_retrieval_time_sec": [
+      824,
+      16.94
+     ],
+     "/jax/core/compile/backend_compile_duration": [
+      824,
+      17.35
+     ]
+    },
+    "entries_after": 2016
+   },
+   "finished_utc": "2026-11-28T12:30:02.482718+00:00",
+   "code_sha256": {
+    "s2ft_base.py": "def2719d27d4f9236e1ad2089fcd78416c2d092da91e2ae38255b1e0c16cd601",
+    "skeleton_moves.py": "9f4f0ac693eac7d22da95ae301f13204a7aa596174338c8f99600595010f465c",
+    "kl_sweep.py": "f7740947a500cd9dc05f1710fe2ecf1bb068dfc565a1cab4a8d6bca672d5da2e",
+    "assets/lib-v4.json": "f0c9d97c09d10b769b0da0b0194ddbde58fc6d2d57238c2299898e82af70bdd0",
+    "evaluator.py": "e19f586d639a4fc37c028679cc5fc9d1bb334a86cb598c51dee7a01d770d2cc9",
+    "budget.py": "12684618094a523d238fd407bcba87c7ad4a8df84622327e7b1bb08d2676686d",
+    "jaxcache.py": "11a70d94efea2ee808d1713c03cff2154407bc55395543628333655d6e3c2a19",
+    "blocks.py": "f38cd9bf47a6f26b4b3825f6da0cea77ffc1d9811b19b584d49191b3561e6cab",
+    "context.py": "69615e8e2a7499d5bf6432076b8a71d57708a5000ba9bf06d0c8c802779e1880",
+    "sandbox.py": "d681be56a31cc9b89a374c5844eb8f0aeea635a49bc940ab4f3c6264cb5d384b"
+   }
+  },
+  "r3-c9": {
+   "schema": "learn2design.hx3.eval.v1",
+   "candidate": "/leonardo_work/AIFAC_P02_1675/l2d/src/hx3c/cands/r07-b/V3.py",
+   "topology_seed": 791199028,
+   "budget_s": 600.0,
+   "opt_seed": null,
+   "candidate_sha256": "9a8f9a9ded4d3bb630a47d0c551ed85df7ba150fc635b9293b6bdc39d7f7ac07",
+   "host": "lrdn0383.leonardo.local",
+   "job_id": "65416037",
+   "start_utc": "2026-11-28T12:18:47.671663+00:00",
+   "pack": {
+    "HX3_PACK_N": null,
+    "HX3_PACK_SLOT": null,
+    "HX3_MPS": null,
+    "CUDA_VISIBLE_DEVICES": "0",
+    "XLA_PYTHON_CLIENT_MEM_FRACTION": null,
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "XLA_FLAGS": null,
+    "SLURM_JOB_ID": "65416037",
+    "SLURM_STEP_ID": "16",
+    "SLURM_CPUS_PER_TASK": "8"
+   },
+   "clock_mode": "wall",
+   "eval_budget": null,
+   "ref_rate": null,
+   "lowfi_cost": {
+    "5": 0.1,
+    "10": 0.2,
+    "25": 0.5
+   },
+   "devices": [
+    "cuda:0"
+   ],
+   "import_s": 74.3,
+   "prepare_s": 0.0,
+   "target": "FDFFFFAAB-LLSDSLLLSSLL",
+   "dim": 187,
+   "library_n": 1148,
+   "setup_s": 22.4,
+   "status": "ok",
+   "error": null,
+   "elapsed_s": 600.7,
+   "wall_s": 600.7,
+   "first_eval_s": 162.05,
+   "first_lowfi_s": {
+    "10": 47.18
+   },
+   "lowfi_build_s": {
+    "10": 7.76
+   },
+   "evals": 87808,
+   "lowfi_evals": 93440,
+   "lowfi_by_nfreq": {
+    "10": 93440
+   },
+   "equiv": 106496.0,
+   "best": -0.47638926798483233,
+   "best_at": {
+    "300": -0.26021524000285673,
+    "600": -0.47638926798483233
+   },
+   "stdout_head": "UIFOProblem topology seed: 791199028\n",
+   "stdout_tail": "UIFOProblem topology seed: 791199028\n",
+   "cache": {
+    "state": "warm",
+    "dir": "/leonardo_work/AIFAC_P02_1675/l2d/cache/hx3c/shared/3909043ea8be69bf",
+    "key": "3909043ea8be69bf",
+    "identity": {
+     "packages": {
+      "jax": "0.9.0.1",
+      "jaxlib": "0.9.0.1",
+      "jax-cuda12-plugin": "0.9.0.1",
+      "jax-cuda12-pjrt": "0.9.0.1",
+      "dfbench": "0.3.3",
+      "differometor": "0.0.5",
+      "numpy": "2.4.6"
+     },
+     "code": "88258692e8a2cf21e88f460fa05c4d9a45a88d04a7f2ac8281b575bad512c7b6",
+     "device": "NVIDIA A100-SXM-64GB",
+     "extra": {
+      "chunk": 64,
+      "x64": true
+     }
+    },
+    "mode": "difo-startup",
+    "entries_before": 1984,
+    "hits": 823,
+    "misses": 0,
+    "hit_rate": 1.0,
+    "events": {
+     "/jax/compilation_cache/tasks_using_cache": 1,
+     "/jax/compilation_cache/compile_requests_use_cache": 823,
+     "/jax/compilation_cache/cache_hits": 823
+    },
+    "durations": {
+     "/jax/core/compile/jaxpr_trace_duration": [
+      21418,
+      25.05
+     ],
+     "/jax/core/compile/jaxpr_to_mlir_module_duration": [
+      823,
+      8.55
+     ],
+     "/jax/compilation_cache/compile_time_saved_sec": [
+      823,
+      144.44
+     ],
+     "/jax/compilation_cache/cache_retrieval_time_sec": [
+      823,
+      17.56
+     ],
+     "/jax/core/compile/backend_compile_duration": [
+      823,
+      17.95
+     ]
+    },
+    "entries_after": 2016
+   },
+   "finished_utc": "2026-11-28T12:30:02.927179+00:00",
+   "code_sha256": {
+    "s2ft_base.py": "def2719d27d4f9236e1ad2089fcd78416c2d092da91e2ae38255b1e0c16cd601",
+    "skeleton_moves.py": "9f4f0ac693eac7d22da95ae301f13204a7aa596174338c8f99600595010f465c",
+    "kl_sweep.py": "f7740947a500cd9dc05f1710fe2ecf1bb068dfc565a1cab4a8d6bca672d5da2e",
+    "assets/lib-v4.json": "f0c9d97c09d10b769b0da0b0194ddbde58fc6d2d57238c2299898e82af70bdd0",
+    "evaluator.py": "e19f586d639a4fc37c028679cc5fc9d1bb334a86cb598c51dee7a01d770d2cc9",
+    "budget.py": "12684618094a523d238fd407bcba87c7ad4a8df84622327e7b1bb08d2676686d",
+    "jaxcache.py": "11a70d94efea2ee808d1713c03cff2154407bc55395543628333655d6e3c2a19",
+    "blocks.py": "f38cd9bf47a6f26b4b3825f6da0cea77ffc1d9811b19b584d49191b3561e6cab",
+    "context.py": "69615e8e2a7499d5bf6432076b8a71d57708a5000ba9bf06d0c8c802779e1880",
+    "sandbox.py": "d681be56a31cc9b89a374c5844eb8f0aeea635a49bc940ab4f3c6264cb5d384b"
+   }
+  }
+ },
+ "score": -0.4335389293162392,
+ "score5": -0.3092379651464565,
+ "job": "65416037",
+ "batch": "r07-b",
+ "clock": "cached",
+ "status": "ok",
+ "controller": {
+  "round": 7,
+  "mode": "exploit",
+  "family": "POP",
+  "new_family": false,
+  "improved": false,
+  "beats_own": false,
+  "since_progress": 1,
+  "next": "normal",
+  "banned": null
+ }
+}
