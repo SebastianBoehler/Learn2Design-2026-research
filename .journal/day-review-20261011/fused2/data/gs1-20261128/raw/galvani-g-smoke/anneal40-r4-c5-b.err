@@ -1,0 +1,33 @@
+Traceback (most recent call last):
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/src/gs1/runner_anneal.py", line 37, in <module>
+    main()
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/src/gs1/runner_anneal.py", line 33, in main
+    runner.main()
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/src/ct1/runner.py", line 61, in main
+    FR.main()
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/fused2/fused_runner.py", line 149, in main
+    objective = dff.make_fast_objective(
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/dff/src/differometor_fast/uifo.py", line 252, in make_fast_objective
+    prob = make_fast_problem(topology_seed, kind, share_core=share_core, carrier_refine=carrier_refine,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/dff/src/differometor_fast/uifo.py", line 236, in make_fast_problem
+    prob = make_uifo_problem(resolve_grid(band, frequency_grid), topology_seed=topology_seed, **problem_kwargs)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/dff/src/differometor_fast/uifo.py", line 218, in resolve_grid
+    if gid not in grid_ids():
+                  ^^^^^^^^^^
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/dff/src/differometor_fast/grids.py", line 45, in grid_ids
+    return [DEFAULT_GRID] + [f"gravitune:{k}" for k in _gravitune()["grids"]]
+                                                       ^^^^^^^^^^^^
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/dff/src/differometor_fast/grids.py", line 34, in _gravitune
+    return json.loads(_DATA.read_text())
+                      ^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/dff/src/differometor_fast/data/gravitune_grids.json'
+exit 1 2026-11-28T19:49:01Z

@@ -126,3 +126,8 @@ attempts; this is the built-for-purpose test. Question: does a properly built an
   (and − leaders) at 15/30/60/120/240 min, paired bootstrap CIs, no pass/fail cut; ≈0.1 per case is the noise floor.
 - *Launched (after f17f7507):* smoke ann-smoke-b0 65415625 (debug); leo-ann-b0…b2 = 65415636, 65415643, 65415649.
   Readout fix: only `leo-*` batches enter the readout (the calibration batch name broke the arm parser).
+
+## Addendum: GS1-G on Galvani (November 28, evening)
+
+The decisive arms (ctl, global40, anneal40, rep2-long-4h) moved to Galvani as a self-contained ten-case block with a
+CUDA 12 venv that removes the Galvani warmup hang: [GS1-G addendum](2026-11-28-gs1-galvani-addendum.md).
