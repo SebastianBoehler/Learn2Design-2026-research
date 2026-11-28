@@ -79,7 +79,8 @@ def gal_sync():
     G.retry(G.sh, ["rsync", "-e", G.RSYNC_E, "-a", "--checksum", "--chmod=go-rwx", *py, f"{G.HOST}:{G.R}/fused2/"],
             timeout=600)
     G.retry(G.sh, ["rsync", "-e", G.RSYNC_E, "-a", "--checksum", "--chmod=go-rwx", str(F2 / "assets/lib-v4.json"),
-                   f"{G.HOST}:{G.R}/fused2/assets/"], timeout=600)
+                   str(F2 / "assets/endpoint_library.json"), f"{G.HOST}:{G.R}/fused2/assets/"], timeout=600)
+    # fused_runner (S2fTX ctl) hashes assets/endpoint_library.json at start; missing on Nov 28 -> ctl rerun
 
 
 def gal_submit(batch, jobs, minutes=30, mode="hx1"):
