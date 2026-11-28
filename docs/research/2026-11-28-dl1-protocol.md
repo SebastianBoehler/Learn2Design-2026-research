@@ -87,3 +87,22 @@ about 30 minutes on Round 4 only and does not reject a four-hour effect.
 About 10 × 0.53 A100-h ≈ 5.3 A100-h plus a 0.5 A100-h smoke, booked in `fused2/data/dl1-20261128/gpu_ledger.json`
 and `fused2/leonardo/submitted.txt`. No GPU cap applies (owner, Nov 28). No Galvani use unless Leonardo is unusable;
 then a same-cluster lib-v4 arm would be added and this protocol amended before any Galvani run.
+
+## Addendum, November 28, 2026 (afternoon; owner-approved, before any scored DL1 run): Galvani replicate
+
+Leonardo's queue is congested and Galvani nearly idle, so a self-contained second DL1 pair runs on Galvani: rep2-long-30
+with lib-v4 **and** with lib-v5 on all ten Round 4 cases (20 single-A100 jobs of about 35 min, about 13 A100-h).
+Analysed on its own (lib-v5 − lib-v4 paired per case, same statistics as the primary) and reported next to the
+Leonardo contrast as a second replicate. Clusters are never mixed within a contrast; the Leonardo plan is unchanged.
+
+Launch path: the HX1 follow-up's Galvani sbatch chain (`lab/hx1/galvani/submit.sh`: lock, nonce, no-clobber ledger,
+held submit, `scontrol` verification, release of the exact job), copied to `lab/dl1/galvani/` with its own root
+`sb/dl1`, controller directory `.learn2design/slurm-controller/dl1`, job names `l2d-dl1-*` and one change to
+`job.sbatch`: `--library $DL1_LIB`, set per job to `assets/lib-v4.json` or `assets/lib-v5.json`. Both arms run the
+same job script, the same evaluator/context/sandbox (hashes as above), the same fused2 modules (own copy, hashed
+against this checkout) and the HX1 Galvani venv and `differometor-fast` tree (fingerprint recorded; it differs from
+Leonardo's, which is why the clusters are not pooled). Account `gehler`, partition `a100-galvani`, QOS normal,
+8 CPUs and 64 GB per job, walltime 45 min, `umask 077`. Concurrency: at most 20 of our Galvani jobs queued or
+running at once (cooling limit), counting other campaigns' jobs; GS1's 3175562–3175564 are not touched.
+Arm order is interleaved per case (v4 then v5 for c1, then c2, …) so both arms see the same queue conditions.
+One smoke (lib-v5, R3 c2, 600 s) precedes the 20 runs. A run that hangs or is killed is reported, not replaced.
