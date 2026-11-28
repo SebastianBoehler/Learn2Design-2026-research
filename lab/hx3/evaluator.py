@@ -29,6 +29,7 @@ def _hx1_evaluator():
 _E1 = _hx1_evaluator()
 Tail, load_module, run_prepare = _E1.Tail, _E1.load_module, _E1.run_prepare
 from sandbox import check  # noqa: E402
+import blocks as BL  # noqa: E402
 import budget as BG  # noqa: E402
 import jaxcache  # noqa: E402
 
@@ -47,6 +48,7 @@ def parse_args(argv=None):
     ap.add_argument("--eval-budget", type=float, default=0.0, help="full-eval equivalents; 0 = wall-clock mode")
     ap.add_argument("--ref-rate", type=float, default=180.0, help="full evals/s that map equivalents to seconds")
     ap.add_argument("--lowfi-cost", default="", help='json {"5":c5,"10":c10,"25":c25}: per-row cost vs full')
+    ap.add_argument("--opt-seed", type=int, default=None, help="re-runs: ctx.rng from (opt_seed, topology seed)")
     ap.add_argument("--wall-cap-s", type=float, default=0.0, help="budget mode: wall stop (default 3x + 600 s)")
     return ap.parse_args(argv)
 
@@ -57,7 +59,7 @@ def main():
     code = Path(a.candidate).read_text()
     lowfi_cost = {int(k): float(v) for k, v in json.loads(a.lowfi_cost).items()} if a.lowfi_cost else BG.LOWFI_COST
     res = dict(schema="learn2design.hx3.eval.v1", candidate=a.candidate, topology_seed=a.topology_seed,
-               budget_s=a.budget_s, candidate_sha256=hashlib.sha256(code.encode()).hexdigest(),
+               budget_s=a.budget_s, opt_seed=a.opt_seed, candidate_sha256=hashlib.sha256(code.encode()).hexdigest(),
                host=socket.gethostname(), job_id=os.environ.get("SLURM_JOB_ID"),
                start_utc=dt.datetime.now(dt.timezone.utc).isoformat(), pack={k: os.environ.get(k) for k in PACK_ENV},
                clock_mode="evals" if a.eval_budget > 0 else "wall", eval_budget=a.eval_budget or None,
@@ -126,6 +128,9 @@ def main():
     ctx = BG.Context3(ge, a.chunk, clock, keys, [kind(k) for k in keys], [role(k, target) for k in keys],
                       bounds[0], bounds[1], target, library, B.transplant, a.topology_seed, lowfi, state,
                       lowfi_cost=lowfi_cost)
+    if a.opt_seed is not None:  # as lab/hx2/evaluator.py
+        ctx.rng = np.random.default_rng([a.opt_seed, a.topology_seed])
+    ctx.blocks = BL.Blocks(ctx)  # brief V3's stages; unused by other candidates
     res.update(target=target, dim=len(keys), library_n=len(library), setup_s=round(clock.wall(), 1))
     lb, ub = bounds
 
@@ -141,7 +146,7 @@ def main():
                    code_sha256={f: hashlib.sha256(Path(f).read_bytes()).hexdigest() for f in
                                 ("s2ft_base.py", "skeleton_moves.py", "kl_sweep.py", a.library)}
                    | {f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in
-                      (Path(__file__), HERE / "budget.py", HERE / "jaxcache.py",
+                      (Path(__file__), HERE / "budget.py", HERE / "jaxcache.py", HERE / "blocks.py",
                        Path(sys.modules["context"].__file__), Path(sys.modules["sandbox"].__file__))})
         Path(a.out).write_text(json.dumps(res))
         log.flush()
