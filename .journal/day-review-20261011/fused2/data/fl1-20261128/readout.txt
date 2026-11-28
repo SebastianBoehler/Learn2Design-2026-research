@@ -1,0 +1,38 @@
+FL1 readout (docs/research/2026-11-28-fl1-protocol.md); REF = DL1 lib-v5 Leonardo runs
+runs: ref 10/10, l4 0/10, ad 0/10
+case        REF      L4      AD   cut64_t ref/l4/ad   compile s l4 | ad   status
+r4-c1    -0.335       .       .   266.0/None/None   None | None   ok/absent/absent
+r4-c2    -0.659       .       .   265.0/None/None   None | None   ok/absent/absent
+r4-c3    -0.783       .       .   258.0/None/None   None | None   ok/absent/absent
+r4-c4    -0.709       .       .   261.7/None/None   None | None   ok/absent/absent
+r4-c5    -0.711       .       .   254.4/None/None   None | None   ok/absent/absent
+r4-c6    -0.614       .       .   259.9/None/None   None | None   ok/absent/absent
+r4-c7    -0.702       .       .   260.3/None/None   None | None   ok/absent/absent
+r4-c8    -0.660       .       .   271.6/None/None   None | None   ok/absent/absent
+r4-c9    -0.318       .       .   276.9/None/None   None | None   ok/absent/absent
+r4-c10   -0.627       .       .   258.5/None/None   None | None   ok/absent/absent
+at  600 s: REF -0.375 (10)
+    L4 - REF: 0 pairs, no contrast
+    AD - REF: 0 pairs, no contrast
+    L4 - AD: 0 pairs, no contrast
+at  900 s: REF -0.453 (10)
+    L4 - REF: 0 pairs, no contrast
+    AD - REF: 0 pairs, no contrast
+    L4 - AD: 0 pairs, no contrast
+at 1200 s: REF -0.513 (10)
+    L4 - REF: 0 pairs, no contrast
+    AD - REF: 0 pairs, no contrast
+    L4 - AD: 0 pairs, no contrast
+at 1800 s: REF -0.612 (10)
+    L4 - REF: 0 pairs, no contrast
+    AD - REF: 0 pairs, no contrast
+    L4 - AD: 0 pairs, no contrast
+-- fidelity check (grid vs 50 frequencies; E endpoints, P perturbations of the deepest)
+  1211049875 E n  76 full min -0.665 median -0.532 | 5: rho 0.8954 top8/16 1.0 argmin#20 cos 0.4882/-0.508 off +0.0734 | 10: rho 0.9630 top8/16 1.0 argmin#20 cos 0.7726/-0.035 off +0.0322 | 25: rho 0.9964 top8/16 1.0 argmin#0 cos 0.9751/0.796 off +0.0086
+  1211049875 P n  64 full min -0.665 median +0.254 | 5: rho 0.9279 top8/16 1.0 argmin#0 cos 0.8899/0.512 off +0.0435 | 10: rho 0.9872 top8/16 1.0 argmin#0 cos 0.9856/0.835 off +0.0114 | 25: rho 0.9985 top8/16 1.0 argmin#0 cos 0.9995/0.993 off +0.0037
+  1363760596 E n 159 full min -0.601 median -0.420 | 5: rho 0.9666 top8/16 1.0 argmin#3 cos 0.5707/-0.561 off +0.1353 | 10: rho 0.9896 top8/16 1.0 argmin#3 cos 0.8295/-0.074 off +0.0473 | 25: rho 0.9990 top8/16 1.0 argmin#0 cos 0.9801/0.724 off +0.0115
+  1363760596 P n  64 full min -0.593 median +1000.364 | 5: rho 0.9636 top8/16 None argmin#0 cos 0.8986/0.633 off +0.0392 | 10: rho 0.9909 top8/16 None argmin#0 cos 0.9801/0.974 off +0.0222 | 25: rho 1.0000 top8/16 None argmin#0 cos 0.9993/0.996 off +0.0018
+   239637960 E n  77 full min -0.674 median -0.527 | 5: rho 0.9178 top8/16 1.0 argmin#8 cos 0.4812/-0.352 off +0.0760 | 10: rho 0.9617 top8/16 1.0 argmin#0 cos 0.7591/-0.048 off +0.0275 | 25: rho 0.9823 top8/16 1.0 argmin#0 cos 0.9796/0.786 off +0.0085
+   239637960 P n  64 full min -0.674 median +1000.260 | 5: rho 0.9393 top8/16 None argmin#0 cos 0.9523/0.791 off -0.0152 | 10: rho 0.9893 top8/16 None argmin#0 cos 0.9956/0.945 off -0.0061 | 25: rho 1.0000 top8/16 None argmin#0 cos 0.9999/0.980 off -0.0017
+   650941223 E n 158 full min -0.681 median -0.543 | 5: rho 0.9396 top8/16 0.375 argmin#22 cos 0.4656/-0.472 off +0.0904 | 10: rho 0.9708 top8/16 0.5 argmin#22 cos 0.7337/-0.290 off +0.0375 | 25: rho 0.9949 top8/16 0.875 argmin#1 cos 0.9721/0.285 off +0.0118
+   650941223 P n  64 full min -0.681 median +1000.392 | 5: rho 0.8909 top8/16 None argmin#0 cos 0.9513/0.711 off +0.0129 | 10: rho 0.9818 top8/16 None argmin#0 cos 0.9482/0.734 off -0.0110 | 25: rho 0.9818 top8/16 None argmin#0 cos 0.9987/0.983 off -0.0001

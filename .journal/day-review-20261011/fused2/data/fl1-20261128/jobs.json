@@ -1,0 +1,102 @@
+{
+ "jobs": [
+  {
+   "batch": "smoke-b0",
+   "id": "65446768",
+   "gpus": 2,
+   "runs": [
+    "r3-c2-rep2-long-l4",
+    "r3-c2-rep2-long-ad"
+   ],
+   "qos": "--qos=boost_qos_dbg --time=00:20:00 --ntasks=2 --gres=gpu:2 --mem=120G",
+   "submitted": "2026-11-28T21:31:05+0100"
+  },
+  {
+   "batch": "fid-b0",
+   "id": "65446794",
+   "gpus": 4,
+   "runs": [
+    "fid-650941223",
+    "fid-1363760596",
+    "fid-239637960",
+    "fid-1211049875"
+   ],
+   "qos": "boost_qos_dbg 25 min",
+   "submitted": "2026-11-28T21:31:11+0100"
+  },
+  {
+   "batch": "r4-l4-b0",
+   "id": "65447493",
+   "gpus": 4,
+   "runs": [
+    "r4-c1-rep2-long-l4",
+    "r4-c2-rep2-long-l4",
+    "r4-c3-rep2-long-l4",
+    "r4-c4-rep2-long-l4"
+   ],
+   "qos": "--time=00:40:00",
+   "submitted": "2026-11-28T21:42:47+0100"
+  },
+  {
+   "batch": "r4-ad-b0",
+   "id": "65447494",
+   "gpus": 4,
+   "runs": [
+    "r4-c1-rep2-long-ad",
+    "r4-c2-rep2-long-ad",
+    "r4-c3-rep2-long-ad",
+    "r4-c4-rep2-long-ad"
+   ],
+   "qos": "--time=00:40:00",
+   "submitted": "2026-11-28T21:42:48+0100"
+  },
+  {
+   "batch": "r4-l4-b1",
+   "id": "65447495",
+   "gpus": 4,
+   "runs": [
+    "r4-c5-rep2-long-l4",
+    "r4-c6-rep2-long-l4",
+    "r4-c7-rep2-long-l4",
+    "r4-c8-rep2-long-l4"
+   ],
+   "qos": "--time=00:40:00",
+   "submitted": "2026-11-28T21:42:49+0100"
+  },
+  {
+   "batch": "r4-ad-b1",
+   "id": "65447496",
+   "gpus": 4,
+   "runs": [
+    "r4-c5-rep2-long-ad",
+    "r4-c6-rep2-long-ad",
+    "r4-c7-rep2-long-ad",
+    "r4-c8-rep2-long-ad"
+   ],
+   "qos": "--time=00:40:00",
+   "submitted": "2026-11-28T21:42:51+0100"
+  },
+  {
+   "batch": "r4-l4-b2",
+   "id": "65447497",
+   "gpus": 2,
+   "runs": [
+    "r4-c9-rep2-long-l4",
+    "r4-c10-rep2-long-l4"
+   ],
+   "qos": "--time=00:40:00 --ntasks=2 --gres=gpu:2 --mem=120G",
+   "submitted": "2026-11-28T21:42:54+0100"
+  },
+  {
+   "batch": "r4-ad-b2",
+   "id": "65447501",
+   "gpus": 2,
+   "runs": [
+    "r4-c9-rep2-long-ad",
+    "r4-c10-rep2-long-ad"
+   ],
+   "qos": "--time=00:40:00 --ntasks=2 --gres=gpu:2 --mem=120G",
+   "submitted": "2026-11-28T21:42:56+0100"
+  }
+ ]
+}
