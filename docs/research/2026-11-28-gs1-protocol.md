@@ -124,3 +124,5 @@ attempts; this is the built-for-purpose test. Question: does a properly built an
   global40 on the same cluster. One smoke on R3 c2 at 1,080 s (debug, not scored) runs alongside. No Galvani leg.
 - *Readout:* `lab/gs1/readout.py` adds anneal40 to the Leonardo table with anneal40 − global40 and anneal40 − ctl
   (and − leaders) at 15/30/60/120/240 min, paired bootstrap CIs, no pass/fail cut; ≈0.1 per case is the noise floor.
+- *Launched (after f17f7507):* smoke ann-smoke-b0 65415625 (debug); leo-ann-b0…b2 = 65415636, 65415643, 65415649.
+  Readout fix: only `leo-*` batches enter the readout (the calibration batch name broke the arm parser).

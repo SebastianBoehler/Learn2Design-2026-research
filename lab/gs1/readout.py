@@ -77,7 +77,7 @@ def load_leonardo():
     curves, runs, missing = {c: {} for c in cases}, {}, []
     jobs = json.loads((DATA / "jobs.json").read_text())["jobs"] if (DATA / "jobs.json").exists() else []
     for j in jobs:
-        if j["batch"].startswith("smoke"):
+        if not j["batch"].startswith("leo-"):  # smokes and the anneal calibration are not scored
             continue
         dst = DATA / "raw" / j["batch"]
         for name in j["runs"]:

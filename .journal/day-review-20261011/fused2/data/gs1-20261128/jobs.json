@@ -239,6 +239,53 @@
    ],
    "qos": "--qos=boost_qos_dbg --time=00:30:00 --export=ALL,GS1_ANNEAL_CALIBRATE=1 --ntasks=1 --gres=gpu:1 --mem=60G",
    "submitted": "2026-11-28T12:48:58+0100"
+  },
+  {
+   "batch": "ann-smoke-b0",
+   "id": "65415625",
+   "gpus": 1,
+   "runs": [
+    "anneal40-smoke-r3-c2"
+   ],
+   "qos": "--qos=boost_qos_dbg --time=00:30:00 --ntasks=1 --gres=gpu:1 --mem=60G",
+   "submitted": "2026-11-28T13:07:05+0100"
+  },
+  {
+   "batch": "leo-ann-b0",
+   "id": "65415636",
+   "gpus": 4,
+   "runs": [
+    "anneal40-r4-c1",
+    "anneal40-r4-c2",
+    "anneal40-r4-c3",
+    "anneal40-r4-c4"
+   ],
+   "qos": "--time=4:40:00",
+   "submitted": "2026-11-28T13:07:08+0100"
+  },
+  {
+   "batch": "leo-ann-b1",
+   "id": "65415643",
+   "gpus": 4,
+   "runs": [
+    "anneal40-r4-c5",
+    "anneal40-r4-c6",
+    "anneal40-r4-c7",
+    "anneal40-r4-c8"
+   ],
+   "qos": "--time=4:40:00",
+   "submitted": "2026-11-28T13:07:09+0100"
+  },
+  {
+   "batch": "leo-ann-b2",
+   "id": "65415649",
+   "gpus": 2,
+   "runs": [
+    "anneal40-r4-c9",
+    "anneal40-r4-c10"
+   ],
+   "qos": "--time=4:40:00 --ntasks=2 --gres=gpu:2 --mem=120G",
+   "submitted": "2026-11-28T13:07:11+0100"
   }
  ]
 }
