@@ -52,7 +52,7 @@ def html():
                QR_LI=qr("https://linkedin.com/in/sebastianboehler"), QR_GH=qr("https://github.com/SebastianBoehler"),
                LOGO_UNI=uri(A / "university-tuebingen.svg", "image/svg+xml"),
                LOGO_AIC=uri(A / "tuebingen-ai-center.svg", "image/svg+xml"),
-               PHOTO=uri(A / "photo.jpeg", "image/jpeg"))
+               LOGO_EURO=uri(A / "eurohpc-ju.svg", "image/svg+xml"), PHOTO=uri(A / "photo.jpeg", "image/jpeg"))
     for k in sorted(rep, key=len, reverse=True):
         s = s.replace("{{" + k + "}}", rep[k])
     assert "{{" not in s, s[s.index("{{"):s.index("{{") + 40]
