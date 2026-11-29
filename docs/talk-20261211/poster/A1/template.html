@@ -94,15 +94,15 @@ td.n { text-align: right; font-variant-numeric: tabular-nums }
 <div class="a B cap cap5" style="top:432.8mm"><b>Figure 5.</b> A method found after the deadline by our agent harness follows every start on a coarse grid and checks the best on the full grid. Surfaces show 2 of the ~200 parameter axes; height is the loss. Coarse grid: 10 instead of 50 frequencies over the same band, at a fifth of the cost and with nearly the same ranking (rank correlation ≥ 0.99). Survivors take a full-grid step every 24th step; the final design is chosen by its full-grid loss.</div>
 <div class="a B" style="top:492.9mm">It starts from all transplants, keeps the best 192, then the best 64, and about every 100&nbsp;s restarts the worst 16 next to the best 16.</div>
 <table class="a B" style="top:518.6mm">
-  <tr class="h"><td>Mean loss at 30 min</td><td>GPU</td><td class="n">↓</td></tr>
+  <tr class="h"><td>Mean loss at 30 min</td><td>Solver</td><td class="n">↓</td></tr>
   <tr class="g"><td colspan="3">Ten Round-4 topologies</td></tr>
-  <tr class="acc"><td>Coarse-first method (agent-written)</td><td>A100</td><td class="n">−0.56</td></tr>
-  <tr><td>Submitted method, control rerun</td><td>A100</td><td class="n">−0.44</td></tr>
-  <tr><td>Our submission, official checkpoint</td><td>H100</td><td class="n">−0.05</td></tr>
+  <tr class="acc"><td>Coarse-first method (agent-written)</td><td>fast · A100</td><td class="n">−0.56</td></tr>
+  <tr><td>Submitted method, rerun</td><td>fast · A100</td><td class="n">−0.44</td></tr>
+  <tr><td>Our submission, official run</td><td>stock · H100</td><td class="n">−0.05</td></tr>
   <tr class="g"><td colspan="3">Ten fresh topologies</td></tr>
-  <tr class="acc"><td>Coarse-first method (agent-written)</td><td>A100</td><td class="n">−0.63</td></tr>
+  <tr class="acc"><td>Coarse-first method (agent-written)</td><td>fast · A100</td><td class="n">−0.63</td></tr>
 </table>
-<div class="a B cap" style="top:598.3mm"><b>Table 1.</b> The coarse-first method (after the deadline) beats our control rerun of the submitted method on all ten Round-4 topologies.</div>
+<div class="a B cap" style="top:598.3mm"><b>Table 1.</b> On the same fast solver, the coarse-first method beats the submitted method on all ten Round-4 topologies. The official 30-min value is an upper bound.</div>
 
 <h2 class="a B" style="top:{{S6}}mm"><span class="n">6</span>A faster solver</h2>
 <div class="a B rule" style="top:643.2mm;border-color:#cfcfcf"></div>
