@@ -220,6 +220,8 @@ topologies with 192 transferred designs each it ranks designs like the full loss
 least 0.993 in every snapshot. The method screens all transferred starts of a larger library of about 1,200 entries,
 runs a long coarse Adam phase with a full-grid step every 24 steps, and periodically restarts weak starts beside the
 best.
+Full-grid checks only polish the valley a start is already in; the gain comes from following many starts cheaply, so
+the right valleys are found sooner.
 
 We compare it with the submitted method rerun on the same faster solver and GPU type, one run per topology, paired
 by topology and seed (Fig.~\ref{fig:coarse}b). At 30 minutes the coarse-first method is deeper on every Round-4
@@ -236,7 +238,7 @@ an official H100 checkpoint and therefore an upper bound.
 \includegraphics[width=\linewidth]{F6-coarse.pdf}
 \caption{\textbf{Following every start on a coarse grid makes the early search deeper.} (a) The coarse-first method
 (schematic): it starts at all transferred designs on a grid of 10 of the 50 frequencies (a fifth of the cost), stops
-the starts stuck in shallow basins ($\times$, restarted beside the best) and checks the best on the full grid. (b) Best feasible
+the starts stuck in shallow basins ($\times$, restarted beside the best) and checks the best on the full grid, which polishes its valley but does not change it. (b) Best feasible
 loss per topology, one run per method, paired by topology and seed, both methods on the faster solver: Round 4 and held-out topologies at
 30 minutes (Leonardo A100, submitted method on its own 30-minute schedule) and Round 4 at four hours (Galvani A100).
 Deltas are paired means with 95\,\% bootstrap CIs; one held-out topology dominates the held-out mean.}

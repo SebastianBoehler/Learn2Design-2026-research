@@ -33,7 +33,7 @@ def concept(y0):
     fs, fss = C.FS, C.FSS
     b = [C.t(2, y0 + 6.5, "a  The coarse-first method (schematic)", fs, C.INK, weight=600)]
     heads = [("Start", "at all transferred designs"), ("Stop", "those stuck in shallow basins (×)"),
-             ("Full-grid checks", "for the best")]
+             ("Full-grid checks", "polish the best valley")]
     P = 84.0
     for k, (t1, t2) in enumerate(heads):
         x = 2 + k * 91
