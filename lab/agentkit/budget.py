@@ -17,7 +17,7 @@ def ledgers():
         rows = d.values() if isinstance(d, dict) else d
         h = sum(float(r.get("a100_h", 0) or 0) if isinstance(r, dict) else float(r) if isinstance(r, (int, float))
                 else 0.0 for r in rows)
-        out[str(p.relative_toP.CAMPAIGN_DATA)] = (round(h, 2), len(d))
+        out[str(p.relative_to(P.CAMPAIGN_DATA))] = (round(h, 2), len(d))
     return out
 
 

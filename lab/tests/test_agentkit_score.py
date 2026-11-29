@@ -88,3 +88,10 @@ def test_design_basins(labdata, tmp_path):  # noqa: F811
     cov = D.coverage(eps, compute_bounds=False)["r3-c1"]
     assert cov["n_basins"] == 2 and cov["min_dist"] < 0.05 < cov["max_dist"]
     assert "bounds" in D.coverage([dict(eps[0], topology_seed=8), dict(eps[1], topology_seed=8)], False)["r3-c1"]["note"]
+
+
+def test_budget_offline(labdata):  # noqa: F811
+    from lab.agentkit import budget as B
+    r = B.run(offline=True)
+    assert r["lab_a100_h"] == 0.0 and r["caps"]["leonardo_account"] == "aifac_p02_1675"
+    assert "lab A100-h booked" in B.text(r)
