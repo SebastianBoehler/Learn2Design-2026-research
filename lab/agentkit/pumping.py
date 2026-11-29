@@ -2,6 +2,8 @@
 re-exports these names. Each cluster is pumped within its own caps; a cluster whose query fails is skipped (and
 reported) when the caller passes an `errors` dict.
 """
+import time
+
 from . import backends as BK
 from . import balance as BAL
 from . import guard
@@ -120,19 +122,31 @@ def _room(cl, st):
     return guard.cluster_room(len(live), running + pending, *BK.cap(cl))
 
 
+_IDENT = {}
+
+
+def _identity(cl, max_age=1800):
+    """checked_identity, cached per process for max_age seconds (the watch pumps every few minutes)."""
+    t, src = _IDENT.get(cl, (0, None))
+    if src is None or time.time() - t > max_age:
+        src = checked_identity(cl)
+        _IDENT[cl] = (time.time(), src)
+    return src
+
+
 def _send(cl, q, room):
     B = BK.get(cl)
-    src = None if cl == "galvani" else checked_identity(cl)
+    src = _identity(cl)
     staged, sent = set(), []
     for r in q[:room]:
-        if src is not None and r["method_remote"] not in staged:  # routed batches: stage the exact bytes here too
+        if r["method_remote"] not in staged:  # routed/balanced batches: stage the exact bytes on this cluster too
             B.stage_method(r["method_remote"], P.ROOT / r["method"])
             staged.add(r["method_remote"])
         jid, msha = B.submit(f"{r['batch']}-{r['key']}", r["key"], r["kind"], r["method_remote"], r["topology_seed"],
                              r["optimizer_seed"], r["budget"], r["batch"], RU.wall(r["budget"]), r["flags"])
         rec = dict(r, job=jid, cluster=cl, submitted_utc=I.now(), remote_method_sha256=msha)
-        if src is not None:
-            rec.update(source_id=src["source_id"], same_as_hx5=False, same_as_galvani=src["same_as_galvani"])
+        rec.update(source_id=src["source_id"], same_as_hx5=src.get("same_as_hx5", False),
+                   same_as_galvani=src.get("same_as_galvani", cl == "galvani"))
         P.append_jsonl(P.RUNS, rec)
         sent.append(jid)
         if msha != r["method_sha256"]:

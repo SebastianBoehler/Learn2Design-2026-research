@@ -160,6 +160,7 @@ def test_auto_balance_moves_whole_batches_to_clusters_with_base(labdata, leo, ga
     rows = [x for x in RU.registry() if x["batch"] == r["batch"]]
     assert {x["cluster"] for x in rows} == {"leonardo"}
     assert BK.routes()[r["batch"]] == "leonardo"
+    assert any(m.startswith("methods/") for m in leo["leonardo"].staged)  # method staged on the balanced cluster
     c = RU.submit(i, cases=["r3-c3"])  # no BASE for r3-c3 off Galvani: it waits for Galvani
     assert c["still_queued"] == 1 and c["batch"] not in BK.routes()
     b = RU.submit("i000", cases=["r3-c4"])  # BASE batches never move
