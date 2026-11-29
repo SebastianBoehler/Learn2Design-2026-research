@@ -80,7 +80,8 @@ def _p():
     sc = sub.add_parser("score")
     sc.add_argument("batch")
     sc.add_argument("--record", action="store_true", help="record the score on the batch's node")
-    sub.add_parser("noise")
+    sc.add_argument("--at", type=int, help="score at this objective second of the same runs (horizon-matched noise)")
+    sub.add_parser("noise").add_argument("--at", type=int, help="sigma at this objective second of the null curves")
     cf = sub.add_parser("confirm")
     cf.add_argument("idea")
     cf.add_argument("--reason", default="")
@@ -150,15 +151,18 @@ def dispatch(a):
         return _run(a)
     if a.cmd == "score":
         from . import score as S
-        r = S.score(a.batch)
+        r = S.score(a.batch, a.at)
         if a.record:
-            I.record_result(r["idea"], r["stage"], a.batch, {k: r.get(k) for k in
-                                                              ("d", "ci", "se", "z", "verdict", "n_topologies", "deeper")})
+            stage = r["stage"] if r["horizon_s"] == r["budget"] else f"{r['stage']}@{r['horizon_s']}"
+            I.record_result(r["idea"], stage, a.batch, {k: r.get(k) for k in
+                                                        ("d", "ci", "se", "z", "verdict", "n_topologies", "deeper",
+                                                         "horizon_s", "none_by")})
         return r, S.text(r) + ("\n  recorded on " + r["idea"] if a.record else "")
     if a.cmd == "noise":
         from . import score as S
-        r = S.noise()
-        return r, f"noise sigma {r['sigma']:.3f} per topology pair; null mean {r['null_mean']}; {r['source']}"
+        r = S.noise(a.at)
+        return r, (f"noise sigma {r['sigma']:.3f} per topology pair at {r.get('horizon_s')} s; null mean "
+                   f"{r['null_mean']}; pairs left out (no value by then) {r.get('missing')}; {r['source']}")
     if a.cmd == "confirm":
         from . import confirm as CF
         from . import score as S

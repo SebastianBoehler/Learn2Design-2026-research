@@ -43,3 +43,21 @@ def null_values(name):
         return {}
     keys = sorted({x.name for x in d.iterdir() if x.is_dir()})
     return {k: value(d, k, P.NOISE["budget"])[0] for k in keys}
+
+
+def curve_at(dst, name, s):
+    """Best feasible full-fidelity loss logged by objective second s of a successful run (None: nothing by then)."""
+    c = curve(dst, name)
+    return None if c is None else at(c, s)
+
+
+def batch_values_at(batch_rows, s):
+    return {r["key"]: curve_at(P.RAW / r["batch"], r["key"], s) for r in batch_rows}
+
+
+def null_values_at(name, s):
+    """Null-calibration values at objective second s, read from the campaign's raw curves."""
+    d = P.NOISE["null_dir"] / "raw" / name
+    if not d.exists():
+        return {}
+    return {x.name: curve_at(d, x.name, s) for x in sorted(d.iterdir()) if x.is_dir()}

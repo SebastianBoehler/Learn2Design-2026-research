@@ -95,3 +95,21 @@ def test_budget_offline(labdata):  # noqa: F811
     r = B.run(offline=True)
     assert r["lab_a100_h"] == 0.0 and r["caps"]["leonardo_account"] == "aifac_p02_1675"
     assert "lab A100-h booked" in B.text(r)
+
+
+def test_score_at_horizon(labdata, galvani, monkeypatch):  # noqa: F811
+    monkeypatch.setattr(curves, "null_values", lambda name: {})
+    monkeypatch.setattr(curves, "null_values_at", lambda name, s: {})
+    _batch("i000", 0.0)  # BASE curves: -0.2 at 500 s, nothing before
+    i = I.new("early", "h", ["starts-transfer"], method=P.BASE_METHOD)
+    r = RU.submit(i, cases=CASES)
+    for j, row in enumerate(RU.batches()[r["batch"]]):
+        pts = [(1100.0, -0.6)] if j == 0 else [(300.0, -0.5), (1100.0, -0.6)]
+        write_result(P.RAW / r["batch"], row["key"], pts)
+    at600 = S.score(r["batch"], 600)
+    assert at600["horizon_s"] == 600 and at600["none_by"]["method"] == ["r3-c1-s1"]
+    assert at600["n_topologies"] == 5 and abs(at600["d"] + 0.3) < 1e-9
+    at400 = S.score(r["batch"], 400)  # BASE has nothing yet: no pairs, no score, and it says why
+    assert at400["d"] is None and len(at400["none_by"]["base"]) == 6
+    assert "no feasible full-fidelity value by 400 s" in S.text(at400)
+    assert S.score(r["batch"], 5000)["horizon_s"] == r["budget"]
