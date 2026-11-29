@@ -24,9 +24,31 @@ def registry():
     return P.read_jsonl(P.RUNS)
 
 
+def priority_file():
+    return P.DATA / "priority.jsonl"
+
+
+def prioritize(batch):
+    """Move a queued batch ahead of the rest of the local queue (append-only log; the latest call goes first)."""
+    if batch not in batches():
+        raise SystemExit(f"no batch {batch}")
+    P.append_jsonl(priority_file(), dict(batch=batch, t=I.now(), author=I.author()))
+    return [b for b in _order()]
+
+
+def _order():
+    seen, out = set(), []
+    for r in reversed(P.read_jsonl(priority_file())):
+        if r["batch"] not in seen:
+            seen.add(r["batch"]); out.append(r["batch"])
+    return out
+
+
 def queued():
     done = {(r["batch"], r["key"]) for r in registry()}
-    return [q for q in P.read_jsonl(P.QUEUE) if (q["batch"], q["key"]) not in done]
+    q = [q for q in P.read_jsonl(P.QUEUE) if (q["batch"], q["key"]) not in done]
+    rank = {b: i for i, b in enumerate(_order())}
+    return sorted(q, key=lambda r: rank.get(r["batch"], len(rank)))  # stable: FIFO within and after priorities
 
 
 def batches():

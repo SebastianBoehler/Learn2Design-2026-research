@@ -93,3 +93,15 @@ def test_watch_stops_when_done(monkeypatch):
     slept = []
     r = RU.watch(every=7, sleep=slept.append)
     assert r == dict(ticks=2, reason="all done") and slept == [7]
+
+
+def test_prioritize_reorders_queue(labdata, monkeypatch):  # noqa: F811
+    from lab.agentkit import paths as P
+    from lab.agentkit import runs as RU
+    for b in ("b1", "b2", "b3"):
+        for k in ("x", "y"):
+            P.append_jsonl(P.QUEUE, dict(batch=b, key=k, idea="i000"))
+    assert [q["batch"] for q in RU.queued()][:2] == ["b1", "b1"]
+    RU.prioritize("b3")
+    RU.prioritize("b2")
+    assert [q["batch"] for q in RU.queued()] == ["b2", "b2", "b3", "b3", "b1", "b1"]

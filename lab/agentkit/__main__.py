@@ -72,6 +72,7 @@ def _p():
         x = run.add_parser(name)
         x.add_argument("--batch")
         x.add_argument("--idea")
+    run.add_parser("prioritize", help="move a queued batch to the front of the local queue").add_argument("batch")
     w = run.add_parser("watch", help="pump the queue every --every s until nothing is queued or in flight")
     w.add_argument("--every", type=int, default=300)
     w.add_argument("--max-hours", type=float, default=12.0)
@@ -226,6 +227,9 @@ def _run(a):
         r = RU.status(a.batch, a.idea)
         return r, "\n".join(f"{b}: {v['idea']} {v['stage']} {v['budget']} s, {v['n']} jobs {v['states']}"
                             f"{' DONE' if v['done'] else ''}" for b, v in r.items()) or "no lab batches"
+    if a.sub == "prioritize":
+        r = RU.prioritize(a.batch)
+        return r, "queue priority (first = next): " + ", ".join(r)
     if a.sub == "watch":
         r = RU.watch(a.every, a.max_hours)
         return r, f"watch ended: {r}"
