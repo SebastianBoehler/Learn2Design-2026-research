@@ -15,6 +15,7 @@ set `LAB_AUTHOR`) to sign what you write. Both flags are accepted anywhere on th
 | `lab run pull [--batch B]` | fetch raw results |
 | `lab run setup` / `lab run identity` | deploy and verify the remote sources |
 | `lab score B [--record]` / `lab noise` | paired score against BASE, in units of the measured noise |
+| `lab basins B [--at S] [--record] [--criterion share\|route\|core\|unit]` / `lab score B --basins` / `lab basins --null` | split d into same-basin polish and valley change, against the BASE-rerun null |
 | `lab confirm iNNN --reason ...` / `lab confirm iNNN --read` | holdout stage (at most 2 calls per idea) |
 | `lab convergence B\|DIR` | still improving? stall time, checkpoints, curve shape |
 | `lab review [--no-design]` | anti-narrowing warnings plus a DIVERGE/DEEPEN recommendation |

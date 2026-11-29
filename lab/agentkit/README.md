@@ -56,6 +56,16 @@ full-fidelity value before its hand-over at 0.40 of the budget, so it shows noth
 - **What `lab score` reports.** It reports d (method − BASE, mean over topologies), a bootstrap 95 % CI, the noise SE
   = σ/√pairs, d/SE, and the topologies won. It prints **WITHIN NOISE** when the CI contains 0 or |d| < 2 SE. With
   12 screen topologies the SE is about 0.023, so a screen effect smaller than about 0.05 is not resolved.
+- **Polish vs valley change.** `lab basins B [--at S] [--record]` (or `lab score B --basins`) pairs each run with
+  its BASE control and asks whether the two endpoints share a basin. Default criterion `share`: the overlap of the
+  designs' hard-side carrier-power shares per component (ST1 diagnostics, CPU, ~10 s per endpoint, cached in
+  `data/lab/diag/`) is at least 0.5. ST1's known same-routing arms overlap 0.70-0.99 with their starts; the older
+  `route` rule (family + legs > 1 MW) flips on 3/10 pure-polish pairs, and unit distance < 0.05 never holds even for
+  BASE against its own rerun. d splits additively into polish (same basin) + valley change (to a deeper or a
+  shallower valley), with bootstrap CIs over topologies, next to the same split of the HX5 BASE-rerun null
+  (`lab basins --null`). Basins come from the budget endpoints (the only saved design), also with `--at`.
+  `--record` puts the split on the node (`idea tree`); `lab review` warns `gain-mostly-polish` when polish carries
+  most of a gain, and notes when valley changes do. Advisory only.
 - **Horizons.** A 1,200 s screen says nothing about 4 h. Use `lab convergence` to see whether runs were still
   improving at their end. The `r4` stage is for the four-hour question.
 
@@ -102,6 +112,7 @@ full-fidelity value before its hand-over at 0.40 of the budget, so it shows noth
   - `untried-families` / `short-horizon-rejections`: a short screen does not reject a four-hour family.
   - `no-literature`.
   - `basin-collapse`: lab endpoints share basins; this check needs cached bounds.
+  - `gain-mostly-polish`: a recorded `lab basins` split where same-basin pairs carry most of a gain.
 
   It ends with a recommendation: **DIVERGE** (draft in an untried family, research it first) and/or **DEEPEN**
   (confirm or run four hours on a node that is deeper than BASE beyond noise). These are advice, not blocks. Only the
@@ -118,8 +129,8 @@ full-fidelity value before its hand-over at 0.40 of the budget, so it shows noth
    Start with a few cases to catch crashes, then run the full screen.
 4. **Wait.** Call `lab run status` (it also pumps the queue) and `lab budget`. A screen run takes about 35 min of
    wall time once it starts.
-5. **Score.** Run `lab run pull --batch B`, then `lab score B --record` (records the score on the node), then
-   `lab convergence B`.
+5. **Score.** Run `lab run pull --batch B`, then `lab score B --record` (records the score on the node),
+   `lab basins B --record` (polish vs valley change) and `lab convergence B`.
 6. **Decide.** `lab idea note iNNN "<lesson>"`. Then branch a child for a concrete next step, or close the node:
    `lab idea close iNNN rejected|abandoned --reason "<evidence>"`. If the screen was within noise, do not keep
    tweaking constants on the same lineage. Move to another family; `lab explore` warns when you concentrate.

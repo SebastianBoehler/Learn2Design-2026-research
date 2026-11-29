@@ -89,6 +89,15 @@ def _p():
     sc.add_argument("--record", action="store_true", help="record the score on the batch's node")
     sc.add_argument("--at", type=int, help="score at this objective second of the same runs (horizon-matched noise)")
     sc.add_argument("--cluster", help="score this cluster's runs (required when a batch spans clusters)")
+    sc.add_argument("--basins", action="store_true", help="also split d into polish and valley change (lab basins)")
+    bs = sub.add_parser("basins", help="split a batch's d into same-basin polish and valley change vs BASE")
+    bs.add_argument("batch", nargs="?", help="lab batch (omit with --null)")
+    bs.add_argument("--at", type=int, help="d at this objective second (basins stay the budget endpoints)")
+    bs.add_argument("--cluster")
+    bs.add_argument("--criterion", choices=("auto", "share", "route", "core", "unit"), default="auto")
+    bs.add_argument("--no-compute", action="store_true", help="cached ST1 diagnostics only (no CPU diagnosis)")
+    bs.add_argument("--record", action="store_true", help="record the split on the batch's node (idea tree, review)")
+    bs.add_argument("--null", action="store_true", help="only the reference: BASE's same-seed rerun vs BASE")
     nz = sub.add_parser("noise")
     nz.add_argument("--at", type=int, help="sigma at this objective second of the null curves")
     nz.add_argument("--cluster", default="galvani")
@@ -169,7 +178,17 @@ def dispatch(a):
             I.record_result(r["idea"], stage, a.batch, {k: r.get(k) for k in
                                                         ("d", "ci", "se", "z", "verdict", "n_topologies", "deeper",
                                                          "horizon_s", "none_by")})
-        return r, S.text(r) + ("\n  recorded on " + r["idea"] if a.record else "")
+        txt = S.text(r) + ("\n  recorded on " + r["idea"] if a.record else "")
+        if a.basins:
+            from . import basins as BS
+            b = BS.run(a.batch, a.at, a.cluster)
+            r["basins"] = b
+            txt += "\n" + BS.text(b)
+            if a.record:
+                I.record_basins(b["idea"], stage, a.batch, BS.record(b))
+        return r, txt
+    if a.cmd == "basins":
+        return _basins(a)
     if a.cmd == "noise":
         from . import score as S
         r = S.noise(a.at, a.cluster)
@@ -201,6 +220,22 @@ def dispatch(a):
         from lab.atlas import cli as ATL
         return ATL.dispatch(a)
     raise SystemExit(f"unknown command {a.cmd}")
+
+
+def _basins(a):
+    from . import basins as BS
+    if a.null or not a.batch:
+        r = BS.null_reference("share" if a.criterion == "auto" else a.criterion, not a.no_compute, a.at)
+        if r is None:
+            raise SystemExit("no null calibration raw dirs (project config `noise`)")
+        return r, "\n".join(BS.text_split(r["split"], f"BASE rerun vs BASE ({r['criterion']})"))
+    r = BS.run(a.batch, a.at, a.cluster, a.criterion, not a.no_compute)
+    txt = BS.text(r)
+    if a.record:
+        stage = r["stage"] if r["horizon_s"] == r["budget"] else f"{r['stage']}@{r['horizon_s']}"
+        I.record_basins(r["idea"], stage, a.batch, BS.record(r))
+        txt += "\n  recorded on " + r["idea"]
+    return r, txt
 
 
 def _idea(a):

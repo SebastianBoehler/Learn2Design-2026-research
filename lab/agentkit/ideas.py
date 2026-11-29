@@ -73,6 +73,8 @@ def nodes():
             out[i]["confirms"].append({k: e.get(k) for k in ("action", "batch", "reason", "t")})
         elif e["ev"] == "evidence":
             out[i].setdefault("evidence", []).append({k: e.get(k) for k in ("horizon_s", "d", "summary", "ref", "t")})
+        elif e["ev"] == "basins":
+            out[i].setdefault("basins", []).append({k: e.get(k) for k in ("stage", "batch", "split", "t")})
         elif e["ev"] == "note":
             out[i].setdefault("notes", []).append(e.get("text", ""))
         elif e["ev"] == "method":
@@ -146,6 +148,25 @@ def record_result(i, stage, batch, score):
     P.append_jsonl(P.IDEAS, dict(ev="result", id=i, stage=stage, batch=batch, score=score, t=now()))
 
 
+def record_basins(i, stage, batch, split):
+    """Polish vs valley-change split of a scored batch (lab basins --record)."""
+    _need(i)
+    P.append_jsonl(P.IDEAS, dict(ev="basins", id=i, stage=stage, batch=batch, split=split, t=now()))
+
+
+def last_basins(n):
+    b = n.get("basins") or []
+    return b[-1]["split"] if b else None
+
+
+def basins_tag(n):
+    b = last_basins(n)
+    if not b or b.get("d") is None or b.get("share_same") is None:
+        return ""
+    return (f"  [polish {b['polish']:+.3f} / valley {b['valley']:+.3f}, same basin {b['share_same']:.0%}, "
+            f"{b['criterion']}]")
+
+
 def record_confirm(i, action, batch, reason=""):
     _need(i)
     P.append_jsonl(P.IDEAS, dict(ev="confirm", id=i, action=action, batch=batch, reason=reason, t=now()))
@@ -174,7 +195,7 @@ def line(n):
         h = max(e["horizon_s"] for e in ev)
         sc = f"  [external, max {h} s]"
     fam = ",".join(n["families"])
-    return f"{n['id']} [{n['status']}] {n['title']}  <{fam}>{sc}  ({n.get('author', '-')})"
+    return f"{n['id']} [{n['status']}] {n['title']}  <{fam}>{sc}{basins_tag(n)}  ({n.get('author', '-')})"
 
 
 def tree_lines(ns):

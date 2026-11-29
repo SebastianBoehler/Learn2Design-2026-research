@@ -80,8 +80,31 @@ def checks(design=True):
     if col and col["ratio"] is not None and col["ratio"] < 0.5:
         w["basin-collapse"] = (f"lab endpoints share basins: {col['basins']} basins for {col['endpoints']} endpoints "
                                f"on {col['topologies']} topologies (ratio {col['ratio']:.2f})")
-    return dict(warnings=w, families=fam, noise=nz, collapse=col, n_nodes=len(mine),
+    notes, mostly_polish = polish_checks(mine)
+    if mostly_polish:
+        w["gain-mostly-polish"] = ("depth gains carried mostly by same-basin pairs (polish of BASE's valley, not "
+                                   "global search): " + "; ".join(mostly_polish))
+    return dict(warnings=w, notes=notes, families=fam, noise=nz, collapse=col, n_nodes=len(mine),
                 recommendation=recommend(w, mine, fam, se12))
+
+
+def polish_checks(mine):
+    """From each node's latest recorded split (lab basins --record): which part carries a gain (d < 0)."""
+    notes, polish = [], []
+    for n in mine:
+        b = I.last_basins(n)
+        if not b or b.get("d") is None or b["d"] >= 0 or b.get("polish") is None:
+            continue
+        lo, hi = (b.get("ci") or {}).get("polish_fraction") or [None, None]
+        ci = f", CI {lo:.0%} to {hi:.0%}" if lo is not None else ""
+        nul = f"; BASE null same-basin share {b['null_share_same']:.0%}" if b.get("null_share_same") is not None else ""
+        part = (f"polish share of the gain {b['polish_fraction']:.0%}{ci}" if b["polish"] <= 0 and b["valley"] <= 0
+                else "valley changes cost depth" if b["valley"] > 0 else "polish costs depth")
+        msg = (f"{n['id']} d {b['d']:+.3f} = polish {b['polish']:+.3f} + valley change {b['valley']:+.3f} "
+               f"({part}; same basin on {b['n_same']}/{b['n_pairs']} "
+               f"pairs, {b['criterion']}{nul})")
+        (polish if b["polish"] < b["valley"] else notes).append(msg)
+    return [f"valley change carries the gain: {m}" for m in notes], polish
 
 
 def families(ns, mine):
@@ -141,6 +164,7 @@ def text(r):
         lines.append(f"{f:<20}{v['nodes']:>6}{v['max_budget'] or '-':>8}{v['rejected']:>5}{v['lit']:>5}")
     if r["collapse"]:
         lines.append(f"endpoint basins: {r['collapse']}")
+    lines += [f"NOTE: {x}" for x in r.get("notes", [])]
     lines += [f"WARNING [{k}]: {v}" for k, v in r["warnings"].items()] or ["no warnings"]
     lines += [f"RECOMMENDATION: {x}" for x in r["recommendation"]]
     return "\n".join(lines)

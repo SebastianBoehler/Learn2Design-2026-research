@@ -25,6 +25,9 @@ current state. global40 (our best) reaches about −0.66 at 4 h on Round 4; the 
   score and decision on that node. The tree is append-only.
 - `lab score <batch> --record` is the judge. If it says WITHIN NOISE, the effect is not established; noise σ is
   about 0.08 per topology pair.
+- Depth is decided by which valley a run ends in. After scoring, run `lab basins <batch> --record`: it splits d
+  into polish (same power-route basin as BASE's endpoint) and valley change, with CIs and the BASE-rerun null as
+  reference. A gain carried by polish is refinement, not better global search; `lab review` flags it.
 - Do not refine one lineage while its scores stay within noise. Check `lab explore`, then draft in an
   under-explored family. Use web and literature search for directions.
 - Confirm (fresh set 4) only after a convincing screen. You get at most 2 confirm calls per idea, and every call is
@@ -39,5 +42,5 @@ current state. global40 (our best) reaches about −0.66 at 4 h on Round 4; the 
   frequency bands separate deep from shallow basins. Use it to aim methods at a measured pattern.
 
 **Loop:** `idea tree` / `review` / `explore` → research and `lit add` → `idea new` → `run submit --dry-run`, then `run submit` → `run status` (it also
-pumps the queue) → `run pull` → `score --record` and `convergence` → `idea note` / `idea close`, or a child node →
+pumps the queue) → `run pull` → `score --record`, `basins --record` and `convergence` → `idea note` / `idea close`, or a child node →
 `confirm` only when convinced.

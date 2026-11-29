@@ -74,6 +74,9 @@ primary comparison; win count, dispersion and harm are diagnostics. No score or
 local report authorizes a submission upload. Keep stress and outcome-blind panels
 separate when their sampling claims differ.
 
+The agent toolkit (`bin/lab`, [lab/agentkit/README.md](agentkit/README.md)) adds `lab basins <batch>`: the paired
+difference against BASE split into same-basin polish and valley change, with the BASE-rerun null as reference.
+
 ## Existing code and maintenance
 
 Named campaign packages (`public_panel`, `followup_wave`, `sunday_power`,
