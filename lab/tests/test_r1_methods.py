@@ -56,6 +56,9 @@ def make_ctx(dim=24, n_lib=300, budget=600.0, seed=0):
 
     ctx = Context(vg, 64, clock, keys, kinds, ["r"] * dim, lb, ub, "t", lib, transplant, 1,
                   lowfi_factory=lambda nf: (lambda z: vg(z)))
+    ctx.diag_cols = ("feasible", "n_hard_at_limit", "max_hard_MW", "n_gt_1MW", "n_soft_at_limit", "legs_gt3MW",
+                     "legs_gt1MW", "series3", "lock_frac")
+    ctx.donor_diag = [None if i % 7 == 0 else [1, i % 3, 3.5, 4, 0, i % 2, 2, 0, 0.6] for i in range(n_lib)]
     lowfi = ctx.eval_z_lowfi
 
     def lowfi_timed(Z, nf):  # low fidelity costs a fifth of a full row
