@@ -270,6 +270,27 @@ do not establish the hidden sampling law or predict leaderboard rank.
   of our 0.52 gap. Treat time-to-deep-basin (start selection and the first hour) as the main lever and throughput as
   secondary. S2fT's start selection is positional transplant plus a prior-ordered cap; test selectors before adding donors.
 
+- [GM1 generative starts (Nov 29)](../research/2026-11-29-gm1-result.md): a flow-matching model trained on our ~120
+  orbits of solved designs reproduces the lock and per-role values but not the joint operating points that descend; at
+  equal count its starts are clearly shallower than transplants (best +0.13, 0/10). Samples cannot replace or extend the
+  library without donor-conditioned generation (filling a transplant's mismatched cells) or far more data per family.
+
+- [Polish vs valley change (Nov 29)](../research/2026-11-29-landscape-atlas.md): finer checks and more steps polish the
+  basin a run is already in; they do not move it to a deeper one. Read any gain with `lab basins` (same-basin polish
+  versus valley change, power-share overlap). ffres's 300-s lead (−0.148) is mostly earlier polish and fades by 1,200 s;
+  a method aimed at global search must show valley changes to deeper basins, not only depth.
+
+- [Landscape atlas (Nov 29)](../research/2026-11-29-landscape-atlas.md): about nine power-route basins per topology,
+  the deepest reached by a sixth of runs and most basins by one run only; the 20–108 Hz band carries about half of the
+  endpoint and basin-gap variance, so start screening on the low band is the natural next test; circulator count tracks
+  attainable depth (ρ −0.85 on 15 topologies) and can set per-topology budgets. Observations on pooled method-mixed
+  runs, not a uniform landscape sample.
+
+- [HX5 null calibration (Nov 29)](../research/2026-11-29-hx5-result.md): rerunning one method gives paired differences
+  centred on zero with a spread of about 0.08 per topology pair at 20 minutes and 0.04 at 5 minutes; single topologies
+  can swing by 0.2. Score screens at 300 s and against an on-cluster control; the harness stays a toolkit, with no
+  scripted research loop.
+
 - [DM1 skeleton flips (Oct 30)](../research/2026-10-30-dm1-result.md): from our 20 deepest designs, single discrete
   flips (mirror, mass, length, laser, squeezer) with a 300-step re-solve match equal-cost polish (−0.015, CI −0.038 to
   +0.001); deep designs (≤ −0.5) are locally optimal under single flips, and only two unfinished designs gained
