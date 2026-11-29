@@ -16,6 +16,8 @@ def labdata(tmp_path, monkeypatch):
         v = getattr(P, name)
         if isinstance(v, Path) and (v == real or real in v.parents):
             monkeypatch.setattr(P, name, d / v.relative_to(real))
+    from lab.agentkit import recording as REC  # recorder default off here; test_atlas_recorder covers it on
+    monkeypatch.setitem(REC.CFG, "default", False)
     return d
 
 

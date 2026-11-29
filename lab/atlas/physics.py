@@ -39,6 +39,7 @@ def _worker(path):
     for r in rows:
         t = int(r["topology_seed"])
         if cur is None or cur[0] != t:
+            _restore_simulate()
             with contextlib.redirect_stdout(sys.stderr):
                 p = UIFOProblem(size=3, topology_seed=t)
             info = p.structure_info
@@ -81,6 +82,9 @@ def _jit_simulate(p):
     arrays = p._q_arrays
     fast = jax.jit(lambda x: orig(**{**arrays, "optimized_parameters": x}))
 
+    import functools
+
+    @functools.wraps(orig)  # differometor's build step inspects simulate's signature
     def simulate(**kw):
         if kw.keys() == {*arrays, "optimized_parameters"} and all(kw[k] is arrays[k] for k in arrays
                                                                     if k != "optimized_parameters"):
@@ -89,6 +93,13 @@ def _jit_simulate(p):
         STATS["eager"] += 1
         return orig(**kw)
     DS.simulate = prune.simulate = simulate
+
+
+def _restore_simulate():
+    import prune
+    DS = sys.modules.get("differometor.simulate")
+    if DS is not None and hasattr(DS, "_atlas_orig"):
+        DS.simulate = prune.simulate = DS._atlas_orig
 
 
 def read_cache(atlas_dir):

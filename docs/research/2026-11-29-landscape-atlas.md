@@ -56,5 +56,18 @@ evaluation (time, loss, feasibility, 64-bit parameter digest), a 2,048-vector re
 in float64, and S2fTX row snapshots every 16 dispatches, written after the clock stops; per-frequency vectors are
 computed offline for stored vectors. CPU on/off smoke (`lab/atlas/smoke-cpu-20261129.json`, 2,502 evaluations):
 best, endpoint and all 39 curve losses bit-identical; dump 0.14 s after the clock; 0.97 MB (mostly the reservoir).
-That smoke did not reach the fused loop; the snapshot hook is tested as read-only in `lab/tests/test_atlas_recorder.py`
-and runs on GPU in batch b015-i000-screen (Galvani job 3177913).
+That smoke did not reach the fused loop; the snapshot hook is tested as read-only in `lab/tests/test_atlas_recorder.py`.
+
+GPU smoke, batch b015-i000-screen (BASE, r3-c2, 1,200 s, Galvani job 3177913 on cn227, 37 min, ~0.62 A100-h):
+the run succeeded with BASE's steered sha256 and wrote 25,254 logged evaluations (0.30 MB) and the reservoir
+(1.14 MB). The chain snapshots failed to write (S2fTX doubles its rows at the solo fork; fixed by padding, unit test
+added), so that run has no `chains.npz`. Throughput: 24,960 global-phase evaluations and 1.33 s per fused dispatch,
+against 23–44 k and 0.98–1.40 s for unrecorded 1,200 s Galvani runs (an unrecorded run on the same node: 23.2 k,
+1.40 s). The global phase, which the recorder does not touch, was slow by the same factor, so this is node speed.
+The hook itself costs about 0.3 µs per dispatch (a copy every 16th dispatch) against ~1.1 s per dispatch; the dump
+runs after the clock. Expected storage: about 1.6 MB per 1,200 s screen run, about 10 MB per 4 h run (≈ 300 k logged evaluations at 12 B each, the reservoir, and ~480 row snapshots).
+
+Owner decision (November 29) applied: `recorder.default` is on for batches submitted from now on; both arms of
+every scored pair share the setting (`lab score` refuses mixed pairs), and a recorded idea batch queues a recorded
+BASE batch for any of its keys that lack one. Rows queued before this change carry no `record` field and stay
+unrecorded.

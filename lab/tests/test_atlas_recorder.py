@@ -9,6 +9,7 @@ import pytest
 
 from lab.atlas import recorder as R
 from lab.atlas import wrap as W
+from lab.tests.agentkit_fixtures import galvani, labdata  # noqa: F401
 
 
 class Obj:
@@ -109,3 +110,34 @@ def test_score_refuses_mixed_pairs(monkeypatch):
     monkeypatch.setattr(S, "noise", lambda *a, **k: dict(sigma=0.08))
     r = S.score("b9")
     assert r["record"] is True and r["n_topologies"] == 1
+
+
+def test_chains_pad_across_the_solo_fork(tmp_path):
+    R.STATE.update(snaps=[], hook_s=0.0, dispatches=0)
+    R.STATE.pop("last", None)
+    hook = R.snapshot_hook(lambda self, s, b, l: s, every=1, clock=lambda s: 1.0)
+    for rows in (4, 4, 8):  # rows double at SOLO_PROG
+        st = (None, None, None, np.zeros(rows), np.ones((rows, 3)), None)
+        hook(None, st, None, np.ones(rows, bool))
+    m = R.dump(Obj(), tmp_path / "y.rec")
+    c = np.load(tmp_path / "y.rec/chains.npz")
+    assert m["snapshots"] == 3 and c["z"].shape == (4, 8, 3) and c["rows"].tolist() == [4, 4, 8, 8]
+    assert np.isnan(c["merit"][0, 4:]).all() and not c["live"][0, 4:].any()
+
+
+def test_recorded_idea_batch_queues_recorded_base(labdata, galvani, monkeypatch, tmp_path):
+    from lab.agentkit import ideas as I
+    from lab.agentkit import recording as REC
+    from lab.agentkit import runs as RU
+    from lab.agentkit import paths as P
+    monkeypatch.setitem(REC.CFG, "default", True)
+    galvani.running = 36  # cluster full: this test checks what is queued (the fake stages one method only)
+    m = tmp_path / "m.py"
+    m.write_text((P.BASE_METHOD).read_text())
+    i = I.new("t", "h", ["population-racing"], method=str(m))
+    r = RU.submit(i, cases=["r3-c1"])
+    assert r["record"] is True and r["recorded_base_batch"]
+    rows = P.read_jsonl(P.QUEUE)
+    assert {x["idea"] for x in rows} == {i, "i000"} and all(x["record"] and x["kind"] == "runner" for x in rows)
+    assert {x["inner_method_sha256"] for x in rows if x["idea"] == "i000"} == {P.BASE_SHA}
+    assert RU.submit(i, cases=["r3-c1"])["recorded_base_batch"] is None  # BASE already covered

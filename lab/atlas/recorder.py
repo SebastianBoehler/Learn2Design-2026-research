@@ -98,9 +98,16 @@ def dump(objective, rec_dir, k=2048, seed=0):
     if "last" in STATE:
         tl, m, z, live = STATE["last"]
         snaps.append((tl, np.array(m, np.float64), np.array(z, np.float32), np.array(live, bool)))
-    if snaps:
-        np.savez_compressed(rec / "chains.npz", t=np.array([s[0] for s in snaps]), merit=np.stack([s[1] for s in snaps]),
-                            z=np.stack([s[2] for s in snaps]), live=np.stack([s[3] for s in snaps]))
+    if snaps:  # S2fTX doubles its rows at the solo fork: pad every snapshot to the widest (NaN / False)
+        R = max(len(s[1]) for s in snaps)
+
+        def pad(a, fill):
+            out = np.full((R,) + a.shape[1:], fill, a.dtype)
+            out[:len(a)] = a
+            return out
+        np.savez_compressed(rec / "chains.npz", t=np.array([s[0] for s in snaps]),
+                            rows=np.array([len(s[1]) for s in snaps]), merit=np.stack([pad(s[1], np.nan) for s in snaps]),
+                            z=np.stack([pad(s[2], np.nan) for s in snaps]), live=np.stack([pad(s[3], False) for s in snaps]))
     meta["dump_seconds"] = time.perf_counter() - t0
     meta["bytes"] = {p.name: p.stat().st_size for p in sorted(rec.glob("*.npz"))}
     (rec / "meta.json").write_text(json.dumps(meta, indent=1))
