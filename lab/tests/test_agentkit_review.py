@@ -56,3 +56,15 @@ def test_cli_json_and_author_anywhere(labdata, capsys):  # noqa: F811
     assert '"author": "t3 sonnet"' in out
     M.main(["review", "--no-design", "--json"])
     assert '"recommendation"' in capsys.readouterr().out
+
+
+def test_external_evidence_counts_horizon(labdata):  # noqa: F811
+    i = I.new("anneal40", "annealing beats racing at 4 h", ["stochastic-dynamics"])
+    I.evidence(i, 14400, "anneal40 - global40 +0.04 (CI -0.03..+0.11)", "docs/research/2026-11-29-gs1-result.md", 0.04)
+    I.close(i, "rejected", "level with racing at 4 h")
+    r = R.checks(design=False)
+    assert r["families"]["stochastic-dynamics"]["max_budget"] == 14400
+    assert "short-horizon-rejections" not in r["warnings"]
+    assert "external, max 14400 s" in I.line(I.nodes()[i])
+    with pytest.raises(SystemExit):
+        I.evidence(i, 1200, "", "x")

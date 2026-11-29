@@ -30,6 +30,12 @@ def _p():
     c.add_argument("id")
     c.add_argument("status", choices=("confirmed", "rejected", "abandoned"))
     c.add_argument("--reason", required=True)
+    ev = idea.add_parser("evidence", help="record a campaign result run outside the lab queue, with its horizon")
+    ev.add_argument("id")
+    ev.add_argument("--horizon", type=int, required=True, help="seconds of the measured horizon")
+    ev.add_argument("--summary", required=True)
+    ev.add_argument("--ref", required=True, help="result doc or raw path")
+    ev.add_argument("--d", type=float, help="effect against the campaign's control (negative = deeper)")
     nt = idea.add_parser("note")
     nt.add_argument("id")
     nt.add_argument("text")
@@ -195,6 +201,9 @@ def _idea(a):
     if a.sub == "close":
         I.close(a.id, a.status, a.reason)
         return I.nodes()[a.id], f"closed {I.line(I.nodes()[a.id])}"
+    if a.sub == "evidence":
+        I.evidence(a.id, a.horizon, a.summary, a.ref, a.d)
+        return I.nodes()[a.id], f"evidence on {I.line(I.nodes()[a.id])}"
     if a.sub == "note":
         I.note(a.id, a.text)
         return dict(id=a.id, note=a.text), f"noted on {a.id}"

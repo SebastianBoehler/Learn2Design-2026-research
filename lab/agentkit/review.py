@@ -93,7 +93,8 @@ def families(ns, mine):
     out = {}
     for f in T.known():
         fn = [n for n in mine if f in n["families"]]
-        b = [x for n in fn for x in budgets.get(n["id"], [])]
+        b = [x for n in fn for x in budgets.get(n["id"], [])] + \
+            [e["horizon_s"] for n in fn for e in n.get("evidence", [])]
         out[f] = dict(nodes=len(fn), max_budget=max(b) if b else None, rejected=sum(n["status"] == "rejected" for n in fn),
                       lit=len(lit.get(f, [])))
     return out

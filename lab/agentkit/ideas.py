@@ -71,6 +71,8 @@ def nodes():
             out[i]["results"].append({k: e.get(k) for k in ("stage", "batch", "score", "t")})
         elif e["ev"] == "confirm":
             out[i]["confirms"].append({k: e.get(k) for k in ("action", "batch", "reason", "t")})
+        elif e["ev"] == "evidence":
+            out[i].setdefault("evidence", []).append({k: e.get(k) for k in ("horizon_s", "d", "summary", "ref", "t")})
         elif e["ev"] == "note":
             out[i].setdefault("notes", []).append(e.get("text", ""))
         elif e["ev"] == "method":
@@ -130,6 +132,15 @@ def note(i, text, by=None):
     P.append_jsonl(P.IDEAS, dict(ev="note", id=i, text=text, t=now(), author=author(by)))
 
 
+def evidence(i, horizon_s, summary, ref, d=None, by=None):
+    """Result of a campaign run outside the lab queue (e.g. GS1, ST1): its horizon counts towards coverage."""
+    _need(i)
+    if not summary.strip() or not ref.strip():
+        raise SystemExit("evidence needs --summary and --ref (a doc or raw path)")
+    P.append_jsonl(P.IDEAS, dict(ev="evidence", id=i, horizon_s=int(horizon_s), d=d, summary=summary, ref=ref,
+                                 t=now(), author=author(by)))
+
+
 def record_result(i, stage, batch, score):
     _need(i)
     P.append_jsonl(P.IDEAS, dict(ev="result", id=i, stage=stage, batch=batch, score=score, t=now()))
@@ -158,6 +169,10 @@ def last_score(n, stage=None):
 def line(n):
     s = last_score(n)
     sc = "" if not s or s.get("d") is None else f"  d={s['d']:+.3f} ({s.get('verdict', '')})"
+    ev = n.get("evidence") or []
+    if ev and not sc:
+        h = max(e["horizon_s"] for e in ev)
+        sc = f"  [external, max {h} s]"
     fam = ",".join(n["families"])
     return f"{n['id']} [{n['status']}] {n['title']}  <{fam}>{sc}  ({n.get('author', '-')})"
 
