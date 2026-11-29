@@ -103,7 +103,7 @@ def _fake_worktree(tmp_path):
 @pytest.mark.parametrize("arm", ["B1", "C1"])
 def test_setup_arm(tmp_path, arm):
     wt = _fake_worktree(tmp_path)
-    man = SA.setup(arm, commit="abc", git=False, wt=wt)
+    man = SA.setup(arm, commit="abc", git=False, wt=wt, atlas_src=wt / SA.DATA_REL / "atlas")
     ns = S.namespace(arm, wt)
     cfg = json.loads((S.control(ns) / "project.json").read_text())
     assert cfg["batch_prefix"] == f"hx6{arm}." and cfg["clusters"]["leonardo"]["lab_max_inflight"] == 10
@@ -113,6 +113,8 @@ def test_setup_arm(tmp_path, arm):
     assert (ns / "raw/seed-b012-i000-screen-leo/r3-c1-s1").is_dir() and (ns / "leonardo-source-identity.json").exists()
     assert not (wt / "docs/research/2026-11-30-hx6-protocol.md").exists() and not (wt / "lab/hx6/probes.json").exists()
     assert (wt / "lab/hx6/armcli.py").exists() and (wt / "lab/hx6/plain.py").exists()
+    own = json.loads((wt / "lab/hx6/study.json").read_text())
+    assert list(own["arms"]) == [arm] and "all_remove" not in own
     lab = (wt / "bin/lab").read_text()
     assert f"HX6_ARM={arm}" in lab and "lab.hx6.armcli" in lab
     st = json.loads((wt / ".claude/settings.local.json").read_text())

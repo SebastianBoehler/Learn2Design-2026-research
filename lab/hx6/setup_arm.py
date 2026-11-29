@@ -95,7 +95,7 @@ def settings(wt, a):
     return {"model": S.CFG["model"], "env": env, "permissions": {"deny": deny}}
 
 
-def setup(name, commit="HEAD", git=True, wt=None):
+def setup(name, commit="HEAD", git=True, wt=None, atlas_src=None):
     a = S.arm(name)
     wt = Path(wt or S.worktree(name))
     commit = subprocess.run(["git", "rev-parse", commit], cwd=S.ROOT, capture_output=True, text=True,
@@ -114,11 +114,16 @@ def setup(name, commit="HEAD", git=True, wt=None):
         (ns / d).mkdir(parents=True, exist_ok=True)
     (S.control(ns) / "project.json").write_text(json.dumps(arm_config(wt, a), indent=1))
     seeded = seed_base(wt, ns, a["cluster"])
-    if a["microscope"] and (wt / DATA_REL / "atlas" / "atlas.sqlite").exists():
+    atlas = atlas_src or S.ROOT / DATA_REL / "atlas"  # untracked: snapshot of the main checkout's pre-study atlas
+    if a["microscope"] and (atlas / "atlas.sqlite").exists():
         (ns / "atlas").mkdir(exist_ok=True)
         for f in ("atlas.sqlite", "manifest.json", "topologies.jsonl", "physics.jsonl"):
-            if (wt / DATA_REL / "atlas" / f).exists():
-                shutil.copy2(wt / DATA_REL / "atlas" / f, ns / "atlas" / f)
+            if (atlas / f).exists():
+                shutil.copy2(atlas / f, ns / "atlas" / f)
+    own = dict(S.CFG, arms={name: S.ARMS[name]}, arm_kinds={a["kind"]: S.KINDS[a["kind"]]})
+    for k in ("all_remove", "plain_remove", "seed_base_batches", "archive_dir", "worktree_root"):
+        own.pop(k, None)
+    (wt / "lab/hx6/study.json").write_text(json.dumps(own, indent=1))  # the arm sees only its own entry
     (wt / "HX6-BRIEF.md").write_text(BR.brief(name))
     if not a["microscope"]:
         (wt / ".claude/skills/l2d-research").mkdir(parents=True, exist_ok=True)
@@ -133,6 +138,7 @@ def setup(name, commit="HEAD", git=True, wt=None):
     man = dict(arm=name, kind=a["kind"], cluster=a["cluster"], cap=a["cap"], commit=commit, worktree=str(wt),
                removed=removed, seeded=seeded, t=S.now(), study_sha256=sha(S.HERE / "study.json"),
                config_sha256=sha(S.control(ns) / "project.json"), brief_sha256=sha(wt / "HX6-BRIEF.md"),
-               skill_sha256=sha(wt / ".claude/skills/l2d-research/SKILL.md"))
+               skill_sha256=sha(wt / ".claude/skills/l2d-research/SKILL.md"),
+               atlas_sha256=sha(ns / "atlas" / "atlas.sqlite"))
     (S.control(ns) / "setup.json").write_text(json.dumps(man, indent=1))
     return man
