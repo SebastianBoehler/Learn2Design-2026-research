@@ -21,3 +21,5 @@ set `LAB_AUTHOR`) to sign what you write. Both flags are accepted anywhere on th
 | `lab explore [--design [--bounds] [--power]]` | idea-space and design-space coverage |
 | `lab gap` | our curves against the leaders' official checkpoints |
 | `lab budget [--offline]` | A100-h, jobs in flight, caps |
+| `lab atlas build [--no-compute]` / `lab atlas query topologies\|basins\|bands\|timing\|chains\|cross [--case C] [--min-budget S]` / `lab atlas sql "select ..."` | loss-landscape atlas across topologies: basins, depths, visits, time to depth, frequency bands, topology regularities |
+| `lab run submit ... --recorder on\|off` | evaluation recorder (default from project config); paired arms always share the setting |

@@ -69,6 +69,7 @@ def _p():
     s.add_argument("--flags", default="", help="extra runner flags (runner kind)")
     s.add_argument("--dry-run", action="store_true")
     s.add_argument("--cluster", default="galvani", help="galvani (default), leonardo or ferranti")
+    s.add_argument("--recorder", choices=("on", "off"), help="evaluation recorder (default: project config recorder)")
     rt = run.add_parser("route", help="send a batch's local-queue rows to another cluster (re-plans if it has jobs)")
     rt.add_argument("batch")
     rt.add_argument("cluster")
@@ -109,6 +110,8 @@ def _p():
     ex.add_argument("--bounds", action="store_true", help="compute missing bounds (~1 min per topology)")
     ex.add_argument("--power", action="store_true", help="ST1 power diagnostics (slow, CPU)")
     sub.add_parser("gap")
+    from lab.atlas import cli as ATL
+    ATL.add_parser(sub)
     sub.add_parser("budget").add_argument("--offline", action="store_true")
     return ap
 
@@ -194,6 +197,9 @@ def dispatch(a):
         from . import budget as B
         r = B.run(a.offline)
         return r, B.text(r)
+    if a.cmd == "atlas":
+        from lab.atlas import cli as ATL
+        return ATL.dispatch(a)
     raise SystemExit(f"unknown command {a.cmd}")
 
 
@@ -230,7 +236,7 @@ def _run(a):
     if a.sub == "submit":
         r = RU.submit(a.idea, a.method, a.kind, a.stage, a.cases.split(",") if a.cases else None,
                       [int(x) for x in a.seeds.split(",")] if a.seeds else None, a.budget, a.flags, a.dry_run,
-                      cluster=a.cluster)
+                      cluster=a.cluster, record=None if a.recorder is None else a.recorder == "on")
         return r, json.dumps(r, indent=1, default=str)
     if a.sub == "status":
         r = RU.status(a.batch, a.idea)

@@ -18,6 +18,7 @@ import numpy as np
 from . import backends as BK
 from . import curves as CV
 from . import paths as P
+from . import recording as REC
 from . import runs as RU
 
 NZ = P.NOISE
@@ -63,29 +64,30 @@ def _cluster_noise(at_s, cluster, stage, budget):
                 f"topologies yet")
 
 
-def _base_batches(stage, budget, cluster, at_s=None, exclude_batch=None):
-    """{batch: {key: value}} of lab BASE batches of this stage and budget, runs on `cluster` only."""
+def _base_batches(stage, budget, cluster, at_s=None, exclude_batch=None, record=False):
+    """{batch: {key: value}} of lab BASE batches of this stage and budget, runs on `cluster` only, with the given
+    recorder setting (lab/agentkit/recording.py)."""
     out = {}
     for b, rs in RU.batches().items():
         if b == exclude_batch or rs[0]["idea"] != "i000" or rs[0]["stage"] != stage or rs[0]["budget"] != budget:
             continue
-        rs = [r for r in rs if r.get("job") and BK.of(r) == cluster]
+        rs = [r for r in rs if r.get("job") and BK.of(r) == cluster and REC.of(r) == record]
         if rs:
             out[b] = CV.batch_values(rs) if at_s is None else CV.batch_values_at(rs, at_s)
     return out
 
 
-def control(stage, budget, exclude_batch=None, at_s=None, cluster="galvani"):
+def control(stage, budget, exclude_batch=None, at_s=None, cluster="galvani", record=False):
     """{key: [values]} of BASE on this stage, budget and cluster: lab BASE batches (their runs on this cluster only),
     plus HX5's Galvani screen reference on the Galvani screen. With at_s, values are read from the same runs' curves
     at objective second at_s."""
     out = {}
-    for vals in _base_batches(stage, budget, cluster, at_s, exclude_batch).values():
+    for vals in _base_batches(stage, budget, cluster, at_s, exclude_batch, record).values():
         for k, v in vals.items():
             if v is not None:
                 out.setdefault(k, []).append(v)
-    src = [f"lab BASE batches on {cluster}"] if out else []
-    if cluster == "galvani" and stage == NZ["stage"] and budget == NZ["budget"]:
+    src = [f"lab BASE batches on {cluster}" + (" (recorded)" if record else "")] if out else []
+    if cluster == "galvani" and stage == NZ["stage"] and budget == NZ["budget"] and not record:  # HX5 ref: unrecorded
         vals = CV.null_values(NZ["ref"]) if at_s is None else CV.null_values_at(NZ["ref"], at_s)
         for k, v in vals.items():
             if v is not None:
@@ -144,7 +146,11 @@ def score(batch, at_s=None, cluster=None):
     if at_s is not None and at_s >= budget:
         at_s = None
     cand = CV.batch_values(rs) if at_s is None else CV.batch_values_at(rs, at_s)
-    ctl, src = control(stage, budget, exclude_batch=batch, at_s=at_s, cluster=cluster)
+    record = REC.setting(rs)  # pairs share the recorder setting (its overhead is on the clock)
+    ctl, src = control(stage, budget, exclude_batch=batch, at_s=at_s, cluster=cluster, record=record)
+    if not ctl and control(stage, budget, exclude_batch=batch, at_s=at_s, cluster=cluster, record=not record)[0]:
+        raise SystemExit(f"refused: {batch} has recorder={record} but BASE on {cluster} exists only with "
+                         f"recorder={not record}; mixed pairs are not scored (queue a matching BASE batch)")
     none_by = None
     if at_s is not None:
         done = {r["key"] for r in rs if CV.curve(P.RAW / r["batch"], r["key"]) is not None}
@@ -155,7 +161,7 @@ def score(batch, at_s=None, cluster=None):
     nz = noise(at_s, cluster, stage, budget)
     vals = list(topo.values())
     res = dict(batch=batch, idea=rs[0]["idea"], stage=stage, budget=budget, horizon_s=at_s or budget, control=src,
-               cluster=cluster,
+               cluster=cluster, record=record,
                noise=nz, n_topologies=len(vals), n_runs=sum(v is not None for v in cand.values()),
                n_planned=len(rs), missing=missing, per_topology=topo, none_by=none_by,
                no_control=[k for k in cand if not ctl.get(k)])

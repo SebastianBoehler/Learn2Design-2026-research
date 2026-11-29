@@ -34,6 +34,10 @@ current state. global40 (our best) reaches about −0.66 at 4 h on Round 4; the 
   for lab runs.
 - No Codabench actions. No embargoed code to external services other than your own model. Push only to `private`.
 
+- Before proposing, look at the landscape: `lab atlas query topologies|basins|bands|timing|cross` shows how many
+  power-route basins each topology has, how often our runs reach the deepest one, how long that takes and which
+  frequency bands separate deep from shallow basins. Use it to aim methods at a measured pattern.
+
 **Loop:** `idea tree` / `review` / `explore` → research and `lit add` → `idea new` → `run submit --dry-run`, then `run submit` → `run status` (it also
 pumps the queue) → `run pull` → `score --record` and `convergence` → `idea note` / `idea close`, or a child node →
 `confirm` only when convinced.

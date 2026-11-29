@@ -17,6 +17,7 @@ from . import backends as BK
 from . import guard
 from . import ideas as I
 from . import paths as P
+from . import recording as REC
 
 TERMINAL = ("COMPLETED", "FAILED", "CANCELLED", "TIMEOUT", "OUT_OF_MEMORY", "NODE_FAIL", "PREEMPTED", "BOOT_FAIL",
             "DEADLINE")
@@ -111,7 +112,7 @@ def plan(stage, cases=None, seeds=None):
 
 
 def submit(idea, method=None, kind="search", stage="screen", cases=None, seeds=None, budget=None, flags="",
-           dry=False, _confirm_ok=False, cluster="galvani"):
+           dry=False, _confirm_ok=False, cluster="galvani", record=None):
     if stage == "confirm" and not _confirm_ok:
         raise SystemExit("the confirm stage is reached only through `lab confirm` (limited calls per idea)")
     ns = I.nodes()
@@ -130,12 +131,17 @@ def submit(idea, method=None, kind="search", stage="screen", cases=None, seeds=N
     B = BK.get(cluster)
     batch = f"b{len(batches()) + 1:03d}-{idea}-{stage}{BK.suffix(cluster)}"
     names = [guard.name_ok(f"{batch}-{k}") for k, *_ in rows]
+    record = REC.default() if record is None else bool(record)  # recorder setting (lab/agentkit/recording.py)
     if dry:
         return dict(batch=batch, runs=[r[0] for r in rows], budget=budget, method=ident, dry_run=True, names=names,
-                    cluster=cluster)
+                    cluster=cluster, record=record)
     if idea != "i000" and (ns[idea].get("method") or {}).get("sha256") != ident["sha256"]:
         I.set_method(idea, method, kind)  # the node records the exact bytes that run
     src = checked_identity(cluster)
+    inner = ident["sha256"]
+    if record:
+        method, kind = REC.wrap(method, kind)
+        ident = I.code_identity(method)
     rel = f"methods/{ident['sha256'][:12]}-{method.name}"
     B.stage_method(rel, method)
     for key, case, topo, oseed in rows:
@@ -143,12 +149,19 @@ def submit(idea, method=None, kind="search", stage="screen", cases=None, seeds=N
                                      method_sha256=ident["sha256"], method_remote=rel, key=key, case=case,
                                      topology_seed=topo, optimizer_seed=oseed, budget=budget, flags=flags,
                                      source_id=src["source_id"], same_as_hx5=src["same_as_hx5"], queued_utc=I.now(),
-                                     cluster=cluster))
+                                     cluster=cluster, record=record, inner_method_sha256=inner))
+    base = None
+    if record and idea != "i000":  # the paired control must record too
+        need = REC.missing_base(batches(), rows, stage, budget, cluster, BK.withdrawn())
+        if need:
+            base = submit("i000", stage=stage, cases=sorted({r[1] for r in need}),
+                          seeds=sorted({r[3] for r in need}) if stage != "r4" else None, budget=budget,
+                          cluster=cluster, record=True, _confirm_ok=True)["batch"]
     if idea != "i000" and ns[idea]["status"] == "proposed":
         I.status(idea, "screening", f"batch {batch} submitted")
     p = pump()
     return dict(batch=batch, runs=[r[0] for r in rows], budget=budget, method=ident, submitted=p["submitted"],
-                still_queued=p["queued"], room=p["room"], cluster=cluster)
+                still_queued=p["queued"], room=p["room"], cluster=cluster, record=record, recorded_base_batch=base)
 
 
 def select(batch=None, idea=None):

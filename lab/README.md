@@ -100,3 +100,19 @@ and the [catalog](../research_artifact/catalog/README.md) for the current questi
 and relevant evidence. Record a short supported lesson after a decision-changing
 result; remove advice when evidence contradicts it. Avoid copying entire campaign
 folders or requiring a new administrative framework for each experiment.
+
+## Loss-landscape atlas and evaluation recorder (`lab/atlas/`)
+
+`bin/lab atlas build` ingests every recorded run under the campaign data root (unique successful `result.json`:
+curve, endpoint, chain end merits, budget, objective variant), computes missing endpoint physics on CPU (per-frequency
+loss on the 50-point grid and ST1's power-route diagnostics, cached in `fused2/data/lab/atlas/physics.jsonl`) and writes
+`atlas.sqlite` (rebuildable; `manifest.json` records its inputs). `bin/lab atlas query topologies|basins|bands|timing|
+chains|cross` prints canned views with 95 % bootstrap intervals over topologies; `bin/lab atlas sql "select ..."` is
+read-only SQL. Visit counts pool all campaigns, so they describe where our methods ended, not a start distribution.
+
+The recorder (`lab/atlas/recorder.py`) runs through a generated runner wrapper (`lab/atlas/wrap.py`): it writes the
+Objective's logged evaluations (time, loss, feasibility, parameter digest), a parameter reservoir, record-breaking
+designs and periodic S2fTX row snapshots to `<run>.rec/` after the clock stops. `lab run submit --recorder on|off`
+overrides the project-config default (`recorder.default`); every queue/run row carries `record`, an idea batch that
+records also queues a recorded BASE batch for keys that lack one, and `lab score` refuses mixed pairs
+(`lab/agentkit/recording.py`). `lab/atlas/smoke.py` checks on/off bit-identity on an eval-budgeted run.
