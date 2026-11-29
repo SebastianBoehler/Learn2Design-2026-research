@@ -3,49 +3,50 @@
 The lab toolkit now keeps an atlas of what our runs computed (`lab/atlas/`, `bin/lab atlas build|query|sql`). This
 note records what is in it and what it shows so far. All findings are observations on pooled, method-mixed runs;
 they describe where our methods ended, not a uniform sample of the landscape. Intervals are 95 % bootstrap over
-topologies. Snapshot: `fused2/data/lab/atlas/manifest.json` (built 21:34 UTC).
+topologies.
 
 ## What is recorded today
 
-- **Runs.** 737 unique successful `result.json` under `fused2/data/` (11 byte copies counted once, 1 failed run
-  skipped); 615 on the competition objective, the rest GraviTune band objectives (39) and the robust power-margin
-  track (83). Every run has its best-so-far curve (157,875 points), its endpoint vector and budget (120 s to 4 h).
-  70 topologies; 54 have five or more runs. Campaigns: results/ (Oct sweeps), init1, h2h, leonardo-q*, ct1, gs1,
+- **Runs.** 832 unique successful `result.json` under `fused2/data/` (byte copies counted once, 1 failed run
+  skipped); 710 on the competition objective, the rest GraviTune band objectives and the robust power-margin track.
+  Every run has its best-so-far curve (168,455 points), its endpoint vector and budget (120 s to 4 h). 70
+  topologies; 54 have five or more runs. Campaigns: results/ (October sweeps), init1, h2h, leonardo-q*, ct1, gs1,
   gx1, hx1–hx5, st1, lab, r4-dff, lib-ablation, zs-smoke.
-- **Chains.** 391 runs log the end merits of their parallel rows (usually 8) in `phase_log`; CT1/HX5 runs also log
+- **Chains.** 485 runs log the end merits of their parallel rows (usually 8) in `phase_log`; CT1/HX5 runs also log
   the 16 hand-over merits of the global phase. No per-row parameter vectors are stored.
 - **Power routes.** ST1's diagnostics of 100 designs (`st1-20261128/diag-*.jsonl`) were the only route data; the
   atlas now computes them for every endpoint.
-- **Per-frequency loss.** Not stored anywhere before. The atlas computes it on CPU (reference dfbench, float64):
-  206 of 590 distinct endpoints so far, on 15 topologies; the build keeps filling `physics.jsonl` (restartable).
-  Cross-check: on the 32 endpoints ST1 also diagnosed, loss and power-route assignment agree exactly.
+- **Per-frequency loss.** Not stored anywhere before. The atlas computed it on CPU (reference dfbench, float64) for
+  698 of the 710 endpoints on all 70 topologies (`physics.jsonl`; the 12 left arrived during the build). On the 32
+  endpoints ST1 also diagnosed, loss and power-route assignment agree exactly.
 - **Not recorded anywhere:** intermediate parameter vectors, per-evaluation losses beyond the best-so-far curve,
   low-fidelity (coarse-grid) values. That is what the recorder adds for future runs.
 
-## Observations
+## Observations (snapshot `manifest.json`, built 23:34 UTC)
 
-- **Basins.** Our endpoints fall into many power-route basins: 9.4 [6.9, 11.9] per topology (15 topologies with
-  routes). The deepest basin holds 0.16 [0.11, 0.22] of each topology's runs; 0.70 [0.62, 0.76] of basins were
-  reached by a single run. The second basin sits +0.081 [+0.019, +0.190] above the deepest; pooled basin gaps have
-  median 0.17 (p10 0.02, p90 0.58). Shallower basins are visited less (Spearman ρ −0.30 [−0.45, −0.12] between
-  gap and visits, 126 basins).
-- **Frequency bands.** Low frequencies carry the basin structure. In three equal log-width bands, 20–108 Hz holds
-  0.47 [0.41, 0.54] of the within-topology endpoint-loss variance (121–736 Hz 0.28, 824–5000 Hz 0.25). The deepest
-  basin is better than the other basins in every band, but 20–108 Hz gives 0.49 [0.31, 0.67] of the gap and
-  121–736 Hz 0.40 [0.31, 0.52]; above 824 Hz the share is 0.11 [−0.08, +0.29]. Basin identity explains 0.90
-  [0.87, 0.93] of the low-band variance (η²) and 0.74 [0.61, 0.87] of the high band. Source: `lab atlas query bands`.
-- **Chains.** At the end of a run the median row sits 0.093 [0.080, 0.107] above the run's best and 0.39
-  [0.35, 0.44] of rows end within 0.02 of it: the rows mostly do not share the winning basin.
+- **Basins.** Our endpoints spread over 7.5 [6.4, 8.6] power-route basins per topology. The deepest basin holds 0.34
+  [0.26, 0.42] of a topology's runs, and 0.87 [0.82, 0.91] of basins were reached by a single run. The second basin
+  sits +0.087 [+0.054, +0.128] above the deepest (56 topologies with two or more basins); pooled gaps have median
+  0.22 (p10 0.035, p90 0.95). Shallower basins are visited less (Spearman ρ −0.33 [−0.39, −0.25], 452 basins).
+- **Frequency bands.** The deepest basin is better than the other basins in every band, by similar amounts:
+  −0.36, −0.44 and −0.37 in 20–108, 121–736 and 824–5000 Hz (three equal log-width bands, 54 topologies). Its
+  share of the gap leans slightly to low frequencies: 0.40 [0.33, 0.48], 0.33 [0.26, 0.39] and 0.27 [0.19, 0.34]
+  against 1/3 each for an even spread. The middle band carries the largest share of within-topology endpoint-loss
+  variance, 0.42 [0.39, 0.46] (low 0.29, high 0.29). So basins differ across the whole spectrum, not in one band.
+  (The 15-topology subset available earlier in the day pointed to the low band; the full set does not support
+  that.) Between-basin η² is near 1 in every band, but most basins hold one design, so it says little.
+- **Chains.** At the end of a run the median row sits 0.094 [0.081, 0.108] above the run's best and 0.39
+  [0.35, 0.43] of rows end within 0.02 of it: the rows mostly do not share the winning basin.
 - **Time to depth.** Runs keep improving to the end: a 1,200 s screen run first comes within 0.02 of its own
-  endpoint at a median 0.92 of its budget, a 4 h run at 0.92 (13,236 s). Within 0.05 of the topology's best-known
-  loss: 0.40 [0.21, 0.59] of screen runs (12 topologies) and 0.24 [0.17, 0.30] of 4 h runs (40 topologies, many
+  endpoint at a median 0.91 of its budget (160 runs), a 4 h run at 0.92. Within 0.05 of the topology's best-known
+  loss: 0.26 [0.14, 0.40] of screen runs (12 topologies) and 0.24 [0.17, 0.30] of 4 h runs (40 topologies, many
   older methods). ST1's polish stages (720 s, 3,000 s) start from finished designs and are not time-to-depth data.
-- **Across topologies.** The number of directional beamsplitters (circulators) in the topology tracks depth: ρ −0.85
-  [−0.96, −0.56] with the best loss and −0.81 [−0.96, −0.50] with the median endpoint (15 topologies; more
-  circulators, deeper), consistent with the series-arm circulator class identified in October. Parameter count
-  moves with it (ρ +0.85; directional beamsplitters carry fewer parameters). Balanced homodyne readout goes with a
-  smaller share of runs in the deepest basin (ρ −0.63 [−0.87, −0.19]). Evaluation speed does not predict depth
-  (ρ −0.23 [−0.52, +0.06], 54 topologies). Topology features cover only the 15 topologies with physics so far.
+- **Across topologies (54 with five or more runs).** More directional beamsplitters (circulators) go with deeper
+  results: ρ −0.46 [−0.65, −0.22] with the best loss and −0.47 [−0.68, −0.20] with the median endpoint, consistent
+  with the series-arm circulator class identified in October. Parameter count moves the other way (ρ +0.44), since
+  directional beamsplitters carry fewer parameters. Deeper topologies have fewer distinct basins per run (ρ +0.40
+  [+0.15, +0.60] between best loss and basins per run). Squeezer and homodyne counts show no clear relation; faster
+  evaluation does not go with deeper results (ρ −0.25 [−0.51, +0.05]).
 
 ## Evaluation recorder (future runs)
 
