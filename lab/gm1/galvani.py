@@ -51,7 +51,7 @@ def submit(tag, arms, smoke=False, grouped=False):
     done = {(j["tag"], j["case"], j["arm"]) for j in rec}
     arms = [",".join(arms)] if grouped else arms
     todo = [(c, v["topology_seed"], a) for c, v in cases.items() for a in arms
-            if (tag + ("-smoke" if smoke else ""), c, a) not in done]
+            if (tag + ("-smoke" if smoke else ""), c, a) not in done and (DATA / f"starts-{tag}/{c}.npz").exists()]
     if smoke:
         todo = todo[:1]
     for case, seed, arm in todo:

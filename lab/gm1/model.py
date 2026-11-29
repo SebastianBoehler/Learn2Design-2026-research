@@ -8,6 +8,7 @@ Loss condition: q = clip(loss, Q_LO, Q_HI) as a scalar, dropped to a null embedd
 sampling can use classifier-free guidance; at sampling q is set to a deep value.
 """
 import pickle
+from functools import partial
 from pathlib import Path
 
 import jax
@@ -126,22 +127,26 @@ def train(data, weights, steps, seed=0, batch=128, lr=3e-4, log=print, val=None)
     return p, hist
 
 
+@partial(jax.jit, static_argnums=6)
+def _vel(p, f, m, x, t, q, w):
+    """Euler velocity with classifier-free guidance; every array is an argument (no constant folding of params)."""
+    n = x.shape[0]
+    tt = jnp.full((n,), t)
+    vc = apply(p, f, m, x, tt, q, jnp.zeros((n,), bool))
+    if w == 1.0:
+        return vc
+    vu = apply(p, f, m, x, tt, q, jnp.ones((n,), bool))
+    return vu + w * (vc - vu)
+
+
 def sample(p, feats, mask, n, q, w=1.0, steps=64, seed=0):
     """n designs for one topology (feats (T,F), mask (T,)) at condition q, CFG weight w -> (n, T, 2) channels."""
     f = jnp.broadcast_to(jnp.asarray(feats), (n,) + feats.shape)
     m = jnp.broadcast_to(jnp.asarray(mask), (n,) + mask.shape)
     qv = jnp.full((n,), q, jnp.float32)
-    on, off = jnp.zeros((n,), bool), jnp.ones((n,), bool)
-
-    @jax.jit
-    def vel(x, t):
-        tt = jnp.full((n,), t)
-        vc = apply(p, f, m, x, tt, qv, on)
-        return vc if w == 1.0 else apply(p, f, m, x, tt, qv, off) + w * (vc - apply(p, f, m, x, tt, qv, off))
-
     x = jax.random.normal(jax.random.PRNGKey(seed), (n,) + feats.shape[:1] + (2,))
     for i in range(steps):
-        x = x + vel(x, i / steps) / steps
+        x = x + _vel(p, f, m, x, jnp.float32(i / steps), qv, float(w)) / steps
     return np.asarray(x)
 
 
