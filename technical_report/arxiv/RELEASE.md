@@ -7,7 +7,7 @@ owner's explicit go.
 ## 1. Content
 - [ ] "Newest results" (Sec. 6.3): fill with confirmed GX1/GM1 round-1 results (numbers first into
       `docs/publications/numbers.yaml`) or set `\newestfalse` in `main.tex`.
-- [ ] `make figures check` reports no unregistered numbers; every number used has `verified:` in the registry
+- [ ] `make check` reports no unregistered numbers (`make figures` re-renders figs/ from the poster generators; `make stats` prints the paired statistics); every number used has `verified:` in the registry
       (still unverified: `coarse_first.coarse_grid`, `coarse_first.official_30min`, `transfer.lock_width`,
       `physics.deep_design_mechanism`, `physics.unstable`, `competition.teams_below_zero`).
 - [ ] Re-read for the reserved claim: no cross-family or general start-quality claim (that is the ICML paper's).
@@ -37,7 +37,7 @@ owner's explicit go.
 
 ## 5. arXiv
 - [ ] Primary category `physics.ins-det`; cross-lists `cs.LG`, `gr-qc`. Licence: CC BY 4.0.
-- [ ] `make arxiv` builds `arxiv-upload.tar.gz` (main.tex, main.bbl, two PDF figures; pdflatex, no shell-escape).
+- [ ] `make arxiv` builds `arxiv-upload.tar.gz` (main.tex, main.bbl, seven PDF figures in figs/; pdflatex, no shell-escape).
       Compile the tarball once in a clean directory before uploading.
 - [ ] Metadata: title and abstract from `main.tex`; comments "Technical report, Learn2Design 2026 challenge entry;
       code at https://github.com/SebastianBoehler/Learn2Design-2026-research".
