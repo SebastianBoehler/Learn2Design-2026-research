@@ -2,7 +2,7 @@
 lab/hx5/galvani/submit.sh (held submit, nonce, ledger, verify, release). Only job IDs recorded in data/hx5-20261129/
 jobs.jsonl are queried or pulled; no other job is touched.
 
-    .venv/bin/python lab/hx5/cluster.py setup | identity | mine
+    .venv/bin/python lab/hx5/hx5_cluster.py setup | identity | mine
 """
 import hashlib, json, sys, threading, time
 from pathlib import Path

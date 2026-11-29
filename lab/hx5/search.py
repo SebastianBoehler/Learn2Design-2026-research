@@ -9,8 +9,8 @@ import json
 import threading
 import time
 
-import orchestrate as O
-from orchestrate import BR, C, FR, SC, TR, D, llm, log
+import hx5_orchestrate as O
+from hx5_orchestrate import BR, C, FR, SC, TR, D, llm, log
 
 CONFIRMS = []
 

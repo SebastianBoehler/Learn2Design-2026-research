@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "hx1"))
 sys.path.insert(0, str(HERE))
 import llm  # noqa: E402  (lab/hx1)
-import brief as BR, cases as CS, cluster as C, frame as FR, score as SC, tree as TR  # noqa: E402
+import hx5_brief as BR, hx5_cases as CS, hx5_cluster as C, hx5_frame as FR, hx5_score as SC, hx5_tree as TR  # noqa: E402
 
 WORKER, SYSTEM, USD_STOP, SLOTS = "sonnet", "You are an AI research agent working on the project described by the " \
     "user. Be concrete and practical.", 28.5, 2

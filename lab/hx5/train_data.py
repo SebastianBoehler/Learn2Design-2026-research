@@ -72,7 +72,7 @@ def build(case_files):
 
 
 def main():
-    import cases
+    import hx5_cases as cases
     entries, info = build(cases.CASE_FILES)
     text = json.dumps(dict(entries=entries), sort_keys=True, separators=(",", ":")).encode()
     OUT.parent.mkdir(parents=True, exist_ok=True)

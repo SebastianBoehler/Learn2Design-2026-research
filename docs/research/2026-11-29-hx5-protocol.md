@@ -1,8 +1,8 @@
 # HX5 protocol: a tree search over global40's racing module with null-calibrated two-stage acceptance (November 29, 2026)
 
 Pre-registration, committed before the null batches are scored (the infrastructure smoke is not scored). Code `lab/hx5/`
-(`frame.py`, `hx5_runner.py`, `brief.py`, `tree.py`, `score.py`, `cases.py`, `cluster.py`, `orchestrate.py`, `search.py`,
-`train_data.py`, `galvani/`); tests `lab/tests/test_hx5.py`; raw data, tree, journal and ledgers
+(`hx5_frame.py`, `hx5_runner.py`, `hx5_brief.py`, `hx5_tree.py`, `hx5_score.py`, `hx5_cases.py`, `hx5_cluster.py`,
+`hx5_orchestrate.py`, `search.py`, `train_data.py`, `galvani/`); tests `lab/tests/test_hx5.py`; raw data, tree, journal and ledgers
 `.journal/day-review-20261011/fused2/data/hx5-20261129/`.
 
 ## Owner decisions (November 29)
@@ -55,7 +55,7 @@ a journal, and (4) allows learned priors.
   rotation is in the training data. The donor library seen in the run (lib-v5 minus the target's orbit) is part of the
   method, as in GS1.
 
-## Brief (`lab/hx5/brief.py`)
+## Brief (`lab/hx5/hx5_brief.py`)
 
 HX1 head and problem; global40 and the racing contract; the two-stage score; evidence (ST1's family floor and marker,
 GS1's racing-vs-annealing and replicate spread, HX4's schedule-edit null, FL1's fidelity facts); allowed moves (HX4 v3:
@@ -63,7 +63,7 @@ family diversity, routing moves, power-efficiency scoring with the donor table) 
 retuning constants alone is not a valid proposal; BASE verbatim; HX1 related work and interface; answer format.
 Same-code controls appear once measured.
 
-## Tree search (`tree.py`, `search.py`)
+## Tree search (`hx5_tree.py`, `search.py`)
 
 - **Nodes:** code, parent, action, screen and confirm records, status, a journal note. Node 0 is BASE, the incumbent
   until a node is confirmed. Records `tree/nNN.json`, prompts and responses `cands/nNN.*`, journal `journal.jsonl`.
@@ -78,7 +78,7 @@ Same-code controls appear once measured.
 - **Journal:** after each screen, one short model call writes a 2–4 sentence note (what happened, one lesson). Confirm
   outcomes and sandbox rejections are journalled verbatim. The last 24 entries go into every prompt.
 
-## Scores (`score.py`)
+## Scores (`hx5_score.py`)
 
 - **Run value:** best feasible loss on the run's objective clock at its budget; none if the run failed.
 - **Paired score:** per topology the mean over seeds of (node − base reference), mean over topologies, percentile
@@ -127,3 +127,8 @@ research-guide lesson.
 Null batches 64 runs (about 40 A100-h; Galvani jobs carry about 13 min of start-up outside the budget). Each node's
 screen about 7 A100-h (more with prepare); each confirm about 15; holdout about 30. Total about 250–350 A100-h. Model calls
 about 0.1–0.3 USD per node.
+
+## Note (November 29, before any HX5 job): module rename
+
+`make audit` failed at collection because `frame`, `brief` and `score` clashed with lab/hx4's modules of the same names
+in one test session. The HX5 modules were renamed with an `hx5_` prefix (commit after 263795ce). No logic changed.

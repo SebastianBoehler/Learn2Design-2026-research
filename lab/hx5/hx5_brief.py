@@ -5,7 +5,7 @@ Protocol: docs/research/2026-11-29-hx5-protocol.md.
 import importlib.util
 from pathlib import Path
 
-import frame
+import hx5_frame as frame
 
 HERE = Path(__file__).resolve().parent
 _spec = importlib.util.spec_from_file_location("briefs_hx3", HERE.parent / "hx3" / "briefs.py")

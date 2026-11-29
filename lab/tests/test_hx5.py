@@ -9,12 +9,12 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "lab/hx5"))
-import brief  # noqa: E402
-import cases  # noqa: E402
-import frame  # noqa: E402
+import hx5_brief as brief  # noqa: E402
+import hx5_cases as cases  # noqa: E402
+import hx5_frame as frame  # noqa: E402
 import hx5_runner as RUN  # noqa: E402
-import score as SC  # noqa: E402
-import tree as TR  # noqa: E402
+import hx5_score as SC  # noqa: E402
+import hx5_tree as TR  # noqa: E402
 
 
 def test_base_is_steered_r14_and_passes_check():
