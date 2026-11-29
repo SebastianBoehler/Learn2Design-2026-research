@@ -15,7 +15,7 @@ A = HERE / "assets"
 # positions (mm) measured on the approved preview; see README.md
 POS = dict(H1=90, H1TOP=15.0, SUBTOP=79.1, BYTOP=97.0, UNIX=438, UNIY=15.5, UNIW=150,
            S1=117.3, S2=327.0, S3=480.6, S5=301.1, T1CAP=567.6, S6=616.0,
-           EUROY=811.2, FOOTY=813.5, PHY=807.0, WHOY=810.8, QRY=807.0, LIY=816.3, GHY=812.3)
+           EUROY=811.2, FOOTY=813.5, PHY=807.0, WHOY=810.8, QRY=807.0, LIY=816.3, GHY=808.6)
 POS.update(S6R=POS["S6"] + 20.3, S6F=POS["S6"] + 24.6, S6C=POS["S6"] + 63.2)
 POS.update(WR=POS["S6C"] + 30.0)
 POS.update(WY=POS["WR"] + 4.0)
