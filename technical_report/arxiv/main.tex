@@ -53,8 +53,8 @@ $-0.418$, while the three leading teams reached about $-0.9$; two of them were d
 at four hours. After the deadline we measured two levers. A faster exact solver, with many times the evaluations,
 closes about a quarter of the gap. A coarse-first method written by a coding agent, which follows every start on a
 coarse frequency grid, is deeper than the submitted method at 30 minutes on all ten final-round topologies and on nine
-of ten held-out topologies; at four hours its advantage shrinks and is no longer resolved. The deep designs share one mechanism: megawatt arms in series whose light mirrors squeeze the quantum
-noise by radiation pressure.
+of ten held-out topologies; at four hours its advantage shrinks and is no longer resolved. The deep designs share one mechanism: megawatt arms in series whose light mirrors respond to radiation
+pressure, an optomechanical gain the designs cannot do without.
 \end{abstract}
 
 \section{Introduction}
@@ -134,7 +134,7 @@ The submitted method turns many transferred starts into one or two deep chains i
 Most are also stored in their exact quarter-turn grid rotations, which preserve the loss, giving 800 library entries.
 A library design is copied onto the new topology by grid position, matching components and properties; unmatched properties take the
 donor's median. Up to 203 of the 800 entries are transferred, ordered by each donor's record in earlier runs. A run
-never starts from designs of its own topology.
+never starts from designs of its own topology or its rotations.
 
 \textbf{Audition.} The transferred starts and 16 random starts race through a short successive-halving audition
 \citep{jamieson2016successive,li2018hyperband}: all run a few Adam steps \citep{kingma2015adam}, the better half
@@ -190,7 +190,7 @@ hour re-solving the operating point on the new topology, even though transferred
 \section{After the deadline}\label{sec:after}
 \subsection{Speed is not the main lever}
 We wrote an exact solver for the same simulator. It evaluates each component only on its own matrix entries and
-factorises the system with a fixed sparse pattern per topology, which gives about 20 times the reference throughput.
+factorises the system with a fixed sparse pattern per topology, which gives the submitted method about 22 times the evaluations in the same four hours.
 Rerunning the unchanged submitted method on the Round-4 topologies with the official seeds, on an H100 of the
 Ferranti cluster for four hours,
 yields about 22 times the evaluations and improves the mean from $-0.418$ to $-0.549$, a paired gain of 0.131
@@ -255,10 +255,10 @@ each number to \texttt{docs/publications/numbers.yaml} first. If nothing is conf
 \section{How the deep designs work}\label{sec:physics}
 The deep designs we dissected share one layout (Fig.~\ref{fig:physics}). Two or more 4\,km arms run in series,
 usually through a directional beamsplitter, each near the 3.5\,MW limit. Their light 0.01\,kg mirrors respond to
-radiation pressure, and this internal ponderomotive squeezing \citep{kimble2001conversion,buonanno2002optical} lowers the quantum noise:
+radiation pressure, and this optomechanical response, ponderomotive squeezing and optical-spring dynamics \citep{kimble2001conversion,buonanno2002optical}, carries the sensitivity:
 switching off the injected squeezer barely changes the loss, while making the mirrors rigid cuts the detected signal
-by three to five orders of magnitude. The designs therefore exceed the passive sensitivity bound for their stored
-energy \citep{mizuno1995thesis}, which requires such an active element. They are not yet instruments: they are tuned to
+by three to five orders of magnitude; our ablations do not separate the two effects. Without such a gain no design with up to four arms in series would beat Voyager; our best designs sit about 0.85 below the coherent bound for two series arms, a gain beyond the passive limit for their stored
+energy \citep{mizuno1995thesis}. They are not yet instruments: they are tuned to
 the simulator's exact optical loss, and the optical springs that provide the gain leave every one of the 133 designs
 we analysed with unstable modes (our check also flags the Advanced LIGO model, whose modes grow about 300 times more
 slowly).
@@ -266,10 +266,10 @@ slowly).
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{F7-physics.pdf}
-\caption{\textbf{Deep designs put megawatts on light mirrors, which squeeze the noise by radiation pressure.}
+\caption{\textbf{Deep designs put megawatts on light mirrors, whose radiation-pressure response carries the sensitivity.}
 (a) Two or more 4\,km arms in series, each near 3.5\,MW, with 0.01\,kg mirrors; the injected squeezer barely matters.
-(b) Radiation pressure on the light mirrors squeezes the quantum noise inside the arms; with rigid mirrors the
-detected signal drops by three to five orders of magnitude. Schematic.}
+(b) Schematic of the ponderomotive picture; with rigid mirrors the detected signal drops by three to five orders of
+magnitude, and our ablations do not separate squeezing from optical-spring gain.}
 \label{fig:physics}
 \end{figure}
 

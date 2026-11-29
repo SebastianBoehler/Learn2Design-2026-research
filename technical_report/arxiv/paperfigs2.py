@@ -128,7 +128,7 @@ def f7():
     b.append(C.t(167, y + 7.0, "radiation pressure", fss, C.ACC))
     # b: noise picture
     x0 = 211
-    b.append(C.t(x0, 6.5, "b  Squeezing in the arms", fs, C.INK, weight=600))
+    b.append(C.t(x0, 6.5, "b  Radiation pressure in the arms", fs, C.INK, weight=600))
     cx, cy = 236, 34
     b.append(C.line(cx - 15, cy, cx + 15, cy, C.G3, 0.35) + C.line(cx, cy - 15, cx, cy + 15, C.G3, 0.35))
     b.append(C.circle(cx, cy, 7.5, "none", C.G2, 0.45))

@@ -37,11 +37,20 @@ noise:
   same_method_spread_4h: {per_case: 0.1, max: 0.33, note: "max on R4 c9, three global40 runs", source: "docs/research/2026-11-29-gs1-result.md:80", embargo: challenge, verified: 2026-11-29}
 
 physics:
-  deep_design_mechanism: {value: "two or more 4 km arms in series near 3.5 MW; 0.01 kg mirrors give internal ponderomotive squeezing; injected squeezing barely matters", source: "physics-limits.md (Oct 12 mass ablations)", embargo: challenge}
+  deep_design_mechanism: {value: "two or more 4 km arms in series near 3.5 MW; 0.01 kg mirrors' radiation-pressure response (ponderomotive squeezing and/or optical-spring gain; ablations do not separate them); injected squeezing barely matters", source: ".journal/day-review-20261011/handoff-research/physics-limits.md:109-114 (Oct 12 mass ablations)", embargo: challenge, verified: 2026-11-29}
+  rigid_masses_loss: {from: -0.56, to: 2.80, note: "all masses set to 1e9 kg", source: ".journal/day-review-20261011/handoff-research/physics-limits.md:114", embargo: challenge, verified: 2026-11-29}
+  coherent_bound_gap: {value: "about 0.85 below the N=2 coherent (no ponderomotive gain) bound; without such gain no N<=4 design beats Voyager", source: ".journal/day-review-20261011/handoff-research/physics-limits.md:109-111", embargo: challenge, verified: 2026-11-29}
   rigid_signal_cut: {value: "10^3 to 10^5 of the detected signal", source: "docs/research/2026-10-20-mechanism-analysis.md:73-79", embargo: challenge, verified: 2026-11-29}
   unstable: {value: "133 of 133 analysed designs", aligo_growth_ratio: "about 300x slower", source: "technical_report/claim_audit.md:48; stability-20261021/", embargo: challenge}
   arm_linewidth: {value: "about 7 Hz HWHM", source: ".journal/day-review-20261011/handoff-research/physics-limits.md:20-22", embargo: public}
   power_limits: {coated: "3.5 MW", uncoated: "2 kW", detector: "10 mW", source: "docs/dfbench_overview.md", embargo: public}
+
+submitted_method:
+  donor_exclusion: {value: "target's own topology and its C4 rotations (own orbit)", source: "run_data/day-review-20261011/crlean-s2ft/package/submission.py:13,173-181,551", embargo: challenge, verified: 2026-11-29}
+  audition_steps: {value: "20, then +30, then +40 Adam steps (successive halving to 16)", source: "submission.py; deck funnel notes", embargo: challenge}
+  anneal_copy: {value: "at progress 0.75 a clone of the leader whose learning rate anneals linearly to 0.002", source: "submissions/current/manifest.json policy", embargo: challenge, verified: 2026-11-29}
+  ours_15min_official: {value: 0.334, note: "official checkpoint mean, upper bound", source: "figs_right.py SER", embargo: challenge, verified: 2026-11-29}
+  band: {value: "20 Hz to 5 kHz, 50 log-spaced frequencies", source: "docs/dfbench/Problems.md", embargo: public}
 
 difo:  # difo preprint (differometor-fast/docs/preprint/manuscript/main.tex). P = differometor-fast/docs/preprint/data; DP = difo-public. Public setups only.
   darkport_truth_loss: {value: -53.8344, note: "exact mean log sensitivity, aLIGO 100 f, unchanged over r", source: "P/darkport_probe_aligo_finesse.jsonl:1-15", embargo: public, verified: 2026-11-29}
