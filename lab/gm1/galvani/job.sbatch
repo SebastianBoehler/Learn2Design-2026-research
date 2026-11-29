@@ -32,7 +32,7 @@ if [ "$GM_ARM" = train ]; then
   $V $R/gm1/train.py --data "$GM_STARTS" --out "$GM_OUT" "${EXTRA[@]}" > "$GM_OUT.err" 2>&1
   echo "exit $? $(date -u +%FT%TZ)" >> "$GM_OUT.err"; exit 0
 fi
-$V gm_sweep.py --topology-seed "$GM_T" --starts "$GM_STARTS" --arms "$GM_ARM" --out "$GM_OUT" "${EXTRA[@]}" \
+$V gm_sweep.py --topology-seed "$GM_T" --starts "$GM_STARTS" --arms "${GM_ARM//+/,}" --out "$GM_OUT" "${EXTRA[@]}" \
   > "$GM_OUT.err" 2>&1
 echo "exit $? $(date -u +%FT%TZ)" >> "$GM_OUT.err"
 exit 0

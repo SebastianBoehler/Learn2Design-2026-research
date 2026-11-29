@@ -9,7 +9,7 @@ R=/mnt/lustre/work/gehler/gfh527/learn2design/sb/gm1
 CTL=/mnt/lustre/work/gehler/gfh527/.learn2design/slurm-controller/gm1
 mkdir -p -m 700 "$CTL/ledger" "$CTL/reserve" "$R/slurm"
 TASK=$1 NAME=$2 TOPO=$3 ARM=$4 STARTS=$5 OUT=$6 TIME=$7; shift 7; EXTRA="$*"
-[[ "$TASK" =~ ^[A-Za-z0-9._-]+$ && "$ARM" =~ ^[a-z0-9,]+$ && "$TOPO" =~ ^[0-9]+$ ]] || { echo "bad task/arm/topo" >&2; exit 2; }
+[[ "$TASK" =~ ^[A-Za-z0-9._-]+$ && "$ARM" =~ ^[a-z0-9+]+$ && "$TOPO" =~ ^[0-9]+$ ]] || { echo "bad task/arm/topo" >&2; exit 2; }
 [[ "$OUT" == "$R/runs/"* && "$STARTS" == "$R/starts"* ]] || { echo "path outside campaign" >&2; exit 2; }
 exec 8>"$CTL/lock-$TASK"; flock -n 8 || { echo "locked $TASK" >&2; exit 3; }
 for f in "$CTL/ledger/$TASK.json" "$CTL/reserve/$TASK" "$OUT"; do
