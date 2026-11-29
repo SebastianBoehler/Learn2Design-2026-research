@@ -142,9 +142,20 @@ def _send(cl, q, room):
         if r["method_remote"] not in staged:  # routed/balanced batches: stage the exact bytes on this cluster too
             B.stage_method(r["method_remote"], P.ROOT / r["method"])
             staged.add(r["method_remote"])
-        jid, msha = B.submit(f"{r['batch']}-{r['key']}", r["key"], r["kind"], r["method_remote"], r["topology_seed"],
-                             r["optimizer_seed"], r["budget"], r["batch"], RU.wall(r["budget"]), r["flags"])
-        rec = dict(r, job=jid, cluster=cl, submitted_utc=I.now(), remote_method_sha256=msha)
+        task, extra = f"{r['batch']}-{r['key']}", {}
+        try:
+            jid, msha = B.submit(task, r["key"], r["kind"], r["method_remote"], r["topology_seed"],
+                                 r["optimizer_seed"], r["budget"], r["batch"], RU.wall(r["budget"]), r["flags"])
+        except Exception:
+            if (r["batch"], r["key"]) in {(x["batch"], x["key"]) for x in RU.registry()}:
+                continue  # another pump (another agent's lab command) submitted and recorded it
+            led = B.ledger(task)
+            if not led or not str(led.get("job_id", "")).isdigit():
+                raise
+            jid, msha, extra = str(led["job_id"]), led.get("method_sha256"), dict(reconciled_from_ledger=led["nonce"])
+        if (r["batch"], r["key"]) in {(x["batch"], x["key"]) for x in RU.registry()}:
+            continue
+        rec = dict(r, job=jid, cluster=cl, submitted_utc=I.now(), remote_method_sha256=msha, **extra)
         rec.update(source_id=src["source_id"], same_as_hx5=src.get("same_as_hx5", False),
                    same_as_galvani=src.get("same_as_galvani", cl == "galvani"))
         P.append_jsonl(P.RUNS, rec)

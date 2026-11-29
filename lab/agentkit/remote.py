@@ -7,6 +7,7 @@ counting our jobs is the only user-wide query and it never acts on a job.
 """
 import hashlib
 import json
+import re
 import subprocess
 import time
 from pathlib import Path
@@ -37,8 +38,9 @@ class Remote:
             guard.leonardo_account(self.cfg["account"])
 
     # --- transport --------------------------------------------------------------------------------------------------
-    def _run(self, cmd, timeout):
-        for i in range(self.tries):
+    def _run(self, cmd, timeout, tries=None):
+        tries = tries or self.tries
+        for i in range(tries):
             try:
                 p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
                 if p.returncode == 0:
@@ -46,12 +48,12 @@ class Remote:
                 err = f"{cmd[:1]} {self.name}: exit {p.returncode} {p.stderr[-600:]}"
             except subprocess.TimeoutExpired:
                 err = f"{self.name}: timeout"
-            if i == self.tries - 1:
+            if i == tries - 1:
                 raise RuntimeError(err)
             time.sleep(15 * (i + 1))
 
-    def ssh(self, cmd, timeout=180):
-        return self._run(["ssh", *self.opts, self.host, cmd], timeout)
+    def ssh(self, cmd, timeout=180, tries=None):
+        return self._run(["ssh", *self.opts, self.host, cmd], timeout, tries)
 
     def rsync(self, *a, timeout=900):
         e = "ssh " + " ".join(self.opts)
@@ -114,9 +116,19 @@ class Remote:
         self.ssh(f"umask 077; mkdir -p -m 700 {self.R}/methods")
         self.rsync(src, f"{self.host}:{self.R}/{rel}")
 
+    def ctl(self):
+        env = Path(self.cfg["deploy"]["src/lab/cluster.env"]).read_text()
+        return re.search(r"^CTL=(\S+)$", env, re.M).group(1)
+
+    def ledger(self, task):
+        """The controller's identity ledger of one task (dict) or None (reconciles a submit whose reply was lost)."""
+        out = self.ssh(f"cat {self.ctl()}/ledger/{task}.json 2>/dev/null || true")
+        return json.loads(out) if out.strip().startswith("{") else None
+
     def submit(self, task, name, kind, method_rel, topo, oseed, budget, batch, wall, flags=""):
+        """One attempt, never retried: a lost reply is reconciled from the ledger by the caller."""
         out = self.ssh(f"bash {self.R}/src/lab/submit.sh {task} {name} {kind} {method_rel} {topo} {oseed} {budget} "
-                       f"{self.R}/runs/{batch} {wall} {flags}".rstrip(), timeout=240)
+                       f"{self.R}/runs/{batch} {wall} {flags}".rstrip(), timeout=240, tries=1)
         jid, msha = out.strip().splitlines()[-1].split()
         if not jid.isdigit():
             raise RuntimeError(out)

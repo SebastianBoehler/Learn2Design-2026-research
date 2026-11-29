@@ -180,3 +180,23 @@ def test_confirm_on_cluster_has_its_own_base(labdata, leo, galvani):  # noqa: F8
     k = I.new("z", "h", ["population-racing"], method=BASE)
     I.record_result(k, "screen", "b000", dict(d=-0.05))
     assert "base" not in CF.request(k, "again", cluster="leonardo")  # shared per cluster
+
+
+def test_lost_submit_reply_is_reconciled_from_the_ledger(labdata, leo):  # noqa: F811
+    f = leo["leonardo"]
+    real = f.submit
+    led = {}
+
+    def lost(task, *a, **k):  # the controller submitted, but the reply never arrived
+        jid, msha = real(task, *a, **k)
+        led[task] = dict(job_id=jid, nonce="lab-x", method_sha256=msha)
+        raise RuntimeError("timeout")
+    f.submit, f.ledger = lost, led.get
+    i = I.new("x", "h", ["population-racing"], method=BASE)
+    r = RU.submit(i, cases=["r3-c1"], cluster="leonardo")
+    rows = RU.registry()
+    assert r["submitted"] == [rows[0]["job"]] and rows[0]["reconciled_from_ledger"] == "lab-x"
+    f.submit, f.ledger = (lambda *a, **k: (_ for _ in ()).throw(RuntimeError("down"))), (lambda t: None)
+    P.append_jsonl(P.QUEUE, dict(rows[0], batch="bX", job=None))
+    with pytest.raises(RuntimeError):  # nothing in the ledger: the failure stays visible, nothing is invented
+        RU.pump()

@@ -93,8 +93,18 @@ def stage_method(rel, src):
     rsync(str(src), f"{host()}:{R}/{rel}")
 
 
+CTL = "/mnt/lustre/work/gehler/gfh527/.learn2design/slurm-controller/lab"  # = submit.sh's controller root
+
+
+def ledger(task):
+    """The controller's identity ledger of one task (dict) or None; used to reconcile a submit whose reply was lost."""
+    out = ssh(f"cat {CTL}/ledger/{task}.json 2>/dev/null || true")
+    return json.loads(out) if out.strip().startswith("{") else None
+
+
 def submit(task, name, kind, method_rel, topo, oseed, budget, batch, wall, flags=""):
-    out = ssh(f"bash {R}/src/lab/submit.sh {task} {name} {kind} {method_rel} {topo} {oseed} {budget} {R}/runs/{batch} "
+    """One attempt, never retried: a lost reply is reconciled from the ledger by the caller."""
+    out = G().ssh(f"bash {R}/src/lab/submit.sh {task} {name} {kind} {method_rel} {topo} {oseed} {budget} {R}/runs/{batch} "
               f"{wall} {flags}".rstrip(), timeout=240)
     jid, msha = out.strip().splitlines()[-1].split()
     if not jid.isdigit():
