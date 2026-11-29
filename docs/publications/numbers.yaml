@@ -10,6 +10,7 @@ competition:
   third_place_4h: {value: -0.904, who: wzyfromhust, embargo: challenge, source: "figs_right.py SER", verified: 2026-11-29}
   gap_at_1h: {value: 0.61, note: "ours -0.178 vs seament -0.783 at 60 min; official pre-4h checkpoints are upper bounds", embargo: challenge, verified: 2026-11-29}
   teams_below_zero: {value: "24 of 110", source: "docs/research/2026-10-30-final-round-gap.md:14-15", embargo: challenge}
+  leaders_about: {value: -0.9, note: "rounded level of the top three (-0.935, -0.915, -0.904)", source: "docs/research/2026-10-30-final-round-gap.md:12-13", embargo: challenge, verified: 2026-11-29}
 
 transfer:
   library: {designs: 278, entries_with_rotations: 800, cap_per_topology: 203, source: "submitted code; deck funnel notes", embargo: challenge, verified: 2026-11-29}
@@ -19,18 +20,27 @@ transfer:
 
 faster_solver:
   r4_rerun: {from: -0.418, to: -0.549, delta: -0.131, ci: [-0.24, -0.01], wins: "8 of 10", evals: "about 22x", hardware: "H100 (Ferranti), 4 h", source: "docs/research/2026-10-30-final-round-gap.md:35-37", embargo: challenge, verified: 2026-11-29}
-  r3_eval_set: {from: -0.419, to: -0.581, evals: "about 13x", wins: "10 of 10", source: "technical_report report.tex:175-177 (to re-verify)", embargo: challenge}
+  r3_eval_set: {from: -0.419, to: -0.581, evals: "about 13x", wins: "10 of 10", source: "technical_report/submission-20261104/r3_s2ft_reference.json vs D/results/dff-20261026/summary.jsonl (l2d-fr3dff-*); recomputed 2026-11-29: means -0.4187 and -0.5810, 10/10 deeper", embargo: challenge, verified: 2026-11-29}
   share_of_gap: {value: "about a quarter", note: "0.131 of 0.517; CI spans roughly 2-46% of the gap"}
 
 coarse_first:
   r4_30min: {coarse_first: -0.561, rerun: -0.442, delta: -0.119, ci: [-0.157, -0.081], wins: "10 of 10", hardware: "fast solver, A100 (Leonardo)", source: "D/gs1-20261128/readout.txt:30-38", embargo: challenge, verified: 2026-11-29}
   r4_4h: {delta: -0.079, ci: [-0.181, 0.020], wins: "7 of 10", source: "docs/research/2026-11-29-gs1-result.md:46", embargo: challenge, verified: 2026-11-29}
-  held_out_30min: {coarse_first: -0.625, rerun: -0.401, delta: -0.224, ci_approx: [-0.38, -0.10], median: -0.15, wins: "9 of 10", note: "CI from per-case bootstrap, not a frozen readout; one case dominates", source: "D/hx3-20261128/readout-final.txt:39-40", embargo: challenge, verified: 2026-11-29}
+  held_out_30min: {coarse_first: -0.625, rerun: -0.401, delta: -0.224, ci: [-0.385, -0.100], ci_rounded: [-0.38, -0.10], median: -0.15, mean_without_largest: -0.16, wins: "9 of 10", note: "CI: paired bootstrap with lab/hx3/selection.py boot() (seed 20261128, 4000 draws) on curves() at 1800 s, run by technical_report/arxiv/figures.py; one case (c1, rerun +0.259) dominates", source: "D/hx3-20261128/readout-final.txt:39-40; technical_report/arxiv/figures.py", embargo: challenge, verified: 2026-11-29}
+  behind_second_30min: {delta: 0.333, ci: [0.271, 0.391], wins: "0 of 10", note: "coarse-first (rep2-long-30) - asuka, Round 4, 30 min", source: "D/gs1-20261128/readout.txt:40", embargo: challenge, verified: 2026-11-29}
+  library_n: {value: 1184, source: "D/hx3-20261128/raw/final-5/f3-c1-rep2-long.json (library_n)", embargo: challenge, verified: 2026-11-29}
+  author: {value: "written by a Claude Sonnet 5.5 worker in the HX1 harness, replicate 2", source: "docs/research/2026-11-26-hx1-protocol.md:64; docs/research/2026-11-27-hx1-followup-result.md:40-49", embargo: public}
   coarse_grid: {frequencies: "10 of 50", cost: 0.20, spearman_min: 0.993, n: "4 topologies x 192 designs", source: "docs/research/2026-11-27-hx3-checks.md:50-54", embargo: challenge}
   official_30min: {value: -0.052, note: "stock solver, H100, upper bound", embargo: challenge}
 
+noise:
+  same_method_spread_4h: {per_case: 0.1, max: 0.33, note: "max on R4 c9, three global40 runs", source: "docs/research/2026-11-29-gs1-result.md:80", embargo: challenge, verified: 2026-11-29}
+
 physics:
   deep_design_mechanism: {value: "two or more 4 km arms in series near 3.5 MW; 0.01 kg mirrors give internal ponderomotive squeezing; injected squeezing barely matters", source: "physics-limits.md (Oct 12 mass ablations)", embargo: challenge}
+  rigid_signal_cut: {value: "10^3 to 10^5 of the detected signal", source: "docs/research/2026-10-20-mechanism-analysis.md:73-79", embargo: challenge, verified: 2026-11-29}
+  unstable: {value: "133 of 133 analysed designs", aligo_growth_ratio: "about 300x slower", source: "technical_report/claim_audit.md:48; stability-20261021/", embargo: challenge}
+  arm_linewidth: {value: "about 7 Hz HWHM", source: ".journal/day-review-20261011/handoff-research/physics-limits.md:20-22", embargo: public}
   power_limits: {coated: "3.5 MW", uncoated: "2 kW", detector: "10 mW", source: "docs/dfbench_overview.md", embargo: public}
 
 difo: {}  # filled by the difo preprint workstream from differometor-fast/docs/preprint/data (public setups only)
