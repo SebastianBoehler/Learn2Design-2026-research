@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>From Solved Designs to Unseen Detectors</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=block" rel="stylesheet">
+<style>
+/* A1 workshop poster, 610 x 850 mm. Blocks are placed at the positions of the approved preview
+   (docs/talk-20261211/poster/poster-A1-preview-20261128.png); tops are in mm. */
+@page { size: 610mm 850mm; margin: 0 }
+:root { --ink:#222; --acc:#A51E37; --blu:#0F4D92; --g1:#555; --rule:#d6d6d6; --band:#f2f2f2 }
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html, body { background: #fff; width: 610mm; height: 850mm }
+body { -webkit-print-color-adjust: exact; print-color-adjust: exact }
+.poster { width: 610mm; height: 850mm; overflow: hidden; position: relative; color: var(--ink);
+  font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif; font-size: 25pt; line-height: 1.27 }
+.a { position: absolute }
+.L { left: 22mm; width: 275mm } .R { left: 313mm; width: 275mm } .B { left: 318mm; width: 265mm }
+h1 { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; font-size: {{H1}}pt; line-height: 0.99; letter-spacing: -0.4pt }
+.sub { font-size: 38pt; line-height: 1 }
+.byline { font-size: 28pt; line-height: 1; color: var(--g1) }
+.byline b { color: var(--ink); font-weight: 600 }
+.toprule { left: 22mm; width: 566mm; height: 0; border-top: 0.9mm solid var(--acc) }
+h2 { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; font-size: 44pt; line-height: 1; white-space: nowrap }
+h2 .n { color: var(--acc); font-weight: 700; margin-right: 4.5mm }
+.rule { height: 0; border-top: 0.35mm solid var(--rule) }
+.cap { font-size: 21pt; line-height: 1.3; color: var(--g1) }
+.cap b { color: var(--ink); font-weight: 700 }
+.cap5 { line-height: 1.255 }
+.bul { padding-left: 5.5mm }
+.bul::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 2mm; height: 2mm; background: var(--acc) }
+.st { font-size: 23pt; line-height: 1.245; padding-left: 9.6mm; width: 133mm }
+.st b { font-weight: 700 }
+.k { position: absolute; left: 0.4mm; top: 0.9mm; width: 7mm; height: 7mm; border-radius: 50%; background: var(--acc); color: #fff;
+  font-size: 16pt; font-weight: 700; display: flex; align-items: center; justify-content: center; line-height: 1 }
+.band { left: 313mm; width: 275mm; top: 282.4mm; height: 517.5mm; background: var(--band) }
+.tag { left: 318mm; width: 265mm; top: 288.5mm; height: 10.1mm; background: #222; color: #fff; font-size: 20pt; font-weight: 600;
+  letter-spacing: 0.9pt; line-height: 10.1mm; padding-left: 3.6mm }
+.h5 { width: 88mm } .h5 .k { left: 0; top: 0 } .h5 .t1 { font-size: 23pt; font-weight: 600; line-height: 1; padding-left: 9mm }
+.h5 .t2 { font-size: 21pt; color: #444; line-height: 1; padding-left: 9mm; margin-top: 2.3mm }
+table { border-collapse: collapse; width: 265mm; font-size: 21.5pt; line-height: 1 }
+td { height: 11.2mm; padding: 0 2mm; border-bottom: 0.2mm solid #d4d4d4; vertical-align: middle }
+tr.h td { font-weight: 600; border-top: 0.5mm solid var(--ink); border-bottom: 0.3mm solid var(--ink) }
+tr.g td { font-weight: 700; border-bottom: 0.3mm solid var(--ink) }
+tr.acc td { color: var(--acc); font-weight: 700 }
+tr:last-child td { border-bottom: 0.5mm solid var(--ink) }
+td.n { text-align: right; font-variant-numeric: tabular-nums }
+.why { font-size: 23pt; line-height: 1.29 }
+.foot { font-size: 18pt; line-height: 1.27; color: var(--g1) }
+.who b { font-size: 24pt; font-weight: 700; display: block; line-height: 1.2 } .who span { font-size: 20pt; color: var(--g1) }
+.qrl { font-size: 20pt; line-height: 1.15; color: var(--g1) }
+</style></head>
+<body><div class="poster">
+
+<!-- header -->
+<h1 class="a" style="left:22mm;top:{{H1TOP}}mm">From solved designs<br>to unseen detectors</h1>
+<div class="a sub" style="left:22mm;top:{{SUBTOP}}mm">Transfer-started search for gravitational-wave detector design</div>
+<div class="a byline" style="left:22mm;top:{{BYTOP}}mm"><b>Sebastian Böhler</b> · University of Tübingen &nbsp;&nbsp;|&nbsp;&nbsp; Learn2Design 2026 · NeurIPS Sydney</div>
+<!-- university logo: delete this <img> to remove -->
+<img class="a" src="{{LOGO_UNI}}" style="left:{{UNIX}}mm;top:{{UNIY}}mm;width:{{UNIW}}mm" alt="University of Tübingen">
+<div class="a toprule" style="top:111.8mm"></div>
+
+<!-- left column -->
+<h2 class="a L" style="top:{{S1}}mm"><span class="n">1</span>The task</h2>
+<div class="a L rule" style="top:137.6mm"></div>
+<div class="a L" style="top:140.3mm">{{FIG_TASK}}</div>
+<div class="a L cap" style="top:233.6mm"><b>Figure 1.</b> We tune the continuous settings of a fixed optical grid to beat a reference design. (b) Loss: mean over the 50 frequencies of log<sub>10</sub>(our sensitivity / reference sensitivity).</div>
+<div class="a L" style="top:266.4mm">Settings are reflectivities, mirror tunings in degrees, powers and lengths. Each unseen topology gets 4&nbsp;h on one H100; ten Round-4 topologies decide the rank.</div>
+
+<h2 class="a L" style="top:{{S2}}mm"><span class="n">2</span>Key idea: start from solved designs</h2>
+<div class="a L rule" style="top:338.3mm"></div>
+<div class="a L" style="top:341.9mm">{{FIG_IDEA}}</div>
+<div class="a L cap" style="top:428.1mm"><b>Figure 2.</b> Transplanted designs start inside narrow resonance locks. (a) We copy each donor's settings position by position onto the new grid (library: 278 designs plus rotations), skipping donors from the target's layout family. (b) Solved designs hold mirror tunings exactly at multiples of 180°.</div>
+
+<h2 class="a L" style="top:{{S3}}mm"><span class="n">3</span>The submitted pipeline</h2>
+<div class="a L rule" style="top:505.9mm"></div>
+<div class="a L" style="top:507.9mm">{{FIG_PIPE}}</div>
+<div class="a st" style="left:22mm;top:708.4mm"><span class="k">1</span><b>Transfer</b> copies settings from up to 800 library entries.</div>
+<div class="a st" style="left:163.4mm;top:708.4mm"><span class="k">2</span><b>Audition</b> races 203 transferred and 16 random starts; the best get more Adam steps.</div>
+<div class="a st" style="left:22mm;top:739.4mm"><span class="k">3</span><b>Refine</b> admits chains by loss and donor prior.</div>
+<div class="a st" style="left:163.4mm;top:739.4mm"><span class="k">4</span><b>Commit</b> fires at the first feasible negative loss; the copy's step size decays.</div>
+<div class="a L cap" style="top:770.9mm"><b>Figure 3.</b> The submitted pipeline narrows many transferred starts to one or two lineages. Each curve is the loss along one of the ~200 parameter axes, measured on all 50 frequencies.</div>
+
+<!-- right column -->
+<h2 class="a R" style="top:{{S1}}mm"><span class="n">4</span>Competition result</h2>
+<div class="a R rule" style="top:137.6mm"></div>
+<div class="a R" style="top:143.7mm">{{FIG_CHART}}</div>
+<div class="a R cap" style="top:243.8mm"><b>Figure 4.</b> Our gap to the leaders opens in the first hour: reaching the deep basin early is the main lever. Mean best feasible loss over 10 runs at the official Round-4 checkpoints.</div>
+<div class="a R bul" style="top:266.4mm">24 of 110 teams averaged below zero.</div>
+
+<div class="a band"></div>
+<div class="a tag">AFTER THE DEADLINE</div>
+<h2 class="a B" style="top:{{S5}}mm"><span class="n">5</span>A post-deadline coarse-first method</h2>
+<div class="a B rule" style="top:321.4mm;border-color:#cfcfcf"></div>
+{{FIG5}}
+<div class="a B cap cap5" style="top:432.8mm"><b>Figure 5.</b> A method found after the deadline by our agent harness follows every start on a coarse grid and checks the best on the full grid. Surfaces show 2 of the ~200 parameter axes; height is the loss. Coarse grid: 10 instead of 50 frequencies over the same band, at a fifth of the cost and with nearly the same ranking (rank correlation ≥ 0.99). Survivors take a full-grid step every 24th step; the final design is chosen by its full-grid loss.</div>
+<div class="a B" style="top:492.9mm">It starts from all transplants, keeps the best 192, then the best 64, and about every 100&nbsp;s restarts the worst 16 next to the best 16.</div>
+<table class="a B" style="top:518.6mm">
+  <tr class="h"><td>Mean loss at 30 min</td><td>GPU</td><td class="n">↓</td></tr>
+  <tr class="g"><td colspan="3">Ten Round-4 topologies</td></tr>
+  <tr class="acc"><td>Coarse-first method (agent-written)</td><td>A100</td><td class="n">−0.56</td></tr>
+  <tr><td>Submitted method, control rerun</td><td>A100</td><td class="n">−0.44</td></tr>
+  <tr><td>Our submission, official checkpoint</td><td>H100</td><td class="n">−0.05</td></tr>
+  <tr class="g"><td colspan="3">Ten fresh topologies</td></tr>
+  <tr class="acc"><td>Coarse-first method (agent-written)</td><td>A100</td><td class="n">−0.63</td></tr>
+</table>
+<div class="a B cap" style="top:598.3mm"><b>Table 1.</b> The coarse-first method (after the deadline) beats our control rerun of the submitted method on all ten Round-4 topologies.</div>
+
+<h2 class="a B" style="top:{{S6}}mm"><span class="n">6</span>A faster solver</h2>
+<div class="a B rule" style="top:643.2mm;border-color:#cfcfcf"></div>
+<div class="a B" style="top:647.5mm">{{FIG_GAP}}</div>
+<div class="a B cap" style="top:686.1mm"><b>Figure 6.</b> Our fast solver, written after the deadline, gives the submitted method about 22× the evaluations in the same 4&nbsp;h and closes a quarter of the gap to first place (ten Round-4 topologies).</div>
+<div class="a B rule" style="top:748.6mm;border-color:#cfcfcf"></div>
+<div class="a B why" style="top:752.6mm;width:269mm"><b>Why transfer works.</b> Writing exact resonance into generic starts closes 68% of the gap to library starts (20 topologies, 1,500 steps).</div>
+<div class="a B why" style="top:774.4mm"><b>Next.</b> We test a resolution schedule that adds frequencies in stages as the search narrows.</div>
+
+<!-- footer -->
+<div class="a rule" style="left:22mm;width:566mm;top:804mm"></div>
+<img class="a" src="{{LOGO_AIC}}" style="left:22.3mm;top:{{AICY}}mm;width:64mm" alt="Tübingen AI Center">
+<img class="a" src="{{LOGO_EURO}}" style="left:96.5mm;top:{{EUROY}}mm;width:62.5mm" alt="EuroHPC JU">
+<div class="a foot" style="left:169.6mm;top:810.3mm;width:111mm">We used the Tübingen ML Cloud and thank EuroHPC JU for access to Leonardo at CINECA.</div>
+<img class="a" src="{{PHOTO}}" style="left:289.5mm;top:808.6mm;width:32mm;height:32mm;border-radius:50%;object-fit:cover" alt="">
+<div class="a who" style="left:328.6mm;top:{{WHOY}}mm"><b>Sebastian Böhler</b><span>s.boehler@student.uni-tuebingen.de</span></div>
+<div class="a" style="left:443.4mm;top:806.5mm;width:35.5mm">{{QR_LI}}</div>
+<div class="a qrl" style="left:482.5mm;top:{{LIY}}mm">LinkedIn</div>
+<div class="a" style="left:515.5mm;top:806.5mm;width:35.5mm">{{QR_GH}}</div>
+<div class="a qrl" style="left:553.6mm;top:{{GHY}}mm">Paper, code<br>and solver</div>
+
+</div></body></html>
