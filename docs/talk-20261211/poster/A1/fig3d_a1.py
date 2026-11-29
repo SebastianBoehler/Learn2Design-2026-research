@@ -31,7 +31,7 @@ def donor_starts(seed=4):
 
 SW = dict(starts=donor_starts(), stopFrac=0.5, restart=3, steps1=10, steps2=25, steps3=0,
           follow=120, tube=0.006, r=0.042,
-          bestNear=[0.35, -0.2], pin=0.9)  # the approved preview restarts next to the central (deepest) basin
+          bestNear=[0.35, -0.2], pin=0)  # the approved preview restarts next to the central (deepest) basin
 
 
 def page_html():
@@ -100,10 +100,11 @@ def zoom_inset(cx=69.5, cy=16.5, d=31.0):
     zi = base64.b64encode((ASSETS / "fig5_zoom.png").read_bytes()).decode()
     a = json.loads((ASSETS / "fig5_anchors.json").read_text())["3"]
     bx, by = [v / (a["w"] / PW_MM) for v in next(b["p"] for b in a["balls"] if b["st"] == "best")]
+    bx, by = bx + 10.0, by - 15.2   # link to the patch's upper rim, not across it to the ball
     import math
     ang = math.atan2(by - cy, bx - cx); ex, ey = cx + d/2*math.cos(ang), cy + d/2*math.sin(ang)
     return (f'<svg viewBox="0 0 {PW_MM} {PH_MM}" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible">'
-            f'<line x1="{ex:.2f}" y1="{ey:.2f}" x2="{bx:.2f}" y2="{by - 3.2:.2f}" stroke="#A51E37" stroke-width="0.45"/></svg>'
+            f'<line x1="{ex:.2f}" y1="{ey:.2f}" x2="{bx:.2f}" y2="{by:.2f}" stroke="#A51E37" stroke-width="0.45"/></svg>'
             f'<img src="data:image/png;base64,{zi}" style="position:absolute;left:{cx - d/2}mm;top:{cy - d/2}mm;width:{d}mm;height:{d}mm;'
             f'border-radius:50%;object-fit:cover;background:#fff;box-sizing:border-box;border:0.6mm solid #A51E37;'
             f'box-shadow:0 0 0 1.2mm #f0f0f0">')

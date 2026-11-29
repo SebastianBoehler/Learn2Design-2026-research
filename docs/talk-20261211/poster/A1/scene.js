@@ -148,6 +148,7 @@ function swarm(cfg, scene, proj, anchors) {
       const lift = b.st === 'best' ? (S.pin || 0) : 0;   // best: red pin standing out of the full-grid patch
       if (lift) { const st = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, lift, 8), new THREE.MeshStandardMaterial({ color: C('#A51E37') }));
         st.position.set(p[0], y + lift / 2, p[1]); scene.add(st); }
+      if (b.st === 'best') { m.material.depthTest = false; m.renderOrder = 10; }   // best: stays visible inside its basin
       m.position.set(p[0], y + lift + R * 0.8, p[1]); m.castShadow = true; scene.add(m);
     }
     anchors.balls.push({ st: b.st, p: proj(p[0], y + 0.01, p[1]) });
