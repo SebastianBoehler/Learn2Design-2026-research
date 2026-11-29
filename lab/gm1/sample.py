@@ -69,6 +69,7 @@ def main():
     ap.add_argument("--model", required=True); ap.add_argument("--cases", choices=("fresh3",), required=True)
     ap.add_argument("--out-dir", required=True); ap.add_argument("--q", type=float, default=-0.8)
     ap.add_argument("--seed", type=int, default=20261129); ap.add_argument("--flow-steps", type=int, default=32)
+    ap.add_argument("--only", default="", help="comma list of cases (seeds stay tied to the case index)")
     a = ap.parse_args()
     p, meta = M.load(a.model)
     tmax = meta["tmax"]
@@ -78,6 +79,10 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     summary = {}
     for j, c in enumerate(cases):
+        if a.only and c["case"] not in a.only.split(","):
+            continue
+        if (out / f"{c['case']}.json").exists():
+            continue
         keys, target = target_keys(c["topology_seed"])
         assert target == c["topology"], c
         arms = dict(lib=lib_starts(keys, target, exclude))
@@ -93,7 +98,10 @@ def main():
         np.savez_compressed(out / f"{c['case']}.npz", keys=np.array(keys), target=np.array(target),
                             **{f"arm_{k}": v for k, v in arms.items()})
         summary[c["case"]] = dict(topology_seed=c["topology_seed"], target=target, n=n, **stats(arms, keys))
+        (out / f"{c['case']}.json").write_text(json.dumps(summary[c["case"]]))
         print(c["case"], json.dumps(summary[c["case"]]), flush=True)
+    summary = {c["case"]: json.loads((out / f"{c['case']}.json").read_text()) for c in cases
+               if (out / f"{c['case']}.json").exists()}
     (out / "summary.json").write_text(json.dumps(dict(model=a.model, model_meta={k: v for k, v in meta.items() if k != "hist"},
                                                       q=a.q, seed=a.seed, cases=summary), indent=1))
 

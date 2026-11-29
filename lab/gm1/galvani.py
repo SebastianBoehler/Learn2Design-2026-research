@@ -44,10 +44,12 @@ def ours_in_queue():
     return len([l for l in out.split() if l.strip()])
 
 
-def submit(tag, arms, smoke=False):
-    cases = json.loads((DATA / f"starts-{tag}/summary.json").read_text())["cases"]
+def submit(tag, arms, smoke=False, grouped=False):
+    """One job per case and arm; grouped: one job per case running every arm in sequence (label 'all')."""
+    cases = {c["case"]: c for c in json.loads((F2 / "data/hx3-20261128/fresh3-cases.json").read_text())["cases"]}
     rec = jobs()
     done = {(j["tag"], j["case"], j["arm"]) for j in rec}
+    arms = [",".join(arms)] if grouped else arms
     todo = [(c, v["topology_seed"], a) for c, v in cases.items() for a in arms
             if (tag + ("-smoke" if smoke else ""), c, a) not in done]
     if smoke:
@@ -56,10 +58,11 @@ def submit(tag, arms, smoke=False):
         while ours_in_queue() >= CAP:
             time.sleep(120)
         t = tag + ("-smoke" if smoke else "")
-        name = f"{t}-{case}-{arm}"
+        label = "all" if grouped else arm
+        name = f"{t}-{case}-{label}"
         extra = "--n 64 --deep-top 8 --steps 50 --deep-steps 100" if smoke else ""
         cmd = (f"bash {R}/src/submit.sh {name}-{int(time.time())} {name} {seed} {arm} {R}/starts/{tag}/{case}.npz "
-               f"{R}/runs/{t}/{case}-{arm}.json {'0:30:00' if smoke else '3:00:00'} {extra}")
+               f"{R}/runs/{t}/{case}-{label}.json {'0:30:00' if smoke else ('9:00:00' if grouped else '3:00:00')} {extra}")
         jid = G.retry(G.ssh, cmd).strip().splitlines()[-1]
         assert jid.isdigit(), jid
         rec.append(dict(tag=t, case=case, arm=arm, topology_seed=seed, job_id=jid, submitted=time.time()))
@@ -98,7 +101,7 @@ if __name__ == "__main__":
     if cmd == "sync":
         sync(*rest)
     elif cmd == "submit":
-        submit(rest[0], rest[1].split(","), smoke="--smoke" in rest)
+        submit(rest[0], rest[1].split(","), smoke="--smoke" in rest, grouped="--grouped" in rest)
     elif cmd == "train":  # train DATASET_NAME STEPS: one GPU job, model -> runs/models/<name>.pkl
         name, steps = rest[0], rest[1]
         jid = G.retry(G.ssh, f"bash {R}/src/submit.sh train-{name}-{int(time.time())} train-{name} 0 train "
