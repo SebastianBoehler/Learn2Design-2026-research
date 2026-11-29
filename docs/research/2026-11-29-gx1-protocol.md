@@ -115,3 +115,7 @@ with the cached low-fi engine and refines). Results go to the launch record belo
     `ct1.commit.t` of a SPLIT run is relative to its last half's window.
   - Cost 2.78 A100-h. Code changes after the smoke: none (module files renamed `gx1_campaign.py`/`gx1_readout.py`
     so they cannot shadow other campaigns' modules in the test session; protocol wording of the PE term).
+- *Main launch, November 29, 09:54 UTC* (after 15ce3a6b): queue `main` = `plan/cal.txt` + `plan/r4.txt` (62 lines);
+  18 lanes = jobs 3176677–3176688 (the 12 calibration runs) and 3176689–3176694 (C58 and SPLIT draw 1 on R4 c1–c3).
+  At launch HX5 had 32 Galvani jobs (9 running) and GM1 one, so Slurm holds the excess above our 36-job cap.
+  PE lines go in with `lab/gx1/galvani/insert.sh` (after the pointer, under the queue lock) once λ is committed here.
