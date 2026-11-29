@@ -15,7 +15,7 @@ A = HERE / "assets"
 # positions (mm) measured on the approved preview; see README.md
 POS = dict(H1=90, H1TOP=15.0, SUBTOP=79.1, BYTOP=97.0, UNIX=438, UNIY=15.5, UNIW=150,
            S1=117.3, S2=327.0, S3=480.6, S5=301.1, T1CAP=567.6, S6=616.0,
-           EUROY=811.2, FOOTY=813.5, PHY=807.0, WHOY=810.8, QRY=807.0, LIY=816.3, GHY=816.3)
+           EUROY=811.2, FOOTY=813.5, PHY=807.0, WHOY=810.8, QRY=807.0, LIY=816.3, GHY=812.3)
 POS.update(S6R=POS["S6"] + 20.3, S6F=POS["S6"] + 24.6, S6C=POS["S6"] + 63.2)
 POS.update(WR=POS["S6C"] + 30.0)
 POS.update(WY=POS["WR"] + 4.0)
@@ -49,7 +49,7 @@ def html():
     rep = {k: str(v) for k, v in POS.items()}
     rep.update(FIG_TASK=figs_left.fig_task(), FIG_IDEA=figs_left.fig_idea(), FIG_PIPE=figs2d_a1.fig_pipeline(),
                FIG_CHART=figs_right.fig_chart(), FIG_GAP=figs_right.fig_gap(), FIG5=fig5(),
-               QR_LI=qr("https://linkedin.com/in/sebastianboehler"), QR_GH=qr("https://github.com/SebastianBoehler"),
+               QR_LI=qr("https://linkedin.com/in/sebastianboehler"), QR_GH=qr("https://github.com/SebastianBoehler/Learn2Design-2026-research"),
                LOGO_UNI=uri(A / "university-tuebingen.svg", "image/svg+xml"),
                LOGO_AIC=uri(A / "tuebingen-ai-center.svg", "image/svg+xml"),
                LOGO_EURO=uri(A / "eurohpc-ju.svg", "image/svg+xml"), PHOTO=uri(A / "photo.jpeg", "image/jpeg"))
