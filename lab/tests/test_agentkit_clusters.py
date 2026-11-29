@@ -99,6 +99,7 @@ def test_route_unsubmitted_and_replan_partial(labdata, leo, galvani):  # noqa: F
     assert {r["cluster"] for r in RU.registry() if r["batch"] == new} == {"leonardo"}
     st = RU.status()
     assert st[b]["states"].get("WITHDRAWN") == 2
+    assert st[b]["done"]  # withdrawn rows do not keep a batch open (the watch would never end)
     c = RU.submit(i, cases=["r3-c4"], dry=False)  # queued (Galvani full) -> plain route, no re-plan
     assert RU.route(c["batch"], "ferranti", "free H100s")["replanned"] is None
     assert len(RU.pump()["submitted"]) == 1

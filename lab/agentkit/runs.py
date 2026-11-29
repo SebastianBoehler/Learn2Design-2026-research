@@ -184,21 +184,22 @@ def status(batch=None, idea=None, do_pump=True, errors=None):
     pumped = pump(st, errors=errors) if do_pump else None
     if pumped and pumped["submitted"]:
         st = all_states(errors=errors)
-    out = {}
+    out, gone = {}, BK.withdrawn()
     for b, rs in select(batch, idea).items():
         cnt, cls = {}, set()
         for r in rs:
-            if r.get("job"):
+            if (r["batch"], r["key"]) in gone and not r.get("job"):
+                s, cl = "WITHDRAWN", BK.queued_cluster(r)
+            elif r.get("job"):
                 s, cl = (BK.state(r, st) or ("?",))[0], BK.of(r)
             else:
                 s, cl = "QUEUED-LOCAL", BK.queued_cluster(r)
-            if (r["batch"], r["key"]) in BK.withdrawn():
-                s = "WITHDRAWN"
             cls.add(cl)
             cnt[s] = cnt.get(s, 0) + 1
         out[b] = dict(idea=rs[0]["idea"], stage=rs[0]["stage"], budget=rs[0]["budget"], n=len(rs), states=cnt,
                       clusters=sorted(cls),
-                      done=all(r.get("job") and (BK.state(r, st) or ("?",))[0] in TERMINAL for r in rs))
+                      done=all((r["batch"], r["key"]) in gone and not r.get("job")
+                               or r.get("job") and (BK.state(r, st) or ("?",))[0] in TERMINAL for r in rs))
     return out
 
 
