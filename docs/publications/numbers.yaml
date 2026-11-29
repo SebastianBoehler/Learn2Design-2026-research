@@ -43,4 +43,49 @@ physics:
   arm_linewidth: {value: "about 7 Hz HWHM", source: ".journal/day-review-20261011/handoff-research/physics-limits.md:20-22", embargo: public}
   power_limits: {coated: "3.5 MW", uncoated: "2 kW", detector: "10 mW", source: "docs/dfbench_overview.md", embargo: public}
 
-difo: {}  # filled by the difo preprint workstream from differometor-fast/docs/preprint/data (public setups only)
+difo:  # difo preprint (differometor-fast/docs/preprint/manuscript/main.tex). P = differometor-fast/docs/preprint/data; DP = difo-public. Public setups only.
+  darkport_truth_loss: {value: -53.8344, note: "exact mean log sensitivity, aLIGO 100 f, unchanged over r", source: "P/darkport_probe_aligo_finesse.jsonl:1-15", embargo: public, verified: 2026-11-29}
+  darkport_r_range: {value: "2.5e-5 to 2.5e-16", source: "P/darkport_probe_aligo_finesse.jsonl:1,15", embargo: public, verified: 2026-11-29}
+  darkport_differometor_loss_err_r2e-13: {value: 2.9e-5, source: "P/darkport_probe_aligo_finesse.jsonl:11", embargo: public, verified: 2026-11-29}
+  darkport_differometor_loss_err_min_r: {value: "12% (0.119)", source: "P/darkport_probe_aligo_finesse.jsonl:15", embargo: public, verified: 2026-11-29}
+  darkport_differometor_grad_err: {value: "O(1) (0.49-1.66) for r <= 2e-14", source: "P/darkport_probe_aligo_finesse.jsonl:12-15", embargo: public, verified: 2026-11-29}
+  darkport_err_times_r: {value: 5e-18, note: "about 0.05 u, r = 2.5e-5 ... 2e-14 (5.0e-18 to 6.9e-18)", source: "P/darkport_probe_aligo_finesse.jsonl:1-12", embargo: public, verified: 2026-11-29}
+  darkport_difo_gap: {loss: 1.6e-13, grad: 4.9e-9, note: "flat at every r; model differences C1/C2", source: "P/darkport_probe_aligo_finesse.jsonl:1-15", embargo: public, verified: 2026-11-29}
+  darkport_difo_vs_finesse_exact: {value: 1.1e-15, note: "max 1.06e-15", source: "P/darkport_probe_aligo_finesse.jsonl:10", embargo: public, verified: 2026-11-29}
+  darkport_finesse_klu_max: {value: "below 1e-9 (max 8.05e-10)", source: "P/darkport_probe_aligo_finesse.jsonl:8-9", embargo: public, verified: 2026-11-29}
+  chain_difo_vg: {n1_ms: 0.33, n128_ms: 16.2, value_n128_ms: 6.9, ratio: 2.3, note: "shared machine, one run", source: "P/scaling_chain_difo.jsonl:1,8", embargo: public, verified: 2026-11-29}
+  chain_differometor_vg_n128: {value_s: 7.1, ratio_to_difo: 440, source: "P/scaling_chain_differometor.jsonl:8", embargo: public, verified: 2026-11-29}
+  chain_finesse_n128: {value_s: 0.35, fd_projected_s: 91, params: 258, note: "loaded machine, indicative", source: "P/scaling_chain_finesse_loaded.jsonl:8", embargo: public, verified: 2026-11-29}
+  chain_size: {unknowns: "10 to 518", params: "4 to 258", source: "P/scaling_chain_difo.jsonl:1,8", embargo: public, verified: 2026-11-29}
+  chain_loss_agreement: {difo_finesse: 3e-14, difo_differometor: 1e-13, source: "differometor-fast/docs/preprint/evidence-map.md (Q5)", embargo: public, verified: 2026-11-29}
+  gpu_jit_vg_ms: {aligo: [2.9, 3.2], voyager: [5.1, 7.7], uifo3: [9.9, 202], order: "difo, differometor", hardware: "A100 64 GB, JAX 0.9.0.1", source: "P/gpu-a100-65306150/b32.json:12,28,76,92,140,156", embargo: public, verified: 2026-11-29}
+  gpu_vmap_b128_dps: {aligo: [1420, 1407], voyager: [614, 333], ratio_voyager: 1.8, order: "difo, differometor", source: "P/gpu-a100-65306150/b128.json:45,61,109,125", embargo: public, verified: 2026-11-29}
+  gpu_vmap_uifo3_dps: {differometor_b8: 10, difo: "176 to 201 (b8, b32, b128)", differometor_b32_b128: failed, source: "P/gpu-a100-65306150/b8.json:173,189; b32.json:179; b128.json:179", embargo: public, verified: 2026-11-29}
+  gpu_voyager_1000f_b32: {difo_dps: 61, differometor: "out of memory (62.78 GiB)", source: "P/gpu-a100-65306150/hi.json:99,115", embargo: public, verified: 2026-11-29}
+  gpu_loss_agreement_aligo: {value: 4e-13, source: "P/gpu-a100-65306150/b32.json:14,30", embargo: public, verified: 2026-11-29}
+  gpu_first_call_s: {difo: 41, differometor: 30, autotune0: [29, 18], source: "P/gpu-a100-65306150/b32.json:10,26; P/gpu-compile/65308093/autotune0.json:10,27", embargo: public, verified: 2026-11-29}
+  gpu_compile_profile: {xla_compile_s: [38.6, 23.3], fused_kernels: [380, 108], loops: [6, 0], cache_warm_compile_s: 0.9, refine_share: "about two thirds", source: "P/gpu-compile/65307653/g0.jsonl:1,6; g1.jsonl:1; g2.jsonl:3", embargo: public, verified: 2026-11-29}
+  band_sweep_design: {bands: 24, starts: 64, range: "30 Hz to 4 kHz", params: "4 (dc), 5 (bhd)", source: "P/app-band-sweep/difo_dc.json (header)", embargo: public, verified: 2026-11-29}
+  band_sweep_same_optimum: {value: "48 of 48 band-variant cells", source: "P/app-band-sweep/stats.json:9,44", embargo: public, verified: 2026-11-29}
+  band_sweep_fd_calls_ratio: {dc: 6.1, bhd: 6.8, source: "P/app-band-sweep/stats.json:8,43", embargo: public, verified: 2026-11-29}
+  band_sweep_hit_diff_fd_dc: {value: 0.016, ci: [0.003, 0.028], note: "paired over 24 bands, bootstrap 10k, FD minus difo", source: "P/app-band-sweep/stats.json:26-30", embargo: public, verified: 2026-11-29}
+  band_sweep_differometor_ties_dc: {value: "20 of 24 bands identical hit fraction", source: "P/app-band-sweep/stats.json:17-22", embargo: public, verified: 2026-11-29}
+  band_sweep_max_detuning_deg: {dc: 23, bhd: 19, source: "P/app-band-sweep/stats.json:35,70", embargo: public, verified: 2026-11-29}
+  band_sweep_bhd_gain: {low: "8-16% at 30-104 Hz", mid: "9-11% at 90-215 Hz", source: "P/app-band-sweep/stats.json (bhd_over_dc); report.md", embargo: public, verified: 2026-11-29}
+  band_sweep_bounds: {srm_r: 0.5, prm_r: 0.9, prm_below_hz: 105, source: "P/app-band-sweep/report.md (dc, bhd tables)", embargo: public, verified: 2026-11-29}
+  cpu_aligo: {first_result_ms: [57.7, 1360, 639], warm_ms: [0.948, 8.34, 10.2], vg_ms: [0.860, 13.1, 501], batch128_dps: [9831, 95.4, 800], peak_mib: [44, 642, 174], order: "difo, differometor 0.0.5, Finesse 3.0.2", note: "M4 Max, loaded machine (load 5-130); provisional until quiet rerun; raw compare.json untracked", source: "DP/docs/benchmarks.md:15-21", embargo: public, verified: 2026-11-29}
+  cpu_voyager: {warm_ms: [1.79, 32.3, 17.4], vg_ms: [1.58, 53.1, 1360], batch128_dps: [4024, 17.9, 457], source: "DP/docs/benchmarks.md:36-38", embargo: public, verified: 2026-11-29}
+  cpu_speedups_geomean: {warm_vs_differometor: 21, grad_vs_differometor: 26, warm_vs_finesse: 10, cases: 10, source: "DP/docs/benchmarks.md:54-55", embargo: public, verified: 2026-11-29}
+  cpu_single_thread_aligo: {value_us: 954, vg_ms: 2.26, ratio: 2.4, value_1000f_ms: 9.40, all_threads_1000f_ms: 2.71, source: "DP/docs/benchmarks.md:122,129,143", embargo: public, verified: 2026-11-29}
+  install_mib: {value: [21, 398, 243], distributions: [2, 22, 48], source: "DP/docs/benchmarks.md:23-24", embargo: public, verified: 2026-11-29}
+  refine_cost: {aligo_eval: "+5%", voyager_eval: "+14%", aligo_vg: "+3%", voyager_vg: "+12%", source: "DP/docs/accuracy.md:345-346", embargo: public, verified: 2026-11-29}
+  accuracy_vs_finesse_100f: {aligo_strain: [2e-13, 1e-10, 2e-12], aligo_laser_amp: [3e-11, 3e-4, 5e-5], voyager_strain: [1e-12, 2e-10], voyager_laser_amp: [9e-7, 8e-2], fp: [1e-14, 2e-11, 1e-14], michelson: [4e-16, 5e-13, 5e-16], order: "difo, differometor 0.0.5, Finesse 3.0.2", source: "DP/docs/accuracy.md:288-308", embargo: public, verified: 2026-11-29}
+  accuracy_vs_truth_native: {aligo_sens: 3e-15, voyager_sens: 3e-15, aligo_grad: 2e-15, voyager_grad: 2e-14, source: "DP/docs/accuracy.md:184-185", embargo: public, verified: 2026-11-29}
+  conditioning_voyager_laser_amp: {value: 2e-6, jax_engine_err: 5e-7, source: "DP/docs/accuracy.md:226 and text", embargo: public, verified: 2026-11-29}
+  gradient_errors: {difo_aligo: 7e-16, differometor_aligo: 2e-10, finesse_fd_rel1e-6_aligo: 7e-1, source: "DP/docs/accuracy.md:326", embargo: public, verified: 2026-11-29}
+  model_entries_vs_finesse: {value: "<= 7e-13 in 30 of 34 cases; 2e-10 on 4 Voyager cases", source: "DP/docs/accuracy.md:63", embargo: public, verified: 2026-11-29}
+  model_departures: {C1: "3e-4 aLIGO laser amp; 8e-2 Voyager laser amp", C2: 3e-7, C3: "power 5%, noise 3%", C4: "53% low; Voyager w/o squeezer 25x", source: "differometor-fast/docs/accuracy.md:57-60 (C1 row missing in DP)", embargo: public, verified: 2026-11-29}
+  aligo_dc_offset_deg: {value: 1.25e-4, note: "stock setups.aligo() differential end-mirror offset", source: "P/darkport_probe_aligo_finesse.jsonl:1", embargo: public, verified: 2026-11-29}
+  cpu_first_result_differometor_s: {value: 1.36, voyager_finesse_vg_s: 1.36, source: "DP/docs/benchmarks.md:15,37", embargo: public, verified: 2026-11-29}
+  band_sweep_hit_diff_fd_dc_pp: {value: 1.6, ci: [0.3, 2.8], unit: "percentage points", source: "P/app-band-sweep/stats.json:26-30", embargo: public, verified: 2026-11-29}
+  carrier_unknowns: {aligo: 36, voyager: 70, uifo3: 286, source: "P/gpu-compile/65307653/g0.jsonl:1,3,4", embargo: public, verified: 2026-11-29}
