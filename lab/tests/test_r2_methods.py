@@ -15,7 +15,7 @@ import budget as BG  # noqa: E402
 from sandbox import check  # noqa: E402
 
 R2 = ROOT / "lab/r2"
-METHODS = ["ffhand", "ffhead", "niche", "wide"]
+METHODS = ["ffhand", "ffhead", "niche", "wide", "inpaint"]
 DIM = 12
 
 
@@ -116,3 +116,33 @@ def test_lowband_grid_reaches_the_target_and_leaves_50_alone():
     assert np.allclose(np.asarray(p6._frequencies), lb.GRIDS[6])
     assert np.asarray(p6._target_sensitivities).shape[-1] == 6
     assert np.asarray(p50._frequencies).max() == pytest.approx(5000.0)
+
+
+def test_inpaint_takes_mismatched_keys_from_matching_donors():
+    import json
+    m = load("inpaint")
+    lib = json.loads((ROOT / ".journal/day-review-20261011/fused2/assets/lib-v5.json").read_text())
+    lib = lib["entries"] if isinstance(lib, dict) else lib
+    lib = lib[:200]
+    target = lib[0]["topology"]
+    keys = sorted(lib[0]["kv"])
+    assert m.positions("'m01_mt11'|'length'") == (m.SLOT["11"], m.SLOT["01"]) or \
+        set(m.positions("'m01_mt11'|'length'")) == {m.SLOT["11"], m.SLOT["01"]}
+    assert m.positions("'center21sus'|'mass'") == (m.SLOT["21"],)
+    X = np.array([[e["kv"].get(k, np.nan) for k in keys] for e in lib[1:]])
+    lib_idx = np.arange(1, len(lib))
+    donors = [m.letters(e["topology"]) for e in lib]
+    order = list(range(len(X)))
+    has = lambda e, k: keys[k] in lib[e]["kv"]
+    Xi, changed = m.inpaint(X, order, lib_idx, donors, keys, target, has, 16)
+    assert Xi.shape == (16, len(keys)) and sum(changed) > 0
+    tl = m.letters(target)
+    for r in range(16):
+        d = donors[lib_idx[r]]
+        for k, key in enumerate(keys):
+            ps = m.positions(key)
+            if not ps or all(d[p] == tl[p] for p in ps):
+                assert Xi[r, k] == X[r, k] or (np.isnan(Xi[r, k]) and np.isnan(X[r, k]))
+            elif Xi[r, k] != X[r, k] and np.isfinite(Xi[r, k]):
+                src = [j for j in order if X[j, k] == Xi[r, k]]
+                assert any(all(donors[lib_idx[j]][p] == tl[p] for p in ps) for j in src)
