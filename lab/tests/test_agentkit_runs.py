@@ -83,3 +83,13 @@ def test_closed_node_cannot_run(labdata, galvani):  # noqa: F811
     I.close(i, "abandoned", "superseded")
     with pytest.raises(SystemExit, match="closed"):
         RU.submit(i)
+
+
+def test_watch_stops_when_done(monkeypatch):
+    from lab.agentkit import runs as RU
+    seq = iter([{"b": dict(done=False)}, {"b": dict(done=True)}])
+    monkeypatch.setattr(RU, "status", lambda *a, **k: next(seq))
+    monkeypatch.setattr(RU, "queued", lambda: [])
+    slept = []
+    r = RU.watch(every=7, sleep=slept.append)
+    assert r == dict(ticks=2, reason="all done") and slept == [7]

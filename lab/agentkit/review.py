@@ -101,16 +101,21 @@ def families(ns, mine):
 
 
 def collapse():
+    """Endpoint basins of lab runs (BASE excluded): power-route basins where ST1 diagnostics are cached (unit-space
+    basins never merge at the screen, every endpoint is its own), else unit-space basins with cached bounds."""
     from . import design as D
     eps = [e for e in D.endpoints() if "-i000-" not in e["label"].split("/")[0]]
     if not eps:
         return None
-    cov = D.coverage(eps, compute_bounds=False)
-    rows = [r for r in cov.values() if "n_basins" in r and r["n"] >= 3]
+    rows = [r for r in D.route_basins(eps).values() if r["n"] >= 3]
+    how = "power route"
     if not rows:
-        return dict(ratio=None, note="fewer than 3 lab endpoints with cached bounds per topology")
+        cov = D.coverage(eps, compute_bounds=False)
+        rows, how = [r for r in cov.values() if "n_basins" in r and r["n"] >= 3], "unit distance"
+    if not rows:
+        return dict(ratio=None, note="fewer than 3 lab endpoints with cached diagnostics or bounds per topology")
     e, b = sum(r["n"] for r in rows), sum(r["n_basins"] for r in rows)
-    return dict(ratio=b / e, endpoints=e, basins=b, topologies=len(rows))
+    return dict(ratio=b / e, endpoints=e, basins=b, topologies=len(rows), by=how)
 
 
 def recommend(w, mine, fam, se12):

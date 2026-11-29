@@ -72,6 +72,9 @@ def _p():
         x = run.add_parser(name)
         x.add_argument("--batch")
         x.add_argument("--idea")
+    w = run.add_parser("watch", help="pump the queue every --every s until nothing is queued or in flight")
+    w.add_argument("--every", type=int, default=300)
+    w.add_argument("--max-hours", type=float, default=12.0)
     run.add_parser("setup")
     run.add_parser("identity")
     sc = sub.add_parser("score")
@@ -219,6 +222,9 @@ def _run(a):
         r = RU.status(a.batch, a.idea)
         return r, "\n".join(f"{b}: {v['idea']} {v['stage']} {v['budget']} s, {v['n']} jobs {v['states']}"
                             f"{' DONE' if v['done'] else ''}" for b, v in r.items()) or "no lab batches"
+    if a.sub == "watch":
+        r = RU.watch(a.every, a.max_hours)
+        return r, f"watch ended: {r}"
     if a.sub == "pull":
         r = RU.pull(a.batch, a.idea)
         return r, "\n".join(f"{b} -> {p}" for b, p in r["pulled"].items()) or "nothing to pull"

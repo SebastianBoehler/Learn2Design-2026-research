@@ -192,6 +192,22 @@ def write_ledger(st):
     return sum(v["a100_h"] for v in old.values())
 
 
+def watch(every=300, max_hours=12.0, sleep=time.sleep, clock=time.time):
+    """Pump until the local queue is empty and every lab job is terminal (or max_hours pass); prints one line per tick.
+    A failing cluster query (e.g. SSH re-auth) ends the watch instead of retrying silently."""
+    t0, ticks = clock(), 0
+    while True:
+        ticks += 1
+        st = status()
+        live = sum(1 for v in st.values() if not v["done"])
+        print(time.strftime("%H:%M:%S"), f"queued {len(queued())}, batches not done {live}", flush=True)
+        if not queued() and live == 0:
+            return dict(ticks=ticks, reason="all done")
+        if clock() - t0 > max_hours * 3600:
+            return dict(ticks=ticks, reason="max hours")
+        sleep(every)
+
+
 def pull(batch=None, idea=None):
     got = {}
     for b in select(batch, idea):

@@ -68,3 +68,19 @@ def test_external_evidence_counts_horizon(labdata):  # noqa: F811
     assert "external, max 14400 s" in I.line(I.nodes()[i])
     with pytest.raises(SystemExit):
         I.evidence(i, 1200, "", "x")
+
+
+def test_collapse_by_power_route(labdata, monkeypatch):  # noqa: F811
+    import json
+    from lab.agentkit import design as D
+    from lab.agentkit import paths as P
+    eps = [dict(label=f"b002-i016-screen/r3-c1-s{k}", case=f"r3-c1-s{k}", topology_seed=7, loss=-0.6, x=[k, 1.0])
+           for k in range(4)]
+    monkeypatch.setattr(D, "endpoints", lambda *a, **k: eps)
+    P.DIAG.mkdir(parents=True, exist_ok=True)
+    for k, e in enumerate(eps):  # three share one route, one differs
+        d = dict(n_hard_at_limit=4, legs_gt3MW=2, series3=0, top_legs=["a", "b", "c" if k == 3 else "x"],
+                 top_leg_MW=[3.5, 3.4, 2.0])
+        (P.DIAG / f"{D.diag_key(e)}.json").write_text(json.dumps(d))
+    c = R.collapse()
+    assert c["by"] == "power route" and c["endpoints"] == 4 and c["basins"] == 2 and c["ratio"] == 0.5

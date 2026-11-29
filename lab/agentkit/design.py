@@ -109,7 +109,7 @@ def power(eps):
     P.DIAG.mkdir(parents=True, exist_ok=True)
     rows, todo = {}, []
     for e in eps:
-        k = f"{e['topology_seed']}-{hashlib.sha256(json.dumps(e['x']).encode()).hexdigest()[:16]}"
+        k = diag_key(e)
         p = P.DIAG / f"{k}.json"
         if p.exists():
             rows[e["label"]] = json.loads(p.read_text())
@@ -133,6 +133,26 @@ def power(eps):
     routes = {lab: sorted(leg for leg, mw in zip(d["top_legs"], d["top_leg_MW"]) if mw > 1.0) for lab, d in rows.items()}
     return dict(families={k: len(v) for k, v in sorted(fam.items(), key=lambda kv: -len(kv[1]))}, members=fam,
                 routes=routes, diagnosed=len(rows), missing=[e["label"] for k, e in todo if e["label"] not in rows])
+
+
+def diag_key(e):
+    return f"{e['topology_seed']}-{hashlib.sha256(json.dumps(e['x']).encode()).hexdigest()[:16]}"
+
+
+def route_basins(eps):
+    """Basins by power route, from cached ST1 diagnostics only (run `lab explore --design --power` to fill the cache).
+    In unit space every 1200 s endpoint is its own basin; two endpoints share a route basin when the same set of legs
+    carries more than 1 MW and they share the coarse family (components at the hard limit, legs > 3 MW, series)."""
+    by = {}
+    for e in eps:
+        p = P.DIAG / f"{diag_key(e)}.json"
+        if not p.exists():
+            continue
+        d = json.loads(p.read_text())
+        route = tuple(sorted(leg for leg, mw in zip(d.get("top_legs", []), d.get("top_leg_MW", [])) if mw > 1.0))
+        fam = (d.get("n_hard_at_limit"), d.get("legs_gt3MW"), d.get("series3"))
+        by.setdefault(e["case"].rsplit("-s", 1)[0], []).append((fam, route))
+    return {case: dict(n=len(v), n_basins=len(set(v))) for case, v in by.items()}
 
 
 def text(cov, pw=None):
