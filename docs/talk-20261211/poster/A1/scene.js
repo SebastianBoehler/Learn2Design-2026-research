@@ -172,7 +172,7 @@ window.renderPanel = (cfg) => {
   setLod(cfg.lod);
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(24, cfg.w / cfg.h, 0.1, 60);
   cam.position.set(...cfg.cam); cam.lookAt(new THREE.Vector3(...cfg.target)); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
-  fit(cam, cfg.fit);
+  if (cfg.fit) fit(cam, cfg.fit);
   scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8a8a, 1.5));
   const sun = new THREE.DirectionalLight(0xffffff, 1.7); sun.position.set(-2.5, 4.5, 1.2);
   sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.radius = 6; sun.shadow.bias = -0.0008; sun.shadow.normalBias = 0.01;
