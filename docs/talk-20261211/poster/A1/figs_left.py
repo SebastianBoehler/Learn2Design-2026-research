@@ -10,8 +10,8 @@ def fig_task():
     H = 90
     b = [t(2, 6.5, "a  Fixed topology (one of many)", FS, INK, weight=600)]
     b.append(grid(9.4, 21.5, 27.1, 18.2, INK, 1.05, G2))
-    b.append(line(92.4, 24.1, 99.5, 32.2, ACC, 0.5))
-    b.append(t(100.8, 38.2, "≈200", FSS, ACC, weight=600)); b.append(t(100.8, 45.1, "settings", FSS, ACC, weight=600))
+    b.append(line(92.4, 24.1, 99.5, 32.2, INK, 0.5))
+    b.append(t(100.8, 38.2, "≈200", FSS, INK, weight=600)); b.append(t(100.8, 45.1, "settings", FSS, INK, weight=600))
     legend = [("laser", "laser"), ("mirror", "mirror"), ("bs", "beamsplitter"),
               ("sqz", "squeezer"), ("det", "detector"), ("space", "space")]
     for i, (k, s) in enumerate(legend):
@@ -24,7 +24,7 @@ def fig_task():
     ref, ours = [], []
     for i in range(121):
         u = i/120; x = X0 + u*(X1 - X0)
-        r = 25.3 + (71 if u < 0.455 else 80)*(u - 0.455)**2
+        r = 57 - (170 if u < 0.455 else 125)*(u - 0.455)**2   # strain-noise bucket (y grows downward)
         d = 9.2*math.exp(-((u - 0.52)/(0.24 if u < 0.52 else 0.2))**2)
         ref.append((x, r)); ours.append((x, r + d))
     b.append(polygon(ref + ours[::-1], ACCL))
@@ -33,18 +33,18 @@ def fig_task():
     for i in range(50):
         x = X0 + 1.5 + i*(X1 - X0 - 3)/49
         b.append(line(x, Y1, x, Y1 - 1.3, G2, 0.3))
-    b.append(t(X1 - 0.5, 23, "reference design", FSS, BLU, "end", 600))
-    b.append(t(213, 52, "ours (lower = better)", FSS, ACC, "middle", 600))
-    b.append(t(213, 76.3, "frequency (50 points)", FSS, TX, "middle"))
-    b.append(vlabel(155.4, 42.4, "sensitivity"))
-    b.append(t(149.6, 88.2, "hard limit: ≤ 3.5 MW per component", FSS, INK, weight=600))
+    b.append(t(213, 25, "Voyager reference", FSS, BLU, "middle", 600))
+    b.append(t(213, 32.5, "ours (lower = better)", FSS, ACC, "middle", 600))
+    b.append(t(213, 76.3, "frequency, 20 Hz–5 kHz", FSS, TX, "middle"))
+    b.append(vlabel(155.4, 42.4, "strain noise"))
+    b.append(t(149.6, 88.2, "power limit: ≤ 3.5 MW per surface", FSS, INK, weight=600))
     return svg(W, H, "".join(b))
 
 
 # ---------- Figure 2: transplant + resonance ----------------------------------------------
 def fig_idea():
     H = 82
-    b = [t(2, 6.5, "a  Transplant a solved design", FS, INK, weight=600)]
+    b = [t(2, 6.5, "a  Transfer a solved design", FS, INK, weight=600)]
     for dx, dy in [(8, 7), (4, 3.5), (0, 0)]:
         b.append(f'<rect x="{3.6+dx}" y="{14.9+dy}" width="48" height="33" rx="1.5" fill="#fff" stroke="{G1}" stroke-width="0.5"/>')
     b.append(grid(9.9, 21.7, 11.7, 10.8, INK, 0.55, G3, 0.35))
@@ -69,9 +69,9 @@ def fig_idea():
     b.append(poly([(X0 + i*(X1-X0)/600, curve(X0 + i*(X1-X0)/600)) for i in range(601)], INK, 0.8))
     b.append(circle(xm, Y1 - 1.8, 1.9, ACC))
     b.append(line(xm + 1.8, Y1 - 3.4, 238.5, 52.0, ACC, 0.5))
-    b.append(t(239.2, 42.8, "transplant:", FSS, ACC, weight=600)); b.append(t(239.2, 49.7, "in the lock", FSS, ACC, weight=600))
-    for lab, x, an in [("0°", X0 + 0.5, "middle"), ("180°", xm, "middle"), ("360°", X1, "end")]:
+    b.append(t(239.2, 42.8, "transfer:", FSS, ACC, weight=600)); b.append(t(239.2, 49.7, "in the lock", FSS, ACC, weight=600))
+    for lab, x, an in [("−90°", X0 + 0.5, "middle"), ("k·180°", xm, "middle"), ("+90°", X1, "end")]:
         b.append(t(x, 72.0, lab, FSS, TX, an))
-    b.append(t(xm - 0.5, 80.3, "mirror tuning (lock ≈ 0.01° wide)", FSS, TX, "middle"))
+    b.append(t(xm - 0.5, 80.3, "mirror tuning (lock < 0.1° wide)", FSS, TX, "middle"))
     b.append(vlabel(179.0, 45.0, "loss"))
     return svg(W, H, "".join(b))

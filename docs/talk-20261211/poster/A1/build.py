@@ -14,15 +14,19 @@ A = HERE / "assets"
 
 # positions (mm) measured on the approved preview; see README.md
 POS = dict(H1=90, H1TOP=15.0, SUBTOP=79.1, BYTOP=97.0, UNIX=438, UNIY=15.5, UNIW=150,
-           S1=118.8, S2=319.5, S3=487.1, S5=302.7, S6=624.2,
-           AICY=814.3, EUROY=813.9, WHOY=813.5, LIY=819.0, GHY=815.0)
+           S1=117.3, S2=318.0, S3=485.6, S5=301.1, T1CAP=585.6, S6=626.0,
+           EUROY=811.2, FOOTY=813.5, PHY=807.0, WHOY=810.8, QRY=807.0, LIY=816.3, GHY=812.3)
+POS.update(S6R=POS["S6"] + 20.3, S6F=POS["S6"] + 24.6, S6C=POS["S6"] + 63.2)
+POS.update(WR=POS["S6C"] + 32.8)
+POS.update(WY=POS["WR"] + 4.0)
+POS.update(MY=POS["WY"] + 34.5)
 
 
 def uri(path, mime):
     return f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode()
 
 
-def qr(url, mm=35.5):
+def qr(url, mm=29):
     img = qrcode.make(url, image_factory=qrcode.image.svg.SvgPathImage, border=0)
     buf = io.BytesIO(); img.save(buf)
     s = buf.getvalue().decode()

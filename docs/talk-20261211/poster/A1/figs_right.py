@@ -24,6 +24,7 @@ def fig_chart():
     X0, Y1 = 24.1, 71.6
     b = [f'<rect x="{X0}" y="6.1" width="{X(60) - X0:.2f}" height="{Y1 - 6.1:.2f}" fill="#f0f0f0"/>']
     b.append(t(87.9, 12.6, "first hour", FSS, G1, "middle", 600))
+    b.append(vlabel(5.2, 39.0, "mean loss ↓"))
     b.append(line(X0, Y(0), X(240), Y(0), "#aaa", 0.4, 'stroke-dasharray="1,1"'))
     for v in [0.4, 0.0, -0.4, -0.8]:
         b.append(line(X0 - 1.3, Y(v), X0, Y(v), G1, 0.4))
@@ -45,10 +46,10 @@ def fig_chart():
     b += [circle(x, y, 1.25, ACC) for x, y in pts]
     b.append(t(47.2, 10.7, "+0.334", FSS, ACC, weight=600))
     b.append(t(67.5, 22.6, "−0.052", FSS, ACC, weight=600))
-    b.append(t(107.4, 29.0, "−0.178", FSS, ACC, weight=600))
+    b.append(t(107.4, 31.2, "−0.178", FSS, ACC, weight=600))
     ga = 107.4
     b.append(line(ga, Y(-0.178) + 1.6, ga, Y(-0.783) - 1.0, INK, 0.4, 'marker-start="url(#ah2)" marker-end="url(#ah2)"'))
-    b.append(t(109.9, 49.8, "gap at 1 h", FSS, INK, weight=700))
+    b.append(t(109.9, 49.8, "gap at 1 h: 0.61", FSS, INK, weight=700))
     lx = 179.3
     b.append(line(X(240) + 1.3, Y(-0.418), lx - 1, Y(-0.418), ACC, 0.45))
     b.append(t(lx, Y(-0.418) + 2.4, "ours −0.418", FS, ACC, weight=700))
@@ -65,7 +66,7 @@ def fig_gap():
     W, H = 262, 36
     def S(v): return 6.4 + v/-0.935*(234.1 - 6.4)
     y0, y1 = 15.8, 23.6
-    b = [t(6.4, 8.1, "mean loss ↓", FSS, TX)]
+    b = [t(6.4, 8.1, "mean loss, deeper →", FSS, TX)]
     b.append(f'<rect x="{S(0):.2f}" y="{y0}" width="{S(-0.935) - S(0):.2f}" height="{y1 - y0:.2f}" fill="#fff"/>')
     b.append(f'<rect x="{S(0):.2f}" y="{y0}" width="{S(-0.418) - S(0):.2f}" height="{y1 - y0:.2f}" fill="{ACCP}"/>')
     b.append(f'<rect x="{S(-0.418):.2f}" y="{y0}" width="{S(-0.549) - S(-0.418):.2f}" height="{y1 - y0:.2f}" fill="{ACC}"/>')
@@ -75,7 +76,9 @@ def fig_gap():
     a, c = S(-0.418), S(-0.549)
     b.append(poly([(a, 15.2), (a, 12.2), (c, 12.2), (c, 15.2)], ACC, 0.45))
     b.append(t((a + c)/2, 8.1, "¼ of the gap", FSS, ACC, "middle", 700))
-    b.append(t(c + 1.8, 21.6, "fast solver −0.549", FS, ACC, weight=700))
+    ci0, ci1, yc = S(-0.418 - 0.01), S(-0.418 - 0.24), 19.7   # 95% CI of the paired gain (final-round-gap.md)
+    b.append(line(ci0, yc, ci1, yc, INK, 0.45)); b += [line(x, yc - 1.4, x, yc + 1.4, INK, 0.45) for x in (ci0, ci1)]
+    b.append(t(ci1 + 1.8, 21.6, "fast solver −0.549", FS, ACC, weight=700))
     b.append(poly([(a, y1), (a, 26.0), (S(-0.935), 26.0), (S(-0.935), y1)], INK, 0.45))
     b.append(t(171, 33.0, "gap to 1st place", FSS, INK, "middle", 700))
     b.append(t(6.1, 33.0, "0", FSS, TX, "middle"))
