@@ -65,36 +65,36 @@ td.n { text-align: right; font-variant-numeric: tabular-nums }
 <h2 class="a L" style="top:{{S1}}mm"><span class="n">1</span>The task</h2>
 <div class="a L rule" style="top:137.6mm"></div>
 <div class="a L" style="top:140.3mm">{{FIG_TASK}}</div>
-<div class="a L cap" style="top:233.6mm"><b>Figure 1.</b> (a) We tune the continuous settings of a fixed optical topology to beat a reference design. (b) Loss: mean over 50 frequencies of log<sub>10</sub>(our strain noise / Voyager’s); below 0 beats the reference.</div>
-<div class="a L" style="top:266.4mm">Settings are reflectivities, tunings, lengths, masses, powers and squeezing. Each unseen topology gets 4&nbsp;h on one H100; ten Round-4 topologies decide the rank.<br><span class="takeaway">Question: can solved designs start a new topology deep?</span></div>
+<div class="a L cap" style="top:233.6mm"><b>Figure 1.</b> Loss: mean over 50 frequencies of log<sub>10</sub>(our strain noise / Voyager’s); below&nbsp;0&nbsp;beats&nbsp;Voyager.</div>
+<div class="a L" style="top:259.4mm">Settings are reflectivities, tunings, lengths, masses, powers and squeezing. Each unseen topology gets 4&nbsp;h on one H100; ten Round-4 topologies decide the rank.<br><span class="takeaway">Question: can solved designs start a new topology deep?</span></div>
 
 <h2 class="a L" style="top:{{S2}}mm"><span class="n">2</span>Key idea: start from solved designs</h2>
-<div class="a L rule" style="top:338.3mm"></div>
-<div class="a L" style="top:341.9mm">{{FIG_IDEA}}</div>
-<div class="a L cap" style="top:428.1mm"><b>Figure 2.</b> Transferred designs start inside narrow resonance locks. (a) We copy each donor’s settings position by position onto the new topology (278 solved designs; 800 with rotations), skipping the target’s own topology family. (b, schematic) 81% of solved tunings sit within 0.01° of a multiple of 180°; the rest set readout and detuning phases.</div>
+<div class="a L rule" style="top:347.3mm"></div>
+<div class="a L" style="top:350.9mm">{{FIG_IDEA}}</div>
+<div class="a L cap" style="top:437.1mm"><b>Figure 2.</b> Copying solved designs (278; 800 with rotations) lands inside narrow resonance locks: 81% of their tunings sit within 0.01° of k·180° (b,&nbsp;schematic).</div>
 
 <h2 class="a L" style="top:{{S3}}mm"><span class="n">3</span>The submitted method</h2>
-<div class="a L rule" style="top:505.9mm"></div>
-<div class="a L" style="top:507.9mm">{{FIG_PIPE}}</div>
-<div class="a st" style="left:22mm;top:708.4mm"><span class="k">1</span><b>Transfer</b> maps up to 203 of the 800 library entries onto the topology.</div>
-<div class="a st" style="left:163.4mm;top:708.4mm"><span class="k">2</span><b>Audition</b> races them and 16 random starts; the best 16 continue.</div>
-<div class="a st" style="left:22mm;top:739.4mm"><span class="k">3</span><b>Refine</b> runs 16 Adam chains; stalled ones restart from fresh donors.</div>
-<div class="a st" style="left:163.4mm;top:739.4mm"><span class="k">4</span><b>Commit</b> hands the GPU to the best two chains once one is feasible below 0.</div>
-<div class="a L cap" style="top:770.9mm"><b>Figure 3.</b> The submitted method narrows many transferred starts to one or two chains. Schematic: each curve stands for the loss along one parameter axis.</div>
+<div class="a L rule" style="top:500.9mm"></div>
+<div class="a L" style="top:502.9mm">{{FIG_PIPE}}</div>
+<div class="a st" style="left:22mm;top:703.4mm"><span class="k">1</span><b>Transfer</b> maps up to 203 of the 800 library entries onto the topology.</div>
+<div class="a st" style="left:163.4mm;top:703.4mm"><span class="k">2</span><b>Audition</b> races them and 16 random starts; the best 16 continue.</div>
+<div class="a st" style="left:22mm;top:734.4mm"><span class="k">3</span><b>Refine</b> runs 16 Adam chains; stalled ones restart from fresh donors.</div>
+<div class="a st" style="left:163.4mm;top:734.4mm"><span class="k">4</span><b>Commit</b> hands the GPU to the best two chains once one is feasible below 0.</div>
+<div class="a L cap" style="top:765.9mm"><b>Figure 3.</b> Schematic: the submitted method narrows the starts to one or two chains.</div>
 
 <!-- right column -->
 <h2 class="a R" style="top:{{S1}}mm"><span class="n">4</span>Competition result</h2>
 <div class="a R rule" style="top:137.6mm"></div>
 <div class="a R" style="top:140.7mm">{{FIG_CHART}}</div>
-<div class="a R cap" style="top:240.8mm"><b>Figure 4.</b> The leaders reach the deep basin within the first hour; we never do. Mean best feasible loss over the ten Round-4 topologies (one run each) at the official checkpoints; values before 4&nbsp;h are upper bounds.</div>
+<div class="a R cap" style="top:240.8mm"><b>Figure 4.</b> The leaders reach the deep basin within the first hour; we never do. One run per topology; values before 4&nbsp;h are upper bounds.</div>
 
 <div class="a band"></div>
 <div class="a tag">AFTER THE DEADLINE</div>
 <h2 class="a B" style="top:{{S5}}mm"><span class="n">5</span>A coarse-first method</h2>
 <div class="a B rule" style="top:321.4mm;border-color:#cfcfcf"></div>
 {{FIG5}}
-<div class="a B cap cap5" style="top:432.8mm"><b>Figure 5.</b> A method written by our agent harness follows every start on a coarse frequency grid and checks the best on the full grid. Schematic landscape, height is the loss; ×&nbsp;marks a stopped start, which restarts beside the best. Coarse grid: 10 instead of 50 frequencies over the same band, at a fifth of the cost and with nearly the same ranking (Spearman&nbsp;≥&nbsp;0.99, 4&nbsp;topologies). Survivors take a full-grid step every 24th step; panel&nbsp;3 zooms in: the full-grid patch has 5× finer facets.</div>
-<table class="a B" style="top:494.0mm">
+<div class="a B cap cap5" style="top:432.8mm"><b>Figure 5.</b> Schematic. Our agent-written method follows every start on a coarse grid (10 of 50 frequencies, a fifth of the cost, Spearman&nbsp;≥&nbsp;0.99 with the full grid) and checks the best on the full grid. ×: stopped and restarted beside the best.</div>
+<table class="a B" style="top:476.0mm">
   <tr class="h"><td>Method</td><td>Solver</td><td class="n">Mean loss at 30 min ↓</td></tr>
   <tr class="g"><td colspan="3">Ten Round-4 topologies</td></tr>
   <tr class="acc"><td>Coarse-first method (agent-written)</td><td>fast · A100</td><td class="n">−0.56</td></tr>
@@ -104,12 +104,12 @@ td.n { text-align: right; font-variant-numeric: tabular-nums }
   <tr class="acc"><td>Coarse-first method (agent-written)</td><td>fast · A100</td><td class="n">−0.63</td></tr>
   <tr><td>Submitted method, rerun</td><td>fast · A100</td><td class="n">−0.40</td></tr>
 </table>
-<div class="a B cap" style="top:{{T1CAP}}mm"><b>Table 1.</b> Paired on the same solver, the coarse-first method is 0.12 deeper on all ten Round-4 topologies (95% CI 0.08 to 0.16; at 4&nbsp;h, 0.08, CI −0.02 to 0.18) and 0.22 deeper on 9 of 10 held-out ones.</div>
+<div class="a B cap" style="top:{{T1CAP}}mm"><b>Table 1.</b> Paired, same solver: 0.12 deeper on all ten Round-4 topologies (95% CI 0.08 to 0.16; 0.08 at 4&nbsp;h, CI −0.02 to 0.18) and 0.22 deeper on 9 of 10 held-out ones.</div>
 
 <h2 class="a B" style="top:{{S6}}mm"><span class="n">6</span>A faster solver</h2>
 <div class="a B rule" style="top:{{S6R}}mm;border-color:#cfcfcf"></div>
 <div class="a B" style="top:{{S6F}}mm">{{FIG_GAP}}</div>
-<div class="a B cap" style="top:{{S6C}}mm"><b>Figure 6.</b> On the same H100 and 4&nbsp;h, our fast solver gives the submitted method about 22× the evaluations: −0.418 → −0.549 (Δ −0.13, 95% CI −0.24 to −0.01, better on 8 of 10 Round-4 topologies), a quarter of the gap to first place. Speed is not the main lever.</div>
+<div class="a B cap" style="top:{{S6C}}mm"><b>Figure 6.</b> Same H100, same 4&nbsp;h: 22× the evaluations improve the submitted method by 0.13 (95% CI 0.01 to 0.24, 8 of 10), a quarter of the gap; speed is not the main lever.</div>
 <div class="a B rule" style="top:{{WR}}mm;border-color:#cfcfcf"></div>
 <div class="a B why" style="top:{{WY}}mm;width:269mm"><b>Why transfer works.</b> A tuning’s effect on the carrier does not depend on arm length, so donors carry their locks. Snapping generic starts onto resonance closes 68% (CI 60–76%) of their gap to transferred starts (20 topologies).</div>
 <div class="a B why" style="top:{{MY}}mm;width:269mm"><b>How deep designs work.</b> In the designs we dissected, two or more 4&nbsp;km arms run in series near 3.5&nbsp;MW; light 0.01&nbsp;kg mirrors squeeze the quantum noise by radiation pressure, so the injected squeezer barely matters.</div>
