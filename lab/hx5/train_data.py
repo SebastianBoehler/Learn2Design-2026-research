@@ -76,7 +76,7 @@ def main():
     entries, info = build(cases.CASE_FILES)
     text = json.dumps(dict(entries=entries), sort_keys=True, separators=(",", ":")).encode()
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    with gzip.open(OUT, "wb", mtime=0) as fh:
+    with gzip.GzipFile(OUT, "wb", mtime=0) as fh:
         fh.write(text)
     L = sorted(e["loss"] for e in entries)
     man = dict(excluded=["R4 orbits"] + [str(Path(p).relative_to(F2)) for p in cases.CASE_FILES], sources=list(SOURCES),
