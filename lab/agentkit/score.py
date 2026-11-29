@@ -59,6 +59,12 @@ def _cluster_noise(at_s, cluster, stage, budget):
             return dict(sigma=float(np.std(d, ddof=1)), n=len(d), null_mean=float(np.mean(d)), horizon_s=at_s or budget,
                         missing=len(a) - len(d), cluster=cluster,
                         source=f"{cluster} null: two lab BASE batches, {len(d)} topologies at {at_s or budget} s")
+    if stage != NZ["stage"]:  # e.g. confirm: this cluster's own screen null at the matched horizon
+        h = min(at_s or budget, NZ["budget"])
+        own = _cluster_noise(h if h < NZ["budget"] else None, cluster, NZ["stage"], NZ["budget"])
+        if not own.get("transferred"):
+            return dict(own, transferred=True, horizon_s=at_s or budget,
+                        source=f"TRANSFERRED from the {cluster} screen null at {h} s ({own['source']})")
     return dict(gal, cluster=cluster, transferred=True,
                 source=f"TRANSFERRED from Galvani ({gal['source']}); no {cluster} null with >= {NZ['min_pairs']} "
                 f"topologies yet")

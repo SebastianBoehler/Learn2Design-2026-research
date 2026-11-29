@@ -149,3 +149,33 @@ def test_score_refuses_mixed_batch(labdata, leo, galvani):  # noqa: F811
     with pytest.raises(SystemExit, match="spans clusters"):
         S.score(b)
     assert S.score(b, cluster="leonardo")["n_planned"] == 1
+
+
+def test_auto_balance_moves_whole_batches_to_clusters_with_base(labdata, leo, galvani):  # noqa: F811
+    i = I.new("x", "h", ["population-racing"], method=BASE)
+    RU.submit("i000", cases=["r3-c1", "r3-c2"], cluster="leonardo")  # Leonardo control for these keys
+    galvani.running = 36  # Galvani full
+    r = RU.submit(i, cases=["r3-c1", "r3-c2"])
+    assert len(r["submitted"]) == 2 and r["still_queued"] == 0
+    rows = [x for x in RU.registry() if x["batch"] == r["batch"]]
+    assert {x["cluster"] for x in rows} == {"leonardo"}
+    assert BK.routes()[r["batch"]] == "leonardo"
+    c = RU.submit(i, cases=["r3-c3"])  # no BASE for r3-c3 off Galvani: it waits for Galvani
+    assert c["still_queued"] == 1 and c["batch"] not in BK.routes()
+    b = RU.submit("i000", cases=["r3-c4"])  # BASE batches never move
+    assert b["still_queued"] == 2 and b["batch"] not in BK.routes()  # r3-c3 and this BASE wait
+
+
+def test_confirm_on_cluster_has_its_own_base(labdata, leo, galvani):  # noqa: F811
+    from lab.agentkit import confirm as CF
+    i = I.new("x", "h", ["population-racing"], method=BASE)
+    I.record_result(i, "screen", "b000", dict(d=-0.05))
+    out = CF.request(i, "screen d -0.05", cluster="leonardo")
+    assert out["base"]["batch"].endswith("-leo") and out["method"]["batch"].endswith("-leo")
+    j = I.new("y", "h", ["population-racing"], method=BASE)
+    I.record_result(j, "screen", "b000", dict(d=-0.05))
+    out = CF.request(j, "screen d -0.05")  # Galvani has no confirm BASE yet: one is queued there
+    assert "base" in out and not out["base"]["batch"].endswith("-leo")
+    k = I.new("z", "h", ["population-racing"], method=BASE)
+    I.record_result(k, "screen", "b000", dict(d=-0.05))
+    assert "base" not in CF.request(k, "again", cluster="leonardo")  # shared per cluster

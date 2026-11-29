@@ -3,6 +3,7 @@ re-exports these names. Each cluster is pumped within its own caps; a cluster wh
 reported) when the caller passes an `errors` dict.
 """
 from . import backends as BK
+from . import balance as BAL
 from . import guard
 from . import ideas as I
 from . import paths as P
@@ -70,41 +71,57 @@ def all_states(clusters=None, errors=None):
     return out
 
 
-def pump(st=None, errors=None):
-    """Submit queued runs into each cluster's free room; returns what went in."""
+def pump(st=None, errors=None, balance=True):
+    """Submit queued runs into each cluster's free room (after auto-balancing whole batches onto clusters with room
+    and a matching BASE control, balance.py); returns what went in."""
     q = RU.queued()
     if not q:
         return dict(submitted=[], queued=0, room=None)
     st = st if st is not None else all_states(errors=errors)
     rt = BK.routes()
-    sent, rooms = [], {}
-    for cl in sorted({BK.queued_cluster(r, rt) for r in q}):
+    bs = RU.batches()
+    wanted = sorted({BK.queued_cluster(r, rt) for r in q} | (BAL.candidates(q, bs) if balance else set()))
+    rooms = {}
+    for cl in wanted:
         if errors is not None and cl in errors:
             continue
         try:
-            sent += _pump_cluster(cl, [r for r in q if BK.queued_cluster(r, rt) == cl], st, rooms)
+            rooms[cl] = _room(cl, st)
         except (RuntimeError, OSError) as e:
             if errors is None:
                 raise
             errors[cl] = str(e)[:300]
-    return dict(submitted=sent, queued=len(q) - len(sent), room=rooms.get("galvani") if list(rooms) == ["galvani"]
-                else rooms)
+    moved = BAL.plan(q, dict(rooms), bs) if balance else {}
+    rt = BK.routes() if moved else rt
+    sent = []
+    for cl in sorted(rooms):
+        rows = [r for r in q if BK.queued_cluster(r, rt) == cl]
+        if not rows or not rooms[cl]:
+            continue
+        try:
+            sent += _send(cl, rows, rooms[cl])
+        except (RuntimeError, OSError) as e:
+            if errors is None:
+                raise
+            errors[cl] = str(e)[:300]
+    shown = {c: v for c, v in rooms.items() if any(BK.queued_cluster(r, rt) == c for r in q)} or rooms
+    return dict(submitted=sent, queued=len(q) - len(sent), balanced=moved,
+                room=shown.get("galvani") if list(shown) == ["galvani"] else shown)
 
 
-def _pump_cluster(cl, q, st, rooms):
+def _room(cl, st):
     B = BK.get(cl)
     mine = [r for r in RU.registry() if BK.of(r) == cl]
     live = [r for r in mine if (BK.state(r, st) or ("PENDING",))[0] not in RU.TERMINAL]
     lab_pending = sum(1 for r in live if (BK.state(r, st) or ("PENDING",))[0] == "PENDING")
+    running, pending, _ = B.ours()
     if cl == "galvani":
-        running, _pending, _ = B.ours()
-        room = guard.galvani_room(running + lab_pending, len(live))
-    else:
-        running, pending, _ = B.ours()
-        room = guard.cluster_room(len(live), running + pending, *BK.cap(cl))
-    rooms[cl] = room
-    if not room:
-        return []
+        return guard.galvani_room(running + lab_pending, len(live))
+    return guard.cluster_room(len(live), running + pending, *BK.cap(cl))
+
+
+def _send(cl, q, room):
+    B = BK.get(cl)
     src = None if cl == "galvani" else checked_identity(cl)
     staged, sent = set(), []
     for r in q[:room]:

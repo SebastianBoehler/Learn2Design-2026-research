@@ -109,6 +109,8 @@ def _p():
     cf.add_argument("--force", action="store_true")
     cf.add_argument("--read", action="store_true")
     cf.add_argument("--dry-run", action="store_true")
+    cf.add_argument("--cluster", default="galvani", help="cluster for the confirm batches (BASE confirm per cluster)")
+    cf.add_argument("--at", type=int, help="with --read: score at this objective second")
     cv = sub.add_parser("convergence")
     cv.add_argument("run", help="lab batch name or a directory with <run>/result.json")
     ex = sub.add_parser("explore")
@@ -198,9 +200,9 @@ def dispatch(a):
         from . import confirm as CF
         from . import score as S
         if a.read:
-            r = CF.read(a.idea)
+            r = CF.read(a.idea, a.at)
             return r, S.text(r) + f"\n  holdout confirm requests so far (all nodes): {r['total_confirm_requests']}"
-        r = CF.request(a.idea, a.reason, a.method, a.kind, a.force, a.dry_run)
+        r = CF.request(a.idea, a.reason, a.method, a.kind, a.force, a.dry_run, cluster=a.cluster)
         return r, json.dumps(r, indent=1, default=str)
     if a.cmd == "convergence":
         from . import convergence as CV
