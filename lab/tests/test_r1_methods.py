@@ -49,12 +49,12 @@ def make_ctx(dim=24, n_lib=300, budget=600.0, seed=0):
 
     clock = FakeClock(budget)
     lib = [dict(kv={k: float(lb[j] + (ub[j] - lb[j]) * rng.random()) for j, k in enumerate(keys)}, loss=-0.5,
-                topology="x") for _ in range(n_lib)]
+                topology="ABCDEFGHI-LSSLSSSSDSSL"[: 1 + (_ % 22)]) for _ in range(n_lib)]
 
     def transplant(kv, ks, lo, hi):
         return np.array([kv[k] for k in ks])
 
-    ctx = Context(vg, 64, clock, keys, kinds, ["r"] * dim, lb, ub, "t", lib, transplant, 1,
+    ctx = Context(vg, 64, clock, keys, kinds, ["r"] * dim, lb, ub, "ABCDEFGHI-LSSLSSSSDSSL", lib, transplant, 1,
                   lowfi_factory=lambda nf: (lambda z: vg(z)))
     ctx.diag_cols = ("feasible", "n_hard_at_limit", "max_hard_MW", "n_gt_1MW", "n_soft_at_limit", "legs_gt3MW",
                      "legs_gt1MW", "series3", "lock_frac")
