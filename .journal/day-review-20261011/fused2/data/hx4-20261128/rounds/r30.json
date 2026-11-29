@@ -1,0 +1,515 @@
+{
+ "round": 30,
+ "mode": "normal",
+ "prompt": "You design SEARCH METHODS for an optical interferometer design benchmark (Learn2Design 2026, UIFO).\n\n\n## Problem\nA target is a fixed 3x3 \"universal interferometer\" topology (cells and boundary ports such as lasers L, squeezers S,\ndetectors D, homodyne H). About 185-195 continuous parameters: mirror reflectivities, tunings (microscopic phase, in\ndegrees, bounds +-360), masses, space lengths, laser powers, squeezing dB, angles. The merit is the official broadband\nloss (log-sensitivity relative to a reference; lower is better) when the design is feasible, and 1000 + penalty when it\nviolates a constraint (e.g. the 3.5 MW power limit). Only feasible merits count. Your score is PAIRED against rep2-long (code below, with the deeper donor library lib-v5):\non 12 development topologies x 2 optimizer seeds, each run of your method and of rep2-long gets 10 minutes of wall\nclock on one A100, and the score is the mean over topologies of (your best feasible merit - rep2-long's best feasible\nmerit) at 10 minutes, with a bootstrap 95 % interval over topologies. Negative = deeper than rep2-long. Same-code noise\non this score is stated under Controls. Every 10 rounds the current best is also tested against rep2-long on new\ntopologies at 30 minutes, with nothing cached, so read ctx.budget, ctx.elapsed() and ctx.remaining() (or S.total)\nrather than assuming 600 s. In development a shared compile cache brings the first full evaluation to about 25 s and\nthe first call of each low-fi grid to about 15-40 s; on the 30-minute test nothing is cached and the first full\nevaluation comes at about 140-330 s, and each extra low-fi grid (5 or 25) costs its own compile there. A batch of 64\nrows of merit+gradient takes about 0.37 s once compiled (10-frequency grid about 0.2 of that).\n\n## The goal of this study: a better global stage for rep2-long\nrep2-long is our strongest early method: screen all deduplicated library transplants on the 10-frequency grid, cut to\n192 and then 64, then run Adam on the 10-frequency grid with one full-fidelity step every 24 steps and a periodic\nrefresh of the worst rows from the best. With lib-v5 it averaged about -0.61 at 30 minutes on the ten Round 4\ntopologies. The other strong method, CT1 `global`, races every transplant plus 256 fresh resonant starts on the\n10-frequency grid (successive halving, tunings frozen) until 40 % of the budget and then commits; at four hours it\nended 0.28 deeper than our tuned baseline, and committing later instead of exploring more gained only about 0.1.\nWhat we know about the levers: the 10-frequency grid costs about 0.20 of a full row and ranks designs like the full\nmerit at screening depth (rank correlation >= 0.993; the full top 16 always sits inside the low-fi top 32), but at\ndeep endpoints it ranks only loosely (the best row by the 10-frequency merit can be about 20th by the full merit;\ngradient cosine with the full gradient 0.73-0.83) while the 25-frequency grid tracks the full merit closely (0.97-0.98;\na separate check of ours, FL1); exploring more before the commit is the big lever; methods tuned on few topologies lose about 0.17-0.20 on new ones. An earlier study of this\nkind rebuilt a rep2-long-level method within three rounds and then stayed flat within the noise of its 8-topology\nscore; that is why this study fixes everything after the global stage and scores in pairs.\n\n## What you may change: ONLY the global/explore stage, as one function `explore(ctx, S)`\nYour module defines `explore(ctx, S)` (plus any helpers). The harness appends the frozen frame below: it builds S,\ncalls your explore, and then runs rep2-long's tail unchanged on the 64 rows you hand over (one full-fidelity commit\nstep, then 10-frequency Adam with one full step in 24 and the 100 s refresh of the 16 worst rows, until the budget\nends). Do not define search, prepare, HX4Setup or HX4CommitDeadline.\n- S: S.T0, S.total (budget seconds left at the start), S.lr_now() (rep2-long's lr, 0.2 -> 0.02 over S.total),\n  S.lb, S.ub, S.span, S.tm (tuning mask), S.eps, S.lo, S.hi (box shrunk as rep2-long), S.rng (= ctx.rng),\n  S.rows = 64, S.commit_max = 0.75.\n- Return dict(z=..., m=..., v=..., s=..., bestlow=..., use_low=True): rows in the sigmoid chart, their Adam moments and\n  step count (the tail continues them; omit m/v/s to restart Adam), and their best low-fi merits. More than 64\n  rows are cut to the 64 best by bestlow; fewer are repeated. use_low=False makes the tail use full fidelity.\n- Commit deadline: explore must return by 0.75 of the budget. After that every ctx evaluation inside\n  explore raises, the tail never runs and the run keeps only what it had found (a heavy loss).\nLevers you may change inside explore: the number and kind of starts/drops (library transplants, lock-snapped or not,\nfresh resonant starts, recombinations of transplants); the fidelity ladder (ctx.eval_z_lowfi(z, k) with k in 5, 10,\n25; full fidelity = 50 frequencies via ctx.eval_z), how many steps per level and when to switch level; evaporation /\nsuccessive-halving cuts; respawn or water-cycle rules (re-seeding dropped rows from good ones); step-size, noise and\ntemperature schedules within this stage; and the commit point (when explore returns). Full-fidelity evaluations made\ninside explore are scored like any others. Not the goal: changing the tail, the library, or retuning a single\nconstant of rep2-long by a few percent.\n\n## The frozen frame (appended to your module; shown for reference)\n```python\n# ===== HX4 frozen frame (not written by the agent): rep2-long setup and everything after its global stage =====\nclass HX4CommitDeadline(BaseException):\n    pass\n\n\nclass HX4Setup:\n    def __init__(self, ctx, T0, total, lr_now):\n        self.T0, self.total, self.lr_now = T0, total, lr_now\n        self.lb = np.asarray(ctx.lb, float)\n        self.ub = np.asarray(ctx.ub, float)\n        self.span = self.ub - self.lb\n        self.tm = np.asarray(ctx.tuning_mask, bool)\n        self.rng = ctx.rng\n        self.eps = np.where(self.tm, 2e-7, 1e-6)\n        self.lo = self.lb + self.eps * self.span\n        self.hi = self.ub - self.eps * self.span\n        self.rows = 64\n        self.commit_max = 0.75\n\n\ndef search(ctx):\n    T0 = ctx.elapsed()\n    total = max(ctx.remaining(), 60.0)\n    rng = ctx.rng\n\n    def lr_now():\n        f = min(1.0, (ctx.elapsed() - T0) / total)\n        return 0.2 * (1 - f) + 0.02 * f\n\n    S = HX4Setup(ctx, T0, total, lr_now)\n    deadline = T0 + 0.75 * total\n    ez, el = ctx.eval_z, ctx.eval_z_lowfi\n\n    def guard(fn):\n        def g(*a, **k):\n            if ctx.elapsed() > deadline:\n                raise HX4CommitDeadline()\n            return fn(*a, **k)\n        return g\n\n    ctx.eval_z, ctx.eval_z_lowfi = guard(ez), guard(el)\n    try:\n        st = explore(ctx, S)\n    except HX4CommitDeadline:\n        ctx.log(\"HX4 commit deadline missed at\", round((ctx.elapsed() - T0) / total, 3))\n        return\n    finally:\n        ctx.eval_z, ctx.eval_z_lowfi = ez, el\n\n    z = np.nan_to_num(np.asarray(st[\"z\"], float))\n    n = z.shape[0]\n    m = np.asarray(st[\"m\"], float) if st.get(\"m\") is not None else np.zeros_like(z)\n    v = np.asarray(st[\"v\"], float) if st.get(\"v\") is not None else np.zeros_like(z)\n    bestlow = np.asarray(st[\"bestlow\"], float) if st.get(\"bestlow\") is not None else np.full(n, 1e9)\n    s = int(st.get(\"s\", 0))\n    use_low = bool(st.get(\"use_low\", True))\n    if n > 64:\n        o = np.argsort(bestlow, kind=\"stable\")[:64]\n        z, m, v, bestlow = z[o], m[o], v[o], bestlow[o]\n    elif n < 64:\n        o = np.arange(64) % n\n        z, m, v, bestlow = z[o], m[o], v[o], bestlow[o]\n    best = np.full(z.shape[0], 1e9)\n    ctx.log(\"HX4 commit\", n, \"rows at frac\", round((ctx.elapsed() - T0) / total, 3), \"t\", round(ctx.elapsed() - T0, 1))\n\n    def step_rows(lowfi):\n        nonlocal z, m, v, s, best, bestlow\n        s += 1\n        fs, gs = [], []\n        for i in range(0, z.shape[0], 64):\n            if lowfi:\n                f, g = ctx.eval_z_lowfi(z[i:i + 64], 10)\n            else:\n                f, g = ctx.eval_z(z[i:i + 64])\n            fs.append(np.asarray(f))\n            gs.append(np.asarray(g))\n        f = np.concatenate(fs)\n        f = np.where(np.isfinite(f), f, 1e9)\n        g = np.nan_to_num(np.concatenate(gs))\n        if lowfi:\n            bestlow = np.minimum(bestlow, f)\n        else:\n            best = np.minimum(best, f)\n            bestlow = np.minimum(bestlow, f)\n        m, v, dr = ctx.adam(m, v, g, s)\n        z = z - lr_now() * np.asarray(dr)\n        return f\n\n    best[:] = 1e9\n    step_rows(False)\n    ctx.log(\"cut to 64, full merit\", float(best.min()), \"t\", round(ctx.elapsed() - T0, 1))\n\n    last = ctx.elapsed()\n    k = 0\n    while True:\n        k += 1\n        step_rows(use_low and (k % 24 != 0) and ctx.remaining() > 30.0)\n        if ctx.elapsed() - last > 100.0 and ctx.remaining() > 60.0:\n            last = ctx.elapsed()\n            o = np.argsort(best)\n            tp, bad = o[:16], o[-16:]\n            z[bad] = z[tp] + 0.1 * rng.standard_normal((16, z.shape[1]))\n            m[bad] = 0.0\n            v[bad] = 0.0\n            best[bad] = 1e9\n            bestlow[bad] = 1e9\n            ctx.log(\"refresh\", float(best.min()))\n```\n\n## BASE: rep2-long's own explore stage in this form (the assembled module equals rep2-long)\n```python\nimport numpy as np\n\n\ndef explore(ctx, S):\n    \"\"\"rep2-long's global stage, verbatim: screen every deduplicated lock-snapped transplant on the 10-frequency\n    grid (Adam, up to 30 steps until 30 % of the budget), cut to 192, descend (up to 60 steps until 38 %), cut to 64.\"\"\"\n    lo, hi, tm, lr_now = S.lo, S.hi, S.tm, S.lr_now\n    X0 = np.asarray(ctx.transplant_all(), float).copy()\n    N0 = X0.shape[0]\n    d = np.abs(X0 - 180.0 * np.round(X0 / 180.0))\n    sn = tm[None, :] & (d < 0.3)\n    X0[sn] = 180.0 * np.round(X0[sn] / 180.0)\n    X0 = np.clip(X0, lo, hi)\n\n    seen, keep = set(), []\n    for i in range(N0):\n        k = np.round(X0[i], 3).tobytes()\n        if k in seen:\n            continue\n        seen.add(k)\n        keep.append(i)\n    XU = X0[np.array(keep)]\n    nU = XU.shape[0]\n    r = (-nU) % 64\n    if r:\n        XU = np.concatenate([XU, XU[np.arange(r) % nU]], 0)\n\n    z = np.nan_to_num(np.asarray(ctx.to_z(XU), float))\n    m = np.zeros_like(z)\n    v = np.zeros_like(z)\n    s = 0\n    bestlow = np.full(z.shape[0], 1e9)   # low-fidelity running best\n\n    use_low = True\n    tc = ctx.elapsed()\n    try:\n        ctx.eval_z_lowfi(z[:64], 10)\n        ctx.log(\"lowfi compile seconds\", round(ctx.elapsed() - tc, 1))\n    except Exception:\n        use_low = False\n\n    def step_rows(lowfi):\n        nonlocal z, m, v, s, bestlow\n        s += 1\n        fs, gs = [], []\n        for i in range(0, z.shape[0], 64):\n            if lowfi:\n                f, g = ctx.eval_z_lowfi(z[i:i + 64], 10)\n            else:\n                f, g = ctx.eval_z(z[i:i + 64])\n            fs.append(np.asarray(f))\n            gs.append(np.asarray(g))\n        f = np.concatenate(fs)\n        f = np.where(np.isfinite(f), f, 1e9)\n        g = np.nan_to_num(np.concatenate(gs))\n        bestlow = np.minimum(bestlow, f)\n        m, v, dr = ctx.adam(m, v, g, s)\n        z = z - lr_now() * np.asarray(dr)\n        return f\n\n    def cut(k, key):\n        nonlocal z, m, v, bestlow\n        o = np.argsort(key)[:k]\n        z, m, v, bestlow = z[o], m[o], v[o], bestlow[o]\n\n    # probe all rows\n    for _ in range(30):\n        if ctx.elapsed() > S.T0 + 0.30 * S.total:\n            break\n        step_rows(use_low)\n    cut(192, bestlow)\n    ctx.log(\"probe done\", float(bestlow.min()), \"t\", round(ctx.elapsed() - S.T0, 1))\n\n    for _ in range(60):\n        if ctx.elapsed() > S.T0 + 0.38 * S.total:\n            break\n        step_rows(use_low)\n    cut(64, bestlow)\n    return dict(z=z, m=m, v=v, s=s, bestlow=bestlow, use_low=use_low)\n```\n\n## ctx.blocks: tested stages you may compose inside explore (free code is fine too)\nA pool holds rows z with Adam state (pool.m, pool.v, step count pool.t) and per-row bests pool.low / pool.full.\n`until` is a fraction of ctx.budget (time-based). Hand a pool over with\n`return dict(z=pool.z, m=pool.m, v=pool.v, s=pool.t, bestlow=pool.low)`. Note B.step clips z to +-14.\n- B.starts(n_fresh=0, snap_deg=0.3, dedup=True, max_lib=None) -> bounded rows: transplants (near-resonant tunings\n  snapped to multiples of 180 deg, deduplicated) plus n_fresh resonant uniform starts. B.pool(X, pad=64) -> pool.\n- B.evaluate(pool, nfreq=None) -> (merits, grads); nfreq None/50 = full fidelity (scored), else 5/10/25.\n- B.step(pool, nfreq=10, lr=None, tuning_scale=1.0): one Adam step on every row (lr None = S.lr_now()).\n- B.descend(pool, until, nfreq=10, full_every=0, lr=None, tuning_scale=1.0, refresh_s=0, refresh_n=16, sigma=0.1,\n  max_steps=None). B.cut(pool, k, by=\"low\"|\"full\"). B.refresh(pool, n, sigma). B.frac(). B.lr_global().\n- B.race(pool, until=0.5, nfreq=10, rung_steps=50, keep=0.5, floor=128, lr=0.1, tuning_scale=0.0): successive halving\n  on the low-fi grid down to `floor` rows, then low-fi descent of the survivors until `until`.\n- B.rerank_full(pool, keep=64): one full-fidelity evaluation of every row, keep the best.\nrep2-long's explore stage as blocks (approximately; the verbatim version is BASE below):\n```python\ndef explore(ctx, S):\n    B = ctx.blocks\n    pool = B.pool(B.starts())\n    B.descend(pool, until=0.30, max_steps=30); B.cut(pool, 192)\n    B.descend(pool, until=0.38, max_steps=60); B.cut(pool, 64)\n    return dict(z=pool.z, m=pool.m, v=pool.v, s=pool.t, bestlow=pool.low)\n```\n\n## Related work (verified summaries)\n- AlphaEvolve (Novikov et al., 2025) and ShinkaEvolve (Lange et al., 2025, sample-efficient: island archives, novelty\n  rejection of near-duplicate programs, bandit LLM choice) evolve whole programs against an evaluator.\n- FML-bench (Zou et al., v2 2026): a greedy hill-climber nearly matches tree search; an agent that switches to broader\n  exploration when progress stalls was best; early convergence and focused exploration predicted final performance.\n\n## Interface: write ONE Python module\nImports allowed: numpy, scipy, jax, math, itertools, functools, collections, heapq, random, dataclasses, typing,\nbisect, statistics, time, re. No file or network access, no names starting with \"_\" as attributes, no\nopen/exec/eval/getattr/setattr/globals. You write `explore(ctx, S)`, not `search(ctx)`; prepare(train) is not used. Evaluations raise a BaseException when the budget\n(or, inside explore, the commit deadline) is reached: do not catch BaseException. `ctx`:\n- ctx.dim, ctx.keys (list of \"'component'|'property'\" strings), ctx.kinds (per key: reflectivity, tuning, mass,\n  length, power, db, angle, ...), ctx.roles (per key: physical role tuple from the topology, or None), ctx.lb, ctx.ub,\n  ctx.topology (topology string), ctx.tuning_mask, ctx.rng (numpy Generator), ctx.budget, ctx.elapsed(),\n  ctx.remaining(), ctx.best() -> (best feasible merit seen by the harness, its bounded vector).\n- ctx.eval_z(Z) -> (merits (n,), grads (n, dim)) in the sigmoid chart x = lb + (ub - lb) * sigmoid(z). Rows are\n  padded to multiples of 64, so batch in multiples of 64. ctx.eval_x(X) does the same for bounded rows (gradient still\n  w.r.t. z). ctx.to_z(X), ctx.to_x(Z) convert.\n- ctx.eval_z_lowfi(Z, nfreq) with nfreq in (5, 10, 25): the same loss on a coarse grid of nfreq frequencies over the\n  same band (the full objective uses 50; cost scales roughly with the number of frequencies). Never scored; the first\n  call per nfreq builds and compiles a second engine inside your budget (minutes). This is a research facility, not\n  part of the official challenge API.\n- ctx.library: designs from other topologies (excluding this target's rotations), dicts with \"topology\", \"kv\",\n  \"loss\"; ctx.transplant(entry) -> bounded vector for this target (by key; missing keys get the donor's median for\n  that property); ctx.transplant_all() -> array of all.\n- ctx.resonate(X, signs=None) -> copy of X with every tuning at the resonant bound +-360 (sign kept, or given).\n- ctx.adam(m, v, g, t) -> (m, v, direction) (step: z -= lr * direction); ctx.lr(s, total): linear 0.2 -> 0.02.\n- ctx.log(*msg) prints (the first and last lines of output are shown to you as feedback).\n\n## Answer format\nTITLE: <one line>\nMECHANISM: <2-5 sentences: what your explore stage does differently from rep2-long's and why it should hand deeper\nrows to the tail, also on new topologies>\nthen exactly one ```python block with the complete explore module (imports, helpers, explore(ctx, S); no search).\n\n## Controls (paired development score, 10 min)\n- rep2-long (lib-v5) itself averages -0.5485 at 10 min over the 24 runs.\n- Same code (BASE assembled in the frame) scored against rep2-long: -0.0285 (CI -0.062 to +0.003; deeper on 8/12 topologies). Per topology the same-code differences reach +0.001, -0.152, +0.048, -0.078, -0.066, -0.014, -0.093, +0.011, -0.012, -0.012, -0.031, +0.056. Differences of this size are noise.\n\n\nArchive (round, mode, paired score vs rep2-long, median commit fraction, title):\n- r01 normal    -0.0082 (CI -0.041 to +0.024; deeper on 6/12 topologies); commit 0.69; Wide race of transplants plus fresh resonant starts, then unfreeze, cut and a late commit\n- r02 normal    -0.0313 (CI -0.075 to +0.010; deeper on 6/12 topologies); commit 0.58; Earlier-commit race with 128\u219264 full-fidelity rerank (round-1 mechanism, shifted to leave \n- r03 normal    -0.0139 (CI -0.041 to +0.012; deeper on 7/12 topologies); commit 0.61; Round-2 race with an earlier full-fidelity cut to 64 and a longer descent of those 64 rows\n- r04 normal    -0.0186 (CI -0.049 to +0.011; deeper on 7/12 topologies); commit 0.55; Round-2 race with the full-fidelity compile paid up front, a wider survivor floor, and a t\n- r05 diversify -0.0199 (CI -0.065 to +0.023; deeper on 5/12 topologies); commit 0.51; Frozen-tuning race, then an unfrozen water-cycle with component crossover and a diversity-\n- r06 exploit   +0.0299 (CI -0.018 to +0.077; deeper on 4/12 topologies); commit 0.64; Time-scheduled frozen-tuning race, then an unfrozen water-cycle with a later commit and a \n- r07 normal    -0.0221 (CI -0.054 to +0.009; deeper on 8/12 topologies); commit 0.58; Round-2 race with a wider, later-reranked pool, budget-aware rerank time and a near-duplic\n- r08 diversify none (no value on 3 pair(s): r3-c2-s1, r3-c2-s2, r3-c3-s2); commit 0.57; Race, then lock-hop descent: paired parent/mutant rows with 180\u00b0 tuning-shift moves before\n- r09 exploit   +0.0055 (CI -0.040 to +0.052; deeper on 5/12 topologies); commit 0.48; Lock-hop descent with early full-fidelity compile, a time-guarded loop and a top-half muta\n- r10 normal    -0.0057 (CI -0.030 to +0.018; deeper on 6/12 topologies); commit 0.58; Round-2 race with a gentler tuning unfreeze and a deadline-guarded full-fidelity rerank\n- r11 diversify +0.0643 (CI +0.036 to +0.095; deeper on 1/12 topologies); commit 0.65; Wide 5-frequency pre-screen of about 3,000 resonant starts, then a 10-frequency race and a\n- r12 exploit   -0.0379 (CI -0.078 to -0.003; deeper on 8/12 topologies); commit 0.37; Transplant-protected race with a moderate fresh pool, full-fidelity compile up front, and \n- r13 normal    -0.0351 (CI -0.057 to -0.011; deeper on 10/12 topologies); commit 0.34; Round-12 race with a staged survivor cut (160\u219296\u219264) and a full-fidelity pick of 96 rows\n- r14 normal    -0.0490 (CI -0.087 to -0.013; deeper on 10/12 topologies); commit 0.36; Round-12 race with a 128-row full-fidelity rerank and a duplicate-rejecting pick of the fi\n- r15 normal    -0.0317 (CI -0.074 to +0.008; deeper on 9/12 topologies); commit 0.34; Round-14 race with a shorter 10-frequency phase and a full-fidelity polish of the 128 surv\n- r16 normal    +0.0020 (CI -0.030 to +0.034; deeper on 7/12 topologies); commit 0.38; Round-14 race with a wider survivor floor and a descent that includes periodic full-fideli\n- r17 diversify -0.0039 (CI -0.050 to +0.041; deeper on 8/12 topologies); commit 0.50; Race at 10 frequencies, then a 25-frequency descent of 96 survivors and a full-fidelity pi\n- r18 exploit   -0.0315 (CI -0.067 to +0.003; deeper on 9/12 topologies); commit 0.36; Round-17 race with an earlier commit: the 25-frequency descent is shortened and the full-f\n- r19 normal    -0.0367 (CI -0.071 to -0.005; deeper on 9/12 topologies); commit 0.36; Round-14 race with a wider fresh pool (512) and a time-guarded full-fidelity pick\n- r20 diversify -0.0290 (CI -0.061 to -0.002; deeper on 10/12 topologies); commit 0.35; Annealed-tuning unfreeze with lock-class niche pick of the 64 handed-over rows\n- r21 exploit   +0.0137 (CI -0.015 to +0.041; deeper on 5/12 topologies); commit 0.35; Annealed-tuning unfreeze with a physical lock-parity niche pick (top 32 protected)\n- r22 normal    -0.0177 (CI -0.066 to +0.027; deeper on 6/12 topologies); commit 0.38; Round-14 race with a slightly longer race, a protected top-8 in the duplicate-rejecting pi\n- r23 diversify -0.0061 (CI -0.044 to +0.026; deeper on 5/12 topologies); commit 0.36; Two-snapshot full-fidelity slope pick: hand over rows that are still descending, not just \n- r24 exploit   -0.0369 (CI -0.071 to -0.006; deeper on 10/12 topologies); commit 0.36; Two-snapshot slope pick with a damped, clipped slope bonus, a wider protected top-16, and \n- r25 normal    -0.0526 (CI -0.093 to -0.016; deeper on 10/12 topologies); commit 0.36; Round-14 race with a batch-aligned 192-row survivor floor and a 192-row full-fidelity pick\n- r26 normal    -0.0322 (CI -0.076 to +0.008; deeper on 7/12 topologies); commit 0.39; Round-25 race with a longer unfrozen descent of the 192 survivors (commit about 0.40) and \n- r27 normal    -0.0197 (CI -0.053 to +0.013; deeper on 8/12 topologies); commit 0.36; Round-25 race with a protected top-12 in the duplicate-rejecting pick and a compile-aware \n- r28 diversify +0.1397 (CI +0.066 to +0.217; deeper on 3/12 topologies); commit 0.46; Full-fidelity clone-and-mutate selection of the survivors after the race\n- r29 exploit   -0.0309 (CI -0.073 to +0.007; deeper on 8/12 topologies); commit 0.33; Lineage-preserving clone-and-mutate: three capped rounds where each child may replace only\nCurrent best: round 25 (-0.0526 (CI -0.093 to -0.016; deeper on 10/12 topologies)).\n\nResult of the round-29 method (Lineage-preserving clone-and-mutate: three capped rounds where each child may re): -0.0309 (CI -0.073 to +0.007; deeper on 8/12 topologies)\n- r3-c1-s1: ok, yours at 5/10 min -0.4474/-0.5504, rep2-long -0.3824/-0.5223, commit at 0.324, 18208 full and 381280 low-fi rows\n- r3-c1-s2: ok, yours at 5/10 min -0.3852/-0.6507, rep2-long -0.4263/-0.5236, commit at 0.324, 18208 full and 381472 low-fi rows\n- r3-c2-s1: ok, yours at 5/10 min -0.4587/-0.6663, rep2-long -0.5243/-0.6731, commit at 0.324, 16800 full and 354912 low-fi rows\n- r3-c2-s2: ok, yours at 5/10 min -0.4093/-0.6708, rep2-long -0.4778/-0.6328, commit at 0.325, 16800 full and 355776 low-fi rows\n- r3-c3-s1: ok, yours at 5/10 min -0.2805/-0.6121, rep2-long -0.3667/-0.6145, commit at 0.328, 15392 full and 320416 low-fi rows\n- r3-c3-s2: ok, yours at 5/10 min -0.3119/-0.6024, rep2-long -0.3716/-0.4853, commit at 0.327, 15392 full and 320800 low-fi rows\n- r3-c4-s1: ok, yours at 5/10 min -0.4242/-0.5458, rep2-long -0.4549/-0.5835, commit at 0.325, 17248 full and 359040 low-fi rows\n- r3-c4-s2: ok, yours at 5/10 min -0.4331/-0.5906, rep2-long -0.4668/-0.5858, commit at 0.325, 17312 full and 358784 low-fi rows\n- r3-c5-s1: ok, yours at 5/10 min -0.2251/-0.2918, rep2-long -0.2470/-0.3743, commit at 0.33, 14336 full and 300160 low-fi rows\n- r3-c5-s2: ok, yours at 5/10 min -0.2102/-0.3475, rep2-long -0.1905/-0.2924, commit at 0.33, 14336 full and 300032 low-fi rows\n- r3-c7-s1: ok, yours at 5/10 min -0.3819/-0.6145, rep2-long -0.4221/-0.6228, commit at 0.324, 17632 full and 365440 low-fi rows\n- r3-c7-s2: ok, yours at 5/10 min -0.4915/-0.6591, rep2-long -0.4148/-0.5267, commit at 0.325, 17568 full and 364416 low-fi rows\n- r3-c8-s1: ok, yours at 5/10 min -0.3271/-0.5347, rep2-long -0.3268/-0.5083, commit at 0.323, 17568 full and 371840 low-fi rows\n- r3-c8-s2: ok, yours at 5/10 min -0.3454/-0.5104, rep2-long -0.3500/-0.5180, commit at 0.324, 17568 full and 371264 low-fi rows\n- r3-c9-s1: ok, yours at 5/10 min -0.2660/-0.4861, rep2-long -0.4200/-0.6124, commit at 0.322, 19424 full and 402784 low-fi rows\n- r3-c9-s2: ok, yours at 5/10 min -0.3157/-0.5297, rep2-long -0.3682/-0.5530, commit at 0.322, 19488 full and 402848 low-fi rows\n- fx-c1-s1: ok, yours at 5/10 min -0.3085/-0.5113, rep2-long -0.3437/-0.5753, commit at 0.336, 14368 full and 303936 low-fi rows\n- fx-c1-s2: ok, yours at 5/10 min -0.3494/-0.5325, rep2-long -0.4493/-0.5502, commit at 0.336, 14368 full and 303936 low-fi rows\n- fx-c2-s1: ok, yours at 5/10 min -0.5226/-0.7672, rep2-long -0.4576/-0.6035, commit at 0.356, 18864 full and 417152 low-fi rows\n- fx-c2-s2: ok, yours at 5/10 min -0.3985/-0.5971, rep2-long -0.4199/-0.6019, commit at 0.356, 18864 full and 417152 low-fi rows\n- fx-c3-s1: ok, yours at 5/10 min -0.3767/-0.7070, rep2-long -0.3048/-0.4557, commit at 0.322, 18080 full and 372064 low-fi rows\n- fx-c3-s2: ok, yours at 5/10 min -0.3480/-0.7089, rep2-long -0.3437/-0.5455, commit at 0.322, 18016 full and 372128 low-fi rows\n- fx-c4-s1: ok, yours at 5/10 min -0.3566/-0.5107, rep2-long -0.4647/-0.5286, commit at 0.325, 16864 full and 355360 low-fi rows\n- fx-c4-s2: ok, yours at 5/10 min -0.4880/-0.7082, rep2-long -0.5359/-0.6755, commit at 0.325, 16800 full and 354848 low-fi rows\n  output tail (first run): UIFOProblem topology seed: 98591154\n[  208.5s] HX4 commit 64 rows at frac 0.324 t 187.5\n[  208.9s] cut to 64, full merit 0.08897838157885431 t 187.8\n[  308.9s] refresh -0.44738485046936965\n[  408.9s] refresh -0.48616246887004483\n[  508.9s] refresh -0.5166470716660292\n\n\nPropose your explore stage for round 30 of 40.\nRefine and strengthen the current best explore stage (round 25), keeping its mechanism:\n```python\nimport numpy as np\n\n\ndef explore(ctx, S):\n    B = ctx.blocks\n    short = ctx.budget <= 900\n    n_fresh = 384 if short else 768\n\n    pool = B.pool(B.starts(n_fresh=n_fresh))\n\n    # compile the 10-frequency engine and the full-fidelity engine up front\n    nf = 10\n    try:\n        ctx.eval_z_lowfi(pool.z[:64], 10)\n    except Exception:\n        nf = None\n    try:\n        ctx.eval_z(pool.z[:64])\n    except Exception:\n        pass\n\n    # phase 1: 10-frequency successive halving, tunings frozen\n    if nf is not None:\n        B.race(pool, until=0.30, nfreq=10, rung_steps=50, keep=0.5,\n               floor=192, lr=0.1, tuning_scale=0.0)\n    else:\n        B.descend(pool, until=0.26, max_steps=30)\n        B.cut(pool, 192)\n\n    # phase 2: unfreeze tunings, descend the survivors (about 192 rows)\n    B.descend(pool, until=0.37, nfreq=nf)\n\n    # phase 3: full-fidelity scoring of all survivors, duplicate-rejecting pick of 64\n    ok = False\n    try:\n        B.rerank_full(pool, keep=192)\n        ok = True\n    except Exception:\n        ok = False\n\n    n = pool.z.shape[0]\n    if ok and n > 64:\n        try:\n            key = np.asarray(pool.full, float)\n            key = np.where(np.isfinite(key), key, 1e9)\n            order = np.argsort(key, kind=\"stable\")\n            Z = np.asarray(pool.z, float)\n            diff = Z[:, None, :] - Z[None, :, :]\n            D = np.sqrt((diff ** 2).sum(-1))\n            iu = np.triu_indices(n, 1)\n            thr = 0.1 * float(np.median(D[iu]))\n            chosen, skipped = [], []\n            for i in order:\n                if len(chosen) >= 64:\n                    break\n                if chosen and D[i, chosen].min() < thr:\n                    skipped.append(i)\n                else:\n                    chosen.append(i)\n            for i in skipped:\n                if len(chosen) >= 64:\n                    break\n                chosen.append(i)\n            idx = np.array(chosen[:64])\n            return dict(z=np.asarray(pool.z)[idx], m=np.asarray(pool.m)[idx],\n                        v=np.asarray(pool.v)[idx], s=pool.t,\n                        bestlow=np.asarray(pool.low)[idx],\n                        use_low=nf is not None)\n        except Exception:\n            pass\n\n    if pool.z.shape[0] > 64:\n        B.cut(pool, 64)\n\n    return dict(z=pool.z, m=pool.m, v=pool.v, s=pool.t, bestlow=pool.low,\n                use_low=nf is not None)\n\n```",
+ "prompt_sha256": "75ff2283f7191e26f01e74f6b1963c02ff239513b1382354b991efde29c90d79",
+ "response": "TITLE: Round-25 race with a two-stage tuning unfreeze before the 192-row full-fidelity pick\n\nMECHANISM: The race, the up-front compiles, the 192-row survivor floor, and the 192-row full-fidelity duplicate-rejecting pick are all kept as in round 25. The one change is how the tunings come back after the race. During the race the tunings are frozen, so their Adam moments are stale. Unfreezing at full scale can then throw the tuning coordinates around, because the accumulated moments don't match the new gradient scale. The new phase 2 first restores the tunings at half step scale for a short slice and then at full scale. The aim is to let the 192 survivors settle into their locks before the full-fidelity rerank, so the pick sees less unfreeze noise. The pick still returns rows that are deep and distinct. The change is a small, physics-motivated one inside the noise floor of the paired score, and each phase is guarded so a failure falls back to round 25's behaviour.\n\n```python\nimport numpy as np\n\n\ndef explore(ctx, S):\n    B = ctx.blocks\n    short = ctx.budget <= 900\n    n_fresh = 384 if short else 768\n\n    pool = B.pool(B.starts(n_fresh=n_fresh))\n\n    # compile the 10-frequency engine and the full-fidelity engine up front\n    nf = 10\n    try:\n        ctx.eval_z_lowfi(pool.z[:64], 10)\n    except Exception:\n        nf = None\n    try:\n        ctx.eval_z(pool.z[:64])\n    except Exception:\n        pass\n\n    # phase 1: 10-frequency successive halving, tunings frozen\n    if nf is not None:\n        B.race(pool, until=0.30, nfreq=10, rung_steps=50, keep=0.5,\n               floor=192, lr=0.1, tuning_scale=0.0)\n    else:\n        B.descend(pool, until=0.26, max_steps=30)\n        B.cut(pool, 192)\n\n    # phase 2: two-stage unfreeze of the tunings, then descend the survivors\n    try:\n        B.descend(pool, until=0.335, nfreq=nf, tuning_scale=0.5)\n    except Exception:\n        pass\n    B.descend(pool, until=0.37, nfreq=nf, tuning_scale=1.0)\n\n    # phase 3: full-fidelity scoring of all survivors, duplicate-rejecting pick of 64\n    ok = False\n    try:\n        B.rerank_full(pool, keep=192)\n        ok = True\n    except Exception:\n        ok = False\n\n    n = pool.z.shape[0]\n    if ok and n > 64:\n        try:\n            key = np.asarray(pool.full, float)\n            key = np.where(np.isfinite(key), key, 1e9)\n            order = np.argsort(key, kind=\"stable\")\n            Z = np.asarray(pool.z, float)\n            diff = Z[:, None, :] - Z[None, :, :]\n            D = np.sqrt((diff ** 2).sum(-1))\n            iu = np.triu_indices(n, 1)\n            thr = 0.1 * float(np.median(D[iu]))\n            chosen, skipped = [], []\n            for i in order:\n                if len(chosen) >= 64:\n                    break\n                if chosen and D[i, chosen].min() < thr:\n                    skipped.append(i)\n                else:\n                    chosen.append(i)\n            for i in skipped:\n                if len(chosen) >= 64:\n                    break\n                chosen.append(i)\n            idx = np.array(chosen[:64])\n            return dict(z=np.asarray(pool.z)[idx], m=np.asarray(pool.m)[idx],\n                        v=np.asarray(pool.v)[idx], s=pool.t,\n                        bestlow=np.asarray(pool.low)[idx],\n                        use_low=nf is not None)\n        except Exception:\n            pass\n\n    if pool.z.shape[0] > 64:\n        B.cut(pool, 64)\n\n    return dict(z=pool.z, m=pool.m, v=pool.v, s=pool.t, bestlow=pool.low,\n                use_low=nf is not None)\n```",
+ "worker_cost": 0.0564222,
+ "usage": {
+  "input_tokens": 15744,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 2351,
+  "output_tokens_details": {
+   "thinking_tokens": 951
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 15744,
+    "output_tokens": 2351,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "title": "Round-25 race with a two-stage tuning unfreeze before the 192-row full-fidelity pick",
+ "mechanism": "The race, the up-front compiles, the 192-row survivor floor, and the 192-row full-fidelity duplicate-rejecting pick are all kept as in round 25. The one change is how the tunings come back after the race. During the race the tunings are frozen, so their Adam moments are stale. Unfreezing at full scale can then throw the tuning coordinates around, because the accumulated moments don't match the new gradient scale. The new phase 2 first restores the tunings at half step scale for a short slice and then at full scale. The aim is to let the 192 survivors settle into their locks before the full-fidelity rerank, so the pick sees less unfreeze noise. The pick still returns rows that are deep and distinct. The change is a small, physics-motivated one inside the noise floor of the paired score, and each phase is guarded so a failure falls back to round 25's behaviour.",
+ "explore": "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/.journal/day-review-20261011/fused2/data/hx4-20261128/cands/r30/explore.py",
+ "candidate": "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/.journal/day-review-20261011/fused2/data/hx4-20261128/cands/r30/cand.py",
+ "code_sha256": "9edb095202260c92d034b5dda2914169b8a07bd6acd7d2a2dafca397d0bcda2f",
+ "check": null,
+ "per_run": {
+  "r3-c1-s1": {
+   "status": "ok",
+   "error": null,
+   "best_at": {
+    "300": -0.46315456114875586,
+    "600": -0.6443945854692806
+   },
+   "evals": 16496,
+   "lowfi_evals": 390272,
+   "lowfi_by_nfreq": {
+    "10": 390272
+   },
+   "first_eval_s": 58.18,
+   "stdout_tail": "UIFOProblem topology seed: 98591154\n[  234.0s] HX4 commit 64 rows at frac 0.368 t 213.0\n[  234.4s] cut to 64, full merit 0.080618076140374 t 213.3\n[  334.7s] refresh -0.4791887235260768\n[  434.8s] refresh -0.5036164692519679\n[  534.8s] refresh -0.5745584506167604\n",
+   "library_n": 1576,
+   "commit_frac": 0.368
+  },
+  "r3-c1-s2": {
+   "status": "ok",
+   "error": null,
+   "best_at": {
+    "300": -0.45094415314093517,
+    "600": -0.6015332083075561
+   },
+   "evals": 16496,
+   "lowfi_evals": 390144,
+   "lowfi_by_nfreq": {
+    "10": 390144
+   },
+   "first_eval_s": 57.58,
+   "stdout_tail": "UIFOProblem topology seed: 98591154\n[  233.9s] HX4 commit 64 rows at frac 0.368 t 213.5\n[  234.3s] cut to 64, full merit 0.12599792224003392 t 213.9\n[  334.3s] refresh -0.4768464957895746\n[  434.4s] refresh -0.5132724013781886\n[  534.4s] refresh -0.5641242550567017\n",
+   "library_n": 1576,
+   "commit_frac": 0.368
+  },
+  "r3-c2-s1": {
+   "status": "ok",
+   "error": null,
+   "best_at": {
+    "300": -0.4116926238539246,
+    "600": -0.64879060417738
+   },
+   "evals": 14896,
+   "lowfi_evals": 365248,
+   "lowfi_by_nfreq": {
+    "10": 365248
+   },
+   "first_eval_s": 57.78,
+   "stdout_tail": "UIFOProblem topology seed: 650941223\n[  245.7s] HX4 commit 64 rows at frac 0.388 t 224.6\n[  246.1s] cut to 64, full merit -0.2223436666910612 t 225.0\n[  346.2s] refresh -0.4763017773765095\n[  446.2s] refresh -0.5796536113343004\n",
+   "library_n": 1578,
+   "commit_frac": 0.388
+  },
+  "r3-c2-s2": {
+   "status": "ok",
+   "error": null,
+   "best_at": {
+    "300": -0.409701566107758,
+    "600": -0.6566390392055067
+   },
+   "evals": 14896,
+   "lowfi_evals": 366144,
+   "lowfi_by_nfreq": {
+    "10": 366144
+   },
+   "first_eval_s": 57.15,
+   "stdout_tail": "UIFOProblem topology seed: 650941223\n[  245.0s] HX4 commit 64 rows at frac 0.387 t 224.6\n[  245.4s] cut to 64, full merit -0.27704203724852966 t 225.0\n[  345.4s] refresh -0.44731693235213327\n[  445.7s] refresh -0.5428579752852403\n",
+   "library_n": 1578,
+   "commit_frac": 0.387
+  },
+  "r3-c3-s1": {
+   "status": "ok",
+   "error": null,
+   "best_at": {
+    "300": -0.4079213360842674,
+    "600": -0.6153860781524716
+   },
+   "evals": 14496,
+   "lowfi_evals": 324224,
+   "lowfi_by_nfreq": {
+    "10": 324224
+   },
+   "first_eval_s": 58.64,
+   "stdout_tail": "UIFOProblem topology seed: 1211049875\n[  229.3s] HX4 commit 64 rows at frac 0.36 t 208.8\n[  229.8s] cut to 64, full merit 0.5223105167713616 t 209.3\n[  330.0s] refresh -0.40933302364625707\n[  430.2s] refresh -0.5066524287829375\n[  530.3s] refresh -0.5895360892643854\n",
+   "library_n": 1580,
+   "commit_frac": 0.36
+  },
+  "r3-c3-s2": {
+   "status": "ok",
+   "error": null,
+   "best_at": {
+    "300": -0.2734105982513211,
+    "600": -0.6291355854117342
+   },
+   "evals": 14496,
+   "lowfi_evals": 324608,
+   "lowfi_by_nfreq": {
+    "10": 324608
+   },
+   "first_eval_s": 59.29,
+   "stdout_tail": "UIFOProblem topology seed: 1211049875\n[  229.6s] HX4 commit 64 rows at frac 0.36 t 208.4\n[  230.0s] cut to 64, full merit 0.7067559170786416 t 208.9\n[  330.1s] refresh -0.34346871891339303\n[  430.1s] refresh -0.4994068126187681\n[  530.1s] refresh -0.5829745332224395\n",
+   "library_n": 1580,
+   "commit_frac": 0.36
+  },
+  "r3-c4-s1": {
+   "status": "ok",
+   "error": null,
+   "best_at": {
+    "300": -0.3989900336584519,
+    "600": -0.5738539987140585
+   },
+   "evals": 15280,
+   "lowfi_evals": 368192,
+   "lowfi_by_nfreq": {
+    "10": 368192
+   },
+   "first_eval_s": 57.78,
+   "stdout_tail": "UIFOProblem topology seed: 1363760596\n[  245.6s] HX4 commit 64 rows at frac 0.388 t 224.5\n[  245.9s] cut to 64, full merit 0.2164879945339829 t 224.9\n[  346.1s] refresh -0.41950162735771357\n[  446.3s] refresh -0.4549025916571236\n",
+   "library_n": 1592,
+   "commit_frac": 0.388
+  },
+  "r3-c4-s2": {
+   "status": "ok",
+   "error": null,
+   "best_at": {
+    "300": -0.3772429158758254,
+    "600": -0.5561523846695915
+   },
+   "evals": 15344,
+   "lowfi_evals": 369152,
+   "lowfi_by_nfreq": {
+    "10": 369152
+   },
+   "first_eval_s": 57.17,
+   "stdout_tail": "UIFOProblem topology seed: 1363760596\n[  244.8s] HX4 commit 64 rows at frac 0.387 t 224.3\n[  245.1s] cut to 64, full merit 0.20960802953064409 t 224.7\n[  345.2s] refresh -0.43327452541754086\n[  445.2s] refresh -0.4623163480165519\n",
+   "library_n": 1592,
+   "commit_frac": 0.387
+  },
+  "r3-c5-s1": {
+   "status": "ok",
+   "error": null,
+   "best_at": {
+    "300": -0.21576280632169245,
+    "600": -0.3498326115761786
+   },
+   "evals": 13504,
+   "lowfi_evals": 304704,
+   "lowfi_by_nfreq": {
+    "10": 304704
+   },
+   "first_eval_s": 60.0,
+   "stdout_tail": "UIFOProblem topology seed: 1795982962\n[  229.9s] HX4 commit 64 rows at frac 0.361 t 208.8\n[  230.4s] cut to 64, full merit 0.2308077745405796 t 209.3\n[  330.5s] refresh -0.21597306119142712\n[  430.7s] refresh -0.25123863862777024\n[  530.8s] refresh -0.30759564596484484\n",
+   "library_n": 1536,
+   "commit_frac": 0.361
+  },
+  "r3-c5-s2": {
+   "status": "ok",
+   "error": null,
+   "best_at": {
+    "300": -0.20275043610180674,
+    "600": -0.4778844778140075
+   },
+   "evals": 13568,
+   "lowfi_evals": 305216,
+   "lowfi_by_nfreq": {
+    "10": 305216
+   },
+   "first_eval_s": 59.36,
+   "stdout_tail": "UIFOProblem topology seed: 1795982962\n[  229.1s] HX4 commit 64 rows at frac 0.36 t 208.7\n[  229.6s] cut to 64, full merit 0.2280638129765451 t 209.2\n[  329.7s] refresh -0.22575411441014923\n[  429.8s] refresh -0.2886800435325008\n[  529.9s] refresh -0.4432293459289556\n",
+   "library_n": 1536,
+   "commit_frac": 0.36
+  },
+  "r3-c7-s1": {
+   "status": "ok",
+   "error": null,
+   "best_at": {
+    "300": -0.4346198761692825,
+    "600": -0.6604323078249794
+   },
+   "evals": 15728,
+   "lowfi_evals": 375424,
+   "lowfi_by_nfreq": {
+    "10": 375424
+   },
+   "first_eval_s": 56.84,
+   "stdout_tail": "UIFOProblem topology seed: 239637960\n[  241.2s] HX4 commit 64 rows at frac 0.381 t 220.8\n[  241.6s] cut to 64, full merit 0.1594339250692144 t 221.2\n[  341.6s] refresh -0.5067701854418644\n[  441.7s] refresh -0.5913922270954133\n",
+   "library_n": 1577,
+   "commit_frac": 0.381
+  },
+  "r3-c7-s2": {
+   "status": "ok",
+   "error": null,
+   "best_at": {
+    "300": -0.37185371668511363,
+    "600": -0.5819068797270593
+   },
+   "evals": 15728,
+   "lowfi_evals": 374144,
+   "lowfi_by_nfreq": {
+    "10": 374144
+   },
+   "first_eval_s": 57.51,
+   "stdout_tail": "UIFOProblem topology seed: 239637960\n[  242.2s] HX4 commit 64 rows at frac 0.382 t 221.2\n[  242.6s] cut to 64, full merit 0.15943574624107013 t 221.5\n[  342.6s] refresh -0.3746089693440932\n[  442.6s] refresh -0.41718013758130296\n",
+   "library_n": 1577,
+   "commit_frac": 0.382
+  },
+  "r3-c8-s1": {
+   "status": "ok",
+   "error": null,
+   "best_at": {
+    "300": -0.31140788985938067,
+    "600": -0.47153817584545094
+   },
+   "evals": 15792,
+   "lowfi_evals": 381312,
+   "lowfi_by_nfreq": {
+    "10": 381312
+   },
+   "first_eval_s": 58.39,
+   "stdout_tail": "UIFOProblem topology seed: 1410548495\n[  237.8s] HX4 commit 64 rows at frac 0.374 t 216.7\n[  238.1s] cut to 64, full merit 0.34320570374835824 t 217.1\n[  338.2s] refresh -0.3251583430062101\n[  438.2s] refresh -0.3843420170098426\n[  538.3s] refresh -0.42951387194304713\n",
+   "library_n": 1576,
+   "commit_frac": 0.374
+  },
+  "r3-c8-s2": {
+   "status": "ok",
+   "error": null,
+   "best_at": {
+    "300": -0.3095591055888112,
+    "600": -0.5020801277276181
+   },
+   "evals": 15856,
+   "lowfi_evals": 381696,
+   "lowfi_by_nfreq": {
+    "10": 381696
+   },
+   "first_eval_s": 57.75,
+   "stdout_tail": "UIFOProblem topology seed: 1410548495\n[  237.1s] HX4 commit 64 rows at frac 0.374 t 216.7\n[  237.5s] cut to 64, full merit 0.27060343938882064 t 217.1\n[  337.5s] refresh -0.3213997822277432\n[  437.6s] refresh -0.3938438317300224\n[  537.6s] refresh -0.4645842725910299\n",
+   "library_n": 1576,
+   "commit_frac": 0.374
+  },
+  "r3-c9-s1": {
+   "status": "ok",
+   "error": null,
+   "best_at": {
+    "300": -0.28963633106672365,
+    "600": -0.5461815221989947
+   },
+   "evals": 17968,
+   "lowfi_evals": 409920,
+   "lowfi_by_nfreq": {
+    "10": 409920
+   },
+   "first_eval_s": 57.45,
+   "stdout_tail": "UIFOProblem topology seed: 791199028\n[  225.8s] HX4 commit 64 rows at frac 0.354 t 204.7\n[  226.1s] cut to 64, full merit -0.0002129366478523309 t 205.0\n[  326.2s] refresh -0.31109217576884207\n[  426.1s] refresh -0.4385088832186827\n[  526.1s] refresh -0.48503526230029714\n",
+   "library_n": 1564,
+   "commit_frac": 0.354
+  },
+  "r3-c9-s2": {
+   "status": "ok",
+   "error": null,
+   "best_at": {
+    "300": -0.2849640145440461,
+    "600": -0.5519318170214494
+   },
+   "evals": 17968,
+   "lowfi_evals": 410816,
+   "lowfi_by_nfreq": {
+    "10": 410816
+   },
+   "first_eval_s": 56.82,
+   "stdout_tail": "UIFOProblem topology seed: 791199028\n[  225.2s] HX4 commit 64 rows at frac 0.353 t 204.7\n[  225.5s] cut to 64, full merit -0.03450180341493508 t 205.1\n[  325.6s] refresh -0.31032183568883265\n[  425.6s] refresh -0.38051053763260284\n[  525.9s] refresh -0.4323317013787695\n",
+   "library_n": 1564,
+   "commit_frac": 0.353
+  },
+  "fx-c1-s1": {
+   "status": "ok",
+   "error": null,
+   "best_at": {
+    "300": -0.372649825468774,
+    "600": -0.6001233632135711
+   },
+   "evals": 13600,
+   "lowfi_evals": 308096,
+   "lowfi_by_nfreq": {
+    "10": 308096
+   },
+   "first_eval_s": 60.67,
+   "stdout_tail": "UIFOProblem topology seed: 1702297265\n[  229.8s] HX4 commit 64 rows at frac 0.361 t 209.4\n[  230.3s] cut to 64, full merit 0.2040684104321354 t 209.9\n[  330.4s] refresh -0.4528385943120901\n[  430.5s] refresh -0.5195450283293424\n[  530.6s] refresh -0.5825883224096389\n",
+   "library_n": 1600,
+   "commit_frac": 0.361
+  },
+  "fx-c1-s2": {
+   "status": "ok",
+   "error": null,
+   "best_at": {
+    "300": -0.35831112124430037,
+    "600": -0.6061934637195534
+   },
+   "evals": 13600,
+   "lowfi_evals": 307584,
+   "lowfi_by_nfreq": {
+    "10": 307584
+   },
+   "first_eval_s": 61.29,
+   "stdout_tail": "UIFOProblem topology seed: 1702297265\n[  230.5s] HX4 commit 64 rows at frac 0.362 t 209.4\n[  231.0s] cut to 64, full merit 0.21029898805989944 t 209.9\n[  331.1s] refresh -0.38818880995469757\n[  431.2s] refresh -0.4851529097277324\n[  531.3s] refresh -0.542129889821865\n",
+   "library_n": 1600,
+   "commit_frac": 0.362
+  },
+  "fx-c2-s1": {
+   "status": "ok",
+   "error": null,
+   "best_at": {
+    "300": -0.5559457412017796,
+    "600": -0.7676898041886488
+   },
+   "evals": 18544,
+   "lowfi_evals": 420208,
+   "lowfi_by_nfreq": {
+    "10": 420208
+   },
+   "first_eval_s": 57.26,
+   "stdout_tail": "UIFOProblem topology seed: 792750861\n[  224.6s] HX4 commit 64 rows at frac 0.352 t 203.5\n[  224.9s] cut to 64, full merit 0.4253446510987486 t 203.8\n[  325.1s] refresh -0.6053393727873079\n[  425.3s] refresh -0.6927150273065665\n[  525.5s] refresh -0.717852843625569\n",
+   "library_n": 1600,
+   "commit_frac": 0.352
+  },
+  "fx-c2-s2": {
+   "status": "ok",
+   "error": null,
+   "best_at": {
+    "300": -0.5269238268514974,
+    "600": -0.7494615346800241
+   },
+   "evals": 18544,
+   "lowfi_evals": 421200,
+   "lowfi_by_nfreq": {
+    "10": 421200
+   },
+   "first_eval_s": 56.61,
+   "stdout_tail": "UIFOProblem topology seed: 792750861\n[  224.8s] HX4 commit 64 rows at frac 0.353 t 204.4\n[  225.1s] cut to 64, full merit 0.24435879514096534 t 204.7\n[  325.3s] refresh -0.5772241746960451\n[  425.4s] refresh -0.6690732256811652\n[  525.6s] refresh -0.7100181658977297\n",
+   "library_n": 1600,
+   "commit_frac": 0.353
+  },
+  "fx-c3-s1": {
+   "status": "ok",
+   "error": null,
+   "best_at": {
+    "300": -0.2721110891508631,
+    "600": -0.7002837240001012
+   },
+   "evals": 16240,
+   "lowfi_evals": 380928,
+   "lowfi_by_nfreq": {
+    "10": 380928
+   },
+   "first_eval_s": 57.56,
+   "stdout_tail": "UIFOProblem topology seed: 687369548\n[  239.3s] HX4 commit 64 rows at frac 0.377 t 218.2\n[  239.6s] cut to 64, full merit 0.21497251019279445 t 218.6\n[  339.7s] refresh -0.3032275988926664\n[  439.7s] refresh -0.5664351078215205\n[  539.8s] refresh -0.6795276966329555\n",
+   "library_n": 1600,
+   "commit_frac": 0.377
+  },
+  "fx-c3-s2": {
+   "status": "ok",
+   "error": null,
+   "best_at": {
+    "300": -0.26712711470095263,
+    "600": -0.654172591588563
+   },
+   "evals": 16240,
+   "lowfi_evals": 381440,
+   "lowfi_by_nfreq": {
+    "10": 381440
+   },
+   "first_eval_s": 56.88,
+   "stdout_tail": "UIFOProblem topology seed: 687369548\n[  238.7s] HX4 commit 64 rows at frac 0.377 t 218.3\n[  239.1s] cut to 64, full merit 0.21292391165245178 t 218.6\n[  339.1s] refresh -0.33648066225393225\n[  439.1s] refresh -0.47791304826913844\n[  539.2s] refresh -0.605705122609005\n",
+   "library_n": 1600,
+   "commit_frac": 0.377
+  },
+  "fx-c4-s1": {
+   "status": "ok",
+   "error": null,
+   "best_at": {
+    "300": -0.36645760226357327,
+    "600": -0.5117040756448137
+   },
+   "evals": 14896,
+   "lowfi_evals": 366720,
+   "lowfi_by_nfreq": {
+    "10": 366720
+   },
+   "first_eval_s": 58.18,
+   "stdout_tail": "UIFOProblem topology seed: 343844767\n[  245.3s] HX4 commit 64 rows at frac 0.388 t 224.9\n[  245.7s] cut to 64, full merit -0.008340590009057864 t 225.3\n[  345.7s] refresh -0.4023258970453308\n[  445.7s] refresh -0.4356690650243297\n",
+   "library_n": 1600,
+   "commit_frac": 0.388
+  },
+  "fx-c4-s2": {
+   "status": "ok",
+   "error": null,
+   "best_at": {
+    "300": -0.32849873059396034,
+    "600": -0.5463023304504533
+   },
+   "evals": 15904,
+   "lowfi_evals": 361216,
+   "lowfi_by_nfreq": {
+    "10": 361216
+   },
+   "first_eval_s": 58.64,
+   "stdout_tail": "UIFOProblem topology seed: 343844767\n[  229.1s] HX4 commit 64 rows at frac 0.359 t 208.1\n[  229.5s] cut to 64, full merit 0.321135654456961 t 208.5\n[  329.5s] refresh -0.3327855809711774\n[  429.6s] refresh -0.411604118763648\n[  529.6s] refresh -0.43961215675237486\n",
+   "library_n": 1600,
+   "commit_frac": 0.359
+  }
+ },
+ "job": "65461398",
+ "job_state": "COMPLETED",
+ "paired": {
+  "score": -0.04327984559955441,
+  "ci": [
+   -0.08556906685435894,
+   -0.0028263474226348523
+  ],
+  "n_topologies": 12,
+  "n_pairs": 24,
+  "deeper": 7,
+  "per_topology": {
+   "fx-c1": -0.04044491719057469,
+   "fx-c2": -0.15585133946971513,
+   "fx-c3": -0.17661921685375337,
+   "fx-c4": 0.07303200870567078,
+   "r3-c1": -0.10002231529899736,
+   "r3-c2": 0.00023740294444646315,
+   "r3-c3": -0.07236999712935493,
+   "r3-c4": 0.01962220473127041,
+   "r3-c5": -0.08055039245326176,
+   "r3-c7": -0.04641628258130637,
+   "r3-c8": 0.026360278715604785,
+   "r3-c9": 0.03366441868531839
+  },
+  "missing": [],
+  "dropped_ref": [],
+  "mark": "600"
+ },
+ "paired_300": {
+  "score": 0.03617986459676898,
+  "ci": [
+   -0.0019985862934170577,
+   0.07271420405390489
+  ],
+  "n_topologies": 12,
+  "n_pairs": 24,
+  "deeper": 2,
+  "per_topology": {
+   "fx-c1": 0.031063724653577957,
+   "fx-c2": -0.10267909304353603,
+   "fx-c3": 0.054603269648238584,
+   "fx-c4": 0.1528174463344527,
+   "r3-c1": -0.0526803585227395,
+   "r3-c2": 0.09037847902948459,
+   "r3-c3": 0.028490850920279448,
+   "r3-c4": 0.07272153817301685,
+   "r3-c5": 0.009530112956472409,
+   "r3-c7": 0.015219150583870578,
+   "r3-c8": 0.027893344177302076,
+   "r3-c9": 0.10679991025080818
+  },
+  "missing": [],
+  "dropped_ref": [],
+  "mark": "300"
+ },
+ "clock": "cached"
+}

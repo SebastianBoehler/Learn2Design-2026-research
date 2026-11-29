@@ -15,7 +15,7 @@ sys.path.insert(0, str(HERE.parent / "hx1"))
 sys.path.insert(0, str(HERE))
 import llm  # noqa: E402  (lab/hx1)
 from sandbox import check  # noqa: E402
-import brief, frame  # noqa: E402
+import brief, brief_v3 as B3, frame  # noqa: E402
 import hx4_campaign as K  # noqa: E402
 from hx4_controller import incumbent, next_mode  # noqa: E402,F401
 import score as SC  # noqa: E402
@@ -129,7 +129,7 @@ def archive_text(recs):
     lines = ["Archive (round, mode, paired score vs rep2-long, median commit fraction, title):"]
     for r in recs:
         cf = sorted(x for x in (v.get("commit_frac") for v in r["per_run"].values()) if x is not None)
-        lines.append(f"- r{r['round']:02d} {r['mode']:9s} {SC.fmt(r['paired'])}; commit "
+        lines.append(f"- r{r['round']:02d}{' [family]' if r.get('phase') == 'v3-family' else ''} {r['mode']:9s} {SC.fmt(r['paired'])}; commit "
                      + (f"{cf[len(cf) // 2]:.2f}" if cf else "n/a") + f"; {r['title'][:90]}")
     inc = incumbent(recs)
     if inc:
@@ -155,12 +155,17 @@ def feedback(r):
 
 
 def propose(rnd, n, recs, mode):
-    prompt = brief.task_text(controls_text()) + "\n\n" + archive_text(recs)
+    v3 = rnd >= B3.V3_FROM  # deviation v3: family-choice retarget
+    prompt = (B3 if v3 else brief).task_text(controls_text()) + "\n\n" + archive_text(recs)
     if recs:
         prompt += "\n\n" + feedback(recs[-1])
     prompt += f"\n\nPropose your explore stage for round {rnd} of {n}."
     inc = incumbent(recs)
-    if mode == "normal" and inc:
+    if v3:
+        src = recs[-1] if mode == "exploit" else inc
+        code = Path(src["explore"]).read_text() if src else frame.BASE_EXPLORE
+        prompt += B3.MODES[mode].format(r=inc["round"] if inc else 0, code=code)
+    elif mode == "normal" and inc:
         prompt += ("\nRefine and strengthen the current best explore stage (round "
                    f"{inc['round']}), keeping its mechanism:\n```python\n{Path(inc['explore']).read_text()}\n```")
     elif mode == "exploit":
@@ -177,10 +182,10 @@ def propose(rnd, n, recs, mode):
     d.mkdir(parents=True, exist_ok=True)
     (d / "explore.py").write_text(code or "")
     reason = frame.check_explore(code) if code else "no python block found"
-    full = frame.assemble(code) if code and not reason else ""
+    full = frame.assemble(code, with_table=v3) if code and not reason else ""
     reason = reason or check(full)
     (d / "cand.py").write_text(full)
-    return dict(round=rnd, mode=mode, prompt=prompt, prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest(),
+    return dict(round=rnd, mode=mode, phase="v3-family" if v3 else "v1", prompt=prompt, prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest(),
                 response=w["text"], worker_cost=w["cost"], usage=w["envelope"].get("usage"), title=title,
                 mechanism=mech, explore=str(d / "explore.py"), candidate=str(d / "cand.py"),
                 code_sha256=hashlib.sha256((code or "").encode()).hexdigest(), check=reason)
@@ -214,7 +219,8 @@ def rounds(n):
     import holdout as HO
     K.sync()
     recs = load()
-    threads = [HO.resume_thread(k) for k in HO.pending()]
+    # HX4_NO_RESUME=1: pending checkpoints are being run by a separate holdout process (lab/hx4/holdout.py resume)
+    threads = [] if os.environ.get("HX4_NO_RESUME") else [HO.resume_thread(k) for k in HO.pending()]
     for rnd in range(len(recs) + 1, n + 1):
         if HO.stopped():
             print(f"stop rule met before round {rnd}: {HO.stopped()}", flush=True)

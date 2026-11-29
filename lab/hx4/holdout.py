@@ -240,5 +240,6 @@ def readout():
 if __name__ == "__main__":
     a = sys.argv[1:]
     {"sync": sync, "check": lambda: print(json.dumps(check()["differences"])), "smoke": smoke, "ref": ref,
+     "resume": lambda: [t.join() for t in [resume_thread(k) for k in pending()]],
      "readout": readout, "ledger": lambda: print(f"{ledger():.2f} A100-h"),
      "status": lambda: [print(j["task"], j["id"], *s.get(j["id"], ["?"])) for js, s in [states()] for j in js]}[a[0]]()

@@ -164,3 +164,29 @@ def test_controller_modes():
     assert O.next_mode(recs) == "diversify"
     recs.append(rec(7, "diversify", -0.2))
     assert O.incumbent(recs)["round"] == 7 and O.next_mode(recs) == "normal"
+
+
+def test_v3_frame_carries_donor_table(tmp_path):
+    if not frame.TABLE.exists():
+        pytest.skip("donor table not built")
+    code = ("import numpy as np\n\ndef explore(ctx, S):\n    assert len(S.donor_diag) == len(ctx.library)\n"
+            "    assert S.diag_cols[1] == 'n_hard_at_limit'\n"
+            "    return dict(z=ctx.to_z(ctx.transplant_all()[:64]))\n")
+    full = frame.assemble(code, with_table=True)
+    assert check(full) is None and "HX4_DIAG = {}" not in full
+    tab = json.loads(frame.TABLE.read_text())["rows"]
+    key = next(iter(tab))
+    topo, loss = key.split("|")
+    ctx, _ = fake_ctx(eval_budget=300.0)
+    ctx.library[0] = dict(topology=topo, loss=float(loss), kv=ctx.library[0]["kv"])
+    mod = load_code(full, tmp_path, "v3")
+    run(mod, ctx)  # explore's asserts ran; the lookup itself is checked below
+    S = mod.HX4Setup(ctx, 0.0, 100.0, lambda: 0.1)
+    assert S.donor_diag[0] == tab[key] and S.donor_diag[1] is None
+
+
+def test_v3_brief_and_modes():
+    import brief_v3
+    t = brief_v3.task_text("x")
+    assert "FAMILY gap" in t and "S.donor_diag" in t and "## The frozen frame" in t
+    assert "{" not in brief_v3.MODES["normal"].format(r=3, code="")[:5]

@@ -15,11 +15,18 @@ REP2 = F2 / "data/hx1-20261126/cands/followup/rep2-long.py"
 REP2_SHA = "c4e591e349e3e57a912dfb15d4aff514d2653113098b59008e1f5c111fc81dc0"
 COMMIT_MAX = 0.75  # explore() must return by this fraction of the budget (else no tail runs)
 ROWS = 64
+DIAG_COLS = ("feasible", "n_hard_at_limit", "max_hard_MW", "n_gt_1MW", "n_soft_at_limit", "legs_gt3MW", "legs_gt1MW",
+             "series3", "lock_frac")
 
 FRAME = f'''
 # ===== HX4 frozen frame (not written by the agent): rep2-long setup and everything after its global stage =====
 class HX4CommitDeadline(BaseException):
     pass
+
+
+HX4_DIAG_COLS = ("feasible", "n_hard_at_limit", "max_hard_MW", "n_gt_1MW", "n_soft_at_limit", "legs_gt3MW",
+                 "legs_gt1MW", "series3", "lock_frac")
+HX4_DIAG = {{}}  # deviation v3: replaced by the donor power table when the module is assembled
 
 
 class HX4Setup:
@@ -35,6 +42,9 @@ class HX4Setup:
         self.hi = self.ub - self.eps * self.span
         self.rows = {ROWS}
         self.commit_max = {COMMIT_MAX}
+        self.diag_cols = HX4_DIAG_COLS
+        self.donor_diag = [HX4_DIAG.get(str(e.get("topology")) + "|" + "%.6f" % float(e.get("loss", 0.0)))
+                           for e in ctx.library]
 
 
 def search(ctx):
@@ -226,11 +236,22 @@ def check_explore(code):
     return None
 
 
-def assemble(explore_code):
+PLACEHOLDER = "HX4_DIAG = {}  # deviation v3: replaced by the donor power table when the module is assembled"
+TABLE = F2 / "data/hx4-20261128/donor-diag-table.json"
+
+
+def assemble(explore_code, with_table=False):
+    """with_table (deviation v3, rounds >= 32): embed the donor power table (lab/hx4/donor_diag.py) in the frame."""
     code = explore_code.rstrip() + "\n"
     if "import numpy as np" not in code:
         code = "import numpy as np\n" + code
-    return code + "\n" + FRAME.lstrip("\n")
+    fr = FRAME.lstrip("\n")
+    if with_table:
+        import json
+        tab = json.loads(TABLE.read_text())
+        assert tuple(tab["columns"]) == DIAG_COLS, tab["columns"]
+        fr = fr.replace(PLACEHOLDER, "HX4_DIAG = " + repr(tab["rows"]))
+    return code + "\n" + fr
 
 
 def rep2_code():

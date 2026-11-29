@@ -52,3 +52,50 @@ r16: job 65450881 (24 runs, 6 nodes)
 r16 normal: Round-14 race with a wider survivor floor and a descent that includes  -> +0.0020 (CI -0.030 to +0.034; deeper on 7/12 topologies) | best r14 -0.0490 (CI -0.087 to -0.013; deeper on 10/12 topologies) | GPU 96.9 A100-h, USD 0.87
 r17: job 65451747 (24 runs, 6 nodes)
 checkpoint 1 (r2): +0.0497 (CI +0.024 to +0.077; deeper on 1/10 topologies) at 1800 s; fails=True
+r17 diversify: Race at 10 frequencies, then a 25-frequency descent of 96 survivors an -> -0.0039 (CI -0.050 to +0.041; deeper on 8/12 topologies) | best r14 -0.0490 (CI -0.087 to -0.013; deeper on 10/12 topologies) | GPU 111.4 A100-h, USD 0.92
+r18: job 65452577 (24 runs, 6 nodes)
+r18 exploit: Round-17 race with an earlier commit: the 25-frequency descent is shor -> -0.0315 (CI -0.067 to +0.003; deeper on 9/12 topologies) | best r14 -0.0490 (CI -0.087 to -0.013; deeper on 10/12 topologies) | GPU 115.8 A100-h, USD 0.97
+r19: job 65453439 (24 runs, 6 nodes)
+r19 normal: Round-14 race with a wider fresh pool (512) and a time-guarded full-fi -> -0.0367 (CI -0.071 to -0.005; deeper on 9/12 topologies) | best r14 -0.0490 (CI -0.087 to -0.013; deeper on 10/12 topologies) | GPU 120.4 A100-h, USD 1.02
+r20: job 65454573 (24 runs, 6 nodes)
+r20 diversify: Annealed-tuning unfreeze with lock-class niche pick of the 64 handed-o -> -0.0290 (CI -0.061 to -0.002; deeper on 10/12 topologies) | best r14 -0.0490 (CI -0.087 to -0.013; deeper on 10/12 topologies) | GPU 124.8 A100-h, USD 1.09
+h-ck2-f4-c1-s1 3176289
+h-ck2-f4-c1-s2 3176290
+h-ck2-f4-c2-s1 3176291
+h-ck2-f4-c2-s2 3176292
+h-ck2-f4-c3-s1 3176293
+h-ck2-f4-c3-s2 3176294
+r21: job 65455441 (24 runs, 6 nodes)
+r21 exploit: Annealed-tuning unfreeze with a physical lock-parity niche pick (top 3 -> +0.0137 (CI -0.015 to +0.041; deeper on 5/12 topologies) | best r14 -0.0490 (CI -0.087 to -0.013; deeper on 10/12 topologies) | GPU 129.3 A100-h, USD 1.15
+r22: job 65456156 (24 runs, 6 nodes)
+r22 normal: Round-14 race with a slightly longer race, a protected top-8 in the du -> -0.0177 (CI -0.066 to +0.027; deeper on 6/12 topologies) | best r14 -0.0490 (CI -0.087 to -0.013; deeper on 10/12 topologies) | GPU 133.8 A100-h, USD 1.20
+r23: job 65456788 (24 runs, 6 nodes)
+r23 diversify: Two-snapshot full-fidelity slope pick: hand over rows that are still d -> -0.0061 (CI -0.044 to +0.026; deeper on 5/12 topologies) | best r14 -0.0490 (CI -0.087 to -0.013; deeper on 10/12 topologies) | GPU 138.2 A100-h, USD 1.26
+r24: job 65457378 (24 runs, 6 nodes)
+r24 exploit: Two-snapshot slope pick with a damped, clipped slope bonus, a wider pr -> -0.0369 (CI -0.071 to -0.006; deeper on 10/12 topologies) | best r14 -0.0490 (CI -0.087 to -0.013; deeper on 10/12 topologies) | GPU 142.7 A100-h, USD 1.32
+r25: job 65458135 (24 runs, 6 nodes)
+r25 normal: Round-14 race with a batch-aligned 192-row survivor floor and a 192-ro -> -0.0526 (CI -0.093 to -0.016; deeper on 10/12 topologies) | best r25 -0.0526 (CI -0.093 to -0.016; deeper on 10/12 topologies) | GPU 147.2 A100-h, USD 1.38
+r26: job 65458974 (24 runs, 6 nodes)
+h-ck2-f4-c4-s1 3176341
+r26 normal: Round-25 race with a longer unfrozen descent of the 192 survivors (com -> -0.0322 (CI -0.076 to +0.008; deeper on 7/12 topologies) | best r25 -0.0526 (CI -0.093 to -0.016; deeper on 10/12 topologies) | GPU 151.7 A100-h, USD 1.43
+r27: job 65459772 (24 runs, 6 nodes)
+h-ck2-f4-c4-s2 3176342
+h-ck2-f4-c5-s1 3176343
+r27 normal: Round-25 race with a protected top-12 in the duplicate-rejecting pick  -> -0.0197 (CI -0.053 to +0.013; deeper on 8/12 topologies) | best r25 -0.0526 (CI -0.093 to -0.016; deeper on 10/12 topologies) | GPU 156.3 A100-h, USD 1.49
+r28: job 65460329 (24 runs, 6 nodes)
+h-ck2-f4-c5-s2 3176346
+h-ck2-f4-c6-s1 3176347
+h-ck2-f4-c6-s2 3176348
+r28 diversify: Full-fidelity clone-and-mutate selection of the survivors after the ra -> +0.1397 (CI +0.066 to +0.217; deeper on 3/12 topologies) | best r25 -0.0526 (CI -0.093 to -0.016; deeper on 10/12 topologies) | GPU 160.8 A100-h, USD 1.56
+r29: job 65460880 (24 runs, 6 nodes)
+h-ck2-f4-c7-s1 3176349
+h-ck2-f4-c7-s2 3176352
+r29 exploit: Lineage-preserving clone-and-mutate: three capped rounds where each ch -> -0.0309 (CI -0.073 to +0.007; deeper on 8/12 topologies) | best r25 -0.0526 (CI -0.093 to -0.016; deeper on 10/12 topologies) | GPU 165.3 A100-h, USD 1.63
+r30: job 65461398 (24 runs, 6 nodes)
+h-ck2-f4-c8-s1 3176353
+h-ck2-f4-c8-s2 3176354
+h-ck2-f4-c9-s1 3176355
+h-ck2-f4-c9-s2 3176356
+r30 normal: Round-25 race with a two-stage tuning unfreeze before the 192-row full -> -0.0433 (CI -0.086 to -0.003; deeper on 7/12 topologies) | best r25 -0.0526 (CI -0.093 to -0.016; deeper on 10/12 topologies) | GPU 169.8 A100-h, USD 1.69
+r31: job 65461792 (24 runs, 6 nodes)
+r31 diversify: Differential-evolution offspring of the unfrozen survivors, with a joi -> -0.0300 (CI -0.065 to +0.002; deeper on 9/12 topologies) | best r25 -0.0526 (CI -0.093 to -0.016; deeper on 10/12 topologies) | GPU 174.3 A100-h, USD 1.77

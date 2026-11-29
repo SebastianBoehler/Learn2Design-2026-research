@@ -144,3 +144,30 @@ endpoints the 10-frequency grid ranks designs only loosely (best by 10 can be 20
 0.73–0.83) while 25 frequencies track closely (0.97–0.98). The GOAL section's fidelity sentence was correct only for
 screening depth; it now states both, from the round after the loop restarts (the restart happens between rounds).
 The frame, the levers and the score are unchanged; the 25-frequency grid was already allowed and warmed.
+
+## Deviation v3 (November 29, about 02:00 Berlin; owner-approved retarget, before round 32 is proposed)
+
+The owner retargeted HX4 after ST1 (`docs/research/2026-11-29-st1-result.md`, e6c61a5c: our four-hour endpoints sit at
+their family's floor; polish +0.04 in 150 min, limits ×2 +0.08 with the same bright components, relax-then-reimpose
+and single hops equal polish; the leaders' −0.92 at 3.5 MW is a different, more power-efficient family) and FL1
+(extra frequency levels cost about 100 s of compile each at 30 min and do not pay). Round 31 had already been
+submitted under the v1/v2 brief and is kept as such; from round 32:
+- **Brief** (`lab/hx4/brief_v3.py`): the ST1/FL1 evidence and the marker (a family near −0.73 at the limit that only
+  improves when the limit is relaxed is ours; a target family must already be deeper at 3.5 MW) replace the levers
+  section. Allowed moves: family diversity in the explore stage, global routing choices (which arms carry the
+  megawatts, series pairs, readout circulator: re-locking subsets of tunings, recombining a donor's lock pattern with
+  another's parameters, donor choice), and family scoring by power efficiency alongside loss. Out of scope: step sizes,
+  restart/respawn rules, cuts and commit timing, the fidelity ladder, late refinement (kept as in the incumbent).
+  Mode texts say the same (normal: improve the incumbent's family choice keeping its schedule; diversify: a different
+  family-choice mechanism; exploit: refine the last round's family choice).
+- **Donor power diagnostics** (`lab/hx4/donor_diag.py`): ST1's CPU reference-simulator diagnostics
+  (`lab/st1/diagnose.py`) for each of lib-v5's 313 base designs on its own topology (rotations inherit), as
+  `data/hx4-20261128/donor-diag-table.json`. The evaluator's library loader drops extra fields, so the v3 frame
+  embeds the table and exposes `S.donor_diag[i]` aligned with `ctx.library[i]` and `S.diag_cols`. The library, the
+  transplants, the tail and the evaluator are unchanged; the reference stays rep2-long(lib-v5).
+- **Horizon stays at 600 s.** A 1800 s development score would need 24 runs of about 40 min per round: beyond the
+  debug QOS wall limit (30 min), so on Leonardo's normal queue (hours of pending) or on Galvani (full with GS1-G's
+  four-hour arms at the 36-job cap). The 1800 s question is answered by the fresh-set-4 checkpoints, which stay.
+- Unchanged: paired score against the same `ref2`, the controller, the incumbent rule over all rounds (dev score
+  only), checkpoints after rounds 30 and 40, the stop rule, the 30 USD cap. Rounds before 32 are marked v1 in the
+  archive the worker sees; rounds from 32 are marked [family].
