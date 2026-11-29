@@ -7,6 +7,9 @@ topology string (outside every orbit, skipped by the same-length kick-pool ranki
 per-topology cap does not bind. Modes:
   augment  lib-v5 entries followed by K samples at prior --prior
   replace  the K samples only
+  swap     equal count: lib-v5 with K entries removed at random (seeded per case) plus the same K samples,
+           derived from the augment files (`--mode swap --from-dir DIR`, no new sampling)
+rep2-long transplants every entry (no cap, no priors), so augment also adds starts; swap keeps the count.
 Samples: model-all (R4 and fresh-4 orbits never in training), condition --q, guidance --w, lock_snap decoding.
 
     .venv/bin/python lab/gm1/r4_library.py --model M.pkl --mode augment --k 512 --out-dir .../r4-libs
@@ -37,14 +40,34 @@ def samples(p, tmax, keys, target, k, q, w, seed, flow_steps):
     return np.stack([E.decode(c, keys, lock_snap=True) for c in ch])
 
 
+def swap(a):
+    src, out = Path(a.from_dir), Path(a.out_dir)
+    man = json.loads((src / "manifest-augment.json").read_text())
+    nbase = len(json.loads(LIB.read_text())["entries"])
+    for j, (case, seed) in enumerate(r4_cases()):
+        ent = json.loads((src / f"lib-gm1-augment-{case}.json").read_text())["entries"]
+        base, new = ent[:nbase], ent[nbase:]
+        assert all(e["topology"].startswith("gm1:") for e in new) and len(new) == man["args"]["k"]
+        keep = np.sort(np.random.default_rng([a.seed, j]).choice(nbase, size=nbase - len(new), replace=False))
+        text = json.dumps(dict(entries=[base[i] for i in keep] + new), sort_keys=True, separators=(",", ":"))
+        (out / f"lib-gm1-swap-{case}.json").write_text(text)
+        man["cases"][case] = dict(topology_seed=seed, entries=nbase, samples=len(new), dropped=len(new),
+                                  sha256=hashlib.sha256(text.encode()).hexdigest())
+        print(case, man["cases"][case], flush=True)
+    man["swap_seed"] = a.seed
+    (out / "manifest-swap.json").write_text(json.dumps(man, indent=1))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True); ap.add_argument("--out-dir", required=True)
-    ap.add_argument("--mode", choices=("augment", "replace"), required=True); ap.add_argument("--k", type=int, default=512)
+    ap.add_argument("--mode", choices=("augment", "replace", "swap"), required=True); ap.add_argument("--k", type=int, default=512)
     ap.add_argument("--q", type=float, default=-0.8); ap.add_argument("--w", type=float, default=1.0)
     ap.add_argument("--prior", type=float, default=0.1986); ap.add_argument("--seed", type=int, default=2026113000)
-    ap.add_argument("--flow-steps", type=int, default=32)
+    ap.add_argument("--flow-steps", type=int, default=32); ap.add_argument("--from-dir", default="")
     a = ap.parse_args()
+    if a.mode == "swap":
+        return swap(a)
     p, meta = M.load(a.model)
     base = json.loads(LIB.read_text())["entries"]
     out = Path(a.out_dir)

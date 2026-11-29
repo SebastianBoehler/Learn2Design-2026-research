@@ -1,0 +1,16 @@
+{
+ "jobs": [
+  {
+   "batch": "smoke",
+   "id": "65497720",
+   "gpus": 3,
+   "qos": "--qos=boost_qos_dbg --time=00:30:00 --ntasks=3 --gres=gpu:3 --mem=180G",
+   "lines": [
+    "r4-c1-ctl-s1 1440 --candidate @H@/cands/final/rep2-long.py --topology-seed 23618854 --budget-s 600 --train @H@/train-v1.json --require-gpu --opt-seed 1 --library assets/lib-v5.json --out @O@/r4-c1-ctl-s1.json",
+    "r4-c1-aug-s1 1440 --candidate @H@/cands/final/rep2-long.py --topology-seed 23618854 --budget-s 600 --train @H@/train-v1.json --require-gpu --opt-seed 1 --library @G@/r4-libs/lib-gm1-augment-r4-c1.json --out @O@/r4-c1-aug-s1.json",
+    "r4-c1-swap-s1 1440 --candidate @H@/cands/final/rep2-long.py --topology-seed 23618854 --budget-s 600 --train @H@/train-v1.json --require-gpu --opt-seed 1 --library @G@/r4-libs/lib-gm1-swap-r4-c1.json --out @O@/r4-c1-swap-s1.json"
+   ],
+   "submitted": "2026-11-29T13:34:04+0100"
+  }
+ ]
+}
