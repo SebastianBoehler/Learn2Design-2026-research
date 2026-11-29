@@ -20,6 +20,9 @@ owner's explicit go.
 ## 3. Public repository (exact URL is fixed by the printed poster QR)
 - [ ] `make release-export OUT=<new dir>` produces the scrubbed fresh-history export; check `RELEASE_MANIFEST.json`
       and that no identity strings remain.
+- [ ] **Conflict to resolve first:** the private full-history repository (git remote `private`) currently lives at
+      exactly this URL. Rename it (e.g. `Learn2Design-2026-private`, update every checkout's `private` remote),
+      then create a new, empty repository under the old name. Never flip the existing repository to public.
 - [ ] Push the export as the first commit of **https://github.com/SebastianBoehler/Learn2Design-2026-research**
       (exactly this URL; the A1 poster QR points to it). Never push this private history there.
 - [ ] Confirm the URL in `main.tex` (`\repourl`) resolves and shows the README before uploading to arXiv.
