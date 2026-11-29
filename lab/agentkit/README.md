@@ -1,0 +1,136 @@
+# `lab`: research toolkit for coding agents
+
+This toolkit is for any agent harness (Claude Code, Codex, T3 Code and others) that is searching for better
+global-search methods for Learn2Design. It does not run an agent loop. It gives you tools to check your own
+results, record the lineage of your ideas, and see how much of the idea space and the design landscape you have
+covered. That last part matters most: our recurring failure mode is refining one narrow idea for many rounds while its
+gains stay inside the noise (HX1–HX5, `docs/agents/research-approach.md`).
+
+```
+bin/lab <command> [--json] [--author "<harness> <model>"]    # = .venv/bin/python -m lab.agentkit
+```
+
+The toolkit is plain CLI scaffolding with no harness dependency. It works the same from Claude Code, Codex, T3 Code
+or a shell, and mixed harnesses can share one tree. Set `LAB_AUTHOR` (or pass `--author`) to free text naming your
+harness and model; every node, note, close and literature source records it. Your harness supplies web search and
+literature research. Use them between runs, and ground each idea in sources recorded with `lab lit`.
+
+Everything repository-specific is in one project config, `lab/agentkit/project.json` (override it with
+`$LAB_CONFIG`). The config holds data paths, case sets and stages, the BASE method, the noise-calibration source,
+the leaders, cluster identity and caps, the deploy manifest and protected job names. The Python code is generic. The
+cluster scripts `galvani/job.sbatch` and `submit.sh` carry the same cluster values, because Slurm needs literal
+`#SBATCH` lines. The agent skill lives in `.claude/skills/l2d-research/` (`SKILL.md` and `references/`) and refers
+only to the `lab` command.
+
+## Goal
+
+The target is a lower mean best feasible loss at the official checkpoints (15 min, 1 h, 4 h) on **unseen**
+topologies. The emphasis is on getting deep early. `bin/lab gap` prints the current state: our best method,
+global40 (GS1-G, Galvani), reaches about −0.66 at 4 h on Round 4. The leaders reach about −0.90 to −0.93, and
+asuka is already at −0.87 after 15 min. The challenge company reports internal methods below −1. Global40 has no
+full-fidelity value before its hand-over at 0.40 of the budget, so it shows nothing at 15 or 30 min.
+
+## Evaluation contract and noise
+
+- **Method.** Two kinds are supported. A `search` method is a Python module with `search(ctx)`, and optionally
+  `prepare(train)`. It replaces global40's racing module: it runs from clock start to 0.40 of the budget, and then
+  the frozen hand-over and S2fTX refinement take over (`lab/hx5/hx5_runner.py`, lib-v5, HX1 Context API, HX1
+  sandbox rules). The base is `steered-r14.py`. A `runner` method is a complete runner script that takes the
+  CT1/S2fTX flags (`--topology-seed --optimizer-seed --out --budget --k-steps 32 --commit-rows 4 --eval-equivalent
+  --library assets/lib-v5.json` plus `--flags`) and writes `<out>/result.json` in the fused_runner schema.
+  `lab/gx1/gx1_runner.py` shows the pattern.
+- **Stages.** There are three:
+  - `screen`: 12 development topologies (R3 c1–c5, c7–c9; fx-c1..c4), seed 1, 1,200 s.
+  - `confirm`: fresh set 4 (f4-c1..c10), seeds 1 and 2, 1,800 s. This stage is only reachable through `lab confirm`.
+  - `r4`: the ten official Round 4 cases with their official seeds, 14,400 s.
+
+  Each run is one Galvani A100 (GS1-G's CUDA 12 venv) on the cold official clock. Expect about 13 minutes of
+  start-up outside the budget.
+- **Value.** The value of a run is its best feasible loss at the budget on the objective clock. A failed run has no
+  value. One missing value means the batch gets no score.
+- **Control.** The control is BASE (node `i000`) on the same cases, seeds and budget. On the screen it is HX5's
+  `screen-ref`, which uses the same executed sources (checked by `lab run identity`), plus any lab BASE batches.
+- **Noise.** The noise is the HX5 null: BASE run twice on the 12 screen topologies. σ is the SD of the per-topology
+  same-code differences, currently **0.078** (`lab noise`). Before the null existed, the placeholder was GS1's
+  same-method spread of about 0.1 per case at 4 h.
+- **What `lab score` reports.** It reports d (method − BASE, mean over topologies), a bootstrap 95 % CI, the noise SE
+  = σ/√pairs, d/SE, and the topologies won. It prints **WITHIN NOISE** when the CI contains 0 or |d| < 2 SE. With
+  12 screen topologies the SE is about 0.023, so a screen effect smaller than about 0.05 is not resolved.
+- **Horizons.** A 1,200 s screen says nothing about 4 h. Use `lab convergence` to see whether runs were still
+  improving at their end. The `r4` stage is for the four-hour question.
+
+## Guardrails (enforced by the tool)
+
+- **Galvani share.** Runs enter Slurm only while our running Galvani jobs (all campaigns) plus lab jobs pending in
+  Slurm stay ≤ 36, and lab's own pending-or-running jobs stay ≤ `LAB_MAX` (16). The rest wait in the local queue.
+  `lab run status` moves queued runs in when there is room. Other campaigns (GX1, HX5, ST2, GM1) share the 36.
+- **Only our own jobs.** The tool queries and pulls only job IDs recorded in `fused2/data/lab/runs.jsonl`. It never
+  cancels a released job, and it never uses or touches HV1, `r11e*`, `fusion-fulltargets045` or other users' jobs.
+- **Submission control plane.** Every job goes through `lab/agentkit/galvani/submit.sh`: held submit with a nonce, a
+  no-clobber ledger, `scontrol` verification, then release of that job only (`docs/operations/mlcloud.md`).
+- **Source identity.** Every run records its method sha256, git commit and diff hash, and the remote source
+  identity. Methods are staged content-addressed (`methods/<sha12>-<name>`).
+- **GPU accounting.** A100-h (Slurm elapsed × 1 GPU) go to `fused2/data/lab/gpu_ledger_galvani.json`. Leonardo is
+  not wired into `run submit`. If you add it, use only account `aifac_p02_1675`, never `1636`; `guard.leonardo_account`
+  enforces this.
+- **Holdout limit.** `lab confirm` allows at most 2 confirm calls per idea. It needs a recorded screen score with
+  d < 0 (or `--force` with a logged reason), and every request is logged in the tree before anything is submitted.
+- **No external services and no Codabench.** Send no embargoed code to external services other than your own model.
+  Never touch Codabench.
+
+## Literature and anti-narrowing review
+
+- `lab lit add --title ... --ref <URL|arXiv id> --claim "<one line>" [--family f] [--idea iNNN]` records a
+  source. `lab lit link L001 iNNN` attaches a source to a node, `lab idea new ... --lit L001` does the same at
+  creation, and `lab lit list [--idea iNNN]` lists sources. `lab explore` and `lab review` show which families
+  have literature support.
+- `lab review` (run it every few nodes) prints coverage per family (nodes, longest horizon, rejections, sources)
+  and advisory warnings for our failure modes:
+  - `tunnelling`: the last 5 nodes descend from one non-BASE node.
+  - `one-family` / `concentration`: the last 5 nodes share a family, or one family holds most nodes.
+  - `noise-chasing`: lineages continued from within-noise screens.
+  - `incumbent-comparison`: child-parent gains within noise, or hypotheses phrased against the parent. Judge against
+    BASE.
+  - `untried-families` / `short-horizon-rejections`: a short screen does not reject a four-hour family.
+  - `no-literature`.
+  - `basin-collapse`: lab endpoints share basins; this check needs cached bounds.
+
+  It ends with a recommendation: **DIVERGE** (draft in an untried family, research it first) and/or **DEEPEN**
+  (confirm or run four hours on a node that is deeper than BASE beyond noise). These are advice, not blocks. Only the
+  cluster caps and the confirm/holdout limits are enforced.
+
+## The loop
+
+1. **Orient.** Run `lab idea tree`, `lab review`, `lab explore` and `lab gap`. Read the families' prior work and
+   what is under-explored. Research the under-explored directions on the web and in the literature, and record what
+   you use with `lab lit add`.
+2. **Propose.** Run `lab idea new "<title>" --hypothesis "<falsifiable claim>" --family <f> [--family <g>]
+   [--parent iNNN] --method <file> --lit L00k`. If no family fits, add one with `lab family add <name> --desc ...`.
+3. **Run.** Use `lab run submit iNNN [--cases ...] [--seeds 1,2] [--stage screen|r4]`. Try `--dry-run` first.
+   Start with a few cases to catch crashes, then run the full screen.
+4. **Wait.** Call `lab run status` (it also pumps the queue) and `lab budget`. A screen run takes about 35 min of
+   wall time once it starts.
+5. **Score.** Run `lab run pull --batch B`, then `lab score B --record` (records the score on the node), then
+   `lab convergence B`.
+6. **Decide.** `lab idea note iNNN "<lesson>"`. Then branch a child for a concrete next step, or close the node:
+   `lab idea close iNNN rejected|abandoned --reason "<evidence>"`. If the screen was within noise, do not keep
+   tweaking constants on the same lineage. Move to another family; `lab explore` warns when you concentrate.
+7. **Confirm.** Only after a convincing screen: `lab confirm iNNN --reason "<why>"`. When it is done, run
+   `lab confirm iNNN --read`. Close as `confirmed` only on a read confirm whose CI excludes 0.
+8. **Coverage.** `lab explore --design --bounds` shows endpoint basins per topology. Add `--power` for ST1
+   power-route families (slow, CPU). Use it to check whether a method finds *other* basins or only the same ones
+   more often.
+
+## Files
+
+| what | where |
+|---|---|
+| idea tree (append-only) | `.journal/day-review-20261011/fused2/data/lab/ideas.jsonl` |
+| agent-added families, literature | `.../data/lab/families.jsonl`, `.../data/lab/lit.jsonl` |
+| run queue / submitted jobs | `.../data/lab/queue.jsonl`, `.../data/lab/runs.jsonl` |
+| raw results | `.../data/lab/raw/<batch>/<case>-s<seed>/result.json` |
+| GPU ledger, source identity | `.../data/lab/gpu_ledger_galvani.json`, `.../data/lab/galvani-source-identity.json` |
+| remote root | Galvani `/mnt/lustre/work/gehler/gfh527/learn2design/sb/lab` |
+
+Commit your node's method file and the `data/lab/` files after each decision, and push to `private` only. Never
+`git stash` or reset in this shared checkout.

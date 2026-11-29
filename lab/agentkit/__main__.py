@@ -1,0 +1,239 @@
+"""`lab` — research toolkit CLI (lab/agentkit/README.md). Every command accepts --json.
+
+    .venv/bin/python -m lab.agentkit <command> ...   (or bin/lab <command> ...)
+"""
+import argparse
+import json
+import sys
+
+from . import ideas as I
+
+
+def _p():
+    ap = argparse.ArgumentParser(prog="lab", description="Learn2Design research toolkit (lab/agentkit/README.md)")
+    ap.add_argument("--json", action="store_true", help="machine-readable output")
+    ap.add_argument("--author", help="harness and model writing this (free text; default $LAB_AUTHOR)")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    idea = sub.add_parser("idea").add_subparsers(dest="sub", required=True)
+    n = idea.add_parser("new")
+    n.add_argument("title")
+    n.add_argument("--hypothesis", required=True)
+    n.add_argument("--family", action="append", required=True, help="repeatable; see `lab explore`")
+    n.add_argument("--parent", action="append", default=[])
+    n.add_argument("--method", help="method file (search(ctx) module or runner script)")
+    n.add_argument("--kind", choices=("search", "runner"), default="search")
+    n.add_argument("--lit", action="append", default=[], help="source ids (lab lit add) behind this idea")
+    idea.add_parser("list").add_argument("--status")
+    idea.add_parser("show").add_argument("id")
+    idea.add_parser("tree")
+    c = idea.add_parser("close")
+    c.add_argument("id")
+    c.add_argument("status", choices=("confirmed", "rejected", "abandoned"))
+    c.add_argument("--reason", required=True)
+    nt = idea.add_parser("note")
+    nt.add_argument("id")
+    nt.add_argument("text")
+    li = sub.add_parser("lit").add_subparsers(dest="sub", required=True)
+    la = li.add_parser("add")
+    la.add_argument("--title", required=True)
+    la.add_argument("--ref", required=True, help="URL or arXiv id")
+    la.add_argument("--claim", required=True, help="one line: what it says that matters here")
+    la.add_argument("--family", action="append", default=[])
+    la.add_argument("--idea", action="append", default=[])
+    li.add_parser("list").add_argument("--idea")
+    lk = li.add_parser("link")
+    lk.add_argument("source")
+    lk.add_argument("idea")
+    rv = sub.add_parser("review")
+    rv.add_argument("--no-design", action="store_true", help="skip the endpoint-basin check")
+    fam = sub.add_parser("family").add_subparsers(dest="sub", required=True)
+    fa = fam.add_parser("add")
+    fa.add_argument("name")
+    fa.add_argument("--desc", required=True)
+    fa.add_argument("--lit", default="")
+    run = sub.add_parser("run").add_subparsers(dest="sub", required=True)
+    s = run.add_parser("submit")
+    s.add_argument("idea")
+    s.add_argument("--method")
+    s.add_argument("--kind", choices=("search", "runner"), default="search")
+    s.add_argument("--stage", choices=("screen", "r4"), default="screen")
+    s.add_argument("--cases", help="comma list of cases (default: all of the stage)")
+    s.add_argument("--seeds", help="comma list of optimizer seeds (screen; default 1)")
+    s.add_argument("--budget", type=int)
+    s.add_argument("--flags", default="", help="extra runner flags (runner kind)")
+    s.add_argument("--dry-run", action="store_true")
+    for name in ("status", "pull"):
+        x = run.add_parser(name)
+        x.add_argument("--batch")
+        x.add_argument("--idea")
+    run.add_parser("setup")
+    run.add_parser("identity")
+    sc = sub.add_parser("score")
+    sc.add_argument("batch")
+    sc.add_argument("--record", action="store_true", help="record the score on the batch's node")
+    sub.add_parser("noise")
+    cf = sub.add_parser("confirm")
+    cf.add_argument("idea")
+    cf.add_argument("--reason", default="")
+    cf.add_argument("--method")
+    cf.add_argument("--kind", choices=("search", "runner"), default="search")
+    cf.add_argument("--force", action="store_true")
+    cf.add_argument("--read", action="store_true")
+    cf.add_argument("--dry-run", action="store_true")
+    cv = sub.add_parser("convergence")
+    cv.add_argument("run", help="lab batch name or a directory with <run>/result.json")
+    ex = sub.add_parser("explore")
+    ex.add_argument("--design", action="store_true", help="also endpoint coverage")
+    ex.add_argument("--batch")
+    ex.add_argument("--idea")
+    ex.add_argument("--dirs", nargs="*", default=[], help="other campaigns' raw dirs to include")
+    ex.add_argument("--bounds", action="store_true", help="compute missing bounds (~1 min per topology)")
+    ex.add_argument("--power", action="store_true", help="ST1 power diagnostics (slow, CPU)")
+    sub.add_parser("gap")
+    sub.add_parser("budget").add_argument("--offline", action="store_true")
+    return ap
+
+
+def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    js = "--json" in argv  # --json and --author are accepted anywhere on the line
+    argv = [x for x in argv if x != "--json"]
+    who = None
+    for k, x in enumerate(argv):
+        if x.startswith("--author="):
+            who, argv = x.split("=", 1)[1], argv[:k] + argv[k + 1:]
+            break
+        if x == "--author" and k + 1 < len(argv):
+            who, argv = argv[k + 1], argv[:k] + argv[k + 2:]
+            break
+    a = _p().parse_args(argv)
+    a.author = a.author or who
+    a.json = a.json or js
+    if a.author:
+        import os
+        os.environ["LAB_AUTHOR"] = a.author
+    res, txt = dispatch(a)
+    print(json.dumps(res, indent=1, default=str) if a.json else txt)
+
+
+def dispatch(a):
+    if a.cmd == "idea":
+        return _idea(a)
+    if a.cmd == "lit":
+        from . import lit as L
+        if a.sub == "add":
+            i = L.add(a.title, a.ref, a.claim, a.family, a.idea)
+            return L.sources()[i], f"recorded {i}"
+        if a.sub == "link":
+            L.link(a.source, a.idea)
+            return dict(source=a.source, idea=a.idea), f"linked {a.source} -> {a.idea}"
+        ss = [s for s in L.sources().values() if not a.idea or a.idea in s["ideas"]]
+        return ss, L.text(ss)
+    if a.cmd == "review":
+        from . import review as R
+        r = R.checks(design=not a.no_design)
+        return r, R.text(r)
+    if a.cmd == "family":
+        from . import taxonomy as T
+        T.add(a.name, a.desc, a.lit)
+        return dict(added=a.name), f"family {a.name} added"
+    if a.cmd == "run":
+        return _run(a)
+    if a.cmd == "score":
+        from . import score as S
+        r = S.score(a.batch)
+        if a.record:
+            I.record_result(r["idea"], r["stage"], a.batch, {k: r.get(k) for k in
+                                                              ("d", "ci", "se", "z", "verdict", "n_topologies", "deeper")})
+        return r, S.text(r) + ("\n  recorded on " + r["idea"] if a.record else "")
+    if a.cmd == "noise":
+        from . import score as S
+        r = S.noise()
+        return r, f"noise sigma {r['sigma']:.3f} per topology pair; null mean {r['null_mean']}; {r['source']}"
+    if a.cmd == "confirm":
+        from . import confirm as CF
+        from . import score as S
+        if a.read:
+            r = CF.read(a.idea)
+            return r, S.text(r) + f"\n  holdout confirm requests so far (all nodes): {r['total_confirm_requests']}"
+        r = CF.request(a.idea, a.reason, a.method, a.kind, a.force, a.dry_run)
+        return r, json.dumps(r, indent=1, default=str)
+    if a.cmd == "convergence":
+        from . import convergence as CV
+        r = CV.run(a.run)
+        return r, CV.text(r)
+    if a.cmd == "explore":
+        return _explore(a)
+    if a.cmd == "gap":
+        from . import gap as G
+        r = G.run()
+        return r, G.text(r)
+    if a.cmd == "budget":
+        from . import budget as B
+        r = B.run(a.offline)
+        return r, B.text(r)
+    raise SystemExit(f"unknown command {a.cmd}")
+
+
+def _idea(a):
+    if a.sub == "new":
+        i = I.new(a.title, a.hypothesis, a.family, a.parent, a.method, a.kind)
+        if a.lit:
+            from . import lit as L
+            for src in a.lit:
+                L.link(src, i)
+        return I.nodes()[i], f"created {I.line(I.nodes()[i])}"
+    if a.sub == "list":
+        ns = [n for n in I.nodes().values() if not a.status or n["status"] == a.status]
+        return ns, "\n".join(I.line(n) for n in ns)
+    if a.sub == "show":
+        n = I.nodes().get(a.id) or sys.exit(f"no node {a.id}")
+        return n, json.dumps(n, indent=1)
+    if a.sub == "tree":
+        ns = I.nodes()
+        return ns, "\n".join(I.tree_lines(ns))
+    if a.sub == "close":
+        I.close(a.id, a.status, a.reason)
+        return I.nodes()[a.id], f"closed {I.line(I.nodes()[a.id])}"
+    if a.sub == "note":
+        I.note(a.id, a.text)
+        return dict(id=a.id, note=a.text), f"noted on {a.id}"
+
+
+def _run(a):
+    from . import runs as RU
+    if a.sub == "submit":
+        r = RU.submit(a.idea, a.method, a.kind, a.stage, a.cases.split(",") if a.cases else None,
+                      [int(x) for x in a.seeds.split(",")] if a.seeds else None, a.budget, a.flags, a.dry_run)
+        return r, json.dumps(r, indent=1, default=str)
+    if a.sub == "status":
+        r = RU.status(a.batch, a.idea)
+        return r, "\n".join(f"{b}: {v['idea']} {v['stage']} {v['budget']} s, {v['n']} jobs {v['states']}"
+                            f"{' DONE' if v['done'] else ''}" for b, v in r.items()) or "no lab batches"
+    if a.sub == "pull":
+        r = RU.pull(a.batch, a.idea)
+        return r, "\n".join(f"{b} -> {p}" for b, p in r["pulled"].items()) or "nothing to pull"
+    from . import cluster as C
+    if a.sub == "setup":
+        C.setup()
+    r = C.identity()
+    return r, (f"source_id {r['source_id']}; differences {r['differences'] or 'none'}; fused2/dff equal to GS1-G: "
+               f"{r['trees_equal_gs1g']}; executed sources equal to HX5's: {r['same_as_hx5']}")
+
+
+def _explore(a):
+    from . import explore as E
+    r = E.idea_space()
+    txt = E.text_ideas(r)
+    if a.design:
+        from . import design as D
+        eps = D.endpoints(a.batch, a.idea, a.dirs)
+        cov = D.coverage(eps, a.bounds)
+        pw = D.power(eps) if a.power else None
+        r = dict(ideas=r, design=cov, power=pw)
+        txt += "\n" + D.text(cov, pw)
+    return r, txt
+
+
+if __name__ == "__main__":
+    main()

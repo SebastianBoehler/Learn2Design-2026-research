@@ -1,0 +1,58 @@
+"""lab lit and lab review: literature links, author tracking and the advisory anti-narrowing checks."""
+import pytest
+
+from lab.agentkit import __main__ as M
+from lab.agentkit import curves
+from lab.agentkit import ideas as I
+from lab.agentkit import lit as L
+from lab.agentkit import review as R
+from lab.tests.agentkit_fixtures import labdata  # noqa: F401
+
+
+@pytest.fixture(autouse=True)
+def _no_hx5(monkeypatch):
+    ref = {f"k{i}-s1": -0.6 for i in range(12)}
+    monkeypatch.setattr(curves, "null_values", lambda n: ref if n == "screen-ref" else
+                        {k: v + (0.05 if i % 2 else -0.05) for i, (k, v) in enumerate(ref.items())})
+
+
+def test_lit_and_author(labdata, monkeypatch):  # noqa: F811
+    monkeypatch.setenv("LAB_AUTHOR", "codex gpt-5")
+    i = I.new("tempering", "replica exchange finds other basins", ["stochastic-dynamics"])
+    assert I.nodes()[i]["author"] == "codex gpt-5"
+    s = L.add("Parallel tempering", "https://doi.org/10.1039/B509983H", "exchanges escape local minima",
+              ["stochastic-dynamics"], [i])
+    with pytest.raises(SystemExit, match="already"):
+        L.add("dup", "https://doi.org/10.1039/b509983h", "x")
+    with pytest.raises(SystemExit):
+        L.add("x", "y", "", [])
+    assert L.by_idea() == {i: [s]} and s in L.by_family()["stochastic-dynamics"]
+    r = R.checks(design=False)
+    assert r["families"]["stochastic-dynamics"]["lit"] == 1 and "no-literature" not in r["warnings"]
+
+
+def test_tunnelling_noise_chasing_and_incumbent(labdata):  # noqa: F811
+    root = I.new("racing v1", "h", ["population-racing"])
+    I.record_result(root, "screen", "b1", dict(d=-0.03, se=0.023, verdict="within noise"))
+    kids = [I.new(f"v{k}", "beats the parent", ["population-racing"], parents=[root]) for k in range(5)]
+    I.record_result(kids[0], "screen", "b2", dict(d=-0.05, se=0.023, verdict="within noise"))
+    I.close(kids[1], "rejected", "within noise at 1200 s")
+    w = R.checks(design=False)["warnings"]
+    assert "tunnelling" in w and "one-family" in w and "noise-chasing" in w
+    assert "incumbent-comparison" in w and "untried-families" in w
+    rec = R.checks(design=False)["recommendation"]
+    assert any(x.startswith("DIVERGE") for x in rec)
+
+
+def test_deepen_recommendation(labdata):  # noqa: F811
+    a = I.new("flow starts", "h", ["learned-priors"])
+    I.record_result(a, "screen", "b1", dict(d=-0.12, se=0.023, verdict="deeper than BASE beyond noise"))
+    assert any(x.startswith("DEEPEN") for x in R.checks(design=False)["recommendation"])
+
+
+def test_cli_json_and_author_anywhere(labdata, capsys):  # noqa: F811
+    M.main(["idea", "new", "x", "--hypothesis", "h", "--family", "diversity-qd", "--author", "t3 sonnet", "--json"])
+    out = capsys.readouterr().out
+    assert '"author": "t3 sonnet"' in out
+    M.main(["review", "--no-design", "--json"])
+    assert '"recommendation"' in capsys.readouterr().out
