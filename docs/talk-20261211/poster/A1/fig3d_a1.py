@@ -19,6 +19,7 @@ LOPOLY = dict(levels=[12])
 PATCH = dict(levels=[12, 60], patches=[dict(l=1, i0=3, i1=5, j0=7, j1=9)])
 LINES = dict(alpha=[0.68, 0, 0, 0], width=1.6)
 ZOOM_DIST = 2.4
+SHOW_ARCS = False            # restart arcs read as unexplained dotted paths on the poster
 ZOOM_DIR = [1.2, 6.8, 1.9]   # steeper than CAM so the basin floor is visible
 H3_MM = 78.0                 # panel 3 is shorter: a full-bleed close-up must clear the caption
 LINESP = dict(LINES, alpha=[0.68, 0.6, 0, 0], borderWidth=9, borderLevel=1)
@@ -78,7 +79,7 @@ def overlay(k):
             x, y = b["p"]; d = 1.1 * s
             out.append(f'<path d="M{x-d:.1f},{y-d:.1f}L{x+d:.1f},{y+d:.1f}M{x-d:.1f},{y+d:.1f}L{x+d:.1f},{y-d:.1f}" '
                        f'stroke="#555" stroke-width="{0.45*s:.2f}" fill="none"/>')
-    for r in a.get("restarts", []):
+    for r in (a.get("restarts", []) if SHOW_ARCS else []):
         (x0, y0), (x1, y1) = r["from"], r["to"]
         y0 -= 1.6 * s; y1 -= 1.6 * s
         mx, my = (x0 + x1) / 2, min(y0, y1) - 0.35 * abs(x1 - x0) - 6 * s
