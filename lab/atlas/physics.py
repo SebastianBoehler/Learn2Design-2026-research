@@ -21,6 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 F2 = ROOT / ".journal/day-review-20261011/fused2"
 PY = str(ROOT / ".venv/bin/python")
+STATS = dict(jit=0, eager=0)
 
 
 def _worker(path):
@@ -81,8 +82,11 @@ def _jit_simulate(p):
     fast = jax.jit(lambda x: orig(**{**arrays, "optimized_parameters": x}))
 
     def simulate(**kw):
-        if kw.keys() == {*arrays, "optimized_parameters"} and all(kw[k] is arrays[k] for k in arrays):
+        if kw.keys() == {*arrays, "optimized_parameters"} and all(kw[k] is arrays[k] for k in arrays
+                                                                    if k != "optimized_parameters"):
+            STATS["jit"] += 1
             return fast(kw["optimized_parameters"])
+        STATS["eager"] += 1
         return orig(**kw)
     DS.simulate = prune.simulate = simulate
 
