@@ -32,7 +32,7 @@ def landscape(k, x, y, w):
 def concept(y0):
     fs, fss = C.FS, C.FSS
     b = [C.t(2, y0 + 6.5, "a  The coarse-first method (schematic)", fs, C.INK, weight=600)]
-    heads = [("Start", "at all transferred designs"), ("Stop", "the ones stuck high (×)"),
+    heads = [("Start", "at all transferred designs"), ("Stop", "those stuck in shallow basins (×)"),
              ("Full-grid checks", "for the best")]
     P = 84.0
     for k, (t1, t2) in enumerate(heads):
@@ -50,7 +50,7 @@ PANELS = [("r4_30", "Round 4, 30 min"), ("held_30", "held-out, 30 min"), ("r4_4h
 
 def slopes(y0, sets):
     fs, fss = C.FS, C.FSS
-    b = [C.t(2, y0 + 6.5, "b  Per topology, paired by topology and seed (fast solver, A100)", fs, C.INK, weight=600)]
+    b = [C.t(2, y0 + 6.5, "b  Per topology, paired by topology and seed (faster solver, A100)", fs, C.INK, weight=600)]
     ya, yb = y0 + 33, y0 + 86
     Y = lambda v: ya + (0.32 - v) / 1.17 * (yb - ya)
     x_axis = 24
@@ -74,13 +74,13 @@ def slopes(y0, sets):
         b.append(C.t((xl + xr) / 2, y0 + 27.5, f"95% CI {num(-hi)} to {num(-lo)}", fss, col, "middle"))
         for a, c in zip(ctl, cf):
             b.append(C.line(xl, Y(a), xr, Y(c), C.G3, 0.45))
-        b += [C.circle(xl, Y(a), 0.95, C.G2) for a in ctl]
+        b += [C.circle(xl, Y(a), 0.95, C.ACCP) for a in ctl]
         b += [C.circle(xr, Y(c), 0.95, C.ACC) for c in cf]
-        b.append(C.line(xl - 6, Y(ctl.mean()), xl - 2, Y(ctl.mean()), C.INK, 1.0))
+        b.append(C.line(xl - 6, Y(ctl.mean()), xl - 2, Y(ctl.mean()), C.ACCP, 1.2))
         b.append(C.line(xr + 2, Y(cf.mean()), xr + 6, Y(cf.mean()), C.ACC, 1.0))
-        b.append(C.t(xl, yb + 6.5, "rerun", fss, C.TX, "middle"))
+        b.append(C.t(xl, yb + 6.5, "submitted, rerun", fss, C.TX, "middle"))
         b.append(C.t(xr, yb + 6.5, "coarse-first", fss, C.ACC, "middle", 600))
-    b.append(C.t(2, yb + 13.5, "grey: submitted method rerun on the same solver;  bars: means", fss, C.G2))
+    b.append(C.t(2, yb + 13.5, "pale: submitted method rerun on the same solver;  bars: means", fss, C.G2))
     return "".join(b)
 
 

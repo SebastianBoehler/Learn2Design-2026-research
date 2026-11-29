@@ -46,7 +46,7 @@ def num(v, nd=3):
 # ---------- F1: the task --------------------------------------------------------------------
 def f1():
     set_fs(275)
-    return C.svg(275, 92, body(figs_left.fig_task()))
+    return C.svg(275, 92, body(figs_left.fig_task()).replace("≤ 3.5 MW per surface", "≤ 3.5 MW per coated surface"))
 
 
 # ---------- F2: transfer, resonance lock, and the resonance test ----------------------------
@@ -74,7 +74,7 @@ def gap_bar(y, W=275):
 
 def f2():
     set_fs(275)
-    return C.svg(275, 120, body(figs_left.fig_idea()) + gap_bar(86))
+    return C.svg(275, 120, body(figs_left.fig_idea()).replace(">same family:<", ">own topology:<") + gap_bar(86))
 
 
 # ---------- F3: the submitted method ---------------------------------------------------------
@@ -82,7 +82,7 @@ def f3():
     fs, _ = set_fs(275)
     figs2d_a1.head = lambda ox, oy, n, name: (figs2d_a1.badge(ox + 3.0, oy + 7.6, n)
                                               + C.t(ox + 10.0, oy + 9.6, name, 1.12 * fs, C.INK, weight=700))
-    return C.svg(275, 197, body(figs2d_a1.fig_pipeline()))
+    return C.svg(275, 197, body(figs2d_a1.fig_pipeline()).replace(">same family<", ">own topology<"))
 
 
 # ---------- F4: official checkpoints + per-topology endpoints ------------------------------
@@ -95,6 +95,8 @@ def endpoint_strip(x0, runs, dy=8.0):
     y1 = 71.6 + dy
     b.append(C.line(x0, Y(0), x0 + 78, Y(0), "#aaa", 0.4, 'stroke-dasharray="1,1"'))
     b += [C.line(x0, Y(v), x0 + 78, Y(v), C.G4, 0.35) for v in (0.4, -0.4, -0.8)]
+    for v, lab in [(0.4, "+0.4"), (0, "0"), (-0.4, "−0.4"), (-0.8, "−0.8")]:
+        b.append(C.t(x0 - 1.5, Y(v) + 1.8, lab, fss, C.TX, "end"))
     jit = [-3.2, 1.6, -1.2, 3.4, -2.4, 0.4, 2.6, -0.4, 3.0, -2.0]
     for i, (lab, k, c) in enumerate(cols):
         xc = x0 + 10 + 19 * i
@@ -107,19 +109,19 @@ def endpoint_strip(x0, runs, dy=8.0):
 
 
 def f4():
-    W = 352
+    W = 362
     set_fs(W)
     _, runs = data.official()
     chart = body(figs_right.fig_chart()).replace("mean loss ↓", "mean loss, lower is deeper")
     a = (C.t(2, 6.5, "a  Official checkpoint means, Round 4", C.FS, C.INK, weight=600)
          + f'<g transform="translate(0,8)">{chart}</g>')
-    return C.svg(W, 102, a + endpoint_strip(272, runs))
+    return C.svg(W, 102, a + endpoint_strip(280, runs))
 
 
 # ---------- F5: the faster solver ----------------------------------------------------------
 def f5():
     set_fs(262)
-    return C.svg(262, 36, body(figs_right.fig_gap()))
+    return C.svg(262, 36, body(figs_right.fig_gap()).replace(">fast solver −0.549<", ">faster solver −0.549<"))
 
 
 # ---------- rendering ------------------------------------------------------------------------
