@@ -181,6 +181,9 @@ def search():
 
 if __name__ == "__main__":
     import sys
+    if sys.argv[1] == "search":  # owner decision, November 29: research moves to general agent harnesses (lab/agentkit)
+        log("scripted tree search not run (owner decision, November 29); HX5 ends after the null calibration")
+        sys.exit(0)
     O.PUMP = O.Pump()
     O.PUMP.start()
     {"null": O.null, "search": search}[sys.argv[1]]()
