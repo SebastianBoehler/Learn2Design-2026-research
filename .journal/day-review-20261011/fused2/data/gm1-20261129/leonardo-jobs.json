@@ -1,0 +1,50 @@
+{
+ "jobs": [
+  {
+   "batch": "smoke",
+   "id": "65496843",
+   "gpus": 1,
+   "qos": "--qos=boost_qos_dbg --time=00:30:00 --ntasks=1 --gres=gpu:1 --mem=60G",
+   "lines": [
+    "smoke-f3-c2 543716173 /leonardo_work/AIFAC_P02_1675/l2d/src/gm1/starts/xf3/f3-c2.npz /leonardo_work/AIFAC_P02_1675/l2d/runs/gm1/smoke/f3-c2-all.json --n 64 --deep-top 8 --steps 50 --deep-steps 100"
+   ],
+   "submitted": "2026-11-29T13:24:00+0100"
+  },
+  {
+   "batch": "xf3-c2-c3-c4-c5",
+   "id": "65497335",
+   "gpus": 4,
+   "qos": "",
+   "lines": [
+    "f3-c2 543716173 /leonardo_work/AIFAC_P02_1675/l2d/src/gm1/starts/xf3/f3-c2.npz /leonardo_work/AIFAC_P02_1675/l2d/runs/gm1/xf3/f3-c2-all.json",
+    "f3-c3 1528736143 /leonardo_work/AIFAC_P02_1675/l2d/src/gm1/starts/xf3/f3-c3.npz /leonardo_work/AIFAC_P02_1675/l2d/runs/gm1/xf3/f3-c3-all.json",
+    "f3-c4 66907094 /leonardo_work/AIFAC_P02_1675/l2d/src/gm1/starts/xf3/f3-c4.npz /leonardo_work/AIFAC_P02_1675/l2d/runs/gm1/xf3/f3-c4-all.json",
+    "f3-c5 702291891 /leonardo_work/AIFAC_P02_1675/l2d/src/gm1/starts/xf3/f3-c5.npz /leonardo_work/AIFAC_P02_1675/l2d/runs/gm1/xf3/f3-c5-all.json"
+   ],
+   "submitted": "2026-11-29T13:30:08+0100"
+  },
+  {
+   "batch": "xf3-c6-c7-c8-c9",
+   "id": "65497338",
+   "gpus": 4,
+   "qos": "",
+   "lines": [
+    "f3-c6 1075867599 /leonardo_work/AIFAC_P02_1675/l2d/src/gm1/starts/xf3/f3-c6.npz /leonardo_work/AIFAC_P02_1675/l2d/runs/gm1/xf3/f3-c6-all.json",
+    "f3-c7 1351951229 /leonardo_work/AIFAC_P02_1675/l2d/src/gm1/starts/xf3/f3-c7.npz /leonardo_work/AIFAC_P02_1675/l2d/runs/gm1/xf3/f3-c7-all.json",
+    "f3-c8 1563055085 /leonardo_work/AIFAC_P02_1675/l2d/src/gm1/starts/xf3/f3-c8.npz /leonardo_work/AIFAC_P02_1675/l2d/runs/gm1/xf3/f3-c8-all.json",
+    "f3-c9 1744239083 /leonardo_work/AIFAC_P02_1675/l2d/src/gm1/starts/xf3/f3-c9.npz /leonardo_work/AIFAC_P02_1675/l2d/runs/gm1/xf3/f3-c9-all.json"
+   ],
+   "submitted": "2026-11-29T13:30:09+0100"
+  },
+  {
+   "batch": "xf3-c10",
+   "id": "65497339",
+   "gpus": 1,
+   "qos": "--ntasks=1 --gres=gpu:1 --mem=60G",
+   "lines": [
+    "f3-c10 1276090906 /leonardo_work/AIFAC_P02_1675/l2d/src/gm1/starts/xf3/f3-c10.npz /leonardo_work/AIFAC_P02_1675/l2d/runs/gm1/xf3/f3-c10-all.json"
+   ],
+   "submitted": "2026-11-29T13:30:10+0100"
+  }
+ ]
+}
