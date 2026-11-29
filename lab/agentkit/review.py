@@ -100,7 +100,7 @@ def polish_checks(mine):
         nul = f"; BASE null same-basin share {b['null_share_same']:.0%}" if b.get("null_share_same") is not None else ""
         part = (f"polish share of the gain {b['polish_fraction']:.0%}{ci}" if b["polish"] <= 0 and b["valley"] <= 0
                 else "valley changes cost depth" if b["valley"] > 0 else "polish costs depth")
-        msg = (f"{n['id']} d {b['d']:+.3f} = polish {b['polish']:+.3f} + valley change {b['valley']:+.3f} "
+        msg = (f"{n['id']} d {b['d']:+.3f} at {b.get('horizon_s')} s = polish {b['polish']:+.3f} + valley change {b['valley']:+.3f} "
                f"({part}; same basin on {b['n_same']}/{b['n_pairs']} "
                f"pairs, {b['criterion']}{nul})")
         (polish if b["polish"] < b["valley"] else notes).append(msg)

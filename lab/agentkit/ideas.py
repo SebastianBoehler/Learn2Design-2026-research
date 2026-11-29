@@ -163,8 +163,8 @@ def basins_tag(n):
     b = last_basins(n)
     if not b or b.get("d") is None or b.get("share_same") is None:
         return ""
-    return (f"  [polish {b['polish']:+.3f} / valley {b['valley']:+.3f}, same basin {b['share_same']:.0%}, "
-            f"{b['criterion']}]")
+    return (f"  [at {b.get('horizon_s')} s: polish {b['polish']:+.3f} / valley {b['valley']:+.3f}, same basin "
+            f"{b['share_same']:.0%}, {b['criterion']}]")
 
 
 def record_confirm(i, action, batch, reason=""):
