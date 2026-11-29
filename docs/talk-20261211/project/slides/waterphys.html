@@ -1,0 +1,14 @@
+<section id="waterphys">
+<h2>Our best method, step by step</h2>
+<table class="tbl" style="font-size:28px;">
+<tr><th style="width:17%;">When</th><th style="width:45%;">What the method does</th><th style="width:38%;">In the ball picture</th></tr>
+<tr><td>Start</td><td>all ~1,200 library designs, tunings snapped onto resonance</td><td>a ball wherever a solved design lands</td></tr>
+<tr><td>First 30 %</td><td>every start descends on the 10-frequency grid</td><td>all balls roll on the coarse landscape</td></tr>
+<tr><td>At 30 and 38 %</td><td>keep the best 192, then the best 64</td><td>stop following the balls stuck high</td></tr>
+<tr><td>Rest</td><td>descend on the coarse grid, full detail every 24th step</td><td>check the full-detail landscape now and then</td></tr>
+<tr><td>Every 100 s</td><td>the worst 16 restart beside the best 16</td><td style="color:#A51E37;">move stuck balls next to the leaders</td></tr>
+<tr><td>Throughout</td><td>step size falls from 0.2 to 0.02</td><td>smaller and smaller steps</td></tr>
+</table>
+<p class="lead">Each step goes about equally far along every axis, so the balls slip into narrow resonance cracks instead of rolling past them.</p>
+<aside>This is the best method our agent harness found so far, line by line. It starts from every design in the library, with the tunings snapped exactly onto resonance, so every ball starts at the entrance of a crack. For the first 30 percent of the time every ball rolls downhill on the cheap 10-frequency grid. At 30 and 38 percent we stop following all but the best 192, then the best 64. After that the survivors keep descending on the coarse grid and check full detail every 24th step. Every 100 seconds the 16 worst are moved next to the 16 best with a small random kick, so compute flows to the promising valleys. The step size falls slowly. The optimizer, Adam, steps about equally far along every axis rather than straight down the steepest wall, which is why it finds the narrow resonance cracks. On ten held-out topologies it reached −0.63 at 30 minutes; the full four-hour confirmation is running. Versions with random kicks that cool over time (annealed Langevin dynamics) and flooding lost in our first short tries; a fair four-hour test is running.</aside>
+</section>

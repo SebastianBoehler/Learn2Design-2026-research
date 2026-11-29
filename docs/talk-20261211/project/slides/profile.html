@@ -1,0 +1,18 @@
+<section id="profile" class="dark">
+<h2>Software should not be the bottleneck</h2>
+<div class="cols" style="align-items:flex-start;">
+<div class="col" style="flex:1.2;">
+<p class="lead">Profile of the reference, one value-and-gradient call on an A100</p>
+<div style="display:flex; flex-direction:column; gap:20px; margin-top:16px;">
+<div style="display:flex; align-items:center; gap:24px;"><p style="width:300px;">evaluated</p><div class="pop" style="--i:0; width:900px; height:44px; background:#C4C8CF; border-radius:6px;"></div></div>
+<div style="display:flex; align-items:center; gap:24px;"><p style="width:300px;">needed</p><div class="pop" style="--i:1; width:36px; height:44px; background:#A51E37; border-radius:6px;"></div></div>
+</div>
+<p class="small" style="margin-top:12px;">component evaluations: 632,700 evaluated, 24,823 needed (every branch of a switch runs)</p>
+</div>
+<div class="col">
+<div class="card hot rise" style="--i:0; background:#FFFFFF;"><p class="big orange">0.12</p><p>FLOP per byte: memory-bound, 274 GB moved per call</p></div>
+<div class="card rise" style="--i:1; background:#FFFFFF;"><p class="big">25.9 GB</p><p>temporary memory at batch 8; dense LU of 765-wide systems at 50 frequencies, twice</p></div>
+</div>
+</div>
+<aside>After the deadline I looked at this as a computer scientist. The reference spends almost all its time on work it does not need: a switch over 19 component types evaluates every branch, 632,700 evaluations where about 25,000 are needed, and it rebuilds and factorizes dense 765-wide systems at every frequency, twice. The call is memory-bound. Simulation cost decides who can do this research, so the simulator should run at the limits of the hardware, not of the software.</aside>
+</section>

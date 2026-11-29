@@ -1,0 +1,18 @@
+<section id="steering">
+<h2>Human-steered agents, with frozen evidence</h2>
+<div style="display:flex; align-items:stretch; gap:20px;">
+<div class="box hot pop" style="--i:0; width:360px;"><h3>Human</h3><p>directions, decision rules written before a run, reviews</p></div>
+<x-shape kind="arrow-right" style="align-self:center; width:64px; height:32px; background:#C4C8CF;"></x-shape>
+<div class="box pop" style="--i:1; width:340px;"><h3>Agents</h3><p>edit code, launch runs, score, propose</p></div>
+<x-shape kind="arrow-right" style="align-self:center; width:64px; height:32px; background:#C4C8CF;"></x-shape>
+<div class="box pop" style="--i:2; width:340px;"><h3>GPU clusters</h3><p>paired runs on the same topologies and seeds</p></div>
+<x-shape kind="arrow-right" style="align-self:center; width:64px; height:32px; background:#C4C8CF;"></x-shape>
+<div class="box quiet pop" style="--i:3; width:340px;"><h3>Frozen results</h3><p>hashed and logged before anyone analyses them</p></div>
+</div>
+<div class="cols">
+<div class="col reveal fragment"><h3>A narrow path</h3><p>From 10 September to 6 October every campaign tested variants of one incumbent, against it only, at differences of 0.02–0.10 while pair noise was 0.10–0.15.</p></div>
+<div class="col reveal fragment"><h3>The fix</h3><p>The incumbent became a control, and the breadth-to-depth idea was implemented end to end; the agent added the commit step and the decaying-step copy.</p></div>
+<div class="col reveal fragment"><h3 style="color:#A51E37;">Lesson</h3><p>Agents refine what they are handed. Breadth needs a human, a measurement of where the gap is, and controls.</p></div>
+</div>
+<aside>How the research actually ran: I set directions and wrote the decision rules before each run; coding agents edited, launched and scored; every result was frozen with hashes and logs before anyone read it. One honest lesson: for almost four weeks every campaign tested small variants of one incumbent, with effects smaller than the noise. Once the incumbent became a control and the breadth-to-depth picture was built as a pipeline, things moved. Agents refine what they are handed; breadth needs steering.</aside>
+</section>
