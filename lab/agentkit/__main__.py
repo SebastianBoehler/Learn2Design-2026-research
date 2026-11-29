@@ -68,6 +68,11 @@ def _p():
     s.add_argument("--budget", type=int)
     s.add_argument("--flags", default="", help="extra runner flags (runner kind)")
     s.add_argument("--dry-run", action="store_true")
+    s.add_argument("--cluster", default="galvani", help="galvani (default), leonardo or ferranti")
+    rt = run.add_parser("route", help="send a batch's local-queue rows to another cluster (re-plans if it has jobs)")
+    rt.add_argument("batch")
+    rt.add_argument("cluster")
+    rt.add_argument("--reason", required=True)
     for name in ("status", "pull"):
         x = run.add_parser(name)
         x.add_argument("--batch")
@@ -76,13 +81,16 @@ def _p():
     w = run.add_parser("watch", help="pump the queue every --every s until nothing is queued or in flight")
     w.add_argument("--every", type=int, default=300)
     w.add_argument("--max-hours", type=float, default=12.0)
-    run.add_parser("setup")
-    run.add_parser("identity")
+    run.add_parser("setup").add_argument("--cluster", default="galvani")
+    run.add_parser("identity").add_argument("--cluster", default="galvani")
     sc = sub.add_parser("score")
     sc.add_argument("batch")
     sc.add_argument("--record", action="store_true", help="record the score on the batch's node")
     sc.add_argument("--at", type=int, help="score at this objective second of the same runs (horizon-matched noise)")
-    sub.add_parser("noise").add_argument("--at", type=int, help="sigma at this objective second of the null curves")
+    sc.add_argument("--cluster", help="score this cluster's runs (required when a batch spans clusters)")
+    nz = sub.add_parser("noise")
+    nz.add_argument("--at", type=int, help="sigma at this objective second of the null curves")
+    nz.add_argument("--cluster", default="galvani")
     cf = sub.add_parser("confirm")
     cf.add_argument("idea")
     cf.add_argument("--reason", default="")
@@ -152,7 +160,7 @@ def dispatch(a):
         return _run(a)
     if a.cmd == "score":
         from . import score as S
-        r = S.score(a.batch, a.at)
+        r = S.score(a.batch, a.at, a.cluster)
         if a.record:
             stage = r["stage"] if r["horizon_s"] == r["budget"] else f"{r['stage']}@{r['horizon_s']}"
             I.record_result(r["idea"], stage, a.batch, {k: r.get(k) for k in
@@ -161,7 +169,7 @@ def dispatch(a):
         return r, S.text(r) + ("\n  recorded on " + r["idea"] if a.record else "")
     if a.cmd == "noise":
         from . import score as S
-        r = S.noise(a.at)
+        r = S.noise(a.at, a.cluster)
         return r, (f"noise sigma {r['sigma']:.3f} per topology pair at {r.get('horizon_s')} s; null mean "
                    f"{r['null_mean']}; pairs left out (no value by then) {r.get('missing')}; {r['source']}")
     if a.cmd == "confirm":
@@ -221,11 +229,13 @@ def _run(a):
     from . import runs as RU
     if a.sub == "submit":
         r = RU.submit(a.idea, a.method, a.kind, a.stage, a.cases.split(",") if a.cases else None,
-                      [int(x) for x in a.seeds.split(",")] if a.seeds else None, a.budget, a.flags, a.dry_run)
+                      [int(x) for x in a.seeds.split(",")] if a.seeds else None, a.budget, a.flags, a.dry_run,
+                      cluster=a.cluster)
         return r, json.dumps(r, indent=1, default=str)
     if a.sub == "status":
         r = RU.status(a.batch, a.idea)
-        return r, "\n".join(f"{b}: {v['idea']} {v['stage']} {v['budget']} s, {v['n']} jobs {v['states']}"
+        return r, "\n".join(f"{b}: {v['idea']} {v['stage']} {v['budget']} s, {v['n']} jobs {v['states']} "
+                            f"[{','.join(v.get('clusters', []))}]"
                             f"{' DONE' if v['done'] else ''}" for b, v in r.items()) or "no lab batches"
     if a.sub == "prioritize":
         r = RU.prioritize(a.batch)
@@ -233,13 +243,21 @@ def _run(a):
     if a.sub == "watch":
         r = RU.watch(a.every, a.max_hours)
         return r, f"watch ended: {r}"
+    if a.sub == "route":
+        r = RU.route(a.batch, a.cluster, a.reason)
+        return r, json.dumps(r, indent=1)
     if a.sub == "pull":
         r = RU.pull(a.batch, a.idea)
         return r, "\n".join(f"{b} -> {p}" for b, p in r["pulled"].items()) or "nothing to pull"
-    from . import cluster as C
+    from . import backends as BK
+    C = BK.get(a.cluster)
     if a.sub == "setup":
         C.setup()
     r = C.identity()
+    if a.cluster != "galvani":
+        return r, (f"{a.cluster} source_id {r['source_id']}; differences {r['differences'] or 'none'}; engine trees "
+                   f"equal to GS1-G: {r['trees_equal_gs1g']}; venv equal to GS1-G: {r['venv_equal_gs1g']}; executed "
+                   f"sources equal to Galvani lab's: {r['same_as_galvani']}; problems: {C.problems(r) or 'none'}")
     return r, (f"source_id {r['source_id']}; differences {r['differences'] or 'none'}; fused2/dff equal to GS1-G: "
                f"{r['trees_equal_gs1g']}; executed sources equal to HX5's: {r['same_as_hx5']}")
 

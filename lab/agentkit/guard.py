@@ -25,3 +25,9 @@ def own_jobs(jids, registry_jids):
     if stray:
         raise SystemExit(f"refused: job IDs {stray} are not in the lab registry; the toolkit only touches its own jobs")
     return jids
+
+
+def cluster_room(lab_live, our_jobs, lab_cap, user_cap):
+    """Room on an extra cluster: this toolkit's pending-or-running jobs <= lab_cap and all our jobs on that cluster
+    (every campaign, running or pending) <= user_cap."""
+    return max(0, min(lab_cap - lab_live, user_cap - our_jobs))

@@ -49,6 +49,13 @@ GS1G = GAL["engine_source_root"]
 IDENTITY_REF = _p(GAL["source_identity_reference"])
 DEPLOY = {k: _p(v) for k, v in GAL["deploy"].items()}  # remote path -> local file
 ENGINE_TREES = tuple(GAL["engine_trees"])  # copied cluster-side from the engine source root
+_CL = CFG.get("clusters", {})
+CLUSTERS = {k: dict(v, deploy={r: _p(f) for r, f in v["deploy"].items()}) for k, v in _CL.items()
+            if isinstance(v, dict) and "remote_root" in v}  # extra clusters (lab/agentkit/remote.py)
+CLUSTER_REF = _CL.get("reference", {})  # GS1-G engine tree and venv hashes every cluster must reproduce
+ALL_CLUSTERS = ("galvani", *sorted(CLUSTERS))
+ROUTES = DATA / "routes.jsonl"  # batch -> cluster (latest row wins)
+WITHDRAWN = DATA / "withdrawn.jsonl"  # local-queue rows taken out (re-planned on another cluster)
 
 # --- stages -----------------------------------------------------------------------------------------------------
 STAGES = {k: dict(v, seeds=tuple(v["seeds"])) for k, v in CFG["stages"].items()}

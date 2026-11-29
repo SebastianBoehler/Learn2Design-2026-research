@@ -1,4 +1,5 @@
-"""`lab budget`: A100-h booked in every campaign's GPU ledger, this toolkit's share, jobs in flight and the caps."""
+"""`lab budget`: GPU-h booked in every campaign's GPU ledger (A100-h; Ferranti rows are H100-h), this toolkit's share,
+jobs in flight and the caps."""
 import json
 
 from . import cluster as C
@@ -15,7 +16,7 @@ def ledgers():
         except ValueError:
             continue
         rows = d.values() if isinstance(d, dict) else d
-        h = sum(float(r.get("a100_h", 0) or 0) if isinstance(r, dict) else float(r) if isinstance(r, (int, float))
+        h = sum(float(r.get("a100_h", 0) or r.get("h100_h", 0) or 0) if isinstance(r, dict) else float(r) if isinstance(r, (int, float))
                 else 0.0 for r in rows)
         out[str(p.relative_to(P.CAMPAIGN_DATA))] = (round(h, 2), len(d))
     return out
@@ -30,15 +31,24 @@ def run(offline=False):
                caps=dict(galvani_running_all_campaigns=P.GALVANI_CAP, lab_inflight=P.LAB_MAX,
                          leonardo_account=P.LEONARDO_ACCOUNT, confirms_per_idea=P.MAX_CONFIRMS_PER_IDEA))
     if not offline:
-        jobs = [r["job"] for r in RU.registry()]
-        st = C.states(jobs) if jobs else {}
+        st = RU.all_states(errors={})
         RU.write_ledger(st)
         running, pending, names = C.ours()
         res.update(galvani_running=running, galvani_pending=pending, lab_inflight=RU.lab_inflight(st),
                    galvani_by_prefix=_prefixes(names))
+        res["lab_gpu_h_by_cluster"] = _by_cluster()
         res["lab_a100_h"] = round(sum(v["a100_h"] for v in json.loads(P.LEDGER.read_text()).values()), 2) \
             if P.LEDGER.exists() else 0.0
     return res
+
+
+def _by_cluster():
+    out = {}
+    for cl in P.ALL_CLUSTERS:
+        f = P.LEDGER if cl == "galvani" else P.DATA / f"gpu_ledger_{cl}.json"
+        d = json.loads(f.read_text()) if f.exists() else {}
+        out[cl] = round(sum(v.get("a100_h", 0) + v.get("h100_h", 0) for v in d.values()), 2)
+    return out
 
 
 def _prefixes(names):
@@ -54,7 +64,9 @@ def text(r):
     if "galvani_running" in r:
         lines.append(f"Galvani (all our campaigns): running {r['galvani_running']}/{r['caps']['galvani_running_all_campaigns']}"
                      f", pending {r['galvani_pending']}; by name prefix {r['galvani_by_prefix']}")
-        lines.append(f"lab jobs in flight: {r['lab_inflight']}/{r['caps']['lab_inflight']}")
+        lines.append(f"lab jobs in flight (all clusters): {r['lab_inflight']}; Galvani lab share "
+                     f"{r['caps']['lab_inflight']}; lab GPU-h by cluster {r.get('lab_gpu_h_by_cluster')} "
+                     "(Ferranti = H100-h)")
     lines.append(f"Leonardo account: {r['caps']['leonardo_account']} only; confirm calls per idea: "
                  f"{r['caps']['confirms_per_idea']}")
     lines.append(f"all campaign ledgers: {r['all_ledgers_a100_h']} A100-h over {len(r['ledgers'])} files "

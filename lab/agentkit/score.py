@@ -5,11 +5,17 @@ d = mean over topologies of (method - control), each topology averaging its seed
 at 1,200 s; per-topology same-code differences delta, sigma = SD(delta)) once at least 6 pairs exist, otherwise the GS1
 placeholder (same-method spread about 0.1 per case). noise SE = sigma / sqrt(pairs per topology x topologies).
 Verdict wording: "within noise" when the CI contains 0 or |d| < 2 noise SE; never a promotion rule by itself.
+
+Clusters: a batch is scored only against BASE runs on its own cluster (Leonardo and Ferranti need their own BASE
+batches; Ferranti's H100s evaluate faster, so horizon values shift). A batch spanning clusters must name one with
+`cluster`. Off Galvani, sigma comes from two on-cluster BASE batches once they pair on enough topologies; until then
+the Galvani null is transferred and labelled as such.
 """
 import math
 
 import numpy as np
 
+from . import backends as BK
 from . import curves as CV
 from . import paths as P
 from . import runs as RU
@@ -18,9 +24,12 @@ NZ = P.NOISE
 PLACEHOLDER = dict(sigma=NZ["placeholder_sigma"], n=None, null_mean=None, source=NZ["placeholder_source"])
 
 
-def noise(at_s=None):
+def noise(at_s=None, cluster="galvani", stage=None, budget=None):
     """Same-code sigma at the null's budget, or at objective second at_s of the null's curves (horizon-matched).
-    Pairs where either run has no value by at_s are left out and counted in `missing`."""
+    Pairs where either run has no value by at_s are left out and counted in `missing`. Off Galvani: two on-cluster
+    BASE batches of this stage and budget, else the Galvani value marked as transferred."""
+    if cluster != "galvani":
+        return _cluster_noise(at_s, cluster, stage or NZ["stage"], budget or NZ["budget"])
     if at_s is None or at_s == NZ["budget"]:
         ref, null, h = CV.null_values(NZ["ref"]), CV.null_values(NZ["null"]), NZ["budget"]
     else:
@@ -35,19 +44,48 @@ def noise(at_s=None):
                 f"({NZ['null_dir'].relative_to(P.ROOT)})")
 
 
-def control(stage, budget, exclude_batch=None, at_s=None):
-    """{key: [values]} of BASE on this stage and budget: lab BASE batches, plus HX5's screen reference on the screen.
-    With at_s, values are read from the same runs' curves at objective second at_s."""
+def _cluster_noise(at_s, cluster, stage, budget):
+    per = [v for v in _base_batches(stage, budget, cluster, at_s).values() if any(x is not None for x in v.values())]
+    gal = noise(at_s)
+    if len(per) >= 2:
+        a, b = per[0], per[1]
+        topo = {}
+        for k in a:
+            if a.get(k) is not None and b.get(k) is not None:
+                topo.setdefault(k.rsplit("-s", 1)[0], []).append(b[k] - a[k])
+        d = [float(np.mean(x)) for x in topo.values()]
+        if len(d) >= NZ["min_pairs"]:
+            return dict(sigma=float(np.std(d, ddof=1)), n=len(d), null_mean=float(np.mean(d)), horizon_s=at_s or budget,
+                        missing=len(a) - len(d), cluster=cluster,
+                        source=f"{cluster} null: two lab BASE batches, {len(d)} topologies at {at_s or budget} s")
+    return dict(gal, cluster=cluster, transferred=True,
+                source=f"TRANSFERRED from Galvani ({gal['source']}); no {cluster} null with >= {NZ['min_pairs']} "
+                f"topologies yet")
+
+
+def _base_batches(stage, budget, cluster, at_s=None, exclude_batch=None):
+    """{batch: {key: value}} of lab BASE batches of this stage and budget, runs on `cluster` only."""
     out = {}
     for b, rs in RU.batches().items():
         if b == exclude_batch or rs[0]["idea"] != "i000" or rs[0]["stage"] != stage or rs[0]["budget"] != budget:
             continue
-        vals = CV.batch_values(rs) if at_s is None else CV.batch_values_at(rs, at_s)
+        rs = [r for r in rs if r.get("job") and BK.of(r) == cluster]
+        if rs:
+            out[b] = CV.batch_values(rs) if at_s is None else CV.batch_values_at(rs, at_s)
+    return out
+
+
+def control(stage, budget, exclude_batch=None, at_s=None, cluster="galvani"):
+    """{key: [values]} of BASE on this stage, budget and cluster: lab BASE batches (their runs on this cluster only),
+    plus HX5's Galvani screen reference on the Galvani screen. With at_s, values are read from the same runs' curves
+    at objective second at_s."""
+    out = {}
+    for vals in _base_batches(stage, budget, cluster, at_s, exclude_batch).values():
         for k, v in vals.items():
             if v is not None:
                 out.setdefault(k, []).append(v)
-    src = ["lab BASE batches"] if out else []
-    if stage == NZ["stage"] and budget == NZ["budget"]:
+    src = [f"lab BASE batches on {cluster}"] if out else []
+    if cluster == "galvani" and stage == NZ["stage"] and budget == NZ["budget"]:
         vals = CV.null_values(NZ["ref"]) if at_s is None else CV.null_values_at(NZ["ref"], at_s)
         for k, v in vals.items():
             if v is not None:
@@ -78,18 +116,35 @@ def verdict(d, lo, hi, se):
     return "deeper than BASE beyond noise" if d < 0 else "shallower than BASE beyond noise"
 
 
-def score(batch, at_s=None):
-    """Paired score at the budget, or at objective second at_s (< budget) of the same runs' curves. At a horizon,
-    a run with no feasible full-fidelity value yet is reported (`none_by`) and its topology left out of d; the
-    verdict says so. At the budget a missing value still voids the score."""
+def batch_rows(batch, cluster=None):
+    """(cluster, rows) of a batch without withdrawn rows; refuses a batch spanning clusters unless one is named."""
     rs = RU.batches().get(batch)
     if not rs:
         raise SystemExit(f"no batch {batch}")
+    gone = BK.withdrawn()
+    rs = [r for r in rs if (r["batch"], r["key"]) not in gone]
+    where = {(BK.of(r) if r.get("job") else BK.queued_cluster(r)) for r in rs}
+    if cluster is None:
+        if len(where) > 1:
+            raise SystemExit(f"refused: {batch} spans clusters {sorted(where)}; pairs never cross clusters, pass "
+                             "--cluster")
+        cluster = where.pop() if where else "galvani"
+    rs = [r for r in rs if (BK.of(r) if r.get("job") else BK.queued_cluster(r)) == cluster]
+    if not rs:
+        raise SystemExit(f"{batch} has no runs on {cluster}")
+    return cluster, rs
+
+
+def score(batch, at_s=None, cluster=None):
+    """Paired score at the budget, or at objective second at_s (< budget) of the same runs' curves, against BASE on
+    the batch's own cluster. At a horizon, a run with no feasible full-fidelity value yet is reported (`none_by`)
+    and its topology left out of d; the verdict says so. At the budget a missing value still voids the score."""
+    cluster, rs = batch_rows(batch, cluster)
     stage, budget = rs[0]["stage"], rs[0]["budget"]
     if at_s is not None and at_s >= budget:
         at_s = None
     cand = CV.batch_values(rs) if at_s is None else CV.batch_values_at(rs, at_s)
-    ctl, src = control(stage, budget, exclude_batch=batch, at_s=at_s)
+    ctl, src = control(stage, budget, exclude_batch=batch, at_s=at_s, cluster=cluster)
     none_by = None
     if at_s is not None:
         done = {r["key"] for r in rs if CV.curve(P.RAW / r["batch"], r["key"]) is not None}
@@ -97,9 +152,10 @@ def score(batch, at_s=None):
                        base=sorted(k for k in cand if k in done and not ctl.get(k)))
         cand = {k: v for k, v in cand.items() if k in done and v is not None}
     topo, missing, per = paired(cand, ctl)
-    nz = noise(at_s)
+    nz = noise(at_s, cluster, stage, budget)
     vals = list(topo.values())
     res = dict(batch=batch, idea=rs[0]["idea"], stage=stage, budget=budget, horizon_s=at_s or budget, control=src,
+               cluster=cluster,
                noise=nz, n_topologies=len(vals), n_runs=sum(v is not None for v in cand.values()),
                n_planned=len(rs), missing=missing, per_topology=topo, none_by=none_by,
                no_control=[k for k in cand if not ctl.get(k)])
@@ -117,7 +173,8 @@ def score(batch, at_s=None):
 def text(r):
     n = r["noise"]
     hz = "" if r.get("horizon_s", r["budget"]) == r["budget"] else f" at {r['horizon_s']} s"
-    lines = [f"{r['batch']} ({r['idea']}, {r['stage']}, {r['budget']} s{hz}): {r['n_runs']}/{r['n_planned']} runs with a value, "
+    lines = [f"{r['batch']} ({r['idea']}, {r['stage']}, {r['budget']} s{hz}, {r.get('cluster', 'galvani')}): "
+             f"{r['n_runs']}/{r['n_planned']} runs with a value, "
              f"{r['n_topologies']} topologies paired",
              f"  control: {'; '.join(r['control']) or 'none'}",
              f"  noise: sigma {n['sigma']:.3f} per topology pair ({n['source']})"]

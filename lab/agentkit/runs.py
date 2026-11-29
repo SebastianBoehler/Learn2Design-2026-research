@@ -1,17 +1,19 @@
-"""`lab run submit|status|pull`: batches of one method on a stage's cases and seeds, through the Galvani controller.
+"""`lab run submit|status|pull|route`: batches of one method on a stage's cases and seeds, through a cluster's held-submit
+controller (Galvani: cluster.py; Leonardo/Ferranti: remote.py; backends.py routes batches).
 
 `submit` validates the method, stages its exact bytes (content-addressed), appends one row per run to the local
 queue (fused2/data/lab/queue.jsonl) and pumps. `pump` (also run by `status`) moves queued runs into Slurm only while
 our running Galvani jobs (all campaigns) + lab jobs pending in Slurm stay <= 36 and lab's own pending-or-running jobs
-<= LAB_MAX. Submitted jobs are appended to runs.jsonl (batch, idea, stage, method sha, case, seeds, budget, job,
-source identity). Raw results go to fused2/data/lab/raw/<batch>/; A100-h to gpu_ledger_galvani.json.
+<= LAB_MAX; on an extra cluster while lab's jobs there <= its lab_max_inflight and all our jobs there <= its
+user_job_cap. Submitted jobs are appended to runs.jsonl (batch, idea, stage, method sha, case, seeds, budget, job,
+cluster, source identity). Raw results go to fused2/data/lab/raw/<batch>/; GPU-h to gpu_ledger_<cluster>.json.
 """
 import ast
 import json
 import time
 from pathlib import Path
 
-from . import cluster as C
+from . import backends as BK
 from . import guard
 from . import ideas as I
 from . import paths as P
@@ -45,7 +47,7 @@ def _order():
 
 
 def queued():
-    done = {(r["batch"], r["key"]) for r in registry()}
+    done = {(r["batch"], r["key"]) for r in registry()} | BK.withdrawn()
     q = [q for q in P.read_jsonl(P.QUEUE) if (q["batch"], q["key"]) not in done]
     rank = {b: i for i, b in enumerate(_order())}
     return sorted(q, key=lambda r: rank.get(r["batch"], len(rank)))  # stable: FIFO within and after priorities
@@ -109,7 +111,7 @@ def plan(stage, cases=None, seeds=None):
 
 
 def submit(idea, method=None, kind="search", stage="screen", cases=None, seeds=None, budget=None, flags="",
-           dry=False, _confirm_ok=False):
+           dry=False, _confirm_ok=False, cluster="galvani"):
     if stage == "confirm" and not _confirm_ok:
         raise SystemExit("the confirm stage is reached only through `lab confirm` (limited calls per idea)")
     ns = I.nodes()
@@ -125,50 +127,28 @@ def submit(idea, method=None, kind="search", stage="screen", cases=None, seeds=N
     ident = I.code_identity(method)
     budget = int(budget or P.STAGES[stage]["budget"])
     rows = plan(stage, cases, seeds)
-    batch = f"b{len(batches()) + 1:03d}-{idea}-{stage}"
+    B = BK.get(cluster)
+    batch = f"b{len(batches()) + 1:03d}-{idea}-{stage}{BK.suffix(cluster)}"
     names = [guard.name_ok(f"{batch}-{k}") for k, *_ in rows]
     if dry:
-        return dict(batch=batch, runs=[r[0] for r in rows], budget=budget, method=ident, dry_run=True, names=names)
+        return dict(batch=batch, runs=[r[0] for r in rows], budget=budget, method=ident, dry_run=True, names=names,
+                    cluster=cluster)
     if idea != "i000" and (ns[idea].get("method") or {}).get("sha256") != ident["sha256"]:
         I.set_method(idea, method, kind)  # the node records the exact bytes that run
-    src = C.identity()
-    if src["differences"]:
-        raise SystemExit(f"remote sources differ from this checkout: {src['differences']}; run `lab run setup`")
+    src = checked_identity(cluster)
     rel = f"methods/{ident['sha256'][:12]}-{method.name}"
-    C.stage_method(rel, method)
+    B.stage_method(rel, method)
     for key, case, topo, oseed in rows:
         P.append_jsonl(P.QUEUE, dict(batch=batch, idea=idea, stage=stage, kind=kind, method=ident["path"],
                                      method_sha256=ident["sha256"], method_remote=rel, key=key, case=case,
                                      topology_seed=topo, optimizer_seed=oseed, budget=budget, flags=flags,
-                                     source_id=src["source_id"], same_as_hx5=src["same_as_hx5"], queued_utc=I.now()))
+                                     source_id=src["source_id"], same_as_hx5=src["same_as_hx5"], queued_utc=I.now(),
+                                     cluster=cluster))
     if idea != "i000" and ns[idea]["status"] == "proposed":
         I.status(idea, "screening", f"batch {batch} submitted")
     p = pump()
     return dict(batch=batch, runs=[r[0] for r in rows], budget=budget, method=ident, submitted=p["submitted"],
-                still_queued=p["queued"], room=p["room"])
-
-
-def pump(st=None):
-    """Submit queued runs into the free room; returns what went in."""
-    q = queued()
-    if not q:
-        return dict(submitted=[], queued=0, room=None)
-    jobs = [r["job"] for r in registry()]
-    st = st if st is not None else (C.states(jobs) if jobs else {})
-    live = [j for j in jobs if st.get(j, ("PENDING",))[0] not in TERMINAL]
-    lab_pending = sum(1 for j in live if st.get(j, ("PENDING",))[0] == "PENDING")
-    running, _pending, _ = C.ours()
-    room = guard.galvani_room(running + lab_pending, len(live))
-    sent = []
-    for r in q[:room]:
-        jid, msha = C.submit(f"{r['batch']}-{r['key']}", r["key"], r["kind"], r["method_remote"], r["topology_seed"],
-                             r["optimizer_seed"], r["budget"], r["batch"], wall(r["budget"]), r["flags"])
-        rec = dict(r, job=jid, cluster="galvani", submitted_utc=I.now(), remote_method_sha256=msha)
-        P.append_jsonl(P.RUNS, rec)
-        sent.append(jid)
-        if msha != r["method_sha256"]:
-            raise SystemExit(f"staged method hash {msha} != planned {r['method_sha256']}; job {jid} recorded, stop")
-    return dict(submitted=sent, queued=len(q) - len(sent), room=room)
+                still_queued=p["queued"], room=p["room"], cluster=cluster)
 
 
 def select(batch=None, idea=None):
@@ -180,60 +160,101 @@ def select(batch=None, idea=None):
 
 
 def lab_inflight(st):
-    return sum(1 for r in registry() if st.get(r["job"], ("PENDING",))[0] not in TERMINAL) + len(queued())
+    return sum(1 for r in registry() if (BK.state(r, st) or ("PENDING",))[0] not in TERMINAL) + len(queued())
 
 
-def status(batch=None, idea=None, do_pump=True):
-    jids = [r["job"] for r in registry()]
-    st = C.states(jids) if jids else {}
+def status(batch=None, idea=None, do_pump=True, errors=None):
+    """Batch states on every cluster (and a pump). With `errors` (a dict), a cluster whose query fails is reported
+    there and skipped; without it the failure is raised."""
+    st = all_states(errors=errors)
     write_ledger(st)
-    pumped = pump(st) if do_pump else None
+    pumped = pump(st, errors=errors) if do_pump else None
     if pumped and pumped["submitted"]:
-        jids = [r["job"] for r in registry()]
-        st = C.states(jids)
+        st = all_states(errors=errors)
     out = {}
     for b, rs in select(batch, idea).items():
-        cnt = {}
+        cnt, cls = {}, set()
         for r in rs:
-            s = st.get(r["job"], ("?",))[0] if r.get("job") else "QUEUED-LOCAL"
+            if r.get("job"):
+                s, cl = (BK.state(r, st) or ("?",))[0], BK.of(r)
+            else:
+                s, cl = "QUEUED-LOCAL", BK.queued_cluster(r)
+            if (r["batch"], r["key"]) in BK.withdrawn():
+                s = "WITHDRAWN"
+            cls.add(cl)
             cnt[s] = cnt.get(s, 0) + 1
         out[b] = dict(idea=rs[0]["idea"], stage=rs[0]["stage"], budget=rs[0]["budget"], n=len(rs), states=cnt,
-                      done=all(r.get("job") and st.get(r["job"], ("?",))[0] in TERMINAL for r in rs))
+                      clusters=sorted(cls),
+                      done=all(r.get("job") and (BK.state(r, st) or ("?",))[0] in TERMINAL for r in rs))
     return out
 
 
 def write_ledger(st):
-    old = json.loads(P.LEDGER.read_text()) if P.LEDGER.exists() else {}
+    """GPU-h (Slurm elapsed x 1 GPU) per cluster: gpu_ledger_galvani.json (a100_h, unchanged layout),
+    gpu_ledger_leonardo.json (a100_h), gpu_ledger_ferranti.json (h100_h). Returns lab A100-h on Galvani."""
+    led = {}
+    for cl in P.ALL_CLUSTERS:
+        f = P.LEDGER if cl == "galvani" else P.DATA / f"gpu_ledger_{cl}.json"
+        led[cl] = (f, json.loads(f.read_text()) if f.exists() else {})
     for r in registry():
-        if r["job"] in st:
-            s, el, node = st[r["job"]]
-            old[r["job"]] = dict(batch=r["batch"], name=r["key"], state=s, elapsed=el, node=node,
-                                 a100_h=round(C.secs(el) / 3600, 3))
+        s = BK.state(r, st)
+        if s is None:
+            continue
+        cl = BK.of(r)
+        st_, el, node = s
+        h = round(BK.get(cl).secs(el) / 3600, 3)
+        row = dict(batch=r["batch"], name=r["key"], state=st_, elapsed=el, node=node)
+        row["h100_h" if BK.gpu(cl) == "H100" else "a100_h"] = h
+        if cl != "galvani":
+            row["cluster"] = cl
+        led[cl][1][r["job"]] = row
     P.DATA.mkdir(parents=True, exist_ok=True)
-    P.LEDGER.write_text(json.dumps(old, indent=1, sort_keys=True))
-    return sum(v["a100_h"] for v in old.values())
+    for cl, (f, d) in led.items():
+        if d or f.exists():
+            f.write_text(json.dumps(d, indent=1, sort_keys=True))
+    return sum(v.get("a100_h", 0) for v in led["galvani"][1].values())
 
 
-def watch(every=300, max_hours=12.0, sleep=time.sleep, clock=time.time):
-    """Pump until the local queue is empty and every lab job is terminal (or max_hours pass); prints one line per tick.
-    A failing cluster query (e.g. SSH re-auth) ends the watch instead of retrying silently."""
-    t0, ticks = clock(), 0
+def watch(every=300, max_hours=12.0, sleep=time.sleep, clock=time.time, max_fail_ticks=6):
+    """Pump every cluster until the local queue is empty and every lab job is terminal (or max_hours pass); one line
+    per tick. A cluster whose query fails (e.g. SSH re-auth) is skipped that tick; the watch ends when every cluster
+    with lab work has failed for max_fail_ticks consecutive ticks."""
+    t0, ticks, fails = clock(), 0, 0
     while True:
         ticks += 1
-        st = status()
+        err = {}
+        st = status(errors=err)
         live = sum(1 for v in st.values() if not v["done"])
-        print(time.strftime("%H:%M:%S"), f"queued {len(queued())}, batches not done {live}", flush=True)
-        if not queued() and live == 0:
+        q = queued()
+        per = {}
+        for r in q:
+            c = BK.queued_cluster(r)
+            per[c] = per.get(c, 0) + 1
+        print(time.strftime("%H:%M:%S"), f"queued {len(q)} {per}, batches not done {live}",
+              f"errors {sorted(err)}: {list(err.values())[:1]}" if err else "", flush=True)
+        if not q and live == 0:
             return dict(ticks=ticks, reason="all done")
+        used = {BK.of(r) for r in registry()} | set(per)
+        fails = fails + 1 if err and used <= set(err) else 0
+        if fails >= max_fail_ticks:
+            return dict(ticks=ticks, reason=f"every cluster failing: {err}")
         if clock() - t0 > max_hours * 3600:
             return dict(ticks=ticks, reason="max hours")
         sleep(every)
 
 
 def pull(batch=None, idea=None):
-    got = {}
-    for b in select(batch, idea):
-        C.pull(b, P.RAW / b)
-        got[b] = str(P.RAW / b)
-    status(batch, idea)
-    return dict(pulled=got, at=time.strftime("%H:%M:%S"))
+    """Fetch raw results of each batch from every cluster it has jobs on (a cluster with no output yet is noted)."""
+    got, missing = {}, {}
+    for b, rs in select(batch, idea).items():
+        for cl in sorted({BK.of(r) for r in rs if r.get("job")}):
+            try:
+                BK.get(cl).pull(b, P.RAW / b)
+                got[b] = str(P.RAW / b)
+            except (RuntimeError, OSError) as e:
+                missing[f"{b}@{cl}"] = str(e)[:200]
+    status(batch, idea, errors={})
+    return dict(pulled=got, failed=missing, at=time.strftime("%H:%M:%S"))
+
+
+from .pumping import all_states, checked_identity, pump, route  # noqa: E402,F401  (pumping imports this module)

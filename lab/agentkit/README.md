@@ -70,9 +70,17 @@ full-fidelity value before its hand-over at 0.40 of the budget, so it shows noth
   no-clobber ledger, `scontrol` verification, then release of that job only (`docs/operations/mlcloud.md`).
 - **Source identity.** Every run records its method sha256, git commit and diff hash, and the remote source
   identity. Methods are staged content-addressed (`methods/<sha12>-<name>`).
-- **GPU accounting.** A100-h (Slurm elapsed × 1 GPU) go to `fused2/data/lab/gpu_ledger_galvani.json`. Leonardo is
-  not wired into `run submit`. If you add it, use only account `aifac_p02_1675`, never `1636`; `guard.leonardo_account`
-  enforces this.
+- **GPU accounting.** GPU-h (Slurm elapsed × 1 GPU) go to `fused2/data/lab/gpu_ledger_<cluster>.json` (Galvani and
+  Leonardo A100-h, Ferranti H100-h).
+- **Clusters.** `lab run submit ... --cluster leonardo|ferranti` and `lab run route <batch> <cluster> --reason ...`
+  send runs to Leonardo (`aifac_p02_1675` only, never `1636`; `guard.leonardo_account` and the controller enforce it)
+  or Ferranti (H100). Both use `lab/agentkit/slurm/submit.sh` with the cluster's literal `cluster.env` (the same
+  held-submit steps as Galvani), byte copies of GS1-G's engine trees and a venv whose pip freeze equals GS1-G's
+  (`lab run identity --cluster C` refuses otherwise). Each extra cluster is pumped within its own caps
+  (`clusters.*.lab_max_inflight`, `user_job_cap`). Routing a batch that already has jobs re-plans it as a new batch on
+  the target cluster, so a batch never mixes clusters. `lab score` pairs a batch only with BASE runs on its own
+  cluster: an extra cluster needs its own BASE batches (two give its own noise sigma; until then the Galvani sigma is
+  used and labelled TRANSFERRED). Ferranti's H100s evaluate faster, so its horizon values are not Galvani's.
 - **Holdout limit.** `lab confirm` allows at most 2 confirm calls per idea. It needs a recorded screen score with
   d < 0 (or `--force` with a logged reason), and every request is logged in the tree before anything is submitted.
 - **No external services and no Codabench.** Send no embargoed code to external services other than your own model.
