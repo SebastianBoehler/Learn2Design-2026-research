@@ -16,8 +16,8 @@ F2 = ROOT / ".journal/day-review-20261011/fused2"
 DATA = F2 / "data/hx5-20261129"
 GS1G = "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g"
 R = "/mnt/lustre/work/gehler/gfh527/learn2design/sb/hx5"
-CAP = 36            # all our Galvani jobs, every campaign (owner)
-HX5_MAX = 32        # HX5's own share, leaves room for GM1
+CAP = 36            # our RUNNING Galvani jobs, every campaign (owner, November 29: the cap is on concurrent jobs)
+HX5_MAX = 32        # HX5's own queued-or-running share
 CT1_FILES = ("algo.py", "policy.py", "global_phase.py", "runner.py")
 HX1_FILES = ("context.py", "sandbox.py")
 _LOCK = threading.Lock()
@@ -69,8 +69,8 @@ def identity():
 
 
 def mine():
-    """Number of our Galvani jobs (every campaign) in the queue."""
-    out = ssh("squeue -u $USER -h -o %i")
+    """Number of our running Galvani jobs (every campaign); pending jobs do not count against the cap."""
+    out = ssh("squeue -u $USER -h -t RUNNING -o %i")
     return len([l for l in out.split() if l.strip()])
 
 
