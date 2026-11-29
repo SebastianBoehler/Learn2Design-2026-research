@@ -119,3 +119,9 @@ with the cached low-fi engine and refines). Results go to the launch record belo
   18 lanes = jobs 3176677–3176688 (the 12 calibration runs) and 3176689–3176694 (C58 and SPLIT draw 1 on R4 c1–c3).
   At launch HX5 had 32 Galvani jobs (9 running) and GM1 one, so Slurm holds the excess above our 36-job cap.
   PE lines go in with `lab/gx1/galvani/insert.sh` (after the pointer, under the queue lock) once λ is committed here.
+- *λ fixed, November 29, ~16:50 CET (before any PE run on R4; no R4 result read):* calibration jobs 3176677–3176688,
+  all `success` (`raw/cal/`, `cal-readout.txt`). Mean best at 240 min over R3 c1–c4: λ 0.01 −0.727, λ 0.03 −0.703,
+  λ 0.1 −0.634 (dev depth falls as the term's weight rises). **λ = 0.01.** At 0.01 the PE hand-over pick shared 14–15
+  of 16 rows with the merit pick and changed the commit rows in 1 of 4 runs; at 0.1 it shared 7–12 and changed them in
+  all four. Every calibration run committed at the 0.40 hand-over. PE R4 lines: `plan/r4-pe.txt` (20), inserted
+  after the queue pointer with `insert.sh`.
