@@ -1,0 +1,48 @@
+{
+ "_doc": "HX6 study constants (docs/research/2026-11-30-hx6-protocol.md). Changing a value after round 1 of any arm is a protocol deviation and must be logged in the result doc.",
+ "study": "hx6-20261130",
+ "worktree_root": "~/Documents/GitHub/l2d-hx6",
+ "archive_dir": ".journal/day-review-20261011/fused2/data/hx6-20261130",
+ "rounds": 10,
+ "model": "claude-opus-5-5",
+ "quota": {
+  "screen_runs": 12,
+  "screen_budget": 1200,
+  "smoke_runs": 4,
+  "smoke_max_budget": 300,
+  "seeds": [1]
+ },
+ "read_at_s": [300, 1200],
+ "primary_at_s": 300,
+ "seed_base_batches": {
+  "leonardo": ["b012-i000-screen-leo", "b014-i000-screen-leo"],
+  "galvani": []
+ },
+ "arm_kinds": {
+  "fresh": {"persistent": false, "microscope": true, "self_edit": false},
+  "persistent": {"persistent": true, "microscope": true, "self_edit": false},
+  "plain": {"persistent": true, "microscope": false, "self_edit": false},
+  "selfedit": {"persistent": true, "microscope": true, "self_edit": true}
+ },
+ "arms": {
+  "A1": {"kind": "fresh", "block": 1, "cluster": "leonardo", "cap": 10},
+  "B1": {"kind": "persistent", "block": 1, "cluster": "leonardo", "cap": 10},
+  "C1": {"kind": "plain", "block": 1, "cluster": "leonardo", "cap": 10},
+  "A2": {"kind": "fresh", "block": 2, "cluster": "galvani", "cap": 5},
+  "B2": {"kind": "persistent", "block": 2, "cluster": "galvani", "cap": 5},
+  "C2": {"kind": "plain", "block": 2, "cluster": "galvani", "cap": 5},
+  "Bp1": {"kind": "selfedit", "block": 1, "cluster": "leonardo", "cap": 10, "optional": true}
+ },
+ "compaction_window_tokens": 400000,
+ "blocked_full": [["run", "setup"], ["run", "route"], ["confirm"], ["atlas", "build"], ["atlas", "record-wrap"]],
+ "plain_remove": [
+  "lab/agentkit/review.py", "lab/agentkit/basins.py", "lab/agentkit/explore.py", "lab/agentkit/convergence.py",
+  "lab/agentkit/score.py", "lab/agentkit/design.py", "lab/agentkit/gap.py", "lab/agentkit/confirm.py",
+  "lab/agentkit/README.md", "lab/atlas", ".claude/skills/l2d-research"
+ ],
+ "all_remove": [
+  "docs/research/2026-11-30-hx6-protocol.md", "lab/hx6/probes.json", "lab/hx6/probes.py", "lab/hx6/metrics.py",
+  "lab/hx6/transcript.py", "lab/hx6/rounds.py", "lab/hx6/setup_arm.py", "lab/hx6/analysis.py", "lab/hx6/README.md", "lab/hx6/briefs.py", "lab/hx6/__main__.py",
+  "lab/tests/test_hx6_study.py", "lab/tests/test_hx6_transcript.py", "lab/tests/test_hx6_probes.py"
+ ]
+}

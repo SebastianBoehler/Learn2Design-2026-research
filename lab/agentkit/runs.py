@@ -129,7 +129,7 @@ def submit(idea, method=None, kind="search", stage="screen", cases=None, seeds=N
     budget = int(budget or P.STAGES[stage]["budget"])
     rows = plan(stage, cases, seeds)
     B = BK.get(cluster)
-    batch = f"b{len(batches()) + 1:03d}-{idea}-{stage}{BK.suffix(cluster)}"
+    batch = f"{P.BATCH_PREFIX}b{len(batches()) + 1:03d}-{idea}-{stage}{BK.suffix(cluster)}"
     names = [guard.name_ok(f"{batch}-{k}") for k, *_ in rows]
     record = REC.default() if record is None else bool(record)  # recorder setting (lab/agentkit/recording.py)
     if dry:

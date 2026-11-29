@@ -43,6 +43,7 @@ LEONARDO_ACCOUNT = CFG["leonardo"]["account"]
 FORBIDDEN_ACCOUNTS = tuple(CFG["leonardo"]["forbidden_accounts"])
 PROTECTED = tuple(CFG["protected_job_fragments"])  # job-name fragments we never submit, query or touch
 JOB_PREFIX = GAL["job_prefix"]
+BATCH_PREFIX = CFG.get("batch_prefix", "")  # namespaces sharing a remote root (HX6 arms) keep batch names apart
 MAX_CONFIRMS_PER_IDEA = CFG["max_confirms_per_idea"]
 REMOTE = GAL["remote_root"]
 GS1G = GAL["engine_source_root"]
