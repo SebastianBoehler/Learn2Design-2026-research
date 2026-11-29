@@ -1,0 +1,118 @@
+"""R2 search methods (lab/r2): sandbox-clean, run to the budget on a fake context, use both fidelities in the
+hand-over frame, and niche's clearing keeps k distinct indices with spread lock patterns."""
+import importlib.util
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "lab/hx1"))
+sys.path.insert(0, str(ROOT / "lab/hx3"))
+sys.path.insert(0, str(ROOT / "lab/hx4"))
+import budget as BG  # noqa: E402
+from sandbox import check  # noqa: E402
+
+R2 = ROOT / "lab/r2"
+METHODS = ["ffhand", "ffhead", "niche", "wide"]
+DIM = 12
+
+
+def load(name):
+    spec = importlib.util.spec_from_file_location(f"r2_{name}", R2 / f"{name}.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def fake_ctx(eval_budget=20000.0, n_lib=1500):
+    calls = []
+    tm = np.array([i % 3 == 0 for i in range(DIM)])
+    lb = np.where(tm, -360.0, 0.0)
+    ub = np.where(tm, 360.0, 1.0)
+    target = np.linspace(-0.8, 0.8, DIM)
+
+    def merit(z, off):
+        return np.sum((np.tanh(z) - target) ** 2, axis=1) - 1.0 + off, 2 * (np.tanh(z) - target) / np.cosh(z) ** 2
+
+    def vg(z):
+        calls.append("full")
+        return merit(z, 0.0)
+
+    def lowfi(nf):
+        def g(z):
+            calls.append(f"low{nf}")
+            return merit(z, 0.01)
+        return g
+    rng = np.random.default_rng(0)
+    lib = [dict(kv=rng.uniform(lb, ub)) for _ in range(n_lib)]
+    clock = BG.EvalBudgetClock(0.0, eval_budget, 10.0)
+    ctx = BG.Context3(vg, 64, clock, [f"k{i}" for i in range(DIM)], ["tuning" if t else "mass" for t in tm],
+                      [None] * DIM, lb, ub, "T", lib, lambda kv, keys, lb, ub: np.asarray(kv), 7, lowfi, None,
+                      lowfi_cost={5: 0.1, 10: 0.2, 25: 0.5})
+    return ctx, calls
+
+
+@pytest.mark.parametrize("name", METHODS)
+def test_sandbox_clean(name):
+    assert check((R2 / f"{name}.py").read_text()) is None
+
+
+@pytest.mark.parametrize("name", METHODS)
+def test_runs_to_budget_with_both_fidelities(name):
+    ctx, calls = fake_ctx()
+    try:
+        load(name).search(ctx)
+    except BG.BudgetExhausted:
+        pass
+    assert np.isfinite(ctx.clock.best)
+    assert calls[0] == "full"  # full fidelity from the first call
+    assert {"full", "low10"} <= set(calls)
+
+
+def test_clear_keeps_distinct_patterns():
+    m = load("niche")
+    rng = np.random.default_rng(1)
+    tm = np.array([True] * 8 + [False] * 4)
+    base = rng.choice([-6.0, 6.0], size=(4, 8))  # four routing patterns
+    z = np.concatenate([np.repeat(base, 25, 0), rng.normal(size=(100, 4))], 1)
+    score = rng.normal(size=100)
+    score[:25] -= 5.0  # pattern 0 dominates the loss order
+    idx = m.clear(z, score, 16, tm)
+    assert len(idx) == 16 and len(set(idx.tolist())) == 16
+    pats = {tuple(np.sign(z[i, :8])) for i in idx}
+    assert len(pats) == 4  # top-16 by loss would be pattern 0 only
+
+
+def load_lowband():
+    spec = importlib.util.spec_from_file_location("r2_lowband", R2 / "lowband_runner.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def test_lowband_method_changes_only_the_race_grid():
+    lb = load_lowband()
+    for n in lb.GRIDS:
+        code = lb.method_code(n)
+        assert code.replace(f"    FID = {n}  # lowband_runner grid\n", "    FID = 10\n") == lb.BASE_CODE
+    assert lb.pop_grid(["--a", "1", "--lb-grid", "9", "--b"]) == (9, ["--a", "1", "--b"])
+    assert lb.GRIDS[6].max() == pytest.approx(108.0) and (lb.GRIDS[9] <= 108.01).sum() == 5
+
+
+def test_lowband_grid_reaches_the_target_and_leaves_50_alone():
+    pytest.importorskip("dfbench")
+    from dfbench.problems.base_problem import OpticalSetupProblem
+    from dfbench.problems.uifo.uifo_problem import UIFOProblem
+    lb = load_lowband()
+    orig = OpticalSetupProblem.__init__
+    try:
+        lb.patch_problem({6: lb.GRIDS[6]})
+        p6 = UIFOProblem(size=3, topology_seed=687369548, n_frequencies=6)
+        p50 = UIFOProblem(size=3, topology_seed=687369548, n_frequencies=50)
+    finally:
+        OpticalSetupProblem.__init__ = orig
+    assert np.allclose(np.asarray(p6._frequencies), lb.GRIDS[6])
+    assert np.asarray(p6._target_sensitivities).shape[-1] == 6
+    assert np.asarray(p50._frequencies).max() == pytest.approx(5000.0)
