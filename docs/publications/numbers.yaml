@@ -1,0 +1,36 @@
+# Canonical numbers for all outward outputs. D = .journal/day-review-20261011/fused2/data
+# embargo: challenge = SPRIND embargo (challenge results, designs, scores, seeds); public = may appear now.
+# verified: date it was checked against the source.
+
+competition:
+  rank: {value: "13 of 110", source: "docs/research/2026-10-30-final-round-gap.md", embargo: challenge, verified: 2026-11-29}
+  ours_final_4h: {value: -0.418, sem: 0.055, n: 10, source: "docs/research/2026-10-30-final-round-gap.md:12-15", embargo: challenge, verified: 2026-11-29}
+  first_place_4h: {value: -0.935, sem: 0.015, who: seament, embargo: challenge, source: "figs_right.py SER (organizer data)", verified: 2026-11-29}
+  second_place_4h: {value: -0.915, who: asuka, embargo: challenge, source: "figs_right.py SER", verified: 2026-11-29}
+  third_place_4h: {value: -0.904, who: wzyfromhust, embargo: challenge, source: "figs_right.py SER", verified: 2026-11-29}
+  gap_at_1h: {value: 0.61, note: "ours -0.178 vs seament -0.783 at 60 min; official pre-4h checkpoints are upper bounds", embargo: challenge, verified: 2026-11-29}
+  teams_below_zero: {value: "24 of 110", source: "docs/research/2026-10-30-final-round-gap.md:14-15", embargo: challenge}
+
+transfer:
+  library: {designs: 278, entries_with_rotations: 800, cap_per_topology: 203, source: "submitted code; deck funnel notes", embargo: challenge, verified: 2026-11-29}
+  lock_share: {value: "81% of tunings within 0.01 deg of k*180 deg", n: "20 checked library designs", source: "docs/research/2026-11-01-pf1-design.md:22", embargo: challenge, verified: 2026-11-29}
+  lock_width: {value: "< 0.1 deg", note: "arm HWHM ~7 Hz ~ 0.03 deg tuning; 0.01 deg is the census tolerance", source: ".journal/day-review-20261011/handoff-research/physics-limits.md", embargo: challenge}
+  resonance_closes_gap: {value: 0.68, ci: [0.60, 0.76], n: "20 topologies, 1,500 steps", source: "docs/research/2026-11-02-pf1-result.md:19", embargo: challenge, verified: 2026-11-29}
+
+faster_solver:
+  r4_rerun: {from: -0.418, to: -0.549, delta: -0.131, ci: [-0.24, -0.01], wins: "8 of 10", evals: "about 22x", hardware: "H100 (Ferranti), 4 h", source: "docs/research/2026-10-30-final-round-gap.md:35-37", embargo: challenge, verified: 2026-11-29}
+  r3_eval_set: {from: -0.419, to: -0.581, evals: "about 13x", wins: "10 of 10", source: "technical_report report.tex:175-177 (to re-verify)", embargo: challenge}
+  share_of_gap: {value: "about a quarter", note: "0.131 of 0.517; CI spans roughly 2-46% of the gap"}
+
+coarse_first:
+  r4_30min: {coarse_first: -0.561, rerun: -0.442, delta: -0.119, ci: [-0.157, -0.081], wins: "10 of 10", hardware: "fast solver, A100 (Leonardo)", source: "D/gs1-20261128/readout.txt:30-38", embargo: challenge, verified: 2026-11-29}
+  r4_4h: {delta: -0.079, ci: [-0.181, 0.020], wins: "7 of 10", source: "docs/research/2026-11-29-gs1-result.md:46", embargo: challenge, verified: 2026-11-29}
+  held_out_30min: {coarse_first: -0.625, rerun: -0.401, delta: -0.224, ci_approx: [-0.38, -0.10], median: -0.15, wins: "9 of 10", note: "CI from per-case bootstrap, not a frozen readout; one case dominates", source: "D/hx3-20261128/readout-final.txt:39-40", embargo: challenge, verified: 2026-11-29}
+  coarse_grid: {frequencies: "10 of 50", cost: 0.20, spearman_min: 0.993, n: "4 topologies x 192 designs", source: "docs/research/2026-11-27-hx3-checks.md:50-54", embargo: challenge}
+  official_30min: {value: -0.052, note: "stock solver, H100, upper bound", embargo: challenge}
+
+physics:
+  deep_design_mechanism: {value: "two or more 4 km arms in series near 3.5 MW; 0.01 kg mirrors give internal ponderomotive squeezing; injected squeezing barely matters", source: "physics-limits.md (Oct 12 mass ablations)", embargo: challenge}
+  power_limits: {coated: "3.5 MW", uncoated: "2 kW", detector: "10 mW", source: "docs/dfbench_overview.md", embargo: public}
+
+difo: {}  # filled by the difo preprint workstream from differometor-fast/docs/preprint/data (public setups only)
