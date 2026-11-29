@@ -1,0 +1,31 @@
+starts: n 10, mean -0.6860
+
+== change of best against the start (paired over cases) ==
+  P 50 min             n 10  mean best -0.7167  delta -0.031 (-0.048 to -0.016)  deeper 10/10
+  P 100 min            n 10  mean best -0.7248  delta -0.039 (-0.059 to -0.021)  deeper 10/10
+  P 150 min            n 10  mean best -0.7282  delta -0.042 (-0.063 to -0.025)  deeper 10/10
+  R x2 all 50 min      n 10  mean best -0.7943  delta -0.108 (-0.124 to -0.093)  deeper 10/10
+  R x2 all 100 min     n 10  mean best -0.8086  delta -0.123 (-0.143 to -0.104)  deeper 10/10
+  Rh x2 hard 50 min    n 10  mean best -0.7598  delta -0.074 (-0.095 to -0.053)  deeper 10/10
+  Rh x2 hard 100 min   n 10  mean best -0.7697  delta -0.084 (-0.104 to -0.065)  deeper 10/10
+  R->P (148 min)       n 10  mean best -0.7268  delta -0.041 (-0.060 to -0.023)  deeper 10/10
+  H hop 50 min         n 10  mean best -0.7135  delta -0.027 (-0.046 to -0.013)  deeper 10/10
+
+== equal-compute contrasts (paired over cases with both) ==
+  R->P (148 min) - P 150 min: n 10  +0.001 (-0.002 to +0.006)  first deeper 5/10
+  H hop 50 min - P 50 min: n 10  +0.003 (-0.002 to +0.011)  first deeper 4/10
+  R x2 all 100 min - P 100 min: n 10  -0.084 (-0.093 to -0.074)  first deeper 10/10
+  Rh x2 hard 100 min - P 100 min: n 10  -0.045 (-0.058 to -0.029)  first deeper 9/10
+  P 150 min - P 50 min: n 10  -0.012 (-0.017 to -0.007)  first deeper 10/10
+
+== diagnostics at the OFFICIAL limits (CPU reference simulator) ==
+  start                n 10 feas 10  at 3.5 MW 4.0  >3.5 MW 0.0  >1 MW 7.2  max 3.47 MW  soft@lim 3.4  lock 0.73  legs>3MW 2.5  series 0.80  sens -0.686
+  P 50 min             n 10 feas 10  at 3.5 MW 3.8  >3.5 MW 0.0  >1 MW 7.2  max 3.49 MW  soft@lim 3.5  lock 0.66  legs>3MW 2.5  series 0.80  sens -0.717
+  P 100 min            n 10 feas 10  at 3.5 MW 4.8  >3.5 MW 0.0  >1 MW 7.4  max 3.50 MW  soft@lim 3.5  lock 0.63  legs>3MW 2.5  series 0.80  sens -0.725
+  P 150 min            n 10 feas 10  at 3.5 MW 4.4  >3.5 MW 0.0  >1 MW 7.4  max 3.50 MW  soft@lim 3.6  lock 0.63  legs>3MW 2.5  series 0.80  sens -0.728
+  R x2 all 50 min      n 10 feas  0  at 3.5 MW 4.6  >3.5 MW 4.4  >1 MW 7.4  max 6.60 MW  soft@lim 9.1  lock 0.66  legs>3MW 2.4  series 0.80  sens -0.794
+  R x2 all 100 min     n 10 feas  0  at 3.5 MW 4.8  >3.5 MW 4.8  >1 MW 7.4  max 6.65 MW  soft@lim 8.0  lock 0.65  legs>3MW 2.4  series 0.80  sens -0.809
+  Rh x2 hard 50 min    n 10 feas  1  at 3.5 MW 4.0  >3.5 MW 4.0  >1 MW 7.2  max 5.93 MW  soft@lim 4.4  lock 0.67  legs>3MW 2.4  series 0.90  sens -0.760
+  Rh x2 hard 100 min   n 10 feas  0  at 3.5 MW 4.2  >3.5 MW 4.2  >1 MW 7.0  max 6.26 MW  soft@lim 4.4  lock 0.64  legs>3MW 2.3  series 0.80  sens -0.770
+  R->P (148 min)       n 10 feas 10  at 3.5 MW 4.0  >3.5 MW 0.0  >1 MW 7.0  max 3.47 MW  soft@lim 2.8  lock 0.62  legs>3MW 2.3  series 0.80  sens -0.727
+  H hop 50 min         n 10 feas 10  at 3.5 MW 4.0  >3.5 MW 0.0  >1 MW 7.2  max 3.47 MW  soft@lim 3.5  lock 0.70  legs>3MW 2.5  series 0.80  sens -0.713
