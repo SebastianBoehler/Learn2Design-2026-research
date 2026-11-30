@@ -1,0 +1,63 @@
+# DX1 protocol: does a feasible design at ≤ −0.90 exist within our reach on a Round 4 topology? (November 30, 2026)
+
+**Question.** The leaders reach −0.95 to −0.99 on the ten official Round 4 topologies. Our best feasible design per
+case averages −0.686, polish reaches −0.728, and doubling every power limit reaches only −0.809
+([ST1](2026-11-29-st1-result.md)). DX1 is an existence search with no time budget: find at least one feasible
+design at ≤ −0.90 on any Round 4 case, then describe its structure against our family (series 4 km arms at the
+3.5 MW hard limit, a directional-beamsplitter series pair, ponderomotive squeezing with light mirrors).
+
+**Clue that shapes the design.** The official run table (`data/official-round4/runs.csv`) shows asuka making only
+256–968 Objective calls in four hours and wzyfromhust 3.3k–6.1k, both with 100 % feasible history. asuka is at
+−0.88 to −0.92 after nine logged evaluations (15 min). The leaders therefore optimise privately, on their own copy of
+the simulator with their own coordinates and constraint handling, and log only finished candidates. Their private
+optimiser reaches deep designs within minutes of one GPU. Our search runs every step through the Objective's
+sigmoid chart, where a coordinate on a bound has almost no gradient, and handles the power limits with the
+squashed-ReLU penalty. DX1 replaces both, privately, and adds many cold starts.
+
+## Method (`lab/dx1/`)
+
+- `opt.py`: B rows of Adam (β 0.9/0.99, gradient L2 clip 1, LR geometric 0.02 → 0.0005 over a round) on the fast
+  core's official objective (sensitivity loss + squashed-ReLU penalty), vmapped on one GPU. Rounds of
+  `--round-steps`: the best `--keep` fraction of rows (by best fast-feasible loss) continue, the rest restart.
+- Charts (`charts.py`):
+  - `sig` is the Objective's sigmoid chart (control).
+  - `box` is a projected box: linear reflectivities and squeezing, wrapped tunings and angles, log-scale masses,
+    lengths and laser powers (10 decades). It clips after every step, so bound coordinates keep a gradient.
+- Power handling:
+  - `pen`: the official penalty only.
+  - `proj`: after each step every optimised laser is scaled by min(1, 0.999/r), where r is the largest hard- or
+    soft-side power over its limit at that step. Carrier powers are linear in the laser powers (checked on c10:
+    halving the lasers halves every component's power except one fed only by the homodyne local oscillator), so the
+    arms and soft sides are pulled to the feasible side every step. Detector power stays under the penalty.
+- Starts:
+  - `xuniform`: uniform in the official box (dfbench `random_params_bounded`);
+  - `uniform`: uniform in the box chart (log-uniform masses, lengths and powers);
+  - `bimodal`: reflectivities pushed to a bound, masses and lengths biased high;
+  - `donor`: our best design per case (`donors.jsonl` = ST1 starts).
+- `verify.py`: a design counts only after re-evaluation on the reference simulator (plain dfbench `UIFOProblem`)
+  at x' = sigmoid_bounding(clip(logit x, ±36)), which the official Objective can reach. Feasibility is the
+  reference `is_feasible` at the official limits. The same script writes the structure readout: hard-side powers,
+  components above 1 and 3 MW, lasers, squeezing, and bound use per property.
+
+## Waves
+
+1. **Formulation screen** (Leonardo A100, 4 h per run; cases c10, c2, c8, c1):
+   - node A: box/proj, box/pen, sig/proj, sig/pen, all `uniform`;
+   - node B: box/proj with `xuniform`, box/proj with `bimodal`, sig/pen with `xuniform`, box/proj from the donor.
+   - On Ferranti H100 (other six cases): box/proj and sig/pen with `xuniform`.
+2. **Scale-up**: the deepest formulation from wave 1 on all ten cases, with several seeds and long walls (8–24 h).
+   Add physics-structured starts once wave 1 shows what deep endpoints look like.
+
+**Readout.** We report, per case and arm, the best fast-feasible loss over time and the reference-verified best.
+We also give the distribution of row endpoints per round (how often a cold start reaches a depth) and the structure
+of each design deeper than −0.80, set beside our donor's structure. There is no pass threshold: the existence target
+is ≤ −0.90, and any design deeper than our best per case (and than −0.80) goes to `data/dx1-20261130/designs/` as a
+donor for PB1 and R2, and is reported to the parent at once.
+
+**Horizon and limits.** One run per arm and case in wave 1, so differences between arms are descriptive
+(existence, not a paired method claim). Fast-core feasibility can differ from reference feasibility at roundoff on
+the limit; only verified designs count.
+
+**Compute.** Leonardo `aifac_p02_1675` (never 1636), boost_usr_prod/normal, four-GPU node jobs; Ferranti h100-ferranti
+two-GPU jobs. Every job ID is in `data/dx1-20261130/jobs.json`; A100-h and H100-h are in `gpu_ledger.json`.
+Smoke jobs: Leonardo 65648621 (debug QOS, 15 min, row counts 64/128/256 and a donor polish) and Ferranti 523305.

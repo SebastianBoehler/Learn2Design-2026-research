@@ -1,0 +1,34 @@
+{
+ "jobs": [
+  {
+   "cluster": "leonardo",
+   "batch": "smoke",
+   "id": "65648621",
+   "gpus": 4,
+   "gpu": "A100",
+   "qos": "boost_qos_dbg",
+   "wall": "04:10:00",
+   "runs": [
+    "smoke-r64",
+    "smoke-r128",
+    "smoke-r256",
+    "smoke-donor"
+   ],
+   "submitted": "2026-11-30T18:27:20+0100"
+  },
+  {
+   "cluster": "ferranti",
+   "batch": "fsmoke",
+   "id": "523305",
+   "gpus": 2,
+   "gpu": "H100",
+   "qos": "normal",
+   "wall": "00:30:00",
+   "runs": [
+    "fsmoke-r128",
+    "fsmoke-donor"
+   ],
+   "submitted": "2026-11-30T18:27:27+0100"
+  }
+ ]
+}

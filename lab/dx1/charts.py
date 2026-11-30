@@ -1,0 +1,106 @@
+"""DX1 coordinate charts (docs/research/2026-11-30-dx1-protocol.md): internal coordinates y <-> bounded x.
+
+  sig   the official Objective chart: x = lb + span * sigmoid(y). Saturated coordinates have ~zero gradient.
+  box   y in [0, 1], projected (clipped) after every step, so a coordinate on its bound keeps a gradient:
+          reflectivity, db           x = lb + span * y
+          tuning, angle              x = lb + span * (y mod 1)       (wrapped, never clipped)
+          mass, length               x = exp(log lb + y * log(ub / lb))
+          power (laser)              x = ub * 10**(-POWER_DECADES * (1 - y))  (>= 2e-8 W; 0 maps to y = 0)
+  The chart only changes how the optimiser moves; every logged design is a bounded x inside the official box.
+"""
+from __future__ import annotations
+
+import numpy as np
+
+CHARTS = ("sig", "box")
+POWER_DECADES = 10.0
+KIND_IDS = {"lin": 0, "wrap": 1, "log": 2, "pow": 3}
+
+
+def prop_of(pair) -> str:
+    return str(pair[-1])
+
+
+def kinds(pairs) -> np.ndarray:
+    out = []
+    for p in pairs:
+        k = prop_of(p)
+        if k in ("tuning", "angle"):
+            out.append(KIND_IDS["wrap"])
+        elif k in ("mass", "length"):
+            out.append(KIND_IDS["log"])
+        elif k == "power":
+            out.append(KIND_IDS["pow"])
+        else:
+            out.append(KIND_IDS["lin"])
+    return np.array(out, dtype=int)
+
+
+class Chart:
+    def __init__(self, name, pairs, lb, ub):
+        if name not in CHARTS:
+            raise ValueError(f"chart {name!r} not in {CHARTS}")
+        self.name = name
+        self.lb, self.ub = np.asarray(lb, np.float64), np.asarray(ub, np.float64)
+        self.kind = kinds(pairs)
+        if np.any(self.lb[self.kind == KIND_IDS["log"]] <= 0):
+            raise ValueError("log coordinates need lb > 0")
+
+    # ---- numpy -----------------------------------------------------------
+    def to_x(self, y, xp=np):
+        lb, ub, k = self.lb, self.ub, self.kind
+        span = ub - lb
+        if self.name == "sig":
+            return lb + span / (1.0 + xp.exp(-y))
+        yc = xp.clip(y, 0.0, 1.0)
+        lin = lb + span * yc
+        wrap = lb + span * (y - xp.floor(y))
+        with np.errstate(divide="ignore", invalid="ignore"):
+            loglb, logr = np.log(np.where(k == 2, lb, 1.0)), np.log(np.where(k == 2, ub / lb, 1.0))
+        logx = xp.exp(loglb + yc * logr)
+        powx = ub * 10.0 ** (-POWER_DECADES * (1.0 - yc))
+        return xp.where(k == 0, lin, xp.where(k == 1, wrap, xp.where(k == 2, logx, powx)))
+
+    def from_x(self, x):
+        x = np.asarray(x, np.float64)
+        lb, ub, k = self.lb, self.ub, self.kind
+        span = ub - lb
+        if self.name == "sig":
+            u = np.clip((x - lb) / span, 1e-15, 1 - 1e-15)
+            return np.log(u) - np.log1p(-u)
+        y = (x - lb) / span
+        with np.errstate(divide="ignore", invalid="ignore"):
+            ylog = np.log(np.maximum(x, lb) / lb) / np.log(ub / lb)
+            ypow = 1.0 + np.log10(np.maximum(x, 1e-300) / ub) / POWER_DECADES
+        y = np.where(k == 2, ylog, np.where(k == 3, ypow, y))
+        return np.clip(np.nan_to_num(y, nan=0.0), 0.0, 1.0)
+
+    def project(self, y, xp=np):
+        """Box chart: clip non-wrapped coordinates to [0, 1], wrap periodic ones into [0, 1)."""
+        if self.name == "sig":
+            return y
+        return xp.where(self.kind == 1, y - xp.floor(y), xp.clip(y, 0.0, 1.0))
+
+    def sample(self, rng, rows, mode="uniform"):
+        """Random starts in internal coordinates. 'xuniform': uniform x in the official box. 'uniform': uniform y in the box chart (log-uniform masses,
+        lengths, powers); for 'sig' the same x mapped back. 'bimodal': reflectivities pushed to a bound
+        (half near 1, a quarter near 0), masses and lengths biased high."""
+        n = len(self.lb)
+        if mode == "xuniform":  # uniform in the bounded x box (dfbench random_params_bounded)
+            return self.from_x(self.lb + (self.ub - self.lb) * rng.random((rows, n)))
+        y = rng.random((rows, n))
+        if mode == "bimodal":
+            refl = (self.kind == 0) & (self.ub == 1.0) & (self.lb == 0.0)
+            pick = rng.random((rows, n))
+            hi = 1.0 - 10.0 ** rng.uniform(-6, -1, (rows, n))
+            lo = 10.0 ** rng.uniform(-6, -1, (rows, n))
+            y = np.where(refl & (pick < 0.5), hi, np.where(refl & (pick < 0.75), lo, y))
+            heavy = self.kind == 2
+            y = np.where(heavy & (rng.random((rows, n)) < 0.6), 1.0 - 0.05 * rng.random((rows, n)), y)
+        elif mode != "uniform":
+            raise ValueError(mode)
+        if self.name == "box":
+            return y
+        box = Chart.__new__(Chart)
+        box.name, box.lb, box.ub, box.kind = "box", self.lb, self.ub, self.kind
+        return self.from_x(box.to_x(y))
