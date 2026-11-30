@@ -114,5 +114,8 @@ All claims are limited to 45 minutes of objective time, one seed per case, and t
   the rest were pending), b060's 6 queued rows were withdrawn, and the remote file was restored to its c0789cdc
   bytes. Both controls were re-planned against the current runner with the intended shape (explore 0.5, stages
   `1_1_1`), so the earlier control-shape deviation no longer applies.
+- **Final batches.** UNI-K100 b066, LIB-K100 b067, RES-K100 b068, LIB-K1 b069, RES-K1 b070, all against runner
+  b7d8cc3d (`_` separator). The refused `:` attempts b061–b065 were never submitted and are withdrawn; the remote
+  `68cf35922430` file, overwritten the same way, was restored to its own bytes.
 - **Lesson.** Do not edit a lab method file while rows planned against it are queued; the pump stages the current
   local bytes under the planned name. Withdraw first, or copy the method to a new file.
