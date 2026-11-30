@@ -205,3 +205,44 @@ def test_lowband_rung_flag():
     import sys
     sys.path.insert(0, str(ROOT / "lab/hx1"))
     assert check(lb.method_code(6, True, 25)) is None
+
+
+def load_valley():
+    spec = importlib.util.spec_from_file_location("r2_valley", R2 / "valley_runner.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def test_valley_order_prefers_distinct_valleys_then_fills():
+    m = load_valley()
+    import hashlib
+    assert hashlib.sha256(m.BASE_CODE.encode()).hexdigest() == m.BASE_SHA
+    assert m.pop_flags(["--valley-u", "0.4", "--x"]) == (0.4, ["--x"]) and m.pop_flags(["--x"]) == (0.45, ["--x"])
+    dim = 50
+    a, b = np.full(dim, -3.0), np.full(dim, 3.0)  # two valleys, u about 0.05 and 0.95 (RMS distance about 0.9)
+    near = lambda c, e: c + e  # noqa: E731
+    z = np.stack([near(a, 0.0), near(a, 0.8), near(a, 1.6), near(b, 0.0), near(a, 2.4), near(b, 0.3)])
+    merits = np.array([-0.9, -0.8, -0.7, -0.6, -0.5, 0.2])
+    rows = m.valley_order(merits, z, 4, 0.45)
+    assert rows[:2] == [0, 3]  # best of valley a, then best of valley b (skipping a's near-duplicates)
+    assert rows[2:] == [1, 2]  # then filled by merit
+    assert 5 not in m.valley_order(merits, z, 6, 0.45, locked_only=True)  # merit >= 0 is never committed
+
+
+def test_valley_install_patches_ct1(monkeypatch):
+    m = load_valley()
+    for p in (ROOT / "lab/ct1", ROOT / ".journal/day-review-20261011/fused2", ROOT / "lab/hx1"):
+        monkeypatch.syspath_prepend(str(p))
+    algo = pytest.importorskip("algo")
+    import global_phase
+    monkeypatch.setattr(algo, "commit_rows", algo.commit_rows)
+    monkeypatch.setattr(global_phase.Tracker, "pick", global_phase.Tracker.pick)
+    m.install(0.45)
+    best = np.array([-0.9, -0.8, -0.6, 0.1])
+    z = np.stack([np.full(20, -3.0), np.full(20, -2.9), np.full(20, 3.0), np.zeros(20)])
+    assert algo.commit_rows(best, z, 2, 0.05) == [0, 2]
+    t = global_phase.Tracker(n_track=4)
+    t.see_call(z, best)
+    zz, mm, info = t.pick(k=3)
+    assert list(mm) == [-0.9, -0.6, 0.1] and info["n_distinct"] == 3
