@@ -50,7 +50,12 @@ params = {}
 for (pair, v) in zip(p50.optimization_pairs, x):
     lab = p50._optimization_pair_label(pair)
     params[lab] = float(v)
-out = dict(source=SRC, topology_seed=ts, topology=p50.topology_string, centers=p50.centers, boundaries=p50.boundaries,
+# mass ablation: every mirror lighter than 1 kg set to 200 kg (the upper bound)
+light = [i for i, lab in enumerate(labels) if lab.endswith(":: mass") and x[i] < 1.0]
+y = x.copy(); y[light] = 200.0
+ablate["light_mirrors_to_200kg"] = float(p50.objective_function(y)) - float(loss)
+light_names = [labels[i].split(" ")[0] for i in light]
+out = dict(light_mirrors={n: float(x[i]) for n, i in zip(light_names, light)}, source=SRC, topology_seed=ts, topology=p50.topology_string, centers=p50.centers, boundaries=p50.boundaries,
            optimizer=d.get("optimizer"), budget_s=d.get("budget"), run_best=d["best"],
            loss_ref_f64=float(loss), loss_from_curve=float(np.mean(np.log10(sens50 / ref50))),
            feasible=bool(np.asarray(aux["is_feasible"])),

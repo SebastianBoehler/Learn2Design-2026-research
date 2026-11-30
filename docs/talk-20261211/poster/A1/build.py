@@ -7,19 +7,20 @@ Needs Google Chrome (Playwright channel "chrome"), pdftoppm, pypdf, qrcode. Font
 """
 import base64, io, pathlib, subprocess
 import qrcode, qrcode.image.svg
-import figs_left, figs2d_a1, figs_right, fig3d_a1
+import figs_left, figs2d_a1, figs_right, fig3d_a1, fig_uifo
 
 HERE = pathlib.Path(__file__).parent
 A = HERE / "assets"
 
 # positions (mm) measured on the approved preview; see README.md
 POS = dict(H1=90, H1TOP=15.0, SUBTOP=79.1, BYTOP=97.0, UNIX=438, UNIY=15.5, UNIW=150,
-           S1=117.3, S2=327.0, S3=480.6, S5=301.1, T1CAP=567.6, S6=616.0,
+           S1=117.3, S2=327.0, S3=480.6, S5=301.1, T1CAP=558.0, S6=601.0,
            EUROY=811.2, FOOTY=813.5, PHY=807.0, WHOY=810.8, QRY=807.0, LIY=816.3, GHY=808.6)
 POS.update(S6R=POS["S6"] + 20.3, S6F=POS["S6"] + 24.6, S6C=POS["S6"] + 63.2)
-POS.update(WR=POS["S6C"] + 30.0)
+POS.update(WR=POS["S6C"] + 25.0)
 POS.update(WY=POS["WR"] + 4.0)
-POS.update(MY=POS["WY"] + 38.0)
+POS.update(MY=POS["WY"] + 36.5)
+POS.update(MYF=POS["MY"] + 1.0, MYC=POS["MY"] + 45.5)
 
 
 def uri(path, mime):
@@ -48,7 +49,7 @@ def html():
     s = (HERE / "template.html").read_text()
     rep = {k: str(v) for k, v in POS.items()}
     rep.update(FIG_TASK=figs_left.fig_task(), FIG_IDEA=figs_left.fig_idea(), FIG_PIPE=figs2d_a1.fig_pipeline(),
-               FIG_CHART=figs_right.fig_chart(), FIG_GAP=figs_right.fig_gap(), FIG5=fig5(),
+               FIG_CHART=figs_right.fig_chart(), FIG_GAP=figs_right.fig_gap(), FIG5=fig5(), FIG_DEEP=fig_uifo.fig_deep()[0],
                QR_LI=qr("https://linkedin.com/in/sebastianboehler"), QR_GH=qr("https://github.com/SebastianBoehler/Learn2Design-2026-research"),
                
                LOGO_AIC=uri(A / "tuebingen-ai-center.svg", "image/svg+xml"),

@@ -11,15 +11,18 @@ W = 275
 def fig_task():
     H = 90
     b = [t(2, 6.5, "a  Fixed topology (one of many)", FS, INK, weight=600)]
-    b.append(grid(9.4, 21.5, 27.1, 18.2, INK, 1.05, G2))
+    b.append(grid(9.4, 21.5, 27.1, 18.2, INK, 1.05, BEAM, 0.55))
     b.append(line(92.4, 24.1, 99.5, 32.2, INK, 0.5))
     b.append(t(100.8, 38.2, "≈200", FSS, INK, weight=600)); b.append(t(100.8, 45.1, "settings", FSS, INK, weight=600))
-    legend = [("laser", "laser"), ("mirror", "mirror"), ("bs", "beamsplitter"),
-              ("sqz", "squeezer"), ("det", "detector"), ("space", "space")]
-    for i, (k, s) in enumerate(legend):
+    legend = [(["laser"], "laser"), (["sqz"], "squeezer"), (["det"], "detector"),
+              (["mirror"], "mirror"), (["bs", "dbs"], "beamsplitters"), (["space"], "space")]
+    for i, (ks, s) in enumerate(legend):
         r, c = divmod(i, 3)
-        gx = [6.4, 49.3, 92.7][c]; y = 78 + r*10.2
-        b.append(glyph(k, gx, y - 2.3, INK, 0.75)); b.append(t([12.7, 56.4, 100.8][c], y, s, FSS, TX))
+        gx = [5.4, 47.0, 113.0][c]; y = 78 + r*10.2
+        for j, k in enumerate(ks):
+            b.append(line(gx - 3.4, y - 2.3, gx + 3.4, y - 2.3, BEAM, 0.55) if k == "space"
+                     else glyph(k, gx + j*9.0, y - 2.3, INK, 0.75))
+        b.append(t(gx + 5.4 + 11.0*(len(ks) - 1), y, s, FSS, TX))
     b += asd_panel()
     b.append(t(149.6, 88.2, "power limit: ≤ 3.5 MW per surface", FSS, INK, weight=600))
     return svg(W, H, "".join(b))
@@ -60,12 +63,12 @@ def fig_idea():
     b = [t(2, 6.5, "a  Transfer a solved design", FS, INK, weight=600)]
     for dx, dy in [(8, 7), (4, 3.5), (0, 0)]:
         b.append(f'<rect x="{3.6+dx}" y="{14.9+dy}" width="48" height="33" rx="1.5" fill="#fff" stroke="{G1}" stroke-width="0.5"/>')
-    b.append(grid(9.9, 21.7, 11.7, 10.8, INK, 0.55, G3, 0.35))
+    b.append(grid(9.9, 21.7, 11.7, 10.8, INK, 0.55, BEAM, 0.3))
     b.append(t(3.6, 63.6, "library: 800 entries", FSS, TX))
     b.append(line(61.5, 33.2, 109, 33.2, G1, 0.6, 'marker-end="url(#ah)"'))
     b.append(t(85.5, 28.2, "copy by position", FSS, TX, "middle"))
-    b.append(f'<rect x="113.5" y="15.6" width="54.5" height="36.1" rx="1.5" fill="#fff" stroke="{INK}" stroke-width="0.6"/>')
-    b.append(grid(120, 22.5, 13.5, 11.45, ACC, 0.62, G3, 0.35))
+    b.append(f'<rect x="113.5" y="15.6" width="54.5" height="36.1" rx="1.5" fill="#fff" stroke="{ACC}" stroke-width="0.8"/>')
+    b.append(grid(120, 22.5, 13.5, 11.45, ACC, 0.62, BEAM, 0.3))
     b.append(t(140.7, 57.5, "new topology", FSS, INK, "middle", 600))
     b.append(t(177.5, 6.5, "b  Tunings sit on resonance", FS, INK, weight=600))
     X0, X1, Y1 = 182.8, 269.7, 63.6

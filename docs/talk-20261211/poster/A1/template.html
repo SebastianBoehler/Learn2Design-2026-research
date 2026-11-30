@@ -39,7 +39,7 @@ sub { font-size: 0.7em; line-height: 0; vertical-align: -0.25em }
 .h5 { width: 88mm } .h5 .k { left: 0; top: 0 } .h5 .t1 { font-size: 23pt; font-weight: 600; line-height: 1; padding-left: 9mm }
 .h5 .t2 { font-size: 21pt; color: #444; line-height: 1; padding-left: 9mm; margin-top: 2.3mm }
 table { border-collapse: collapse; width: 265mm; font-size: 21.5pt; line-height: 1 }
-td { height: 11.2mm; padding: 0 2mm; border-bottom: 0.2mm solid #d4d4d4; vertical-align: middle }
+td { height: 10.0mm; padding: 0 2mm; border-bottom: 0.2mm solid #d4d4d4; vertical-align: middle }
 tr.h td { font-weight: 600; border-top: 0.5mm solid var(--ink); border-bottom: 0.3mm solid var(--ink) }
 tr.g td { font-weight: 700; border-bottom: 0.3mm solid var(--ink) }
 tr.acc td { color: var(--acc); font-weight: 700 }
@@ -75,10 +75,10 @@ td.n { text-align: right; font-variant-numeric: tabular-nums }
 <h2 class="a L" style="top:{{S3}}mm"><span class="n">3</span>The submitted method</h2>
 <div class="a L rule" style="top:500.9mm"></div>
 <div class="a L" style="top:502.9mm">{{FIG_PIPE}}</div>
-<div class="a st" style="left:22mm;top:703.4mm"><span class="k">1</span><b>Transfer</b> maps up to 203 of the 800 library entries onto the topology.</div>
-<div class="a st" style="left:163.4mm;top:703.4mm"><span class="k">2</span><b>Audition</b> races them and 16 random starts; the best 16 continue.</div>
-<div class="a st" style="left:22mm;top:734.4mm"><span class="k">3</span><b>Refine</b> runs 16 Adam chains; stalled ones restart from fresh donors.</div>
-<div class="a st" style="left:163.4mm;top:734.4mm"><span class="k">4</span><b>Commit</b> hands the GPU to the best two chains once one is feasible and below 0.</div>
+<div class="a st" style="left:22mm;top:600.0mm;padding-left:0;width:128mm"><b>Transfer</b> maps up to 203 of the 800 library entries onto the topology.</div>
+<div class="a st" style="left:163.4mm;top:600.0mm;padding-left:0;width:128mm"><b>Audition</b> races them and 16 random starts; the best 16 continue.</div>
+<div class="a st" style="left:22mm;top:724.0mm;padding-left:0;width:128mm"><b>Refine</b> runs 16 Adam chains; stalled ones restart from fresh donors.</div>
+<div class="a st" style="left:163.4mm;top:724.0mm;padding-left:0;width:128mm"><b>Commit</b> hands the GPU to the best two chains once one is feasible and below 0.</div>
 <div class="a L cap" style="top:765.9mm"><b>Figure 3.</b> Schematic: the submitted method narrows the starts to one or two chains.</div>
 
 <!-- right column -->
@@ -111,7 +111,9 @@ td.n { text-align: right; font-variant-numeric: tabular-nums }
 <div class="a B cap" style="top:{{S6C}}mm"><b>Figure 6.</b> H100, 4&nbsp;h, as official: 22× the evaluations improve the submitted method by 0.13 (95% CI 0.01 to 0.24, 8 of 10), a quarter of the gap; speed is not the main lever.</div>
 <div class="a B rule" style="top:{{WR}}mm;border-color:#cfcfcf"></div>
 <div class="a B why" style="top:{{WY}}mm;width:269mm"><b>Why transfer works.</b> A tuning’s effect on the carrier does not depend on arm length, so donors (library designs) keep their locks. Snapping generic starts onto resonance closes 68% (CI 60 to 76%) of their gap to transferred starts.</div>
-<div class="a B why" style="top:{{MY}}mm;width:269mm"><b>How deep designs work.</b> In the designs we dissected, two or more 4&nbsp;km arms run in series near 3.5&nbsp;MW; light 0.01&nbsp;kg mirrors squeeze the quantum noise by radiation pressure, so the injected squeezer barely matters.</div>
+<div class="a" style="left:318mm;top:{{MYF}}mm">{{FIG_DEEP}}</div>
+<div class="a why" style="left:426mm;top:{{MY}}mm;width:161mm"><b>How deep designs work.</b> In the designs we dissected, two or more 4&nbsp;km arms run in series near 3.5&nbsp;MW; light mirrors squeeze the quantum noise by radiation pressure.</div>
+<div class="a cap" style="left:426mm;top:{{MYC}}mm;width:161mm"><b>Figure 7.</b> Our design from Fig.&nbsp;1b; line width grows with log power, faded parts are idle.</div>
 
 <!-- footer -->
 <div class="a rule" style="left:22mm;width:566mm;top:804mm"></div>

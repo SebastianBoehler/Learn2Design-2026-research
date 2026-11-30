@@ -6,8 +6,8 @@ along one parameter axis: shallow valleys plus one narrow deep well.
 import math
 from common import *
 
-W, H = 275, 197
-OX2, OY2 = 139.6, 100.3          # offsets of the right column and the second row
+W, H = 275, 221
+OX2, OY2 = 139.6, 124.3          # offsets of the right column and the second row
 XA, XB, YF = 1.27, 127.5, 86.3   # curve span and bottom of the grey fill (first panel)
 MINS = [18.3, 49.6, 112.2]       # shallow-valley minima
 WELL = 85.6
@@ -139,5 +139,5 @@ def chevron(x, y):
 
 
 def fig_pipeline():
-    body = p_transfer() + p_audition() + p_refine() + p_commit() + chevron(134.3, 55.9) + chevron(134.3, 155.4)
+    body = p_transfer() + p_audition() + p_refine() + p_commit() + chevron(134.3, 55.9) + chevron(134.3, OY2 + 55.1)
     return svg(W, H, body)
