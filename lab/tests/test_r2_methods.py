@@ -15,7 +15,7 @@ import budget as BG  # noqa: E402
 from sandbox import check  # noqa: E402
 
 R2 = ROOT / "lab/r2"
-METHODS = ["ffhand", "ffhead", "niche", "wide", "inpaint", "inpaintb", "nicheb", "ffhead2"]
+METHODS = ["ffhand", "ffhead", "niche", "wide", "inpaint", "inpaintb", "nicheb", "ffhead2", "trendrace"]
 DIM = 12
 
 
@@ -67,7 +67,7 @@ def test_runs_to_budget_with_both_fidelities(name):
     except BG.BudgetExhausted:
         pass
     assert np.isfinite(ctx.clock.best)
-    if name not in ("inpaintb", "nicheb"):  # BASE frame starts with the low-fi race
+    if name not in ("inpaintb", "nicheb", "trendrace"):  # BASE frame starts with the low-fi race
         assert calls[0] == "full"  # full fidelity from the first call
     assert {"full", "low10"} <= set(calls)
 
@@ -151,3 +151,15 @@ def test_inpaint_takes_mismatched_keys_from_matching_donors():
             elif Xi[r, k] != X[r, k] and np.isfinite(Xi[r, k]):
                 src = [j for j in order if X[j, k] == Xi[r, k]]
                 assert any(all(donors[lib_idx[j]][p] == tl[p] for p in ps) for j in src)
+
+
+def test_trendrace_prefers_steep_descent():
+    m = load("trendrace")
+    steps = 50
+    flat = np.full(steps, -0.30)  # plateaued at -0.30
+    steep = np.linspace(0.20, -0.25, steps)  # still falling fast, best -0.25
+    hist = [np.array([a, b]) for a, b in zip(flat, steep)]
+    best = np.array([flat.min(), steep.min()])
+    score = m.projected(best, hist)
+    assert np.argmin(best) == 0 and np.argmin(score) == 1
+    assert np.all(score <= best)
