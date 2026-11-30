@@ -163,3 +163,33 @@ def test_trendrace_prefers_steep_descent():
     score = m.projected(best, hist)
     assert np.argmin(best) == 0 and np.argmin(score) == 1
     assert np.all(score <= best)
+
+
+def load_refine():
+    spec = importlib.util.spec_from_file_location("r2_refine", R2 / "refine_runner.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def test_refine_halve_restarts_worst_rows_from_leader():
+    m = load_refine()
+    import hashlib
+    assert hashlib.sha256(m.BASE_CODE.encode()).hexdigest() == m.BASE_SHA
+    assert m.pop_flags(["--a", "--halve-at", "0.6", "--halve-k", "1", "--b"]) == (0.6, 1, ["--a", "--b"])
+    assert m.pop_flags(["--x"]) == (0.60, 2, ["--x"])
+    with pytest.raises(SystemExit):
+        m.pop_flags(["--halve-at", "0.8"])
+    R, n = 8, 3
+    z = np.arange(R * n, dtype=float).reshape(R, n)
+    best = np.array([-0.5, -0.7, -0.4, -0.6, np.inf, np.inf, np.inf, np.inf])  # 4 live lineages + 4 pad rows
+    best_z = z + 100.0
+    live = np.array([True] * 4 + [False] * 4)
+    state = (z, np.ones_like(z), np.ones_like(z), best, best_z, np.zeros(R, bool))
+    (z2, m2, v2, b2, bz2, d2), moved = m.halve(state, live, lambda c: np.zeros((c, n)), 2)
+    assert sorted(moved) == [0, 2]  # the two worst live rows
+    assert np.allclose(z2[[0, 2]], best_z[1]) and np.all(m2[[0, 2]] == 0) and np.all(v2[[0, 2]] == 0)
+    assert np.all(b2[[0, 2]] == -0.7) and np.allclose(z2[[1, 3]], z[[1, 3]]) and np.all(m2[[1, 3]] == 1)
+    assert np.allclose(z2[4:], z[4:])  # pad rows untouched
+    _, moved1 = m.halve(state, np.array([True] + [False] * 7), lambda c: np.zeros((c, n)), 2)
+    assert moved1 == []
