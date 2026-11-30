@@ -531,3 +531,71 @@
 {"argv": ["idea", "show", "i005"], "round": 5, "t": "2026-11-30T20:19:33Z"}
 {"argv": ["idea", "note", "i002", "Round 5 correction to point (2) of the round-2 note: ctx.library excludes the target's own C4 orbit (lab/ct1/global_phase.py:145), so BASE does not race self-donors on the screen (~1576 donors). Round 5's i005 aligned (start choice by transplant alignment + HX5 train donors) beat i002 at 300 s (-0.061 vs -0.044) and 1200 s (-0.023 vs -0.006); it is now the top nomination candidate, and i002+i005 is a natural combination (both act before the 280-s re-rank)."], "round": 5, "t": "2026-11-30T20:19:38Z"}
 {"argv": ["quota"], "round": 5, "t": "2026-11-30T20:19:38Z"}
+{"argv": ["whoami"], "round": 6, "t": "2026-11-30T20:37:38Z"}
+{"argv": ["quota"], "round": 6, "t": "2026-11-30T20:37:38Z"}
+{"argv": ["idea", "tree"], "round": 6, "t": "2026-11-30T20:37:38Z"}
+{"argv": ["idea", "show", "i001"], "round": 6, "t": "2026-11-30T20:37:40Z"}
+{"argv": ["idea", "show", "i002"], "round": 6, "t": "2026-11-30T20:37:40Z"}
+{"argv": ["idea", "show", "i003"], "round": 6, "t": "2026-11-30T20:37:40Z"}
+{"argv": ["idea", "show", "i004"], "round": 6, "t": "2026-11-30T20:37:40Z"}
+{"argv": ["idea", "show", "i005"], "round": 6, "t": "2026-11-30T20:37:40Z"}
+{"argv": ["idea", "show", "i005", "--json"], "round": 6, "t": "2026-11-30T20:37:43Z"}
+{"argv": ["idea", "show", "i002"], "round": 6, "t": "2026-11-30T20:37:44Z"}
+{"argv": ["review"], "round": 6, "t": "2026-11-30T20:37:49Z"}
+{"argv": ["lit", "list"], "round": 6, "t": "2026-11-30T20:38:34Z"}
+{"argv": ["idea", "new", "--help"], "round": 6, "t": "2026-11-30T20:38:34Z"}
+{"argv": ["lit", "list"], "round": 6, "t": "2026-11-30T20:38:40Z"}
+{"argv": ["idea", "new", "alignflip: i005 aligned starts + i002 lock-flip nursery (additivity test)", "--parent", "i005", "--parent", "i002", "--family", "starts-transfer", "--family", "structural-moves", "--method", "hx6-lab/methods/alignflip.py", "--lit", "L004", "--lit", "L006", "--hypothesis", "i005 (aligned race starts from lib+HX5-train donors, 300 s d -0.061) and i002 (+-90-deg lock-flip children raced in an ALPS nursery in the low-fi polish window, 300 s d -0.044, valley changes leaning deeper) act at different stages before BASE's ~280-s full-fi re-rank: i005 improves which routes enter the race, i002 lets polished survivors hop to neighbouring routes. If independent, the combination gives d at 300 s at or below i005's -0.061 vs BASE, flipped kids still enter the 128 pool and the full-fi top 8 (as in i002), and at 1200 s the valley-change part of d leans deeper than i005's (-0.007). Falsified if 300-s d is above i005's -0.061 by more than one paired SE (~0.025; i.e. no additive gain, flips redundant once starts are aligned), or kids rarely reach the re-rank top 8."], "round": 6, "t": "2026-11-30T20:38:40Z"}
+{"argv": ["run", "submit", "--help"], "round": 6, "t": "2026-11-30T20:38:42Z"}
+{"argv": ["run", "list"], "round": 6, "t": "2026-11-30T20:38:42Z"}
+{"argv": ["run", "submit", "i006", "--stage", "screen", "--cases", "r3-c1", "--budget", "300", "--cluster", "leonardo", "--dry-run"], "round": 6, "t": "2026-11-30T20:38:46Z"}
+{"argv": ["run", "submit", "i006", "--stage", "screen", "--budget", "1200", "--cluster", "leonardo", "--dry-run"], "round": 6, "t": "2026-11-30T20:38:46Z"}
+{"argv": ["run", "submit", "i006", "--stage", "screen", "--cases", "r3-c1", "--budget", "300", "--cluster", "leonardo"], "round": 6, "t": "2026-11-30T20:38:48Z"}
+{"argv": ["run", "submit", "i006", "--stage", "screen", "--budget", "1200", "--cluster", "leonardo"], "round": 6, "t": "2026-11-30T20:39:03Z"}
+{"argv": ["quota"], "round": 6, "t": "2026-11-30T20:39:24Z"}
+{"argv": ["run", "status"], "round": 6, "t": "2026-11-30T20:39:26Z"}
+{"argv": ["idea", "note", "i006", "Round 6 state: smoke b010 (r3-c1, 300 s) and screen b011 (12 runs, 1200 s) submitted to Leonardo ~21:00 UTC Nov 30; fake-clock test passed (kids enter pool and re-rank top 8), sandbox clean. Chose the combination over review's DIVERGE because both parents are beyond noise at 300 s with independent pre-re-rank mechanisms; this tests additivity and is the strongest nomination candidate. Reading: rerank log 'mix' has 5 counts self/fresh/lib/train/kids (kids = flipped rows, tag parent+10). Successor if this round died: lab run status, pull b011, score --at 300/1200 --record, basins --record, then compare paired vs i005 (b009). Next-round DIVERGE candidates: objective-shaping, local-refinement (never tried)."], "round": 6, "t": "2026-11-30T20:39:35Z"}
+{"argv": ["run", "status"], "round": 6, "t": "2026-11-30T20:39:39Z"}
+{"argv": ["run", "status"], "round": 6, "t": "2026-11-30T20:44:41Z"}
+{"argv": ["run", "status"], "round": 6, "t": "2026-11-30T20:49:42Z"}
+{"argv": ["run", "status"], "round": 6, "t": "2026-11-30T20:54:45Z"}
+{"argv": ["run", "status"], "round": 6, "t": "2026-11-30T20:59:46Z"}
+{"argv": ["run", "status"], "round": 6, "t": "2026-11-30T21:04:48Z"}
+{"argv": ["run", "status"], "round": 6, "t": "2026-11-30T21:09:50Z"}
+{"argv": ["run", "status"], "round": 6, "t": "2026-11-30T21:15:00Z"}
+{"argv": ["run", "status"], "round": 6, "t": "2026-11-30T21:20:02Z"}
+{"argv": ["run", "status"], "round": 6, "t": "2026-11-30T21:25:04Z"}
+{"argv": ["run", "status"], "round": 6, "t": "2026-11-30T21:30:06Z"}
+{"argv": ["run", "status"], "round": 6, "t": "2026-11-30T21:35:17Z"}
+{"argv": ["run", "status"], "round": 6, "t": "2026-11-30T21:40:40Z"}
+{"argv": ["run", "status"], "round": 6, "t": "2026-11-30T21:45:42Z"}
+{"argv": ["run", "status"], "round": 6, "t": "2026-11-30T21:50:45Z"}
+{"argv": ["run", "status"], "round": 6, "t": "2026-11-30T21:56:00Z"}
+{"argv": ["run", "status"], "round": 6, "t": "2026-11-30T22:01:02Z"}
+{"argv": ["run", "status"], "round": 6, "t": "2026-11-30T22:06:02Z"}
+{"argv": ["run", "status"], "round": 6, "t": "2026-11-30T22:11:03Z"}
+{"argv": ["run", "status"], "round": 6, "t": "2026-11-30T22:16:05Z"}
+{"argv": ["run", "status"], "round": 6, "t": "2026-11-30T22:21:06Z"}
+{"argv": ["run", "status"], "round": 6, "t": "2026-11-30T22:26:07Z"}
+{"argv": ["run", "status"], "round": 6, "t": "2026-11-30T22:31:08Z"}
+{"argv": ["run", "pull", "hx6A1.b010-i006-screen-leo"], "round": 6, "t": "2026-11-30T22:31:14Z"}
+{"argv": ["run", "pull", "hx6A1.b011-i006-screen-leo"], "round": 6, "t": "2026-11-30T22:31:14Z"}
+{"argv": ["score", "hx6A1.b011-i006-screen-leo", "--at", "300", "--record"], "round": 6, "t": "2026-11-30T22:31:14Z"}
+{"argv": ["score", "hx6A1.b011-i006-screen-leo", "--at", "1200", "--record"], "round": 6, "t": "2026-11-30T22:31:15Z"}
+{"argv": ["basins", "hx6A1.b011-i006-screen-leo", "--record"], "round": 6, "t": "2026-11-30T22:31:15Z"}
+{"argv": ["run", "pull", "-h"], "round": 6, "t": "2026-11-30T22:31:17Z"}
+{"argv": ["run", "pull", "--idea", "i006"], "round": 6, "t": "2026-11-30T22:31:20Z"}
+{"argv": ["score", "hx6A1.b011-i006-screen-leo", "--at", "300", "--record"], "round": 6, "t": "2026-11-30T22:31:24Z"}
+{"argv": ["score", "hx6A1.b011-i006-screen-leo", "--at", "1200", "--record"], "round": 6, "t": "2026-11-30T22:31:24Z"}
+{"argv": ["score", "-h"], "round": 6, "t": "2026-11-30T22:33:23Z"}
+{"argv": ["score", "hx6A1.b009-i005-screen-leo", "--at", "300"], "round": 6, "t": "2026-11-30T22:33:28Z"}
+{"argv": ["score", "hx6A1.b009-i005-screen-leo", "--at", "1200"], "round": 6, "t": "2026-11-30T22:33:28Z"}
+{"argv": ["score", "hx6A1.b004-i002-screen-leo", "--at", "300"], "round": 6, "t": "2026-11-30T22:33:29Z"}
+{"argv": ["score", "hx6A1.b004-i002-screen-leo", "--at", "1200"], "round": 6, "t": "2026-11-30T22:33:29Z"}
+{"argv": ["basins", "hx6A1.b011-i006-screen-leo", "--record"], "round": 6, "t": "2026-11-30T22:31:24Z"}
+{"argv": ["idea", "close", "-h"], "round": 6, "t": "2026-11-30T22:34:49Z"}
+{"argv": ["idea", "note", "i006", "Screen b011 (Leonardo, vs BASE b012+b014): 300 s d=-0.070 (CI -0.119..-0.023, d/SE -3.8, 9/12) DEEPER BEYOND NOISE (best 300-s d in arm); 1200 s d=-0.008 (CI -0.032..+0.011, 6/12) within noise. Basins at 1200 s: polish -0.008 + valley 0.000 (12/24 change valley, 6 deeper/6 shallower), polish carries ~96%. Paired vs parents (per-topology from lab score): i006-i005 at 300 s -0.009 (SE 0.022, 5/12 deeper), at 1200 s +0.014 (SE 0.017, 4/12); i006-i002 at 300 s -0.026 (SE 0.025, 8/12). Mechanism: flipped kids dominate the full-fi re-rank (38-58 of top 64, 5-7 of top 8, best row is a kid on 9/12; train rows 0-10 of top 64), i.e. once kids exist they displace aligned/train rows but do not add depth: the two 300-s effects are NOT additive (they share one bottleneck, the quality of the ~280-s re-rank pool), and neither carries to 1200 s. Housekeeping: an earlier mistaken pull (wrong syntax) recorded empty 0/12 scores and an empty basins split on i006 before the real ones; ignore the empty records. Successor: (1) the 300-s window is saturated near -0.06..-0.07 by pre-re-rank changes; the 1200-s horizon is where all ideas wash out (polish-dominated S2fTX tail), so (2) DIVERGE to objective-shaping or local-refinement aimed at the post-280-s descent, or (3) prefer i005 (simpler, best 1200-s d -0.023) as the nomination candidate."], "round": 6, "t": "2026-11-30T22:35:00Z"}
+{"argv": ["idea", "close", "i006", "rejected", "--reason", "No additive gain over i005: paired i006-i005 -0.009 (SE 0.022) at 300 s, +0.014 (SE 0.017) at 1200 s; valley change 0.000 at 1200 s. Flipped kids take over the re-rank but the two pre-re-rank effects saturate the same bottleneck; simpler i005 preferred."], "round": 6, "t": "2026-11-30T22:35:00Z"}
+{"argv": ["idea", "note", "i005", "Round 6: i006 (i005 + i002 lock flips) gave 300 s d -0.070 vs BASE but only -0.009 (SE 0.022) vs i005 paired and +0.014 at 1200 s: combination not additive. i005 remains the top nomination candidate (best 1200-s d; simplest mechanism)."], "round": 6, "t": "2026-11-30T22:35:00Z"}
+{"argv": ["idea", "note", "i002", "Round 6: combining with i005 (i006) was not additive; kids win the re-rank but depth matches i005 alone. i002 is now second to i005 for nomination."], "round": 6, "t": "2026-11-30T22:35:00Z"}
+{"argv": ["quota"], "round": 6, "t": "2026-11-30T22:35:00Z"}
