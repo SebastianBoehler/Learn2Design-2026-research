@@ -220,3 +220,112 @@
 {"argv": ["review"], "round": 3, "t": "2026-11-30T11:23:46Z"}
 {"argv": ["idea", "note", "i003", "Correction to the paired figure: with fx-c4 included (i002 -0.003, i003 +0.009) i002 minus i003 at 300 s over 12 topologies is -0.056 (SE ~0.025, 10/12), not -0.060 (that was the 11-topology value)."], "round": 3, "t": "2026-11-30T11:23:52Z"}
 {"argv": ["idea", "note", "i002", "Correction: the 12-topology i002 minus i003 paired value at 300 s is -0.056 (SE ~0.025, 10/12); -0.060 was the 11-topology value before fx-c4 finished."], "round": 3, "t": "2026-11-30T11:23:52Z"}
+{"argv": ["whoami"], "round": 4, "t": "2026-11-30T11:33:49Z"}
+{"argv": ["quota"], "round": 4, "t": "2026-11-30T11:33:49Z"}
+{"argv": ["idea", "tree"], "round": 4, "t": "2026-11-30T11:33:49Z"}
+{"argv": ["idea", "show", "i002"], "round": 4, "t": "2026-11-30T11:33:51Z"}
+{"argv": ["idea", "show", "i001"], "round": 4, "t": "2026-11-30T11:33:51Z"}
+{"argv": ["idea", "show", "i002"], "round": 4, "t": "2026-11-30T11:33:51Z"}
+{"argv": ["idea", "show", "i003"], "round": 4, "t": "2026-11-30T11:33:51Z"}
+{"argv": ["idea", "show", "i001", "--json"], "round": 4, "t": "2026-11-30T11:33:55Z"}
+{"argv": ["idea", "show", "i003", "--json"], "round": 4, "t": "2026-11-30T11:33:55Z"}
+{"argv": ["review"], "round": 4, "t": "2026-11-30T11:33:55Z"}
+{"argv": ["explore"], "round": 4, "t": "2026-11-30T11:33:55Z"}
+{"argv": ["lit", "list"], "round": 4, "t": "2026-11-30T11:33:59Z"}
+{"argv": ["atlas", "query", "topologies"], "round": 4, "t": "2026-11-30T11:34:05Z"}
+{"argv": ["atlas", "query", "timing"], "round": 4, "t": "2026-11-30T11:34:05Z"}
+{"argv": ["atlas", "query", "bands"], "round": 4, "t": "2026-11-30T11:34:05Z"}
+{"argv": ["lit", "add", "--title", "Lourenco, Martin & Stutzle 2003, Iterated Local Search", "--ref", "https://doi.org/10.1007/0-306-48056-5_11", "--claim", "Perturbing the current best local optimum with a move of the right strength and re-running local search samples nearby better optima far more efficiently than random restarts", "--family", "restarts-portfolio", "--family", "stochastic-dynamics"], "round": 4, "t": "2026-11-30T11:35:16Z"}
+{"argv": ["lit", "add", "--title", "Auger & Hansen 2005, A restart CMA evolution strategy with increasing population size (IPOP)", "--ref", "https://doi.org/10.1109/CEC.2005.1554902", "--claim", "Restarting stalled local searches within a fixed budget improves global performance on multimodal functions; restarts should replace runs that stopped making progress", "--family", "restarts-portfolio"], "round": 4, "t": "2026-11-30T11:35:16Z"}
+{"argv": ["idea", "new", "flipils: i002 + iterated-local-search restarts by lock flips during full-fi descent", "--parent", "i002", "--family", "restarts-portfolio", "--family", "stochastic-dynamics", "--method", "hx6-lab/methods/flipils.py", "--lit", "L010", "--lit", "L011", "--lit", "L004", "--lit", "L005", "--hypothesis", "i002's lock flips reach deeper rows by 300 s but only before the ~280-s full-fi re-rank, and the gain is gone by 1200 s (d -0.006). If route hops also act during the full-fi descent (every 40 steps the 16 worst rows older than 60 steps are replaced by +-90-deg lock-flipped copies of the top rows, fresh Adam state, raised lr while young), the 16 distinct hand-over chains include re-descended other-valley rows, so S2fTX starts from more and deeper valleys. Prediction vs BASE: d<0 at 300 s (at least i002's -0.044) and d<0 at 1200 s beyond noise, with basins showing valley change leaning deeper. Falsified if 1200-s d >= i002's -0.006 or kids never enter the top 16 (ils log), or valley changes lean shallower."], "round": 4, "t": "2026-11-30T11:35:22Z"}
+{"argv": ["run", "submit", "--help"], "round": 4, "t": "2026-11-30T11:35:24Z"}
+{"argv": ["run", "submit", "i004", "--stage", "smoke", "--cases", "r3-c1", "--budget", "300", "--dry-run"], "refused": "HX6: only the screen stage runs inside the study (the parent confirms nominated ideas)", "round": 4, "t": "2026-11-30T11:35:24Z"}
+{"argv": ["run", "submit", "i004", "--stage", "screen", "--cases", "r3-c1", "--budget", "300", "--cluster", "leonardo", "--dry-run"], "round": 4, "t": "2026-11-30T11:35:27Z"}
+{"argv": ["run", "submit", "i004", "--stage", "screen", "--cases", "r3-c1", "--budget", "300", "--cluster", "leonardo"], "round": 4, "t": "2026-11-30T11:35:29Z"}
+{"argv": ["quota"], "round": 4, "t": "2026-11-30T11:35:54Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T11:35:56Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T11:36:00Z"}
+{"argv": ["run", "submit", "i004", "--stage", "screen", "--cluster", "leonardo"], "round": 4, "t": "2026-11-30T11:36:12Z"}
+{"argv": ["quota"], "round": 4, "t": "2026-11-30T11:36:49Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T11:36:49Z"}
+{"argv": ["idea", "note", "i004", "Round 4 state: smoke b006 (r3-c1, 300 s) and screen b007 (12 runs, 1200 s) submitted to Leonardo ~12:40 UTC Nov 30. Screen submitted without waiting for the smoke (new code uses only ctx.adam with per-row step-count array, ctx.log, ctx.remaining; fake-clock test via lab/tests/test_r2_methods.fake_ctx passed, sandbox clean). Successor if this round died: lab run status / pull b007, score --at 300 and --at 1200 --record vs BASE, basins --record, compare with i002 (300 s -0.044, 1200 s -0.006); read 'ils' log lines (kids top8/top16, best is kid) to see whether full-fi route hops win rows."], "round": 4, "t": "2026-11-30T11:36:58Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T11:37:01Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T11:37:01Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T11:38:04Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T11:39:04Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T11:39:07Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T11:40:09Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T11:41:06Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T11:41:11Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T11:42:14Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T11:43:08Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T11:43:17Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T11:44:19Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T11:45:10Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T11:45:21Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T11:46:24Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T11:47:13Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T11:47:26Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T11:48:30Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T11:49:16Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T11:49:33Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T11:50:36Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T11:51:18Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T11:51:39Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T11:52:41Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T11:53:21Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T11:53:45Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T11:54:47Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T11:55:24Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T11:55:50Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T11:56:52Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T11:57:28Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T11:57:54Z"}
+{"argv": ["run", "pull", "--batch", "hx6A1.b006-i004-screen-leo"], "round": 4, "t": "2026-11-30T11:58:00Z"}
+{"argv": ["run", "--help"], "round": 4, "t": "2026-11-30T11:58:15Z"}
+{"argv": ["idea", "note", "i004", "Smoke b006 (r3-c1, 300 s, Leonardo job 65610205): success, no flip failures; search phase 0-120 s is all full-fi here (smokes skip low-fi), 40-step ILS cycle = ~14 s (0.36 s/step at 64 rows). Lock-flipped re-descended rows took over: kids in top 16 grew 0->4->9->13->15, best row is a kid from cycle 4 on; hand-over best -0.146, endpoint -0.350. Logs: ctx.log lines are in raw/<batch>/<case>-s1.err, not result.json."], "round": 4, "t": "2026-11-30T11:58:26Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T11:59:41Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T12:01:45Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T12:03:47Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T12:05:49Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T12:07:51Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T12:09:53Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T12:11:55Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T12:13:57Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T12:15:59Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T12:18:02Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T12:20:04Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T12:22:06Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T12:24:21Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T12:26:37Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T12:28:53Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T12:30:56Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T12:32:58Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T12:35:12Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T12:37:13Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T12:39:14Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T12:41:15Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T12:43:15Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T12:45:16Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T12:47:17Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T12:49:19Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T12:51:20Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T12:53:21Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T12:55:24Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T12:57:27Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T12:59:29Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T13:01:31Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T13:03:33Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T13:05:35Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T13:07:37Z"}
+{"argv": ["run", "status"], "round": 4, "t": "2026-11-30T13:09:39Z"}
+{"argv": ["run", "pull", "--batch", "hx6A1.b007-i004-screen-leo"], "round": 4, "t": "2026-11-30T13:09:51Z"}
+{"argv": ["score", "hx6A1.b007-i004-screen-leo", "--at", "300", "--record"], "round": 4, "t": "2026-11-30T13:09:59Z"}
+{"argv": ["score", "hx6A1.b007-i004-screen-leo", "--record"], "round": 4, "t": "2026-11-30T13:10:12Z"}
+{"argv": ["basins", "hx6A1.b007-i004-screen-leo", "--record"], "round": 4, "t": "2026-11-30T13:10:13Z"}
+{"argv": ["convergence", "hx6A1.b007-i004-screen-leo"], "round": 4, "t": "2026-11-30T13:30:57Z"}
+{"argv": ["idea", "note", "i004", "Screen b007 (Leonardo, vs BASE b012+b014): 300 s d=-0.035 (CI -0.071..-0.000, d/SE -1.9, 11/12) within noise; 1200 s d=-0.001 (CI -0.028..+0.024, 6/12). Basins at 1200 s: valley change 8/24 pairs, 3 deeper / 5 shallower (+0.001), polish -0.003; i002 had 6 deeper / 3 shallower. Mechanism ran everywhere: 10-16 ILS cycles in 280-480 s, flipped re-descended rows hold 7-8 of the top 8 and the best row at hand-over on 12/12. But hand-over best mean is -0.476 vs i002 -0.479 (BASE -0.453/-0.439): full-fi route hops win rows by re-descending to the SAME depth as their parents, they do not reach deeper rows, and handing S2fTX more hopped rows tilts its valley choice shallower. Lesson: lock-flip ILS in full-fi descent is rank churn, not depth. Do not tune CYCLE/KREP constants."], "round": 4, "t": "2026-11-30T13:31:13Z"}
+{"argv": ["idea", "close", "i004", "rejected", "--reason", "Within noise at 300 s (-0.035) and 1200 s (-0.001); full-fi ILS kids win the top rows but hand-over depth equals i002's (-0.476 vs -0.479), valley changes lean shallower (5 vs 3). One-seed 20-min screen, not a 4-h rejection."], "round": 4, "t": "2026-11-30T13:31:13Z"}
+{"argv": ["idea", "note", "i002", "Round 4 (i004 = i002 + full-fi ILS, b007): i004's low-fi phase is i002's unchanged and its full-fi hops start only at ~280 s, so its 300-s read is a near-replicate of i002's mechanism: d -0.035 (11/12) vs i002 -0.044 (10/12). Two draws both deeper at 300 s supports i002's early-depth effect. Carrying it to 1200 s failed with full-fi hops (i004 closed). The 1200-s tail after the 480-s hand-over is the frozen S2fTX (search kind); i002's hand-over best is ~0.03 deeper than BASE but S2fTX erases it. Successor options: (a) keep i002 as the nomination candidate (best 300-s evidence); (b) diverge to untried families objective-shaping / learned-priors / starts-transfer / local-refinement (lab review DIVERGE); (c) a runner-kind method could change the tail, but that is local-refinement territory with heavy prior nulls."], "round": 4, "t": "2026-11-30T13:31:13Z"}
+{"argv": ["idea", "tree"], "round": 4, "t": "2026-11-30T13:31:13Z"}
+{"argv": ["quota"], "round": 4, "t": "2026-11-30T13:31:13Z"}
