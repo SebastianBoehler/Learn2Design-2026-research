@@ -98,8 +98,12 @@ def test_lowband_method_changes_only_the_race_grid():
     for n in lb.GRIDS:
         code = lb.method_code(n)
         assert code.replace(f"    FID = {n}  # lowband_runner grid\n", "    FID = 10\n") == lb.BASE_CODE
-    assert lb.pop_grid(["--a", "1", "--lb-grid", "9", "--b"]) == (9, ["--a", "1", "--b"])
-    assert lb.GRIDS[6].max() == pytest.approx(108.0) and (lb.GRIDS[9] <= 108.01).sum() == 5
+        nx = lb.method_code(n, True)
+        assert "while False:  # lowband_runner --lb-noextra" in nx and lb.EXTRA not in nx
+    assert lb.method_code(10) == lb.BASE_CODE
+    assert lb.pop_grid(["--a", "1", "--lb-grid", "9", "--b"]) == (9, False, ["--a", "1", "--b"])
+    assert lb.pop_grid(["--lb-grid", "6", "--lb-noextra", "--b"]) == (6, True, ["--b"])
+    assert lb.GRIDS[6].max() == pytest.approx(108.0) and lb.GRIDS[10] is None and (lb.GRIDS[9] <= 108.01).sum() == 5
 
 
 def test_lowband_grid_reaches_the_target_and_leaves_50_alone():

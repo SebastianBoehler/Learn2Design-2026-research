@@ -9,6 +9,10 @@ full-fidelity re-rank to 64 on the official 50-point grid, descent, hand-over, S
 
   --lb-grid 6   pure low band: 6 points log-spaced 20-108 Hz (race ranks by low-band loss only)
   --lb-grid 9   low-band weighted: 5 points 20-108 Hz + 180, 450, 1150, 3000 Hz
+  --lb-grid 10  BASE's own grid (no override; control for --lb-noextra)
+  --lb-noextra  skip BASE's extra low-fi steps on the 128 survivors: switch to full fidelity as soon as the halving
+                reaches 128 (R2 lb6 lost depth to within-basin polish, plausibly from those steps drifting the rows
+                toward the race grid's band)
 
 Mechanism: the race's survivor cuts decide the hand-over basin; ranking by the band that carries basin identity
 should keep starts in deeper basins. The low-fi value is never scored (full-fidelity values only).
@@ -28,7 +32,9 @@ from pathlib import Path
 import numpy as np
 
 GRIDS = {6: np.logspace(np.log10(20.0), np.log10(108.0), 6),
-         9: np.concatenate([np.logspace(np.log10(20.0), np.log10(108.0), 5), [180.0, 450.0, 1150.0, 3000.0]])}
+         9: np.concatenate([np.logspace(np.log10(20.0), np.log10(108.0), 5), [180.0, 450.0, 1150.0, 3000.0]]),
+         10: None}  # BASE's grid
+EXTRA = "        while ctx.elapsed() < t_switch - 15 and pool.shape[0] >= 64:\n"
 BASE_SHA = "1abced0fd777b7ff86a46c32667a229b13541b90cddee94b8f809e1ec408b97f"
 # steered-r14.py (BASE racing module, i000), embedded because runner-kind jobs upload only this script
 BASE_CODE = base64.b64decode('aW1wb3J0IG51bXB5IGFzIG5wCgpkZWYgc2VhcmNoKGN0eCk6CiAgICBsYiA9IG5wLmFzYXJyYXkoY3R4LmxiLCBmbG9hdCk7IHViID0gbnAuYXNhcnJheShjdHgudWIsIGZsb2F0KQogICAgc3BhbiA9IHViIC0gbGIKICAgIHRtID0gbnAuYXNhcnJheShjdHgudHVuaW5nX21hc2ssIGJvb2wpCiAgICBYID0gbnAuYXNhcnJheShjdHgudHJhbnNwbGFudF9hbGwoKSwgZmxvYXQpCiAgICBYID0gbnAuY2xpcChYLCBsYiArIDFlLTYgKiBzcGFuLCB1YiAtIDFlLTYgKiBzcGFuKQogICAgWiA9IG5wLmNsaXAobnAuYXNhcnJheShjdHgudG9feihYKSwgZmxvYXQpLCAtMTQsIDE0KQogICAgWiA9IG5wLm5hbl90b19udW0oWikKICAgICMgb3JkZXIgYnkgZG9ub3IgbG9zcyBpcyB1bmtub3duIGhlcmU7IGtlZXAgYWxsLCBjYXAgYXQgMTAyNCBieSByYW5kb20gc3Vic2V0CiAgICBuID0gWi5zaGFwZVswXQogICAgaWYgbiA+IDEwMjQ6CiAgICAgICAgaWR4ID0gY3R4LnJuZy5jaG9pY2UobiwgMTAyNCwgcmVwbGFjZT1GYWxzZSkKICAgICAgICBaID0gWltpZHhdCiAgICBkZWYgcGFkKEEpOgogICAgICAgIHIgPSAoLUEuc2hhcGVbMF0pICUgNjQKICAgICAgICBpZiByOgogICAgICAgICAgICBBID0gbnAuY29uY2F0ZW5hdGUoW0EsIEFbY3R4LnJuZy5pbnRlZ2VycygwLCBBLnNoYXBlWzBdLCByKV1dLCAwKQogICAgICAgIHJldHVybiBBCiAgICBaID0gcGFkKFopCgogICAgZGVmIGV2KHosIGZpZCk6CiAgICAgICAgaWYgZmlkID49IDUwOgogICAgICAgICAgICBmLCBnID0gY3R4LmV2YWxfeih6KQogICAgICAgIGVsc2U6CiAgICAgICAgICAgIGYsIGcgPSBjdHguZXZhbF96X2xvd2ZpKHosIGZpZCkKICAgICAgICBmID0gbnAubmFuX3RvX251bShucC5hc2FycmF5KGYsIGZsb2F0KSwgbmFuPTFlMywgcG9zaW5mPTFlMywgbmVnaW5mPTFlMykKICAgICAgICBnID0gbnAubmFuX3RvX251bShucC5hc2FycmF5KGcsIGZsb2F0KSkKICAgICAgICByZXR1cm4gZiwgZwoKICAgIGRlZiByYWNlKHosIHN0ZXBzLCBmaWQsIGZyZWV6ZSwgbHIsIG09Tm9uZSwgdj1Ob25lKToKICAgICAgICBpZiBtIGlzIE5vbmU6CiAgICAgICAgICAgIG0gPSBucC56ZXJvc19saWtlKHopOyB2ID0gbnAuemVyb3NfbGlrZSh6KQogICAgICAgIGJlc3QgPSBucC5mdWxsKHouc2hhcGVbMF0sIG5wLmluZikKICAgICAgICBieiA9IHouY29weSgpCiAgICAgICAgZm9yIHMgaW4gcmFuZ2UoMSwgc3RlcHMgKyAxKToKICAgICAgICAgICAgZiwgZyA9IGV2KHosIGZpZCkKICAgICAgICAgICAgaW1wID0gZiA8IGJlc3QKICAgICAgICAgICAgYmVzdCA9IG5wLndoZXJlKGltcCwgZiwgYmVzdCkKICAgICAgICAgICAgYnpbaW1wXSA9IHpbaW1wXQogICAgICAgICAgICBpZiBmcmVlemU6CiAgICAgICAgICAgICAgICBnID0gZy5jb3B5KCk7IGdbOiwgdG1dID0gMC4wCiAgICAgICAgICAgIG0sIHYsIGQgPSBjdHguYWRhbShtLCB2LCBnLCBzKQogICAgICAgICAgICBzdGVwID0gbHIgKiBkCiAgICAgICAgICAgIGlmIG5vdCBmcmVlemU6CiAgICAgICAgICAgICAgICBzdGVwID0gc3RlcC5jb3B5KCk7IHN0ZXBbOiwgdG1dICo9IDAuMwogICAgICAgICAgICB6ID0gbnAuY2xpcCh6IC0gc3RlcCwgLTE0LCAxNCkKICAgICAgICAgICAgaWYgY3R4LnJlbWFpbmluZygpIDwgMjoKICAgICAgICAgICAgICAgIGJyZWFrCiAgICAgICAgcmV0dXJuIHosIGJlc3QsIGJ6LCBtLCB2CgogICAgZGVmIHRvcCh6LCBzY29yZSwgayk6CiAgICAgICAgbyA9IG5wLmFyZ3NvcnQoc2NvcmUpWzprXQogICAgICAgIHJldHVybiBvCgogICAgdXNlX2xvdyA9IGN0eC5yZW1haW5pbmcoKSA+IDMzMAogICAgRklEID0gMTAKICAgIGlmIHVzZV9sb3c6CiAgICAgICAgdDAgPSBjdHguZWxhcHNlZCgpCiAgICAgICAgIyBmaXJzdCBjYWxsIGJ1aWxkcyB0aGUgbG93LWZpZGVsaXR5IGVuZ2luZQogICAgICAgIGV2KFpbOjY0XSwgRklEKQogICAgICAgIHRfc3dpdGNoID0gY3R4LmVsYXBzZWQoKSArIDAuNSAqIGN0eC5yZW1haW5pbmcoKQogICAgICAgIHBvb2wgPSBaCiAgICAgICAgd2hpbGUgcG9vbC5zaGFwZVswXSA+IDEyOCBhbmQgY3R4LmVsYXBzZWQoKSA8IHRfc3dpdGNoOgogICAgICAgICAgICB6LCBiZXN0LCBieiwgbSwgdiA9IHJhY2UocG9vbCwgNTAsIEZJRCwgVHJ1ZSwgMC4xKQogICAgICAgICAgICBrID0gbWF4KDEyOCwgcG9vbC5zaGFwZVswXSAvLyAyKQogICAgICAgICAgICBvID0gdG9wKHosIGJlc3QsIGspCiAgICAgICAgICAgIHBvb2wgPSB6W29dCiAgICAgICAgICAgIGN0eC5sb2coInJ1bmciLCBwb29sLnNoYXBlWzBdLCBmbG9hdChucC5taW4oYmVzdCkpKQogICAgICAgICMgZXh0cmEgbG93LWZpIHN0ZXBzIG9uIHRoZSAxMjggc3Vydml2b3JzIHVudGlsIHN3aXRjaCB0aW1lCiAgICAgICAgd2hpbGUgY3R4LmVsYXBzZWQoKSA8IHRfc3dpdGNoIC0gMTUgYW5kIHBvb2wuc2hhcGVbMF0gPj0gNjQ6CiAgICAgICAgICAgIHosIGJlc3QsIGJ6LCBtLCB2ID0gcmFjZShwb29sLCA0MCwgRklELCBUcnVlLCAwLjA2KQogICAgICAgICAgICBwb29sID0gegogICAgICAgIHBvb2wgPSBwYWQocG9vbCkKICAgIGVsc2U6CiAgICAgICAgcG9vbCA9IFpbOjI1Nl0KICAgICAgICBwb29sID0gcGFkKHBvb2wpCgogICAgIyBmdWxsIGZpZGVsaXR5OiByZS1yYW5rLCB0aGVuIDY0IHN1cnZpdm9ycwogICAgZiwgXyA9IGV2KHBvb2wsIDUwKQogICAgbyA9IHRvcChwb29sLCBmLCA2NCkKICAgIHBvb2wgPSBwb29sW29dCiAgICBtID0gbnAuemVyb3NfbGlrZShwb29sKTsgdiA9IG5wLnplcm9zX2xpa2UocG9vbCkKICAgIHRzdGFydCA9IGN0eC5lbGFwc2VkKCkKICAgIGR1ciA9IG1heChjdHgucmVtYWluaW5nKCksIDEuMCkKICAgIHMgPSAwCiAgICB3aGlsZSBUcnVlOgogICAgICAgIHMgKz0gMQogICAgICAgIGYsIGcgPSBldihwb29sLCA1MCkKICAgICAgICBmcmFjID0gbWluKChjdHguZWxhcHNlZCgpIC0gdHN0YXJ0KSAvIGR1ciwgMS4wKQogICAgICAgIGxyID0gMC4xMiAqICgxIC0gZnJhYykgKyAwLjAxNQogICAgICAgIG0sIHYsIGQgPSBjdHguYWRhbShtLCB2LCBnLCBzKQogICAgICAgIHN0ZXAgPSBsciAqIGQKICAgICAgICBzdGVwWzosIHRtXSAqPSAwLjMKICAgICAgICBwb29sID0gbnAuY2xpcChwb29sIC0gc3RlcCwgLTE0LCAxNCkK').decode()
@@ -39,7 +45,9 @@ def pop_grid(argv):
     n = int(argv[i + 1])
     if n not in GRIDS:
         raise SystemExit(f"--lb-grid must be one of {sorted(GRIDS)}")
-    return n, argv[:i] + argv[i + 2:]
+    argv = argv[:i] + argv[i + 2:]
+    noextra = "--lb-noextra" in argv
+    return n, noextra, [a for a in argv if a != "--lb-noextra"]
 
 
 def patch_problem(grids):
@@ -58,25 +66,29 @@ def patch_problem(grids):
     cls.__init__ = __init__
 
 
-def method_code(n):
+def method_code(n, noextra=False):
     code = BASE_CODE
     assert hashlib.sha256(code.encode()).hexdigest() == BASE_SHA, "steered-r14 changed"
-    assert code.count("    FID = 10\n") == 1
-    return code.replace("    FID = 10\n", f"    FID = {n}  # lowband_runner grid\n")
+    assert code.count("    FID = 10\n") == 1 and code.count(EXTRA) == 1
+    if noextra:
+        code = code.replace(EXTRA, "        while False:  # lowband_runner --lb-noextra\n")
+    return code.replace("    FID = 10\n", f"    FID = {n}  # lowband_runner grid\n") if n != 10 else code
 
 
 def main():
-    n, argv = pop_grid(sys.argv[1:])
+    n, noextra, argv = pop_grid(sys.argv[1:])
     src = os.environ["LAB_SRC"]
     sys.path.insert(0, os.environ.get("CT1_HX1_DIR", os.path.join(src, "hx1")))
     import context
     context.LOWFI_NFREQ = tuple(sorted(set(context.LOWFI_NFREQ) | {n}))
-    patch_problem({n: GRIDS[n]})
+    if GRIDS[n] is not None:
+        patch_problem({n: GRIDS[n]})
     out = argv[argv.index("--out") + 1]
-    m = Path(out.rstrip("/") + ".lb") / f"steered-r14-lb{n}.py"
+    m = Path(out.rstrip("/") + ".lb") / f"steered-r14-lb{n}{'-noextra' if noextra else ''}.py"
     m.parent.mkdir(parents=True, exist_ok=True)
-    m.write_text(method_code(n))
-    print(f"lowband_runner: grid {n} = {np.round(GRIDS[n], 1).tolist()} Hz; method {m}", flush=True)
+    m.write_text(method_code(n, noextra))
+    grid = "BASE" if GRIDS[n] is None else np.round(GRIDS[n], 1).tolist()
+    print(f"lowband_runner: grid {n} = {grid} Hz; noextra {noextra}; method {m}", flush=True)
     x = os.path.join(src, "hx5")
     sys.path.insert(0, x)
     sys.argv = [os.path.join(x, "hx5_runner.py"), "--policy", "global", "--global-frac", "0.40", "--threshold",
