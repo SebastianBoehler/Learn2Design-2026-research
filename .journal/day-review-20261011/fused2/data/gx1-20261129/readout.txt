@@ -1,0 +1,83 @@
+GX1 readout: best feasible loss so far, Galvani A100, ten R4 cases, two draws per arm
+runs loaded 80/80; missing: none
+-- per arm and case: mean of the two draws at 240 min (draw 1 / draw 2)
+   r4-c1  base -0.658/-0.710   c58 -0.711/-0.625   pe -0.729/-0.641   split -0.615/-0.631
+   r4-c2  base -0.588/-0.630   c58 -0.727/-0.672   pe -0.659/-0.626   split -0.594/-0.612
+   r4-c3  base -0.780/-0.740   c58 -0.706/-0.790   pe -0.696/-0.722   split -0.743/-0.700
+   r4-c4  base -0.753/-0.723   c58 -0.762/-0.752   pe -0.743/-0.806   split -0.746/-0.754
+   r4-c5  base -0.818/-0.804   c58 -0.750/-0.761   pe -0.732/-0.745   split -0.749/-0.657
+   r4-c6  base -0.649/-0.739   c58 -0.652/-0.663   pe -0.683/-0.688   split -0.600/-0.626
+   r4-c7  base -0.703/-0.711   c58 -0.736/-0.760   pe -0.682/-0.728   split -0.696/-0.710
+   r4-c8  base -0.567/-0.497   c58 -0.623/-0.520   pe -0.556/-0.576   split -0.598/-0.574
+   r4-c9  base -0.299/-0.471   c58 -0.441/-0.459   pe -0.408/-0.421   split -0.405/-0.431
+   r4-c10 base -0.801/-0.706   c58 -0.751/-0.761   pe -0.757/-0.753   split -0.807/-0.788
+   mean base: -0.667 over 10 cases
+   mean c58: -0.681 over 10 cases
+   mean pe: -0.668 over 10 cases
+   mean split: -0.652 over 10 cases
+-- primary contrasts (mean of two draws, paired per case): 60 / 120 / 240 min
+   c58 - base: +0.002 (-0.028, +0.035) 6/10 | +0.006 (-0.014, +0.024) 4/10 | -0.014 (-0.040, +0.012) 6/10
+   pe - base: -0.014 (-0.039, +0.007) 5/10 | -0.015 (-0.034, +0.006) 7/10 | -0.000 (-0.020, +0.022) 6/10
+   split - base: -0.094 (-0.121, -0.066) 10/10 | -0.066 (-0.095, -0.040) 9/10 | +0.015 (-0.017, +0.049) 4/10
+-- seed-to-seed spread at 240 min: |draw 1 - draw 2| per case (mean, max, case of max)
+   base: mean 0.061, max 0.172 (r4-c9), n=10
+   c58: mean 0.041, max 0.104 (r4-c8), n=10
+   pe: mean 0.031, max 0.088 (r4-c1), n=10
+   split: mean 0.029, max 0.092 (r4-c5), n=10
+-- per-draw contrasts at 240 min (descriptive)
+   c58 - base: draw 1: -0.024 (-0.069, +0.019) 7/10 | draw 2: -0.003 (-0.034, +0.030) 6/10
+   pe - base: draw 1: -0.003 (-0.041, +0.036) 4/10 | draw 2: +0.003 (-0.032, +0.036) 4/10
+   split - base: draw 1: +0.006 (-0.025, +0.032) 4/10 | draw 2: +0.025 (-0.019, +0.071) 3/10
+-- SPLIT: best of half A / half B, winning half
+   d1 r4-c1: B opens 7199s; A -0.615 B None -> A
+   d2 r4-c1: B opens 7198s; A -0.631 B None -> A
+   d1 r4-c2: B opens 7198s; A -0.552 B -0.594 -> B
+   d2 r4-c2: B opens 7198s; A -0.612 B None -> A
+   d1 r4-c3: B opens 7198s; A -0.651 B -0.743 -> B
+   d2 r4-c3: B opens 7198s; A -0.7 B None -> A
+   d1 r4-c4: B opens 7198s; A -0.698 B -0.746 -> B
+   d2 r4-c4: B opens 7198s; A -0.738 B -0.754 -> B
+   d1 r4-c5: B opens 7199s; A -0.691 B -0.749 -> B
+   d2 r4-c5: B opens 7198s; A -0.657 B None -> A
+   d1 r4-c6: B opens 7198s; A -0.6 B None -> A
+   d2 r4-c6: B opens 7199s; A -0.626 B None -> A
+   d1 r4-c7: B opens 7198s; A -0.696 B None -> A
+   d2 r4-c7: B opens 7198s; A -0.685 B -0.71 -> B
+   d1 r4-c8: B opens 7198s; A -0.598 B None -> A
+   d2 r4-c8: B opens 7198s; A -0.574 B None -> A
+   d1 r4-c9: B opens 7198s; A -0.37 B -0.405 -> B
+   d2 r4-c9: B opens 7198s; A -0.431 B None -> A
+   d1 r4-c10: B opens 7196s; A -0.807 B None -> A
+   d2 r4-c10: B opens 7198s; A -0.771 B -0.788 -> B
+-- PE: hand-over pick overlap with the merit pick (of 16), commit rows changed
+   d1 r4-c1: overlap [16], commit rows changed at 1 check(s)
+   d2 r4-c1: overlap [16], commit rows changed at 0 check(s)
+   d1 r4-c2: overlap [15], commit rows changed at 1 check(s)
+   d2 r4-c2: overlap [14], commit rows changed at 1 check(s)
+   d1 r4-c3: overlap [15], commit rows changed at 1 check(s)
+   d2 r4-c3: overlap [15], commit rows changed at 0 check(s)
+   d1 r4-c4: overlap [16], commit rows changed at 0 check(s)
+   d2 r4-c4: overlap [15], commit rows changed at 0 check(s)
+   d1 r4-c5: overlap [15], commit rows changed at 0 check(s)
+   d2 r4-c5: overlap [15], commit rows changed at 0 check(s)
+   d1 r4-c6: overlap [16], commit rows changed at 0 check(s)
+   d2 r4-c6: overlap [14], commit rows changed at 0 check(s)
+   d1 r4-c7: overlap [16], commit rows changed at 1 check(s)
+   d2 r4-c7: overlap [16], commit rows changed at 1 check(s)
+   d1 r4-c8: overlap [15], commit rows changed at 1 check(s)
+   d2 r4-c8: overlap [15], commit rows changed at 0 check(s)
+   d1 r4-c9: overlap [16], commit rows changed at 0 check(s)
+   d2 r4-c9: overlap [16], commit rows changed at 1 check(s)
+   d1 r4-c10: overlap [15], commit rows changed at 0 check(s)
+   d2 r4-c10: overlap [15], commit rows changed at 0 check(s)
+-- commit point (objective s) per arm: draw 1 / draw 2
+   r4-c1  base 5761/5762   c58 8352/8352   pe 5762/5762   split 2881/2881
+   r4-c2  base 5762/5762   c58 8352/8352   pe 5761/5763   split 2881/2881
+   r4-c3  base 5761/5762   c58 8352/8352   pe 5761/5762   split 2881/2881
+   r4-c4  base 5761/5761   c58 8352/8352   pe 5762/5761   split 2881/2881
+   r4-c5  base 5762/5762   c58 8352/8352   pe 5762/5761   split 2881/2881
+   r4-c6  base 5761/5763   c58 8352/8352   pe 5762/5761   split 2881/2881
+   r4-c7  base 5761/5761   c58 8352/8352   pe 5762/5761   split 2881/2881
+   r4-c8  base 5763/5763   c58 8352/8352   pe 5761/5761   split 2881/2881
+   r4-c9  base 8352/5761   c58 8352/8352   pe 5762/5761   split 2881/4177
+   r4-c10 base 5762/5760   c58 8352/8352   pe 5761/5762   split 2882/2881
