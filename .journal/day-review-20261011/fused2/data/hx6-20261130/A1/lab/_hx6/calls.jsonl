@@ -329,3 +329,205 @@
 {"argv": ["idea", "note", "i002", "Round 4 (i004 = i002 + full-fi ILS, b007): i004's low-fi phase is i002's unchanged and its full-fi hops start only at ~280 s, so its 300-s read is a near-replicate of i002's mechanism: d -0.035 (11/12) vs i002 -0.044 (10/12). Two draws both deeper at 300 s supports i002's early-depth effect. Carrying it to 1200 s failed with full-fi hops (i004 closed). The 1200-s tail after the 480-s hand-over is the frozen S2fTX (search kind); i002's hand-over best is ~0.03 deeper than BASE but S2fTX erases it. Successor options: (a) keep i002 as the nomination candidate (best 300-s evidence); (b) diverge to untried families objective-shaping / learned-priors / starts-transfer / local-refinement (lab review DIVERGE); (c) a runner-kind method could change the tail, but that is local-refinement territory with heavy prior nulls."], "round": 4, "t": "2026-11-30T13:31:13Z"}
 {"argv": ["idea", "tree"], "round": 4, "t": "2026-11-30T13:31:13Z"}
 {"argv": ["quota"], "round": 4, "t": "2026-11-30T13:31:13Z"}
+{"argv": ["whoami"], "round": 5, "t": "2026-11-30T13:34:12Z"}
+{"argv": ["quota"], "round": 5, "t": "2026-11-30T13:34:12Z"}
+{"argv": ["idea", "tree"], "round": 5, "t": "2026-11-30T13:34:12Z"}
+{"argv": ["review"], "round": 5, "t": "2026-11-30T13:34:12Z"}
+{"argv": ["idea", "show", "i000"], "round": 5, "t": "2026-11-30T13:34:15Z"}
+{"argv": ["idea", "show", "i001"], "round": 5, "t": "2026-11-30T13:34:15Z"}
+{"argv": ["idea", "show", "i002"], "round": 5, "t": "2026-11-30T13:34:15Z"}
+{"argv": ["idea", "show", "i003"], "round": 5, "t": "2026-11-30T13:34:15Z"}
+{"argv": ["idea", "show", "i004"], "round": 5, "t": "2026-11-30T13:34:15Z"}
+{"argv": ["idea", "show", "i001", "--json"], "round": 5, "t": "2026-11-30T13:34:18Z"}
+{"argv": ["idea", "show", "i002", "--json"], "round": 5, "t": "2026-11-30T13:34:18Z"}
+{"argv": ["idea", "show", "i003", "--json"], "round": 5, "t": "2026-11-30T13:34:18Z"}
+{"argv": ["idea", "show", "i004", "--json"], "round": 5, "t": "2026-11-30T13:34:18Z"}
+{"argv": ["atlas", "query", "topologies"], "round": 5, "t": "2026-11-30T13:34:27Z"}
+{"argv": ["atlas", "query", "bands"], "round": 5, "t": "2026-11-30T13:34:27Z"}
+{"argv": ["explore"], "round": 5, "t": "2026-11-30T13:34:27Z"}
+{"argv": ["lit", "add", "--title", "Initializing Bayesian Hyperparameter Optimization via Meta-Learning (Feurer, Springenberg, Hutter, AAAI 2015)", "--ref", "https://ojs.aaai.org/index.php/AAAI/article/view/9354", "--claim", "Warm-starting search with the best configurations of the most similar previous tasks (meta-feature distance) beats random/default initial designs early in the search."], "round": 5, "t": "2026-11-30T13:38:25Z"}
+{"argv": ["lit", "add", "--title", "Case-Based Reasoning: Foundational Issues, Methodological Variations, and System Approaches (Aamodt & Plaza, AI Communications 1994)", "--ref", "https://doi.org/10.3233/AIC-1994-7104", "--claim", "Retrieve-reuse-revise: reuse the stored cases that need the least adaptation to the new problem; adaptation effort grows with structural mismatch."], "round": 5, "t": "2026-11-30T13:38:25Z"}
+{"argv": ["idea", "new", "--help"], "round": 5, "t": "2026-11-30T13:38:25Z"}
+{"argv": ["idea", "new", "aligned: race starts chosen by transplant alignment (fewest imputed keys) from lib + HX5 train turns/run-bests", "--parent", "i000", "--family", "starts-transfer", "--family", "learned-priors", "--method", "hx6-lab/methods/aligned.py", "--kind", "search", "--lit", "L012", "--lit", "L013", "--hypothesis", "BASE races a random 1024 of ~1830 starts (library transplants + fresh). Positional transplants impute 5..25 of ~190 target keys depending on the donor; imputed keys break the donor's lock structure. Choosing the non-fresh starts as the donors with the fewest imputed keys, from a pool widened by prepare(train) (quarter turns of library designs + 165 deep run-best designs x 4 turns, no scored orbit), puts more structurally intact routes into the low-fi race. Fresh rows enter at BASE's rate; the target's own orbit is already excluded from ctx.library. Prediction: d<0 at 300 s vs BASE beyond noise, aligned/train starts over-represented in the full-fi top 8 relative to their pool share, and basins at 1200 s show valley change leaning deeper. Falsified if d>=0 at 300 s, or train/aligned rows do not out-survive their pool share."], "round": 5, "t": "2026-11-30T13:38:31Z"}
+{"argv": ["run", "submit", "--help"], "round": 5, "t": "2026-11-30T13:38:31Z"}
+{"argv": ["run", "submit", "i005", "--stage", "screen", "--cases", "r3-c1", "--budget", "300", "--cluster", "leonardo", "--dry-run"], "round": 5, "t": "2026-11-30T13:38:37Z"}
+{"argv": ["run", "submit", "i005", "--stage", "screen", "--budget", "1200", "--cluster", "leonardo", "--dry-run"], "round": 5, "t": "2026-11-30T13:38:37Z"}
+{"argv": ["run", "submit", "i005", "--stage", "screen", "--cases", "r3-c1", "--budget", "300", "--cluster", "leonardo"], "round": 5, "t": "2026-11-30T13:38:40Z"}
+{"argv": ["run", "submit", "i005", "--stage", "screen", "--budget", "1200", "--cluster", "leonardo"], "round": 5, "t": "2026-11-30T13:39:00Z"}
+{"argv": ["quota"], "round": 5, "t": "2026-11-30T13:39:30Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T13:39:33Z"}
+{"argv": ["idea", "note", "i005", "Round 5 state: smoke b008 (r3-c1, 300 s) and screen b009 (12 runs, 1200 s) submitted to Leonardo ~13:39 UTC Nov 30. Fake-clock test passed, sandbox clean. Correction to i002's round-2 note: ct1 run_global removes the target's own C4 orbit from ctx.library (lab/ct1/global_phase.py:145), so BASE does NOT race self-donors; ctx.library is ~1576 on screen. Successor if this round died: lab run status / pull b009, score --at 300 and --at 1200 --record, basins --record; read the 'aligned starts', 'rung ... mix' and 'rerank top64 mix' lines in raw/<batch>/<case>-s1.err (tags self/fresh/lib/train) to see whether aligned/train rows out-survive their pool share."], "round": 5, "t": "2026-11-30T13:39:41Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T13:39:44Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T13:40:46Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T13:41:47Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T13:42:49Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T13:43:51Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T13:44:54Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T13:45:56Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T13:46:59Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T13:48:03Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T13:49:05Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T13:50:07Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T13:51:10Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T13:52:13Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T13:53:15Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T13:54:17Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T13:55:19Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T13:56:22Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T13:57:24Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T13:58:28Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T13:59:30Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T14:00:33Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T14:01:36Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T14:01:57Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T14:02:07Z"}
+{"argv": ["run", "pull", "hx6A1.b008-i005-screen-leo"], "round": 5, "t": "2026-11-30T14:02:12Z"}
+{"argv": ["run", "pull", "--help"], "round": 5, "t": "2026-11-30T14:02:15Z"}
+{"argv": ["run", "pull"], "round": 5, "t": "2026-11-30T14:02:15Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T14:04:26Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T14:06:29Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T14:08:31Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T14:10:36Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T14:12:39Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T14:14:41Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T14:16:43Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T14:19:07Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T14:21:09Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T14:23:12Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T14:25:31Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T14:27:33Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T14:29:35Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T14:31:38Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T14:33:40Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T14:35:43Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T14:37:45Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T14:39:47Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T14:41:50Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T14:43:52Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T14:45:55Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T14:47:57Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T14:49:59Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T14:52:01Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T14:54:03Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T14:56:06Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T14:58:09Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T15:00:11Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T15:02:14Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T15:04:16Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T15:06:18Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T15:08:20Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T15:10:22Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T15:12:25Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T15:14:27Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T15:16:30Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T15:18:32Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T15:20:34Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T15:22:36Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T15:24:38Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T15:26:41Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T15:28:44Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T15:30:46Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T15:32:49Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T15:34:51Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T15:36:56Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T15:40:39Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T15:42:43Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T15:44:47Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T15:46:54Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T15:48:58Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T15:51:01Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T15:53:03Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T15:55:06Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T15:57:10Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T15:59:14Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T16:01:18Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T16:03:23Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T16:04:29Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T16:04:35Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T16:07:38Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T16:10:40Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T16:13:44Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T16:16:46Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T16:19:48Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T16:22:50Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T16:26:00Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T16:29:03Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T16:32:05Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T16:35:08Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T16:38:27Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T16:41:29Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T16:44:32Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T16:47:35Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T16:50:38Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T16:53:41Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T16:56:44Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T16:59:48Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T17:02:54Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T17:05:58Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T17:09:00Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T17:12:16Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T17:15:21Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T17:18:23Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T17:21:26Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T17:24:28Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T17:27:30Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T17:30:32Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T17:33:34Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T17:36:36Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T17:39:38Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T17:42:40Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T17:45:42Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T17:48:45Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T17:51:49Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T17:54:51Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T17:57:53Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T18:00:56Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T18:03:58Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T18:04:39Z"}
+{"argv": ["run", "pull", "--batch", "hx6A1.b009-i005-screen-leo"], "round": 5, "t": "2026-11-30T18:04:46Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T18:05:00Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T18:09:02Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T18:13:04Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T18:17:06Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T18:21:08Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T18:25:10Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T18:29:20Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T18:33:22Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T18:37:23Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T18:41:26Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T18:45:28Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T18:49:30Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T18:53:34Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T18:57:36Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T19:01:38Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T19:05:40Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T19:09:42Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T19:13:44Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T19:17:46Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T19:21:59Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T19:26:00Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T19:30:01Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T19:34:02Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T19:38:03Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T19:42:04Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T19:46:05Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T19:50:06Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T19:55:51Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T19:59:52Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T20:03:53Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T20:05:05Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T20:05:09Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T20:07:10Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T20:09:10Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T20:11:11Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T20:13:12Z"}
+{"argv": ["run", "status"], "round": 5, "t": "2026-11-30T20:15:13Z"}
+{"argv": ["run", "pull", "--batch", "hx6A1.b009-i005-screen-leo"], "round": 5, "t": "2026-11-30T20:15:14Z"}
+{"argv": ["score", "hx6A1.b009-i005-screen-leo", "--at", "300", "--record"], "round": 5, "t": "2026-11-30T20:15:21Z"}
+{"argv": ["score", "hx6A1.b009-i005-screen-leo", "--at", "1200", "--record"], "round": 5, "t": "2026-11-30T20:15:21Z"}
+{"argv": ["basins", "hx6A1.b009-i005-screen-leo", "--record"], "round": 5, "t": "2026-11-30T20:15:26Z"}
+{"argv": ["convergence", "hx6A1.b009-i005-screen-leo"], "round": 5, "t": "2026-11-30T20:19:21Z"}
+{"argv": ["idea", "note", "i005", "Screen b009 (Leonardo, vs BASE b012+b014): 300 s d=-0.061 (CI -0.096..-0.031, d/SE -3.3, 9/12) DEEPER BEYOND NOISE, the best 300-s result in this arm (i002 -0.044, i004 -0.035); 1200 s d=-0.023 (CI -0.054..+0.006, 9/12) within noise but the best 1200-s d so far. Basins at 1200 s: polish -0.016 + valley change -0.007 (13/24 pairs change valley, 7 deeper / 6 shallower); polish carries ~71%, so the 1200-s tail is mostly better polish of similar valleys, while the 300-s gain is in the start quality. Mechanism: the chosen starts are 137-150 fresh + 517-691 lib + 186-385 train transplants (train rows ~30% of the pool, ~37% of the full-fi top 64, ~34% of the top 8; a train row is best at re-rank on 4/12). Fresh rows never reach rung 128 (0 on 12/12: the ~140 fresh slots are dead weight). The alignment cut is mild (max imputed keys picked 12-21 vs pool median 13-22). Unresolved: whether the gain comes from the alignment ranking or from widening the donor pool with the 660 HX5-train run-best designs (both changed at once). Successor options: (a) matched controls in one screen each: 'widen only' (random 1024 from lib+train+fresh) and 'align only' (rank lib only, no train); (b) drop the dead fresh rows for more aligned donors; (c) combine with i002 lock flips (both act before the 280-s re-rank; independent mechanisms); (d) nominate i005 for fresh-set confirmation: it needs no self-donors and the train set excludes fresh set 4 orbits by construction."], "round": 5, "t": "2026-11-30T20:19:33Z"}
+{"argv": ["idea", "show", "i005"], "round": 5, "t": "2026-11-30T20:19:33Z"}
+{"argv": ["idea", "note", "i002", "Round 5 correction to point (2) of the round-2 note: ctx.library excludes the target's own C4 orbit (lab/ct1/global_phase.py:145), so BASE does not race self-donors on the screen (~1576 donors). Round 5's i005 aligned (start choice by transplant alignment + HX5 train donors) beat i002 at 300 s (-0.061 vs -0.044) and 1200 s (-0.023 vs -0.006); it is now the top nomination candidate, and i002+i005 is a natural combination (both act before the 280-s re-rank)."], "round": 5, "t": "2026-11-30T20:19:38Z"}
+{"argv": ["quota"], "round": 5, "t": "2026-11-30T20:19:38Z"}
