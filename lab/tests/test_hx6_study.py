@@ -106,7 +106,7 @@ def test_setup_arm(tmp_path, arm):
     man = SA.setup(arm, commit="abc", git=False, wt=wt, atlas_src=wt / SA.DATA_REL / "atlas")
     ns = S.namespace(arm, wt)
     cfg = json.loads((S.control(ns) / "project.json").read_text())
-    assert cfg["batch_prefix"] == f"hx6{arm}." and cfg["clusters"]["leonardo"]["lab_max_inflight"] == 10
+    assert cfg["batch_prefix"] == f"hx6{arm}." and cfg["clusters"]["leonardo"]["lab_max_inflight"] == S.ARMS[arm]["cap"]
     assert cfg["galvani"]["lab_max_inflight"] == 0 and cfg["clusters"]["ferranti"]["lab_max_inflight"] == 0
     assert man["seeded"] == ["seed-b012-i000-screen-leo", "seed-b014-i000-screen-leo"]
     assert {r["batch"] for r in S.read_jsonl(ns / "runs.jsonl")} == set(man["seeded"])
