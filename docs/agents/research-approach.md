@@ -280,11 +280,12 @@ do not establish the hidden sampling law or predict leaderboard rank.
   versus valley change, power-share overlap). ffres's 300-s lead (−0.148) is mostly earlier polish and fades by 1,200 s;
   a method aimed at global search must show valley changes to deeper basins, not only depth.
 
-- [Landscape atlas (Nov 29)](../research/2026-11-29-landscape-atlas.md): about nine power-route basins per topology,
-  the deepest reached by a sixth of runs and most basins by one run only; the 20–108 Hz band carries about half of the
-  endpoint and basin-gap variance, so start screening on the low band is the natural next test; circulator count tracks
-  attainable depth (ρ −0.85 on 15 topologies) and can set per-topology budgets. Observations on pooled method-mixed
-  runs, not a uniform landscape sample.
+- [Landscape atlas (Nov 29–30)](../research/2026-11-29-landscape-atlas.md): on 698 endpoints over 70 topologies, about
+  7.5 power-route basins per topology; the deepest holds a third of runs and 87 % of basins were reached by one run only;
+  the second basin sits about 0.09 above the deepest. The deepest basin is better in every band by similar amounts (gap
+  shares 0.40 / 0.33 / 0.27 low to high), so no single band carries the basin structure; an early low-band reading on
+  15 topologies did not hold. Most parallel chains end outside the winning basin. Circulator count tracks depth
+  (ρ −0.46). Observations on pooled method-mixed runs, not a uniform landscape sample.
 
 - [HX5 null calibration (Nov 29)](../research/2026-11-29-hx5-result.md): rerunning one method gives paired differences
   centred on zero with a spread of about 0.08 per topology pair at 20 minutes and 0.04 at 5 minutes; single topologies

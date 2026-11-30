@@ -144,3 +144,12 @@ others in round 1.
 Whether to run the second block (Galvani) or one block with B′; the compaction window (400k forced versus natural);
 the per-arm caps against other Leonardo work during the study; whether arms may start subagents (denied by default
 because subagents move context out of the session under study).
+
+
+## Amendment before launch (owner, November 30, 00:xx Berlin)
+
+Recorded before any arm ran. (1) Block 1 launches now on Leonardo with **6** jobs in flight per arm (18 in all), not 10,
+and the main lab namespace's Leonardo cap is lowered from 32 to 20, so HX6 and the overnight round-2 research together
+stay under the 40-job Leonardo limit. Rounds keep their size (12 screen + 4 smoke runs); only wall time per round grows.
+(2) Compaction forced at about 400k tokens, as designed. (3) Subagents stay denied in every arm. (4) Block 2 (Galvani)
+starts only after block 1's first round closes and the owner has checked subscription usage. B′ is not launched.
