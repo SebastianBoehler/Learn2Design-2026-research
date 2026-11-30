@@ -5,7 +5,7 @@
         [--designs donors.jsonl --donor-rows N --donor-noise 0.02] [--lr 0.02 --lr-end 0.0005] [--seed 0]
 
 Every row is an Adam chain on the fast core's official objective (sensitivity loss + squashed-ReLU penalty) in the
-chosen chart. --power proj rescales every optimised laser after each step by min(1, 0.999 / r), r = the largest
+chosen chart. --power proj rescales every optimised laser after each step by min(1, (1 - 1e-9) / r), r = the largest
 hard/soft-side power over its limit at the step's evaluation (carrier powers are linear in the laser powers, so this
 puts the arm and soft-side powers on the feasible side; detector power stays under the penalty). Rounds: after
 --round-steps steps the best --keep fraction of rows (by best feasible loss) continue with their Adam state and the
@@ -96,7 +96,7 @@ def build_step(f, chart, laser_idx, power_mode):
             ph = aux["power_values"]["hard"].reshape(y.shape[0], -1)
             ps = aux["power_values"]["soft"].reshape(y.shape[0], -1)
             r = jnp.maximum(jnp.max(ph, 1) / HARD, jnp.max(ps, 1) / SOFT)
-            s = jnp.where(jnp.isfinite(r) & (r > 0), jnp.minimum(1.0, 0.999 / r), 1.0)
+            s = jnp.where(jnp.isfinite(r) & (r > 0), jnp.minimum(1.0, (1.0 - 1e-9) / r), 1.0)
             y2 = rescale(y2, s)
         ok = jnp.all(jnp.isfinite(y2), 1) & jnp.isfinite(loss)
         y2 = jnp.where(ok[:, None], y2, y)

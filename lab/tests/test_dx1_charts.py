@@ -57,5 +57,5 @@ def test_lbox_resolves_high_reflectivity():
     x = np.array([[1 - 1e-9, 0, 1, 1, 1, 0, 0]], float)
     assert abs(c.to_x(c.from_x(x))[0, 0] - (1 - 1e-9)) < 1e-15
     y = c.from_x(x)
-    y2 = y.copy(); y2[0, 0] += 0.005  # one LR-sized step moves 1 - R by a factor exp(0.28), not to 1
+    y2 = y.copy(); y2[0, 0] += 0.005  # one LR-sized step moves 1 - R by a factor exp(0.36), not to 1
     assert 0 < 1 - c.to_x(y2)[0, 0] < 1e-9

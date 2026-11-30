@@ -96,3 +96,11 @@ Smoke jobs: Leonardo 65648621 (debug QOS, 15 min, row counts 64/128/256 and a do
   - New chart `lbox`: as box, but with reflectivities in a projected logit box (±28).
   - Every queued `--chart box` job line (Leonardo, Ferranti, Galvani) now reads `--chart lbox`. The jobs read their
     files at start, and the probe hashes them. No job had started.
+- **Two fixes before any job started (23:50 CET).**
+  - The lbox logit clip ±28 moved our donors (c10 −0.8196 → −0.8178; −0.8277 became infeasible); it is now ±36
+    (float64 range), and the round trip is exact.
+  - The projection's 0.999 safety factor cost 0.005 on c10 (the designs are that power-sensitive); it is now
+    1 − 1e-9, and the feasible donors stay exact.
+  - The −0.908 (×2-limit) design scaled to the official limits gives +1.09: the ×2 design is not near a feasible
+    deep design.
+  - Code synced to all three clusters; queued jobs pick it up at start.

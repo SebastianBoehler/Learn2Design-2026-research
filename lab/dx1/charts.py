@@ -6,7 +6,7 @@
           tuning, angle              x = lb + span * (y mod 1)       (wrapped, never clipped)
           mass, length               x = exp(log lb + y * log(ub / lb))
           power (laser)              x = ub * 10**(-POWER_DECADES * (1 - y))  (>= 2e-8 W; 0 maps to y = 0)
-  lbox  as box, but reflectivities in a clipped logit: x = sigmoid(ZL * (2y - 1)), ZL = 28 (R in [7e-13, 1 - 7e-13]),
+  lbox  as box, but reflectivities in a clipped logit: x = sigmoid(ZL * (2y - 1)), ZL = 36 (R in [2e-16, 1 - 2e-16]),
         so 1 - R and R are resolved on a log scale (cavity finesse) while the box projection keeps a gradient.
   The chart only changes how the optimiser moves; every logged design is a bounded x inside the official box.
 """
@@ -15,7 +15,7 @@ from __future__ import annotations
 import numpy as np
 
 CHARTS = ("sig", "box", "lbox")
-ZL = 28.0
+ZL = 36.0
 POWER_DECADES = 10.0
 KIND_IDS = {"lin": 0, "wrap": 1, "log": 2, "pow": 3, "logit": 4}
 
