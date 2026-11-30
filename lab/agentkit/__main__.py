@@ -227,10 +227,12 @@ def dispatch(a):
 def _basins(a):
     from . import basins as BS
     if a.null or not a.batch:
-        r = BS.null_reference("share" if a.criterion == "auto" else a.criterion, not a.no_compute, a.at)
+        cl = a.cluster or "galvani"
+        r = BS.null_reference("share" if a.criterion == "auto" else a.criterion, not a.no_compute, a.at, cl)
         if r is None:
-            raise SystemExit("no null calibration raw dirs (project config `noise`)")
-        return r, "\n".join(BS.text_split(r["split"], f"BASE rerun vs BASE ({r['criterion']})"))
+            raise SystemExit(f"no {cl} null: Galvani needs the HX5 null raw dirs (project config `noise`), other "
+                             "clusters two lab BASE screen batches")
+        return r, "\n".join(BS.text_split(r["split"], f"BASE vs BASE ({r['source']}, {r['criterion']})"))
     r = BS.run(a.batch, a.at, a.cluster, a.criterion, not a.no_compute)
     txt = BS.text(r)
     if a.record:

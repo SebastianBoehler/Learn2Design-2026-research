@@ -129,3 +129,22 @@ def test_null_reference(labdata, tmp_path):  # noqa: F811
             _diag([x[0] + j, x[1]], 200 + j, route)
     r = BS.null_reference("route", compute=False)
     assert r["split"]["n_pairs"] == 6 and r["split"]["n_same"] == 3 and abs(r["split"]["d"] + 0.05) < 1e-9
+
+
+def test_null_reference_off_galvani_uses_two_onc_cluster_base_batches(labdata):  # noqa: F811
+    """Leonardo's null is its own two BASE batches, never Galvani's HX5 rerun; one batch alone gives none."""
+    for n, (b, routes, v) in enumerate((("b001-i000-screen-leo", [ROUTE_A] * 6, -0.6),
+                                        ("b002-i000-screen-leo", [ROUTE_A, ROUTE_B] * 3, -0.62))):
+        for j, c in enumerate(CASES):
+            key = f"{c}-s1"
+            P.append_jsonl(P.RUNS, dict(batch=b, key=key, idea="i000", stage="screen", budget=1200, kind="search",
+                                        cluster="leonardo", job=str(1000 * n + j), optimizer_seed=1))
+            x = [0.1 * j + n, 0.5]
+            write_result(P.RAW / b, key, [(500.0, -0.2), (1100.0, v)], x=x, seed=300 + j)
+            _diag(x, 300 + j, routes[j])
+        if n == 0:
+            assert BS.null_reference("route", compute=False, cluster="leonardo") is None
+    r = BS.null_reference("route", compute=False, cluster="leonardo")
+    assert r["cluster"] == "leonardo" and "b002-i000-screen-leo vs BASE b001-i000-screen-leo" in r["source"]
+    assert r["split"]["n_pairs"] == 6 and r["split"]["n_same"] == 3
+    assert BS.null_reference("route", compute=False, cluster="ferranti") is None

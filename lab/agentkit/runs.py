@@ -60,8 +60,9 @@ def batches():
     out = {}
     for q in P.read_jsonl(P.QUEUE):
         out.setdefault(q["batch"], []).append(sub.get((q["batch"], q["key"]), q))
-    for r in registry():  # rows submitted without a queue row (older layout)
-        if r["batch"] not in out:
+    planned = set(out)
+    for r in registry():  # rows submitted without a queue row (older layout): every row of such a batch
+        if r["batch"] not in planned:
             out.setdefault(r["batch"], []).append(r)
     return out
 

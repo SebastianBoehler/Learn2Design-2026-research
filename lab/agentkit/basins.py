@@ -172,15 +172,39 @@ def split(pairs):
                 unclassified=sorted(p["key"] for p in pairs if p.get("same") is None))
 
 
-def null_reference(criterion="route", compute=True, at_s=None):
-    """The same split for BASE's same-seed rerun against BASE (HX5 null): how often valleys change by chance."""
-    ref, null = NZ["null_dir"] / "raw" / NZ["ref"], NZ["null_dir"] / "raw" / NZ["null"]
-    if not ref.exists() or not null.exists():
-        return None
-    keys = sorted(x.name for x in null.iterdir() if x.is_dir())
-    pairs, _ = make_pairs(null, keys, [(ref, None)], NZ["budget"], at_s)
+def null_reference(criterion="route", compute=True, at_s=None, cluster="galvani", stage=None, budget=None,
+                   record=None):
+    """The same split for BASE against BASE: how often valleys change by chance, on this cluster.
+    Galvani: HX5's same-seed rerun vs its reference. Elsewhere: the two oldest on-cluster lab BASE batches of this
+    stage and budget (and recorder setting, if given), the later split against the earlier, as score's cluster sigma.
+    None if the cluster has no such pair."""
+    stage, budget = stage or NZ["stage"], int(budget or NZ["budget"])
+    if cluster == "galvani":
+        if stage != NZ["stage"] or budget != int(NZ["budget"]):
+            return None
+        ref, null = NZ["null_dir"] / "raw" / NZ["ref"], NZ["null_dir"] / "raw" / NZ["null"]
+        if not ref.exists() or not null.exists():
+            return None
+        keys = sorted(x.name for x in null.iterdir() if x.is_dir())
+        pairs, _ = make_pairs(null, keys, [(ref, None)], budget, at_s)
+        source = "Galvani HX5 null: same-seed BASE rerun vs screen-ref"
+    else:
+        bs = []
+        for b, rs in sorted(RU.batches().items()):
+            if rs[0]["idea"] != "i000" or rs[0]["stage"] != stage or int(rs[0]["budget"]) != budget:
+                continue
+            if record is not None and bool(rs[0].get("record")) != bool(record):
+                continue
+            keys = {r["key"] for r in rs if r.get("job") and BK.of(r) == cluster}
+            if keys:
+                bs.append((b, keys))
+        if len(bs) < 2:
+            return None
+        (b0, k0), (b1, k1) = bs[:2]
+        pairs, _ = make_pairs(P.RAW / b1, sorted(k1 & k0), [(P.RAW / b0, k0)], budget, at_s)
+        source = f"{cluster} null: BASE {b1} vs BASE {b0}"
     used = classify(pairs, criterion, compute)
-    return dict(criterion=used, split=split(pairs), pairs=[_brief(p) for p in pairs])
+    return dict(criterion=used, split=split(pairs), pairs=[_brief(p) for p in pairs], cluster=cluster, source=source)
 
 
 def _brief(p):
@@ -196,7 +220,7 @@ def run(batch, at_s=None, cluster=None, criterion="auto", compute=True, null=Tru
     pairs, skipped = make_pairs(P.RAW / batch, [r["key"] for r in rs],
                                 control_dirs(stage, budget, cluster, batch), budget, at_s)
     used = classify(pairs, criterion, compute)
-    ref = null_reference(used, compute, at_s) if null and stage == NZ["stage"] and budget == NZ["budget"] else None
+    ref = null_reference(used, compute, at_s, cluster, stage, budget, rs[0].get("record")) if null else None
     return dict(batch=batch, idea=rs[0]["idea"], stage=stage, budget=budget, horizon_s=at_s or budget,
                 cluster=cluster, criterion=used, split=split(pairs), skipped=skipped,
                 pairs=[_brief(p) for p in pairs], null=ref)
@@ -250,8 +274,10 @@ def text(r, per_pair=True):
     if r["skipped"]:
         lines.append(f"  no value or endpoint (not paired): {', '.join(r['skipped'])}")
     if r.get("null"):
-        lines += text_split(r["null"]["split"], f"reference, BASE rerun vs BASE (Galvani HX5 null, "
+        lines += text_split(r["null"]["split"], f"reference, BASE vs BASE ({r['null'].get('source', 'Galvani HX5 null')}, "
                                                 f"{r['null']['criterion']})")
+    elif r.get("cluster", "galvani") != "galvani":
+        lines.append(f"  reference: no {r['cluster']} null (needs two on-cluster BASE batches of this stage and budget)")
     if per_pair:
         lines.append("  per pair: " + ", ".join(
             f"{p['key']} {'same' if p['same'] else 'other' if p['same'] is not None else '?'} {p['d']:+.3f}"
