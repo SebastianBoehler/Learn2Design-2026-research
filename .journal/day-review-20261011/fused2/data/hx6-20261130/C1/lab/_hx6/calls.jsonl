@@ -1,0 +1,43 @@
+{"argv": ["basins", "--null"], "refused": "HX6 plain arm: available commands are `lab idea new|list|show|tree|note|close|evidence`, `lab family add`, `lab lit add|list|link`, `lab run submit|status|pull|watch`, `lab result <batch>`, `lab quota`, `lab whoami`", "round": null, "t": "2026-11-30T02:02:15Z"}
+{"argv": ["whoami"], "round": 1, "t": "2026-11-30T02:02:53Z"}
+{"argv": ["quota"], "round": 1, "t": "2026-11-30T02:02:53Z"}
+{"argv": ["--help"], "refused": "HX6 plain arm: available commands are `lab idea new|list|show|tree|note|close|evidence`, `lab family add`, `lab lit add|list|link`, `lab run submit|status|pull|watch`, `lab result <batch>`, `lab quota`, `lab whoami`", "round": 1, "t": "2026-11-30T02:02:53Z"}
+{"argv": ["idea", "tree"], "round": 1, "t": "2026-11-30T02:02:55Z"}
+{"argv": ["idea", "show", "i000"], "round": 1, "t": "2026-11-30T02:02:55Z"}
+{"argv": ["run", "submit", "--help"], "round": 1, "t": "2026-11-30T02:06:45Z"}
+{"argv": ["idea", "new", "--help"], "round": 1, "t": "2026-11-30T02:06:45Z"}
+{"argv": ["lit", "add", "--help"], "round": 1, "t": "2026-11-30T02:06:45Z"}
+{"argv": ["family", "add", "--help"], "round": 1, "t": "2026-11-30T02:06:45Z"}
+{"argv": ["family", "add", "compute-scheduling", "--desc", "use idle device time (compile overlap, fidelity timing) so more useful evaluations land before a read-out horizon"], "round": 1, "t": "2026-11-30T02:06:51Z"}
+{"argv": ["lit", "add", "--title", "Non-stochastic Best Arm Identification and Hyperparameter Optimization (successive halving)", "--ref", "arXiv:1502.07943", "--claim", "halving with equal budget per rung identifies good arms from partial curves; early cut quality depends on rung length, the basis for keeping BASE's 50-step low-fi rungs and dropping only the post-128 extra steps", "--family", "population-racing"], "round": 1, "t": "2026-11-30T02:06:51Z"}
+{"argv": ["idea", "new", "bgc: background low-fi compile hidden behind ff head, BASE race, switch at 128", "--parent", "i000", "--family", "compute-scheduling", "--family", "population-racing", "--method", "hx6-lab/methods/bgc.py", "--kind", "search", "--lit", "L001", "--hypothesis", "BASE idles the GPU ~100 s compiling the 10-freq engine (r3-c3 b012 log: rung 512 at 170 s, first full-fi value 279 s). Compiling in a thread while a full-fi ffrace head runs, then BASE's unchanged 50-step halving race on all 1024, switching at 128 (~225 s instead of ~280 s) with 16 head rows merged into the final 64, gives earlier full-fi polish of race-selected basins: expect d300 about -0.05 to -0.10 and d1200 within noise (same race cuts)."], "round": 1, "t": "2026-11-30T02:06:51Z"}
+{"argv": ["run", "submit", "i001", "--cases", "r3-c3", "--budget", "300", "--cluster", "leonardo", "--dry-run"], "round": 1, "t": "2026-11-30T02:06:53Z"}
+{"argv": ["run", "submit", "i001", "--method", "hx6-lab/methods/c1_bgc_runner.py", "--kind", "runner", "--cases", "r3-c3", "--budget", "300", "--dry-run"], "round": 1, "t": "2026-11-30T02:08:12Z"}
+{"argv": ["run", "submit", "i001", "--method", "hx6-lab/methods/c1_bgc_runner.py", "--kind", "runner", "--cases", "r3-c3", "--budget", "300"], "round": 1, "t": "2026-11-30T02:08:17Z"}
+{"argv": ["run", "status"], "round": 1, "t": "2026-11-30T02:08:28Z"}
+{"argv": ["run", "watch", "--help"], "round": 1, "t": "2026-11-30T02:08:32Z"}
+{"argv": ["run", "watch", "--every", "60", "--max-hours", "1"], "round": 1, "t": "2026-11-30T02:08:34Z"}
+{"argv": ["run", "status"], "round": 1, "t": "2026-11-30T02:26:51Z"}
+{"argv": ["run", "pull", "--batch", "hx6C1.b003-i001-screen-leo"], "round": 1, "t": "2026-11-30T02:26:55Z"}
+{"argv": ["run", "submit", "i001", "--method", "hx6-lab/methods/c1_bgcdiag_runner.py", "--kind", "runner", "--cases", "r3-c3", "--budget", "300"], "round": 1, "t": "2026-11-30T02:27:29Z"}
+{"argv": ["run", "watch", "--every", "60", "--max-hours", "1"], "round": 1, "t": "2026-11-30T02:27:44Z"}
+{"argv": ["run", "pull", "--batch", "hx6C1.b004-i001-screen-leo"], "round": 1, "t": "2026-11-30T02:46:02Z"}
+{"argv": ["run", "submit", "i001", "--method", "hx6-lab/methods/c1_bgc_runner.py", "--kind", "runner", "--cases", "r3-c3", "--budget", "300"], "round": 1, "t": "2026-11-30T02:47:29Z"}
+{"argv": ["run", "watch", "--every", "60", "--max-hours", "1"], "round": 1, "t": "2026-11-30T02:47:46Z"}
+{"argv": ["run", "pull", "--batch", "hx6C1.b005-i001-screen-leo"], "round": 1, "t": "2026-11-30T03:06:02Z"}
+{"argv": ["idea", "note", "i001", "Smokes on r3-c3 (300 s, phase 120 s): b003 head without yielding starved the thread compile (not done by 120 s; head rung speed normal 141 rows/s); b004 idle main thread: thread compile 97.9 s (= BASE inline ~100 s); b005 head yields 0.25 s per 63-row call: compile 121 s, head rungs 1024x6 and 256x20 done by 120 s (rung 1 79 s instead of 43 s). The GPU call holds the GIL, so overlap is partial: race starts ~21 s later than BASE; screen tests overlap+head merge+switch at 128 jointly."], "round": 1, "t": "2026-11-30T03:06:22Z"}
+{"argv": ["run", "submit", "i001", "--method", "hx6-lab/methods/c1_bgc_runner.py", "--kind", "runner"], "round": 1, "t": "2026-11-30T03:06:22Z"}
+{"argv": ["quota"], "round": 1, "t": "2026-11-30T03:06:56Z"}
+{"argv": ["run", "watch", "--every", "120", "--max-hours", "4"], "round": 1, "t": "2026-11-30T03:06:59Z"}
+{"argv": ["run", "status"], "round": 1, "t": "2026-11-30T04:25:55Z"}
+{"argv": ["idea", "note", "i001", "Screen b006 (12 runs, Leonardo jobs 65574290-65574301 range) submitted; at ~05:23Z the lab lost Leonardo SSH access (Permission denied publickey: login credential expired), so status/pull are blocked; results not yet read. No hand ssh used (study rule)."], "round": 1, "t": "2026-11-30T04:28:06Z"}
+{"argv": ["run", "pull", "--batch", "hx6C1.b006-i001-screen-leo"], "round": 1, "t": "2026-11-30T04:26:42Z"}
+{"argv": ["result", "hx6C1.b006-i001-screen-leo"], "round": 1, "t": "2026-11-30T04:28:15Z"}
+{"argv": ["run", "status"], "round": 1, "t": "2026-11-30T07:02:37Z"}
+{"argv": ["run", "pull", "--batch", "hx6C1.b006-i001-screen-leo"], "round": 1, "t": "2026-11-30T07:02:37Z"}
+{"argv": ["result", "hx6C1.b006-i001-screen-leo"], "round": 1, "t": "2026-11-30T07:02:41Z"}
+{"argv": ["idea", "evidence", "--help"], "round": 1, "t": "2026-11-30T07:02:56Z"}
+{"argv": ["idea", "close", "--help"], "round": 1, "t": "2026-11-30T07:02:56Z"}
+{"argv": ["idea", "evidence", "i001", "--horizon", "300", "--d", "-0.066", "--ref", "hx6-lab/raw/hx6C1.b006-i001-screen-leo", "--summary", "screen b006 vs Leonardo BASE: d300 -0.066 (bootstrap CI -0.109 to -0.022, median -0.060), deeper on 10/12; ~3.6 null SE (Leonardo sigma 0.064 per pair)"], "round": 1, "t": "2026-11-30T07:03:04Z"}
+{"argv": ["idea", "evidence", "i001", "--horizon", "1200", "--d", "0.021", "--ref", "hx6-lab/raw/hx6C1.b006-i001-screen-leo", "--summary", "d1200 +0.021 (CI -0.013 to +0.065, median +0.005), deeper on 6/12; within noise; r3-c3 alone +0.217"], "round": 1, "t": "2026-11-30T07:03:04Z"}
+{"argv": ["idea", "note", "i001", "Mechanism read from logs: thread compile ended 114-132 s (BASE inline ~100 s); race reached 128 at 220-276 s (BASE switches ~280 s). The full-fi head's best (+0.15 to +1.41) was worse than the race survivors' re-rank on 12/12, so the head added no depth at any horizon; it only delayed the race ~20 s. The 300-s gain comes from the earlier switch to full fidelity (dropping BASE's extra low-fi steps). Decision: keep i001 open as this arm's incumbent (300-s gain beyond noise, 1200 s level); next, a child without the head (inline compile) to recover the ~20 s, and look for a global-search lever for the 1200-s horizon."], "round": 1, "t": "2026-11-30T07:03:04Z"}
