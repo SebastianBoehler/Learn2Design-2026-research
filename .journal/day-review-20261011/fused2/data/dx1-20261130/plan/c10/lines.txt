@@ -1,0 +1,8 @@
+x10-pol-a 73500 --topology-seed 1982520823 --budget 72000 --rows 64 --keep 0.5 --chart box --power proj --designs @DONORS --donor-rows 64 --donor-noise 0.01 --lr 0.005 --lr-end 0.0002 --round-steps 20000 --seed 1
+x10-pol-b 73500 --topology-seed 1982520823 --budget 72000 --rows 64 --keep 0.5 --chart box --power proj --designs @DONORS --donor-rows 64 --donor-noise 0.05 --lr 0.01 --lr-end 0.0002 --round-steps 10000 --seed 2
+x10-pol-s 73500 --topology-seed 1982520823 --budget 72000 --rows 64 --keep 0.5 --chart sig --power pen --designs @DONORS --donor-rows 64 --donor-noise 0.3 --lr 0.02 --lr-end 0.0005 --round-steps 10000 --seed 3
+x10-cold-a 73500 --topology-seed 1982520823 --budget 72000 --rows 64 --keep 0.5 --chart box --power proj --start xuniform --lr 0.05 --lr-end 0.002 --round-steps 8000 --seed 4
+x10-cold-b 73500 --topology-seed 1982520823 --budget 72000 --rows 64 --keep 0.5 --chart box --power proj --start uniform --lr 0.1 --lr-end 0.002 --round-steps 8000 --seed 5
+x10-cold-c 73500 --topology-seed 1982520823 --budget 72000 --rows 64 --keep 0.5 --chart sig --power pen --start xuniform --lr 0.2 --lr-end 0.005 --round-steps 8000 --seed 6
+x10-cold-d 73500 --topology-seed 1982520823 --budget 72000 --rows 64 --keep 0.5 --chart sig --power proj --start xuniform --lr 0.2 --lr-end 0.005 --round-steps 8000 --seed 7
+x10-cold-e 73500 --topology-seed 1982520823 --budget 72000 --rows 64 --keep 0.5 --chart box --power pen --start xuniform --lr 0.05 --lr-end 0.002 --round-steps 8000 --seed 8

@@ -28,7 +28,13 @@ CL = {
                      qos="normal", mem=64, gpu="H100",
                      env="DX1_PY=/weka/gehler/gfh527/learn2design/lab/venv-cu12/bin/python\n"
                          "DX1_DFF=/weka/gehler/gfh527/learn2design/lab/dff\n"),
+    "galvani": dict(host="mlcloud-galvani", ssh=["-o", "BatchMode=yes", "-o", "ConnectTimeout=15"],
+                    root="/mnt/lustre/work/gehler/gfh527/learn2design/sb/dx1", account="gehler",
+                    partition="a100-galvani", qos="normal", mem=64, gpu="A100",
+                    env="DX1_PY=/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/bin/python\n"
+                        "DX1_DFF=/mnt/lustre/work/gehler/gfh527/learn2design/sb/lab/dff\n"),
 }
+PREEMPT = {"ferranti": "h100-preemptable-ferranti", "galvani": "a100-preemptable-galvani"}
 assert "1636" not in CL["leonardo"]["account"]
 
 
@@ -66,7 +72,7 @@ def record():
     return json.loads(JOBS.read_text()) if JOBS.exists() else dict(jobs=[])
 
 
-def submit(c, batch, jobs_file, gpus, wall, debug):
+def submit(c, batch, jobs_file, gpus, wall, debug, preempt=False):
     rec = record()
     if any(j["batch"] == batch and j["cluster"] == c for j in rec["jobs"]):
         sys.exit(f"batch {batch} already submitted on {c}")
@@ -80,13 +86,15 @@ def submit(c, batch, jobs_file, gpus, wall, debug):
     rsync(c, [jf], remote_jf)
     qos = "boost_qos_dbg" if debug and c == "leonardo" else k["qos"]
     n = len(lines)
-    cmd = (f"cd {r}/src/dx1 && sbatch --parsable --job-name=l2d-dx1-{batch} --account={k['account']} "
-           f"--partition={k['partition']} --qos={qos} --ntasks={n} --gres=gpu:{n} --mem={k['mem'] * n}G "
+    part = PREEMPT[c] if preempt else k["partition"]
+    req = " --requeue" if preempt else ""
+    cmd = (f"cd {r}/src/dx1 && sbatch --parsable{req} --job-name=l2d-dx1-{batch} --account={k['account']} "
+           f"--partition={part} --qos={qos} --ntasks={n} --gres=gpu:{n} --mem={k['mem'] * n}G "
            f"--time={'00:30:00' if debug else wall} --output={r}/runs/slurm/%x-%j.out dx1.sbatch {r} {remote_jf}")
     out = ssh(c, cmd).strip()
     jid = out.split(";")[0]
     assert jid.isdigit(), out
-    rec["jobs"].append(dict(cluster=c, batch=batch, id=jid, gpus=n, gpu=k["gpu"], qos=qos, wall=wall,
+    rec["jobs"].append(dict(cluster=c, batch=batch, id=jid, gpus=n, gpu=k["gpu"], qos=qos, wall=wall, partition=part,
                             runs=[l.split()[0] for l in lines], submitted=time.strftime("%Y-%m-%dT%H:%M:%S%z")))
     JOBS.write_text(json.dumps(rec, indent=1))
     print(c, batch, jid, flush=True)
@@ -141,10 +149,11 @@ if __name__ == "__main__":
     ap.add_argument("--gpus", type=int, default=4)
     ap.add_argument("--time", default="04:10:00")
     ap.add_argument("--debug", action="store_true")
+    ap.add_argument("--preempt", action="store_true", help="preemptable partition, --requeue (runs resume from ckpt)")
     a = ap.parse_args()
     if a.cmd == "sync":
         sync(a.args[0])
     elif a.cmd == "submit":
-        submit(a.args[0], a.args[1], a.args[2], a.gpus, a.time, a.debug)
+        submit(a.args[0], a.args[1], a.args[2], a.gpus, a.time, a.debug, a.preempt)
     else:
         {"status": status, "pull": pull, "ledger": ledger}[a.cmd]()

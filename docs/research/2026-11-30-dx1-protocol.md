@@ -61,3 +61,23 @@ the limit; only verified designs count.
 **Compute.** Leonardo `aifac_p02_1675` (never 1636), boost_usr_prod/normal, four-GPU node jobs; Ferranti h100-ferranti
 two-GPU jobs. Every job ID is in `data/dx1-20261130/jobs.json`; A100-h and H100-h are in `gpu_ledger.json`.
 Smoke jobs: Leonardo 65648621 (debug QOS, 15 min, row counts 64/128/256 and a donor polish) and Ferranti 523305.
+
+## Additions, November 30 evening (before any scored DX1 run)
+
+- **Smoke readout (Leonardo 65648621, c10).** About 200 row-steps/s per A100 at 64–256 rows. Cold `xuniform`
+  starts only reach +2.6 after 2,400 steps (15 min) at LR 0.02 → 0.0005, so later arms use larger, slower-decaying
+  LRs (0.05–0.2). The donor arm keeps −0.8196 under box/proj.
+- **Squeezing is inert in this simulator.** On our c10 and c1 designs, 10 dB at any angle on any squeezer changes the
+  loss by < 1e-4, even through a transparent squeezer mirror. On 128 random designs per case, the best gain from
+  10 dB over 13 angles is 0.000 in every design. Our designs are quantum-noise limited (noise split on the reference
+  simulator: quantum −0.821, amplitude −2.06, frequency −2.50 on c10). So the gap is not injected squeezing and not
+  laser noise; it is power routing and optomechanics.
+- **The −0.908 c10 design is not feasible.** It is ST1's r2-2-c10 (all limits ×2); the reference simulator gives
+  −0.9082, infeasible at the official limits. Our deepest feasible c10 design is ST1's P150 polish, −0.828.
+- **c10 first (owner priority).** Eight single-GPU c10 arms on the Ferranti preemptable partition (523435–523442) and
+  six seed variants on Galvani preemptable (3180595–3180600). The partitions requeue on preemption, and `opt.py`
+  checkpoints every 5 min and resumes (`ckpt.pkl`). Each arm has a 20 h budget.
+  - Polish arms start from {−0.8196, −0.828, −0.908 (×2 limits)} with box/proj (noise 0.01 and 0.05), or sig/pen
+    (logit noise 0.3).
+  - Cold arms: box/proj with `xuniform` (LR 0.05) and `uniform` (LR 0.1); sig/pen and sig/proj with `xuniform`
+    (LR 0.2); box/pen with `xuniform`.

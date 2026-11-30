@@ -13,7 +13,7 @@ others restart fresh. Output: DIR/best.jsonl (top distinct feasible designs, rew
 row's endpoint per round), DIR/curve.jsonl, DIR/result.json (fused_runner-like: best, best_bounded, curve).
 Feasibility here is the fast core's; reported designs are re-checked on the reference simulator (verify.py).
 """
-import argparse, json, os, sys, time
+import argparse, json, os, pickle, sys, time
 from pathlib import Path
 
 import numpy as np
@@ -46,6 +46,7 @@ def parse(argv=None):
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--top", type=int, default=16)
     ap.add_argument("--max-steps", type=int, default=None)
+    ap.add_argument("--ckpt-every", type=float, default=300.0, help="seconds between restart checkpoints")
     a = ap.parse_args(argv)
     a.anneal = a.anneal or a.round_steps
     return a
@@ -164,9 +165,18 @@ def main(argv=None):
                 n_params=n, lasers=len(laser_idx), devices=[str(d) for d in jax.devices()],
                 job_id=os.environ.get("SLURM_JOB_ID"), fast_version=getattr(dff, "__version__", "?"))
     (out / "meta.json").write_text(json.dumps(meta, indent=1))
+    ck = out / "ckpt.pkl"
+    done_wall = 0.0
+    if ck.exists():  # resume after preemption / time limit: budget counts wall already spent
+        d = pickle.loads(ck.read_bytes())
+        state, age, origin, archive, curve = d["state"], d["age"], d["origin"], d["archive"], d["curve"]
+        steps, rnd, gbest, done_wall = d["steps"], d["rnd"], d["gbest"], d["wall"]
+        rng.bit_generator.state = d["rng"]
+        meta["resumed"] = meta.get("resumed", []) + [dict(job=os.environ.get("SLURM_JOB_ID"), wall=done_wall)]
+        print(f"resumed at step {steps}, wall {done_wall:.0f}s, best {gbest}", flush=True)
     rounds_fh = open(out / "rounds.jsonl", "a")
     curve_fh = open(out / "curve.jsonl", "a")
-    t0 = time.monotonic()
+    t0, last_ck = time.monotonic() - done_wall, time.monotonic()
     while time.monotonic() - t0 < a.budget and (a.max_steps is None or steps < a.max_steps):
         frac = np.minimum(age / a.anneal, 1.0)
         state[4] = a.lr * (a.lr_end / a.lr) ** frac
@@ -193,6 +203,10 @@ def main(argv=None):
         archive = distinct_top(archive, 4 * a.top)
         if steps % (20 * a.k_steps) == 0 or wall >= a.budget:
             dump(out, a, archive, meta)
+        if time.monotonic() - last_ck >= a.ckpt_every:
+            save_ckpt(ck, dict(state=state, age=age, origin=origin, archive=archive, curve=curve, steps=steps,
+                               rnd=rnd, gbest=gbest, wall=time.monotonic() - t0, rng=rng.bit_generator.state))
+            last_ck = time.monotonic()
         if steps >= (rnd + 1) * a.round_steps:
             rnd += 1
             order = np.argsort(np.where(np.isfinite(best), best, 1e9))
@@ -214,6 +228,12 @@ def main(argv=None):
     with open(out / "result.json", "x") as fh:
         json.dump(res, fh)
     print(json.dumps(dict(best=res["best"], steps=steps, rounds=rnd)), flush=True)
+
+
+def save_ckpt(path, d):
+    tmp = path.with_suffix(".tmp")
+    tmp.write_bytes(pickle.dumps(d))
+    os.replace(tmp, path)
 
 
 def dump(out, a, archive, meta):
