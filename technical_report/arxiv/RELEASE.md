@@ -37,7 +37,7 @@ owner's explicit go.
 
 ## 5. arXiv
 - [ ] Primary category `physics.ins-det`; cross-lists `cs.LG`, `gr-qc`. Licence: CC BY 4.0.
-- [ ] `make arxiv` builds `arxiv-upload.tar.gz` (main.tex, main.bbl, seven PDF figures in figs/; pdflatex, no shell-escape).
+- [ ] `make arxiv` builds `arxiv-upload.tar.gz` (main.tex, main.bbl, eight PDF figures in figs/; pdflatex, no shell-escape).
       Compile the tarball once in a clean directory before uploading.
 - [ ] Metadata: title and abstract from `main.tex`; comments "Technical report, Learn2Design 2026 challenge entry;
       code at https://github.com/SebastianBoehler/Learn2Design-2026-research".

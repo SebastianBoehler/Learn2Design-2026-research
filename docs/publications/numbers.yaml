@@ -36,6 +36,26 @@ coarse_first:
 noise:
   same_method_spread_4h: {per_case: 0.1, max: 0.33, note: "max on R4 c9, three global40 runs", source: "docs/research/2026-11-29-gs1-result.md:80", embargo: challenge, verified: 2026-11-29}
 
+gravitune_bands:  # arXiv Sec. 6.3, F8. V = D/verify (t2_all, t1_bands: 2 h Galvani runs, 800-entry broadband library; r3_fac1: broadband, 4 h). G = docs/research/data/2026-10-20-gravitune-bands-rescore.json
+  bands_deeper: {value: "26 of 26", note: "best design per band feasible under all three solvers vs GraviTune best (full template or pruned with vacuum); all per-band bests from donor (A) arms", source: "V vs G; rule = technical_report/submission-20261104/figures.py verified_bands(); recomputed 2026-11-30", embargo: challenge, verified: 2026-11-30}
+  median_margin: {value: 0.488, about: 0.5, source: "recomputed 2026-11-30 (same as claim_audit.md:61)", embargo: challenge, verified: 2026-11-30}
+  narrow_margins: {value: "0.1 or less on 4-8 Hz (0.021), 5-10 Hz (0.091), cosmology (0.051), supernova (0.105), post-merger (0.089)", about: 0.1, others_min: 0.138, source: "recomputed 2026-11-30", embargo: challenge, verified: 2026-11-30}
+  single_band: {value: "GraviTune optimised 4 bands alone (broadband, cosmology, supernova, post-merger), 22 only jointly", source: "G bands.*.runs.single; docs/research/2026-10-20-gravitune-bands-rescore.md:28-32", embargo: public, verified: 2026-11-30}
+  solver_agreement: {designs: 152, loss_abs_max: 9.8e-5, loss_rel_max: 9.1e-5, feasibility: "identical", note: "differometor 0.0.5, refined differometor, our solver", source: "V/t2_all.jsonl, V/t1_bands.jsonl", embargo: challenge, verified: 2026-11-30}
+  topologies_per_band: {value: "3 to 18 verified designs per band (Round-3 and fresh topologies); submitted report's 5-20 counts runs, not verified designs", source: "V", embargo: challenge, verified: 2026-11-30}
+  run_setup: {budget_s: 7200, cluster: galvani, library_entries: 800, source: "D/results/*.jsonl rows t1A/t2A/t3A (all success)", embargo: challenge, verified: 2026-11-30}
+
+vacuum:
+  issue: {value: "differometor 0.0.5 adds vacuum at open mirror and beamsplitter ports, not at open directional-beamsplitter (circulator) ports; the challenge template has no open circulator ports", version: 0.0.5, source: "docs/research/2026-10-19-pruning-study.md:12-22; docs/research/2026-10-20-finesse-crosscheck.md:24-29", embargo: public, verified: 2026-11-30}
+  former_best: {stock: -1.135, with_vacuum: 0.61, exact: [-1.1354, 0.60957], finesse: 0.60957, others: "-1.0448 -> +0.66364, -0.9825 -> +0.71068 (Finesse equal)", source: "docs/research/2026-10-20-finesse-crosscheck.md:130-139", embargo: public, verified: 2026-11-30}
+  best_pruned_with_vacuum: {value: -0.503, note: "barely pruned (161 parameters); 20 of 305 scored pruned designs beat the full-template best -0.413", source: "docs/research/2026-10-20-gravitune-bands-rescore.md (coverage); G broadband.simplified.vac.best = -0.50343", embargo: public, verified: 2026-11-30}
+
+ceiling:  # ST1 (Leonardo, 10 Round-4 cases) and the R4 fast-core designs
+  starts: {mean: -0.686, deepest: -0.820, deepest_rounded: -0.82, at_hard_limit: "9 of 10", note: "deepest feasible 4 h endpoint per Round-4 case, any of our runs", source: "docs/research/2026-11-29-st1-result.md:14-15,48; docs/research/2026-10-30-final-round-gap.md (9 of 10 at 3.5 MW)", embargo: challenge, verified: 2026-11-30}
+  polish_150min: {mean: -0.728, delta: -0.042, ci: [-0.063, -0.025], wins: "10 of 10", source: "docs/research/2026-11-29-st1-result.md:23", embargo: challenge, verified: 2026-11-30}
+  limits_x2_100min: {mean: -0.809, delta: -0.123, feasible: false, source: "docs/research/2026-11-29-st1-result.md:24", embargo: challenge, verified: 2026-11-30}
+  relax_reimpose: {mean: -0.727, vs_polish: 0.001, source: "docs/research/2026-11-29-st1-result.md:26,32", embargo: challenge, verified: 2026-11-30}
+
 physics:
   deep_design_mechanism: {value: "two or more 4 km arms in series near 3.5 MW; 0.01 kg mirrors' radiation-pressure response (ponderomotive squeezing and/or optical-spring gain; ablations do not separate them); injected squeezing barely matters", source: ".journal/day-review-20261011/handoff-research/physics-limits.md:109-114 (Oct 12 mass ablations)", embargo: challenge, verified: 2026-11-29}
   rigid_masses_loss: {from: -0.56, to: 2.80, note: "all masses set to 1e9 kg", source: ".journal/day-review-20261011/handoff-research/physics-limits.md:114", embargo: challenge, verified: 2026-11-29}

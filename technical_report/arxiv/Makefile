@@ -2,7 +2,7 @@
 # (main.tex, main.bbl, figs/*.pdf) after `make check`. `make figures` re-renders the figures in the poster look
 # (needs Chrome via Playwright, Ghostscript, pdftoppm and network for Google Fonts); the PDFs are committed.
 FIGPY ?= python3
-FIGS := $(addprefix figs/,F1-task.pdf F2-transfer.pdf F3-method.pdf F4-result.pdf F5-solver.pdf F6-coarse.pdf F7-physics.pdf)
+FIGS := $(addprefix figs/,F1-task.pdf F2-transfer.pdf F3-method.pdf F4-result.pdf F5-solver.pdf F6-coarse.pdf F7-physics.pdf F8-bands.pdf)
 
 .PHONY: all figures stats check arxiv clean
 all: main.pdf

@@ -53,8 +53,12 @@ $-0.418$, while the three leading teams reached about $-0.9$; two of them were d
 at four hours. After the deadline we measured two levers. A faster exact solver, with many times the evaluations,
 closes about a quarter of the gap. A coarse-first method written by a coding agent, which follows every start on a
 coarse frequency grid, is deeper than the submitted method at 30 minutes on all ten final-round topologies and on nine
-of ten held-out topologies; at four hours its advantage shrinks and is no longer resolved. The deep designs share one mechanism: megawatt arms in series whose light mirrors respond to radiation
-pressure, an optomechanical gain the designs cannot do without.
+of ten held-out topologies; at four hours its advantage shrinks and is no longer resolved. On the 26 frequency bands
+of the public GraviTune dataset, the same pipeline finds a deeper design than the dataset's best on every band; the
+comparison exposed missing vacuum noise at open circulator ports in the simulator, which leaves challenge scores
+unaffected. The deep designs share one mechanism: megawatt arms in series whose light mirrors respond to radiation
+pressure, an optomechanical gain the designs cannot do without. They are limited by power: neither polishing them nor
+doubling the power limits brings them to the leaders, whose designs must belong to a different family.
 \end{abstract}
 
 \section{Introduction}
@@ -68,9 +72,9 @@ family and makes no claim that the approach generalises to other families.
 Our entry rests on one observation: in this task, where a run starts matters a great deal. We define the task (Sec.~\ref{sec:task}), explain why starting from solved designs works
 (Sec.~\ref{sec:why}), describe the submitted method (Sec.~\ref{sec:method}) and show that its gap to the leaders opens
 in the first minutes (Sec.~\ref{sec:result}). After the deadline, a faster solver closed only part of that gap, and
-structuring the early search made it deeper at 30 minutes, an advantage not resolved at four hours
-(Sec.~\ref{sec:after}). Finally we describe how the deep designs work
-(Sec.~\ref{sec:physics}).
+structuring the early search made it deeper at 30 minutes, an advantage not resolved at four hours, and the
+pipeline found deeper designs than a public dataset on all its frequency bands (Sec.~\ref{sec:after}). Finally we
+describe how the deep designs work and what limits them (Sec.~\ref{sec:physics}).
 
 \section{The task}\label{sec:task}
 A topology is a $3{\times}3$ grid of optical cells (mirrors, beamsplitters, directional beamsplitters, lasers,
@@ -245,6 +249,41 @@ Deltas are paired means with 95\,\% bootstrap CIs; one held-out topology dominat
 \label{fig:coarse}
 \end{figure}
 
+\subsection{Other frequency bands, and a simulator issue}\label{sec:bands}
+GraviTune \citep{klimesch2026gravitune} is a public dataset of optimised designs on the same $3{\times}3$ grid for 26
+frequency bands, from narrow low-frequency bands such as 4--8\,Hz to the challenge's broadband objective. We
+re-scored its designs on each band's objective and, per band, ran a variant of our pipeline with the broadband
+library as donors, for two hours on one A100 per topology. On every one of the 26 bands our best design is deeper
+than GraviTune's best (Fig.~\ref{fig:bands}a). The median margin is about 0.5. It is about 0.1 or less on the 4--8
+and 5--10\,Hz bands and on cosmology, supernova and post-merger. GraviTune optimised four bands alone, the last three
+of these and broadband; the other 22 bands appear only in experiments that optimise one design jointly for several
+bands, so there we compare against jointly optimised designs, a weaker baseline than a dedicated run. All 152 band
+designs are feasible and agree to $10^{-4}$ in loss under three solvers: the challenge simulator, a refined version
+of it and our solver.
+
+The comparison exposed an issue in the simulator. GraviTune's deepest broadband designs are pruned graphs, from which
+components were removed after optimisation, and they score down to $-1.135$. Differometor~0.0.5
+\citep{differometor2025} adds vacuum noise at unused ports of mirrors and beamsplitters but not at unused ports of
+directional beamsplitters (circulators). Pruning can leave such a port open, so light leaves the design there while
+no vacuum fluctuations enter. With vacuum added at these ports the former best scores $+0.61$ instead of $-1.135$,
+and Finesse~3 \citep{finesse3,brown2020pykat}, which injects vacuum at every open port, gives the same values
+(Fig.~\ref{fig:bands}b). The deepest pruned design that keeps its depth with vacuum scores $-0.503$; panel (a) uses
+these corrected values. The issue lies in the simulator rather than in GraviTune's search, and its full-template
+designs are unaffected. The challenge template has no open circulator ports, so all challenge scores, ours and the
+leaders', are unaffected as well.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{F8-bands.pdf}
+\caption{\textbf{Our pipeline finds a deeper design than GraviTune's best on all 26 of its bands.} (a) Best design
+per band: ours from two-hour runs with broadband donors on one A100 (3 to 18 designs per band; broadband: our deepest
+four-hour Round-3 design), all feasible under three solvers, against GraviTune's best re-scored on the same
+objective. Filled squares mark the four bands GraviTune optimised alone. (b) Three pruned GraviTune designs,
+including the former best, as scored by Differometor 0.0.5 and with vacuum noise at their open circulator ports;
+Finesse 3 gives the corrected values.}
+\label{fig:bands}
+\end{figure}
+
 \ifnewest
 \subsection{Newest results}\label{sec:newest}
 \noindent\fcolorbox{acc}{acc!6}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\textbf{PLACEHOLDER (parent
@@ -254,7 +293,7 @@ each number to \texttt{docs/publications/numbers.yaml} first. If nothing is conf
 \texttt{\textbackslash newestfalse}.}}
 \fi
 
-\section{How the deep designs work}\label{sec:physics}
+\section{How the deep designs work and what limits them}\label{sec:physics}
 The deep designs we dissected share one layout (Fig.~\ref{fig:physics}). Two or more 4\,km arms run in series,
 usually through a directional beamsplitter, each near the 3.5\,MW limit. Their light 0.01\,kg mirrors respond to
 radiation pressure, and this optomechanical response, ponderomotive squeezing and optical-spring dynamics \citep{kimble2001conversion,buonanno2002optical}, carries the sensitivity:
@@ -264,6 +303,15 @@ energy \citep{mizuno1995thesis}. They are not yet instruments: they are tuned to
 the simulator's exact optical loss, and the optical springs that provide the gain leave every one of the 133 designs
 we analysed with unstable modes (our check also flags the Advanced LIGO model, whose modes grow about 300 times more
 slowly).
+
+Our designs in this family are limited by power. Our deepest four-hour design on each Round-4 topology, from any of
+our runs, sits at the 3.5\,MW limit on nine of ten topologies; their mean is $-0.686$ and the deepest reaches
+$-0.82$. Polishing these designs for up to 150 more minutes makes all ten deeper, but only by 0.042 (95\,\% CI 0.025
+to 0.063) to a mean of $-0.728$, and the gain shrinks with time. Doubling every power limit, which makes the designs
+infeasible, reaches $-0.809$ after 100 minutes: the components that sat at the limit take the extra power while the
+layout stays, and re-imposing the limits returns the designs to the polish level. The leaders reach $-0.935$ under
+the official limits, deeper than our family with twice the power, so their designs must belong to a different, more
+power-efficient family.
 
 \begin{figure}[!htbp]
 \centering
@@ -283,7 +331,8 @@ exact value. The comparisons span clusters and GPUs: the faster-solver compariso
 reruns on Ferranti H100s, the coarse-first comparisons ran on A100s of Leonardo (30 minutes) and Galvani (four hours),
 and absolute values on A100s do not transfer to the official H100 runs. In the held-out comparison the coarse-first clock includes
 compilation while the rerun's starts at its first evaluation, which favours the rerun. The coarse-first method uses a
-larger library than the submitted method, so its gain mixes the method and the library. All results concern this one
+larger library than the submitted method, so its gain mixes the method and the library. The band comparison rests on one run per band and topology,
+and on 22 of the 26 bands its GraviTune baseline was optimised jointly with other bands. All results concern this one
 design family; we make no claim here about other families or about start quality in general.
 
 \section{Code and data}

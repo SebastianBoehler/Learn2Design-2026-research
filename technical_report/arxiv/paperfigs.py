@@ -4,7 +4,7 @@
 
 Each figure is one SVG (units mm, as on the poster) printed at the text width TEXTW with labels at PT points,
 rendered to PDF by headless Chrome (Playwright, channel "chrome"; Source Sans 3 from Google Fonts) and outlined
-with Ghostscript (-dNoOutputFonts) so the arXiv build needs no fonts. Data: figures.py. F6/F7: paperfigs2.py.
+with Ghostscript (-dNoOutputFonts) so the arXiv build needs no fonts. Data: figures.py. F6/F7: paperfigs2.py; F8: paperfigs3.py.
 """
 import re
 import subprocess
@@ -173,8 +173,10 @@ def render(figs):
 
 def all_figs():
     import paperfigs2
+    import paperfigs3
     return {"F1-task": f1(), "F2-transfer": f2(), "F3-method": f3(), "F4-result": f4(), "F5-solver": f5(),
-            "F6-coarse": paperfigs2.f6(), "F7-physics": paperfigs2.f7()}
+            "F6-coarse": paperfigs2.f6(), "F7-physics": paperfigs2.f7(),
+            "F8-bands": paperfigs3.f8()}
 
 
 if __name__ == "__main__":
