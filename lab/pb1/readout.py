@@ -39,7 +39,9 @@ def load_arm(batch):
         r = json.loads(f.read_text())
         case = f.parent.name.rsplit("-s", 1)[0]
         pb = r.get("pb1") or {}
-        out[case] = dict(official=r.get("best") if r.get("status") == "success" else None,
+        ex = json.loads((f.parent / "explore/result.json").read_text()) if (f.parent / "explore/result.json").exists() else {}
+        at = {s: min([v for t, v in ex.get("curve") or [] if t <= s], default=None) for s in (900, 1800)}
+        out[case] = dict(explore15=at[900], explore30=at[1800], official=r.get("best") if r.get("status") == "success" else None,
                          relaxed=pb.get("relaxed_best"), margin=pb.get("explore_margin"), x=r.get("best_bounded"),
                          x_relaxed=pb.get("relaxed_best_bounded"), topology_seed=r["topology_seed"],
                          phases=[(p["name"], p.get("best")) for p in pb.get("phases", [])])
@@ -106,9 +108,12 @@ def main(argv=None):
     for k, runs in arms.items():
         v = [r["official"] for r in runs.values() if r["official"] is not None]
         rx = [r["relaxed"] for r in runs.values() if r["relaxed"] is not None]
-        rep["arms"][k] = dict(n=len(runs), n_ok=len(v), official_mean=float(np.mean(v)) if v else None,
+        e15 = [r["explore15"] for r in runs.values() if r.get("explore15") is not None]
+        e30 = [r["explore30"] for r in runs.values() if r.get("explore30") is not None]
+        rep["arms"][k] = dict(n=len(runs), n_ok=len(v), explore15_mean=float(np.mean(e15)) if e15 else None,
+                              explore30_mean=float(np.mean(e30)) if e30 else None, n_e15=len(e15), official_mean=float(np.mean(v)) if v else None,
                               relaxed_mean=float(np.mean(rx)) if rx else None, per_case=runs and {
-                                  c: dict(official=r["official"], relaxed=r["relaxed"]) for c, r in runs.items()})
+                                  c: dict(official=r["official"], relaxed=r["relaxed"], e15=r["explore15"], e30=r["explore30"]) for c, r in runs.items()})
         rep["vs_bestever"][k] = paired(runs, best_ever)
     for x, y in CONTRASTS:
         if x in arms and y in arms:
@@ -119,7 +124,8 @@ def main(argv=None):
     if a.diag:
         rep["routing"] = routing(arms)
     (OUT / "readout.json").write_text(json.dumps(rep, indent=1))
-    lines = [f"{k}: n={v['n']} ok={v['n_ok']} official {v['official_mean']} relaxed {v['relaxed_mean']}"
+    lines = [f"{k}: n={v['n']} ok={v['n_ok']} explore@15 {v['explore15_mean']} ({v['n_e15']}) @30 {v['explore30_mean']} "
+             f"official {v['official_mean']} relaxed {v['relaxed_mean']}"
              for k, v in rep["arms"].items()]
     lines += [f"{k}: {v}" for k, v in rep["contrasts"].items()] + [f"{k} - bestever: {v}" for k, v in rep["vs_bestever"].items()]
     (OUT / "readout.txt").write_text("\n".join(lines) + "\n")

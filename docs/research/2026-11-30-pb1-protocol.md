@@ -101,3 +101,13 @@ result is pulled):
    mirror amplifier) are then the next probe.
 
 All claims are limited to 45 minutes of objective time, one seed per case, and the S2fTX/polish engines.
+
+## Deviations
+
+- **Nov 30, first submission.** Slurm's `--export` splits on commas, so `--stage-margins 6,2,1 --explore-frac 0.5`
+  arrived as `--stage-margins 6`. The ×100 batches b056–b058 exit at argument parsing (no evaluations) and are void.
+  The runner now takes `6:2:1`; the ×100 arms were resubmitted unchanged otherwise as b061 (UNI-K100), b062
+  (LIB-K100) and b063 (RES-K100). The controls b059 (LIB-K1) and b060 (RES-K1) parsed as a 2,100 s explore at ×1
+  plus one 300 s stage at ×1. They are kept as the controls for the 15- and 30-minute explore values, which are
+  unaffected. Their 45-minute value comes from a 2,400 s schedule instead of 2,700 s, which favours the relaxed arms
+  by up to 300 s of polish.

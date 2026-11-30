@@ -19,8 +19,9 @@ BASE = ["--topology-seed", "7", "--optimizer-seed", "3", "--out", "x", "--budget
 def test_parse_requires_final_official_margin():
     with pytest.raises(SystemExit):
         R.parse(BASE + ["--stage-margins", "2,1.4"])
-    a = R.parse(BASE + ["--stage-margins", "2,1.4,1"])
+    a = R.parse(BASE + ["--stage-margins", "2:1.4:1"])
     assert a.margins == [2.0, 1.4, 1.0]
+    assert R.parse(BASE).margins == [1.0, 1.0, 1.0]
 
 
 def test_parse_leaves_startup_room():
