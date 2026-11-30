@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 DATA = ROOT / ".journal/day-review-20261011/fused2/data/dx1-20261130"
 JOBS = DATA / "jobs.json"
-CODE = ["opt.py", "charts.py", "verify.py", "dx1.sbatch"]
+CODE = ["opt.py", "charts.py", "starts.py", "verify.py", "dx1.sbatch"]
 MUX = ["-o", "BatchMode=yes", "-o", "ControlMaster=auto", "-o", "ControlPath=~/.ssh/hx1-cm-%C",
        "-o", "ControlPersist=24h", "-o", "ServerAliveInterval=30"]
 CL = {

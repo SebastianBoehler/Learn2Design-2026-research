@@ -1,7 +1,7 @@
 """DX1 existence search (docs/research/2026-11-30-dx1-protocol.md): batched private Adam on one Round 4 topology.
 
     PYTHONPATH=<differometor-fast>/src python lab/dx1/opt.py --topology-seed S --out DIR --budget SEC \
-        [--chart box|sig] [--power pen|proj] [--rows 128] [--round-steps 4000] [--keep 0.25] [--start uniform|bimodal|xuniform]
+        [--chart box|sig] [--power pen|proj] [--rows 128] [--round-steps 4000] [--keep 0.25] [--start uniform|bimodal|xuniform|snap]
         [--designs donors.jsonl --donor-rows N --donor-noise 0.02] [--lr 0.02 --lr-end 0.0005] [--seed 0]
 
 Every row is an Adam chain on the fast core's official objective (sensitivity loss + squashed-ReLU penalty) in the
@@ -20,6 +20,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from charts import Chart, KIND_IDS, POWER_DECADES  # noqa: E402
+from starts import snap  # noqa: E402
 
 HARD, SOFT = 3.5e6, 2e3
 B1, B2, EPS, GCLIP = 0.9, 0.99, 1e-8, 1.0
@@ -36,7 +37,7 @@ def parse(argv=None):
     ap.add_argument("--k-steps", type=int, default=50)
     ap.add_argument("--round-steps", type=int, default=4000)
     ap.add_argument("--keep", type=float, default=0.25)
-    ap.add_argument("--start", default="uniform", choices=["uniform", "bimodal", "xuniform"])
+    ap.add_argument("--start", default="uniform", choices=["uniform", "bimodal", "xuniform", "snap"])
     ap.add_argument("--designs", default=None)
     ap.add_argument("--donor-rows", type=int, default=0)
     ap.add_argument("--donor-noise", type=float, default=0.02)
@@ -109,6 +110,12 @@ def build_step(f, chart, laser_idx, power_mode):
     return run
 
 
+def sampler(a, chart, pairs, rng):
+    if a.start == "snap":
+        return lambda k: chart.from_x(snap(pairs, chart.lb, chart.ub, rng, k))
+    return lambda k: chart.sample(rng, k, a.start)
+
+
 def load_donors(path, seed, chart, rows, noise, rng):
     xs = []
     for line in Path(path).read_text().splitlines():
@@ -151,7 +158,8 @@ def main(argv=None):
     run = build_step(prob.objective_function_aux, chart, laser_idx, a.power)
     rng = np.random.default_rng([a.seed, a.topology_seed])
     R, n = a.rows, len(lb)
-    y = chart.sample(rng, R, a.start)
+    draw = sampler(a, chart, pairs, rng)
+    y = draw(R)
     if a.designs and a.donor_rows:
         d = load_donors(a.designs, a.topology_seed, chart, a.donor_rows, a.donor_noise, rng)
         y[:len(d)] = d
@@ -186,7 +194,7 @@ def main(argv=None):
         age += a.k_steps
         bad = ~np.asarray(ok)
         if bad.any():  # non-finite rows restart fresh
-            state[0][bad] = chart.sample(rng, int(bad.sum()), a.start)
+            state[0][bad] = draw(int(bad.sum()))
             for j in (1, 2):
                 state[j][bad] = 0.0
             state[3][bad], age[bad], origin[bad] = 0, 0, a.start
@@ -215,7 +223,7 @@ def main(argv=None):
                                                 float(best[j]), age=int(age[j]), origin=str(origin[j]))) + "\n")
             rounds_fh.flush()
             reset = order[int(np.ceil(a.keep * R)):]
-            state[0][reset] = chart.sample(rng, len(reset), a.start)
+            state[0][reset] = draw(len(reset))
             for j in (1, 2):
                 state[j][reset] = 0.0
             state[3][reset], state[5][reset], age[reset], origin[reset] = 0, np.inf, 0, a.start

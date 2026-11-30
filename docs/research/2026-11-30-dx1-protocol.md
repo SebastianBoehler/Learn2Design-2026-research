@@ -81,3 +81,11 @@ Smoke jobs: Leonardo 65648621 (debug QOS, 15 min, row counts 64/128/256 and a do
     (logit noise 0.3).
   - Cold arms: box/proj with `xuniform` (LR 0.05) and `uniform` (LR 0.1); sig/pen and sig/proj with `xuniform`
     (LR 0.2); box/pen with `xuniform`.
+- **Plain-beamsplitter arms (PB1 lead, ρ −0.80 between our depth and circulator count).** On the three cases with the
+  fewest circulators (c9: 2, c2: 3, c8: 3; our best there −0.634, −0.600, −0.582), with `--start snap`
+  (`lab/dx1/starts.py`): mirror tunings locked at 0 or 90 deg, beamsplitter tunings at 0 or 45 deg, mirror
+  reflectivities at a bound, beamsplitters near 0.5, heavy masses, 4 km spaces, one or two 200 W lasers.
+  - Arms: box/proj (LR 0.05, and 0.1 on Galvani) and sig/pen (LR 0.2).
+  - Jobs: Ferranti preemptable 523909–523915 and Galvani preemptable 3180944–3180948; 20 h each.
+  - Start losses are no better than uniform (+4 to +9; 60–70 % fast-feasible against 5–14 %). The test is
+    where descent from them ends.
