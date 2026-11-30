@@ -15,7 +15,7 @@ import budget as BG  # noqa: E402
 from sandbox import check  # noqa: E402
 
 R2 = ROOT / "lab/r2"
-METHODS = ["ffhand", "ffhead", "niche", "wide", "inpaint", "inpaintb", "nicheb", "ffhead2", "trendrace"]
+METHODS = ["ffhand", "ffhead", "niche", "wide", "inpaint", "inpaintb", "nicheb", "ffhead2", "trendrace", "longrung"]
 DIM = 12
 
 
@@ -61,13 +61,13 @@ def test_sandbox_clean(name):
 
 @pytest.mark.parametrize("name", METHODS)
 def test_runs_to_budget_with_both_fidelities(name):
-    ctx, calls = fake_ctx()
+    ctx, calls = fake_ctx(eval_budget=60000.0 if name == "longrung" else 20000.0)  # 100-step rung needs room
     try:
         load(name).search(ctx)
     except BG.BudgetExhausted:
         pass
     assert np.isfinite(ctx.clock.best)
-    if name not in ("inpaintb", "nicheb", "trendrace"):  # BASE frame starts with the low-fi race
+    if name not in ("inpaintb", "nicheb", "trendrace", "longrung"):  # BASE frame starts with the low-fi race
         assert calls[0] == "full"  # full fidelity from the first call
     assert {"full", "low10"} <= set(calls)
 
