@@ -105,9 +105,14 @@ All claims are limited to 45 minutes of objective time, one seed per case, and t
 ## Deviations
 
 - **Nov 30, first submission.** Slurm's `--export` splits on commas, so `--stage-margins 6,2,1 --explore-frac 0.5`
-  arrived as `--stage-margins 6`. The ×100 batches b056–b058 exit at argument parsing (no evaluations) and are void.
-  The runner now takes `6:2:1`; the ×100 arms were resubmitted unchanged otherwise as b061 (UNI-K100), b062
-  (LIB-K100) and b063 (RES-K100). The controls b059 (LIB-K1) and b060 (RES-K1) parsed as a 2,100 s explore at ×1
-  plus one 300 s stage at ×1. They are kept as the controls for the 15- and 30-minute explore values, which are
-  unaffected. Their 45-minute value comes from a 2,400 s schedule instead of 2,700 s, which favours the relaxed arms
-  by up to 300 s of polish.
+  arrived as `--stage-margins 6`. The ×100 batches b056–b058 exited at argument parsing (no evaluations) and are
+  void. The fix with `:` (b061–b063) was refused by the Galvani controller, which allows only `[A-Za-z0-9._=, -]` in
+  flags; nothing was submitted and the rows were withdrawn. The runner now takes `6_2_1`.
+- **Controls re-planned.** b059 (LIB-K1) and b060 (RES-K1) were planned against the first runner (c0789cdc). Staging
+  b060 later overwrote the remote `methods/c0789cdc05a9-pb1_runner.py` with the edited bytes, and the lab watcher
+  stopped on the hash mismatch. All 14 of their jobs were cancelled by exact ID (two b059 runs had run 6 minutes,
+  the rest were pending), b060's 6 queued rows were withdrawn, and the remote file was restored to its c0789cdc
+  bytes. Both controls were re-planned against the current runner with the intended shape (explore 0.5, stages
+  `1_1_1`), so the earlier control-shape deviation no longer applies.
+- **Lesson.** Do not edit a lab method file while rows planned against it are queued; the pump stages the current
+  local bytes under the planned name. Withdraw first, or copy the method to a new file.

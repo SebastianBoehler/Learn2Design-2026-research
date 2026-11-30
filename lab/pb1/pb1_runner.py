@@ -43,10 +43,10 @@ def parse(argv):
     ap.add_argument("--sampler", default="library", choices=["library", "resonant", "uniform"])
     ap.add_argument("--natives", type=int, default=200)
     ap.add_argument("--explore-frac", type=float, default=0.5833)
-    ap.add_argument("--stage-margins", default="1:1:1")
+    ap.add_argument("--stage-margins", default="1_1_1")
     ap.add_argument("--stage-frac", type=float, default=0.0833)
     a = ap.parse_args(argv)
-    a.margins = [float(m) for m in a.stage_margins.replace(":", ",").split(",")]  # ':' survives sbatch --export
+    a.margins = [float(m) for m in a.stage_margins.replace("_", ",").replace(":", ",").split(",")]  # '_': --export splits ','; submit.sh refuses ':' 
     if not a.margins or a.margins[-1] != 1.0:
         ap.error("--stage-margins must end at 1.0")
     if not all(0 < m <= 100 for m in [a.explore_margin, *a.margins]):

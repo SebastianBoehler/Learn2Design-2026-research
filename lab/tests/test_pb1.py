@@ -22,6 +22,7 @@ def test_parse_requires_final_official_margin():
     a = R.parse(BASE + ["--stage-margins", "2:1.4:1"])
     assert a.margins == [2.0, 1.4, 1.0]
     assert R.parse(BASE).margins == [1.0, 1.0, 1.0]
+    assert R.parse(BASE + ["--stage-margins", "6_2_1"]).margins == [6.0, 2.0, 1.0]
 
 
 def test_parse_leaves_startup_room():
