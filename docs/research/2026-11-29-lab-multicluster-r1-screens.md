@@ -49,3 +49,26 @@ is +0.027 (−0.004, +0.057). Scores at every horizon are recorded on the nodes.
   race after a few minutes would test whether both can be kept. These screens end at 1,200 s and say nothing about
   4 h.
 - **snap is shallower** at every horizon. **qdrace** stays within same-code noise at all three.
+
+## Addendum (November 30): Ferranti controls, i022 confirm and auto-balance
+
+- **Ferranti null.** Two Ferranti BASE batches (b016, b017; H100, recorder off) give σ 0.068 at 300 s, 0.059 at
+  900 s and 0.065 at 1,200 s (12 pairs). Ferranti BASE is 0.091 deeper than Leonardo BASE at 300 s (sd 0.059 over
+  12 topologies), 0.015 deeper at 900 s and 0.030 deeper at 1,200 s. The H100's speed therefore moves early-horizon
+  values by more than the effects we screen for, so Ferranti ideas pair only with Ferranti BASE.
+- **i022 confirm (call 1 of 2, forced).** The run is on Leonardo, against a shared Leonardo confirm BASE (b018;
+  i022 is b019), on fresh set 4 with seeds 1 and 2 at 1,800 s. f4-c3 hung in the S2fTX warmup compile in both arms
+  and both seeds (exit 124 after 71 min). That leaves 9 topologies, scored against Leonardo's screen null at the
+  matched horizon.
+  - i022 has a feasible full-fidelity value from the first second. BASE's first value comes at about 400 s, because
+    its racing phase scales with the budget, so d at 300 s is undefined.
+  - At 450 s, d is −0.090 (CI −0.121 to −0.056), deeper on 8 of 9. At 600 s it is −0.033 (−0.061 to −0.003), deeper
+    on 7 of 9.
+  - At 900 s, d is −0.002 (−0.026 to +0.033); at 1,800 s it is −0.018 (−0.049 to +0.014).
+  - The early lead holds on held-out topologies. The late cost seen on the screen does not appear here.
+- **Auto-balance** (commits 422fd9e4, a2419d78, dadd9721). Before each pump, an idea batch whose runs are all still
+  local, whose cluster is full and which has no explicit route moves whole to the cluster with the most room that
+  holds a matching BASE (same stage, budget, recorder setting and keys). Methods are staged on every cluster.
+  Submits are single attempts: when one fails, the pump records the job from the controller ledger, or skips the
+  row if a concurrent pump already recorded it. Two R2 batches (b021, b025) moved from Leonardo to Galvani and one
+  (b022) to Ferranti.
