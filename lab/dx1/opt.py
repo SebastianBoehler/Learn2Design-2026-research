@@ -31,7 +31,7 @@ def parse(argv=None):
     ap.add_argument("--topology-seed", type=int, required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--budget", type=float, required=True)
-    ap.add_argument("--chart", default="box", choices=["box", "sig"])
+    ap.add_argument("--chart", default="box", choices=["box", "sig", "lbox"])
     ap.add_argument("--power", default="proj", choices=["pen", "proj"])
     ap.add_argument("--rows", type=int, default=128)
     ap.add_argument("--k-steps", type=int, default=50)
@@ -67,7 +67,7 @@ def build_step(f, chart, laser_idx, power_mode):
     def rescale(y, s):
         if is_las is None:
             return y
-        if chart.name == "box":
+        if chart.name != "sig":
             yl = jnp.clip(y + (jnp.log10(s) / POWER_DECADES)[:, None], 0.0, 1.0)
         else:
             u = s[:, None] / (1.0 + jnp.exp(-y))

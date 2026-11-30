@@ -6,15 +6,18 @@
           tuning, angle              x = lb + span * (y mod 1)       (wrapped, never clipped)
           mass, length               x = exp(log lb + y * log(ub / lb))
           power (laser)              x = ub * 10**(-POWER_DECADES * (1 - y))  (>= 2e-8 W; 0 maps to y = 0)
+  lbox  as box, but reflectivities in a clipped logit: x = sigmoid(ZL * (2y - 1)), ZL = 28 (R in [7e-13, 1 - 7e-13]),
+        so 1 - R and R are resolved on a log scale (cavity finesse) while the box projection keeps a gradient.
   The chart only changes how the optimiser moves; every logged design is a bounded x inside the official box.
 """
 from __future__ import annotations
 
 import numpy as np
 
-CHARTS = ("sig", "box")
+CHARTS = ("sig", "box", "lbox")
+ZL = 28.0
 POWER_DECADES = 10.0
-KIND_IDS = {"lin": 0, "wrap": 1, "log": 2, "pow": 3}
+KIND_IDS = {"lin": 0, "wrap": 1, "log": 2, "pow": 3, "logit": 4}
 
 
 def prop_of(pair) -> str:
@@ -43,6 +46,9 @@ class Chart:
         self.name = name
         self.lb, self.ub = np.asarray(lb, np.float64), np.asarray(ub, np.float64)
         self.kind = kinds(pairs)
+        if name == "lbox":
+            refl = np.array([prop_of(p) == "reflectivity" for p in pairs], bool)
+            self.kind = np.where(refl, KIND_IDS["logit"], self.kind)
         if np.any(self.lb[self.kind == KIND_IDS["log"]] <= 0):
             raise ValueError("log coordinates need lb > 0")
 
@@ -59,7 +65,8 @@ class Chart:
             loglb, logr = np.log(np.where(k == 2, lb, 1.0)), np.log(np.where(k == 2, ub / lb, 1.0))
         logx = xp.exp(loglb + yc * logr)
         powx = ub * 10.0 ** (-POWER_DECADES * (1.0 - yc))
-        return xp.where(k == 0, lin, xp.where(k == 1, wrap, xp.where(k == 2, logx, powx)))
+        lgt = lb + span / (1.0 + xp.exp(-ZL * (2.0 * yc - 1.0)))
+        return xp.where(k == 0, lin, xp.where(k == 1, wrap, xp.where(k == 2, logx, xp.where(k == 3, powx, lgt))))
 
     def from_x(self, x):
         x = np.asarray(x, np.float64)
@@ -72,7 +79,9 @@ class Chart:
         with np.errstate(divide="ignore", invalid="ignore"):
             ylog = np.log(np.maximum(x, lb) / lb) / np.log(ub / lb)
             ypow = 1.0 + np.log10(np.maximum(x, 1e-300) / ub) / POWER_DECADES
-        y = np.where(k == 2, ylog, np.where(k == 3, ypow, y))
+            u = np.clip((x - lb) / span, 1e-300, 1.0)
+            ylgt = 0.5 * (1.0 + (np.log(u) - np.log1p(-np.minimum(u, 1 - 1e-16))) / ZL)
+        y = np.where(k == 2, ylog, np.where(k == 3, ypow, np.where(k == 4, ylgt, y)))
         return np.clip(np.nan_to_num(y, nan=0.0), 0.0, 1.0)
 
     def project(self, y, xp=np):
@@ -99,8 +108,13 @@ class Chart:
             y = np.where(heavy & (rng.random((rows, n)) < 0.6), 1.0 - 0.05 * rng.random((rows, n)), y)
         elif mode != "uniform":
             raise ValueError(mode)
-        if self.name == "box":
-            return y
+        if self.name != "sig":
+            return self.from_x(Chart.__new__(Chart)._as_box(self).to_x(y)) if self.name == "lbox" else y
         box = Chart.__new__(Chart)
         box.name, box.lb, box.ub, box.kind = "box", self.lb, self.ub, self.kind
         return self.from_x(box.to_x(y))
+
+    def _as_box(self, other):
+        self.name, self.lb, self.ub = "box", other.lb, other.ub
+        self.kind = np.where(other.kind == KIND_IDS["logit"], KIND_IDS["lin"], other.kind)
+        return self

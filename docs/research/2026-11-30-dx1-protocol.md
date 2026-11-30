@@ -89,3 +89,10 @@ Smoke jobs: Leonardo 65648621 (debug QOS, 15 min, row counts 64/128/256 and a do
   - Jobs: Ferranti preemptable 523909–523915 and Galvani preemptable 3180944–3180948; 20 h each.
   - Start losses are no better than uniform (+4 to +9; 60–70 % fast-feasible against 5–14 %). The test is
     where descent from them ends.
+- **Chart change before any run started (21:50 CET).** The local box/proj polish of the c10 donors on CPU ran
+  18,270 steps (1.8 h). Its two feasible donors never improved (−0.8277, −0.8196), and every copy perturbed by
+  0.01 in box coordinates sat at +2.2 to +2.9 without recovering. A linear reflectivity coordinate cannot resolve
+  1 − R ≈ 1e-12, and finesse needs log resolution of 1 − R.
+  - New chart `lbox`: as box, but with reflectivities in a projected logit box (±28).
+  - Every queued `--chart box` job line (Leonardo, Ferranti, Galvani) now reads `--chart lbox`. The jobs read their
+    files at start, and the probe hashes them. No job had started.

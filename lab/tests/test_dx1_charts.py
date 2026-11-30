@@ -15,7 +15,7 @@ LB = np.array([0, -360, 0.01, 0.1, 0, 0, -360], float)
 UB = np.array([1, 360, 200, 4000, 200, 10, 360], float)
 
 
-@pytest.mark.parametrize("name", ["box", "sig"])
+@pytest.mark.parametrize("name", ["box", "sig", "lbox"])
 def test_roundtrip_and_bounds(name):
     c = Chart(name, PAIRS, LB, UB)
     rng = np.random.default_rng(0)
@@ -50,3 +50,12 @@ def test_official_x_is_reachable_and_close():
     xo = official_x(x, LB, UB)
     assert np.all(xo > LB - 1e-12) and np.all(xo < UB + 1e-12)
     assert np.max(np.abs(xo - x)) < 1e-9 * (UB - LB).max()
+
+
+def test_lbox_resolves_high_reflectivity():
+    c = Chart("lbox", PAIRS, LB, UB)
+    x = np.array([[1 - 1e-9, 0, 1, 1, 1, 0, 0]], float)
+    assert abs(c.to_x(c.from_x(x))[0, 0] - (1 - 1e-9)) < 1e-15
+    y = c.from_x(x)
+    y2 = y.copy(); y2[0, 0] += 0.005  # one LR-sized step moves 1 - R by a factor exp(0.28), not to 1
+    assert 0 < 1 - c.to_x(y2)[0, 0] < 1e-9

@@ -1,4 +1,4 @@
-smoke-r64 1500 --topology-seed 1982520823 --budget 900 --chart box --power proj --rows 64 --round-steps 2000 --start xuniform
-smoke-r128 1500 --topology-seed 1982520823 --budget 900 --chart box --power proj --rows 128 --round-steps 2000 --start xuniform
+smoke-r64 1500 --topology-seed 1982520823 --budget 900 --chart lbox --power proj --rows 64 --round-steps 2000 --start xuniform
+smoke-r128 1500 --topology-seed 1982520823 --budget 900 --chart lbox --power proj --rows 128 --round-steps 2000 --start xuniform
 smoke-r256 1500 --topology-seed 1982520823 --budget 900 --chart sig --power pen --rows 256 --round-steps 2000 --start xuniform
-smoke-donor 1500 --topology-seed 1982520823 --budget 900 --chart box --power proj --rows 64 --round-steps 2000 --designs @DONORS --donor-rows 16 --donor-noise 0.0 --lr 0.002
+smoke-donor 1500 --topology-seed 1982520823 --budget 900 --chart lbox --power proj --rows 64 --round-steps 2000 --designs @DONORS --donor-rows 16 --donor-noise 0.0 --lr 0.002
