@@ -1,6 +1,8 @@
 """Figures 1 and 2 (task, transplant + resonance). Coordinates in mm, measured from the approved preview."""
-import math
+import json, math, pathlib
 from common import *
+
+DESIGN = json.loads((pathlib.Path(__file__).parent / "data/design.json").read_text())
 
 W = 275
 
@@ -18,27 +20,38 @@ def fig_task():
         r, c = divmod(i, 3)
         gx = [6.4, 49.3, 92.7][c]; y = 78 + r*10.2
         b.append(glyph(k, gx, y - 2.3, INK, 0.75)); b.append(t([12.7, 56.4, 100.8][c], y, s, FSS, TX))
-    X0, X1, Y0, Y1 = 158, 269.7, 17, 68.7
-    b.append(t(149.6, 6.5, "b  Loss vs. a reference design", FS, INK, weight=600))
-    b.append(line(X0, Y1, X1, Y1, G1, 0.5)); b.append(line(X0, Y0, X0, Y1, G1, 0.5))
-    ref, ours = [], []
-    for i in range(121):
-        u = i/120; x = X0 + u*(X1 - X0)
-        r = 57 - (170 if u < 0.455 else 125)*(u - 0.455)**2   # strain-noise bucket (y grows downward)
-        d = 9.2*math.exp(-((u - 0.52)/(0.24 if u < 0.52 else 0.2))**2)
-        ref.append((x, r)); ours.append((x, r + d))
-    b.append(polygon(ref + ours[::-1], ACCL))
-    b.append(poly(ours, ACC, 1.1))
-    b.append(poly(ref, BLU, 0.9, extra='stroke-dasharray="2.2,1.3"'))
-    for i in range(50):
-        x = X0 + 1.5 + i*(X1 - X0 - 3)/49
-        b.append(line(x, Y1, x, Y1 - 1.3, G2, 0.3))
-    b.append(t(213, 25, "Voyager reference", FSS, BLU, "middle", 600))
-    b.append(t(213, 32.5, "ours (lower = better)", FSS, ACC, "middle", 600))
-    b.append(t(213, 76.3, "frequency, 20 Hz–5 kHz", FSS, TX, "middle"))
-    b.append(vlabel(155.4, 42.4, "strain noise"))
+    b += asd_panel()
     b.append(t(149.6, 88.2, "power limit: ≤ 3.5 MW per surface", FSS, INK, weight=600))
     return svg(W, H, "".join(b))
+
+
+def asd_panel():
+    """b: strain ASD of Voyager and of our design (log-log, 20 Hz-5 kHz), from data/design.json."""
+    X0, X1, Y0, Y1 = 176.5, 269.7, 13.5, 62.0
+    f = DESIGN["freq_hz"]; ours = DESIGN["asd_design"]; ref = DESIGN["asd_voyager"]
+    lf0, lf1 = math.log10(20), math.log10(5000); ly0, ly1 = -26.0, -23.4
+    X = lambda v: X0 + (math.log10(v) - lf0)/(lf1 - lf0)*(X1 - X0)
+    Y = lambda v: Y1 - (math.log10(v) - ly0)/(ly1 - ly0)*(Y1 - Y0)
+    b = [t(149.6, 6.5, "b  Strain noise vs. Voyager", FS, INK, weight=600)]
+    for e in (-25, -24):
+        b.append(line(X0, Y(10**e), X1, Y(10**e), G4, 0.3))
+        sup = f"<tspan dy='-2.6' font-size='{FSS*0.72:.2f}'>−{-e}</tspan>"
+        b.append(t(X0 - 1.6, Y(10**e) + 2.3, "10" + sup, FSS, TX, "end"))
+    for v, s in [(20, "20"), (100, "100"), (1000, "1000"), (5000, "5000")]:
+        b.append(line(X(v), Y1, X(v), Y1 + 1.2, G1, 0.4))
+        b.append(t(X(v), Y1 + 7.0, s, FSS, TX, "middle"))
+    for v in [30, 40, 50, 60, 70, 80, 90, 200, 300, 400, 500, 600, 700, 800, 900, 2000, 3000, 4000]:
+        b.append(line(X(v), Y1, X(v), Y1 + 0.7, G1, 0.3))
+    pr = [(X(a), Y(c)) for a, c in zip(f, ref)]; po = [(X(a), Y(c)) for a, c in zip(f, ours)]
+    b.append(polygon(pr + po[::-1], ACCL))
+    b.append(poly(pr, BLU, 0.9))
+    b.append(poly(po, ACC, 1.1))
+    b.append(line(X0, Y1, X1, Y1, G1, 0.5)); b.append(line(X0, Y0, X0, Y1, G1, 0.5))
+    b.append(t(X(170), Y(10**-24.13), "Voyager", FSS, BLU, "middle", 600))
+    b.append(t(X(1350), Y(10**-25.68), "ours, loss −0.78", FSS, ACC, "middle", 600))
+    b.append(t((X0 + X1)/2, 78.0, "Frequency [Hz]", FSS, TX, "middle"))
+    b.append(vlabel(155.4, (Y0 + Y1)/2, "Strain [1/√Hz]"))
+    return b
 
 
 # ---------- Figure 2: transplant + resonance ----------------------------------------------
