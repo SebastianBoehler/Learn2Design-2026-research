@@ -1,0 +1,54 @@
+hx5 prepare: False None s
+hx5 runner: optimizer seed 1 folded into racing rng and fresh starts; donor table 930c42d13e55 (1616 keys)
+UIFOProblem topology seed: 98591154
+Random seed: 1
+[lc16] warmup done: grad chunk 16, value chunk 32, fused K 32 rows 4/8 compiled in 234.3s
+[    0.9s] probe start (1024, 185)
+[    1.8s] probe full first64 0.81
+[    2.9s] probe full rate rows/s 172.3
+UIFOProblem topology seed: 98591154
+/leonardo_work/AIFAC_P02_1675/l2d/lab/dff/src/differometor_fast/uifo.py:237: UserWarning: differometor_fast is verified on size-3 UIFO with 50 frequencies; got n_frequencies != 50
+  return patch_uifo_problem(prob, kind, share_core=share_core, carrier_refine=carrier_refine,
+/leonardo_work/AIFAC_P02_1675/l2d/lab/dff/src/differometor_fast/uifo.py:190: UserWarning: differometor_fast is verified for 1 carrier sweep row and 50 signal sweep rows; got 1 and 5
+  check_problem_scope(problem, allow_unverified)
+/leonardo_work/AIFAC_P02_1675/l2d/lab/dff/src/differometor_fast/uifo.py:202: UserWarning: differometor_fast is verified on size-3 UIFO with 50 frequencies; got n_frequencies != 50
+  core = make_eval_core(problem, kind, share_core, carrier_refine, core_refine, allow_unverified, engine,
+/leonardo_work/AIFAC_P02_1675/l2d/lab/dff/src/differometor_fast/uifo.py:132: UserWarning: differometor_fast is verified for 1 carrier sweep row and 50 signal sweep rows; got 1 and 5
+  check_problem_scope(problem, allow_unverified, kind)
+[  101.3s] probe build 5 98.48
+[  101.7s] probe lowfi rate rows/s 5 1503.2
+UIFOProblem topology seed: 98591154
+/leonardo_work/AIFAC_P02_1675/l2d/lab/dff/src/differometor_fast/uifo.py:190: UserWarning: differometor_fast is verified for 1 carrier sweep row and 50 signal sweep rows; got 1 and 10
+  check_problem_scope(problem, allow_unverified)
+/leonardo_work/AIFAC_P02_1675/l2d/lab/dff/src/differometor_fast/uifo.py:132: UserWarning: differometor_fast is verified for 1 carrier sweep row and 50 signal sweep rows; got 1 and 10
+  check_problem_scope(problem, allow_unverified, kind)
+[  203.9s] probe build 10 102.2
+[lc16] ct1 global phase ended: evals 256, lowfi 640, best 3.329684796439283, handoff [3.3297, 3.4993, 4.5146, 4.8981] distinct 16
+[lc16] main start: merit min 3.3297 median 5.1333, feasible 16/16
+[lc16] selection prog 0.682 step 1: median best 5.1333
+[lc16] ct1 check prog 0.682: policy global best None lead None rows 0 archive 0 final True -> explore
+[lc16] commit check prog 0.682 step 1: rows [] best none locked
+[lc16] step 50 prog 0.697 best 1.0078 lr 0.0745 best feasible 1.0078
+[lc16] step 100 prog 0.713 best 0.6121 lr 0.0717 best feasible 0.6121
+[lc16] step 150 prog 0.728 best 0.1964 lr 0.0690 best feasible 0.1964
+[lc16] step 200 prog 0.743 best -0.0016 lr 0.0662 best feasible -0.0016
+[lc16] step 250 prog 0.759 best -0.0808 lr 0.0634 best feasible -0.0808
+[lc16] step 300 prog 0.774 best -0.1601 lr 0.0607 best feasible -0.1601
+[lc16] step 350 prog 0.789 best -0.1876 lr 0.0579 best feasible -0.1876
+[lc16] selection prog 0.800 step 385: median best 0.4187
+[lc16] step 400 prog 0.805 best -0.1952 lr 0.0552 best feasible -0.1952
+[lc16] step 450 prog 0.820 best -0.1952 lr 0.0524 best feasible -0.1952
+[lc16] step 500 prog 0.835 best -0.2110 lr 0.0496 best feasible -0.2110
+[lc16] step 550 prog 0.851 best -0.2362 lr 0.0469 best feasible -0.2362
+[lc16] step 600 prog 0.866 best -0.2461 lr 0.0441 best feasible -0.2461
+[lc16] step 650 prog 0.882 best -0.2591 lr 0.0413 best feasible -0.2591
+[lc16] step 700 prog 0.897 best -0.2680 lr 0.0385 best feasible -0.2680
+[lc16] step 750 prog 0.912 best -0.2718 lr 0.0358 best feasible -0.2718
+[lc16] step 800 prog 0.928 best -0.2804 lr 0.0330 best feasible -0.2804
+[lc16] step 850 prog 0.943 best -0.2838 lr 0.0302 best feasible -0.2838
+[lc16] step 900 prog 0.958 best -0.2958 lr 0.0275 best feasible -0.2958
+[lc16] step 950 prog 0.974 best -0.2960 lr 0.0247 best feasible -0.2960
+[lc16] step 1000 prog 0.989 best -0.3009 lr 0.0219 best feasible -0.3009
+[lc16] done: 1036 main steps (no commit), best feasible -0.3086
+{"status": "success", "best": -0.30861319918534336, "start_best": null, "eval_count": 16832, "evaluations_total": 16832, "wall_seconds": 949.148894353013, "devices": ["cuda:0"], "evals_per_second": 56.089988838423096, "s2ftx": {"fused_evals": 0, "fused_dispatches": 0, "fused_steps": 0, "logged_rows": 0, "recheck_rejects": 0, "rescues": 0, "precommit_steps": 1036, "natives_path": false, "fused_seconds": 0.0}, "self_check": null}
+exit 0 2026-11-30T02:28:34Z
