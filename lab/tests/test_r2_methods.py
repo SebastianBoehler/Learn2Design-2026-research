@@ -193,3 +193,15 @@ def test_refine_halve_restarts_worst_rows_from_leader():
     assert np.allclose(z2[4:], z[4:])  # pad rows untouched
     _, moved1 = m.halve(state, np.array([True] + [False] * 7), lambda c: np.zeros((c, n)), 2)
     assert moved1 == []
+
+
+def test_lowband_rung_flag():
+    lb = load_lowband()
+    assert lb.pop_rung(["--a", "--lb-rung", "25", "--b"]) == (25, ["--a", "--b"])
+    assert lb.pop_rung(["--a"]) == (50, ["--a"])
+    code = lb.method_code(10, True, 25)
+    assert "race(pool, 25, FID, True, 0.1)" in code and "race(pool, 50, FID, True, 0.1)" not in code
+    assert lb.method_code(10, True, 50) == lb.method_code(10, True)
+    import sys
+    sys.path.insert(0, str(ROOT / "lab/hx1"))
+    assert check(lb.method_code(6, True, 25)) is None

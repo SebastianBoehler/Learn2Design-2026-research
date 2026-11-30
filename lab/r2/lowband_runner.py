@@ -10,6 +10,7 @@ full-fidelity re-rank to 64 on the official 50-point grid, descent, hand-over, S
   --lb-grid 6   pure low band: 6 points log-spaced 20-108 Hz (race ranks by low-band loss only)
   --lb-grid 9   low-band weighted: 5 points 20-108 Hz + 180, 450, 1150, 3000 Hz
   --lb-grid 10  BASE's own grid (no override; control for --lb-noextra)
+  --lb-rung N   race rungs of N low-fi steps instead of BASE's 50 (R8 fastrung: earlier switch)
   --lb-noextra  skip BASE's extra low-fi steps on the 128 survivors: switch to full fidelity as soon as the halving
                 reaches 128 (R2 lb6 lost depth to within-basin polish, plausibly from those steps drifting the rows
                 toward the race grid's band)
@@ -66,17 +67,34 @@ def patch_problem(grids):
     cls.__init__ = __init__
 
 
-def method_code(n, noextra=False):
+RUNG = "            z, best, bz, m, v = race(pool, 50, FID, True, 0.1)\n"
+
+
+def pop_rung(argv):
+    """(rung steps, argv without --lb-rung N); BASE's 50 when absent."""
+    if "--lb-rung" not in argv:
+        return 50, argv
+    i = argv.index("--lb-rung")
+    r = int(argv[i + 1])
+    if not 5 <= r <= 200:
+        raise SystemExit("--lb-rung must lie in [5, 200]")
+    return r, argv[:i] + argv[i + 2:]
+
+
+def method_code(n, noextra=False, rung=50):
     code = BASE_CODE
     assert hashlib.sha256(code.encode()).hexdigest() == BASE_SHA, "steered-r14 changed"
-    assert code.count("    FID = 10\n") == 1 and code.count(EXTRA) == 1
+    assert code.count("    FID = 10\n") == 1 and code.count(EXTRA) == 1 and code.count(RUNG) == 1
+    if rung != 50:
+        code = code.replace(RUNG, RUNG.replace("race(pool, 50,", f"race(pool, {rung},"))
     if noextra:
         code = code.replace(EXTRA, "        while False:  # lowband_runner --lb-noextra\n")
     return code.replace("    FID = 10\n", f"    FID = {n}  # lowband_runner grid\n") if n != 10 else code
 
 
 def main():
-    n, noextra, argv = pop_grid(sys.argv[1:])
+    rung, argv = pop_rung(sys.argv[1:])
+    n, noextra, argv = pop_grid(argv)
     src = os.environ["LAB_SRC"]
     sys.path.insert(0, os.environ.get("CT1_HX1_DIR", os.path.join(src, "hx1")))
     import context
@@ -86,9 +104,9 @@ def main():
     out = argv[argv.index("--out") + 1]
     m = Path(out.rstrip("/") + ".lb") / f"steered-r14-lb{n}{'-noextra' if noextra else ''}.py"
     m.parent.mkdir(parents=True, exist_ok=True)
-    m.write_text(method_code(n, noextra))
+    m.write_text(method_code(n, noextra, rung))
     grid = "BASE" if GRIDS[n] is None else np.round(GRIDS[n], 1).tolist()
-    print(f"lowband_runner: grid {n} = {grid} Hz; noextra {noextra}; method {m}", flush=True)
+    print(f"lowband_runner: grid {n} = {grid} Hz; noextra {noextra}; rung {rung}; method {m}", flush=True)
     x = os.path.join(src, "hx5")
     sys.path.insert(0, x)
     sys.argv = [os.path.join(x, "hx5_runner.py"), "--policy", "global", "--global-frac", "0.40", "--threshold",
