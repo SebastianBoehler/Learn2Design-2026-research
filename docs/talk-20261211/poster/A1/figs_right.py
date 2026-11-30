@@ -5,7 +5,7 @@ from common import *
 CK = [15, 30, 60, 120, 180, 240]
 SER = {
     "ours": [0.334, -0.052, -0.178, -0.303, -0.347, -0.418],
-    "after": [-0.410, -0.452, -0.506, -0.575, -0.588, -0.643],   # b10x, lab 4-h pair b039 (Leonardo A100, fast solver)
+    "after": [-0.427, -0.472, -0.540, -0.631, -0.640, -0.692],   # split i042, lab 4-h pair b052 (Ferranti H100, fast solver)
     "seament": [-0.042, -0.465, -0.783, -0.920, -0.930, -0.935],
     "asuka": [-0.872, -0.894, -0.908, -0.912, -0.913, -0.915],
     "wzyfromhust": [-0.855, -0.887, -0.899, -0.901, -0.903, -0.904],
@@ -57,8 +57,8 @@ def fig_chart():
     lx = 179.3
     b.append(line(X(240) + 1.3, Y(-0.418), lx - 1, Y(-0.418), ACC, 0.45))
     b.append(t(lx, Y(-0.418) + 2.4, "submitted −0.418 (13th)", FS, ACC, weight=700))
-    b.append(line(X(240) + 1.3, Y(-0.643), lx - 1, Y(-0.643), INK, 0.45))
-    b.append(t(lx, Y(-0.643) + 2.4, "after the challenge −0.643", FS, INK, weight=700))
+    b.append(line(X(240) + 1.3, Y(-0.692), lx - 1, Y(-0.692), INK, 0.45))
+    b.append(t(lx, Y(-0.692) + 2.4, "after the challenge −0.692", FS, INK, weight=700))
     labs = [("wzyfromhust (3rd) −0.904", -0.904, 66.5, BLU2, 400), ("asuka (2nd) −0.915", -0.915, 74.4, BLU2, 400),
             ("seament (1st) −0.935", -0.935, 82.3, BLU, 700)]
     for s, v, ty, c, wt in labs:
