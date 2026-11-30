@@ -15,7 +15,7 @@ import budget as BG  # noqa: E402
 from sandbox import check  # noqa: E402
 
 R2 = ROOT / "lab/r2"
-METHODS = ["ffhand", "ffhead", "niche", "wide", "inpaint", "inpaintb", "nicheb"]
+METHODS = ["ffhand", "ffhead", "niche", "wide", "inpaint", "inpaintb", "nicheb", "ffhead2"]
 DIM = 12
 
 
