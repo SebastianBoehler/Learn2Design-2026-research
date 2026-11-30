@@ -1,0 +1,220 @@
+{
+ "_doc": "Repository-specific settings of the lab toolkit (lab/agentkit/README.md). Paths are relative to the repo root. Override the file with $LAB_CONFIG.",
+ "data_dir": ".journal/day-review-20261011/fused2/data/lab",
+ "campaign_data": ".journal/day-review-20261011/fused2/data",
+ "engine_dir": ".journal/day-review-20261011/fused2",
+ "official_dir": ".journal/day-review-20261011/fused2/data/official-round4",
+ "base": {
+  "method": ".journal/day-review-20261011/fused2/data/hx1-20261126/cands/fresh-leo-b7/steered-r14.py",
+  "sha256": "1abced0fd777b7ff86a46c32667a229b13541b90cddee94b8f809e1ec408b97f",
+  "title": "BASE: global40 racing (steered-r14, lib-v5)",
+  "families": [
+   "population-racing",
+   "starts-transfer"
+  ],
+  "reason": "reference method (GS1: -0.662 at 4 h on R4)"
+ },
+ "case_sets": {
+  "dev": ".journal/day-review-20261011/fused2/data/hx4-20261128/dev-cases.json",
+  "fresh4": ".journal/day-review-20261011/fused2/data/hx4-20261128/fresh4-cases.json",
+  "r4": ".journal/day-review-20261011/fused2/data/official-round4/r4cases.txt"
+ },
+ "stages": {
+  "screen": {
+   "budget": 1200,
+   "seeds": [
+    1
+   ],
+   "cases": "dev"
+  },
+  "confirm": {
+   "budget": 1800,
+   "seeds": [
+    1,
+    2
+   ],
+   "cases": "fresh4"
+  },
+  "r4": {
+   "budget": 14400,
+   "seeds": [
+    "official"
+   ],
+   "cases": "r4"
+  }
+ },
+ "recorder": {
+  "_doc": "Evaluation recorder (lab/atlas/recorder.py, lab/agentkit/recording.py): default for new lab batches; pairs share the setting.",
+  "default": false,
+  "every": 16,
+  "reservoir": 2048
+ },
+ "checkpoints_s": [
+  900,
+  3600,
+  14400
+ ],
+ "noise": {
+  "null_dir": ".journal/day-review-20261011/fused2/data/hx5-20261129",
+  "ref": "screen-ref",
+  "null": "screen-null",
+  "stage": "screen",
+  "budget": 1200,
+  "min_pairs": 6,
+  "placeholder_sigma": 0.1,
+  "placeholder_source": "placeholder: GS1 same-method spread ~0.1 per case at 4 h (docs/research/2026-11-29-gs1-result.md)"
+ },
+ "gap": {
+  "leaders": [
+   "seament",
+   "asuka",
+   "wzyfromhust"
+  ],
+  "our_arms_dir": ".journal/day-review-20261011/fused2/data/gs1-20261128/raw/galvani-g-gs1g",
+  "our_arms": [
+   "ctl",
+   "global40",
+   "anneal40"
+  ],
+  "label": "GS1-G"
+ },
+ "galvani": {
+  "ssh_alias": "mlcloud-galvani",
+  "account": "gehler",
+  "partition": "a100-galvani",
+  "qos": "normal",
+  "remote_root": "/mnt/lustre/work/gehler/gfh527/learn2design/sb/lab",
+  "engine_source_root": "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g",
+  "running_cap_all_campaigns": 36,
+  "lab_max_inflight": 0,
+  "job_prefix": "l2d-lab-",
+  "source_identity_reference": ".journal/day-review-20261011/fused2/data/hx5-20261129/galvani-source-identity.json",
+  "deploy": {
+   "src/ct1/algo.py": "lab/ct1/algo.py",
+   "src/ct1/policy.py": "lab/ct1/policy.py",
+   "src/ct1/global_phase.py": "lab/ct1/global_phase.py",
+   "src/ct1/runner.py": "lab/ct1/runner.py",
+   "src/hx1/context.py": "lab/hx1/context.py",
+   "src/hx1/sandbox.py": "lab/hx1/sandbox.py",
+   "src/hx5/hx5_runner.py": "lab/hx5/hx5_runner.py",
+   "src/hx5/donor-diag-table.json": ".journal/day-review-20261011/fused2/data/hx4-20261128/donor-diag-table.json",
+   "src/hx5/train-hx5.json.gz": ".journal/day-review-20261011/fused2/data/hx5-20261129/train-hx5.json.gz",
+   "src/lab/job.sbatch": "lab/agentkit/galvani/job.sbatch",
+   "src/lab/submit.sh": "lab/agentkit/galvani/submit.sh"
+  },
+  "engine_trees": [
+   "fused2",
+   "dff"
+  ]
+ },
+ "leonardo": {
+  "account": "aifac_p02_1675",
+  "forbidden_accounts": [
+   "aifac_p02_1636"
+  ]
+ },
+ "protected_job_fragments": [
+  "HV1",
+  "hv1",
+  "r11e",
+  "fusion-fulltargets045"
+ ],
+ "max_confirms_per_idea": 2,
+ "clusters": {
+  "_doc": "Extra Slurm clusters for lab runs (lab/agentkit/remote.py). Paired scores never mix clusters; each cluster needs its own BASE control.",
+  "leonardo": {
+   "ssh": [
+    "cineca-leonardo",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ControlMaster=auto",
+    "-o",
+    "ControlPath=~/.ssh/hx1-cm-%C",
+    "-o",
+    "ControlPersist=24h",
+    "-o",
+    "ServerAliveInterval=30",
+    "-o",
+    "ConnectTimeout=20"
+   ],
+   "slurm_cluster": "leonardo",
+   "account": "aifac_p02_1675",
+   "partition": "boost_usr_prod",
+   "qos": "normal",
+   "gpu": "A100",
+   "remote_root": "/leonardo_work/AIFAC_P02_1675/l2d/lab",
+   "python": "/leonardo_work/AIFAC_P02_1675/l2d/venv/bin/python",
+   "python_module": "python/3.11.7",
+   "lab_max_inflight": 0,
+   "user_job_cap": 40,
+   "suffix": "leo",
+   "deploy": {
+    "src/ct1/algo.py": "lab/ct1/algo.py",
+    "src/ct1/policy.py": "lab/ct1/policy.py",
+    "src/ct1/global_phase.py": "lab/ct1/global_phase.py",
+    "src/ct1/runner.py": "lab/ct1/runner.py",
+    "src/hx1/context.py": "lab/hx1/context.py",
+    "src/hx1/sandbox.py": "lab/hx1/sandbox.py",
+    "src/hx5/hx5_runner.py": "lab/hx5/hx5_runner.py",
+    "src/hx5/donor-diag-table.json": ".journal/day-review-20261011/fused2/data/hx4-20261128/donor-diag-table.json",
+    "src/hx5/train-hx5.json.gz": ".journal/day-review-20261011/fused2/data/hx5-20261129/train-hx5.json.gz",
+    "src/lab/job.sbatch": "lab/agentkit/leonardo/job.sbatch",
+    "src/lab/submit.sh": "lab/agentkit/slurm/submit.sh",
+    "src/lab/cluster.env": "lab/agentkit/leonardo/cluster.env"
+   }
+  },
+  "ferranti": {
+   "ssh": [
+    "mlcloud-ferranti",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=15",
+    "-o",
+    "ServerAliveInterval=15",
+    "-o",
+    "ServerAliveCountMax=3"
+   ],
+   "slurm_cluster": "ferranti",
+   "account": "gehler",
+   "partition": "h100-ferranti",
+   "qos": "normal",
+   "gpu": "H100",
+   "remote_root": "/weka/gehler/gfh527/learn2design/lab",
+   "python": "/weka/gehler/gfh527/learn2design/lab/venv-cu12/bin/python",
+   "python_module": "",
+   "lab_max_inflight": 0,
+   "user_job_cap": 36,
+   "suffix": "fer",
+   "deploy": {
+    "src/ct1/algo.py": "lab/ct1/algo.py",
+    "src/ct1/policy.py": "lab/ct1/policy.py",
+    "src/ct1/global_phase.py": "lab/ct1/global_phase.py",
+    "src/ct1/runner.py": "lab/ct1/runner.py",
+    "src/hx1/context.py": "lab/hx1/context.py",
+    "src/hx1/sandbox.py": "lab/hx1/sandbox.py",
+    "src/hx5/hx5_runner.py": "lab/hx5/hx5_runner.py",
+    "src/hx5/donor-diag-table.json": ".journal/day-review-20261011/fused2/data/hx4-20261128/donor-diag-table.json",
+    "src/hx5/train-hx5.json.gz": ".journal/day-review-20261011/fused2/data/hx5-20261129/train-hx5.json.gz",
+    "src/lab/job.sbatch": "lab/agentkit/ferranti/job.sbatch",
+    "src/lab/submit.sh": "lab/agentkit/slurm/submit.sh",
+    "src/lab/cluster.env": "lab/agentkit/ferranti/cluster.env"
+   }
+  },
+  "reference": {
+   "engine_trees": {
+    "fused2": "dc50f0023fa19c4466cd12537ebe3b0bf437515247203b5bf69cea22070192fa",
+    "dff": "3cc5d58495c6adfab325bc8436ea8f1e566dbdd6c91ddc510ac548ae1743b422"
+   },
+   "venv_freeze_sha256": "366ec219c608f4fcc6b74b5b9463f220b3a565c5b309af877d90e71e6a87928b",
+   "source": "GS1-G executed tree on Galvani (sb/gs1g fused2, dff, venv-cu12 pip freeze), hashed 2026-11-29"
+  }
+ },
+ "batch_prefix": "hx6A1.",
+ "_hx6": {
+  "arm": "A1",
+  "cluster": "leonardo",
+  "cap": 6
+ }
+}
