@@ -68,8 +68,8 @@ def p_transfer(ox=0, oy=0):
     y = oy + 94
     b.append(circle(ox + 2.6, y - 2.2, 1.4, "#fff", ACC, 0.5))
     b.append(t(ox + 5.6, y, "transferred start", FSS, ACC, weight=600))
-    b.append(cross(ox + 89.0, y - 2.3, 1.7, G1, 0.45))
-    b.append(t(ox + 129.5, y, "same family", FSS, TX, "end"))
+    b.append(card(ox + 58.0, y - 5.6, 7.6, 6.6, G1, crossed=True))
+    b.append(t(ox + 68.0, y, "same family: skipped", FSS, TX))
     return "".join(b)
 
 

@@ -5,6 +5,7 @@ from common import *
 CK = [15, 30, 60, 120, 180, 240]
 SER = {
     "ours": [0.334, -0.052, -0.178, -0.303, -0.347, -0.418],
+    "after": [-0.410, -0.452, -0.506, -0.575, -0.588, -0.643],   # b10x, lab 4-h pair b039 (Leonardo A100, fast solver)
     "seament": [-0.042, -0.465, -0.783, -0.920, -0.930, -0.935],
     "asuka": [-0.872, -0.894, -0.908, -0.912, -0.913, -0.915],
     "wzyfromhust": [-0.855, -0.887, -0.899, -0.901, -0.903, -0.904],
@@ -41,6 +42,9 @@ def fig_chart():
         pts = [(X(m), Y(v)) for m, v in zip(CK, SER[name])]
         b.append(poly(pts, c, w, extra=dash))
         b += [circle(x, y, 0.7, c) for x, y in pts]
+    pts = [(X(m), Y(v)) for m, v in zip(CK, SER["after"])]
+    b.append(poly(pts, INK, 1.1, extra='stroke-dasharray="2.2,1.1"'))
+    b += [circle(x, y, 1.0, INK) for x, y in pts]
     pts = [(X(m), Y(v)) for m, v in zip(CK, SER["ours"])]
     b.append(poly(pts, ACC, 1.3))
     b += [circle(x, y, 1.25, ACC) for x, y in pts]
@@ -49,13 +53,14 @@ def fig_chart():
     b.append(t(107.4, 31.2, "−0.178", FSS, ACC, weight=600))
     ga = 107.4
     b.append(line(ga, Y(-0.178) + 1.6, ga, Y(-0.783) - 1.0, INK, 0.4, 'marker-start="url(#ah2)" marker-end="url(#ah2)"'))
-    b.append(t(109.9, 49.8, "gap at 1 h: 0.61", FSS, INK, weight=700))
+    b.append(t(105.0, 40.5, "gap at 1 h: 0.61", FSS, INK, "end", 700))
     lx = 179.3
     b.append(line(X(240) + 1.3, Y(-0.418), lx - 1, Y(-0.418), ACC, 0.45))
-    b.append(t(lx, Y(-0.418) + 2.4, "ours −0.418", FS, ACC, weight=700))
-    b.append(t(lx, 54.3, "rank 13 / 110", FS, ACC))
-    labs = [("wzyfromhust (3rd) −0.904", -0.904, 62.5, BLU2, 400), ("asuka (2nd) −0.915", -0.915, 70.9, BLU2, 400),
-            ("seament (1st) −0.935", -0.935, 79.0, BLU, 700)]
+    b.append(t(lx, Y(-0.418) + 2.4, "submitted −0.418 (13th)", FS, ACC, weight=700))
+    b.append(line(X(240) + 1.3, Y(-0.643), lx - 1, Y(-0.643), INK, 0.45))
+    b.append(t(lx, Y(-0.643) + 2.4, "after the challenge −0.643", FS, INK, weight=700))
+    labs = [("wzyfromhust (3rd) −0.904", -0.904, 66.5, BLU2, 400), ("asuka (2nd) −0.915", -0.915, 74.4, BLU2, 400),
+            ("seament (1st) −0.935", -0.935, 82.3, BLU, 700)]
     for s, v, ty, c, wt in labs:
         b.append(poly([(X(240) + 1.2, Y(v)), (lx - 4.5, Y(v)), (lx - 3.2, ty - 2.3), (lx - 1, ty - 2.3)], c, 0.35))
         b.append(t(lx, ty, s, FS, c, weight=wt))

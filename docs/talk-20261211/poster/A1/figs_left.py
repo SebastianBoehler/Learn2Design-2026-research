@@ -54,9 +54,6 @@ def fig_idea():
     b.append(f'<rect x="113.5" y="15.6" width="54.5" height="36.1" rx="1.5" fill="#fff" stroke="{INK}" stroke-width="0.6"/>')
     b.append(grid(120, 22.5, 13.5, 11.45, ACC, 0.62, G3, 0.35))
     b.append(t(140.7, 57.5, "new topology", FSS, INK, "middle", 600))
-    b.append(f'<rect x="79" y="64.4" width="22.5" height="15.2" fill="#fff" stroke="{G1}" stroke-width="0.5"/>')
-    b.append(line(79, 64.4, 101.5, 79.6, G1, 0.5)); b.append(line(101.5, 64.4, 79, 79.6, G1, 0.5))
-    b.append(t(105.4, 69.5, "same family:", FSS, TX)); b.append(t(105.4, 77.1, "skipped", FSS, TX))
     b.append(t(177.5, 6.5, "b  Tunings sit on resonance", FS, INK, weight=600))
     X0, X1, Y1 = 182.8, 269.7, 63.6
     xm = 226.5
