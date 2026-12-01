@@ -156,3 +156,12 @@ Smoke jobs: Leonardo 65648621 (debug QOS, 15 min, row counts 64/128/256 and a do
   - `d10-fix-s`: sig/pen snap with mass = 200 and length = 4000.
   - `e10-fix-x`: sig/pen xuniform with mass, length and power at their maxima.
   - They replace the lbox snap LR 0.1 arms; those old run directories stay frozen.
+- **State at Dec 1, 06:00 CET (debug chains at jobs A10/B10, ~4 h of compute per original arm, ~32k steps).**
+  Best fast-feasible loss:
+  - c10 polish −0.8289 (+0.0012 over the start, both seeds);
+  - c10 cold sig/pen xuniform: LR 0.5 −0.151 / −0.056, LR 0.2 −0.081;
+  - fixed-prior arm −0.011; no-restart long descents ≈ 0 after 19k steps;
+  - best snap arm on any case +0.145 (c2, lbox).
+  - Private Adam from cold starts plateaus near −0.1 to −0.15 at our formulation's throughput; none of the priors
+    tried (snap locks, pinned masses/lengths/power, laser projection, logit/sinh charts) changes that.
+  - Best designs are copied to `data/dx1-20261130/designs/`; `status.txt` is written by `lab/dx1/alert.sh`.
