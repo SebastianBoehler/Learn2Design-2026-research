@@ -140,3 +140,12 @@ Smoke jobs: Leonardo 65648621 (debug QOS, 15 min, row counts 64/128/256 and a do
   - The lbox lead seen at 150 steps is gone by 4,000 steps. Cold starts sit near 0 after 25 min, far from the
     leaders' −0.9 at 15 min.
 - The feeder (`lab/dx1/feed.py`) parsed `--until`'s time as a third chain (harmless error); fixed and restarted.
+- **Second window (65715314/65715486, ~8,800 steps per run).**
+  - c10: polish −0.8281; cold best −0.098 (sig/pen xuniform, LR 0.5) and −0.072 (LR 0.2); snap +0.32 to +0.64 on
+    every case; lbox/xuniform +2.0.
+  - Resetting the worse half of the rows to fresh starts holds the population at the random-start level.
+  - From dbgA4/dbgB4 on, the job files (`plan/dbg/dbg16*.txt`; the pending jobs' copies on Leonardo were replaced
+    before start) drop `*10-pol-l` and `*10-x-lp`. They add `*10-long-x` (sig/pen xuniform) and `*10-long-s`
+    (sig/proj snap): keep 1.0 (no restarts), LR 0.3 → 0.001 over 60k steps, so 64 rows each descend for the full
+    budget.
+  - Old run directories stay frozen as they are.

@@ -1,11 +1,9 @@
-d10-pol-l 1560 --topology-seed 1982520823 --budget 72000 --rows 64 --keep 0.5 --ckpt-every 120 --round-steps 8000 --chart lbox --power proj --designs @DONORS --donor-rows 64 --donor-noise 0.0003 --lr 0.002 --lr-end 0.0001 --seed 31
 d10-pol-s 1560 --topology-seed 1982520823 --budget 72000 --rows 64 --keep 0.5 --ckpt-every 120 --round-steps 8000 --chart sig --power pen --designs @DONORS --donor-rows 64 --donor-noise 0.003 --lr 0.005 --lr-end 0.0002 --seed 32
 d10-snap-lp 1560 --topology-seed 1982520823 --budget 72000 --rows 64 --keep 0.5 --ckpt-every 120 --round-steps 8000 --chart lbox --power proj --start snap --lr 0.05 --lr-end 0.002 --seed 33
 d10-snap-lp2 1560 --topology-seed 1982520823 --budget 72000 --rows 64 --keep 0.5 --ckpt-every 120 --round-steps 8000 --chart lbox --power proj --start snap --lr 0.1 --lr-end 0.002 --seed 34
 d10-snap-ln 1560 --topology-seed 1982520823 --budget 72000 --rows 64 --keep 0.5 --ckpt-every 120 --round-steps 8000 --chart lbox --power pen --start snap --lr 0.05 --lr-end 0.002 --seed 35
 d10-snap-sn 1560 --topology-seed 1982520823 --budget 72000 --rows 64 --keep 0.5 --ckpt-every 120 --round-steps 8000 --chart sig --power pen --start snap --lr 0.2 --lr-end 0.005 --seed 36
 d10-snap-sp 1560 --topology-seed 1982520823 --budget 72000 --rows 64 --keep 0.5 --ckpt-every 120 --round-steps 8000 --chart sig --power proj --start snap --lr 0.2 --lr-end 0.005 --seed 37
-d10-x-lp 1560 --topology-seed 1982520823 --budget 72000 --rows 64 --keep 0.5 --ckpt-every 120 --round-steps 8000 --chart lbox --power proj --start xuniform --lr 0.05 --lr-end 0.002 --seed 38
 d10-x-sn 1560 --topology-seed 1982520823 --budget 72000 --rows 64 --keep 0.5 --ckpt-every 120 --round-steps 8000 --chart sig --power pen --start xuniform --lr 0.2 --lr-end 0.005 --seed 39
 d10-x-sn5 1560 --topology-seed 1982520823 --budget 72000 --rows 64 --keep 0.5 --ckpt-every 120 --round-steps 8000 --chart sig --power pen --start xuniform --lr 0.5 --lr-end 0.01 --seed 40
 d9-snap-lp 1560 --topology-seed 611496581 --budget 72000 --rows 64 --keep 0.5 --ckpt-every 120 --round-steps 8000 --chart lbox --power proj --start snap --lr 0.05 --lr-end 0.002 --seed 41
@@ -14,3 +12,5 @@ d2-snap-lp 1560 --topology-seed 1163171564 --budget 72000 --rows 64 --keep 0.5 -
 d2-snap-sn 1560 --topology-seed 1163171564 --budget 72000 --rows 64 --keep 0.5 --ckpt-every 120 --round-steps 8000 --chart sig --power pen --start snap --lr 0.2 --lr-end 0.005 --seed 44
 d8-snap-lp 1560 --topology-seed 754262408 --budget 72000 --rows 64 --keep 0.5 --ckpt-every 120 --round-steps 8000 --chart lbox --power proj --start snap --lr 0.05 --lr-end 0.002 --seed 45
 d8-snap-sn 1560 --topology-seed 754262408 --budget 72000 --rows 64 --keep 0.5 --ckpt-every 120 --round-steps 8000 --chart sig --power pen --start snap --lr 0.2 --lr-end 0.005 --seed 46
+d10-long-x 1560 --topology-seed 1982520823 --budget 72000 --rows 64 --keep 1.0 --ckpt-every 120 --round-steps 1000000 --chart sig --power pen --start xuniform --lr 0.3 --lr-end 0.001 --anneal 60000 --seed 51
+d10-long-s 1560 --topology-seed 1982520823 --budget 72000 --rows 64 --keep 1.0 --ckpt-every 120 --round-steps 1000000 --chart sig --power proj --start snap --lr 0.3 --lr-end 0.001 --anneal 60000 --seed 52
