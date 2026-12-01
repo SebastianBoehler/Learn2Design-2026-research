@@ -1,6 +1,5 @@
 e10-pol-s 1560 --topology-seed 1982520823 --budget 72000 --rows 64 --keep 0.5 --ckpt-every 120 --round-steps 8000 --chart sig --power pen --designs @DONORS --donor-rows 64 --donor-noise 0.003 --lr 0.005 --lr-end 0.0002 --seed 132
 e10-snap-lp 1560 --topology-seed 1982520823 --budget 72000 --rows 64 --keep 0.5 --ckpt-every 120 --round-steps 8000 --chart lbox --power proj --start snap --lr 0.05 --lr-end 0.002 --seed 133
-e10-snap-lp2 1560 --topology-seed 1982520823 --budget 72000 --rows 64 --keep 0.5 --ckpt-every 120 --round-steps 8000 --chart lbox --power proj --start snap --lr 0.1 --lr-end 0.002 --seed 134
 e10-snap-ln 1560 --topology-seed 1982520823 --budget 72000 --rows 64 --keep 0.5 --ckpt-every 120 --round-steps 8000 --chart lbox --power pen --start snap --lr 0.05 --lr-end 0.002 --seed 135
 e10-snap-sn 1560 --topology-seed 1982520823 --budget 72000 --rows 64 --keep 0.5 --ckpt-every 120 --round-steps 8000 --chart sig --power pen --start snap --lr 0.2 --lr-end 0.005 --seed 136
 e10-snap-sp 1560 --topology-seed 1982520823 --budget 72000 --rows 64 --keep 0.5 --ckpt-every 120 --round-steps 8000 --chart sig --power proj --start snap --lr 0.2 --lr-end 0.005 --seed 137
@@ -14,3 +13,4 @@ e8-snap-lp 1560 --topology-seed 754262408 --budget 72000 --rows 64 --keep 0.5 --
 e8-snap-sn 1560 --topology-seed 754262408 --budget 72000 --rows 64 --keep 0.5 --ckpt-every 120 --round-steps 8000 --chart sig --power pen --start snap --lr 0.2 --lr-end 0.005 --seed 146
 e10-long-x 1560 --topology-seed 1982520823 --budget 72000 --rows 64 --keep 1.0 --ckpt-every 120 --round-steps 1000000 --chart sig --power pen --start xuniform --lr 0.3 --lr-end 0.001 --anneal 60000 --seed 151
 e10-long-s 1560 --topology-seed 1982520823 --budget 72000 --rows 64 --keep 1.0 --ckpt-every 120 --round-steps 1000000 --chart sig --power proj --start snap --lr 0.3 --lr-end 0.001 --anneal 60000 --seed 152
+e10-fix-x 1560 --topology-seed 1982520823 --budget 72000 --rows 64 --keep 0.5 --ckpt-every 120 --round-steps 8000 --chart sig --power pen --start xuniform --fix mass=200,length=4000,power=200 --lr 0.3 --lr-end 0.005 --seed 161

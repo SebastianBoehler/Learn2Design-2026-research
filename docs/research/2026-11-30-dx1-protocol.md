@@ -149,3 +149,10 @@ Smoke jobs: Leonardo 65648621 (debug QOS, 15 min, row counts 64/128/256 and a do
     (sig/proj snap): keep 1.0 (no restarts), LR 0.3 → 0.001 over 60k steps, so 64 rows each descend for the full
     budget.
   - Old run directories stay frozen as they are.
+- **Fixed-parameter arms (from dbgA4/dbgB4).** The leaders' logs imply about 4k reference gradient evaluations to
+  −0.9 (asuka: 9 logged evaluations in 15 min on one H100), against our 256k (64 rows × 4,000 steps) to −0.05. That
+  points at a strong prior that removes most of the search.
+  - `--fix prop=value,...` pins properties and masks their gradient.
+  - `d10-fix-s`: sig/pen snap with mass = 200 and length = 4000.
+  - `e10-fix-x`: sig/pen xuniform with mass, length and power at their maxima.
+  - They replace the lbox snap LR 0.1 arms; those old run directories stay frozen.

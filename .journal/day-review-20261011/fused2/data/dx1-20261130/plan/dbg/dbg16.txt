@@ -1,6 +1,5 @@
 d10-pol-s 1560 --topology-seed 1982520823 --budget 72000 --rows 64 --keep 0.5 --ckpt-every 120 --round-steps 8000 --chart sig --power pen --designs @DONORS --donor-rows 64 --donor-noise 0.003 --lr 0.005 --lr-end 0.0002 --seed 32
 d10-snap-lp 1560 --topology-seed 1982520823 --budget 72000 --rows 64 --keep 0.5 --ckpt-every 120 --round-steps 8000 --chart lbox --power proj --start snap --lr 0.05 --lr-end 0.002 --seed 33
-d10-snap-lp2 1560 --topology-seed 1982520823 --budget 72000 --rows 64 --keep 0.5 --ckpt-every 120 --round-steps 8000 --chart lbox --power proj --start snap --lr 0.1 --lr-end 0.002 --seed 34
 d10-snap-ln 1560 --topology-seed 1982520823 --budget 72000 --rows 64 --keep 0.5 --ckpt-every 120 --round-steps 8000 --chart lbox --power pen --start snap --lr 0.05 --lr-end 0.002 --seed 35
 d10-snap-sn 1560 --topology-seed 1982520823 --budget 72000 --rows 64 --keep 0.5 --ckpt-every 120 --round-steps 8000 --chart sig --power pen --start snap --lr 0.2 --lr-end 0.005 --seed 36
 d10-snap-sp 1560 --topology-seed 1982520823 --budget 72000 --rows 64 --keep 0.5 --ckpt-every 120 --round-steps 8000 --chart sig --power proj --start snap --lr 0.2 --lr-end 0.005 --seed 37
@@ -14,3 +13,4 @@ d8-snap-lp 1560 --topology-seed 754262408 --budget 72000 --rows 64 --keep 0.5 --
 d8-snap-sn 1560 --topology-seed 754262408 --budget 72000 --rows 64 --keep 0.5 --ckpt-every 120 --round-steps 8000 --chart sig --power pen --start snap --lr 0.2 --lr-end 0.005 --seed 46
 d10-long-x 1560 --topology-seed 1982520823 --budget 72000 --rows 64 --keep 1.0 --ckpt-every 120 --round-steps 1000000 --chart sig --power pen --start xuniform --lr 0.3 --lr-end 0.001 --anneal 60000 --seed 51
 d10-long-s 1560 --topology-seed 1982520823 --budget 72000 --rows 64 --keep 1.0 --ckpt-every 120 --round-steps 1000000 --chart sig --power proj --start snap --lr 0.3 --lr-end 0.001 --anneal 60000 --seed 52
+d10-fix-s 1560 --topology-seed 1982520823 --budget 72000 --rows 64 --keep 0.5 --ckpt-every 120 --round-steps 8000 --chart sig --power pen --start snap --fix mass=200,length=4000 --lr 0.2 --lr-end 0.005 --seed 61

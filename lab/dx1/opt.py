@@ -48,13 +48,14 @@ def parse(argv=None):
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--top", type=int, default=16)
     ap.add_argument("--max-steps", type=int, default=None)
+    ap.add_argument("--fix", default="", help="pin properties, e.g. mass=200,length=4000 (value set, gradient masked)")
     ap.add_argument("--ckpt-every", type=float, default=300.0, help="seconds between restart checkpoints")
     a = ap.parse_args(argv)
     a.anneal = a.anneal or a.round_steps
     return a
 
 
-def build_step(f, chart, laser_idx, power_mode):
+def build_step(f, chart, laser_idx, power_mode, free=None):
     import jax, jax.numpy as jnp
     lb, ub = jnp.asarray(chart.lb), jnp.asarray(chart.ub)
     is_las = jnp.zeros(len(chart.lb), bool).at[jnp.asarray(laser_idx, int)].set(True) if len(laser_idx) else None
@@ -85,6 +86,8 @@ def build_step(f, chart, laser_idx, power_mode):
         best = jnp.where(better, sens, best)
         best_y = jnp.where(better[:, None], y, best_y)
         g = jnp.where(jnp.isfinite(g), g, 0.0)
+        if free is not None:
+            g = g * free[None, :]
         n = jnp.sqrt(jnp.sum(g * g, 1, keepdims=True))
         g = g * jnp.minimum(1.0, GCLIP / (n + 1e-12))
         t = t + 1
@@ -156,10 +159,24 @@ def main(argv=None):
     pairs, (lb, ub) = prob.optimization_pairs, np.asarray(prob.bounds)
     chart = Chart(a.chart, pairs, lb, ub)
     laser_idx = [i for i, p in enumerate(pairs) if str(p[-1]) == "power"]
-    run = build_step(prob.objective_function_aux, chart, laser_idx, a.power)
+    fixed = {k: float(v) for k, v in (kv.split("=") for kv in a.fix.split(",") if kv)}
+    props = np.array([str(p[-1]) for p in pairs])
+    fmask = np.isin(props, list(fixed))
+    free = jnp.asarray((~fmask).astype(float)) if fmask.any() else None
+    run = build_step(prob.objective_function_aux, chart, laser_idx, a.power, free)
     rng = np.random.default_rng([a.seed, a.topology_seed])
     R, n = a.rows, len(lb)
-    draw = sampler(a, chart, pairs, rng)
+    draw0 = sampler(a, chart, pairs, rng)
+
+    def draw(k):
+        y = draw0(k)
+        if fmask.any():
+            x = chart.to_x(y)
+            for prop, v in fixed.items():
+                x[:, props == prop] = v
+            y = chart.from_x(x)
+        return y
+
     y = draw(R)
     if a.designs and a.donor_rows:
         d = load_donors(a.designs, a.topology_seed, chart, a.donor_rows, a.donor_noise, rng)
