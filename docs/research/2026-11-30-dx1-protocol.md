@@ -222,3 +222,19 @@ Smoke jobs: Leonardo 65648621 (debug QOS, 15 min, row counts 64/128/256 and a do
     - c3/c4/c7, 3182648–3182657: template lbox/proj at LR 0.005 and 0.01, cold snap.
   - Debug chain optA from optA3: only lbox template arms (the sig template arms stayed at +2.4 to +3.7). After ~6k
     steps the best are c6 +0.25, c8 +0.33, c2 +0.45, c9 +0.46. c3/c4/c7 are added.
+- **Server-side chains (Dec 1, 13:30 CET; owner offline 13:00–17:00).** `lab/dx1/chain.py` writes
+  `$ROOT/chains/<name>.sh` on Leonardo. Every debug job started with `DX1_CHAIN=<name>` submits exactly one successor
+  (afterany on itself) until Dec 2, 12:00 CET, or until `chains/<name>.stop` exists; IDs go to `chains/<name>.log`.
+  - The local feeder is retired; its pending optA5/optB2 were cancelled by ID and replaced by the chain heads
+    65788309/65788310.
+  - Verified: both heads ran 26:42 and submitted 65791106/65791107 from the compute node.
+  - Best at 13:22 CET:
+
+    | case | arm | best |
+    |---|---|---|
+    | c6 | template | +0.181 |
+    | c8 | template | +0.239 |
+    | c2 | template | +0.428 |
+    | c9 | template | +0.430 |
+    | c6 | optB variants | +0.37 to +0.39 |
+    | c10 | polish | −0.8297 |

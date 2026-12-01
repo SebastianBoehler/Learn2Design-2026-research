@@ -13,6 +13,9 @@ export XLA_PYTHON_CLIENT_PREALLOCATE=false PYTHONUNBUFFERED=1 PYTHONFAULTHANDLER
 export PYTHONPATH=$DX1_DFF/src
 unset JAX_PLATFORMS JAX_COMPILATION_CACHE_DIR
 S=$ROOT/src/dx1 R=$ROOT/runs
+# server-side chains: a job started with DX1_CHAIN=<name> submits its own successor (afterany on itself) through
+# $ROOT/chains/<name>.sh, which stops after its deadline or when $ROOT/chains/<name>.stop exists
+if [ -n "${DX1_CHAIN:-}" ] && [ -x $ROOT/chains/$DX1_CHAIN.sh ]; then $ROOT/chains/$DX1_CHAIN.sh $SLURM_JOB_ID || true; fi
 mkdir -p $R/logs
 { date -u +%FT%TZ; hostname; echo "job $SLURM_JOB_ID"; nvidia-smi -L;
   $DX1_PY -c "import jax,jaxlib;print('jax',jax.__version__,jaxlib.__version__)";
