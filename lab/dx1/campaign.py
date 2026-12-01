@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 DATA = ROOT / ".journal/day-review-20261011/fused2/data/dx1-20261130"
 JOBS = DATA / "jobs.json"
-CODE = ["opt.py", "charts.py", "starts.py", "verify.py", "dx1.sbatch"]
+CODE = ["opt.py", "charts.py", "starts.py", "verify.py", "dense.py", "template.py", "tstarts.py", "dx1.sbatch"]
 MUX = ["-o", "BatchMode=yes", "-o", "ControlMaster=auto", "-o", "ControlPath=~/.ssh/hx1-cm-%C",
        "-o", "ControlPersist=24h", "-o", "ServerAliveInterval=30"]
 CL = {
@@ -63,7 +63,7 @@ def sync(c):
     env.write_text(CL[c]["env"])
     rsync(c, [HERE / f for f in CODE], f"{r}/src/dx1/")
     rsync(c, [env], f"{r}/env.sh")
-    for extra in ("donors.jsonl",):
+    for extra in ("donors.jsonl", "designs/e10-x-sn5-best.jsonl", "designs/d10-pol-s-best.jsonl"):
         if (DATA / extra).exists():
             rsync(c, [DATA / extra], f"{r}/src/dx1/")
 

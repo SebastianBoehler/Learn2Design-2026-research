@@ -19,7 +19,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from charts import Chart, KIND_IDS, POWER_DECADES  # noqa: E402
+from charts import Chart, KIND_IDS, POWER_DECADES, prop_of  # noqa: E402
 from starts import snap  # noqa: E402
 
 HARD, SOFT = 3.5e6, 2e3
@@ -160,7 +160,7 @@ def main(argv=None):
     chart = Chart(a.chart, pairs, lb, ub)
     laser_idx = [i for i, p in enumerate(pairs) if str(p[-1]) == "power"]
     fixed = {k: float(v) for k, v in (kv.split("=") for kv in a.fix.split(",") if kv)}
-    props = np.array([str(p[-1]) for p in pairs])
+    props = np.array([prop_of(p) for p in pairs])
     fmask = np.isin(props, list(fixed))
     free = jnp.asarray((~fmask).astype(float)) if fmask.any() else None
     run = build_step(prob.objective_function_aux, chart, laser_idx, a.power, free)

@@ -26,7 +26,11 @@ KIND_IDS = {"lin": 0, "wrap": 1, "log": 2, "pow": 3, "logit": 4, "sinh": 5}
 
 
 def prop_of(pair) -> str:
-    return str(pair[-1])
+    """Property name; grouped inter-cell lengths come as a list of [space, 'length'] pairs."""
+    last = pair[-1]
+    if isinstance(last, (list, tuple)):
+        return str(last[-1])
+    return str(last)
 
 
 def kinds(pairs) -> np.ndarray:

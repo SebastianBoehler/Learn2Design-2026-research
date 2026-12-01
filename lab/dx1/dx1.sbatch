@@ -21,10 +21,13 @@ mkdir -p $R/logs
 while read -r name kill_s rest; do
   [ -z "$name" ] && continue
   [ -e $R/$name/result.json ] && continue
-  rest=${rest//@DONORS/$S/donors.jsonl}
+  rest=${rest//@DONORS/$S/donors.jsonl}; rest=${rest//@S/$S}; rest=${rest//@R/$R}
+  # a line whose first argument is a .py script runs that script (output paths in its own args); else opt.py
+  first=${rest%% *}
+  if [[ $first == *.py ]]; then cmd="$S/$rest"; else cmd="$S/opt.py --out $R/$name $rest"; fi
   # shellcheck disable=SC2086
   srun --exclusive --ntasks=1 --gres=gpu:1 --cpus-per-task=8 --mem=${DX1_MEM:-60G} --input=none \
     --output=$R/logs/$name-$SLURM_JOB_ID.err \
-    timeout --signal=TERM --kill-after=90 $kill_s $DX1_PY $S/opt.py --out $R/$name $rest &
+    timeout --signal=TERM --kill-after=90 $kill_s $DX1_PY $cmd &
 done < $JOBS
 wait

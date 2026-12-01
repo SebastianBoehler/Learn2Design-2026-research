@@ -9,10 +9,12 @@ No circulator-specific structure is used: the start is generic, the resonance lo
 """
 import numpy as np
 
+from charts import prop_of
+
 
 def snap(pairs, lb, ub, rng, rows):
     names = [str(p[0]) for p in pairs]
-    prop = [str(p[-1]) for p in pairs]
+    prop = [prop_of(p) for p in pairs]
     n = len(pairs)
     x = lb + (ub - lb) * rng.random((rows, n))
     las = [i for i in range(n) if prop[i] == "power"]

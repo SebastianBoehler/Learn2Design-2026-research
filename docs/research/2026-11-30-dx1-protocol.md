@@ -165,3 +165,36 @@ Smoke jobs: Leonardo 65648621 (debug QOS, 15 min, row counts 64/128/256 and a do
   - Private Adam from cold starts plateaus near −0.1 to −0.15 at our formulation's throughput; none of the priors
     tried (snap locks, pinned masses/lengths/power, laser projection, logit/sinh charts) changes that.
   - Best designs are copied to `data/dx1-20261130/designs/`; `status.txt` is written by `lab/dx1/alert.sh`.
+
+## Switch to the leaders' recipe (owner go, Dec 1 ~07:00 CET)
+
+- **Stopped.** Feeder stopped; 40 DX1 jobs cancelled by exact ID under my user: Leonardo 12 (debug chains and wave 1),
+  Ferranti 19, Galvani 9.
+  - Correction: Ferranti wave 1 (c3–c9, 523311–523318) had run 3–4 h, not pending. Their old-box-chart and sig arms
+    ended at +0.45 to +0.77 and +1.1 to +1.6 (`data/dx1-20261130/raw/ferranti/`).
+- **(b) Grid dependence** (`lab/dx1/dense.py`; reference simulator; official 50 points vs 500 points over
+  20–5000 Hz; `data/dx1-20261130/dense-500.jsonl`; first 3 of 12 designs before the T3 restart cut the CPU run):
+
+  | case | design | 50-pt loss | 500-pt loss | change | largest dense step |
+  |---|---|---|---|---|---|
+  | c10 | ×2-limit design (infeasible) | −0.9082 | −0.9095 | −0.0014 | 0.19 |
+  | c7 | our best (feasible) | −0.7234 | −0.7316 | −0.0082 | 0.04 |
+  | c5 | our best (feasible) | −0.7114 | −0.7197 | −0.0083 | 0.03 |
+
+  Depth does not come from sharp features at the sampled points; the dense loss is slightly better.
+- **(a) Constructive starts** (`lab/dx1/template.py`, `lab/dx1/tstarts.py`): a router with the simulator's exact port
+  semantics embeds a dual-recycled Michelson. It places the Michelson BS in a plain-beamsplitter cell; the input
+  mirror is the PRM, the output-side mirror the SRM, the arm-side mirrors the ITMs, and the next mirror outward the
+  ETMs. Masses are 200 kg and lengths 4 km. The router finds a path from a laser to the BS input and from the dark
+  port to a D/H readout (plain BS straight or turning; circulators fixed).
+  - Templates per case: c2 7, c8 5, c9 4, c6 3, c3/c4/c7 1 each, c10/c5/c1 none.
+  - The first c9 starts gave +4.0 to +4.8: the homodyne BS had been zeroed, and no cavity was resonant (powers
+    ≤ 200 W).
+  - Fixed: the BHD BS stays at 0.5. Locking scans (0.25-deg then 0.002-deg grids) take each ETM and the PRM to
+    maximum hard-side power, then the BS and SRM to minimum loss.
+- **Bug fixed:** grouped inter-cell lengths have a list property field. `charts.prop_of` now resolves it, and it is
+  used by the charts, snap and template starts, and `--fix`. Before, those lengths were linear-charted and never set
+  by snap starts.
+- **Blocked (10:20 CET):** the T3 restart dropped all cluster sessions (Leonardo certificate; Ferranti and Galvani
+  MFA). The Mac load is ~200. The (b) remainder and the c9/c2/c8 locked template starts are queued in
+  `plan/tmpl/t1.txt` for one Leonardo debug job.
