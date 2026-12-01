@@ -52,6 +52,7 @@ def html():
                FIG_CHART=figs_right.fig_chart(), FIG_GAP=figs_right.fig_gap(), FIG5=fig5(), FIG_DEEP=fig_uifo.fig_deep()[0],
                QR_LI=qr("https://linkedin.com/in/sebastianboehler"), QR_GH=qr("https://github.com/SebastianBoehler/Learn2Design-2026-research"),
                
+               LOGO_UNI=uri(A / "university-tuebingen.svg", "image/svg+xml"),
                LOGO_AIC=uri(A / "tuebingen-ai-center.svg", "image/svg+xml"),
                LOGO_EURO=uri(A / "eurohpc-ju.svg", "image/svg+xml"), PHOTO=uri(A / "photo.jpeg", "image/jpeg"))
     for k in sorted(rep, key=len, reverse=True):
