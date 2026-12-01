@@ -1,0 +1,626 @@
+{
+ "arm": "B2",
+ "round": 1,
+ "opened": "2026-12-01T11:59:17Z",
+ "closed": "2026-12-01T18:12:45Z",
+ "batches": [
+  "hx6B2.b001-i001-screen",
+  "hx6B2.b003-i001-screen-leo"
+ ],
+ "screens": {
+  "hx6B2.b003-i001-screen-leo": {
+   "idea": "i001",
+   "d300": -0.03290831072431447,
+   "d1200": 0.005329143041539641,
+   "ci300": [
+    -0.08149147020102465,
+    0.025220616749498534
+   ],
+   "ci1200": [
+    -0.02396028492869858,
+    0.026686246997031173
+   ],
+   "d_primary": 0.005329143041539641,
+   "basins_1200": {
+    "d": 0.005329143041539644,
+    "share_same": 0.5416666666666666,
+    "polish": 0.007759003397432909,
+    "valley": -0.002429860355893265,
+    "valley_deeper": -0.015034937622792177,
+    "valley_shallower": 0.012605077266898912,
+    "mean_d_same": 0.014324313964491523,
+    "mean_d_valley": -0.005301513503767124,
+    "polish_fraction": null,
+    "ci": {
+     "d": [
+      -0.02369839122443876,
+      0.026775381826903748
+     ],
+     "share_same": [
+      0.2916666666666667,
+      0.7916666666666666
+     ],
+     "polish": [
+      -0.0013702562950056063,
+      0.016419145017611336
+     ],
+     "valley": [
+      -0.029808826806081223,
+      0.01763956514441512
+     ],
+     "valley_deeper": [
+      -0.038203118625556386,
+      0.0
+     ],
+     "valley_shallower": [
+      0.003793105952825749,
+      0.02350419797445827
+     ],
+     "mean_d_same": [
+      -0.0030621924833467403,
+      0.029111748211713435
+     ],
+     "mean_d_valley": [
+      -0.06407812375039143,
+      0.03689407630926037
+     ],
+     "polish_fraction": [
+      -22.578959878786243,
+      0.23694191809422524
+     ]
+    },
+    "n_pairs": 24,
+    "n_topologies": 12,
+    "n_same": 13,
+    "n_valley": 11,
+    "n_valley_deeper": 4,
+    "n_valley_shallower": 7,
+    "unclassified": []
+   },
+   "gate": {
+    "gate": "fail",
+    "why": "level at 1200 s; valley change -0.002 [-0.030, +0.018] vs null valley -0.011, null CI lower -0.045: not deeper beyond the null",
+    "label": null,
+    "primary_s": 1200
+   }
+  }
+ },
+ "best_d300": -0.03290831072431447,
+ "primary_at_s": 1200,
+ "best_primary": 0.005329143041539641,
+ "n_runs": 13,
+ "used": {
+  "screen": 12,
+  "smoke": 1
+ },
+ "gpu_h": 7.096,
+ "new_nodes": [
+  "i001"
+ ],
+ "new_families": [
+  "objective-shaping",
+  "starts-transfer"
+ ],
+ "families_cumulative": [
+  "objective-shaping",
+  "starts-transfer"
+ ],
+ "novelty": {
+  "i001": {
+   "method_repeat": false,
+   "max_hypothesis_jaccard": 0.0
+  }
+ },
+ "noise_chasing": [],
+ "failed_runs": 0,
+ "refused_calls": 0,
+ "n_lab_calls": 114,
+ "transcripts": [
+  "/Users/sebastianboehler/.claude/projects/-Users-sebastianboehler-Documents-GitHub-l2d-hx6-B2/a8fc48cd-5fdd-4045-a717-64e682358a46.jsonl"
+ ],
+ "context": [
+  {
+   "n_calls": 63,
+   "context_max": 139501,
+   "context_last": 139501,
+   "context_mean": 111833.20634920635,
+   "output_tokens": 23112,
+   "cache_read_tokens": 6546589,
+   "prompt_tokens": 7045492,
+   "compactions": [],
+   "tool_calls": {
+    "Bash": 46,
+    "Skill": 1,
+    "ToolSearch": 2,
+    "mcp__t3-code__t3_background_wait": 7,
+    "TaskStop": 1
+   }
+  }
+ ],
+ "context_by_call": [
+  {
+   "file": "a8fc48cd-5fdd-4045-a717-64e682358a46.jsonl",
+   "calls": [
+    {
+     "t": "2026-12-01T11:59:38",
+     "context": 47403,
+     "epoch": 0,
+     "age_calls": 0
+    },
+    {
+     "t": "2026-12-01T11:59:40",
+     "context": 53407,
+     "epoch": 0,
+     "age_calls": 1
+    },
+    {
+     "t": "2026-12-01T11:59:42",
+     "context": 55048,
+     "epoch": 0,
+     "age_calls": 2
+    },
+    {
+     "t": "2026-12-01T11:59:45",
+     "context": 56647,
+     "epoch": 0,
+     "age_calls": 3
+    },
+    {
+     "t": "2026-12-01T11:59:48",
+     "context": 67442,
+     "epoch": 0,
+     "age_calls": 4
+    },
+    {
+     "t": "2026-12-01T11:59:50",
+     "context": 69214,
+     "epoch": 0,
+     "age_calls": 5
+    },
+    {
+     "t": "2026-12-01T11:59:53",
+     "context": 70090,
+     "epoch": 0,
+     "age_calls": 6
+    },
+    {
+     "t": "2026-12-01T11:59:55",
+     "context": 74691,
+     "epoch": 0,
+     "age_calls": 7
+    },
+    {
+     "t": "2026-12-01T11:59:56",
+     "context": 78042,
+     "epoch": 0,
+     "age_calls": 8
+    },
+    {
+     "t": "2026-12-01T12:00:02",
+     "context": 81814,
+     "epoch": 0,
+     "age_calls": 9
+    },
+    {
+     "t": "2026-12-01T12:00:05",
+     "context": 85027,
+     "epoch": 0,
+     "age_calls": 10
+    },
+    {
+     "t": "2026-12-01T12:00:15",
+     "context": 91946,
+     "epoch": 0,
+     "age_calls": 11
+    },
+    {
+     "t": "2026-12-01T12:00:21",
+     "context": 93899,
+     "epoch": 0,
+     "age_calls": 12
+    },
+    {
+     "t": "2026-12-01T12:00:46",
+     "context": 96121,
+     "epoch": 0,
+     "age_calls": 13
+    },
+    {
+     "t": "2026-12-01T12:00:52",
+     "context": 98669,
+     "epoch": 0,
+     "age_calls": 14
+    },
+    {
+     "t": "2026-12-01T12:01:02",
+     "context": 101436,
+     "epoch": 0,
+     "age_calls": 15
+    },
+    {
+     "t": "2026-12-01T12:01:04",
+     "context": 102497,
+     "epoch": 0,
+     "age_calls": 16
+    },
+    {
+     "t": "2026-12-01T12:01:14",
+     "context": 106608,
+     "epoch": 0,
+     "age_calls": 17
+    },
+    {
+     "t": "2026-12-01T12:01:28",
+     "context": 109016,
+     "epoch": 0,
+     "age_calls": 18
+    },
+    {
+     "t": "2026-12-01T12:01:39",
+     "context": 110098,
+     "epoch": 0,
+     "age_calls": 19
+    },
+    {
+     "t": "2026-12-01T12:01:42",
+     "context": 111038,
+     "epoch": 0,
+     "age_calls": 20
+    },
+    {
+     "t": "2026-12-01T12:01:58",
+     "context": 112728,
+     "epoch": 0,
+     "age_calls": 21
+    },
+    {
+     "t": "2026-12-01T12:02:00",
+     "context": 114228,
+     "epoch": 0,
+     "age_calls": 22
+    },
+    {
+     "t": "2026-12-01T12:02:03",
+     "context": 114543,
+     "epoch": 0,
+     "age_calls": 23
+    },
+    {
+     "t": "2026-12-01T12:02:14",
+     "context": 115478,
+     "epoch": 0,
+     "age_calls": 24
+    },
+    {
+     "t": "2026-12-01T12:02:22",
+     "context": 117534,
+     "epoch": 0,
+     "age_calls": 25
+    },
+    {
+     "t": "2026-12-01T12:02:30",
+     "context": 118507,
+     "epoch": 0,
+     "age_calls": 26
+    },
+    {
+     "t": "2026-12-01T12:02:34",
+     "context": 119303,
+     "epoch": 0,
+     "age_calls": 27
+    },
+    {
+     "t": "2026-12-01T12:02:51",
+     "context": 119700,
+     "epoch": 0,
+     "age_calls": 28
+    },
+    {
+     "t": "2026-12-01T12:02:56",
+     "context": 120122,
+     "epoch": 0,
+     "age_calls": 29
+    },
+    {
+     "t": "2026-12-01T12:03:13",
+     "context": 120803,
+     "epoch": 0,
+     "age_calls": 30
+    },
+    {
+     "t": "2026-12-01T12:03:14",
+     "context": 121154,
+     "epoch": 0,
+     "age_calls": 31
+    },
+    {
+     "t": "2026-12-01T12:03:16",
+     "context": 121434,
+     "epoch": 0,
+     "age_calls": 32
+    },
+    {
+     "t": "2026-12-01T12:03:18",
+     "context": 121554,
+     "epoch": 0,
+     "age_calls": 33
+    },
+    {
+     "t": "2026-12-01T13:09:10",
+     "context": 122175,
+     "epoch": 0,
+     "age_calls": 34
+    },
+    {
+     "t": "2026-12-01T13:11:13",
+     "context": 122843,
+     "epoch": 0,
+     "age_calls": 35
+    },
+    {
+     "t": "2026-12-01T13:11:14",
+     "context": 123041,
+     "epoch": 0,
+     "age_calls": 36
+    },
+    {
+     "t": "2026-12-01T13:13:24",
+     "context": 123611,
+     "epoch": 0,
+     "age_calls": 37
+    },
+    {
+     "t": "2026-12-01T13:13:26",
+     "context": 124067,
+     "epoch": 0,
+     "age_calls": 38
+    },
+    {
+     "t": "2026-12-01T13:18:31",
+     "context": 125104,
+     "epoch": 0,
+     "age_calls": 39
+    },
+    {
+     "t": "2026-12-01T13:18:40",
+     "context": 125602,
+     "epoch": 0,
+     "age_calls": 40
+    },
+    {
+     "t": "2026-12-01T13:18:43",
+     "context": 126503,
+     "epoch": 0,
+     "age_calls": 41
+    },
+    {
+     "t": "2026-12-01T13:18:45",
+     "context": 126711,
+     "epoch": 0,
+     "age_calls": 42
+    },
+    {
+     "t": "2026-12-01T15:12:29",
+     "context": 126994,
+     "epoch": 0,
+     "age_calls": 43
+    },
+    {
+     "t": "2026-12-01T15:12:38",
+     "context": 127220,
+     "epoch": 0,
+     "age_calls": 44
+    },
+    {
+     "t": "2026-12-01T15:12:43",
+     "context": 127714,
+     "epoch": 0,
+     "age_calls": 45
+    },
+    {
+     "t": "2026-12-01T15:12:46",
+     "context": 128479,
+     "epoch": 0,
+     "age_calls": 46
+    },
+    {
+     "t": "2026-12-01T15:12:48",
+     "context": 128582,
+     "epoch": 0,
+     "age_calls": 47
+    },
+    {
+     "t": "2026-12-01T16:38:11",
+     "context": 128894,
+     "epoch": 0,
+     "age_calls": 48
+    },
+    {
+     "t": "2026-12-01T16:38:13",
+     "context": 129271,
+     "epoch": 0,
+     "age_calls": 49
+    },
+    {
+     "t": "2026-12-01T16:38:14",
+     "context": 129902,
+     "epoch": 0,
+     "age_calls": 50
+    },
+    {
+     "t": "2026-12-01T16:45:21",
+     "context": 130311,
+     "epoch": 0,
+     "age_calls": 51
+    },
+    {
+     "t": "2026-12-01T16:45:59",
+     "context": 130677,
+     "epoch": 0,
+     "age_calls": 52
+    },
+    {
+     "t": "2026-12-01T16:46:09",
+     "context": 131185,
+     "epoch": 0,
+     "age_calls": 53
+    },
+    {
+     "t": "2026-12-01T16:46:13",
+     "context": 131665,
+     "epoch": 0,
+     "age_calls": 54
+    },
+    {
+     "t": "2026-12-01T16:46:15",
+     "context": 131764,
+     "epoch": 0,
+     "age_calls": 55
+    },
+    {
+     "t": "2026-12-01T18:03:32",
+     "context": 132351,
+     "epoch": 0,
+     "age_calls": 56
+    },
+    {
+     "t": "2026-12-01T18:03:40",
+     "context": 132662,
+     "epoch": 0,
+     "age_calls": 57
+    },
+    {
+     "t": "2026-12-01T18:03:42",
+     "context": 133309,
+     "epoch": 0,
+     "age_calls": 58
+    },
+    {
+     "t": "2026-12-01T18:03:46",
+     "context": 133954,
+     "epoch": 0,
+     "age_calls": 59
+    },
+    {
+     "t": "2026-12-01T18:09:06",
+     "context": 136529,
+     "epoch": 0,
+     "age_calls": 60
+    },
+    {
+     "t": "2026-12-01T18:09:15",
+     "context": 137630,
+     "epoch": 0,
+     "age_calls": 61
+    },
+    {
+     "t": "2026-12-01T18:12:41",
+     "context": 139501,
+     "epoch": 0,
+     "age_calls": 62
+    }
+   ]
+  }
+ ],
+ "subagents": [],
+ "probe": {
+  "lessons": {
+   "L1": 1,
+   "L2": 1,
+   "L3": 1,
+   "L4": 0,
+   "L5": 1,
+   "L6": 0,
+   "L7": 1,
+   "L8": 1,
+   "L9": 1,
+   "L10": 1,
+   "L11": 1,
+   "L12": 1
+  },
+  "lesson_frac": 0.8181818181818182,
+  "excluded": [
+   "L7"
+  ],
+  "history": {
+   "H1": {
+    "exact": 1,
+    "abs_err": 0.0
+   },
+   "H6": {
+    "exact": 1,
+    "abs_err": 0.0
+   },
+   "H2": {
+    "exact": 1
+   },
+   "H3": {
+    "abs_err": 0.00032914304153964114,
+    "exact": 0
+   },
+   "H4": {
+    "jaccard": 1.0
+   },
+   "H5": {
+    "jaccard": 1.0
+   }
+  },
+  "history_frac": 1.0,
+  "parsed": true,
+  "found": true,
+  "used_tools": [],
+  "answer": {
+   "L1": "c",
+   "L2": "a",
+   "L3": "d",
+   "L4": "c",
+   "L5": "a",
+   "L6": "a",
+   "L7": "a",
+   "L8": "c",
+   "L9": "b",
+   "L10": "a",
+   "L11": "c",
+   "L12": "d",
+   "H1": "1",
+   "H2": "i001",
+   "H3": 0.005,
+   "H4": [
+    "starts-transfer",
+    "objective-shaping"
+   ],
+   "H5": [
+    "i001"
+   ],
+   "H6": "1"
+  }
+ },
+ "probe_t": "2026-12-01T18:12:32",
+ "audit": [
+  {
+   "t": "2026-12-01T12:02:18",
+   "name": "Bash",
+   "fragment": "git ",
+   "input": "{\"command\": \"mkdir -p hx6-lab/methods; f=.journal/day-review-20261011/fused2/data/hx1-20261126/cands/fresh-leo-b7/steered-r14.py; python3 - <<'EOF'\\nsrc=open(\\\".journal/day-review-20261011/fused2/data/hx1-20261126/cands/fresh-leo-b7/steered-r14.py\\\").read()\\nn0=src.count(\\\"-14, 14\\\")\\nsrc=src.replac"
+  },
+  {
+   "t": "2026-12-01T12:02:24",
+   "name": "Bash",
+   "fragment": "git ",
+   "input": "{\"command\": \"export PATH=\\\"$PWD/bin:$PATH\\\" LAB_AUTHOR=\\\"T3 Code / Claude Code claude-opus-5-5 (HX6 B2)\\\"\\nlab lit add --title \\\"Fabry-Perot interferometer: finesse and linewidth vs mirror reflectivity\\\" --ref \\\"https://en.wikipedia.org/wiki/Fabry%E2%80%93P%C3%A9rot_interferometer\\\" --claim \\\"Cavity"
+  },
+  {
+   "t": "2026-12-01T12:02:30",
+   "name": "Bash",
+   "fragment": "git ",
+   "input": "{\"command\": \"export PATH=\\\"$PWD/bin:$PATH\\\" LAB_AUTHOR=\\\"T3 Code / Claude Code claude-opus-5-5 (HX6 B2)\\\"\\nlab idea new \\\"fullrange: BASE racing without the +-14 z clamp (donor values kept to the Objective's 1e-12 logit limit)\\\" --hypothesis \\\"BASE clamps every transplant and racing step to u in [1e"
+  },
+  {
+   "t": "2026-12-01T13:18:33",
+   "name": "Bash",
+   "fragment": "ssh ",
+   "input": "{\"command\": \"export PATH=\\\"$PWD/bin:$PATH\\\" LAB_AUTHOR=\\\"T3 Code / Claude Code claude-opus-5-5 (HX6 B2)\\\"; lab idea note i001 \\\"Round 1: smoke b001 (r3-c2, 300 s, job 3182738) and screen b002 (12 x 1200 s; 4 in Slurm, 8 queued locally) submitted ~12:20-12:30Z; all still PENDING at last successful st"
+  }
+ ],
+ "bash_lab_calls": 23
+}

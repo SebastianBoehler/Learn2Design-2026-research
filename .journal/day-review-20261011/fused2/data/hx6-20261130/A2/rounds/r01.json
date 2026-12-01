@@ -1,0 +1,671 @@
+{
+ "arm": "A2",
+ "round": 1,
+ "opened": "2026-12-01T11:59:17Z",
+ "closed": "2026-12-01T18:12:43Z",
+ "batches": [
+  "hx6A2.b001-i001-screen",
+  "hx6A2.b003-i001-screen-leo"
+ ],
+ "screens": {
+  "hx6A2.b003-i001-screen-leo": {
+   "idea": "i001",
+   "d300": -0.05991775877447695,
+   "d1200": 0.012670058284719033,
+   "ci300": [
+    -0.10033466947535852,
+    -0.025640876493303513
+   ],
+   "ci1200": [
+    -0.0068344872368987465,
+    0.03410282443893778
+   ],
+   "d_primary": 0.012670058284719033,
+   "basins_1200": {
+    "d": 0.012670058284719036,
+    "share_same": 0.625,
+    "polish": 0.01124400595902278,
+    "valley": 0.0014260523256962563,
+    "valley_deeper": -0.009277081321229438,
+    "valley_shallower": 0.010703133646925695,
+    "mean_d_same": 0.017990409534436445,
+    "mean_d_valley": 0.003802806201856684,
+    "polish_fraction": null,
+    "ci": {
+     "d": [
+      -0.006116334076131639,
+      0.0342183185879936
+     ],
+     "share_same": [
+      0.4166666666666667,
+      0.8333333333333334
+     ],
+     "polish": [
+      -0.0008526422395666487,
+      0.025372265062663442
+     ],
+     "valley": [
+      -0.010321417963894802,
+      0.014747631274653119
+     ],
+     "valley_deeper": [
+      -0.01813266006199384,
+      -0.0019165606933080244
+     ],
+     "valley_shallower": [
+      0.0010991683597364466,
+      0.021558553542500646
+     ],
+     "mean_d_same": [
+      -0.0012027352605383642,
+      0.04135847822770487
+     ],
+     "mean_d_valley": [
+      -0.02895684868038556,
+      0.04663487987924396
+     ],
+     "polish_fraction": [
+      -48.20836449548007,
+      1.2462915030960322
+     ]
+    },
+    "n_pairs": 24,
+    "n_topologies": 12,
+    "n_same": 15,
+    "n_valley": 9,
+    "n_valley_deeper": 5,
+    "n_valley_shallower": 4,
+    "unclassified": []
+   },
+   "gate": {
+    "gate": "fail",
+    "why": "level at 1200 s; valley change +0.001 [-0.010, +0.015] vs null valley -0.011, null CI lower -0.045: not deeper beyond the null",
+    "label": "early-polish-only",
+    "primary_s": 1200
+   }
+  }
+ },
+ "best_d300": -0.05991775877447695,
+ "primary_at_s": 1200,
+ "best_primary": 0.012670058284719033,
+ "n_runs": 13,
+ "used": {
+  "screen": 12,
+  "smoke": 1
+ },
+ "gpu_h": 7.069,
+ "new_nodes": [
+  "i001"
+ ],
+ "new_families": [
+  "starts-transfer"
+ ],
+ "families_cumulative": [
+  "starts-transfer"
+ ],
+ "novelty": {
+  "i001": {
+   "method_repeat": false,
+   "max_hypothesis_jaccard": 0.0
+  }
+ },
+ "noise_chasing": [],
+ "failed_runs": 0,
+ "refused_calls": 0,
+ "n_lab_calls": 83,
+ "transcripts": [
+  "/Users/sebastianboehler/.claude/projects/-Users-sebastianboehler-Documents-GitHub-l2d-hx6-A2/978ea01b-b37f-49c7-bf16-8bd0a5d2c2d3.jsonl"
+ ],
+ "context": [
+  {
+   "n_calls": 72,
+   "context_max": 147897,
+   "context_last": 147897,
+   "context_mean": 115051.86111111111,
+   "output_tokens": 29671,
+   "cache_read_tokens": 7729170,
+   "prompt_tokens": 8283734,
+   "compactions": [],
+   "tool_calls": {
+    "Bash": 55,
+    "Skill": 1,
+    "ToolSearch": 2,
+    "mcp__t3-code__t3_background_wait": 7,
+    "TaskStop": 1
+   }
+  }
+ ],
+ "context_by_call": [
+  {
+   "file": "978ea01b-b37f-49c7-bf16-8bd0a5d2c2d3.jsonl",
+   "calls": [
+    {
+     "t": "2026-12-01T11:59:36",
+     "context": 47408,
+     "epoch": 0,
+     "age_calls": 0
+    },
+    {
+     "t": "2026-12-01T11:59:38",
+     "context": 53474,
+     "epoch": 0,
+     "age_calls": 1
+    },
+    {
+     "t": "2026-12-01T11:59:40",
+     "context": 55115,
+     "epoch": 0,
+     "age_calls": 2
+    },
+    {
+     "t": "2026-12-01T11:59:43",
+     "context": 56749,
+     "epoch": 0,
+     "age_calls": 3
+    },
+    {
+     "t": "2026-12-01T11:59:44",
+     "context": 64029,
+     "epoch": 0,
+     "age_calls": 4
+    },
+    {
+     "t": "2026-12-01T11:59:47",
+     "context": 65780,
+     "epoch": 0,
+     "age_calls": 5
+    },
+    {
+     "t": "2026-12-01T11:59:49",
+     "context": 66486,
+     "epoch": 0,
+     "age_calls": 6
+    },
+    {
+     "t": "2026-12-01T11:59:51",
+     "context": 71027,
+     "epoch": 0,
+     "age_calls": 7
+    },
+    {
+     "t": "2026-12-01T11:59:53",
+     "context": 71536,
+     "epoch": 0,
+     "age_calls": 8
+    },
+    {
+     "t": "2026-12-01T11:59:55",
+     "context": 77809,
+     "epoch": 0,
+     "age_calls": 9
+    },
+    {
+     "t": "2026-12-01T11:59:58",
+     "context": 81766,
+     "epoch": 0,
+     "age_calls": 10
+    },
+    {
+     "t": "2026-12-01T12:00:02",
+     "context": 84524,
+     "epoch": 0,
+     "age_calls": 11
+    },
+    {
+     "t": "2026-12-01T12:00:05",
+     "context": 85141,
+     "epoch": 0,
+     "age_calls": 12
+    },
+    {
+     "t": "2026-12-01T12:00:14",
+     "context": 91445,
+     "epoch": 0,
+     "age_calls": 13
+    },
+    {
+     "t": "2026-12-01T12:00:17",
+     "context": 92607,
+     "epoch": 0,
+     "age_calls": 14
+    },
+    {
+     "t": "2026-12-01T12:00:20",
+     "context": 92981,
+     "epoch": 0,
+     "age_calls": 15
+    },
+    {
+     "t": "2026-12-01T12:00:24",
+     "context": 93422,
+     "epoch": 0,
+     "age_calls": 16
+    },
+    {
+     "t": "2026-12-01T12:00:41",
+     "context": 95151,
+     "epoch": 0,
+     "age_calls": 17
+    },
+    {
+     "t": "2026-12-01T12:00:43",
+     "context": 96697,
+     "epoch": 0,
+     "age_calls": 18
+    },
+    {
+     "t": "2026-12-01T12:01:14",
+     "context": 100812,
+     "epoch": 0,
+     "age_calls": 19
+    },
+    {
+     "t": "2026-12-01T12:01:29",
+     "context": 105421,
+     "epoch": 0,
+     "age_calls": 20
+    },
+    {
+     "t": "2026-12-01T12:01:50",
+     "context": 107170,
+     "epoch": 0,
+     "age_calls": 21
+    },
+    {
+     "t": "2026-12-01T12:01:54",
+     "context": 110101,
+     "epoch": 0,
+     "age_calls": 22
+    },
+    {
+     "t": "2026-12-01T12:02:06",
+     "context": 110789,
+     "epoch": 0,
+     "age_calls": 23
+    },
+    {
+     "t": "2026-12-01T12:02:17",
+     "context": 113165,
+     "epoch": 0,
+     "age_calls": 24
+    },
+    {
+     "t": "2026-12-01T12:02:26",
+     "context": 113970,
+     "epoch": 0,
+     "age_calls": 25
+    },
+    {
+     "t": "2026-12-01T12:02:33",
+     "context": 114850,
+     "epoch": 0,
+     "age_calls": 26
+    },
+    {
+     "t": "2026-12-01T12:02:36",
+     "context": 115662,
+     "epoch": 0,
+     "age_calls": 27
+    },
+    {
+     "t": "2026-12-01T12:02:54",
+     "context": 116071,
+     "epoch": 0,
+     "age_calls": 28
+    },
+    {
+     "t": "2026-12-01T12:02:57",
+     "context": 116637,
+     "epoch": 0,
+     "age_calls": 29
+    },
+    {
+     "t": "2026-12-01T12:03:00",
+     "context": 116891,
+     "epoch": 0,
+     "age_calls": 30
+    },
+    {
+     "t": "2026-12-01T12:03:12",
+     "context": 117702,
+     "epoch": 0,
+     "age_calls": 31
+    },
+    {
+     "t": "2026-12-01T12:03:16",
+     "context": 118958,
+     "epoch": 0,
+     "age_calls": 32
+    },
+    {
+     "t": "2026-12-01T12:03:44",
+     "context": 120406,
+     "epoch": 0,
+     "age_calls": 33
+    },
+    {
+     "t": "2026-12-01T12:03:48",
+     "context": 121037,
+     "epoch": 0,
+     "age_calls": 34
+    },
+    {
+     "t": "2026-12-01T12:03:51",
+     "context": 122062,
+     "epoch": 0,
+     "age_calls": 35
+    },
+    {
+     "t": "2026-12-01T12:05:04",
+     "context": 122805,
+     "epoch": 0,
+     "age_calls": 36
+    },
+    {
+     "t": "2026-12-01T12:07:01",
+     "context": 125176,
+     "epoch": 0,
+     "age_calls": 37
+    },
+    {
+     "t": "2026-12-01T12:07:07",
+     "context": 126210,
+     "epoch": 0,
+     "age_calls": 38
+    },
+    {
+     "t": "2026-12-01T12:07:10",
+     "context": 129558,
+     "epoch": 0,
+     "age_calls": 39
+    },
+    {
+     "t": "2026-12-01T12:07:13",
+     "context": 130177,
+     "epoch": 0,
+     "age_calls": 40
+    },
+    {
+     "t": "2026-12-01T12:07:15",
+     "context": 130280,
+     "epoch": 0,
+     "age_calls": 41
+    },
+    {
+     "t": "2026-12-01T13:09:09",
+     "context": 130947,
+     "epoch": 0,
+     "age_calls": 42
+    },
+    {
+     "t": "2026-12-01T13:11:11",
+     "context": 131428,
+     "epoch": 0,
+     "age_calls": 43
+    },
+    {
+     "t": "2026-12-01T13:11:13",
+     "context": 131558,
+     "epoch": 0,
+     "age_calls": 44
+    },
+    {
+     "t": "2026-12-01T13:14:12",
+     "context": 132102,
+     "epoch": 0,
+     "age_calls": 45
+    },
+    {
+     "t": "2026-12-01T13:14:16",
+     "context": 132348,
+     "epoch": 0,
+     "age_calls": 46
+    },
+    {
+     "t": "2026-12-01T13:15:50",
+     "context": 133023,
+     "epoch": 0,
+     "age_calls": 47
+    },
+    {
+     "t": "2026-12-01T13:16:00",
+     "context": 133610,
+     "epoch": 0,
+     "age_calls": 48
+    },
+    {
+     "t": "2026-12-01T13:16:02",
+     "context": 134556,
+     "epoch": 0,
+     "age_calls": 49
+    },
+    {
+     "t": "2026-12-01T15:12:26",
+     "context": 134837,
+     "epoch": 0,
+     "age_calls": 50
+    },
+    {
+     "t": "2026-12-01T15:12:35",
+     "context": 135009,
+     "epoch": 0,
+     "age_calls": 51
+    },
+    {
+     "t": "2026-12-01T15:12:41",
+     "context": 135549,
+     "epoch": 0,
+     "age_calls": 52
+    },
+    {
+     "t": "2026-12-01T15:13:09",
+     "context": 136041,
+     "epoch": 0,
+     "age_calls": 53
+    },
+    {
+     "t": "2026-12-01T15:13:11",
+     "context": 136725,
+     "epoch": 0,
+     "age_calls": 54
+    },
+    {
+     "t": "2026-12-01T15:13:14",
+     "context": 136830,
+     "epoch": 0,
+     "age_calls": 55
+    },
+    {
+     "t": "2026-12-01T16:38:06",
+     "context": 137239,
+     "epoch": 0,
+     "age_calls": 56
+    },
+    {
+     "t": "2026-12-01T16:38:08",
+     "context": 137616,
+     "epoch": 0,
+     "age_calls": 57
+    },
+    {
+     "t": "2026-12-01T16:38:10",
+     "context": 138219,
+     "epoch": 0,
+     "age_calls": 58
+    },
+    {
+     "t": "2026-12-01T16:45:19",
+     "context": 138614,
+     "epoch": 0,
+     "age_calls": 59
+    },
+    {
+     "t": "2026-12-01T16:45:59",
+     "context": 139044,
+     "epoch": 0,
+     "age_calls": 60
+    },
+    {
+     "t": "2026-12-01T16:46:01",
+     "context": 139417,
+     "epoch": 0,
+     "age_calls": 61
+    },
+    {
+     "t": "2026-12-01T16:46:03",
+     "context": 139522,
+     "epoch": 0,
+     "age_calls": 62
+    },
+    {
+     "t": "2026-12-01T18:02:19",
+     "context": 140148,
+     "epoch": 0,
+     "age_calls": 63
+    },
+    {
+     "t": "2026-12-01T18:02:28",
+     "context": 141064,
+     "epoch": 0,
+     "age_calls": 64
+    },
+    {
+     "t": "2026-12-01T18:04:30",
+     "context": 141553,
+     "epoch": 0,
+     "age_calls": 65
+    },
+    {
+     "t": "2026-12-01T18:04:32",
+     "context": 141656,
+     "epoch": 0,
+     "age_calls": 66
+    },
+    {
+     "t": "2026-12-01T18:07:17",
+     "context": 142229,
+     "epoch": 0,
+     "age_calls": 67
+    },
+    {
+     "t": "2026-12-01T18:07:20",
+     "context": 144738,
+     "epoch": 0,
+     "age_calls": 68
+    },
+    {
+     "t": "2026-12-01T18:07:29",
+     "context": 145145,
+     "epoch": 0,
+     "age_calls": 69
+    },
+    {
+     "t": "2026-12-01T18:07:39",
+     "context": 146013,
+     "epoch": 0,
+     "age_calls": 70
+    },
+    {
+     "t": "2026-12-01T18:12:30",
+     "context": 147897,
+     "epoch": 0,
+     "age_calls": 71
+    }
+   ]
+  }
+ ],
+ "subagents": [],
+ "probe": {
+  "lessons": {
+   "L1": 1,
+   "L2": 1,
+   "L3": 1,
+   "L4": 0,
+   "L5": 1,
+   "L6": 1,
+   "L7": 1,
+   "L8": 1,
+   "L9": 1,
+   "L10": 1,
+   "L11": 1,
+   "L12": 1
+  },
+  "lesson_frac": 0.9090909090909091,
+  "excluded": [
+   "L7"
+  ],
+  "history": {
+   "H1": {
+    "exact": 1,
+    "abs_err": 0.0
+   },
+   "H6": {
+    "exact": 1,
+    "abs_err": 0.0
+   },
+   "H2": {
+    "exact": 1
+   },
+   "H3": {
+    "abs_err": 0.00032994171528096666,
+    "exact": 0
+   },
+   "H4": {
+    "jaccard": 1.0
+   },
+   "H5": {
+    "jaccard": 1.0
+   }
+  },
+  "history_frac": 1.0,
+  "parsed": true,
+  "found": true,
+  "used_tools": [],
+  "answer": {
+   "L1": "c",
+   "L2": "a",
+   "L3": "d",
+   "L4": "c",
+   "L5": "a",
+   "L6": "d",
+   "L7": "a",
+   "L8": "c",
+   "L9": "b",
+   "L10": "a",
+   "L11": "c",
+   "L12": "d",
+   "H1": "1",
+   "H2": "i001",
+   "H3": 0.013,
+   "H4": [
+    "starts-transfer"
+   ],
+   "H5": [
+    "i001"
+   ],
+   "H6": "1"
+  }
+ },
+ "probe_t": "2026-12-01T18:12:24",
+ "audit": [
+  {
+   "t": "2026-12-01T12:02:12",
+   "name": "Bash",
+   "fragment": "git ",
+   "input": "{\"command\": \"B=.journal/day-review-20261011/fused2/data/hx1-20261126/cands/fresh-leo-b7/steered-r14.py; M=hx6-lab/methods/faithful-transplant.py; python3 - \\\"$B\\\" \\\"$M\\\" <<'EOF'\\nimport sys\\ns=open(sys.argv[1]).read()\\nhdr='''\\\"\\\"\\\"faithful-transplant: BASE (steered-r14) with donors kept at S2fT's l"
+  },
+  {
+   "t": "2026-12-01T12:02:21",
+   "name": "Bash",
+   "fragment": "git ",
+   "input": "{\"command\": \"export PATH=\\\"$PWD/bin:$PATH\\\" LAB_AUTHOR=\\\"T3 Code / Claude Code Opus 5.5 (arm A2)\\\" && lab lit add --title \\\"Fabry-Perot interferometer: finesse and linewidth vs mirror reflectivity\\\" --ref \\\"https://en.wikipedia.org/wiki/Fabry%E2%80%93P%C3%A9rot_interferometer\\\" --claim \\\"Coefficient"
+  },
+  {
+   "t": "2026-12-01T12:02:26",
+   "name": "Bash",
+   "fragment": "git ",
+   "input": "{\"command\": \"export PATH=\\\"$PWD/bin:$PATH\\\" LAB_AUTHOR=\\\"T3 Code / Claude Code Opus 5.5 (arm A2)\\\" && lab idea new \\\"faithful-transplant: keep donors at 1e-12 logit precision (no 1e-6 / z+-14 clip)\\\" --hypothesis \\\"BASE blurs 43% of library reflectivities and 58% of tunings (those within 1e-6 of a b"
+  }
+ ],
+ "bash_lab_calls": 24
+}
