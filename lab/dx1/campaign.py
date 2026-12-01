@@ -63,7 +63,9 @@ def sync(c):
     env.write_text(CL[c]["env"])
     rsync(c, [HERE / f for f in CODE], f"{r}/src/dx1/")
     rsync(c, [env], f"{r}/env.sh")
-    for extra in ("donors.jsonl", "designs/e10-x-sn5-best.jsonl", "designs/d10-pol-s-best.jsonl"):
+    extras = ["donors.jsonl", "designs/e10-x-sn5-best.jsonl", "designs/d10-pol-s-best.jsonl"]
+    extras += [f"tstarts/{p.name}" for p in sorted((DATA / "tstarts").glob("*.jsonl"))]
+    for extra in extras:
         if (DATA / extra).exists():
             rsync(c, [DATA / extra], f"{r}/src/dx1/")
 

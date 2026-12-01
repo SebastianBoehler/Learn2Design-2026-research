@@ -1,14 +1,17 @@
 #!/bin/bash
-# DX1 alert watcher: every 20 min write each Leonardo run's best (data/dx1-20261130/status.txt); exit early when a
-# cold arm reaches <= -0.80 or a polish arm (*pol*) improves beyond -0.835, so the design is verified at once.
+# DX1 alert watcher: write every run's best (Leonardo and Galvani) to data/dx1-20261130/status.txt; exit early when a
+# non-polish run reaches <= -0.80, or a polish run (*pol*, *fam*) improves beyond -0.835, for immediate verification.
 D=$(dirname "$0")/../../.journal/day-review-20261011/fused2/data/dx1-20261130
-for i in $(seq 1 ${1:-6}); do
-  timeout 120 ssh -o BatchMode=yes -o ControlPath=~/.ssh/hx1-cm-%C cineca-leonardo 'R=/leonardo_work/AIFAC_P02_1675/l2d/dx1/runs; date -u +%FT%TZ; for d in $R/[de]*; do python3 -c "
+Q='for d in $R/*/; do f=$d/curve.jsonl; [ -s $f ] || continue; python3 -c "
 import json,sys
-r=[json.loads(l) for l in open(\"$d/curve.jsonl\")]
-print(\"$(basename $d)\", r[-1][\"step\"] if r else 0, round(r[-1][\"best\"],4) if r else None)"; done' > "$D/status.tmp" 2>/dev/null && mv "$D/status.tmp" "$D/status.txt"
-  if awk 'NR>1 && $3!="None" && (($1 !~ /pol/ && $3 <= -0.80) || ($1 ~ /pol/ && $3 < -0.835)) {f=1} END{exit !f}' "$D/status.txt"; then
-    echo ALERT; cat "$D/status.txt"; exit 0; fi
-  sleep 1200
+r=json.loads(open(\"$f\").read().strip().splitlines()[-1]); print(\"$(basename $d)\", r[\"step\"], round(r[\"best\"],4))"; done'
+for i in $(seq 1 ${1:-1}); do
+  { date -u +%FT%TZ
+    timeout 120 ssh -o BatchMode=yes -o ControlPath=~/.ssh/hx1-cm-%C cineca-leonardo "R=/leonardo_work/AIFAC_P02_1675/l2d/dx1/runs; $Q" | sed 's/^/leo /'
+    timeout 120 ssh -o BatchMode=yes mlcloud-galvani "R=/mnt/lustre/work/gehler/gfh527/learn2design/sb/dx1/runs; $Q" | sed 's/^/gal /'
+  } > "$D/status.tmp" 2>/dev/null && mv "$D/status.tmp" "$D/status.txt"
+  if awk 'NF==4 && (($2 !~ /pol|fam|donor/ && $4 <= -0.80) || ($2 ~ /pol|fam|donor/ && $4 < -0.835)) {f=1} END{exit !f}' "$D/status.txt"; then
+    echo ALERT; sort -k4 -g "$D/status.txt" | head -20; exit 0; fi
+  [ "$i" -lt "${1:-1}" ] && sleep ${2:-900}
 done
-cat "$D/status.txt"
+sort -k4 -g "$D/status.txt" | head -25
