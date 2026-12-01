@@ -54,6 +54,12 @@
   3600,
   14400
  ],
+ "score": {
+  "_doc": "Score horizons (lab/agentkit/gate.py, owner decision 2026-12-01): the primary horizon per stage is the judge and the pass gate's horizon; also_s are reported beside it; filter_s is the cheap first filter and the early-polish-only label's horizon.",
+  "primary_s": {"screen": 1200, "confirm": 1800, "r4": 14400},
+  "also_s": {"screen": [300], "confirm": [1200, 300], "r4": [3600, 900]},
+  "filter_s": 300
+ },
  "noise": {
   "null_dir": ".journal/day-review-20261011/fused2/data/hx5-20261129",
   "ref": "screen-ref",
@@ -146,7 +152,7 @@
    "remote_root": "/leonardo_work/AIFAC_P02_1675/l2d/lab",
    "python": "/leonardo_work/AIFAC_P02_1675/l2d/venv/bin/python",
    "python_module": "python/3.11.7",
-   "lab_max_inflight": 20,
+   "lab_max_inflight": 36,
    "user_job_cap": 40,
    "suffix": "leo",
    "deploy": {

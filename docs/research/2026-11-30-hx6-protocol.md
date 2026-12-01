@@ -153,3 +153,62 @@ and the main lab namespace's Leonardo cap is lowered from 32 to 20, so HX6 and t
 stay under the 40-job Leonardo limit. Rounds keep their size (12 screen + 4 smoke runs); only wall time per round grows.
 (2) Compaction forced at about 400k tokens, as designed. (3) Subagents stay denied in every arm. (4) Block 2 (Galvani)
 starts only after block 1's first round closes and the owner has checked subscription usage. B′ is not launched.
+
+## Amendment for block 2 (owner decision, December 1, 2026; before any block-2 arm was set up)
+
+Block 1 (A1, B1, C1 on Leonardo) is complete and unchanged: its archives, scores and the study-wide constants in
+`lab/hx6/study.json` keep the values above. Block 2 (A2, B2, C2 on Galvani) runs with the overrides in
+`study.json` `block_overrides["2"]`, read per arm through `lab/hx6/study.py` (`setting`, `primary_at`). It is **not
+launched**; the owner checks subscription usage first (amendment before launch, item 4).
+
+**Why.** The 300-s primary read rewarded faster routes into the same valleys. Of block 1's 30 complete screens, 21
+were deeper than the Leonardo BASE beyond noise at 300 s (best −0.17) and none at 1,200 s; one was shallower at both.
+All three nominees are level at 1,200 s: A1 i005 −0.023 (CI −0.054 to +0.006), B1 i010 −0.024 (−0.050 to +0.002),
+C1 i007 +0.018 (−0.033 to +0.070) (`data/hx6-20261130/*/scores.json`). The agents optimised the metric we gave them;
+our own lab nodes showed the same pattern (research guide, "Judge ideas at 1,200 s"). Block 1 also never reached
+automatic compaction (deviation): the largest prompt per round was 104–190k tokens in A1, 155k rising to 276k in B1
+(about 13k per round) and 178k rising to 349k in C1 (about 19k per round), all below the 400k window, so question 2's
+compaction measures are empty for block 1.
+
+**What changes in block 2.**
+
+1. *Primary read.* Every analysis quantity defined at 300 s above is read at **1,200 s** (the end of each screen) in
+   block 2: the per-round best and mean d, the improvement slope, the arm contrasts, d against context and the H2/H3
+   probes. The 300-s read is still computed and reported as a filter (`best_filter_d300`). Round records carry
+   `primary_at_s`; block contrasts never mix horizons.
+2. *Pass gate.* Each complete block-2 screen also gets the toolkit's gate (`lab/agentkit/gate.py`), computed by the
+   parent on the archive for every arm alike, the plain arm included: pass when deeper than BASE beyond noise at
+   1,200 s, or level there with the `lab basins` valley-change component below zero beyond the Galvani BASE-rerun null;
+   the `early-polish-only` label marks screens deeper beyond noise at 300 s only. Per arm we report the number of
+   passing screens per round next to the best d.
+3. *Brief and nomination.* The block-2 brief states the 1,200-s judge and the gate (`briefs.GOAL_1200`, and for the
+   instrumented arms `lab score` text that names the new default). The last round asks for the idea with the best case
+   at 1,200 s, deeper beyond noise or level with valley changes beyond the null, not the deepest at 300 s. After the
+   study each nominee is confirmed as before (fresh set 4, seeds 1 and 2, 1,800 s, Galvani BASE confirm control) and
+   read at 1,800 s with 1,200 s and 300 s beside it. When an arm's best gate-passing idea differs from its nominee, it
+   is reported descriptively and not confirmed.
+4. *Compaction window: 250k tokens* (`CLAUDE_CODE_AUTO_COMPACT_WINDOW=250000`). At block 1's growth rates a 250k window
+   compacts a B-like arm around rounds 7–8 and a C-like arm around rounds 4–5, so each persistent arm has rounds before
+   and after its first compaction, while fresh arms (at most 190k in any block-1 round) stay below it and remain an
+   uncompacted reference. 200k would compact fresh arms in heavy rounds and the plain arm within round 2; 300k would
+   compact the plain arm only for the last two or three rounds and B possibly never (B1 ended at 276k). The block-2
+   brief and repository are somewhat longer, which moves compaction a little earlier; the first `compact_boundary`
+   events are checked against the window, and if a persistent arm passes 250k without one, the variable is recorded
+   as inert and the natural window stands, as in the original protocol. A throwaway local session with a small window
+   (say 30k) before launch would show whether the variable is honoured at all, at negligible usage.
+5. *Probes.* The probe set is unchanged except that H2/H3 ask for the best d at 1,200 s. L7's key ("time to a deep
+   basin" as the main lever) is no longer what the repository says (the December 1 research guide calls the 4-h gap a
+   design-family problem), so L7 is still asked and scored but left out of block 2's lesson fraction and reported
+   separately.
+6. *Plain arm.* `lab/agentkit/gate.py` and its test are removed from plain worktrees with the other instruments.
+
+**What stays as in block 1.** Arms A, B and C (B′ not run), the model, ten rounds, the per-round quota (12 screen runs
+at 1,200 s, seed 1, plus 4 smoke runs at ≤ 300 s), recorder off, the isolation and audit rules, Galvani with 5 jobs
+in flight per arm and HX5's screen reference as the control, the probes' timing, the stopping rule and the study end
+date (December 14; block 2 needs roughly 25–30 hours of wall time plus usage pauses, about 240 A100-h).
+
+**Not a pure replicate.** Block-2 worktrees are created at a later commit than block 1's: they carry the December 1
+toolkit defaults and the research-guide lesson that summarises block 1's outcome, plus the lab, AN1, PB1 and DX1 work
+since November 30. Block 2 therefore replicates the arm contrasts under the new judge, not block 1's trajectories;
+level differences between blocks are confounded by the judge, the cluster and the repository state, and only
+within-block contrasts are primary.

@@ -61,7 +61,7 @@ def _p():
     s = run.add_parser("submit")
     s.add_argument("idea")
     s.add_argument("--method")
-    s.add_argument("--kind", choices=("search", "runner"), default="search")
+    s.add_argument("--kind", choices=("search", "runner"), help="default: the node's recorded kind")
     s.add_argument("--stage", choices=("screen", "r4"), default="screen")
     s.add_argument("--cases", help="comma list of cases (default: all of the stage)")
     s.add_argument("--seeds", help="comma list of optimizer seeds (screen; default 1)")
@@ -87,9 +87,11 @@ def _p():
     sc = sub.add_parser("score")
     sc.add_argument("batch")
     sc.add_argument("--record", action="store_true", help="record the score on the batch's node")
-    sc.add_argument("--at", type=int, help="score at this objective second of the same runs (horizon-matched noise)")
+    sc.add_argument("--at", type=int, help="only this objective second of the same runs (horizon-matched noise); "
+                    "default: the stage's primary horizon (screen 1,200 s) plus the 300-s filter, gate and label")
     sc.add_argument("--cluster", help="score this cluster's runs (required when a batch spans clusters)")
-    sc.add_argument("--basins", action="store_true", help="also split d into polish and valley change (lab basins)")
+    sc.add_argument("--basins", action="store_true", help="also split d into polish and valley change (lab basins); "
+                    "feeds the pass gate")
     bs = sub.add_parser("basins", help="split a batch's d into same-basin polish and valley change vs BASE")
     bs.add_argument("batch", nargs="?", help="lab batch (omit with --null)")
     bs.add_argument("--at", type=int, help="d at this objective second (basins stay the budget endpoints)")
@@ -105,12 +107,13 @@ def _p():
     cf.add_argument("idea")
     cf.add_argument("--reason", default="")
     cf.add_argument("--method")
-    cf.add_argument("--kind", choices=("search", "runner"), default="search")
+    cf.add_argument("--kind", choices=("search", "runner"), help="default: the node's recorded kind")
     cf.add_argument("--force", action="store_true")
     cf.add_argument("--read", action="store_true")
     cf.add_argument("--dry-run", action="store_true")
     cf.add_argument("--cluster", default="galvani", help="cluster for the confirm batches (BASE confirm per cluster)")
-    cf.add_argument("--at", type=int, help="with --read: score at this objective second")
+    cf.add_argument("--at", type=int, help="with --read: only this objective second (default 1,800 s primary with "
+                    "1,200 s and 300 s beside it)")
     cv = sub.add_parser("convergence")
     cv.add_argument("run", help="lab batch name or a directory with <run>/result.json")
     ex = sub.add_parser("explore")
@@ -173,22 +176,7 @@ def dispatch(a):
     if a.cmd == "run":
         return _run(a)
     if a.cmd == "score":
-        from . import score as S
-        r = S.score(a.batch, a.at, a.cluster)
-        if a.record:
-            stage = r["stage"] if r["horizon_s"] == r["budget"] else f"{r['stage']}@{r['horizon_s']}"
-            I.record_result(r["idea"], stage, a.batch, {k: r.get(k) for k in
-                                                        ("d", "ci", "se", "z", "verdict", "n_topologies", "deeper",
-                                                         "horizon_s", "none_by")})
-        txt = S.text(r) + ("\n  recorded on " + r["idea"] if a.record else "")
-        if a.basins:
-            from . import basins as BS
-            b = BS.run(a.batch, a.at, a.cluster)
-            r["basins"] = b
-            txt += "\n" + BS.text(b)
-            if a.record:
-                I.record_basins(b["idea"], stage, a.batch, BS.record(b))
-        return r, txt
+        return _score(a)
     if a.cmd == "basins":
         return _basins(a)
     if a.cmd == "noise":
@@ -201,7 +189,7 @@ def dispatch(a):
         from . import score as S
         if a.read:
             r = CF.read(a.idea, a.at)
-            return r, S.text(r) + f"\n  holdout confirm requests so far (all nodes): {r['total_confirm_requests']}"
+            return r, (S.text(r) if a.at is not None else S.text_horizons(r)) + f"\n  holdout confirm requests so far (all nodes): {r['total_confirm_requests']}"
         r = CF.request(a.idea, a.reason, a.method, a.kind, a.force, a.dry_run, cluster=a.cluster)
         return r, json.dumps(r, indent=1, default=str)
     if a.cmd == "convergence":
@@ -224,6 +212,58 @@ def dispatch(a):
     raise SystemExit(f"unknown command {a.cmd}")
 
 
+_KEEP = ("d", "ci", "se", "z", "verdict", "n_topologies", "deeper", "horizon_s", "none_by")
+
+
+def _stage_tag(r):
+    return r["stage"] if r["horizon_s"] == r["budget"] else f"{r['stage']}@{r['horizon_s']}"
+
+
+def _score(a):
+    """With --at: that one horizon, as before. Default: the stage's primary horizon (screen 1,200 s) at the top level,
+    the secondary horizons (300-s filter) under `horizons`, the pass gate and the early-polish-only label (gate.py)."""
+    from . import gate as G
+    from . import score as S
+    if a.at is not None:
+        r = S.score(a.batch, a.at, a.cluster)
+        if a.record:
+            I.record_result(r["idea"], _stage_tag(r), a.batch, {k: r.get(k) for k in _KEEP})
+        txt = S.text(r) + ("\n  recorded on " + r["idea"] if a.record else "")
+        if a.basins:
+            from . import basins as BS
+            b = BS.run(a.batch, a.at, a.cluster)
+            r["basins"] = b
+            txt += "\n" + BS.text(b)
+            if a.record:
+                I.record_basins(b["idea"], _stage_tag(r), a.batch, BS.record(b))
+        return r, txt
+    r = S.score_horizons(a.batch, a.cluster)
+    split = None
+    if a.basins:
+        from . import basins as BS
+        b = BS.run(a.batch, None if r["horizon_s"] >= r["budget"] else r["horizon_s"], a.cluster)
+        r["basins"], split = b, BS.record(b)
+    else:  # a split recorded earlier for this batch at the primary horizon
+        for x in reversed(I.nodes().get(r["idea"], {}).get("basins", [])):
+            if x["batch"] == a.batch and x["split"].get("horizon_s") == r["horizon_s"]:
+                split = x["split"]
+                break
+    filt = r["horizons"].get(str(G.FILTER_S))
+    r["gate"] = G.decide(r, filt, split)
+    if a.record:  # secondary horizons first, the primary last (the node's headline score)
+        for x in reversed(list(r["horizons"].values())):
+            I.record_result(x["idea"], _stage_tag(x), a.batch, {k: x.get(k) for k in _KEEP})
+        I.record_result(r["idea"], _stage_tag(r), a.batch,
+                        dict({k: r.get(k) for k in _KEEP}, gate=r["gate"]["gate"], label=r["gate"]["label"]))
+        if a.basins:
+            I.record_basins(r["idea"], _stage_tag(r), a.batch, split)
+    txt = S.text_horizons(r)
+    if a.basins:
+        from . import basins as BS
+        txt += "\n" + BS.text(r["basins"])
+    return r, txt + ("\n  recorded on " + r["idea"] if a.record else "")
+
+
 def _basins(a):
     from . import basins as BS
     if a.null or not a.batch:
@@ -239,6 +279,8 @@ def _basins(a):
         stage = r["stage"] if r["horizon_s"] == r["budget"] else f"{r['stage']}@{r['horizon_s']}"
         I.record_basins(r["idea"], stage, a.batch, BS.record(r))
         txt += "\n  recorded on " + r["idea"]
+    from . import gate as G
+    txt += "\n  valley gate: " + G.valley_leans_deeper(BS.record(r))[1]
     return r, txt
 
 

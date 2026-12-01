@@ -11,7 +11,9 @@ evaluation contract, noise, guardrails and the project config. `AGENTS.md` and `
 repository.
 
 **Goal:** a lower mean best feasible loss at 15 min, 1 h and 4 h on unseen topologies. Run `lab gap` to see the
-current state. global40 (our best) reaches about −0.66 at 4 h on Round 4; the leaders reach about −0.93.
+current state. global40 (our best) reaches about −0.66 at 4 h on Round 4; the leaders reach about −0.93. That gap is
+a design-family problem (ST1, PB1, DX1): selection and schedule tweaks (GX1's commit timing, power term and split,
+valleypick, shapepick) ended level. Ideas that change where runs start or what structure they reach are rewarded.
 
 **Rules**
 
@@ -23,15 +25,20 @@ current state. global40 (our best) reaches about −0.66 at 4 h on Round 4; the 
   reason not to.
 - Each idea is one node: `lab idea new ... --hypothesis ... --family ... --method <file>`. Record every run,
   score and decision on that node. The tree is append-only.
-- `lab score <batch> --record` is the judge. If it says WITHIN NOISE, the effect is not established; noise σ is
-  about 0.08 per topology pair.
+- `lab score <batch> --record` is the judge, **at 1,200 s**. It prints that primary read first, then the 300-s read,
+  which is only a cheap filter: a gain at 300 s that is level by 1,200 s is labelled `early-polish-only` (a faster
+  route into the same valleys; most 300-s gains in HX6 block 1 and our lab ended this way). If the primary read says
+  WITHIN NOISE, the effect is not established; noise σ is about 0.08 per topology pair at 1,200 s.
+- An idea passes the gate when it is deeper than BASE beyond noise at 1,200 s, or level at 1,200 s with valley
+  changes leaning deeper beyond the BASE-rerun null in `lab basins --record`. `lab confirm` requires the pass.
 - Depth is decided by which valley a run ends in. After scoring, run `lab basins <batch> --record`: it splits d
   into polish (same power-route basin as BASE's endpoint) and valley change, with CIs and the BASE-rerun null as
   reference. A gain carried by polish is refinement, not better global search; `lab review` flags it.
 - Do not refine one lineage while its scores stay within noise. Check `lab explore`, then draft in an
   under-explored family. Use web and literature search for directions.
-- Confirm (fresh set 4) only after a convincing screen. You get at most 2 confirm calls per idea, and every call is
-  logged. Close a node as `confirmed` only after `lab confirm <id> --read`.
+- Confirm (fresh set 4, judged at 1,800 s) only after the gate passes. You get at most 2 confirm calls per idea, and
+  every call is logged. Close a node as `confirmed` only after `lab confirm <id> --read`. Four hours (`--stage r4`)
+  is for finalists after a read confirm, with two draws per case (one draw resolves only about 0.06).
 - The tool enforces the cluster limits (36 running Galvani jobs across campaigns, a lab share of 16, our own job IDs
   only, Leonardo account 1675 only). Do not work around them, and do not use `ssh`, `sbatch` or `scancel` by hand
   for lab runs.

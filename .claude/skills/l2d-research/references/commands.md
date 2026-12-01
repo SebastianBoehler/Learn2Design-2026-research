@@ -14,11 +14,11 @@ set `LAB_AUTHOR`) to sign what you write. Both flags are accepted anywhere on th
 | `lab run status [--batch B]` | states; also moves queued runs into free slots and books A100-h |
 | `lab run pull [--batch B]` | fetch raw results |
 | `lab run setup` / `lab run identity` | deploy and verify the remote sources |
-| `lab score B [--record]` / `lab noise` | paired score against BASE, in units of the measured noise |
+| `lab score B [--record] [--basins]` / `lab noise` | paired score against BASE in noise units: primary horizon first (screen 1,200 s, confirm 1,800 s), the 300-s filter after it, the pass gate and the `early-polish-only` label; `--at S` gives one horizon only |
 | `lab basins B [--at S] [--record] [--criterion share\|route\|core\|unit]` / `lab score B --basins` / `lab basins --null` | split d into same-basin polish and valley change, against the BASE-rerun null |
-| `lab confirm iNNN --reason ...` / `lab confirm iNNN --read` | holdout stage (at most 2 calls per idea) |
+| `lab confirm iNNN --reason ...` / `lab confirm iNNN --read` | holdout stage (at most 2 calls per idea; needs a screen that passes the gate; read at 1,800 s with 1,200 s and 300 s beside it) |
 | `lab convergence B\|DIR` | still improving? stall time, checkpoints, curve shape |
-| `lab review [--no-design]` | anti-narrowing warnings plus a DIVERGE/DEEPEN recommendation |
+| `lab review [--no-design]` | anti-narrowing warnings (incl. `early-polish-only`, `selection-schedule-only`) plus a DIVERGE/CHECK/DEEPEN recommendation |
 | `lab explore [--design [--bounds] [--power]]` | idea-space and design-space coverage |
 | `lab gap` | our curves against the leaders' official checkpoints |
 | `lab budget [--offline]` | A100-h, jobs in flight, caps |

@@ -14,6 +14,18 @@ QUOTA = CFG["quota"]
 SEED_PREFIX = "seed-"  # BASE batches copied into an arm namespace at setup (not the arm's own GPU use)
 
 
+def setting(name, key, default=None):
+    """A study constant for arm `name`: its block's override (study.json `block_overrides`, the block-2 amendment of
+    December 1) or the study-wide value. Block 1 has no overrides, so its values are the pre-registered ones."""
+    o = CFG.get("block_overrides", {}).get(str(ARMS[name]["block"]), {})
+    return o[key] if key in o else CFG.get(key, default)
+
+
+def primary_at(name):
+    """The horizon that judges this arm's screens: 300 s in block 1, 1,200 s in block 2 (amendment)."""
+    return int(setting(name, "primary_at_s"))
+
+
 def now():
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 

@@ -267,8 +267,9 @@ do not establish the hidden sampling law or predict leaderboard rank.
 
 - [Final-round gap (Oct 30)](../research/2026-10-30-final-round-gap.md): the Round 4 leaders reach about −0.9 on every
   topology, one of them with an evaluation count like ours by 60–120 min; 22× our evaluations closes only about a quarter
-  of our 0.52 gap. Treat time-to-deep-basin (start selection and the first hour) as the main lever and throughput as
-  secondary. S2fT's start selection is positional transplant plus a prior-ordered cap; test selectors before adding donors.
+  of our 0.52 gap. Throughput is secondary. Reaching our own deep basin sooner does not close the gap either: the
+  remaining ~0.24 at 4 h is a design-family problem (see the screen-horizon lesson below), so change starts or
+  structure rather than re-selecting among the same donors.
 
 - [GM1 generative starts (Nov 29)](../research/2026-11-29-gm1-result.md): a flow-matching model trained on our ~120
   orbits of solved designs reproduces the lock and per-role values but not the joint operating points that descend; at
@@ -298,8 +299,23 @@ do not establish the hidden sampling law or predict leaderboard rank.
 
 - [HX5 null calibration (Nov 29)](../research/2026-11-29-hx5-result.md): rerunning one method gives paired differences
   centred on zero with a spread of about 0.08 per topology pair at 20 minutes and 0.04 at 5 minutes; single topologies
-  can swing by 0.2. Score screens at 300 s and against an on-cluster control; the harness stays a toolkit, with no
-  scripted research loop.
+  can swing by 0.2. Score against an on-cluster control; the harness stays a toolkit, with no scripted research loop.
+
+- **Judge ideas at 1,200 s, not 300 s (owner decision, Dec 1).** Screening on the 300-s read rewarded faster routes
+  into the same valleys. In HX6 block 1 (`data/hx6-20261130/*/scores.json`) 21 of 30 agent screens were deeper than
+  the Leonardo BASE beyond noise at 300 s (best −0.17) and none at 1,200 s, every nominee included; the
+  agents optimised the metric we gave them. Our own lab nodes did the same: b10xwide, fastrung, fastrung-lb6,
+  splitearly and valleypick led by 0.02–0.13 at 300 s and were level or slightly shallower at 1,200 s; b10x and
+  split were level at 4 h (b039, b052), as was GX1's SPLIT after leading by 0.09 at one hour
+  ([GX1](../research/2026-11-30-gx1-result.md)). The toolkit now reports 1,200 s first (1,800 s for confirms), keeps
+  300 s as a cheap filter, labels 300-s-only gains `early-polish-only`, and passes an idea only when it is deeper
+  beyond noise at 1,200 s or level there with `lab basins` valley changes leaning deeper beyond the BASE-rerun null
+  (`lab/agentkit/gate.py`). Four hours is for finalists, with two draws per case: one draw resolves about 0.06, two
+  about 0.03 (GX1). The 4-h gap to the leaders (~0.24) is a design-family problem: our plateau is the floor of our
+  power-limited family ([ST1](../research/2026-11-29-st1-result.md)), relaxing the limits does not reveal a deeper
+  one within an hour ([PB1](../research/2026-11-30-pb1-result.md)), and DX1 rebuilds the leaders' design class.
+  Selection and schedule tweaks (GX1's commit timing, power term and split; valleypick; the shapepick offline check,
+  25/42 against 28/42 deepest-valley picks) left the result level. Reward ideas that change starts or structure.
 
 - [DM1 skeleton flips (Oct 30)](../research/2026-10-30-dm1-result.md): from our 20 deepest designs, single discrete
   flips (mirror, mass, length, laser, squeezer) with a 300-step re-solve match equal-cost polish (−0.015, CI −0.038 to

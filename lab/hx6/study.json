@@ -34,15 +34,25 @@
   "Bp1": {"kind": "selfedit", "block": 1, "cluster": "leonardo", "cap": 6, "optional": true}
  },
  "compaction_window_tokens": 400000,
+ "block_overrides": {
+  "_doc": "Block-2 amendment (December 1, 2026, before any block-2 arm was set up; docs/research/2026-11-30-hx6-protocol.md, 'Amendment for block 2'). Block 1 keeps the study-wide values above.",
+  "2": {
+   "primary_at_s": 1200,
+   "gate": true,
+   "compaction_window_tokens": 250000,
+   "probe_exclude": ["L7"]
+  }
+ },
  "blocked_full": [["run", "setup"], ["run", "route"], ["confirm"], ["atlas", "build"], ["atlas", "record-wrap"]],
  "plain_remove": [
   "lab/agentkit/review.py", "lab/agentkit/basins.py", "lab/agentkit/explore.py", "lab/agentkit/convergence.py",
   "lab/agentkit/score.py", "lab/agentkit/design.py", "lab/agentkit/gap.py", "lab/agentkit/confirm.py",
-  "lab/agentkit/README.md", "lab/atlas", ".claude/skills/l2d-research"
+  "lab/agentkit/README.md", "lab/atlas", ".claude/skills/l2d-research", "lab/agentkit/gate.py",
+  "lab/tests/test_agentkit_gate.py"
  ],
  "all_remove": [
   "docs/research/2026-11-30-hx6-protocol.md", "lab/hx6/probes.json", "lab/hx6/probes.py", "lab/hx6/metrics.py",
   "lab/hx6/transcript.py", "lab/hx6/rounds.py", "lab/hx6/setup_arm.py", "lab/hx6/analysis.py", "lab/hx6/README.md", "lab/hx6/briefs.py", "lab/hx6/__main__.py",
-  "lab/tests/test_hx6_study.py", "lab/tests/test_hx6_transcript.py", "lab/tests/test_hx6_probes.py"
+  "lab/tests/test_hx6_study.py", "lab/tests/test_hx6_transcript.py", "lab/tests/test_hx6_probes.py", "lab/tests/test_hx6_block2.py"
  ]
 }

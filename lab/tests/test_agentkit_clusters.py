@@ -170,15 +170,15 @@ def test_auto_balance_moves_whole_batches_to_clusters_with_base(labdata, leo, ga
 def test_confirm_on_cluster_has_its_own_base(labdata, leo, galvani):  # noqa: F811
     from lab.agentkit import confirm as CF
     i = I.new("x", "h", ["population-racing"], method=BASE)
-    I.record_result(i, "screen", "b000", dict(d=-0.05))
+    I.record_result(i, "screen", "b000", dict(d=-0.05, verdict="deeper than BASE beyond noise"))
     out = CF.request(i, "screen d -0.05", cluster="leonardo")
     assert out["base"]["batch"].endswith("-leo") and out["method"]["batch"].endswith("-leo")
     j = I.new("y", "h", ["population-racing"], method=BASE)
-    I.record_result(j, "screen", "b000", dict(d=-0.05))
+    I.record_result(j, "screen", "b000", dict(d=-0.05, verdict="deeper than BASE beyond noise"))
     out = CF.request(j, "screen d -0.05")  # Galvani has no confirm BASE yet: one is queued there
     assert "base" in out and not out["base"]["batch"].endswith("-leo")
     k = I.new("z", "h", ["population-racing"], method=BASE)
-    I.record_result(k, "screen", "b000", dict(d=-0.05))
+    I.record_result(k, "screen", "b000", dict(d=-0.05, verdict="deeper than BASE beyond noise"))
     assert "base" not in CF.request(k, "again", cluster="leonardo")  # shared per cluster
 
 

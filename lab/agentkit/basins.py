@@ -233,7 +233,8 @@ def record(r):
             "mean_d_same", "mean_d_valley", "n_pairs", "n_same", "n_valley", "n_valley_deeper", "ci")
     nul = (r.get("null") or {}).get("split") or {}
     return dict({k: s.get(k) for k in keep}, criterion=r["criterion"], horizon_s=r["horizon_s"],
-                null_share_same=nul.get("share_same"), null_n_pairs=nul.get("n_pairs"))
+                null_share_same=nul.get("share_same"), null_n_pairs=nul.get("n_pairs"),
+                null_valley=nul.get("valley"), null_valley_ci=(nul.get("ci") or {}).get("valley"))
 
 
 def _ci(s, k):

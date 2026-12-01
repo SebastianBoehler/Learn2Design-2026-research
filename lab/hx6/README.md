@@ -1,6 +1,9 @@
 # HX6 launcher (parent thread)
 
-Protocol: `docs/research/2026-11-30-hx6-protocol.md`. All commands run from the main checkout with
+Protocol: `docs/research/2026-11-30-hx6-protocol.md`. Block 2 (A2, B2, C2, Galvani) follows the protocol's "Amendment for
+block 2" (December 1): 1,200-s primary read with the pass gate, 250k compaction window, L7 left out of the lesson
+fraction; the per-block values live in `study.json` `block_overrides`. Set block 2 up only after the owner has checked
+subscription usage. All commands run from the main checkout with
 `.venv/bin/python -m lab.hx6 ...`. Nothing here touches a cluster; the arms' own `lab` calls do, within their quota.
 
 ## 1. Set up the arms (once)

@@ -11,6 +11,7 @@ from lab.agentkit import runs as RU
 from lab.tests.agentkit_fixtures import galvani, labdata  # noqa: F401
 
 BASE = P.BASE_METHOD
+DEEPER = "deeper than BASE beyond noise"
 
 
 def test_submit_records_identity_and_status(labdata, galvani):  # noqa: F811
@@ -65,13 +66,15 @@ def test_confirm_only_via_confirm_and_limited(labdata, galvani):  # noqa: F811
     with pytest.raises(SystemExit, match="screen"):
         CF.request(i, "looks good")
     I.record_result(i, "screen", "b000", dict(d=-0.05, ci=[-0.1, 0.0], verdict="within noise"))
+    with pytest.raises(SystemExit, match="gate is pending"):  # level at 1,200 s and no basins split yet
+        CF.request(i, "screen d -0.05")
+    I.record_result(i, "screen", "b000", dict(d=-0.08, ci=[-0.12, -0.04], verdict=DEEPER))
     with pytest.raises(SystemExit, match="reason"):
         CF.request(i, "")
-    out = CF.request(i, "screen d -0.05")
+    out = CF.request(i, "screen d -0.08")
     assert out["base"]["batch"].startswith("b001-i000-confirm") and len(out["method"]["runs"]) == 20
     assert len(RU.registry()) + len(RU.queued()) == 40
     assert CF.total_requests() == 1
-    I.record_result(i, "screen", "b000", dict(d=-0.05))
     CF.request(i, "second look")
     with pytest.raises(SystemExit, match="2/2"):
         CF.request(i, "third")
@@ -105,3 +108,40 @@ def test_prioritize_reorders_queue(labdata, monkeypatch):  # noqa: F811
     RU.prioritize("b3")
     RU.prioritize("b2")
     assert [q["batch"] for q in RU.queued()] == ["b2", "b2", "b3", "b3", "b1", "b1"]
+
+
+def test_confirm_uses_node_kind_and_refusals_do_not_count(labdata, galvani, tmp_path, monkeypatch):  # noqa: F811
+    from lab.agentkit import cluster as C
+    fake = C.submit
+
+    def per_method_sha(task, name, kind, rel, *a, **k):  # the fake returns each staged method's own hash
+        jid, _ = fake(task, name, kind, rel, *a, **k)
+        return jid, next(r["method_sha256"] for r in P.read_jsonl(P.QUEUE) if r["method_remote"] == rel)
+    monkeypatch.setattr(C, "submit", per_method_sha)
+    runner = tmp_path / "runner.py"
+    runner.write_text("import subprocess\nprint('a runner, not a search(ctx) module')\n")  # sandbox refuses as search
+    i = I.new("runner idea", "h", ["restarts-portfolio"], method=runner, kind="runner")
+    I.record_result(i, "screen", "b000", dict(d=-0.08, verdict=DEEPER))
+    assert CF.request(i, "deep at 1,200 s", dry=True)["kind"] == "runner"
+    out = CF.request(i, "deep at 1,200 s")  # no --kind: the node's runner kind, not the old search default
+    assert RU.batches()[out["method"]["batch"]][0]["kind"] == "runner" and CF.used_calls(I.nodes()[i]) == 1
+    with pytest.raises(SystemExit, match="sandbox"):  # refused before submission: not logged, not counted
+        CF.request(i, "wrong kind on purpose", kind="search")
+    assert CF.used_calls(I.nodes()[i]) == 1
+    j = I.new("search idea", "h", ["starts-transfer"], method=BASE)
+    I.record_result(j, "screen", "b000", dict(d=-0.08, verdict=DEEPER))
+    real = RU.submit
+
+    def boom(*a, **k):
+        if k.get("dry") or a[0] == "i000":
+            return real(*a, **k)
+        raise SystemExit("cluster said no")
+    RU.submit = boom
+    try:
+        with pytest.raises(SystemExit, match="cluster said no"):
+            CF.request(j, "submission fails after the request is logged")
+    finally:
+        RU.submit = real
+    n = I.nodes()[j]
+    assert [c["action"] for c in n["confirms"]] == ["request", "withdrawn"] and CF.used_calls(n) == 0
+    assert RU.submit(i, cases=["r3-c1"], dry=True)["runs"]  # run submit also takes the node's kind (no refusal)

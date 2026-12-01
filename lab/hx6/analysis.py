@@ -1,5 +1,9 @@
 """Pre-registered HX6 summaries from the archived round records (archive/<arm>/rounds/rNN.json). Effect sizes with
 bootstrap intervals; no pass/fail thresholds (protocol, analysis plan).
+
+Block-2 amendment (December 1): every "d300" quantity below is the arm's primary read, 300 s in block 1 and 1,200 s in
+block 2 (`primary_at_s` per row); block 2 also reports the 300-s filter as `best_filter_d300`. Contrasts stay within a
+block, so they never mix horizons.
 """
 import json
 import random
@@ -57,9 +61,10 @@ def screen_context(arm, recs):
         for b, s in r["screens"].items():
             t = first.get(b, (None, None))[1]
             prev = [c for c in calls if t and c["t"] <= t]
-            if s["d300"] is not None and prev:
+            dp = s.get("d_primary", s["d300"])
+            if dp is not None and prev:
                 c = prev[-1]
-                out.append(dict(batch=b, round=r["round"], d300=s["d300"], context=c["context"], epoch=c["epoch"],
+                out.append(dict(batch=b, round=r["round"], d300=dp, context=c["context"], epoch=c["epoch"],
                                 age_calls=c["age_calls"]))
     return out
 
@@ -68,13 +73,16 @@ def arm_summary(arm):
     recs = records(arm)
     rows, best = [], None
     for r in recs:
+        r = dict(r, best_d300=r.get("best_primary", r["best_d300"]), d300_filter=r["best_d300"])
         if r["best_d300"] is not None:
             best = r["best_d300"] if best is None else min(best, r["best_d300"])
         p = r.get("probe") or {}
         ctx = [c for c in r.get("context", []) if c.get("n_calls")]
         rows.append(dict(round=r["round"], best_d300=r["best_d300"], best_so_far=best, n_screens=len(r["screens"]),
                          mean_d300=(lambda v: sum(v) / len(v) if v else None)(
-                             [s["d300"] for s in r["screens"].values() if s["d300"] is not None]),
+                             [s.get("d_primary", s["d300"]) for s in r["screens"].values()
+                              if s.get("d_primary", s["d300"]) is not None]),
+                         best_filter_d300=r["d300_filter"], primary_at_s=r.get("primary_at_s", 300),
                          gpu_h=r["gpu_h"], new_families=len(r["new_families"]), noise_chasing=len(r["noise_chasing"]),
                          repeats=sum(1 for v in r["novelty"].values() if v["method_repeat"]),
                          lesson=p.get("lesson_frac"), history=p.get("history_frac"), probe_tools=bool(p.get("used_tools")),
@@ -121,7 +129,8 @@ def _f(x, n=3):
 def text(r):
     lines = []
     for a, s in r["arms"].items():
-        lines.append(f"{a} ({S.ARMS[a]['kind']}): rounds {len(s['rows'])}, final best d300 {_f(s['final_best'])}, "
+        lines.append(f"{a} ({S.ARMS[a]['kind']}, block {S.ARMS[a]['block']}, primary {S.primary_at(a)} s; "
+                     "'d300' below = the primary read): rounds {len(s['rows'])}, final best d300 {_f(s['final_best'])}, "
                      f"slope per round {_f(s['slope_best_d300_per_round'])} CI {s['slope_ci']}, "
                      f"rho(d300, context) {_f(s['rho_d300_context'])}, rho(d300, calls since compaction) "
                      f"{_f(s['rho_d300_age'])}")

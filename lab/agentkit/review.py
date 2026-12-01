@@ -5,14 +5,20 @@ chasing 0.02-0.10 differences against 0.10-0.15 pair noise, judging a child agai
 control, rejecting four-hour families on short screens, and endpoints that keep landing in the same basins. Warnings
 only; the hard limits are the cluster caps and the confirm/holdout limits.
 """
+from . import gate as G
 from . import ideas as I
 from . import lit as L
+from . import paths as P
 from . import runs as RU
 from . import score as S
 from . import taxonomy as T
 
 N_RECENT = 5
 SHORT = 1800
+# Families that only re-rank, prune or reschedule what the starts already hold. GX1 (C58, PE, SPLIT), lab valleypick
+# and shapepick all ended level at 1,200 s or 4 h: the 4-h gap to the leaders (~0.24) is a design-family problem
+# (ST1, PB1, DX1), so selection and schedule tweaks alone are not expected to close it.
+SELECTION_SCHEDULE = {"population-racing", "local-refinement", "restarts-portfolio", "multi-fidelity"}
 
 
 def _ancestors(ns, i, seen=()):
@@ -24,7 +30,8 @@ def _ancestors(ns, i, seen=()):
 
 
 def _screen(n):
-    s = I.last_score(n, "screen")
+    """The node's latest screen score at the primary horizon (1,200 s)."""
+    s = G.score_at(n, "screen", G.primary_s("screen", P.STAGES["screen"]["budget"]))
     return s if s and s.get("d") is not None else None
 
 
@@ -44,6 +51,11 @@ def checks(design=True):
         fam = set.intersection(*[set(n["families"]) for n in recent])
         if fam:
             w["one-family"] = f"the last {N_RECENT} nodes all carry family {sorted(fam)}"
+        if all(set(n["families"]) <= SELECTION_SCHEDULE for n in recent):
+            w["selection-schedule-only"] = (
+                f"the last {N_RECENT} nodes only select, prune or reschedule ({sorted(SELECTION_SCHEDULE)}); GX1, "
+                "valleypick and shapepick ended level at 1,200 s / 4 h, and the ~0.24 4-h gap to the leaders is a "
+                "design-family problem (ST1, PB1, DX1): change starts or structure")
     within = [n for n in mine if _screen(n) and _screen(n).get("verdict") == "within noise"]
     chased = [n["id"] for n in within if any(n["id"] in m["parents"] for m in mine)]
     if chased:
@@ -80,12 +92,23 @@ def checks(design=True):
     if col and col["ratio"] is not None and col["ratio"] < 0.5:
         w["basin-collapse"] = (f"lab endpoints share basins: {col['basins']} basins for {col['endpoints']} endpoints "
                                f"on {col['topologies']} topologies (ratio {col['ratio']:.2f})")
+    early = [f"{n['id']} ({_d(G.score_at(n, 'screen', G.FILTER_S))} at {G.FILTER_S} s, {_d(_screen(n))} at "
+             f"{G.primary_s('screen', P.STAGES['screen']['budget'])} s)"
+             for n in mine if G.node(n)["label"] == "early-polish-only"]
+    if early:
+        w["early-polish-only"] = ("deeper beyond noise at the 300-s filter but not at 1,200 s: faster routes into the "
+                                  "same valleys, not better global search (HX6 block 1, b10x, fastrung, split, "
+                                  "valleypick): " + "; ".join(early))
     notes, mostly_polish = polish_checks(mine)
     if mostly_polish:
         w["gain-mostly-polish"] = ("depth gains carried mostly by same-basin pairs (polish of BASE's valley, not "
                                    "global search): " + "; ".join(mostly_polish))
     return dict(warnings=w, notes=notes, families=fam, noise=nz, collapse=col, n_nodes=len(mine),
                 recommendation=recommend(w, mine, fam, se12))
+
+
+def _d(s):
+    return "-" if not s or s.get("d") is None else f"d {s['d']:+.3f}"
 
 
 def polish_checks(mine):
@@ -142,18 +165,23 @@ def collapse():
 
 
 def recommend(w, mine, fam, se12):
-    open_deep = [n["id"] for n in mine if n["status"] in I.OPEN and _screen(n) and _screen(n)["d"] < -2 * se12
-                 and _screen(n).get("verdict", "").startswith("deeper")]
+    open_deep = [n["id"] for n in mine if n["status"] in I.OPEN and G.node(n)["gate"] == "pass"]
+    pending = [n["id"] for n in mine if n["status"] in I.OPEN and G.node(n)["gate"] == "pending"]
     diverge = any(k in w for k in ("tunnelling", "one-family", "concentration", "noise-chasing",
-                                             "basin-collapse")) or \
+                                   "basin-collapse", "early-polish-only", "selection-schedule-only")) or \
         (len(mine) >= 4 and sum(v["nodes"] > 0 for v in fam.values()) < 3)
     target = sorted((f for f, v in fam.items() if v["nodes"] == 0), key=lambda f: -fam[f]["lit"])[:3]
     out = []
     if open_deep:
-        out.append(f"DEEPEN {open_deep}: beyond-noise screens; next is `lab confirm` and/or a four-hour --stage r4 run")
+        out.append(f"DEEPEN {open_deep}: pass the 1,200-s gate; next is `lab confirm` (fresh set 4, 1,800 s); four "
+                   "hours (--stage r4) only for finalists after a read confirm, with two draws per case")
+    if pending:
+        out.append(f"CHECK {pending}: level at 1,200 s; run `lab basins <batch> --record` to see whether their valley "
+                   "changes lean deeper beyond the null (the second way through the gate)")
     if diverge or not open_deep:
         out.append("DIVERGE: draft a new node in an untried family " + (f"(e.g. {target}); " if target else "; ") +
-                   "research its literature first and record it with `lab lit add`")
+                   "prefer ideas that change starts or structure over selection and schedule tweaks; research its "
+                   "literature first and record it with `lab lit add`")
     return out
 
 

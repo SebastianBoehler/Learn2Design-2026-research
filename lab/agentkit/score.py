@@ -17,6 +17,7 @@ import numpy as np
 
 from . import backends as BK
 from . import curves as CV
+from . import gate as G
 from . import paths as P
 from . import recording as REC
 from . import runs as RU
@@ -180,6 +181,40 @@ def score(batch, at_s=None, cluster=None):
     lo, hi = CV.HS.boot_ci(vals)
     res.update(d=d, ci=[lo, hi], se=se, z=d / se, deeper=sum(x < 0 for x in vals), verdict=verdict(d, lo, hi, se))
     return res
+
+
+def score_horizons(batch, cluster=None):
+    """The default `lab score`: the stage's primary horizon (screen 1,200 s, confirm 1,800 s, r4 4 h; gate.py) at the
+    top level, every secondary horizon (the 300-s filter first among them) under `horizons`, and the gate without
+    basins (the CLI adds a recorded or computed basins split)."""
+    cluster, rs = batch_rows(batch, cluster)
+    stage, budget = rs[0]["stage"], int(rs[0]["budget"])
+    p = G.primary_s(stage, budget)
+    r = score(batch, None if p >= budget else p, cluster)
+    r["horizons"] = {str(h): score(batch, h, cluster) for h in G.also_s(stage, budget)}
+    r["primary_s"] = p
+    r["gate"] = G.decide(r, r["horizons"].get(str(G.FILTER_S)))
+    return r
+
+
+def short_line(r):
+    if r["d"] is None:
+        return f"  at {r['horizon_s']} s: no score ({r['verdict']})"
+    ci = f"CI {r['ci'][0]:+.3f} to {r['ci'][1]:+.3f}" if r["ci"][0] is not None else "no CI"
+    return (f"  at {r['horizon_s']} s: d = {r['d']:+.3f} ({ci}), noise SE {r['se']:.3f}, deeper on "
+            f"{r['deeper']}/{r['n_topologies']}, {r['verdict']}")
+
+
+def text_horizons(r):
+    """Primary horizon in full, then the secondary horizons, then the gate and label."""
+    lines = [text(r).replace(f"{r['batch']} (", f"{r['batch']} PRIMARY (", 1)]
+    hz = r.get("horizons") or {}
+    if hz:
+        lines.append("  secondary horizons (the 300-s read is a cheap filter, not the judge):")
+        lines += [short_line(x) for x in hz.values()]
+    if r.get("gate"):
+        lines += G.text(r["gate"])
+    return "\n".join(lines)
 
 
 def text(r):

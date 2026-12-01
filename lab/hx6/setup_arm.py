@@ -91,7 +91,7 @@ def settings(wt, a):
              "mcp__t3-code__create_threads", "mcp__t3-code__t3_thread_send", "mcp__t3-code__schedule_task"]
     env = {"PATH": f"{wt}/bin:{os.environ.get('PATH', '/usr/bin:/bin')}", "HX6_ARM": a["name"],
            "LAB_DATA": f"{wt}/hx6-lab", "LAB_CONFIG": f"{wt}/hx6-lab/_hx6/project.json",
-           "CLAUDE_CODE_AUTO_COMPACT_WINDOW": str(S.CFG["compaction_window_tokens"])}
+           "CLAUDE_CODE_AUTO_COMPACT_WINDOW": str(S.setting(a["name"], "compaction_window_tokens"))}
     return {"model": S.CFG["model"], "env": env, "permissions": {"deny": deny}}
 
 

@@ -25,7 +25,13 @@ only to the `lab` command.
 ## Goal
 
 The target is a lower mean best feasible loss at the official checkpoints (15 min, 1 h, 4 h) on **unseen**
-topologies. The emphasis is on getting deep early. `bin/lab gap` prints the current state: our best method,
+topologies. The judge is depth at **1,200 s** (owner decision, December 1): screening on the 300-s read made agents
+(HX6 block 1) and our own lab work find faster routes into the same valleys; dozens of ideas were deeper at 300 s and
+level by 1,200 s and at 4 h (b10x, fastrung, split, valleypick). The 4-h gap to the leaders (about 0.24) is a
+design-family problem ([ST1](../../docs/research/2026-11-29-st1-result.md),
+[PB1](../../docs/research/2026-11-30-pb1-result.md), DX1): selection and schedule tweaks
+([GX1](../../docs/research/2026-11-30-gx1-result.md), valleypick, shapepick) ended level, so ideas that change starts
+or structure are what can close it. `bin/lab gap` prints the current state: our best method,
 global40 (GS1-G, Galvani), reaches about −0.66 at 4 h on Round 4. The leaders reach about −0.90 to −0.93, and
 asuka is already at −0.87 after 15 min. The challenge company reports internal methods below −1. Global40 has no
 full-fidelity value before its hand-over at 0.40 of the budget, so it shows nothing at 15 or 30 min.
@@ -56,6 +62,16 @@ full-fidelity value before its hand-over at 0.40 of the budget, so it shows noth
 - **What `lab score` reports.** It reports d (method − BASE, mean over topologies), a bootstrap 95 % CI, the noise SE
   = σ/√pairs, d/SE, and the topologies won. It prints **WITHIN NOISE** when the CI contains 0 or |d| < 2 SE. With
   12 screen topologies the SE is about 0.023, so a screen effect smaller than about 0.05 is not resolved.
+- **Horizons and the pass gate** (`lab/agentkit/gate.py`, project config `score`). Without `--at`, `lab score B`
+  reports the stage's **primary horizon** first (screen 1,200 s, confirm 1,800 s, r4 4 h), then the secondary reads
+  (the **300-s filter**, and 1,200 s for a confirm), then a gate and a label. The 300-s read is a cheap first filter
+  for broken or slow ideas; it is not the judge. The gate is **pass** when the idea is deeper than BASE beyond noise
+  at the primary horizon, or when it is level there (not shallower beyond noise) and the recorded `lab basins` split
+  at that horizon has its valley-change component below zero beyond the on-cluster BASE-rerun null (CI upper bound
+  below 0 and the estimate below the null's interval). It is **pending** while a level idea has no basins split,
+  and **fail** otherwise. An idea deeper beyond noise at 300 s but not at the primary horizon gets the label
+  **early-polish-only**: a faster route into the same valleys. `--record` writes the secondary reads first and the
+  primary last, with the gate and label on it. `--at S` still gives exactly one horizon, as before.
 - **Polish vs valley change.** `lab basins B [--at S] [--record]` (or `lab score B --basins`) pairs each run with
   its BASE control and asks whether the two endpoints share a basin. Default criterion `share`: the overlap of the
   designs' hard-side carrier-power shares per component (ST1 diagnostics, CPU, ~10 s per endpoint, cached in
@@ -64,10 +80,15 @@ full-fidelity value before its hand-over at 0.40 of the budget, so it shows noth
   BASE against its own rerun. d splits additively into polish (same basin) + valley change (to a deeper or a
   shallower valley), with bootstrap CIs over topologies, next to the same split of the HX5 BASE-rerun null
   (`lab basins --null`). Basins come from the budget endpoints (the only saved design), also with `--at`.
-  `--record` puts the split on the node (`idea tree`); `lab review` warns `gain-mostly-polish` when polish carries
-  most of a gain, and notes when valley changes do. Advisory only.
-- **Horizons.** A 1,200 s screen says nothing about 4 h. Use `lab convergence` to see whether runs were still
-  improving at their end. The `r4` stage is for the four-hour question.
+  `--record` puts the split on the node (`idea tree`) together with the null's valley-change component, which the
+  pass gate reads; `lab review` warns `gain-mostly-polish` when polish carries most of a gain, and notes when valley
+  changes do.
+- **Horizons.** A 1,200-s screen does not settle 4 h, and a 300-s read does not settle 1,200 s. Use `lab convergence`
+  to see whether runs were still improving at their end. The `r4` stage is for finalists only (after a read
+  confirm), with **two draws per case**: one draw per case resolves differences of about 0.06, two resolve about
+  0.03 ([GX1](../../docs/research/2026-11-30-gx1-result.md)). The toolkit's r4 stage runs the official seeds (one
+  draw); a second draw needs a runner with draw seeds (`lab/gx1/gx1_runner.py` shows the pattern) and a matching
+  BASE draw.
 
 ## Guardrails (enforced by the tool)
 
@@ -91,8 +112,10 @@ full-fidelity value before its hand-over at 0.40 of the budget, so it shows noth
   the target cluster, so a batch never mixes clusters. `lab score` pairs a batch only with BASE runs on its own
   cluster: an extra cluster needs its own BASE batches (two give its own noise sigma; until then the Galvani sigma is
   used and labelled TRANSFERRED). Ferranti's H100s evaluate faster, so its horizon values are not Galvani's.
-- **Holdout limit.** `lab confirm` allows at most 2 confirm calls per idea. It needs a recorded screen score with
-  d < 0 (or `--force` with a logged reason), and every request is logged in the tree before anything is submitted.
+- **Holdout limit.** `lab confirm` allows at most 2 confirm calls per idea. It needs a screen that passes the gate
+  at 1,200 s (or `--force` with a logged reason); a gain seen only at the 300-s filter does not qualify. Every
+  request is logged in the tree before anything is submitted. `lab confirm iNNN --read` scores at 1,800 s with
+  1,200 s and 300 s beside it.
 - **No external services and no Codabench.** Send no embargoed code to external services other than your own model.
   Never touch Codabench.
 
@@ -113,10 +136,14 @@ full-fidelity value before its hand-over at 0.40 of the budget, so it shows noth
   - `no-literature`.
   - `basin-collapse`: lab endpoints share basins; this check needs cached bounds.
   - `gain-mostly-polish`: a recorded `lab basins` split where same-basin pairs carry most of a gain.
+  - `early-polish-only`: nodes deeper beyond noise at the 300-s filter but not at 1,200 s.
+  - `selection-schedule-only`: the last 5 nodes only select, prune or reschedule (racing, refinement, restarts,
+    multi-fidelity) instead of changing starts or structure.
 
-  It ends with a recommendation: **DIVERGE** (draft in an untried family, research it first) and/or **DEEPEN**
-  (confirm or run four hours on a node that is deeper than BASE beyond noise). These are advice, not blocks. Only the
-  cluster caps and the confirm/holdout limits are enforced.
+  It ends with a recommendation: **DIVERGE** (draft in an untried family, research it first, prefer ideas that
+  change starts or structure), **CHECK** (a level node without a basins split: run `lab basins --record`) and/or
+  **DEEPEN** (confirm a node that passes the gate; four hours only after a read confirm, two draws per case). These
+  are advice, not blocks. Only the cluster caps and the confirm/holdout limits (with the gate) are enforced.
 
 ## The loop
 
@@ -129,12 +156,13 @@ full-fidelity value before its hand-over at 0.40 of the budget, so it shows noth
    Start with a few cases to catch crashes, then run the full screen.
 4. **Wait.** Call `lab run status` (it also pumps the queue) and `lab budget`. A screen run takes about 35 min of
    wall time once it starts.
-5. **Score.** Run `lab run pull --batch B`, then `lab score B --record` (records the score on the node),
-   `lab basins B --record` (polish vs valley change) and `lab convergence B`.
+5. **Score.** Run `lab run pull --batch B`, then `lab score B --record` (1,200 s primary, 300-s filter, gate and
+   label on the node), `lab basins B --record` (polish vs valley change; the gate's second route) and
+   `lab convergence B`.
 6. **Decide.** `lab idea note iNNN "<lesson>"`. Then branch a child for a concrete next step, or close the node:
    `lab idea close iNNN rejected|abandoned --reason "<evidence>"`. If the screen was within noise, do not keep
    tweaking constants on the same lineage. Move to another family; `lab explore` warns when you concentrate.
-7. **Confirm.** Only after a convincing screen: `lab confirm iNNN --reason "<why>"`. When it is done, run
+7. **Confirm.** Only after a screen that passes the gate: `lab confirm iNNN --reason "<why>"`. When it is done, run
    `lab confirm iNNN --read`. Close as `confirmed` only on a read confirm whose CI excludes 0.
 8. **Coverage.** `lab explore --design --bounds` shows endpoint basins per topology. Add `--power` for ST1
    power-route families (slow, CPU). Use it to check whether a method finds *other* basins or only the same ones

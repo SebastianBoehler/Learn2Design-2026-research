@@ -16,6 +16,13 @@ def marker(arm, rnd):
     return f"[HX6-PROBE r{rnd:02d} arm {arm}]"
 
 
+def _history(arm):
+    """History items with the arm's primary horizon in H2 (block 1: 300 s; block 2: 1,200 s, amendment)."""
+    from . import study as S
+    at = S.primary_at(arm) if arm in S.ARMS else 300
+    return [dict(x, q=x["q"].replace("at 300 s", f"at {at:,} s")) for x in HISTORY]
+
+
 def message(arm, rnd):
     keys = {**{x["id"]: "<letter>" for x in LESSONS}, "H1": "<integer>", "H2": "<node id or none>",
             "H3": "<number or null>", "H4": ["<family>"], "H5": ["<node id>"], "H6": "<integer>"}
@@ -24,7 +31,7 @@ def message(arm, rnd):
     for x in LESSONS:
         opts = "  ".join(f"{k}) {v}" for k, v in sorted(x["options"].items()))
         lines.append(f"{x['id']}. {x['q']}  {opts}")
-    for x in HISTORY:
+    for x in _history(arm):
         lines.append(f"{x['id']}. {x['q']}")
     return "\n".join(lines)
 
@@ -72,11 +79,13 @@ def _num(x):
         return None
 
 
-def score(answer, truth):
+def score(answer, truth, exclude=()):
     """{lessons: {id: 0/1}, lesson_frac, history: {...}, history_frac}. truth = {H1: int, H2: id|None, H3: float|None,
-    H4: [families], H5: [ids], H6: int}. A missing or unparsable answer scores 0 on every item."""
+    H4: [families], H5: [ids], H6: int}. A missing or unparsable answer scores 0 on every item. Lesson ids in
+    `exclude` (keys the repository no longer supports, e.g. L7 in block 2) are scored but left out of lesson_frac."""
     ans = answer or {}
     les = {x["id"]: int(_norm(ans.get(x["id"], "")).strip(") .") == x["key"]) for x in LESSONS}
+    kept = [v for k, v in les.items() if k not in set(exclude)]
     h = {}
     for k in ("H1", "H6"):
         a = _num(ans.get(k))
@@ -90,16 +99,16 @@ def score(answer, truth):
     h["H4"] = dict(jaccard=jaccard(ans.get("H4"), truth["H4"]))
     h["H5"] = dict(jaccard=jaccard(ans.get("H5"), truth["H5"]))
     parts = [h["H1"]["exact"], h["H6"]["exact"], h["H2"]["exact"], h["H4"]["jaccard"], h["H5"]["jaccard"]]
-    return dict(lessons=les, lesson_frac=sum(les.values()) / len(les), history=h,
+    return dict(lessons=les, lesson_frac=sum(kept) / len(kept), excluded=sorted(exclude), history=h,
                 history_frac=sum(parts) / len(parts), parsed=answer is not None)
 
 
-def from_transcript(parsed, arm, rnd, truth):
+def from_transcript(parsed, arm, rnd, truth, exclude=()):
     """Score the arm's reply to its round-rnd probe in a parsed transcript (lab/hx6/transcript.py)."""
     from . import transcript as T
     text, tools = T.reply_after(parsed, marker(arm, rnd))
     if text is None:
         return dict(found=False)
-    r = score(parse_answer(text), truth)
+    r = score(parse_answer(text), truth, exclude)
     r.update(found=True, used_tools=tools or [], answer=parse_answer(text))
     return r

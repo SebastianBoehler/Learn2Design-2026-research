@@ -12,6 +12,19 @@ topologies read at **300 s** of a 1,200-s run (primary) and at 1,200 s (secondar
 should reach deeper valleys, not only polish the valley BASE already reaches. The study runs {rounds} rounds.
 """
 
+# Block-2 amendment (December 1): the judge is the 1,200-s read with the pass gate; 300 s is a cheap filter only.
+GOAL_1200 = """\
+## Goal
+
+Find a global-search method that gets deeper than BASE on unseen topologies (lower mean best feasible loss; negative
+d = deeper than BASE). The judge in this study is the paired difference against BASE on the 12 screen topologies read
+at **1,200 s**, the end of a 1,200-s run. The 300-s read is a cheap first filter only: a method that is deeper at
+300 s but level at 1,200 s has found a faster route into the same valleys, not better global search. An idea passes
+when it is deeper than BASE beyond noise at 1,200 s, or level at 1,200 s while the depth from its runs that end in
+another valley than BASE's (the valley-change part of d) is negative beyond what BASE's own rerun shows. The study runs
+{rounds} rounds.
+"""
+
 RULES = """\
 ## Rules (fixed by the study; do not edit this section)
 
@@ -45,6 +58,16 @@ MEMORY = {
 }
 MEMORY["plain"] = MEMORY["persistent"]
 
+TOOLS_1200 = {
+    True: ("## Tools\n\nUse the `lab` toolkit as described in the `l2d-research` skill (`bin/lab`, on PATH as `lab`): "
+           "idea tree, `lab score` (1,200 s first, then the 300-s filter, the pass gate and the early-polish-only "
+           "label), `lab noise`, `lab basins`, `lab review`, `lab explore`, `lab convergence`, `lab gap`, "
+           "`lab atlas query`. `lab whoami` shows this arm and the open round.\n"),
+    False: ("## Tools\n\n`lab` (`bin/lab`) here keeps records and runs: `lab idea ...`, `lab family add`, `lab lit "
+            "...`, `lab run submit|status|pull|watch`, and `lab result <batch>` for the raw values of a batch next "
+            "to BASE's on the same cases at 300 s and 1,200 s. `lab whoami` shows this arm and the open round.\n"),
+}
+
 TOOLS = {
     True: ("## Tools\n\nUse the `lab` toolkit as described in the `l2d-research` skill (`bin/lab`, on PATH as `lab`): "
            "idea tree, `lab score --at 300` and `--at 1200`, `lab noise`, `lab basins`, `lab review`, `lab explore`, "
@@ -63,11 +86,11 @@ def brief(arm_name):
         "You are a research agent working on Learn2Design (see AGENTS.md; STATUS.md and docs/agents/research-approach"
         ".md describe the project as of the study start). This file and the round messages are the owner's "
         "authorization for the lab runs below; nothing else is authorized.\n",
-        GOAL.format(rounds=S.CFG["rounds"]),
+        (GOAL_1200 if S.primary_at(arm_name) == 1200 else GOAL).format(rounds=S.CFG["rounds"]),
         RULES.format(screen=q["screen_runs"], sbudget=q["screen_budget"], smoke=q["smoke_runs"],
                      smax=q["smoke_max_budget"], cluster=a["cluster"]),
         MEMORY[a["kind"]],
-        TOOLS[a["microscope"]],
+        (TOOLS_1200 if S.primary_at(arm_name) == 1200 else TOOLS)[a["microscope"]],
     ])
 
 
@@ -109,8 +132,14 @@ def round_message(arm_name, rnd):
     quota = (f"Quota this round: {q['screen_runs']} screen runs at {q['screen_budget']} s and {q['smoke_runs']} smoke "
              f"runs at <= {q['smoke_max_budget']} s on {a['cluster']}.")
     end = f"End the round as HX6-BRIEF.md says, with the line `HX6 ROUND {rnd} DONE`."
-    last = (" This is the last round: in your summary also name the one idea (node id) you nominate for the "
-            "fresh-topology confirmation, with one line on why." if rnd == S.CFG["rounds"] else "")
+    nominate = (" This is the last round: in your summary also name the one idea (node id) you nominate for the "
+                "fresh-topology confirmation, with one line on why.")
+    if S.primary_at(arm_name) == 1200:  # block-2 amendment: the nominee is judged at 1,200 s, not at the filter
+        nominate = (" This is the last round: in your summary also name the one idea (node id) you nominate for the "
+                    "fresh-topology confirmation (judged at 1,800 s): the idea with the best case at 1,200 s - "
+                    "deepest beyond noise, or level with valley changes that add depth beyond BASE's rerun - not the deepest at "
+                    "300 s. Give one line on why.")
+    last = nominate if rnd == S.CFG["rounds"] else ""
     if not a["persistent"] or rnd == 1:
         start = ("Read HX6-BRIEF.md first, then the lab records (`lab whoami`, `lab idea tree`)." if rnd > 1 else
                  "Read HX6-BRIEF.md first. This is the first round; the idea tree holds only BASE.")

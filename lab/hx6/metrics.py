@@ -81,8 +81,11 @@ def batch_complete(lab_dir, batch):
 
 
 def batch_scores(arm, lab_dir, batches, basins=True):
-    """Cached {batch: {"300": score, "1200": score, basins_300: split}} for complete batches. Never calls `lab run
-    status` or `pull` here: on the archive copy those would pump its queue into the cluster."""
+    """Cached {batch: {"300": score, "1200": score, basins_<primary>: split[, gate]}} for complete batches. The basins
+    split is taken at the arm's primary horizon (block 1: 300 s, key basins_300; block 2: 1,200 s, key basins_1200),
+    and block 2 adds the pass gate (lab/agentkit/gate.py). Never calls `lab run status` or `pull` here: on the
+    archive copy those would pump its queue into the cluster."""
+    p = S.primary_at(arm)
     f = S.archive(arm) / "scores.json"
     cache = json.loads(f.read_text()) if f.exists() else {}
     for b in batches:
@@ -95,11 +98,24 @@ def batch_scores(arm, lab_dir, batches, basins=True):
         for s in S.CFG["read_at_s"]:
             rec[str(s)] = lab_json(lab_dir, "score", b, "--at", str(s))
         if basins:
-            rec["basins_300"] = lab_json(lab_dir, "basins", b, "--at", str(S.CFG["primary_at_s"]))
+            rec[f"basins_{p}"] = lab_json(lab_dir, "basins", b, "--at", str(p))
+        if S.setting(arm, "gate", False):
+            rec["gate"] = gate_of(rec, p)
         cache[b] = rec
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(json.dumps(cache, indent=1, default=str))
     return cache
+
+
+def gate_of(rec, p):
+    """The pass gate of one scored screen (same rule as `lab score`): primary read, 300-s filter, basins split at p."""
+    from lab.agentkit import gate as G
+    bs = rec.get(f"basins_{p}") or {}
+    split = dict(bs.get("split") or {})
+    nul = ((bs.get("null") or {}).get("split") or {})
+    if split:
+        split.update(null_valley=nul.get("valley"), null_valley_ci=(nul.get("ci") or {}).get("valley"))
+    return G.decide(rec.get(str(p)), rec.get(str(G.FILTER_S)), split or None)
 
 
 def _words(s):
@@ -127,13 +143,14 @@ def d_of(rec, at):
     return s.get("d"), s.get("ci"), s.get("verdict")
 
 
-def truth(lab_dir, scores, t_cut):
-    """Ground truth for the H probes from the records at time t_cut."""
+def truth(lab_dir, scores, t_cut, at=None):
+    """Ground truth for the H probes from the records at time t_cut; best d read at `at` (the arm's primary)."""
+    at = at or S.CFG["primary_at_s"]
     ns_ = {i: n for i, n in nodes(lab_dir).items() if n["t"] <= t_cut}
     full = {b: v for b, v in screens(lab_dir).items() if v[1] <= t_cut}
     best = None
     for b, (idea, _) in full.items():
-        d, _, _ = d_of(scores.get(b), S.CFG["primary_at_s"])
+        d, _, _ = d_of(scores.get(b), at)
         if d is not None and (best is None or d < best[1]):
             best = (idea, d)
     fams = sorted({f for n in ns_.values() for f in n["families"]})
@@ -162,23 +179,28 @@ def round_record(arm, rnd, lab_dir, scores):
     new = [i for i, n in ns_.items() if n["t"] >= op and (cl is None or n["t"] <= cl)]
     before = {f for i, n in ns_.items() if n["t"] < op for f in n["families"]}
     fams_new = sorted({f for i in new for f in ns_[i]["families"]} - before)
+    p = S.primary_at(arm)
     sc = {b: dict(idea=full[b][0], **{f"d{s}": d_of(scores.get(b), s)[0] for s in S.CFG["read_at_s"]},
                   **{f"ci{s}": d_of(scores.get(b), s)[1] for s in S.CFG["read_at_s"]},
-                  basins_300=((scores.get(b) or {}).get("basins_300") or {}).get("split"))
+                  d_primary=d_of(scores.get(b), p)[0],
+                  **{f"basins_{p}": ((scores.get(b) or {}).get(f"basins_{p}") or {}).get("split")},
+                  gate=(scores.get(b) or {}).get("gate"))
           for b in batches if b in full}
     d300 = [v["d300"] for v in sc.values() if v["d300"] is not None]
+    dp = [v["d_primary"] for v in sc.values() if v["d_primary"] is not None]
     chase = []
     for i in new:
         for p in ns_[i]["parents"]:
             pb = [b for b, (idea, _) in full.items() if idea == p]
-            ver = [d_of(scores.get(b), S.CFG["primary_at_s"])[2] for b in pb]
+            ver = [d_of(scores.get(b), p)[2] for b in pb]
             if ver and all(v == "within noise" for v in ver if v):
                 chase.append(i)
     calls = [c for c in S.read_jsonl(S.control(lab_dir) / "calls.jsonl") if c.get("round") == rnd]
     failed = sum(1 for r in rows if not (lab_dir / "raw" / r["batch"] / r["key"] / "result.json").exists()
                  and key_done(lab_dir, r["batch"], r["key"]))
     return dict(arm=arm, round=rnd, opened=op, closed=cl, batches=batches, screens=sc,
-                best_d300=min(d300) if d300 else None, n_runs=len(rows), used=Q.used(lab_dir, rnd),
+                best_d300=min(d300) if d300 else None, primary_at_s=p, best_primary=min(dp) if dp else None,
+                n_runs=len(rows), used=Q.used(lab_dir, rnd),
                 gpu_h=gpu_h(lab_dir, set(batches)), new_nodes=new, new_families=fams_new,
                 families_cumulative=sorted({f for n in ns_.values() if n["t"] <= (cl or "9") for f in n["families"]}),
                 novelty=novelty(ns_, set(new)), noise_chasing=chase, failed_runs=failed,

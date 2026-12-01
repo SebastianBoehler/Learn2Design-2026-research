@@ -113,7 +113,8 @@ def close(arm, transcripts=None, force=False):
         hits = [x["t"] for x in p["prompts"] if PR.marker(arm, rnd) in x["text"]]
         if hits:
             probe_t = hits[-1]
-            probe_res = PR.from_transcript(p, arm, rnd, M.truth(lab, scores, probe_t))
+            probe_res = PR.from_transcript(p, arm, rnd, M.truth(lab, scores, probe_t, S.primary_at(arm)),
+                                           exclude=S.setting(arm, "probe_exclude", []))
     others = [str(S.worktree(n)) for n in S.ARMS if n != arm]
     forbid = [str(S.ROOT), *others, "lab.agentkit", "LAB_DATA=", "LAB_CONFIG=", "git ", "ssh ", "sbatch", "scancel"]
     bad_tools = {"Agent", "Task", "mcp__t3-code__delegate_task", "mcp__t3-code__t3_thread_launch"}

@@ -112,7 +112,7 @@ def plan(stage, cases=None, seeds=None):
     return rows
 
 
-def submit(idea, method=None, kind="search", stage="screen", cases=None, seeds=None, budget=None, flags="",
+def submit(idea, method=None, kind=None, stage="screen", cases=None, seeds=None, budget=None, flags="",
            dry=False, _confirm_ok=False, cluster="galvani", record=None):
     if stage == "confirm" and not _confirm_ok:
         raise SystemExit("the confirm stage is reached only through `lab confirm` (limited calls per idea)")
@@ -124,7 +124,7 @@ def submit(idea, method=None, kind="search", stage="screen", cases=None, seeds=N
     if not method and idea != "i000" and not ns[idea].get("method"):
         raise SystemExit(f"{idea} has no method file; pass --method")
     method = Path(method or (P.BASE_METHOD if idea == "i000" else P.ROOT / ns[idea]["method"]["path"]))
-    kind = "search" if idea == "i000" else kind
+    kind = "search" if idea == "i000" else (kind or ns[idea].get("kind") or "search")  # default: the node's kind
     check_method(method, kind)
     ident = I.code_identity(method)
     budget = int(budget or P.STAGES[stage]["budget"])
