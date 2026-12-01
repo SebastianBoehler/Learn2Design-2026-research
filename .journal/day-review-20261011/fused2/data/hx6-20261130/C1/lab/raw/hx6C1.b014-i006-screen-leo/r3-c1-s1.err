@@ -1,0 +1,261 @@
+c1_earlywide_runner: tail 2R to prog 0.62; global-frac 0.27; method /leonardo_work/AIFAC_P02_1675/l2d/lab/runs/hx6C1.b014-i006-screen-leo/r3-c1-s1.earlywide/sw128e.py; RaceContext gains lowfi_compile_async/ready/wait
+hx5 prepare: False None s
+hx5 runner: optimizer seed 1 folded into racing rng and fresh starts; donor table 930c42d13e55 (1616 keys)
+UIFOProblem topology seed: 98591154
+Random seed: 1
+[lc16] warmup done: grad chunk 16, value chunk 32, fused K 32 rows 4/8 compiled in 226.9s
+UIFOProblem topology seed: 98591154
+/leonardo_work/AIFAC_P02_1675/l2d/lab/dff/src/differometor_fast/uifo.py:237: UserWarning: differometor_fast is verified on size-3 UIFO with 50 frequencies; got n_frequencies != 50
+  return patch_uifo_problem(prob, kind, share_core=share_core, carrier_refine=carrier_refine,
+/leonardo_work/AIFAC_P02_1675/l2d/lab/dff/src/differometor_fast/uifo.py:190: UserWarning: differometor_fast is verified for 1 carrier sweep row and 50 signal sweep rows; got 1 and 10
+  check_problem_scope(problem, allow_unverified)
+/leonardo_work/AIFAC_P02_1675/l2d/lab/dff/src/differometor_fast/uifo.py:202: UserWarning: differometor_fast is verified on size-3 UIFO with 50 frequencies; got n_frequencies != 50
+  core = make_eval_core(problem, kind, share_core, carrier_refine, core_refine, allow_unverified, engine,
+/leonardo_work/AIFAC_P02_1675/l2d/lab/dff/src/differometor_fast/uifo.py:132: UserWarning: differometor_fast is verified for 1 carrier sweep row and 50 signal sweep rows; got 1 and 10
+  check_problem_scope(problem, allow_unverified, kind)
+[  165.8s] sw128 rung 512 -0.01460051165957986
+[  195.5s] sw128 rung 256 -0.17654753553354546
+[  210.3s] sw128 rung 128 -0.21033739063486975
+[  239.4s] sw128 cut 40 -0.20766273753164888 0.5278257566544469
+[lc16] ct1 global phase ended: evals 20352, lowfi 89664, best -0.46188346569321037, handoff [-0.4619, -0.4545, -0.2076, -0.1872] distinct 16
+[lc16] main start: merit min -0.4619 median -0.1419, feasible 16/16
+[lc16] ct1 check prog 0.271: policy global best -0.4618834657052679 lead 0.2542897222330306 rows 8 archive 16 final False -> commit
+[lc16] commit check prog 0.271 step 1: rows [0, 1, 2, 3, 4, 5, 6, 7] best [-0.4619, -0.4545, -0.2076, -0.1872, -0.1797, -0.1765, -0.1599, -0.145]
+[lc16] tailwide: 8 lineages on the 8-row kernel until prog 0.62
+[lc16] tailwide cut prog 0.621 after 9024 steps: lineages [-0.4619, -0.5662, -0.3023, -0.2285, -0.4757, -0.2918, -0.3522, -0.4803] -> keep [1, 7, 4, 0]
+[lc16] fused step 64 prog 0.621 rows [-0.5662, -0.4803, -0.4757, -0.4619] lr 0.0881 best feasible -0.5662
+[lc16] fused step 128 prog 0.623 rows [-0.5662, -0.4803, -0.4757, -0.4619] lr 0.0878 best feasible -0.5662
+[lc16] fused step 160 prog 0.624 rows [-0.5662, -0.4803, -0.4757, -0.4619] lr 0.0877 best feasible -0.5662
+[lc16] fused step 224 prog 0.625 rows [-0.5662, -0.4803, -0.4757, -0.4619] lr 0.0874 best feasible -0.5662
+[lc16] fused step 256 prog 0.626 rows [-0.5662, -0.4937, -0.4757, -0.4619] lr 0.0873 best feasible -0.5662
+[lc16] fused step 320 prog 0.627 rows [-0.5662, -0.4937, -0.4757, -0.4619] lr 0.0870 best feasible -0.5662
+[lc16] fused step 352 prog 0.628 rows [-0.5662, -0.4937, -0.4757, -0.4619] lr 0.0869 best feasible -0.5662
+[lc16] fused step 416 prog 0.630 rows [-0.5662, -0.4937, -0.476, -0.4619] lr 0.0866 best feasible -0.5662
+[lc16] fused step 480 prog 0.631 rows [-0.5662, -0.4937, -0.476, -0.4619] lr 0.0863 best feasible -0.5662
+[lc16] fused step 512 prog 0.632 rows [-0.5662, -0.4937, -0.476, -0.4619] lr 0.0862 best feasible -0.5662
+[lc16] fused step 576 prog 0.633 rows [-0.5662, -0.4971, -0.476, -0.4619] lr 0.0859 best feasible -0.5662
+[lc16] fused step 608 prog 0.634 rows [-0.5662, -0.4971, -0.476, -0.4619] lr 0.0858 best feasible -0.5662
+[lc16] fused step 672 prog 0.636 rows [-0.5662, -0.4971, -0.4843, -0.4619] lr 0.0855 best feasible -0.5662
+[lc16] fused step 704 prog 0.636 rows [-0.5662, -0.4971, -0.4843, -0.4619] lr 0.0854 best feasible -0.5662
+[lc16] fused step 768 prog 0.638 rows [-0.5662, -0.5026, -0.4843, -0.4619] lr 0.0851 best feasible -0.5662
+[lc16] fused step 800 prog 0.638 rows [-0.5662, -0.5026, -0.4843, -0.4619] lr 0.0850 best feasible -0.5662
+[lc16] fused step 864 prog 0.640 rows [-0.5671, -0.5026, -0.4843, -0.4619] lr 0.0848 best feasible -0.5671
+[lc16] fused step 928 prog 0.641 rows [-0.5671, -0.5026, -0.4843, -0.4619] lr 0.0845 best feasible -0.5671
+[lc16] fused step 960 prog 0.642 rows [-0.5671, -0.5026, -0.4861, -0.4619] lr 0.0844 best feasible -0.5671
+[lc16] fused step 1024 prog 0.644 rows [-0.5671, -0.5026, -0.4861, -0.4619] lr 0.0841 best feasible -0.5671
+[lc16] fused step 1056 prog 0.644 rows [-0.5671, -0.5026, -0.4861, -0.4619] lr 0.0840 best feasible -0.5671
+[lc16] fused step 1120 prog 0.646 rows [-0.5671, -0.5026, -0.4861, -0.4619] lr 0.0837 best feasible -0.5671
+[lc16] fused step 1152 prog 0.646 rows [-0.5671, -0.5026, -0.4861, -0.4619] lr 0.0836 best feasible -0.5671
+[lc16] fused step 1216 prog 0.648 rows [-0.5671, -0.5026, -0.4861, -0.4619] lr 0.0833 best feasible -0.5671
+[lc16] fused step 1280 prog 0.649 rows [-0.5671, -0.5026, -0.4861, -0.4619] lr 0.0830 best feasible -0.5671
+[lc16] fused step 1312 prog 0.650 rows [-0.5713, -0.5026, -0.4861, -0.4619] lr 0.0829 best feasible -0.5713
+[lc16] fused step 1376 prog 0.652 rows [-0.5713, -0.5026, -0.4884, -0.4619] lr 0.0826 best feasible -0.5713
+[lc16] fused step 1408 prog 0.652 rows [-0.5713, -0.5026, -0.4884, -0.4619] lr 0.0825 best feasible -0.5713
+[lc16] fused step 1472 prog 0.654 rows [-0.5713, -0.5026, -0.4884, -0.4619] lr 0.0823 best feasible -0.5713
+[lc16] fused step 1504 prog 0.655 rows [-0.5713, -0.5026, -0.4884, -0.4619] lr 0.0821 best feasible -0.5713
+[lc16] fused step 1568 prog 0.656 rows [-0.5713, -0.5026, -0.4884, -0.4619] lr 0.0819 best feasible -0.5713
+[lc16] fused step 1600 prog 0.657 rows [-0.5713, -0.5026, -0.4884, -0.4619] lr 0.0817 best feasible -0.5713
+[lc16] fused step 1664 prog 0.658 rows [-0.5713, -0.5026, -0.4884, -0.4619] lr 0.0815 best feasible -0.5713
+[lc16] fused step 1728 prog 0.660 rows [-0.5713, -0.5026, -0.4884, -0.4619] lr 0.0812 best feasible -0.5713
+[lc16] fused step 1760 prog 0.660 rows [-0.5713, -0.5026, -0.4884, -0.4619] lr 0.0811 best feasible -0.5713
+[lc16] fused step 1824 prog 0.662 rows [-0.5713, -0.5026, -0.4884, -0.4619] lr 0.0808 best feasible -0.5713
+[lc16] fused step 1856 prog 0.663 rows [-0.5713, -0.5026, -0.4889, -0.4619] lr 0.0807 best feasible -0.5713
+[lc16] fused step 1920 prog 0.664 rows [-0.5713, -0.5026, -0.4889, -0.4619] lr 0.0804 best feasible -0.5713
+[lc16] fused step 1952 prog 0.665 rows [-0.5725, -0.5079, -0.4889, -0.4619] lr 0.0803 best feasible -0.5725
+[lc16] fused step 2016 prog 0.666 rows [-0.5725, -0.5079, -0.4889, -0.4619] lr 0.0800 best feasible -0.5725
+[lc16] fused step 2080 prog 0.668 rows [-0.5725, -0.5079, -0.4889, -0.4619] lr 0.0797 best feasible -0.5725
+[lc16] fused step 2112 prog 0.669 rows [-0.5725, -0.5079, -0.4889, -0.4619] lr 0.0796 best feasible -0.5725
+[lc16] fused step 2176 prog 0.670 rows [-0.5725, -0.5079, -0.4889, -0.4619] lr 0.0793 best feasible -0.5725
+[lc16] fused step 2208 prog 0.671 rows [-0.5725, -0.5079, -0.4889, -0.4619] lr 0.0792 best feasible -0.5725
+[lc16] fused step 2272 prog 0.672 rows [-0.5725, -0.5079, -0.4889, -0.4619] lr 0.0789 best feasible -0.5725
+[lc16] fused step 2304 prog 0.673 rows [-0.5725, -0.5079, -0.4889, -0.4619] lr 0.0788 best feasible -0.5725
+[lc16] fused step 2368 prog 0.674 rows [-0.5725, -0.5079, -0.4889, -0.4619] lr 0.0785 best feasible -0.5725
+[lc16] fused step 2400 prog 0.675 rows [-0.5725, -0.5079, -0.4889, -0.4619] lr 0.0784 best feasible -0.5725
+[lc16] fused step 2464 prog 0.677 rows [-0.573, -0.5079, -0.4889, -0.4619] lr 0.0781 best feasible -0.5730
+[lc16] fused step 2528 prog 0.678 rows [-0.573, -0.5079, -0.4889, -0.4619] lr 0.0779 best feasible -0.5730
+[lc16] fused step 2560 prog 0.679 rows [-0.573, -0.5079, -0.4889, -0.4619] lr 0.0777 best feasible -0.5730
+[lc16] fused step 2624 prog 0.680 rows [-0.573, -0.5079, -0.4889, -0.4619] lr 0.0775 best feasible -0.5730
+[lc16] fused step 2656 prog 0.681 rows [-0.5744, -0.5092, -0.4889, -0.4619] lr 0.0774 best feasible -0.5744
+[lc16] fused step 2720 prog 0.682 rows [-0.5744, -0.5092, -0.4889, -0.4619] lr 0.0771 best feasible -0.5744
+[lc16] fused step 2752 prog 0.683 rows [-0.5744, -0.5092, -0.4889, -0.4619] lr 0.0770 best feasible -0.5744
+[lc16] fused step 2816 prog 0.685 rows [-0.5744, -0.5092, -0.4889, -0.4619] lr 0.0767 best feasible -0.5744
+[lc16] fused step 2880 prog 0.686 rows [-0.5744, -0.5092, -0.4889, -0.4619] lr 0.0764 best feasible -0.5744
+[lc16] fused step 2912 prog 0.687 rows [-0.5744, -0.5092, -0.4889, -0.4619] lr 0.0763 best feasible -0.5744
+[lc16] fused step 2976 prog 0.688 rows [-0.5744, -0.5092, -0.4889, -0.4619] lr 0.0760 best feasible -0.5744
+[lc16] fused step 3008 prog 0.689 rows [-0.5744, -0.5092, -0.4889, -0.4619] lr 0.0759 best feasible -0.5744
+[lc16] fused step 3072 prog 0.690 rows [-0.5764, -0.5092, -0.4932, -0.4619] lr 0.0756 best feasible -0.5764
+[lc16] fused step 3104 prog 0.691 rows [-0.5764, -0.5092, -0.4932, -0.4619] lr 0.0755 best feasible -0.5764
+[lc16] fused step 3168 prog 0.693 rows [-0.5764, -0.5092, -0.4932, -0.4619] lr 0.0753 best feasible -0.5764
+[lc16] fused step 3200 prog 0.693 rows [-0.5764, -0.5092, -0.4932, -0.4619] lr 0.0751 best feasible -0.5764
+[lc16] fused step 3264 prog 0.695 rows [-0.5764, -0.5092, -0.4932, -0.4619] lr 0.0749 best feasible -0.5764
+[lc16] fused step 3328 prog 0.696 rows [-0.5777, -0.5092, -0.4932, -0.4619] lr 0.0746 best feasible -0.5777
+[lc16] fused step 3360 prog 0.697 rows [-0.5777, -0.5092, -0.4932, -0.4619] lr 0.0745 best feasible -0.5777
+[lc16] fused step 3424 prog 0.698 rows [-0.5777, -0.5092, -0.4932, -0.4619] lr 0.0742 best feasible -0.5777
+[lc16] fused step 3456 prog 0.699 rows [-0.5777, -0.5092, -0.4932, -0.4619] lr 0.0741 best feasible -0.5777
+[lc16] fused step 3520 prog 0.701 rows [-0.5777, -0.5092, -0.4932, -0.4619] lr 0.0738 best feasible -0.5777
+[lc16] fused step 3552 prog 0.701 rows [-0.5777, -0.5092, -0.4932, -0.4619] lr 0.0737 best feasible -0.5777
+[lc16] fused step 3616 prog 0.703 rows [-0.5888, -0.5092, -0.4932, -0.4619] lr 0.0734 best feasible -0.5888
+[lc16] fused step 3680 prog 0.704 rows [-0.5888, -0.5092, -0.4932, -0.4619] lr 0.0732 best feasible -0.5888
+[lc16] fused step 3712 prog 0.705 rows [-0.5888, -0.5092, -0.4932, -0.4619] lr 0.0730 best feasible -0.5888
+[lc16] fused step 3776 prog 0.707 rows [-0.5888, -0.5092, -0.4932, -0.4619] lr 0.0728 best feasible -0.5888
+[lc16] fused step 3808 prog 0.707 rows [-0.5888, -0.5092, -0.4932, -0.4619] lr 0.0726 best feasible -0.5888
+[lc16] fused step 3872 prog 0.709 rows [-0.5888, -0.5092, -0.4932, -0.4619] lr 0.0724 best feasible -0.5888
+[lc16] fused step 3904 prog 0.709 rows [-0.5888, -0.5092, -0.4932, -0.4619] lr 0.0722 best feasible -0.5888
+[lc16] fused step 3968 prog 0.711 rows [-0.5888, -0.5092, -0.4932, -0.4619] lr 0.0720 best feasible -0.5888
+[lc16] fused step 4000 prog 0.712 rows [-0.5888, -0.5092, -0.4932, -0.4619] lr 0.0718 best feasible -0.5888
+[lc16] fused step 4064 prog 0.713 rows [-0.5888, -0.5092, -0.4932, -0.4619] lr 0.0716 best feasible -0.5888
+[lc16] fused step 4128 prog 0.714 rows [-0.5888, -0.5092, -0.4932, -0.4619] lr 0.0713 best feasible -0.5888
+[lc16] fused step 4160 prog 0.715 rows [-0.5888, -0.5092, -0.4932, -0.4619] lr 0.0712 best feasible -0.5888
+[lc16] fused step 4224 prog 0.717 rows [-0.5888, -0.5092, -0.4932, -0.4619] lr 0.0709 best feasible -0.5888
+[lc16] fused step 4256 prog 0.717 rows [-0.5888, -0.5092, -0.4932, -0.4619] lr 0.0708 best feasible -0.5888
+[lc16] fused step 4320 prog 0.719 rows [-0.5888, -0.5092, -0.4932, -0.4619] lr 0.0705 best feasible -0.5888
+[lc16] fused step 4352 prog 0.720 rows [-0.5888, -0.5092, -0.4932, -0.4619] lr 0.0704 best feasible -0.5888
+[lc16] fused step 4416 prog 0.721 rows [-0.5888, -0.5092, -0.4932, -0.4619] lr 0.0701 best feasible -0.5888
+[lc16] fused step 4480 prog 0.722 rows [-0.5888, -0.5092, -0.4932, -0.4619] lr 0.0699 best feasible -0.5888
+[lc16] fused step 4512 prog 0.723 rows [-0.5888, -0.5092, -0.4932, -0.4619] lr 0.0698 best feasible -0.5888
+[lc16] fused step 4576 prog 0.725 rows [-0.5888, -0.5092, -0.4932, -0.4619] lr 0.0695 best feasible -0.5888
+[lc16] fused step 4608 prog 0.725 rows [-0.5888, -0.5092, -0.4932, -0.4619] lr 0.0694 best feasible -0.5888
+[lc16] fused step 4672 prog 0.727 rows [-0.5888, -0.5092, -0.4932, -0.4619] lr 0.0691 best feasible -0.5888
+[lc16] fused step 4704 prog 0.728 rows [-0.5888, -0.5092, -0.4932, -0.4619] lr 0.0690 best feasible -0.5888
+[lc16] fused step 4768 prog 0.729 rows [-0.5888, -0.5092, -0.4932, -0.4699] lr 0.0687 best feasible -0.5888
+[lc16] fused step 4800 prog 0.730 rows [-0.5888, -0.5092, -0.4932, -0.4699] lr 0.0686 best feasible -0.5888
+[lc16] fused step 4864 prog 0.731 rows [-0.5888, -0.5092, -0.4932, -0.4699] lr 0.0683 best feasible -0.5888
+[lc16] fused step 4928 prog 0.733 rows [-0.5888, -0.5092, -0.4932, -0.4699] lr 0.0680 best feasible -0.5888
+[lc16] fused step 4960 prog 0.733 rows [-0.5888, -0.5092, -0.4932, -0.4699] lr 0.0679 best feasible -0.5888
+[lc16] fused step 5024 prog 0.735 rows [-0.5888, -0.5092, -0.4932, -0.4699] lr 0.0677 best feasible -0.5888
+[lc16] fused step 5056 prog 0.736 rows [-0.5888, -0.5162, -0.4932, -0.4699] lr 0.0675 best feasible -0.5888
+[lc16] fused step 5120 prog 0.737 rows [-0.5888, -0.5162, -0.4932, -0.4699] lr 0.0673 best feasible -0.5888
+[lc16] fused step 5152 prog 0.738 rows [-0.5888, -0.5162, -0.4932, -0.4699] lr 0.0671 best feasible -0.5888
+[lc16] fused step 5216 prog 0.739 rows [-0.5888, -0.5162, -0.4932, -0.4699] lr 0.0669 best feasible -0.5888
+[lc16] fused step 5280 prog 0.741 rows [-0.5888, -0.5162, -0.4932, -0.4731] lr 0.0666 best feasible -0.5888
+[lc16] fused step 5312 prog 0.741 rows [-0.5888, -0.5162, -0.4932, -0.4748] lr 0.0665 best feasible -0.5888
+[lc16] fused step 5376 prog 0.743 rows [-0.5888, -0.5162, -0.4976, -0.4748] lr 0.0662 best feasible -0.5888
+[lc16] fused step 5408 prog 0.744 rows [-0.5888, -0.5162, -0.4976, -0.4839] lr 0.0661 best feasible -0.5888
+[lc16] fused step 5472 prog 0.745 rows [-0.5888, -0.5162, -0.4991, -0.4839] lr 0.0658 best feasible -0.5888
+[lc16] fused step 5504 prog 0.746 rows [-0.5888, -0.5162, -0.4991, -0.4839] lr 0.0657 best feasible -0.5888
+[lc16] fused step 5568 prog 0.747 rows [-0.5888, -0.5162, -0.4991, -0.4839] lr 0.0654 best feasible -0.5888
+[lc16] fused step 5600 prog 0.748 rows [-0.5888, -0.5162, -0.4991, -0.4839] lr 0.0653 best feasible -0.5888
+[lc16] fused step 5664 prog 0.750 rows [-0.5888, -0.5162, -0.4991, -0.4839] lr 0.0650 best feasible -0.5888
+[lc16] solo prog 0.750 step 5664: lineages [-0.5888, -0.5162, -0.4991, -0.4839] + 4 annealing clones
+[lc16] fused step 5728 prog 0.751 rows [-0.5888, -0.5162, -0.4991, -0.4839, -0.5888, -0.5162, -0.4991, -0.4839] lr 0.0646 best feasible -0.5888
+[lc16] fused step 5760 prog 0.753 rows [-0.5888, -0.5162, -0.4991, -0.4839, -0.5888, -0.5162, -0.4991, -0.4839] lr 0.0644 best feasible -0.5888
+[lc16] fused step 5824 prog 0.755 rows [-0.6029, -0.5162, -0.4991, -0.4839, -0.5888, -0.5162, -0.4993, -0.4839] lr 0.0640 best feasible -0.6029
+[lc16] fused step 5856 prog 0.756 rows [-0.6165, -0.5162, -0.4991, -0.4839, -0.5888, -0.5162, -0.4993, -0.4839] lr 0.0637 best feasible -0.6165
+[lc16] fused step 5920 prog 0.759 rows [-0.6165, -0.5162, -0.4991, -0.4839, -0.5888, -0.5162, -0.4993, -0.4839] lr 0.0633 best feasible -0.6165
+[lc16] fused step 5952 prog 0.760 rows [-0.6165, -0.5162, -0.5004, -0.4839, -0.5888, -0.5162, -0.5028, -0.4839] lr 0.0631 best feasible -0.6165
+[lc16] fused step 6016 prog 0.763 rows [-0.6165, -0.5162, -0.5004, -0.4839, -0.5888, -0.5162, -0.5028, -0.4839] lr 0.0626 best feasible -0.6165
+[lc16] fused step 6080 prog 0.765 rows [-0.6165, -0.5162, -0.5004, -0.4839, -0.5888, -0.5162, -0.5028, -0.4839] lr 0.0622 best feasible -0.6165
+[lc16] fused step 6112 prog 0.766 rows [-0.6165, -0.5162, -0.5004, -0.4839, -0.5888, -0.5162, -0.5028, -0.4839] lr 0.0620 best feasible -0.6165
+[lc16] fused step 6176 prog 0.769 rows [-0.6165, -0.5162, -0.5004, -0.4839, -0.5888, -0.5162, -0.5028, -0.4839] lr 0.0615 best feasible -0.6165
+[lc16] fused step 6208 prog 0.770 rows [-0.6165, -0.5162, -0.5004, -0.4839, -0.5888, -0.5162, -0.5028, -0.4839] lr 0.0613 best feasible -0.6165
+[lc16] fused step 6272 prog 0.772 rows [-0.6165, -0.5165, -0.5004, -0.4839, -0.6028, -0.5162, -0.5028, -0.4839] lr 0.0609 best feasible -0.6165
+[lc16] fused step 6304 prog 0.774 rows [-0.6165, -0.5165, -0.5004, -0.4839, -0.6028, -0.5162, -0.5028, -0.4839] lr 0.0606 best feasible -0.6165
+[lc16] fused step 6368 prog 0.776 rows [-0.6165, -0.5165, -0.5004, -0.4839, -0.6028, -0.5162, -0.5028, -0.4839] lr 0.0602 best feasible -0.6165
+[lc16] fused step 6400 prog 0.777 rows [-0.6165, -0.5165, -0.5004, -0.4839, -0.6028, -0.5162, -0.5028, -0.4839] lr 0.0600 best feasible -0.6165
+[lc16] fused step 6464 prog 0.780 rows [-0.6165, -0.5165, -0.5004, -0.4839, -0.6028, -0.5162, -0.5028, -0.4839] lr 0.0595 best feasible -0.6165
+[lc16] fused step 6528 prog 0.782 rows [-0.6165, -0.5165, -0.5004, -0.4839, -0.6028, -0.5162, -0.5028, -0.4839] lr 0.0591 best feasible -0.6165
+[lc16] fused step 6560 prog 0.783 rows [-0.6165, -0.5165, -0.5004, -0.4839, -0.6028, -0.5162, -0.5028, -0.4839] lr 0.0589 best feasible -0.6165
+[lc16] fused step 6624 prog 0.786 rows [-0.6165, -0.5165, -0.5005, -0.4839, -0.6028, -0.5162, -0.5028, -0.4839] lr 0.0584 best feasible -0.6165
+[lc16] fused step 6656 prog 0.787 rows [-0.6165, -0.5165, -0.5005, -0.4839, -0.6028, -0.5162, -0.5028, -0.4839] lr 0.0582 best feasible -0.6165
+[lc16] fused step 6720 prog 0.790 rows [-0.6165, -0.5165, -0.5005, -0.4839, -0.6028, -0.5162, -0.5035, -0.4839] lr 0.0578 best feasible -0.6165
+[lc16] fused step 6752 prog 0.791 rows [-0.6165, -0.5165, -0.5005, -0.4839, -0.6028, -0.5162, -0.5035, -0.4839] lr 0.0575 best feasible -0.6165
+[lc16] fused step 6816 prog 0.793 rows [-0.6165, -0.5165, -0.5005, -0.4839, -0.6028, -0.5162, -0.5111, -0.4839] lr 0.0571 best feasible -0.6165
+[lc16] fused step 6880 prog 0.796 rows [-0.6165, -0.5165, -0.5005, -0.4839, -0.6028, -0.5166, -0.5111, -0.4839] lr 0.0567 best feasible -0.6165
+[lc16] fused step 6912 prog 0.797 rows [-0.6165, -0.5165, -0.5005, -0.4839, -0.6028, -0.5166, -0.5111, -0.4839] lr 0.0564 best feasible -0.6165
+[lc16] fused step 6976 prog 0.799 rows [-0.6165, -0.5165, -0.5005, -0.4839, -0.6188, -0.5218, -0.5111, -0.4839] lr 0.0560 best feasible -0.6188
+[lc16] fused step 7008 prog 0.801 rows [-0.6165, -0.5165, -0.5005, -0.4839, -0.6188, -0.5218, -0.5111, -0.4839] lr 0.0558 best feasible -0.6188
+[lc16] fused step 7072 prog 0.803 rows [-0.6165, -0.5165, -0.5005, -0.4839, -0.6188, -0.5218, -0.5111, -0.4839] lr 0.0553 best feasible -0.6188
+[lc16] fused step 7104 prog 0.804 rows [-0.6165, -0.5165, -0.5005, -0.4839, -0.6188, -0.5218, -0.5111, -0.4839] lr 0.0551 best feasible -0.6188
+[lc16] fused step 7168 prog 0.807 rows [-0.6165, -0.5176, -0.5009, -0.4864, -0.6188, -0.5218, -0.5111, -0.4839] lr 0.0547 best feasible -0.6188
+[lc16] fused step 7200 prog 0.808 rows [-0.6165, -0.5176, -0.5009, -0.4864, -0.6188, -0.5218, -0.5111, -0.4839] lr 0.0544 best feasible -0.6188
+[lc16] fused step 7264 prog 0.810 rows [-0.6165, -0.5176, -0.5009, -0.4864, -0.6188, -0.5218, -0.5111, -0.4839] lr 0.0540 best feasible -0.6188
+[lc16] fused step 7328 prog 0.813 rows [-0.6165, -0.5176, -0.5009, -0.4875, -0.6188, -0.5218, -0.5111, -0.4839] lr 0.0536 best feasible -0.6188
+[lc16] fused step 7360 prog 0.814 rows [-0.6165, -0.5176, -0.5009, -0.4875, -0.6188, -0.5218, -0.5111, -0.4839] lr 0.0533 best feasible -0.6188
+[lc16] fused step 7424 prog 0.817 rows [-0.6165, -0.5176, -0.5052, -0.4875, -0.6188, -0.5218, -0.5111, -0.4839] lr 0.0529 best feasible -0.6188
+[lc16] fused step 7456 prog 0.818 rows [-0.6165, -0.5176, -0.5052, -0.4875, -0.6188, -0.5275, -0.5111, -0.4866] lr 0.0527 best feasible -0.6188
+[lc16] fused step 7520 prog 0.820 rows [-0.6165, -0.5176, -0.5052, -0.4875, -0.6188, -0.5334, -0.5111, -0.4868] lr 0.0522 best feasible -0.6188
+[lc16] fused step 7552 prog 0.822 rows [-0.6165, -0.5176, -0.5052, -0.4875, -0.6188, -0.5334, -0.5111, -0.4868] lr 0.0520 best feasible -0.6188
+[lc16] fused step 7616 prog 0.824 rows [-0.6165, -0.5176, -0.5052, -0.4888, -0.6188, -0.5334, -0.5111, -0.4965] lr 0.0516 best feasible -0.6188
+[lc16] fused step 7680 prog 0.826 rows [-0.6165, -0.5176, -0.5052, -0.4888, -0.6188, -0.5334, -0.5111, -0.4965] lr 0.0511 best feasible -0.6188
+[lc16] fused step 7712 prog 0.828 rows [-0.6165, -0.5176, -0.5052, -0.4888, -0.6188, -0.5334, -0.5111, -0.4965] lr 0.0509 best feasible -0.6188
+[lc16] fused step 7776 prog 0.830 rows [-0.6165, -0.5176, -0.5052, -0.4888, -0.6188, -0.5334, -0.5111, -0.4965] lr 0.0505 best feasible -0.6188
+[lc16] fused step 7808 prog 0.831 rows [-0.6165, -0.5251, -0.5052, -0.4888, -0.6188, -0.5334, -0.5111, -0.4965] lr 0.0502 best feasible -0.6188
+[lc16] fused step 7872 prog 0.834 rows [-0.6165, -0.5251, -0.5052, -0.4927, -0.6188, -0.5334, -0.5111, -0.4965] lr 0.0498 best feasible -0.6188
+[lc16] fused step 7904 prog 0.835 rows [-0.6165, -0.5251, -0.5052, -0.4927, -0.6188, -0.5334, -0.5124, -0.4965] lr 0.0496 best feasible -0.6188
+[lc16] fused step 7968 prog 0.838 rows [-0.6201, -0.5251, -0.5052, -0.4927, -0.6188, -0.5368, -0.5124, -0.4965] lr 0.0491 best feasible -0.6201
+[lc16] fused step 8000 prog 0.839 rows [-0.6201, -0.5251, -0.5052, -0.4927, -0.619, -0.5368, -0.5124, -0.4965] lr 0.0489 best feasible -0.6201
+[lc16] fused step 8064 prog 0.841 rows [-0.6201, -0.5251, -0.5052, -0.4927, -0.619, -0.5368, -0.5124, -0.4965] lr 0.0485 best feasible -0.6201
+[lc16] fused step 8128 prog 0.844 rows [-0.6211, -0.5251, -0.5052, -0.4927, -0.619, -0.5368, -0.5124, -0.4965] lr 0.0480 best feasible -0.6211
+[lc16] fused step 8160 prog 0.845 rows [-0.6211, -0.5251, -0.5052, -0.4927, -0.619, -0.5384, -0.5124, -0.4965] lr 0.0478 best feasible -0.6211
+[lc16] fused step 8224 prog 0.847 rows [-0.6211, -0.5274, -0.5067, -0.4927, -0.6287, -0.5384, -0.5124, -0.4965] lr 0.0473 best feasible -0.6287
+[lc16] fused step 8256 prog 0.849 rows [-0.6211, -0.5274, -0.5067, -0.4927, -0.6287, -0.5384, -0.5124, -0.4965] lr 0.0471 best feasible -0.6287
+[lc16] fused step 8320 prog 0.851 rows [-0.6211, -0.5325, -0.5067, -0.4936, -0.6287, -0.5384, -0.5124, -0.4965] lr 0.0467 best feasible -0.6287
+[lc16] fused step 8352 prog 0.852 rows [-0.6211, -0.5325, -0.5067, -0.4936, -0.6287, -0.5384, -0.5151, -0.4965] lr 0.0464 best feasible -0.6287
+[lc16] fused step 8416 prog 0.855 rows [-0.6211, -0.5325, -0.5067, -0.4936, -0.6336, -0.5384, -0.5151, -0.4965] lr 0.0460 best feasible -0.6336
+[lc16] fused step 8480 prog 0.857 rows [-0.6211, -0.5325, -0.5067, -0.4968, -0.6336, -0.5384, -0.5151, -0.4965] lr 0.0455 best feasible -0.6336
+[lc16] fused step 8512 prog 0.859 rows [-0.6211, -0.5325, -0.5067, -0.4968, -0.6336, -0.5384, -0.5151, -0.4965] lr 0.0453 best feasible -0.6336
+[lc16] fused step 8576 prog 0.861 rows [-0.6331, -0.5366, -0.5073, -0.4968, -0.6336, -0.5384, -0.5165, -0.4965] lr 0.0449 best feasible -0.6336
+[lc16] fused step 8608 prog 0.862 rows [-0.6331, -0.5366, -0.5073, -0.4968, -0.6336, -0.5384, -0.5165, -0.4965] lr 0.0447 best feasible -0.6336
+[lc16] fused step 8672 prog 0.865 rows [-0.6331, -0.5366, -0.5073, -0.4968, -0.6336, -0.5384, -0.5165, -0.4991] lr 0.0442 best feasible -0.6336
+[lc16] fused step 8704 prog 0.866 rows [-0.6331, -0.5366, -0.5089, -0.4968, -0.6336, -0.5384, -0.5165, -0.4991] lr 0.0440 best feasible -0.6336
+[lc16] fused step 8768 prog 0.869 rows [-0.6331, -0.5366, -0.5089, -0.5, -0.6345, -0.5384, -0.5193, -0.4991] lr 0.0435 best feasible -0.6345
+[lc16] fused step 8800 prog 0.870 rows [-0.6331, -0.5366, -0.5089, -0.5, -0.6384, -0.5384, -0.5193, -0.4991] lr 0.0433 best feasible -0.6384
+[lc16] fused step 8864 prog 0.872 rows [-0.6331, -0.5366, -0.5089, -0.5, -0.6384, -0.5384, -0.5193, -0.4991] lr 0.0429 best feasible -0.6384
+[lc16] fused step 8928 prog 0.875 rows [-0.6331, -0.5366, -0.5111, -0.5, -0.6384, -0.5384, -0.5193, -0.4991] lr 0.0424 best feasible -0.6384
+[lc16] fused step 8960 prog 0.876 rows [-0.6331, -0.5366, -0.5141, -0.5, -0.6384, -0.5384, -0.5193, -0.4991] lr 0.0422 best feasible -0.6384
+[lc16] fused step 9024 prog 0.879 rows [-0.6331, -0.5366, -0.5141, -0.5, -0.6411, -0.5384, -0.5193, -0.4991] lr 0.0418 best feasible -0.6411
+[lc16] fused step 9056 prog 0.880 rows [-0.6331, -0.5366, -0.5141, -0.5, -0.6411, -0.5384, -0.5193, -0.5035] lr 0.0415 best feasible -0.6411
+[lc16] fused step 9120 prog 0.882 rows [-0.6331, -0.5366, -0.5141, -0.5, -0.6411, -0.5384, -0.5193, -0.5079] lr 0.0411 best feasible -0.6411
+[lc16] fused step 9152 prog 0.883 rows [-0.6356, -0.5366, -0.5141, -0.5, -0.6411, -0.539, -0.5193, -0.5079] lr 0.0409 best feasible -0.6411
+[lc16] fused step 9216 prog 0.886 rows [-0.6356, -0.5366, -0.5141, -0.5, -0.6411, -0.539, -0.5204, -0.5079] lr 0.0404 best feasible -0.6411
+[lc16] fused step 9280 prog 0.888 rows [-0.6356, -0.5366, -0.5158, -0.5, -0.6411, -0.5432, -0.5204, -0.5079] lr 0.0400 best feasible -0.6411
+[lc16] fused step 9312 prog 0.890 rows [-0.6356, -0.5396, -0.5158, -0.5, -0.6411, -0.5432, -0.5215, -0.5079] lr 0.0397 best feasible -0.6411
+[lc16] fused step 9376 prog 0.892 rows [-0.6356, -0.5396, -0.5158, -0.5, -0.6411, -0.5432, -0.5215, -0.5079] lr 0.0393 best feasible -0.6411
+[lc16] fused step 9408 prog 0.893 rows [-0.6356, -0.5396, -0.5158, -0.5, -0.6435, -0.5432, -0.5215, -0.5079] lr 0.0391 best feasible -0.6435
+[lc16] fused step 9472 prog 0.896 rows [-0.6356, -0.5396, -0.5158, -0.5, -0.6435, -0.5432, -0.5215, -0.5079] lr 0.0386 best feasible -0.6435
+[lc16] fused step 9504 prog 0.897 rows [-0.6356, -0.5396, -0.5158, -0.5, -0.6435, -0.5432, -0.5215, -0.5079] lr 0.0384 best feasible -0.6435
+[lc16] fused step 9568 prog 0.900 rows [-0.6356, -0.5396, -0.5158, -0.5, -0.6469, -0.5432, -0.5215, -0.5079] lr 0.0380 best feasible -0.6469
+[lc16] fused step 9600 prog 0.901 rows [-0.6356, -0.5396, -0.5158, -0.5033, -0.6469, -0.5432, -0.5215, -0.5079] lr 0.0378 best feasible -0.6469
+[lc16] fused step 9664 prog 0.903 rows [-0.6356, -0.5396, -0.5158, -0.5033, -0.6494, -0.5432, -0.5215, -0.5079] lr 0.0373 best feasible -0.6494
+[lc16] fused step 9728 prog 0.906 rows [-0.6356, -0.5407, -0.5158, -0.5033, -0.6494, -0.5432, -0.5215, -0.5079] lr 0.0369 best feasible -0.6494
+[lc16] fused step 9760 prog 0.907 rows [-0.6356, -0.5407, -0.5158, -0.5033, -0.6494, -0.5432, -0.5218, -0.5079] lr 0.0366 best feasible -0.6494
+[lc16] fused step 9824 prog 0.909 rows [-0.6356, -0.5407, -0.5158, -0.5033, -0.6494, -0.5476, -0.5238, -0.5079] lr 0.0362 best feasible -0.6494
+[lc16] fused step 9856 prog 0.911 rows [-0.6366, -0.5407, -0.5158, -0.5033, -0.6502, -0.5476, -0.5244, -0.5101] lr 0.0360 best feasible -0.6502
+[lc16] fused step 9920 prog 0.913 rows [-0.6366, -0.5407, -0.5183, -0.5033, -0.6502, -0.5523, -0.5244, -0.5101] lr 0.0355 best feasible -0.6502
+[lc16] fused step 9952 prog 0.915 rows [-0.6366, -0.5407, -0.5183, -0.5033, -0.6502, -0.5523, -0.5244, -0.5115] lr 0.0353 best feasible -0.6502
+[lc16] fused step 10016 prog 0.917 rows [-0.6376, -0.5407, -0.5183, -0.5045, -0.6541, -0.5523, -0.5244, -0.5115] lr 0.0348 best feasible -0.6541
+[lc16] fused step 10080 prog 0.920 rows [-0.6386, -0.5414, -0.5183, -0.5046, -0.6541, -0.5539, -0.5244, -0.5117] lr 0.0344 best feasible -0.6541
+[lc16] fused step 10112 prog 0.921 rows [-0.6386, -0.5414, -0.5183, -0.5046, -0.6541, -0.5563, -0.5244, -0.5117] lr 0.0341 best feasible -0.6541
+[lc16] fused step 10176 prog 0.923 rows [-0.6386, -0.5414, -0.5183, -0.5056, -0.6541, -0.5563, -0.5248, -0.5117] lr 0.0337 best feasible -0.6541
+[lc16] fused step 10208 prog 0.924 rows [-0.6386, -0.5414, -0.5183, -0.5056, -0.6548, -0.5563, -0.5268, -0.5117] lr 0.0335 best feasible -0.6548
+[lc16] fused step 10272 prog 0.927 rows [-0.6386, -0.5414, -0.5193, -0.5056, -0.6561, -0.5563, -0.5277, -0.5117] lr 0.0330 best feasible -0.6561
+[lc16] fused step 10304 prog 0.928 rows [-0.6403, -0.5414, -0.5193, -0.5056, -0.6561, -0.5563, -0.5277, -0.5136] lr 0.0328 best feasible -0.6561
+[lc16] fused step 10368 prog 0.931 rows [-0.6437, -0.5414, -0.5193, -0.5056, -0.662, -0.5563, -0.5277, -0.5136] lr 0.0324 best feasible -0.6620
+[lc16] fused step 10400 prog 0.932 rows [-0.6437, -0.5414, -0.5193, -0.5056, -0.662, -0.5563, -0.5277, -0.5136] lr 0.0321 best feasible -0.6620
+[lc16] fused step 10464 prog 0.934 rows [-0.6437, -0.5414, -0.5193, -0.5071, -0.662, -0.5563, -0.5277, -0.5152] lr 0.0317 best feasible -0.6620
+[lc16] fused step 10528 prog 0.937 rows [-0.6437, -0.5414, -0.52, -0.5071, -0.662, -0.5563, -0.5277, -0.5152] lr 0.0312 best feasible -0.6620
+[lc16] fused step 10560 prog 0.938 rows [-0.6437, -0.5414, -0.52, -0.5071, -0.662, -0.5563, -0.529, -0.5152] lr 0.0310 best feasible -0.6620
+[lc16] fused step 10624 prog 0.941 rows [-0.6437, -0.5414, -0.52, -0.5071, -0.6622, -0.5563, -0.529, -0.5152] lr 0.0306 best feasible -0.6622
+[lc16] fused step 10656 prog 0.942 rows [-0.6437, -0.5414, -0.52, -0.5099, -0.6622, -0.5563, -0.529, -0.5152] lr 0.0303 best feasible -0.6622
+[lc16] fused step 10720 prog 0.944 rows [-0.6438, -0.5414, -0.52, -0.5099, -0.6641, -0.5563, -0.529, -0.5152] lr 0.0299 best feasible -0.6641
+[lc16] fused step 10752 prog 0.946 rows [-0.6438, -0.5427, -0.52, -0.5099, -0.6641, -0.5563, -0.529, -0.5152] lr 0.0297 best feasible -0.6641
+[lc16] fused step 10816 prog 0.948 rows [-0.6438, -0.5434, -0.52, -0.5099, -0.6666, -0.5588, -0.5293, -0.5171] lr 0.0292 best feasible -0.6666
+[lc16] fused step 10880 prog 0.951 rows [-0.6458, -0.5434, -0.52, -0.5099, -0.6666, -0.5595, -0.5303, -0.5191] lr 0.0288 best feasible -0.6666
+[lc16] fused step 10912 prog 0.952 rows [-0.6478, -0.5434, -0.52, -0.5111, -0.6666, -0.5595, -0.5319, -0.5191] lr 0.0285 best feasible -0.6666
+[lc16] fused step 10976 prog 0.954 rows [-0.65, -0.5476, -0.52, -0.5111, -0.6666, -0.5595, -0.5319, -0.5191] lr 0.0281 best feasible -0.6666
+[lc16] fused step 11008 prog 0.956 rows [-0.65, -0.5476, -0.52, -0.5111, -0.6666, -0.5595, -0.5319, -0.5191] lr 0.0279 best feasible -0.6666
+[lc16] fused step 11072 prog 0.959 rows [-0.65, -0.5476, -0.52, -0.5131, -0.668, -0.5595, -0.5319, -0.5191] lr 0.0271 best feasible -0.6680
+[lc16] fused step 11104 prog 0.961 rows [-0.65, -0.5476, -0.52, -0.5131, -0.668, -0.5595, -0.5328, -0.5191] lr 0.0269 best feasible -0.6680
+[lc16] fused step 11168 prog 0.963 rows [-0.65, -0.5476, -0.5233, -0.5131, -0.6698, -0.5641, -0.5331, -0.5191] lr 0.0265 best feasible -0.6698
+[lc16] fused step 11200 prog 0.965 rows [-0.65, -0.5476, -0.5233, -0.5131, -0.6698, -0.5651, -0.5334, -0.521] lr 0.0262 best feasible -0.6698
+[lc16] fused step 11264 prog 0.967 rows [-0.65, -0.5476, -0.5233, -0.5149, -0.6698, -0.5651, -0.5347, -0.5216] lr 0.0258 best feasible -0.6698
+[lc16] fused step 11328 prog 0.970 rows [-0.65, -0.5476, -0.5233, -0.5149, -0.6707, -0.5668, -0.5347, -0.5222] lr 0.0254 best feasible -0.6707
+[lc16] fused step 11360 prog 0.971 rows [-0.65, -0.5476, -0.5233, -0.5149, -0.6707, -0.5668, -0.5347, -0.5225] lr 0.0251 best feasible -0.6707
+[lc16] fused step 11424 prog 0.973 rows [-0.6551, -0.5476, -0.5233, -0.5149, -0.672, -0.5668, -0.5347, -0.5225] lr 0.0247 best feasible -0.6720
+[lc16] fused step 11456 prog 0.975 rows [-0.6551, -0.5476, -0.5233, -0.5149, -0.6737, -0.5668, -0.5347, -0.5225] lr 0.0245 best feasible -0.6737
+[lc16] fused step 11520 prog 0.977 rows [-0.6551, -0.5476, -0.5233, -0.5149, -0.6746, -0.5668, -0.5355, -0.5229] lr 0.0240 best feasible -0.6746
+[lc16] fused step 11552 prog 0.978 rows [-0.6551, -0.5476, -0.5233, -0.5149, -0.6756, -0.5668, -0.5355, -0.5233] lr 0.0238 best feasible -0.6756
+[lc16] internal deadline: 7.33s left, dispatch ~17.17s
+[lc16] done: 1 pre-commit + 11584 fused steps, best feasible -0.6769, rows [-0.6565, -0.5476, -0.5253, -0.5149, -0.6769, -0.5682, -0.5355, -0.5236]
+{"status": "success", "best": -0.6769156989008556, "start_best": null, "eval_count": 20695, "evaluations_total": 162903, "wall_seconds": 1827.740874501993, "devices": ["cuda:0"], "evals_per_second": 136.58495852562703, "s2ftx": {"fused_evals": 142208, "fused_dispatches": 644, "fused_steps": 11584, "logged_rows": 327, "recheck_rejects": 0, "rescues": 0, "precommit_steps": 1, "natives_path": false, "fused_seconds": 867.7095574239502, "tailwide_steps": 9024}, "self_check": null}
+exit 0 2026-11-30T23:00:48Z
