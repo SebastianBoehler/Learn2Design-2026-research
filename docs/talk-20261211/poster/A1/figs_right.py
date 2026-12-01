@@ -51,9 +51,6 @@ def fig_chart():
     b.append(t(47.2, 10.7, "+0.334", FSS, ACC, weight=600))
     b.append(t(67.5, 22.6, "−0.052", FSS, ACC, weight=600))
     b.append(t(107.4, 31.2, "−0.178", FSS, ACC, weight=600))
-    ga = 107.4
-    b.append(line(ga, Y(-0.178) + 1.6, ga, Y(-0.783) - 1.0, INK, 0.4, 'marker-start="url(#ah2)" marker-end="url(#ah2)"'))
-    b.append(t(105.0, 40.5, "gap at 1 h: 0.61", FSS, INK, "end", 700))
     lx = 179.3
     b.append(line(X(240) + 1.3, Y(-0.418), lx - 1, Y(-0.418), ACC, 0.45))
     b.append(t(lx, Y(-0.418) + 2.4, "submitted −0.418 (13th)", FS, ACC, weight=700))

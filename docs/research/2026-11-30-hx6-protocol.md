@@ -212,3 +212,18 @@ toolkit defaults and the research-guide lesson that summarises block 1's outcome
 since November 30. Block 2 therefore replicates the arm contrasts under the new judge, not block 1's trajectories;
 level differences between blocks are confounded by the judge, the cluster and the repository state, and only
 within-block contrasts are primary.
+
+## Amendment: block-2 cluster (owner decision, December 1, 2026, ~16:50 UTC, during block-2 round 1)
+
+Galvani held 60 of our jobs pending on priority with one running, so block 2 would stall there. Block 2 (A2, B2, C2)
+moves to **Leonardo** (`aifac_p02_1675`) with **6 jobs in flight per arm**, as in block 1, and is judged against the
+Leonardo BASE screen controls (`seed-b012`/`seed-b014`, the block-1 null; confirm controls on Leonardo) instead of
+HX5's Galvani reference. The move happened before any block-2 screen had run. Only the three round-1 smoke runs
+completed on Galvani; they are crash checks and enter no score. The parent cancelled the arms' 15 pending Galvani
+jobs by exact ID and re-planned each arm's 12-run round-1 screen as `hx6<arm>.b003-i001-screen-leo`, with the
+same method bytes and rows. The cancelled and withdrawn rows of `b002` carry `replanned_as` and do not count
+against the round quota (`lab/hx6/quota.py`, `replanned`). Arm control files were updated in place (study entry,
+project caps, brief line on the cluster, Leonardo BASE seed); the next round open archives the new brief.
+Consequences: block 2 now shares cluster, noise unit and BASE control with block 1, so the blocks differ in judge,
+repository state and the 250k compaction window, not in cluster. Total Leonardo in flight stays at or below 36
+across HX6 and the main lab (coordinated with R2).

@@ -44,11 +44,19 @@ def own_rows(ns):
     return [q for q in S.read_jsonl(ns / "queue.jsonl") if not q["batch"].startswith(S.SEED_PREFIX)]
 
 
+def replanned(ns):
+    """(batch, key) rows the parent withdrew and replanned on another cluster (block 2's move to Leonardo): the
+    replacement row carries the slot, so the original does not count a second time."""
+    return {(w["batch"], w["key"]) for w in S.read_jsonl(ns / "withdrawn.jsonl") if w.get("replanned_as")}
+
+
 def rows_in(ns, rnd):
     op, cl = window(ns, rnd)
     if op is None:
         return []
-    return [q for q in own_rows(ns) if q["queued_utc"] >= op and (cl is None or q["queued_utc"] <= cl)]
+    moved = replanned(ns)
+    return [q for q in own_rows(ns) if q["queued_utc"] >= op and (cl is None or q["queued_utc"] <= cl)
+            and (q["batch"], q["key"]) not in moved]
 
 
 def used(ns, rnd):

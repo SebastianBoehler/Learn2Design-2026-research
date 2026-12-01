@@ -28,9 +28,9 @@
   "A1": {"kind": "fresh", "block": 1, "cluster": "leonardo", "cap": 6},
   "B1": {"kind": "persistent", "block": 1, "cluster": "leonardo", "cap": 6},
   "C1": {"kind": "plain", "block": 1, "cluster": "leonardo", "cap": 6},
-  "A2": {"kind": "fresh", "block": 2, "cluster": "galvani", "cap": 5},
-  "B2": {"kind": "persistent", "block": 2, "cluster": "galvani", "cap": 5},
-  "C2": {"kind": "plain", "block": 2, "cluster": "galvani", "cap": 5},
+  "A2": {"kind": "fresh", "block": 2, "cluster": "leonardo", "cap": 6},
+  "B2": {"kind": "persistent", "block": 2, "cluster": "leonardo", "cap": 6},
+  "C2": {"kind": "plain", "block": 2, "cluster": "leonardo", "cap": 6},
   "Bp1": {"kind": "selfedit", "block": 1, "cluster": "leonardo", "cap": 6, "optional": true}
  },
  "compaction_window_tokens": 400000,
@@ -40,7 +40,8 @@
    "primary_at_s": 1200,
    "gate": true,
    "compaction_window_tokens": 250000,
-   "probe_exclude": ["L7"]
+   "probe_exclude": ["L7"],
+   "cluster_note": "Moved from Galvani to Leonardo in round 1 (Dec 1 2026, ~16:50 UTC; owner decision after a Galvani priority stall). See the protocol amendment on the block-2 cluster."
   }
  },
  "blocked_full": [["run", "setup"], ["run", "route"], ["confirm"], ["atlas", "build"], ["atlas", "record-wrap"]],
