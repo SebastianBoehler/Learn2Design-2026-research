@@ -675,3 +675,54 @@
 {"argv": ["idea", "close", "i007", "rejected", "--reason", "Control done: widening the donor pool without the alignment rank gives no depth (300 s +0.006, 1200 s +0.031 vs BASE; +0.068 / +0.054 vs i005 paired, 10/12 each). i005's gain is the alignment ranking."], "round": 7, "t": "2026-12-01T02:51:38Z"}
 {"argv": ["idea", "note", "i005", "Round 7 control i007 (same pool, random draw): 300 s +0.006 vs BASE, +0.068 shallower than i005 paired (10/12); 1200 s +0.054 shallower (SE 0.017, 10/12), with valley changes leaning shallower 10:3. So i005's gain comes from the alignment ranking (it drops transplants with many imputed keys); the HX5-train widening alone adds nothing. i005 remains the nomination candidate; possible children are align-only (no train) or a sharper alignment score."], "round": 7, "t": "2026-12-01T02:51:38Z"}
 {"argv": ["quota"], "round": 7, "t": "2026-12-01T02:51:38Z"}
+{"argv": ["whoami"], "round": 8, "t": "2026-12-01T02:57:06Z"}
+{"argv": ["quota"], "round": 8, "t": "2026-12-01T02:57:06Z"}
+{"argv": ["idea", "tree"], "round": 8, "t": "2026-12-01T02:57:06Z"}
+{"argv": ["idea", "show", "i005"], "round": 8, "t": "2026-12-01T02:57:09Z"}
+{"argv": ["idea", "show", "i002"], "round": 8, "t": "2026-12-01T02:57:09Z"}
+{"argv": ["idea", "show", "i007"], "round": 8, "t": "2026-12-01T02:57:09Z"}
+{"argv": ["review"], "round": 8, "t": "2026-12-01T02:57:14Z"}
+{"argv": ["explore"], "round": 8, "t": "2026-12-01T02:57:14Z"}
+{"argv": ["atlas", "query", "bands"], "round": 8, "t": "2026-12-01T02:58:00Z"}
+{"argv": ["run", "submit", "--help"], "round": 8, "t": "2026-12-01T02:58:03Z"}
+{"argv": ["idea", "new", "--help"], "round": 8, "t": "2026-12-01T02:58:03Z"}
+{"argv": ["lit", "list"], "round": 8, "t": "2026-12-01T02:58:29Z"}
+{"argv": ["lit", "add", "--title", "Hazan, Levy & Shalev-Shwartz 2016, On graduated optimization for stochastic non-convex problems (ICML)", "--ref", "arXiv:1503.03712", "--claim", "Optimising a sequence of Gaussian-smoothed versions of a non-convex objective with shrinking smoothing radius (graduated optimisation) finds the global optimum for a class of functions where local descent fails; smoothing can be estimated with single perturbed evaluations", "--family", "objective-shaping"], "round": 8, "t": "2026-12-01T02:59:01Z"}
+{"argv": ["lit", "add", "--title", "Mobahi & Fisher 2015, On the link between Gaussian homotopy continuation and convex envelopes (EMMCVPR)", "--ref", "https://doi.org/10.1007/978-3-319-14612-6_4", "--claim", "Gaussian homotopy continuation (track the minimiser while the smoothing width shrinks) approximates optimisation of the convex envelope: narrow local dips are filled and broad deep basins dominate the smoothed objective", "--family", "objective-shaping"], "round": 8, "t": "2026-12-01T02:59:01Z"}
+{"argv": ["lit", "add", "--title", "Iwakiri et al. 2022, Single loop Gaussian homotopy method for non-convex optimization (NeurIPS)", "--ref", "arXiv:2203.05717", "--claim", "The smoothing parameter can be decreased inside a single descent loop with zeroth/first-order stochastic estimates at one perturbed point per step, at the cost of plain gradient descent", "--family", "objective-shaping"], "round": 8, "t": "2026-12-01T02:59:01Z"}
+{"argv": ["idea", "new", "smooth: low-fi race descends and ranks on a Gaussian-smoothed merit (graduated optimisation, sigma 0.2 -> 0.1 -> 0)", "--hypothesis", "BASE's min-merit cut in the low-fi race rewards rows sitting in narrow polished dips; ranking and descending on the Gaussian-smoothed merit (median of the last 20 perturbed probes, sigma annealed to 0 by the third rung) keeps rows in broad deep valleys, so the 280-s full-fi re-rank gets rows in deeper basins: deeper at 300 s with valley change (not polish) carrying the 1200-s split", "--family", "objective-shaping", "--parent", "i000", "--method", "hx6-lab/methods/smooth.py", "--kind", "search", "--lit", "L014", "--lit", "L015", "--lit", "L016"], "round": 8, "t": "2026-12-01T02:59:06Z"}
+{"argv": ["run", "submit", "i008", "--method", "hx6-lab/methods/smooth.py", "--stage", "screen", "--cluster", "leonardo", "--dry-run"], "round": 8, "t": "2026-12-01T02:59:06Z"}
+{"argv": ["run", "submit", "i008", "--method", "hx6-lab/methods/smooth.py", "--stage", "screen", "--cluster", "leonardo"], "round": 8, "t": "2026-12-01T02:59:10Z"}
+{"argv": ["run", "status"], "round": 8, "t": "2026-12-01T02:59:32Z"}
+{"argv": ["idea", "note", "i008", "Round 8 state: screen b013 (12 runs, Leonardo, 1200 s) submitted 02:59Z Dec 1; no smokes (<=300 s smokes skip the low-fi branch where all the change lives; fake-ctx check ran, sandbox clean). Chosen per lab review DIVERGE (objective-shaping never tried). Successor if this round died: lab run status, lab run pull hx6A1.b013-i008-screen-leo, score --at 300/1200 --record, basins --record; read 'rung ... probe infeasible ... overlap with min-cut' lines in raw/<batch>/<case>-s1.err (overlap near 1 = smoothing changed nothing; high probe-infeasible = sigma too large)."], "round": 8, "t": "2026-12-01T02:59:34Z"}
+{"argv": ["run", "status"], "round": 8, "t": "2026-12-01T02:59:37Z"}
+{"argv": ["run", "status"], "round": 8, "t": "2026-12-01T03:03:39Z"}
+{"argv": ["run", "status"], "round": 8, "t": "2026-12-01T03:07:41Z"}
+{"argv": ["run", "status"], "round": 8, "t": "2026-12-01T03:11:43Z"}
+{"argv": ["run", "status"], "round": 8, "t": "2026-12-01T03:15:50Z"}
+{"argv": ["run", "status"], "round": 8, "t": "2026-12-01T03:19:51Z"}
+{"argv": ["run", "status"], "round": 8, "t": "2026-12-01T03:23:53Z"}
+{"argv": ["run", "status"], "round": 8, "t": "2026-12-01T03:27:55Z"}
+{"argv": ["run", "status"], "round": 8, "t": "2026-12-01T03:31:57Z"}
+{"argv": ["run", "status"], "round": 8, "t": "2026-12-01T03:35:59Z"}
+{"argv": ["run", "status"], "round": 8, "t": "2026-12-01T03:40:23Z"}
+{"argv": ["run", "status"], "round": 8, "t": "2026-12-01T03:44:24Z"}
+{"argv": ["run", "status"], "round": 8, "t": "2026-12-01T03:48:24Z"}
+{"argv": ["run", "status"], "round": 8, "t": "2026-12-01T03:52:25Z"}
+{"argv": ["run", "status"], "round": 8, "t": "2026-12-01T03:56:26Z"}
+{"argv": ["run", "status"], "round": 8, "t": "2026-12-01T04:00:27Z"}
+{"argv": ["run", "status"], "round": 8, "t": "2026-12-01T04:04:28Z"}
+{"argv": ["run", "status"], "round": 8, "t": "2026-12-01T04:08:28Z"}
+{"argv": ["run", "status"], "round": 8, "t": "2026-12-01T04:12:29Z"}
+{"argv": ["run", "pull", "hx6A1.b013-i008-screen-leo"], "round": 8, "t": "2026-12-01T04:12:34Z"}
+{"argv": ["score", "hx6A1.b013-i008-screen-leo", "--at", "300", "--record"], "round": 8, "t": "2026-12-01T04:12:34Z"}
+{"argv": ["score", "hx6A1.b013-i008-screen-leo", "--at", "1200", "--record"], "round": 8, "t": "2026-12-01T04:12:34Z"}
+{"argv": ["run", "pull", "--help"], "round": 8, "t": "2026-12-01T04:12:36Z"}
+{"argv": ["run", "pull", "--batch", "hx6A1.b013-i008-screen-leo"], "round": 8, "t": "2026-12-01T04:12:38Z"}
+{"argv": ["score", "hx6A1.b013-i008-screen-leo", "--at", "300", "--record"], "round": 8, "t": "2026-12-01T04:12:41Z"}
+{"argv": ["score", "hx6A1.b013-i008-screen-leo", "--at", "1200", "--record"], "round": 8, "t": "2026-12-01T04:12:41Z"}
+{"argv": ["basins", "hx6A1.b013-i008-screen-leo", "--record"], "round": 8, "t": "2026-12-01T04:12:42Z"}
+{"argv": ["idea", "note", "i008", "Screen b013 (Leonardo, vs BASE b012+b014): 300 s d=+0.009 (CI -0.021..+0.040, 6/12) and 1200 s d=+0.035 (CI +0.003..+0.072, 4/12, r3-c3 +0.16, r3-c9 +0.15), both WITHIN NOISE, leaning shallower. Basins at 1200 s: polish +0.015 + valley change +0.020 (10/24 change valley, 5 deeper / 5 shallower). Mechanism logs: at sigma 0.2 in the z chart (non-tuning keys) 22-40% of perturbed probes are INFEASIBLE and 15-22% at sigma 0.1, so the transplant rows sit within ~0.1-0.2 z of the feasibility cliff; the smoothed rank therefore mostly measures feasibility margin, not valley breadth, and swaps 10-25% of the rung-1 cut and 4-7% of rung 2 versus the min-merit cut. Rung-128 best and re-rank best are not deeper than BASE. Lesson: in this landscape the deep designs live at constraint boundaries; Gaussian smoothing/robustness shaping penalises exactly them. Do not retry with other sigma constants. If objective-shaping is revisited, shape toward the constraint edge (e.g. relaxed-limit continuation / augmented Lagrangian on the penalty) rather than away from it. Housekeeping: a mistaken positional 'lab run pull' first recorded empty 0/12 scores on i008; ignore them (use 'lab run pull --batch B')."], "round": 8, "t": "2026-12-01T04:15:36Z"}
+{"argv": ["idea", "close", "i008", "rejected", "--reason", "300 s +0.009 / 1200 s +0.035 within noise, leaning shallower; smoothing probes hit infeasibility 15-40%, so it ranks by feasibility margin and penalises constraint-edge deep designs"], "round": 8, "t": "2026-12-01T04:15:36Z"}
+{"argv": ["idea", "note", "i005", "Round 8: i008 smooth (objective-shaping, Gaussian-smoothed low-fi race rank) rejected (300 s +0.009, 1200 s +0.035). It showed race rows sit within ~0.1-0.2 z of the feasibility cliff (15-40% of perturbed probes infeasible). i005 stays the nomination candidate (only beyond-noise idea with its mechanism isolated by the i007 control). Rounds 9-10 options: (a) local-refinement is the last untried family; (b) an i005 child with lib-only donors or no fresh rows; (c) round 10 must nominate - i005."], "round": 8, "t": "2026-12-01T04:15:40Z"}
+{"argv": ["quota"], "round": 8, "t": "2026-12-01T04:15:40Z"}
