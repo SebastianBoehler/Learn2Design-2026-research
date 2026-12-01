@@ -198,3 +198,17 @@ Smoke jobs: Leonardo 65648621 (debug QOS, 15 min, row counts 64/128/256 and a do
 - **Blocked (10:20 CET):** the T3 restart dropped all cluster sessions (Leonardo certificate; Ferranti and Galvani
   MFA). The Mac load is ~200. The (b) remainder and the c9/c2/c8 locked template starts are queued in
   `plan/tmpl/t1.txt` for one Leonardo debug job.
+- **(b) complete** (Leonardo debug 65767738; `data/dx1-20261130/dense-500-leonardo.jsonl`, 15 designs: our best on
+  all ten cases, the two feasible c10 designs and three cold c10 designs).
+  - Every design is slightly better on the 500-point grid, by 0.0004 to 0.0088.
+  - c4 and c6 have sharp dense features (largest neighbouring-point steps 0.73 and 0.47) that do not favour the
+    sampled points.
+  - Depth is not a grid artefact, so grid exploitation is not the leaders' route.
+- **(a) Locked templates.**
+  - On c9/c2/c8, the best locked start per template is +1.3 to +3.0 (best feasible +3.0 to +3.8).
+  - On c2, locking does build 3–5.6 MW in two arm components, but the readout still fails: a dark fringe on a DC
+    detector carries no signal without an offset.
+  - Starts now come from `tstarts.py` (written after every template). They are optimised in a 16-GPU debug chain:
+    tmpl2 65774353 (starts for c9, c2, c8, c6), then optA1 65774360 (`plan/tmpl/opt.txt`: per case sig/pen LR 0.02
+    and 0.1, sig/proj LR 0.02, lbox/proj LR 0.005, 64 template rows each, no restarts).
+  - Fed until Dec 2, 12:00 CET.

@@ -59,9 +59,13 @@ def main():
         print(k, t["center"], t["inp"], t["laser"], t["read"], "plain" if t["plain_path"] else "circ",
               "best", round(float(s.min()), 3), "best feasible", round(float(np.where(fe, s, 9).min()), 3),
               "median", round(float(np.median(s)), 3), flush=True)
+        hard = np.asarray(aux["power_values"]["hard"]).reshape(len(X), -1)
         for j in np.argsort(s)[: a.keep]:
             rows.append(dict(topology_seed=a.topology_seed, best=float(s[j]), feasible=bool(fe[j]), template=k,
+                             max_hard_W=float(hard[j].max()), n_hard_gt_1MW=int((hard[j] > 1e6).sum()),
                              best_bounded=X[j].tolist()))
+        rows.sort(key=lambda r: r["best"])
+        Path(a.out).write_text("".join(json.dumps(r) + "\n" for r in rows[: a.keep]))  # after every template
     rows.sort(key=lambda r: r["best"])
     Path(a.out).write_text("".join(json.dumps(r) + "\n" for r in rows[: a.keep]))
 

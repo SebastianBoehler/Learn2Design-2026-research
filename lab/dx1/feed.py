@@ -19,12 +19,12 @@ def main():
         try:
             rec, st = C.states()
             for ch, jf in chains.items():
-                jobs = [j for j in rec["jobs"] if j["cluster"] == "leonardo" and j["batch"].startswith(f"dbg{ch}")]
+                jobs = [j for j in rec["jobs"] if j["cluster"] == "leonardo" and j["batch"].startswith(ch) and j["batch"][len(ch):].isdigit()]
                 last = jobs[-1]
                 s = st.get(("leonardo", last["id"]), ["PENDING"])[0]
                 if not s.startswith("PENDING"):
                     n = len(jobs) + 1
-                    C.submit("leonardo", f"dbg{ch}{n}", str(C.DATA / jf), 16, "00:30:00", True, dep=last["id"])
+                    C.submit("leonardo", f"{ch}{n}", str(C.DATA / jf), 16, "00:30:00", True, dep=last["id"])
         except Exception as e:  # transport hiccups: try again next round
             print("feed error", str(e)[:200], flush=True)
         time.sleep(300)
