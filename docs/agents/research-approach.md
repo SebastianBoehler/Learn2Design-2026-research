@@ -287,6 +287,15 @@ do not establish the hidden sampling law or predict leaderboard rank.
   15 topologies did not hold. Most parallel chains end outside the winning basin. Circulator count tracks depth
   (ρ −0.46). Observations on pooled method-mixed runs, not a uniform landscape sample.
 
+- [Search maps and spectral shape (AN1, Dec 1)](../research/2026-12-01-an1-patterns.md): on the ten recorded 4-h R4
+  runs per arm, one run's final valley is mostly chance. BASE rerun with the same seed on another cluster shares the
+  valley on 3/10 cases, and split or b10x shares one with BASE in 14/40 pairs, so compare valley outcomes over
+  replicates, not single runs. Runs often reach the deepest known valley and leave it (9 of 40 runs; 30/40 commits
+  hold it), so the lever is keeping a found deep valley, not finding it. A design's spectral shape (lf minus its mean)
+  predicts its gap to its topology's best from other topologies' designs (ρ 0.41–0.70 against a null near 0), which
+  is a cross-topology signal a learned prior could use. Power shares via a jitted `power_report` cost 0.04 s per
+  design (`lab/analysis/an1_share.py`).
+
 - [HX5 null calibration (Nov 29)](../research/2026-11-29-hx5-result.md): rerunning one method gives paired differences
   centred on zero with a spread of about 0.08 per topology pair at 20 minutes and 0.04 at 5 minutes; single topologies
   can swing by 0.2. Score screens at 300 s and against an on-cluster control; the harness stays a toolkit, with no
