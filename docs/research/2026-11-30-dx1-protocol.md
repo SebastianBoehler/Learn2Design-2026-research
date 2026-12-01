@@ -131,3 +131,12 @@ Smoke jobs: Leonardo 65648621 (debug QOS, 15 min, row counts 64/128/256 and a do
       arms each on c9, c2 and c8;
     - B: the same arms with other seeds.
   - Jobs: 65712002/65712067 (A) and 65712062/65712071 (B).
+- **First window (debug jobs 65712002/65712062, 02:26–02:53 CET, ~4,000 steps × 64 rows per run).** All 32 runs
+  checkpointed on SIGTERM and resumed in the follow-ups (65712067/65712071). Best fast-feasible loss per arm
+  (chain A / B):
+  - c10: polish −0.8278 (sig) and −0.8277 (lbox); cold xuniform sig/pen LR 0.2: −0.046 / +0.437; LR 0.5:
+    +0.163 / −0.036; snap: +0.35 to +1.0 in both charts; xuniform lbox/proj: +3.65 / +2.65.
+  - c9, c2, c8 snap: +0.57 to +1.15 in both charts.
+  - The lbox lead seen at 150 steps is gone by 4,000 steps. Cold starts sit near 0 after 25 min, far from the
+    leaders' −0.9 at 15 min.
+- The feeder (`lab/dx1/feed.py`) parsed `--until`'s time as a third chain (harmless error); fixed and restarted.
