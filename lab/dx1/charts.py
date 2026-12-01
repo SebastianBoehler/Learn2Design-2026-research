@@ -7,7 +7,10 @@
           mass, length               x = exp(log lb + y * log(ub / lb))
           power (laser)              x = ub * 10**(-POWER_DECADES * (1 - y))  (>= 2e-8 W; 0 maps to y = 0)
   lbox  as box, but reflectivities in a clipped logit: x = sigmoid(ZL * (2y - 1)), ZL = 36 (R in [2e-16, 1 - 2e-16]),
-        so 1 - R and R are resolved on a log scale (cavity finesse) while the box projection keeps a gradient.
+        so 1 - R and R are resolved on a log scale (cavity finesse) while the box projection keeps a gradient;
+        mirror tunings (component name 'm*', exactly 180-deg periodic) in S2fTC's chart: deviation from the nearest
+        180-deg multiple, t = D0 * sinh(w), D0 = 1e-10 deg, |w| <= asinh(90 / D0); a step changes the detuning by a
+        relative amount, so resonance locks (widths << 1 deg) survive. Other tunings stay linear and wrapped.
   The chart only changes how the optimiser moves; every logged design is a bounded x inside the official box.
 """
 from __future__ import annotations
@@ -16,8 +19,10 @@ import numpy as np
 
 CHARTS = ("sig", "box", "lbox")
 ZL = 36.0
+D0 = 1e-10
+WMAX = float(np.arcsinh(90.0 / D0))
 POWER_DECADES = 10.0
-KIND_IDS = {"lin": 0, "wrap": 1, "log": 2, "pow": 3, "logit": 4}
+KIND_IDS = {"lin": 0, "wrap": 1, "log": 2, "pow": 3, "logit": 4, "sinh": 5}
 
 
 def prop_of(pair) -> str:
@@ -48,7 +53,8 @@ class Chart:
         self.kind = kinds(pairs)
         if name == "lbox":
             refl = np.array([prop_of(p) == "reflectivity" for p in pairs], bool)
-            self.kind = np.where(refl, KIND_IDS["logit"], self.kind)
+            tun = np.array([prop_of(p) == "tuning" and str(p[0]).startswith("m") for p in pairs], bool)
+            self.kind = np.where(refl, KIND_IDS["logit"], np.where(tun, KIND_IDS["sinh"], self.kind))
         if np.any(self.lb[self.kind == KIND_IDS["log"]] <= 0):
             raise ValueError("log coordinates need lb > 0")
 
@@ -66,7 +72,9 @@ class Chart:
         logx = xp.exp(loglb + yc * logr)
         powx = ub * 10.0 ** (-POWER_DECADES * (1.0 - yc))
         lgt = lb + span / (1.0 + xp.exp(-ZL * (2.0 * yc - 1.0)))
-        return xp.where(k == 0, lin, xp.where(k == 1, wrap, xp.where(k == 2, logx, xp.where(k == 3, powx, lgt))))
+        snh = D0 * xp.sinh(xp.clip(y, -WMAX, WMAX))
+        out = xp.where(k == 0, lin, xp.where(k == 1, wrap, xp.where(k == 2, logx, xp.where(k == 3, powx, lgt))))
+        return xp.where(k == 5, snh, out)
 
     def from_x(self, x):
         x = np.asarray(x, np.float64)
@@ -82,13 +90,16 @@ class Chart:
             u = np.clip((x - lb) / span, 1e-300, 1.0)
             ylgt = 0.5 * (1.0 + (np.log(u) - np.log1p(-np.minimum(u, 1 - 1e-16))) / ZL)
         y = np.where(k == 2, ylog, np.where(k == 3, ypow, np.where(k == 4, ylgt, y)))
-        return np.clip(np.nan_to_num(y, nan=0.0), 0.0, 1.0)
+        y = np.clip(np.nan_to_num(y, nan=0.0), 0.0, 1.0)
+        dev = x - 180.0 * np.round(x / 180.0)
+        return np.where(k == 5, np.arcsinh(dev / D0), y)
 
     def project(self, y, xp=np):
         """Box chart: clip non-wrapped coordinates to [0, 1], wrap periodic ones into [0, 1)."""
         if self.name == "sig":
             return y
-        return xp.where(self.kind == 1, y - xp.floor(y), xp.clip(y, 0.0, 1.0))
+        out = xp.where(self.kind == 1, y - xp.floor(y), xp.clip(y, 0.0, 1.0))
+        return xp.where(self.kind == 5, xp.clip(y, -WMAX, WMAX), out)
 
     def sample(self, rng, rows, mode="uniform"):
         """Random starts in internal coordinates. 'xuniform': uniform x in the official box. 'uniform': uniform y in the box chart (log-uniform masses,
@@ -116,5 +127,6 @@ class Chart:
 
     def _as_box(self, other):
         self.name, self.lb, self.ub = "box", other.lb, other.ub
-        self.kind = np.where(other.kind == KIND_IDS["logit"], KIND_IDS["lin"], other.kind)
+        self.kind = np.where(other.kind == KIND_IDS["logit"], KIND_IDS["lin"],
+                             np.where(other.kind == KIND_IDS["sinh"], KIND_IDS["wrap"], other.kind))
         return self

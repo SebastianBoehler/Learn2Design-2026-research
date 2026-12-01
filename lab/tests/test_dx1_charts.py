@@ -59,3 +59,13 @@ def test_lbox_resolves_high_reflectivity():
     y = c.from_x(x)
     y2 = y.copy(); y2[0, 0] += 0.005  # one LR-sized step moves 1 - R by a factor exp(0.36), not to 1
     assert 0 < 1 - c.to_x(y2)[0, 0] < 1e-9
+
+
+def test_lbox_tuning_sinh_keeps_locks():
+    c = Chart("lbox", PAIRS, LB, UB)
+    x = np.array([[0.5, 1e-7, 1, 1, 1, 0, 0], [0.5, -179.9999, 1, 1, 1, 0, 0]], float)
+    y = c.from_x(x)
+    dev = c.to_x(y)[:, 1]  # detuning from the nearest 180-deg multiple (same physics for mirrors)
+    assert np.allclose(dev, [1e-7, 1e-4], rtol=1e-9, atol=0)
+    y2 = c.project(y + 0.002)
+    assert abs(c.to_x(y2)[0, 1] / 1e-7 - 1) < 0.003  # relative step, the lock survives

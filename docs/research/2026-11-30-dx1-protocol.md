@@ -104,3 +104,22 @@ Smoke jobs: Leonardo 65648621 (debug QOS, 15 min, row counts 64/128/256 and a do
   - The −0.908 (×2-limit) design scaled to the official limits gives +1.09: the ×2 design is not near a feasible
     deep design.
   - Code synced to all three clusters; queued jobs pick it up at start.
+- **Mirror tunings in S2fTC's chart (Dec 1, 02:30 CET, before any job started).** The local lbox polish still did not
+  improve on −0.8277, and copies perturbed by 0.001 sat at +2.3 to +2.9: a wrapped linear tuning moves 0.7 deg per
+  0.001, far wider than a resonance. lbox now writes mirror tunings as the deviation from the nearest 180-deg
+  multiple, t = 1e-10 sinh(w) (S2fTC). Copies at 0.001 noise then sit at +1.1 to +1.6.
+  - Sensitivity of the −0.8277 c10 design to 0.001 chart noise, one class at a time:
+
+    | class | loss range | feasible |
+    |---|---|---|
+    | mirror reflectivities | −0.19 to +0.42 | 0/8 |
+    | beamsplitter tunings | −0.53 to +1.67 | 0/8 |
+    | mirror tunings | −0.79 to −0.83 | 1/8 |
+    | masses | −0.70 to −0.81 | 8/8 |
+    | lengths | −0.68 to −0.82 | 8/8 |
+    | lasers | −0.13 to −0.83 | 6/8 |
+    | squeezing | unchanged | 8/8 |
+
+  - Our family is knife-edge in transmissions, beamsplitter tunings and power. That is consistent with ST1's
+    finding that polish gains ≤ 0.04.
+  - Code synced to all clusters.
