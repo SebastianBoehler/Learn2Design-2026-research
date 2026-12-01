@@ -19,6 +19,7 @@ import numpy as np
 
 CHARTS = ("sig", "box", "lbox")
 ZL = 36.0
+CENTER_SIGMA = 0.3
 D0 = 1e-10
 WMAX = float(np.arcsinh(90.0 / D0))
 POWER_DECADES = 10.0
@@ -110,6 +111,9 @@ class Chart:
         lengths, powers); for 'sig' the same x mapped back. 'bimodal': reflectivities pushed to a bound
         (half near 1, a quarter near 0), masses and lengths biased high."""
         n = len(self.lb)
+        if mode == "center":  # official chart around z = 0 (midpoints, tunings 0), spread CENTER_SIGMA
+            x = self.lb + (self.ub - self.lb) / (1.0 + np.exp(-CENTER_SIGMA * rng.standard_normal((rows, n))))
+            return self.from_x(x) if self.name != "sig" else Chart.from_x(self, x)
         if mode == "xuniform":  # uniform in the bounded x box (dfbench random_params_bounded)
             return self.from_x(self.lb + (self.ub - self.lb) * rng.random((rows, n)))
         y = rng.random((rows, n))

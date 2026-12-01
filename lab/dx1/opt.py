@@ -38,7 +38,7 @@ def parse(argv=None):
     ap.add_argument("--k-steps", type=int, default=50)
     ap.add_argument("--round-steps", type=int, default=4000)
     ap.add_argument("--keep", type=float, default=0.25)
-    ap.add_argument("--start", default="uniform", choices=["uniform", "bimodal", "xuniform", "snap"])
+    ap.add_argument("--start", default="uniform", choices=["uniform", "bimodal", "xuniform", "snap", "center"])
     ap.add_argument("--designs", default=None)
     ap.add_argument("--donor-rows", type=int, default=0)
     ap.add_argument("--donor-noise", type=float, default=0.02)

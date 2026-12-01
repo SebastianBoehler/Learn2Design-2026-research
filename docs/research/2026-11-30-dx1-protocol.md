@@ -238,3 +238,12 @@ Smoke jobs: Leonardo 65648621 (debug QOS, 15 min, row counts 64/128/256 and a do
     | c9 | template | +0.430 |
     | c6 | optB variants | +0.37 to +0.39 |
     | c10 | polish | −0.8297 |
+- **Centre starts (Dec 1, 16:20 CET).** The template arms (c6 +0.156, c8 +0.159) and the optB template variants
+  (+0.16 to +0.17) have plateaued; the Galvani fan-out and the Leonardo normal nodes are still pending.
+  - New start mode `center`: the official chart around z = 0 with spread σ = 0.3, i.e. midpoint reflectivities,
+    masses and lengths, tunings near 0 (locked), 100 W lasers. Start losses are +5.1 to +6.4, all infeasible, like
+    random starts; the test is where descent goes.
+  - From the next chain jobs, all ten cases:
+    - optB (`plan/tmpl/optB2.txt`): sig/pen, LR 0.05 on all ten and 0.1 on six;
+    - optA (`plan/tmpl/optA2.txt`): lbox/proj LR 0.01 on all ten, lbox/pen on six.
+  - Both use keep 0.5 with 6,000-step rounds.
