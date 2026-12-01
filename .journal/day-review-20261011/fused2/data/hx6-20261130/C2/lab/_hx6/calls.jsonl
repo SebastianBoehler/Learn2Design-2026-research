@@ -1,0 +1,39 @@
+{"argv": ["whoami"], "round": null, "t": "2026-12-01T11:59:10Z"}
+{"argv": ["idea", "tree"], "round": null, "t": "2026-12-01T11:59:10Z"}
+{"argv": ["whoami"], "round": 1, "t": "2026-12-01T11:59:44Z"}
+{"argv": ["quota"], "round": 1, "t": "2026-12-01T11:59:44Z"}
+{"argv": ["--help"], "refused": "HX6 plain arm: available commands are `lab idea new|list|show|tree|note|close|evidence`, `lab family add`, `lab lit add|list|link`, `lab run submit|status|pull|watch`, `lab result <batch>`, `lab quota`, `lab whoami`", "round": 1, "t": "2026-12-01T11:59:44Z"}
+{"argv": ["idea", "show", "i000"], "round": 1, "t": "2026-12-01T11:59:45Z"}
+{"argv": ["idea", "tree"], "round": 1, "t": "2026-12-01T11:59:45Z"}
+{"argv": ["lit", "list"], "round": 1, "t": "2026-12-01T11:59:45Z"}
+{"argv": ["lit", "add", "--help"], "round": 1, "t": "2026-12-01T12:07:19Z"}
+{"argv": ["family", "add", "--help"], "round": 1, "t": "2026-12-01T12:07:19Z"}
+{"argv": ["family", "add", "memetic-skeleton", "--desc", "population search whose mutations are discrete skeleton flips (bounds/couplers) that the sigmoid-chart gradient cannot make, each followed by a gradient re-solve; pairwise replacement"], "round": 1, "t": "2026-12-01T12:07:25Z"}
+{"argv": ["lit", "add", "--title", "DM1: single skeleton flips deepen only unfinished designs", "--ref", "docs/research/2026-10-30-dm1-result.md", "--claim", "mirror wall/open/coupler and 4 km length flips + 300-step re-solve gain -0.12/-0.18 on designs shallower than -0.5, nothing on deep ones; mass flips carry no light", "--family", "memetic-skeleton"], "round": 1, "t": "2026-12-01T12:07:25Z"}
+{"argv": ["lit", "add", "--title", "DM2: block rebuilds help unfinished designs, never hurt vs polish", "--ref", "docs/research/2026-10-31-dm2-ts1-result.md", "--claim", "random one-cell rebuilds -0.044 vs equal-cost polish on designs shallower than -0.5", "--family", "memetic-skeleton"], "round": 1, "t": "2026-12-01T12:07:25Z"}
+{"argv": ["lit", "add", "--title", "Moscato 1989, memetic algorithms (evolution + local search)", "--ref", "Caltech C3P Report 826 (1989)", "--claim", "combine population mutation with per-individual local search; Lamarckian replacement", "--family", "memetic-skeleton"], "round": 1, "t": "2026-12-01T12:07:25Z"}
+{"argv": ["lit", "add", "--title", "Lab r3-r6: race-selection changes level at 1,200 s; b10x extra low-fi steps buy nothing", "--ref", "docs/research/2026-11-30-lab-r5-r6-early-switch.md", "--claim", "every change to which starts survive BASE's race is level at 1,200 s; the extra low-fi steps on 128 survivors are free time", "--family", "population-racing"], "round": 1, "t": "2026-12-01T12:07:25Z"}
+{"argv": ["idea", "new", "skelrace: memetic skeleton flips in BASE's free low-fi time", "--hypothesis", "Transplants inherit their skeleton (values on bounds) and Adam cannot change it in the sigmoid chart; DM1/DM2 show discrete flips + re-solve deepen unfinished designs. Replacing BASE's extra low-fi steps on the 128 survivors (worth nothing at 1,200 s per b10x) with pairwise-accepted skeleton-flip children of the best 64 gives the hand-over rows better skeletons, so runs end in deeper valleys: expect d < 0 at 1,200 s, mostly from valley changes, and little at 300 s.", "--family", "memetic-skeleton", "--parent", "i000", "--method", "hx6-lab/methods/skelrace.py", "--kind", "search", "--lit", "L001"], "round": 1, "t": "2026-12-01T12:07:30Z"}
+{"argv": ["lit", "link", "L002", "i001"], "round": 1, "t": "2026-12-01T12:07:30Z"}
+{"argv": ["lit", "link", "L003", "i001"], "round": 1, "t": "2026-12-01T12:07:30Z"}
+{"argv": ["lit", "link", "L004", "i001"], "round": 1, "t": "2026-12-01T12:07:30Z"}
+{"argv": ["run", "submit", "i001", "--cases", "r3-c2", "--budget", "300", "--dry-run"], "round": 1, "t": "2026-12-01T12:07:36Z"}
+{"argv": ["run", "submit", "i001", "--cases", "r3-c2", "--budget", "300"], "round": 1, "t": "2026-12-01T12:07:38Z"}
+{"argv": ["run", "status"], "round": 1, "t": "2026-12-01T12:07:47Z"}
+{"argv": ["run", "watch", "--help"], "round": 1, "t": "2026-12-01T12:07:51Z"}
+{"argv": ["run", "status"], "round": 1, "t": "2026-12-01T13:09:36Z"}
+{"argv": ["idea", "note", "i001", "Round 1: method written and tested offline (sandbox pass; fake-objective run of 125 skeleton generations, no crash). Smoke hx6C2.b001 (r3-c2, 300 s, Galvani job 3182791) submitted; Galvani SSH then refused (keyboard-interactive auth expired), so the smoke could not be read and the 12-run screen was not submitted."], "round": 1, "t": "2026-12-01T13:14:43Z"}
+{"argv": ["run", "status"], "round": 1, "t": "2026-12-01T15:12:37Z"}
+{"argv": ["run", "submit", "i001"], "round": 1, "t": "2026-12-01T15:12:44Z"}
+{"argv": ["run", "status"], "round": 1, "t": "2026-12-01T15:13:10Z"}
+{"argv": ["quota"], "round": 1, "t": "2026-12-01T15:13:12Z"}
+{"argv": ["run", "status"], "round": 1, "t": "2026-12-01T16:37:24Z"}
+{"argv": ["whoami"], "round": 1, "t": "2026-12-01T16:39:58Z"}
+{"argv": ["run", "status"], "round": 1, "t": "2026-12-01T17:30:29Z"}
+{"argv": ["run", "watch", "--every", "120", "--max-hours", "1.9"], "round": 1, "t": "2026-12-01T16:45:27Z"}
+{"argv": ["run", "status"], "round": 1, "t": "2026-12-01T18:02:08Z"}
+{"argv": ["run", "pull", "--batch", "hx6C2.b003-i001-screen-leo"], "round": 1, "t": "2026-12-01T18:02:12Z"}
+{"argv": ["run", "pull", "--batch", "hx6C2.b001-i001-screen"], "round": 1, "t": "2026-12-01T18:02:17Z"}
+{"argv": ["result", "hx6C2.b003-i001-screen-leo"], "round": 1, "t": "2026-12-01T18:02:20Z"}
+{"argv": ["idea", "note", "i001", "Screen b003 (Leonardo, vs Leonardo BASE b012+b014): 300 s -0.017; 1,200 s -0.022 (paired sd 0.052, SE 0.015; deeper 7/12) - level within noise (Leonardo null sigma ~0.07/pair). Split: fresh fx-c1..c4 -0.083 (4/4 deeper, -0.045 to -0.126); R3 dev cases +0.009 (3/8 deeper). Mechanism ran as intended: 7-15 generations, 88-159 accepted child replacements per run, no errors; smoke b001 (Galvani) completed. Not yet a pass; the fx split is a lead worth testing with more generations/time for the skeleton phase. Basin split not available in this arm."], "round": 1, "t": "2026-12-01T18:02:36Z"}
+{"argv": ["idea", "list"], "round": 1, "t": "2026-12-01T18:02:36Z"}

@@ -130,7 +130,7 @@ def text(r):
     lines = []
     for a, s in r["arms"].items():
         lines.append(f"{a} ({S.ARMS[a]['kind']}, block {S.ARMS[a]['block']}, primary {S.primary_at(a)} s; "
-                     "'d300' below = the primary read): rounds {len(s['rows'])}, final best d300 {_f(s['final_best'])}, "
+                     f"'d300' below = the primary read): rounds {len(s['rows'])}, final best d300 {_f(s['final_best'])}, "
                      f"slope per round {_f(s['slope_best_d300_per_round'])} CI {s['slope_ci']}, "
                      f"rho(d300, context) {_f(s['rho_d300_context'])}, rho(d300, calls since compaction) "
                      f"{_f(s['rho_d300_age'])}")

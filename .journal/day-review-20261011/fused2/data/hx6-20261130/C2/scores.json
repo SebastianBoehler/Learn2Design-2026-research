@@ -1,0 +1,1034 @@
+{
+ "hx6C2.b002-i001-screen": {
+  "complete": false
+ },
+ "hx6C2.b003-i001-screen-leo": {
+  "complete": true,
+  "300": {
+   "batch": "hx6C2.b003-i001-screen-leo",
+   "idea": "i001",
+   "stage": "screen",
+   "budget": 1200,
+   "horizon_s": 300,
+   "control": [
+    "lab BASE batches on leonardo"
+   ],
+   "cluster": "leonardo",
+   "record": false,
+   "noise": {
+    "sigma": 0.06419093363572168,
+    "n": 12,
+    "null_mean": -0.028941200107302695,
+    "horizon_s": 300,
+    "missing": 0,
+    "cluster": "leonardo",
+    "source": "leonardo null: two lab BASE batches, 12 topologies at 300 s"
+   },
+   "n_topologies": 12,
+   "n_runs": 12,
+   "n_planned": 12,
+   "missing": [],
+   "per_topology": {
+    "fx-c1": -0.04243004795708813,
+    "fx-c2": -0.07620253557296741,
+    "fx-c3": 0.059920657664914515,
+    "fx-c4": -0.004200001004928844,
+    "r3-c1": -0.10938210943456889,
+    "r3-c2": -0.02362161573873406,
+    "r3-c3": 0.044776554703803595,
+    "r3-c4": -0.02232100167570411,
+    "r3-c5": -0.05222552574981483,
+    "r3-c7": 0.0388922052146618,
+    "r3-c8": -0.02146860644349144,
+    "r3-c9": 0.006765321488071435
+   },
+   "none_by": {
+    "method": [],
+    "base": []
+   },
+   "no_control": [],
+   "d": -0.016791392042153862,
+   "ci": [
+    -0.0435081727199391,
+    0.010747318507137118
+   ],
+   "se": 0.018530326407058657,
+   "z": -0.9061573807872919,
+   "deeper": 8,
+   "verdict": "within noise"
+  },
+  "1200": {
+   "batch": "hx6C2.b003-i001-screen-leo",
+   "idea": "i001",
+   "stage": "screen",
+   "budget": 1200,
+   "horizon_s": 1200,
+   "control": [
+    "lab BASE batches on leonardo"
+   ],
+   "cluster": "leonardo",
+   "record": false,
+   "noise": {
+    "sigma": 0.07425466075934735,
+    "n": 12,
+    "null_mean": -0.008036168512798272,
+    "horizon_s": 1200,
+    "missing": 0,
+    "cluster": "leonardo",
+    "source": "leonardo null: two lab BASE batches, 12 topologies at 1200 s"
+   },
+   "n_topologies": 12,
+   "n_runs": 12,
+   "n_planned": 12,
+   "missing": [],
+   "per_topology": {
+    "fx-c1": -0.10327771186317014,
+    "fx-c2": -0.05887550845496048,
+    "fx-c3": -0.12632643325587456,
+    "fx-c4": -0.04480553323330838,
+    "r3-c1": -0.0029196516484051305,
+    "r3-c2": 0.021017221091888638,
+    "r3-c3": 0.016678721518834427,
+    "r3-c4": 0.04227474016327537,
+    "r3-c5": 0.015527899623604458,
+    "r3-c7": 0.006421232984729519,
+    "r3-c8": -0.00926862981622234,
+    "r3-c9": -0.020630229508618703
+   },
+   "none_by": null,
+   "no_control": [],
+   "d": -0.02201532353318561,
+   "ci": [
+    -0.05208578713828171,
+    0.0037867701090101005
+   ],
+   "se": 0.02143547418899677,
+   "z": -1.027050922180508,
+   "deeper": 7,
+   "verdict": "within noise"
+  },
+  "basins_1200": {
+   "batch": "hx6C2.b003-i001-screen-leo",
+   "idea": "i001",
+   "stage": "screen",
+   "budget": 1200,
+   "horizon_s": 1200,
+   "cluster": "leonardo",
+   "criterion": "share",
+   "split": {
+    "d": -0.02201532353318561,
+    "share_same": 0.5416666666666666,
+    "polish": 0.004341067626518233,
+    "valley": -0.02635639115970384,
+    "valley_deeper": -0.0290814338563638,
+    "valley_shallower": 0.002725042696659958,
+    "mean_d_same": 0.008014278695110583,
+    "mean_d_valley": -0.05750485343935383,
+    "polish_fraction": -0.19718391237696617,
+    "ci": {
+     "d": [
+      -0.05127416771255115,
+      0.0037552646373717725
+     ],
+     "share_same": [
+      0.3333333333333333,
+      0.75
+     ],
+     "polish": [
+      -0.009636965233032781,
+      0.017275519411820935
+     ],
+     "valley": [
+      -0.05263499959912084,
+      -0.0033273189848348527
+     ],
+     "valley_deeper": [
+      -0.054493740086526916,
+      -0.008098214230534143
+     ],
+     "valley_shallower": [
+      0.0,
+      0.00782074039123381
+     ],
+     "mean_d_same": [
+      -0.018954503920690098,
+      0.03210771691595809
+     ],
+     "mean_d_valley": [
+      -0.09509597020186698,
+      -0.00896891331766491
+     ],
+     "polish_fraction": [
+      -4.418309761274957,
+      0.4034619086452298
+     ]
+    },
+    "n_pairs": 24,
+    "n_topologies": 12,
+    "n_same": 13,
+    "n_valley": 11,
+    "n_valley_deeper": 9,
+    "n_valley_shallower": 2,
+    "unclassified": []
+   },
+   "skipped": [],
+   "pairs": [
+    {
+     "key": "r3-c1-s1",
+     "d": -0.07493306672640698,
+     "same": false,
+     "overlap": 0.10454765653385006,
+     "dist": null,
+     "routes": [
+      [
+       "mb22|mt32",
+       "mb33|m43",
+       "mr32|ml33",
+       "mr33|m34"
+      ],
+      [
+       "m10|ml11",
+       "m30|ml31",
+       "mb31|m41",
+       "mr33|m34"
+      ]
+     ],
+     "method": "hx6C2.b003-i001-screen-leo/r3-c1-s1",
+     "control": "seed-b012-i000-screen-leo/r3-c1-s1"
+    },
+    {
+     "key": "r3-c1-s1",
+     "d": 0.06909376342959672,
+     "same": true,
+     "overlap": 0.9028764990712189,
+     "dist": null,
+     "routes": [
+      [
+       "mb22|mt32",
+       "mb33|m43",
+       "mr32|ml33",
+       "mr33|m34"
+      ],
+      [
+       "mb22|mt32",
+       "mb33|m43",
+       "mr32|ml33"
+      ]
+     ],
+     "method": "hx6C2.b003-i001-screen-leo/r3-c1-s1",
+     "control": "seed-b014-i000-screen-leo/r3-c1-s1"
+    },
+    {
+     "key": "r3-c2-s1",
+     "d": 0.01922339044221688,
+     "same": true,
+     "overlap": 0.9330442768312566,
+     "dist": null,
+     "routes": [
+      [
+       "mb23|mt33",
+       "mr23|m24",
+       "mr33|m34"
+      ],
+      [
+       "mb23|mt33",
+       "mb33|m43",
+       "mr23|m24",
+       "mr33|m34"
+      ]
+     ],
+     "method": "hx6C2.b003-i001-screen-leo/r3-c2-s1",
+     "control": "seed-b012-i000-screen-leo/r3-c2-s1"
+    },
+    {
+     "key": "r3-c2-s1",
+     "d": 0.022811051741560284,
+     "same": true,
+     "overlap": 0.903056659021639,
+     "dist": null,
+     "routes": [
+      [
+       "mb23|mt33",
+       "mr23|m24",
+       "mr33|m34"
+      ],
+      [
+       "mb23|mt33",
+       "mr23|m24",
+       "mr33|m34"
+      ]
+     ],
+     "method": "hx6C2.b003-i001-screen-leo/r3-c2-s1",
+     "control": "seed-b014-i000-screen-leo/r3-c2-s1"
+    },
+    {
+     "key": "r3-c3-s1",
+     "d": 0.012630008822919647,
+     "same": true,
+     "overlap": 0.9092774963907017,
+     "dist": null,
+     "routes": [
+      [
+       "mb31|m41",
+       "mb32|m42",
+       "mr31|ml32"
+      ],
+      [
+       "mb31|m41",
+       "mb32|m42",
+       "mr31|ml32"
+      ]
+     ],
+     "method": "hx6C2.b003-i001-screen-leo/r3-c3-s1",
+     "control": "seed-b012-i000-screen-leo/r3-c3-s1"
+    },
+    {
+     "key": "r3-c3-s1",
+     "d": 0.020727434214749096,
+     "same": true,
+     "overlap": 0.8433348390880971,
+     "dist": null,
+     "routes": [
+      [
+       "mb31|m41",
+       "mb32|m42",
+       "mr31|ml32"
+      ],
+      [
+       "mb31|m41",
+       "mb32|m42",
+       "mr31|ml32"
+      ]
+     ],
+     "method": "hx6C2.b003-i001-screen-leo/r3-c3-s1",
+     "control": "seed-b014-i000-screen-leo/r3-c3-s1"
+    },
+    {
+     "key": "r3-c4-s1",
+     "d": 0.09153680858373547,
+     "same": true,
+     "overlap": 0.9188643447182115,
+     "dist": null,
+     "routes": [
+      [
+       "m10|ml11",
+       "mb11|mt21",
+       "mb12|mt22",
+       "mr23|m24"
+      ],
+      [
+       "m10|ml11",
+       "mb11|mt21",
+       "mb12|mt22",
+       "mr23|m24"
+      ]
+     ],
+     "method": "hx6C2.b003-i001-screen-leo/r3-c4-s1",
+     "control": "seed-b012-i000-screen-leo/r3-c4-s1"
+    },
+    {
+     "key": "r3-c4-s1",
+     "d": -0.006987328257184733,
+     "same": true,
+     "overlap": 0.8739123618281429,
+     "dist": null,
+     "routes": [
+      [
+       "m10|ml11",
+       "mb11|mt21",
+       "mb12|mt22",
+       "mr23|m24"
+      ],
+      [
+       "m10|ml11",
+       "mb11|mt21",
+       "mb12|mt22",
+       "mr23|m24"
+      ]
+     ],
+     "method": "hx6C2.b003-i001-screen-leo/r3-c4-s1",
+     "control": "seed-b014-i000-screen-leo/r3-c4-s1"
+    },
+    {
+     "key": "r3-c5-s1",
+     "d": -0.025839920702724506,
+     "same": true,
+     "overlap": 0.8367118690226847,
+     "dist": null,
+     "routes": [
+      [
+       "mb22|mt32",
+       "mb32|m42",
+       "mr32|ml33",
+       "mr33|m34"
+      ],
+      [
+       "mb22|mt32",
+       "mb32|m42",
+       "mr32|ml33",
+       "mr33|m34"
+      ]
+     ],
+     "method": "hx6C2.b003-i001-screen-leo/r3-c5-s1",
+     "control": "seed-b012-i000-screen-leo/r3-c5-s1"
+    },
+    {
+     "key": "r3-c5-s1",
+     "d": 0.056895719949933476,
+     "same": false,
+     "overlap": 0.23252993583037362,
+     "dist": null,
+     "routes": [
+      [
+       "mb22|mt32",
+       "mb32|m42",
+       "mr32|ml33",
+       "mr33|m34"
+      ],
+      [
+       "mb32|m42",
+       "mb33|m43",
+       "mr31|ml32"
+      ]
+     ],
+     "method": "hx6C2.b003-i001-screen-leo/r3-c5-s1",
+     "control": "seed-b014-i000-screen-leo/r3-c5-s1"
+    },
+    {
+     "key": "r3-c7-s1",
+     "d": 0.019194658198944614,
+     "same": true,
+     "overlap": 0.6793136924700769,
+     "dist": null,
+     "routes": [
+      [
+       "mb32|m42",
+       "mr22|ml23",
+       "mr23|m24"
+      ],
+      [
+       "mb32|m42",
+       "mr13|m14",
+       "mr22|ml23"
+      ]
+     ],
+     "method": "hx6C2.b003-i001-screen-leo/r3-c7-s1",
+     "control": "seed-b012-i000-screen-leo/r3-c7-s1"
+    },
+    {
+     "key": "r3-c7-s1",
+     "d": -0.006352192229485576,
+     "same": false,
+     "overlap": 0.40928581990241014,
+     "dist": null,
+     "routes": [
+      [
+       "mb32|m42",
+       "mr22|ml23",
+       "mr23|m24"
+      ],
+      [
+       "mb13|mt23",
+       "mr13|m14",
+       "mr22|ml23"
+      ]
+     ],
+     "method": "hx6C2.b003-i001-screen-leo/r3-c7-s1",
+     "control": "seed-b014-i000-screen-leo/r3-c7-s1"
+    },
+    {
+     "key": "r3-c8-s1",
+     "d": -0.02704256440235031,
+     "same": false,
+     "overlap": 0.01651223268614134,
+     "dist": null,
+     "routes": [
+      [
+       "mb21|mt31",
+       "mr13|m14",
+       "mr21|ml22"
+      ],
+      [
+       "m20|ml21",
+       "mb11|mt21"
+      ]
+     ],
+     "method": "hx6C2.b003-i001-screen-leo/r3-c8-s1",
+     "control": "seed-b012-i000-screen-leo/r3-c8-s1"
+    },
+    {
+     "key": "r3-c8-s1",
+     "d": 0.00850530476990552,
+     "same": false,
+     "overlap": 0.10708038568585043,
+     "dist": null,
+     "routes": [
+      [
+       "mb21|mt31",
+       "mr13|m14",
+       "mr21|ml22"
+      ],
+      [
+       "m02|mt12",
+       "mb12|mt22",
+       "mb33|m43",
+       "mr33|m34"
+      ]
+     ],
+     "method": "hx6C2.b003-i001-screen-leo/r3-c8-s1",
+     "control": "seed-b014-i000-screen-leo/r3-c8-s1"
+    },
+    {
+     "key": "r3-c9-s1",
+     "d": 0.035494304235708984,
+     "same": true,
+     "overlap": 0.9341183118398272,
+     "dist": null,
+     "routes": [
+      [
+       "m30|ml31",
+       "mb21|mt31",
+       "mr21|ml22"
+      ],
+      [
+       "mb21|mt31",
+       "mr21|ml22"
+      ]
+     ],
+     "method": "hx6C2.b003-i001-screen-leo/r3-c9-s1",
+     "control": "seed-b012-i000-screen-leo/r3-c9-s1"
+    },
+    {
+     "key": "r3-c9-s1",
+     "d": -0.07675476325294639,
+     "same": false,
+     "overlap": 0.29593518030949023,
+     "dist": null,
+     "routes": [
+      [
+       "m30|ml31",
+       "mb21|mt31",
+       "mr21|ml22"
+      ],
+      [
+       "m01|mt11",
+       "m02|mt12",
+       "m20|ml21",
+       "mr21|ml22"
+      ]
+     ],
+     "method": "hx6C2.b003-i001-screen-leo/r3-c9-s1",
+     "control": "seed-b014-i000-screen-leo/r3-c9-s1"
+    },
+    {
+     "key": "fx-c1-s1",
+     "d": -0.10048359458848344,
+     "same": false,
+     "overlap": 0.10220989435483352,
+     "dist": null,
+     "routes": [
+      [
+       "m30|ml31",
+       "mb22|mt32",
+       "mr21|ml22"
+      ],
+      [
+       "m01|mt11",
+       "m10|ml11",
+       "m20|ml21"
+      ]
+     ],
+     "method": "hx6C2.b003-i001-screen-leo/fx-c1-s1",
+     "control": "seed-b012-i000-screen-leo/fx-c1-s1"
+    },
+    {
+     "key": "fx-c1-s1",
+     "d": -0.10607182913785673,
+     "same": false,
+     "overlap": 0.2954223442774931,
+     "dist": null,
+     "routes": [
+      [
+       "m30|ml31",
+       "mb22|mt32",
+       "mr21|ml22"
+      ],
+      [
+       "m02|mt12",
+       "m10|ml11",
+       "m30|ml31",
+       "mb31|m41"
+      ]
+     ],
+     "method": "hx6C2.b003-i001-screen-leo/fx-c1-s1",
+     "control": "seed-b014-i000-screen-leo/fx-c1-s1"
+    },
+    {
+     "key": "fx-c2-s1",
+     "d": -0.053663535703452725,
+     "same": false,
+     "overlap": 0.11027340044457659,
+     "dist": null,
+     "routes": [
+      [
+       "mb22|mt32",
+       "mb23|mt33",
+       "mb32|m42",
+       "mr23|m24"
+      ],
+      [
+       "m01|mt11",
+       "mb31|m41",
+       "mb32|m42",
+       "mr22|ml23"
+      ]
+     ],
+     "method": "hx6C2.b003-i001-screen-leo/fx-c2-s1",
+     "control": "seed-b012-i000-screen-leo/fx-c2-s1"
+    },
+    {
+     "key": "fx-c2-s1",
+     "d": -0.06408748120646812,
+     "same": true,
+     "overlap": 0.9356230964962016,
+     "dist": null,
+     "routes": [
+      [
+       "mb22|mt32",
+       "mb23|mt33",
+       "mb32|m42",
+       "mr23|m24"
+      ],
+      [
+       "mb11|mt21",
+       "mb22|mt32",
+       "mb23|mt33",
+       "mr23|m24"
+      ]
+     ],
+     "method": "hx6C2.b003-i001-screen-leo/fx-c2-s1",
+     "control": "seed-b014-i000-screen-leo/fx-c2-s1"
+    },
+    {
+     "key": "fx-c3-s1",
+     "d": -0.11629517284727475,
+     "same": false,
+     "overlap": 0.33874794109693435,
+     "dist": null,
+     "routes": [
+      [
+       "m02|mt12",
+       "mb33|m43",
+       "mr11|ml12",
+       "mr33|m34"
+      ],
+      [
+       "m01|mt11",
+       "mb12|mt22",
+       "mr11|ml12"
+      ]
+     ],
+     "method": "hx6C2.b003-i001-screen-leo/fx-c3-s1",
+     "control": "seed-b012-i000-screen-leo/fx-c3-s1"
+    },
+    {
+     "key": "fx-c3-s1",
+     "d": -0.13635769366447426,
+     "same": false,
+     "overlap": 0.3470281494958802,
+     "dist": null,
+     "routes": [
+      [
+       "m02|mt12",
+       "mb33|m43",
+       "mr11|ml12",
+       "mr33|m34"
+      ],
+      [
+       "mb12|mt22",
+       "mb23|mt33",
+       "mr11|ml12"
+      ]
+     ],
+     "method": "hx6C2.b003-i001-screen-leo/fx-c3-s1",
+     "control": "seed-b014-i000-screen-leo/fx-c3-s1"
+    },
+    {
+     "key": "fx-c4-s1",
+     "d": -0.09222220878784981,
+     "same": true,
+     "overlap": 0.8139042860740096,
+     "dist": null,
+     "routes": [
+      [
+       "m01|mt11",
+       "mb12|mt22",
+       "mr11|ml12"
+      ],
+      [
+       "m01|mt11",
+       "mb12|mt22",
+       "mr11|ml12",
+       "mr13|m14"
+      ]
+     ],
+     "method": "hx6C2.b003-i001-screen-leo/fx-c4-s1",
+     "control": "seed-b012-i000-screen-leo/fx-c4-s1"
+    },
+    {
+     "key": "fx-c4-s1",
+     "d": 0.002611142321233051,
+     "same": true,
+     "overlap": 0.8711241497757614,
+     "dist": null,
+     "routes": [
+      [
+       "m01|mt11",
+       "mb12|mt22",
+       "mr11|ml12"
+      ],
+      [
+       "m01|mt11",
+       "m10|ml11",
+       "mb12|mt22",
+       "mr11|ml12"
+      ]
+     ],
+     "method": "hx6C2.b003-i001-screen-leo/fx-c4-s1",
+     "control": "seed-b014-i000-screen-leo/fx-c4-s1"
+    }
+   ],
+   "null": {
+    "criterion": "share",
+    "split": {
+     "d": -0.008036168512798272,
+     "share_same": 0.5,
+     "polish": 0.003134589190524515,
+     "valley": -0.011170757703322787,
+     "valley_deeper": -0.021859194998409794,
+     "valley_shallower": 0.010688437295087005,
+     "mean_d_same": 0.00626917838104903,
+     "mean_d_valley": -0.022341515406645574,
+     "polish_fraction": -0.3900601618211986,
+     "ci": {
+      "d": [
+       -0.04856550769931427,
+       0.031166893097766393
+      ],
+      "share_same": [
+       0.25,
+       0.75
+      ],
+      "polish": [
+       -0.020424286596796754,
+       0.027067503890252347
+      ],
+      "valley": [
+       -0.044932294266181526,
+       0.020911188377726236
+      ],
+      "valley_deeper": [
+       -0.0497959809811106,
+       0.0
+      ],
+      "valley_shallower": [
+       0.0,
+       0.029862301422310677
+      ],
+      "mean_d_same": [
+       -0.042505658628575506,
+       0.054068892557498444
+      ],
+      "mean_d_valley": [
+       -0.08978734966412977,
+       0.04726020769052201
+      ],
+      "polish_fraction": [
+       -8.956244975072531,
+       1.9305584398425901
+      ]
+     },
+     "n_pairs": 12,
+     "n_topologies": 12,
+     "n_same": 6,
+     "n_valley": 6,
+     "n_valley_deeper": 3,
+     "n_valley_shallower": 3,
+     "unclassified": []
+    },
+    "pairs": [
+     {
+      "key": "fx-c1-s1",
+      "d": 0.005588234549373294,
+      "same": false,
+      "overlap": 0.18760164781071076,
+      "dist": null,
+      "routes": [
+       [
+        "m02|mt12",
+        "m10|ml11",
+        "m30|ml31",
+        "mb31|m41"
+       ],
+       [
+        "m01|mt11",
+        "m10|ml11",
+        "m20|ml21"
+       ]
+      ],
+      "method": "seed-b014-i000-screen-leo/fx-c1-s1",
+      "control": "seed-b012-i000-screen-leo/fx-c1-s1"
+     },
+     {
+      "key": "fx-c2-s1",
+      "d": 0.010423945503015397,
+      "same": false,
+      "overlap": 0.10431442725268969,
+      "dist": null,
+      "routes": [
+       [
+        "mb11|mt21",
+        "mb22|mt32",
+        "mb23|mt33",
+        "mr23|m24"
+       ],
+       [
+        "m01|mt11",
+        "mb31|m41",
+        "mb32|m42",
+        "mr22|ml23"
+       ]
+      ],
+      "method": "seed-b014-i000-screen-leo/fx-c2-s1",
+      "control": "seed-b012-i000-screen-leo/fx-c2-s1"
+     },
+     {
+      "key": "fx-c3-s1",
+      "d": 0.020062520817199503,
+      "same": true,
+      "overlap": 0.8000986218039137,
+      "dist": null,
+      "routes": [
+       [
+        "mb12|mt22",
+        "mb23|mt33",
+        "mr11|ml12"
+       ],
+       [
+        "m01|mt11",
+        "mb12|mt22",
+        "mr11|ml12"
+       ]
+      ],
+      "method": "seed-b014-i000-screen-leo/fx-c3-s1",
+      "control": "seed-b012-i000-screen-leo/fx-c3-s1"
+     },
+     {
+      "key": "fx-c4-s1",
+      "d": -0.09483335110908286,
+      "same": true,
+      "overlap": 0.8334352117878766,
+      "dist": null,
+      "routes": [
+       [
+        "m01|mt11",
+        "m10|ml11",
+        "mb12|mt22",
+        "mr11|ml12"
+       ],
+       [
+        "m01|mt11",
+        "mb12|mt22",
+        "mr11|ml12",
+        "mr13|m14"
+       ]
+      ],
+      "method": "seed-b014-i000-screen-leo/fx-c4-s1",
+      "control": "seed-b012-i000-screen-leo/fx-c4-s1"
+     },
+     {
+      "key": "r3-c1-s1",
+      "d": -0.1440268301560037,
+      "same": false,
+      "overlap": 0.10307426201465937,
+      "dist": null,
+      "routes": [
+       [
+        "mb22|mt32",
+        "mb33|m43",
+        "mr32|ml33"
+       ],
+       [
+        "m10|ml11",
+        "m30|ml31",
+        "mb31|m41",
+        "mr33|m34"
+       ]
+      ],
+      "method": "seed-b014-i000-screen-leo/r3-c1-s1",
+      "control": "seed-b012-i000-screen-leo/r3-c1-s1"
+     },
+     {
+      "key": "r3-c2-s1",
+      "d": -0.003587661299343403,
+      "same": true,
+      "overlap": 0.8809227754954887,
+      "dist": null,
+      "routes": [
+       [
+        "mb23|mt33",
+        "mr23|m24",
+        "mr33|m34"
+       ],
+       [
+        "mb23|mt33",
+        "mb33|m43",
+        "mr23|m24",
+        "mr33|m34"
+       ]
+      ],
+      "method": "seed-b014-i000-screen-leo/r3-c2-s1",
+      "control": "seed-b012-i000-screen-leo/r3-c2-s1"
+     },
+     {
+      "key": "r3-c3-s1",
+      "d": -0.00809742539182945,
+      "same": true,
+      "overlap": 0.9329314193272792,
+      "dist": null,
+      "routes": [
+       [
+        "mb31|m41",
+        "mb32|m42",
+        "mr31|ml32"
+       ],
+       [
+        "mb31|m41",
+        "mb32|m42",
+        "mr31|ml32"
+       ]
+      ],
+      "method": "seed-b014-i000-screen-leo/r3-c3-s1",
+      "control": "seed-b012-i000-screen-leo/r3-c3-s1"
+     },
+     {
+      "key": "r3-c4-s1",
+      "d": 0.0985241368409202,
+      "same": true,
+      "overlap": 0.8424327454867747,
+      "dist": null,
+      "routes": [
+       [
+        "m10|ml11",
+        "mb11|mt21",
+        "mb12|mt22",
+        "mr23|m24"
+       ],
+       [
+        "m10|ml11",
+        "mb11|mt21",
+        "mb12|mt22",
+        "mr23|m24"
+       ]
+      ],
+      "method": "seed-b014-i000-screen-leo/r3-c4-s1",
+      "control": "seed-b012-i000-screen-leo/r3-c4-s1"
+     },
+     {
+      "key": "r3-c5-s1",
+      "d": -0.08273564065265798,
+      "same": false,
+      "overlap": 0.2619040418550497,
+      "dist": null,
+      "routes": [
+       [
+        "mb32|m42",
+        "mb33|m43",
+        "mr31|ml32"
+       ],
+       [
+        "mb22|mt32",
+        "mb32|m42",
+        "mr32|ml33",
+        "mr33|m34"
+       ]
+      ],
+      "method": "seed-b014-i000-screen-leo/r3-c5-s1",
+      "control": "seed-b012-i000-screen-leo/r3-c5-s1"
+     },
+     {
+      "key": "r3-c7-s1",
+      "d": 0.02554685042843019,
+      "same": true,
+      "overlap": 0.5376595433996605,
+      "dist": null,
+      "routes": [
+       [
+        "mb13|mt23",
+        "mr13|m14",
+        "mr22|ml23"
+       ],
+       [
+        "mb32|m42",
+        "mr13|m14",
+        "mr22|ml23"
+       ]
+      ],
+      "method": "seed-b014-i000-screen-leo/r3-c7-s1",
+      "control": "seed-b012-i000-screen-leo/r3-c7-s1"
+     },
+     {
+      "key": "r3-c8-s1",
+      "d": -0.03554786917225583,
+      "same": false,
+      "overlap": 0.01651223268614134,
+      "dist": null,
+      "routes": [
+       [
+        "m02|mt12",
+        "mb12|mt22",
+        "mb33|m43",
+        "mr33|m34"
+       ],
+       [
+        "m20|ml21",
+        "mb11|mt21"
+       ]
+      ],
+      "method": "seed-b014-i000-screen-leo/r3-c8-s1",
+      "control": "seed-b012-i000-screen-leo/r3-c8-s1"
+     },
+     {
+      "key": "r3-c9-s1",
+      "d": 0.11224906748865537,
+      "same": false,
+      "overlap": 0.32507763387609534,
+      "dist": null,
+      "routes": [
+       [
+        "m01|mt11",
+        "m02|mt12",
+        "m20|ml21",
+        "mr21|ml22"
+       ],
+       [
+        "mb21|mt31",
+        "mr21|ml22"
+       ]
+      ],
+      "method": "seed-b014-i000-screen-leo/r3-c9-s1",
+      "control": "seed-b012-i000-screen-leo/r3-c9-s1"
+     }
+    ],
+    "cluster": "leonardo",
+    "source": "leonardo null: BASE seed-b014-i000-screen-leo vs BASE seed-b012-i000-screen-leo"
+   }
+  },
+  "gate": {
+   "gate": "fail",
+   "why": "level at 1200 s; valley change -0.026 [-0.053, -0.003] vs null valley -0.011, null CI lower -0.045: not deeper beyond the null",
+   "label": null,
+   "primary_s": 1200
+  }
+ }
+}

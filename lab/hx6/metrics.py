@@ -190,8 +190,8 @@ def round_record(arm, rnd, lab_dir, scores):
     dp = [v["d_primary"] for v in sc.values() if v["d_primary"] is not None]
     chase = []
     for i in new:
-        for p in ns_[i]["parents"]:
-            pb = [b for b, (idea, _) in full.items() if idea == p]
+        for par in ns_[i]["parents"]:
+            pb = [b for b, (idea, _) in full.items() if idea == par]
             ver = [d_of(scores.get(b), p)[2] for b in pb]
             if ver and all(v == "within noise" for v in ver if v):
                 chase.append(i)

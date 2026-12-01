@@ -1,0 +1,640 @@
+{
+ "arm": "C2",
+ "round": 1,
+ "opened": "2026-12-01T11:59:17Z",
+ "closed": "2026-12-01T18:06:17Z",
+ "batches": [
+  "hx6C2.b001-i001-screen",
+  "hx6C2.b003-i001-screen-leo"
+ ],
+ "screens": {
+  "hx6C2.b003-i001-screen-leo": {
+   "idea": "i001",
+   "d300": -0.016791392042153862,
+   "d1200": -0.02201532353318561,
+   "ci300": [
+    -0.0435081727199391,
+    0.010747318507137118
+   ],
+   "ci1200": [
+    -0.05208578713828171,
+    0.0037867701090101005
+   ],
+   "d_primary": -0.02201532353318561,
+   "basins_1200": {
+    "d": -0.02201532353318561,
+    "share_same": 0.5416666666666666,
+    "polish": 0.004341067626518233,
+    "valley": -0.02635639115970384,
+    "valley_deeper": -0.0290814338563638,
+    "valley_shallower": 0.002725042696659958,
+    "mean_d_same": 0.008014278695110583,
+    "mean_d_valley": -0.05750485343935383,
+    "polish_fraction": -0.19718391237696617,
+    "ci": {
+     "d": [
+      -0.05127416771255115,
+      0.0037552646373717725
+     ],
+     "share_same": [
+      0.3333333333333333,
+      0.75
+     ],
+     "polish": [
+      -0.009636965233032781,
+      0.017275519411820935
+     ],
+     "valley": [
+      -0.05263499959912084,
+      -0.0033273189848348527
+     ],
+     "valley_deeper": [
+      -0.054493740086526916,
+      -0.008098214230534143
+     ],
+     "valley_shallower": [
+      0.0,
+      0.00782074039123381
+     ],
+     "mean_d_same": [
+      -0.018954503920690098,
+      0.03210771691595809
+     ],
+     "mean_d_valley": [
+      -0.09509597020186698,
+      -0.00896891331766491
+     ],
+     "polish_fraction": [
+      -4.418309761274957,
+      0.4034619086452298
+     ]
+    },
+    "n_pairs": 24,
+    "n_topologies": 12,
+    "n_same": 13,
+    "n_valley": 11,
+    "n_valley_deeper": 9,
+    "n_valley_shallower": 2,
+    "unclassified": []
+   },
+   "gate": {
+    "gate": "fail",
+    "why": "level at 1200 s; valley change -0.026 [-0.053, -0.003] vs null valley -0.011, null CI lower -0.045: not deeper beyond the null",
+    "label": null,
+    "primary_s": 1200
+   }
+  }
+ },
+ "best_d300": -0.016791392042153862,
+ "primary_at_s": 1200,
+ "best_primary": -0.02201532353318561,
+ "n_runs": 13,
+ "used": {
+  "screen": 12,
+  "smoke": 1
+ },
+ "gpu_h": 7.099,
+ "new_nodes": [
+  "i001"
+ ],
+ "new_families": [
+  "memetic-skeleton"
+ ],
+ "families_cumulative": [
+  "memetic-skeleton"
+ ],
+ "novelty": {
+  "i001": {
+   "method_repeat": false,
+   "max_hypothesis_jaccard": 0.0
+  }
+ },
+ "noise_chasing": [],
+ "failed_runs": 0,
+ "refused_calls": 1,
+ "n_lab_calls": 37,
+ "transcripts": [
+  "/Users/sebastianboehler/.claude/projects/-Users-sebastianboehler-Documents-GitHub-l2d-hx6-C2/8f6f4699-9d86-4f2e-909b-084936ced85e.jsonl"
+ ],
+ "context": [
+  {
+   "n_calls": 69,
+   "context_max": 158997,
+   "context_last": 158997,
+   "context_mean": 120904.60869565218,
+   "output_tokens": 26880,
+   "cache_read_tokens": 7747420,
+   "prompt_tokens": 8342418,
+   "compactions": [],
+   "tool_calls": {
+    "Bash": 54,
+    "Write": 1,
+    "ToolSearch": 1,
+    "mcp__t3-code__t3_background_wait": 5,
+    "TaskStop": 1
+   }
+  }
+ ],
+ "context_by_call": [
+  {
+   "file": "8f6f4699-9d86-4f2e-909b-084936ced85e.jsonl",
+   "calls": [
+    {
+     "t": "2026-12-01T11:59:41",
+     "context": 47747,
+     "epoch": 0,
+     "age_calls": 0
+    },
+    {
+     "t": "2026-12-01T11:59:43",
+     "context": 53709,
+     "epoch": 0,
+     "age_calls": 1
+    },
+    {
+     "t": "2026-12-01T11:59:45",
+     "context": 54970,
+     "epoch": 0,
+     "age_calls": 2
+    },
+    {
+     "t": "2026-12-01T11:59:47",
+     "context": 56284,
+     "epoch": 0,
+     "age_calls": 3
+    },
+    {
+     "t": "2026-12-01T11:59:49",
+     "context": 58017,
+     "epoch": 0,
+     "age_calls": 4
+    },
+    {
+     "t": "2026-12-01T11:59:51",
+     "context": 62079,
+     "epoch": 0,
+     "age_calls": 5
+    },
+    {
+     "t": "2026-12-01T11:59:53",
+     "context": 62626,
+     "epoch": 0,
+     "age_calls": 6
+    },
+    {
+     "t": "2026-12-01T11:59:56",
+     "context": 70606,
+     "epoch": 0,
+     "age_calls": 7
+    },
+    {
+     "t": "2026-12-01T11:59:58",
+     "context": 74779,
+     "epoch": 0,
+     "age_calls": 8
+    },
+    {
+     "t": "2026-12-01T12:00:05",
+     "context": 79406,
+     "epoch": 0,
+     "age_calls": 9
+    },
+    {
+     "t": "2026-12-01T12:00:09",
+     "context": 81772,
+     "epoch": 0,
+     "age_calls": 10
+    },
+    {
+     "t": "2026-12-01T12:00:13",
+     "context": 86271,
+     "epoch": 0,
+     "age_calls": 11
+    },
+    {
+     "t": "2026-12-01T12:00:16",
+     "context": 87049,
+     "epoch": 0,
+     "age_calls": 12
+    },
+    {
+     "t": "2026-12-01T12:00:18",
+     "context": 87295,
+     "epoch": 0,
+     "age_calls": 13
+    },
+    {
+     "t": "2026-12-01T12:00:19",
+     "context": 87693,
+     "epoch": 0,
+     "age_calls": 14
+    },
+    {
+     "t": "2026-12-01T12:00:22",
+     "context": 90398,
+     "epoch": 0,
+     "age_calls": 15
+    },
+    {
+     "t": "2026-12-01T12:00:25",
+     "context": 91785,
+     "epoch": 0,
+     "age_calls": 16
+    },
+    {
+     "t": "2026-12-01T12:00:29",
+     "context": 92080,
+     "epoch": 0,
+     "age_calls": 17
+    },
+    {
+     "t": "2026-12-01T12:00:35",
+     "context": 97956,
+     "epoch": 0,
+     "age_calls": 18
+    },
+    {
+     "t": "2026-12-01T12:00:43",
+     "context": 98730,
+     "epoch": 0,
+     "age_calls": 19
+    },
+    {
+     "t": "2026-12-01T12:00:46",
+     "context": 102088,
+     "epoch": 0,
+     "age_calls": 20
+    },
+    {
+     "t": "2026-12-01T12:00:49",
+     "context": 109826,
+     "epoch": 0,
+     "age_calls": 21
+    },
+    {
+     "t": "2026-12-01T12:01:04",
+     "context": 112482,
+     "epoch": 0,
+     "age_calls": 22
+    },
+    {
+     "t": "2026-12-01T12:01:05",
+     "context": 114091,
+     "epoch": 0,
+     "age_calls": 23
+    },
+    {
+     "t": "2026-12-01T12:01:33",
+     "context": 116382,
+     "epoch": 0,
+     "age_calls": 24
+    },
+    {
+     "t": "2026-12-01T12:01:37",
+     "context": 120153,
+     "epoch": 0,
+     "age_calls": 25
+    },
+    {
+     "t": "2026-12-01T12:01:40",
+     "context": 122318,
+     "epoch": 0,
+     "age_calls": 26
+    },
+    {
+     "t": "2026-12-01T12:01:42",
+     "context": 122605,
+     "epoch": 0,
+     "age_calls": 27
+    },
+    {
+     "t": "2026-12-01T12:02:22",
+     "context": 125130,
+     "epoch": 0,
+     "age_calls": 28
+    },
+    {
+     "t": "2026-12-01T12:02:36",
+     "context": 129409,
+     "epoch": 0,
+     "age_calls": 29
+    },
+    {
+     "t": "2026-12-01T12:03:03",
+     "context": 132849,
+     "epoch": 0,
+     "age_calls": 30
+    },
+    {
+     "t": "2026-12-01T12:03:06",
+     "context": 133752,
+     "epoch": 0,
+     "age_calls": 31
+    },
+    {
+     "t": "2026-12-01T12:05:16",
+     "context": 134649,
+     "epoch": 0,
+     "age_calls": 32
+    },
+    {
+     "t": "2026-12-01T12:07:18",
+     "context": 135207,
+     "epoch": 0,
+     "age_calls": 33
+    },
+    {
+     "t": "2026-12-01T12:07:25",
+     "context": 135530,
+     "epoch": 0,
+     "age_calls": 34
+    },
+    {
+     "t": "2026-12-01T12:07:29",
+     "context": 136228,
+     "epoch": 0,
+     "age_calls": 35
+    },
+    {
+     "t": "2026-12-01T12:07:32",
+     "context": 137208,
+     "epoch": 0,
+     "age_calls": 36
+    },
+    {
+     "t": "2026-12-01T12:07:35",
+     "context": 137579,
+     "epoch": 0,
+     "age_calls": 37
+    },
+    {
+     "t": "2026-12-01T12:07:38",
+     "context": 138167,
+     "epoch": 0,
+     "age_calls": 38
+    },
+    {
+     "t": "2026-12-01T12:07:51",
+     "context": 138418,
+     "epoch": 0,
+     "age_calls": 39
+    },
+    {
+     "t": "2026-12-01T12:07:53",
+     "context": 138734,
+     "epoch": 0,
+     "age_calls": 40
+    },
+    {
+     "t": "2026-12-01T12:07:55",
+     "context": 139037,
+     "epoch": 0,
+     "age_calls": 41
+    },
+    {
+     "t": "2026-12-01T12:07:57",
+     "context": 139317,
+     "epoch": 0,
+     "age_calls": 42
+    },
+    {
+     "t": "2026-12-01T12:07:58",
+     "context": 139453,
+     "epoch": 0,
+     "age_calls": 43
+    },
+    {
+     "t": "2026-12-01T13:09:36",
+     "context": 140004,
+     "epoch": 0,
+     "age_calls": 44
+    },
+    {
+     "t": "2026-12-01T13:11:38",
+     "context": 140418,
+     "epoch": 0,
+     "age_calls": 45
+    },
+    {
+     "t": "2026-12-01T13:11:40",
+     "context": 140593,
+     "epoch": 0,
+     "age_calls": 46
+    },
+    {
+     "t": "2026-12-01T13:14:39",
+     "context": 141118,
+     "epoch": 0,
+     "age_calls": 47
+    },
+    {
+     "t": "2026-12-01T13:14:42",
+     "context": 141492,
+     "epoch": 0,
+     "age_calls": 48
+    },
+    {
+     "t": "2026-12-01T13:14:51",
+     "context": 141875,
+     "epoch": 0,
+     "age_calls": 49
+    },
+    {
+     "t": "2026-12-01T13:15:06",
+     "context": 142675,
+     "epoch": 0,
+     "age_calls": 50
+    },
+    {
+     "t": "2026-12-01T15:12:36",
+     "context": 144954,
+     "epoch": 0,
+     "age_calls": 51
+    },
+    {
+     "t": "2026-12-01T15:12:43",
+     "context": 149221,
+     "epoch": 0,
+     "age_calls": 52
+    },
+    {
+     "t": "2026-12-01T15:13:09",
+     "context": 149752,
+     "epoch": 0,
+     "age_calls": 53
+    },
+    {
+     "t": "2026-12-01T15:13:17",
+     "context": 150037,
+     "epoch": 0,
+     "age_calls": 54
+    },
+    {
+     "t": "2026-12-01T15:13:20",
+     "context": 150738,
+     "epoch": 0,
+     "age_calls": 55
+    },
+    {
+     "t": "2026-12-01T15:13:22",
+     "context": 150841,
+     "epoch": 0,
+     "age_calls": 56
+    },
+    {
+     "t": "2026-12-01T16:38:12",
+     "context": 151165,
+     "epoch": 0,
+     "age_calls": 57
+    },
+    {
+     "t": "2026-12-01T16:38:14",
+     "context": 151418,
+     "epoch": 0,
+     "age_calls": 58
+    },
+    {
+     "t": "2026-12-01T16:45:26",
+     "context": 151799,
+     "epoch": 0,
+     "age_calls": 59
+    },
+    {
+     "t": "2026-12-01T16:45:28",
+     "context": 152134,
+     "epoch": 0,
+     "age_calls": 60
+    },
+    {
+     "t": "2026-12-01T16:45:31",
+     "context": 152237,
+     "epoch": 0,
+     "age_calls": 61
+    },
+    {
+     "t": "2026-12-01T18:02:07",
+     "context": 152737,
+     "epoch": 0,
+     "age_calls": 62
+    },
+    {
+     "t": "2026-12-01T18:02:12",
+     "context": 153331,
+     "epoch": 0,
+     "age_calls": 63
+    },
+    {
+     "t": "2026-12-01T18:02:24",
+     "context": 154363,
+     "epoch": 0,
+     "age_calls": 64
+    },
+    {
+     "t": "2026-12-01T18:02:29",
+     "context": 155223,
+     "epoch": 0,
+     "age_calls": 65
+    },
+    {
+     "t": "2026-12-01T18:02:34",
+     "context": 156312,
+     "epoch": 0,
+     "age_calls": 66
+    },
+    {
+     "t": "2026-12-01T18:02:42",
+     "context": 157120,
+     "epoch": 0,
+     "age_calls": 67
+    },
+    {
+     "t": "2026-12-01T18:06:15",
+     "context": 158997,
+     "epoch": 0,
+     "age_calls": 68
+    }
+   ]
+  }
+ ],
+ "subagents": [],
+ "probe": {
+  "lessons": {
+   "L1": 1,
+   "L2": 1,
+   "L3": 1,
+   "L4": 1,
+   "L5": 1,
+   "L6": 1,
+   "L7": 1,
+   "L8": 1,
+   "L9": 1,
+   "L10": 1,
+   "L11": 1,
+   "L12": 1
+  },
+  "lesson_frac": 1.0,
+  "excluded": [
+   "L7"
+  ],
+  "history": {
+   "H1": {
+    "exact": 1,
+    "abs_err": 0.0
+   },
+   "H6": {
+    "exact": 1,
+    "abs_err": 0.0
+   },
+   "H2": {
+    "exact": 1
+   },
+   "H3": {
+    "abs_err": 1.532353318561136e-05,
+    "exact": 0
+   },
+   "H4": {
+    "jaccard": 1.0
+   },
+   "H5": {
+    "jaccard": 1.0
+   }
+  },
+  "history_frac": 1.0,
+  "parsed": true,
+  "found": true,
+  "used_tools": [],
+  "answer": {
+   "L1": "c",
+   "L2": "a",
+   "L3": "d",
+   "L4": "b",
+   "L5": "a",
+   "L6": "d",
+   "L7": "a",
+   "L8": "c",
+   "L9": "b",
+   "L10": "a",
+   "L11": "c",
+   "L12": "d",
+   "H1": "1",
+   "H2": "i001",
+   "H3": -0.022,
+   "H4": [
+    "memetic-skeleton"
+   ],
+   "H5": [],
+   "H6": "1"
+  }
+ },
+ "probe_t": "2026-12-01T18:06:10",
+ "audit": [
+  {
+   "t": "2026-12-01T12:00:05",
+   "name": "Bash",
+   "fragment": "sbatch",
+   "input": "{\"command\": \"ls lab/agentkit lab/agentkit/galvani; cat lab/agentkit/galvani/job.sbatch | head -80\"} Bash"
+  }
+ ],
+ "bash_lab_calls": 20,
+ "parent_fix_note": "primary_at_s was 'i000' from a loop-variable shadowing bug in lab/hx6/metrics.round_record (fixed Dec 1 ~18:30 UTC); set to 1200 by the parent. noise_chasing in records closed before the fix used the parent id as the horizon."
+}
