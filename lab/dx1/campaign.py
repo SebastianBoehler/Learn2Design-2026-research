@@ -72,9 +72,17 @@ def record():
     return json.loads(JOBS.read_text()) if JOBS.exists() else dict(jobs=[])
 
 
-def submit(c, batch, jobs_file, gpus, wall, debug, preempt=False):
+def nodes_args(n, k):
+    """<= 4 GPUs: one node; more (Leonardo, 4 A100 per node): whole nodes, 4 tasks each."""
+    if n <= 4:
+        return f"--nodes=1 --gres=gpu:{n} --mem={k['mem'] * n}G"
+    assert n % 4 == 0, "multi-node jobs take whole 4-GPU nodes"
+    return f"--nodes={n // 4} --ntasks-per-node=4 --gres=gpu:4 --mem={k['mem'] * 4}G"
+
+
+def submit(c, batch, jobs_file, gpus, wall, debug, preempt=False, dep=None):
     rec = record()
-    if any(j["batch"] == batch and j["cluster"] == c for j in rec["jobs"]):
+    if any(j["batch"] == batch and j["cluster"] == c for j in rec["jobs"]) and not debug:
         sys.exit(f"batch {batch} already submitted on {c}")
     sync(c)
     k, r = CL[c], CL[c]["root"]
@@ -87,9 +95,9 @@ def submit(c, batch, jobs_file, gpus, wall, debug, preempt=False):
     qos = "boost_qos_dbg" if debug and c == "leonardo" else k["qos"]
     n = len(lines)
     part = PREEMPT[c] if preempt else k["partition"]
-    req = " --requeue" if preempt else ""
+    req = (" --requeue" if preempt else "") + (f" --dependency=afterany:{dep}" if dep else "")
     cmd = (f"cd {r}/src/dx1 && sbatch --parsable{req} --job-name=l2d-dx1-{batch} --account={k['account']} "
-           f"--partition={part} --qos={qos} --ntasks={n} --gres=gpu:{n} --mem={k['mem'] * n}G "
+           f"--partition={part} --qos={qos} --ntasks={n} {nodes_args(n, k)} "
            f"--time={'00:30:00' if debug else wall} --output={r}/runs/slurm/%x-%j.out dx1.sbatch {r} {remote_jf}")
     out = ssh(c, cmd).strip()
     jid = out.split(";")[0]
@@ -150,10 +158,11 @@ if __name__ == "__main__":
     ap.add_argument("--time", default="04:10:00")
     ap.add_argument("--debug", action="store_true")
     ap.add_argument("--preempt", action="store_true", help="preemptable partition, --requeue (runs resume from ckpt)")
+    ap.add_argument("--dep", default=None, help="afterany dependency (debug chains: runs resume from ckpt)")
     a = ap.parse_args()
     if a.cmd == "sync":
         sync(a.args[0])
     elif a.cmd == "submit":
-        submit(a.args[0], a.args[1], a.args[2], a.gpus, a.time, a.debug, a.preempt)
+        submit(a.args[0], a.args[1], a.args[2], a.gpus, a.time, a.debug, a.preempt, a.dep)
     else:
         {"status": status, "pull": pull, "ledger": ledger}[a.cmd]()

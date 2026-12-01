@@ -13,7 +13,7 @@ others restart fresh. Output: DIR/best.jsonl (top distinct feasible designs, rew
 row's endpoint per round), DIR/curve.jsonl, DIR/result.json (fused_runner-like: best, best_bounded, curve).
 Feasibility here is the fast core's; reported designs are re-checked on the reference simulator (verify.py).
 """
-import argparse, json, os, pickle, sys, time
+import argparse, json, os, pickle, signal, sys, time
 from pathlib import Path
 
 import numpy as np
@@ -23,6 +23,7 @@ from charts import Chart, KIND_IDS, POWER_DECADES  # noqa: E402
 from starts import snap  # noqa: E402
 
 HARD, SOFT = 3.5e6, 2e3
+STOP = []  # set by SIGTERM (timeout / preemption): checkpoint and exit without result.json
 B1, B2, EPS, GCLIP = 0.9, 0.99, 1e-8, 1.0
 
 
@@ -185,6 +186,7 @@ def main(argv=None):
     rounds_fh = open(out / "rounds.jsonl", "a")
     curve_fh = open(out / "curve.jsonl", "a")
     t0, last_ck = time.monotonic() - done_wall, time.monotonic()
+    signal.signal(signal.SIGTERM, lambda *_: STOP.append(1))
     while time.monotonic() - t0 < a.budget and (a.max_steps is None or steps < a.max_steps):
         frac = np.minimum(age / a.anneal, 1.0)
         state[4] = a.lr * (a.lr_end / a.lr) ** frac
@@ -211,10 +213,14 @@ def main(argv=None):
         archive = distinct_top(archive, 4 * a.top)
         if steps % (20 * a.k_steps) == 0 or wall >= a.budget:
             dump(out, a, archive, meta)
-        if time.monotonic() - last_ck >= a.ckpt_every:
+        if STOP or time.monotonic() - last_ck >= a.ckpt_every:
             save_ckpt(ck, dict(state=state, age=age, origin=origin, archive=archive, curve=curve, steps=steps,
                                rnd=rnd, gbest=gbest, wall=time.monotonic() - t0, rng=rng.bit_generator.state))
             last_ck = time.monotonic()
+            if STOP:
+                dump(out, a, archive, meta)
+                print(f"SIGTERM: checkpointed at step {steps}", flush=True)
+                return
         if steps >= (rnd + 1) * a.round_steps:
             rnd += 1
             order = np.argsort(np.where(np.isfinite(best), best, 1e9))

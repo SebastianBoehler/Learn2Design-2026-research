@@ -123,3 +123,11 @@ Smoke jobs: Leonardo 65648621 (debug QOS, 15 min, row counts 64/128/256 and a do
   - Our family is knife-edge in transmissions, beamsplitter tunings and power. That is consistent with ST1's
     finding that polish gains ≤ 0.04.
   - Code synced to all clusters.
+- **Leonardo debug chains (Dec 1, 03:00 CET).** The queue estimates put Galvani preemptable at Dec 3, 06:28 and gave
+  no start on Ferranti or Leonardo. The debug QOS allows 2 running jobs per user, each up to 30 min and 32 GPUs.
+  - Runs now checkpoint every 120 s and on SIGTERM, and resume. Two chains of 4-node (16 × A100) debug jobs carry
+    20 h-budget runs forward:
+    - A: `plan/dbg/dbg16.txt`, 10 c10 arms (polish in both charts; snap and xuniform cold starts) and two snap
+      arms each on c9, c2 and c8;
+    - B: the same arms with other seeds.
+  - Jobs: 65712002/65712067 (A) and 65712062/65712071 (B).

@@ -4,7 +4,6 @@
 #   --mem=.. --time=.. --output=<root>/runs/slurm/%x-%j.out dx1.sbatch <root> <jobs file>
 # <root> holds venv/python link (py), dff/src, src/dx1/*.py, runs/. Jobs-file lines: "name kill_s opt.py-args...".
 #SBATCH --job-name=l2d-dx1
-#SBATCH --nodes=1
 #SBATCH --cpus-per-task=8
 set -euo pipefail
 umask 077
@@ -26,6 +25,6 @@ while read -r name kill_s rest; do
   # shellcheck disable=SC2086
   srun --exclusive --ntasks=1 --gres=gpu:1 --cpus-per-task=8 --mem=${DX1_MEM:-60G} --input=none \
     --output=$R/logs/$name-$SLURM_JOB_ID.err \
-    timeout --signal=TERM --kill-after=60 $kill_s $DX1_PY $S/opt.py --out $R/$name $rest &
+    timeout --signal=TERM --kill-after=90 $kill_s $DX1_PY $S/opt.py --out $R/$name $rest &
 done < $JOBS
 wait
