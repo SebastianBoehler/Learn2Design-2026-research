@@ -15,7 +15,7 @@ import budget as BG  # noqa: E402
 from sandbox import check  # noqa: E402
 
 R2 = ROOT / "lab/r2"
-METHODS = ["ffhand", "ffhead", "niche", "wide", "inpaint", "inpaintb", "nicheb", "ffhead2", "trendrace", "longrung", "b10x", "b10xwide", "split", "splitearly"]
+METHODS = ["ffhand", "ffhead", "niche", "wide", "inpaint", "inpaintb", "nicheb", "ffhead2", "trendrace", "longrung", "b10x", "b10xwide", "split", "splitearly", "knnb", "resb"]
 DIM = 12
 
 
@@ -67,7 +67,7 @@ def test_runs_to_budget_with_both_fidelities(name):
     except BG.BudgetExhausted:
         pass
     assert np.isfinite(ctx.clock.best)
-    if name not in ("inpaintb", "nicheb", "trendrace", "longrung", "b10x", "b10xwide", "split", "splitearly"):  # BASE frame starts with the low-fi race
+    if name not in ("inpaintb", "nicheb", "trendrace", "longrung", "b10x", "b10xwide", "split", "splitearly", "knnb", "resb"):  # BASE frame starts with the low-fi race
         assert calls[0] == "full"  # full fidelity from the first call
     assert {"full", "low10"} <= set(calls)
 
