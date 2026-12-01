@@ -20,7 +20,7 @@ transfer:
 
 faster_solver:
   r4_rerun: {from: -0.418, to: -0.549, delta: -0.131, ci: [-0.24, -0.01], wins: "8 of 10", evals: "about 22x", hardware: "H100 (Ferranti), 4 h", source: "docs/research/2026-10-30-final-round-gap.md:35-37", embargo: challenge, verified: 2026-11-29}
-  r3_eval_set: {from: -0.419, to: -0.581, evals: "about 13x", wins: "10 of 10", source: "technical_report/submission-20261104/r3_s2ft_reference.json vs D/results/dff-20261026/summary.jsonl (l2d-fr3dff-*); recomputed 2026-11-29: means -0.4187 and -0.5810, 10/10 deeper", embargo: challenge, verified: 2026-11-29}
+  r3_eval_set: {from: -0.419, to: -0.581, evals: "about 13x", wins: "10 of 10", hardware: "H100 (Ferranti fr3dff), Round-3 topologies and official seeds, 4 h (technical_report/submission-20261104/figures.py:7-9)", source: "technical_report/submission-20261104/r3_s2ft_reference.json vs D/results/dff-20261026/summary.jsonl (l2d-fr3dff-*); recomputed 2026-11-29: means -0.4187 and -0.5810, 10/10 deeper", embargo: challenge, verified: 2026-11-29}
   share_of_gap: {value: "about a quarter", note: "0.131 of 0.517; CI spans roughly 2-46% of the gap"}
 
 coarse_first:
@@ -32,6 +32,24 @@ coarse_first:
   author: {value: "written by a Claude Sonnet 5.5 worker in the HX1 harness, replicate 2", source: "docs/research/2026-11-26-hx1-protocol.md:64; docs/research/2026-11-27-hx1-followup-result.md:40-49", embargo: public}
   coarse_grid: {frequencies: "10 of 50", cost: 0.20, spearman_min: 0.993, n: "4 topologies x 192 designs", source: "docs/research/2026-11-27-hx3-checks.md:50-54", embargo: challenge}
   official_30min: {value: -0.052, note: "stock solver, H100, upper bound", embargo: challenge}
+
+after_challenge:  # poster Fig 4 dashed line and talk slide "after"; NOT the official evaluation
+  split_r4_4h: {checkpoints_min: [15, 30, 60, 120, 180, 240], values: [-0.427, -0.472, -0.540, -0.631, -0.640, -0.692], method: "split (lab i042, lab/r2/split.py): global40 coarse-first with 32 race survivors handed to full fidelity early", hardware: "fast solver, H100 (Ferranti), ten official Round-4 cases and seeds, one draw", source: "docs/research/2026-11-30-lab-split-4h.md:17-23; poster figs_right.py SER['after']", embargo: challenge, verified: 2026-12-01}
+  split_would_place: {value: "third at 15 and 30 min, about fifth at 4 h", note: "phrase as 'would place', never 'rank'", source: "poster A1 Fig 4 caption (template.html:88, owner-approved)", embargo: challenge, verified: 2026-12-01}
+  split_behind_leaders: {value: "0.21 to 0.45 at every checkpoint", source: "docs/research/2026-11-30-lab-split-4h.md:30-31", embargo: challenge, verified: 2026-12-01}
+
+toolkit:  # lab/agentkit (talk slides scaffold, microscope)
+  noise_floor: {at_300s: 0.040, at_1200s: 0.079, note: "HX5 Galvani BASE-rerun null, SD of per-topology same-code differences (lab noise --at); Leonardo 0.064/0.074, Ferranti 0.068 at 300 s", source: "docs/research/2026-11-29-hx5-result.md:25; docs/research/2026-11-29-lab-multicluster-r1-screens.md:21,55", embargo: public, verified: 2026-12-01}
+  horizon_fade: {value: "ffres -0.134 at 300 s (CI -0.185 to -0.073), about 0.05 shallower at 900-1,200 s", source: "STATUS.md (Nov 29 night entry); docs/research/2026-11-29-lab-multicluster-r1-screens.md:45", embargo: challenge, verified: 2026-12-01}
+  base_rerun_same_basin: {value: "11 of 12", criterion: "power-share overlap >= 0.5", source: "STATUS.md (Nov 29 night entry)", embargo: challenge, verified: 2026-12-01}
+  atlas: {endpoints: 698, topologies: 70, basins_per_topology: 7.5, basins_ci: [6.4, 8.6], deepest_share: 0.34, single_run_basins: 0.87, second_basin_gap: 0.087, band_gap_shares: [0.40, 0.33, 0.27], note: "pooled method-mixed runs, not a uniform sample; early 15-topology low-band reading did not hold", source: "docs/research/2026-11-29-landscape-atlas.md:27-37", embargo: challenge, verified: 2026-12-01}
+  gm1_generative: {value: "no-go: flow-matching starts shallower than transplants (best +0.13, 0/10)", source: "docs/research/2026-11-29-gm1-result.md", embargo: challenge, verified: 2026-12-01}
+
+family:
+  circulator_rho_ours: {value: -0.80, n: "10 Round-4 cases", note: "Spearman, our best-ever depth vs directional-beamsplitter cell count", source: "docs/research/2026-11-30-pb1-protocol.md:23-24 (check 0)", embargo: challenge, verified: 2026-12-01}
+  circulator_rho_first: {value: -0.04, who: seament, others: {asuka: -0.56, wzyfromhust: -0.47}, source: "docs/research/2026-11-30-pb1-protocol.md:24-25", embargo: challenge, verified: 2026-12-01}
+  gap_by_circulators: {c10: "0.07 (7 of 9 cells)", c2_c8_c9: "0.33-0.37 (2-3 cells)", source: "docs/research/2026-11-30-pb1-protocol.md:26-27", embargo: challenge, verified: 2026-12-01}
+  relaxed_limits: {value: "limits x100 for 30 min: no new family; donor starts -0.74 relaxed, -0.52 after re-imposition", source: "docs/research/2026-11-30-pb1-result.md", embargo: challenge, verified: 2026-12-01}
 
 noise:
   same_method_spread_4h: {per_case: 0.1, max: 0.33, note: "max on R4 c9, three global40 runs", source: "docs/research/2026-11-29-gs1-result.md:80", embargo: challenge, verified: 2026-11-29}
