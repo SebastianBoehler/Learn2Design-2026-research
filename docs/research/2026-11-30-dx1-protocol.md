@@ -212,3 +212,13 @@ Smoke jobs: Leonardo 65648621 (debug QOS, 15 min, row counts 64/128/256 and a do
     tmpl2 65774353 (starts for c9, c2, c8, c6), then optA1 65774360 (`plan/tmpl/opt.txt`: per case sig/pen LR 0.02
     and 0.1, sig/proj LR 0.02, lbox/proj LR 0.005, 64 template rows each, no restarts).
   - Fed until Dec 2, 12:00 CET.
+- **Fan-out (Dec 1, 11:00–12:30 CET).** Locked starts for c3/c4/c7 (debug 65779060). Best per case: c3 +1.45
+  (feasible +3.54), c4 +1.03 (+2.18), c7 +2.79 (+3.72).
+  - Leonardo normal: one 4-GPU node per case for c9/c2/c8/c6, 11 h (65778625, 65778790, 65778873, 65778920): three
+    lbox/proj template arms (LR 0.005, 0.01, and 0.002 with snap reseeding) and an our-family polish control.
+  - Galvani a100 normal (all pending; 671 jobs ahead, fair share 0.20):
+    - c9/c2/c8/c6, 3182508–3182555: template lbox/pen, a second template lbox/proj seed, cold snap, our-family
+      polish control;
+    - c3/c4/c7, 3182648–3182657: template lbox/proj at LR 0.005 and 0.01, cold snap.
+  - Debug chain optA from optA3: only lbox template arms (the sig template arms stayed at +2.4 to +3.7). After ~6k
+    steps the best are c6 +0.25, c8 +0.33, c2 +0.45, c9 +0.46. c3/c4/c7 are added.
