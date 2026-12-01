@@ -246,3 +246,16 @@ def test_valley_install_patches_ct1(monkeypatch):
     t.see_call(z, best)
     zz, mm, info = t.pick(k=3)
     assert list(mm) == [-0.9, -0.6, 0.1] and info["n_distinct"] == 3
+
+
+def test_splitlb_and_ffanneal_copies():
+    import ast
+    import hashlib
+    spec = importlib.util.spec_from_file_location("r2_splitlb", R2 / "splitlb_runner.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    assert hashlib.sha256(m.BASE_CODE.encode()).hexdigest() == m.BASE_SHA
+    assert m.BASE_CODE == (R2 / "split.py").read_text()
+    code = m.method_code(6, False, 25)
+    assert check(code) is None and "FID = 6" in code and "race(pool, 25, FID" in code and "split: early" in code
+    ast.parse((R2 / "hx6_ffanneal_runner.py").read_text())
