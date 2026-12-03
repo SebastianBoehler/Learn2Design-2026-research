@@ -45,7 +45,7 @@ python -m concept_lab.search_export
 python -m http.server 8766 --bind 127.0.0.1
 ```
 
-Open http://127.0.0.1:8766/docs/search-explorer/. The generated export remains
+Open http://127.0.0.1:8766/docs/explainer/search-explorer/. The generated export remains
 under ignored `run_data/search-explorer/`; source evidence is not modified.
 The exporter requires the local EXP118 closure receipt, EXP078 raw slices,
 and EXP122 prefix arrays and observation receipt.
@@ -147,3 +147,15 @@ It does not contain the loss for every parameter combination. The full simulator
 defines that function, but evaluating a two-dimensional slice still requires
 additional simulator calls. PCA is a projection of measured designs, not such a
 slice; several very different high-dimensional settings can overlap on this map.
+
+## Compare runs on one topology
+
+Build the standalone local page from the retained AN1 map and the read-only atlas database.
+
+```sh
+.venv/bin/python -m docs.explainer.search-explorer.build_comparison
+```
+
+Open `run_data/search-explorer/compare.html` directly. The page combines the AN1 map with saved evaluation samples from its recorded runs. Each sample joins a reservoir parameter vector to the loss, feasibility, and objective time at its evaluation index. All runs on the selected topology share the atlas's fixed parameter projection. Click any dot to see its provenance. The point menu lists mapped points. Atlas points with exact topology and parameter-vector matches support frequency coloring and pinned spectra.
+
+The 3D view shows objective loss on an asinh scale. The time slider reveals samples on the recorded objective clock. The surface uses the lowest measured feasible loss in each cell of a 16-by-16 grid. A cell needs three feasible samples and each triangular facet needs three neighboring supported cells. Gaps remain visible. Different full parameter vectors can project onto the same cell, so this is a sampled minimum over a projection. The export contains private research data and stays in the ignored output directory.

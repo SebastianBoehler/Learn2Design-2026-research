@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {atTime,hittingTime} from '../../docs/search-explorer/model.mjs';
-import {triangleFaces} from '../../docs/search-explorer/geometry-scene.mjs';
-import {projector,defaultCamera} from '../../docs/search-explorer/camera.mjs';
+import {atTime,hittingTime} from '../../docs/explainer/search-explorer/model.mjs';
+import {triangleFaces} from '../../docs/explainer/search-explorer/geometry-scene.mjs';
+import {projector,defaultCamera} from '../../docs/explainer/search-explorer/camera.mjs';
 
 const run={curve:[{seconds:3,best:null},{seconds:5,best:1},{seconds:15,best:.2},{seconds:20,best:-.1}]};
 test('scrubbing never reveals a future incumbent',()=>{

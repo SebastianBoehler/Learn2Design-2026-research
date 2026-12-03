@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topology comparison · Learn2Design</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<main>
+<h1>Topology comparison</h1>
+<p>Explore recorded checkpoints, commit slots and atlas endpoints on the same optical topology.</p>
+<div class="controls">
+<label>Topology <select id="topology"></select></label>
+<label>View <select id="projection">
+<option value="3d">Loss landscape in 3D</option><option value="share">Carrier-power map</option><option value="physics">Physics-coordinate PCA</option>
+<option value="unit">Bounded-coordinate PCA</option><option value="time">Checkpoint time vs loss</option>
+</select></label>
+<label>Evidence <select id="kind">
+<option value="all">All saved points</option><option value="sample">Evaluation samples</option><option value="atlas">Mapped points only</option><option value="traj">Incumbent checkpoints</option>
+<option value="commit">Commit slots</option><option value="endpoint">Atlas endpoints</option>
+<option value="final">Recorded final points</option><option value="spectra">Points with spectra</option>
+</select></label>
+<label>Color points by <select id="color-by"><option value="run">Run group</option></select></label>
+</div>
+<fieldset><legend>Run groups</legend><div id="runs"></div></fieldset>
+<output id="coverage" aria-live="polite"></output>
+<section aria-label="Measured points">
+<canvas id="map" role="img" aria-label="Projection of measured points, colored by run group"></canvas>
+<canvas id="landscape" class="landscape" role="img" aria-label="Measured loss heights above a shared two-dimensional parameter projection"></canvas>
+<div id="landscape-controls" class="controls">
+<label>Reveal samples through <input id="reveal" type="range" min="0" max="240" step="1" value="240"></label>
+<output id="reveal-time"></output>
+<label class="spectra-toggle"><input id="mesh" type="checkbox" checked> Sampled loss surface</label>
+<button id="reset-camera" type="button">Reset camera</button>
+</div>
+<p id="projection-note"></p>
+</section>
+<div class="controls">
+<label>Selected point <select id="point"></select></label>
+<button id="pin" type="button">Pin spectrum</button>
+<button id="clear" type="button">Clear pins</button>
+</div>
+<p id="detail" aria-live="polite"></p>
+<section aria-label="Frequency comparison">
+<h2>Frequency response</h2>
+<p>Per-frequency log loss relative to Voyager. Select another point to compare with the pinned spectra.</p>
+<label class="spectra-toggle"><input id="show-all" type="checkbox"> Overlay every spectrum in the filtered set</label>
+<canvas id="spectrum" role="img" aria-label="Selected and pinned per-frequency loss curves"></canvas>
+<p id="spectra-labels"></p>
+</section>
+</main>
+<script id="data" type="application/json">/* DATA */</script>
+<script>/* SCRIPT */</script>
+</body>
+</html>
