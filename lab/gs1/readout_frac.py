@@ -1,5 +1,5 @@
 """GS1 fraction-curve readout (docs/research/2026-12-03-lm1-protocol.md, Additions): global60 and global25 against
-GS1-G's global40 and ctl on the same Round 4 cases, same cluster and venv. Best feasible loss at 15/30/60/120/240 min;
+GS1-G's global40 and ctl, plus fresh-start count 1024 and 0 at global40 (default 256) on the same Round 4 cases, same cluster and venv. Best feasible loss at 15/30/60/120/240 min;
 paired differences with bootstrap 95 % CI over the cases that have all compared runs (lab/gs1/readout.py helpers).
 One draw per arm and case (~0.06-0.1 per-case noise). Partial while lanes run: reports whichever cases finished.
 
@@ -14,9 +14,10 @@ _spec.loader.exec_module(RO)
 
 FRAC, G = RO.DATA / "raw/galvani-frac", RO.DATA / "raw/galvani-g-gs1g"
 R4 = [f"r4-c{i}" for i in range(1, 11)]
-SRC = {"global25": FRAC, "global40": G, "global60": FRAC, "ctl": G}
+SRC = {"global25": FRAC, "global40": G, "global60": FRAC, "fresh1024": FRAC, "fresh0": FRAC, "ctl": G}
 PAIRS = [("global60", "global40"), ("global25", "global40"), ("global60", "global25"),
-         ("global60", "ctl"), ("global25", "ctl"), ("global40", "ctl")]
+         ("global60", "ctl"), ("global25", "ctl"), ("global40", "ctl"),
+         ("fresh1024", "global40"), ("fresh0", "global40"), ("fresh1024", "fresh0")]
 
 
 def main():

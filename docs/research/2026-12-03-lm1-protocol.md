@@ -53,3 +53,16 @@ next task; task list `gs1-20261128/plan/galvani-frac-tasks.txt`. Controls: GS1-G
 cases and cluster (existing). Read: paired differences to global40 with bootstrap CIs over ten cases at 1, 2 and
 4 h; one draw resolves about 0.06 per case. About 86 A100-h. Fair-share on Galvani was 0.31 with 552 jobs
 pending on the partition at submission, so these may not start tonight.
+
+## Addition, December 3, 22:45 Berlin (owner: "schedule and queue some more runs that will run then overnight")
+
+**Fresh-start coverage dose (Galvani, GS1-G lanes).** The global phase races the 1,184 library transplants plus
+`--fresh-starts` uniform resonant starts (default 256) until 40 % of the budget, then hands the 16 best distinct points
+to S2fTX. The fraction curve showed the 4-h gain flat from 0.4 to 0.6, so the open lever inside the phase is what it
+covers, not how long it runs. Arms: global40 with `--fresh-starts 1024` and with `--fresh-starts 0`, otherwise GS1-G's
+global40 line; ten Round 4 cases, official seeds, 14,400 s, one run each. Twenty tasks appended under the queue lock to
+`sb/gs1g/queue/gs1g-frac/tasks.txt` (lines 21–40, task list `gs1-20261128/plan/galvani-fresh-tasks.txt`); the ten live
+lanes start them as the fraction runs end. Cluster `src/ct1` hashes match the repo. Control: GS1-G global40 (fresh 256)
+on the same cases. Read: paired differences at 1, 2 and 4 h with bootstrap CIs (`lab/gs1/readout_frac.py`). Caveat:
+more candidates in a fixed phase means less racing per candidate, so 1024 can lose; a monotone trend 0 → 256 → 1024
+would say coverage limits the phase. About 86 A100-h; expected done late morning December 4.
