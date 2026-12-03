@@ -1,0 +1,87 @@
+leonardo|66035526|sboehler|aifac_p02_1675|RUNNING|0:0|00:39:38|2026-12-03T09:16:28|Unknown|03:30:00|lrdn1354|billing=8,cpu=8,gres/gpu=1,mem=60G,node=1
+leonardo|66035526.batch||aifac_p02_1675|RUNNING|0:0|00:39:38|2026-12-03T09:16:28|Unknown||lrdn1354|cpu=8,gres/gpu=1,mem=60G,node=1
+leonardo|66035526.extern||aifac_p02_1675|RUNNING|0:0|00:39:38|2026-12-03T09:16:28|Unknown||lrdn1354|billing=8,cpu=8,gres/gpu=1,mem=60G,node=1
+JobId=66035526 JobName=deeper-20261203-leonardo-durable-replay UserId=sboehler(225301) GroupId=interactive(25200) MCS_label=N/A Priority=133627 Nice=0 Account=aifac_p02_1675 QOS=normal JobState=RUNNING Reason=None Dependency=(null) Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0 RunTime=00:39:38 TimeLimit=03:30:00 TimeMin=N/A SubmitTime=2026-12-03T09:16:00 EligibleTime=2026-12-03T09:16:02 AccrueTime=2026-12-03T09:16:02 StartTime=2026-12-03T09:16:28 EndTime=2026-12-03T12:46:29 Deadline=N/A SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-03T09:16:28 Scheduler=Backfill Partition=boost_usr_prod AllocNode:Sid=login01-interconnect-1:3536167 ReqNodeList=(null) ExcNodeList=(null) NodeList=lrdn1354 BatchHost=lrdn1354 NumNodes=1 NumCPUs=8 NumTasks=1 CPUs/Task=8 ReqB:S:C:T=0:0:*:* ReqTRES=cpu=8,mem=60G,node=1,billing=8,gres/gpu=1 AllocTRES=cpu=8,mem=60G,node=1,billing=8,gres/gpu=1 Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=* MinCPUsNode=8 MinMemoryNode=60G MinTmpDiskNode=0 Features=(null) DelayBoot=00:00:00 OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null) Command=(null) WorkDir=/leonardo_work/AIFAC_P02_1675/l2d/deeper-search-20261202/durable-replay-20261203 Comment=deeper-20261203-leonardo-durable-replay  StdErr=/leonardo_work/AIFAC_P02_1675/l2d/deeper-search-20261202/durable-replay-20261203/logs/66035526.err StdIn=/dev/null StdOut=/leonardo_work/AIFAC_P02_1675/l2d/deeper-search-20261202/durable-replay-20261203/logs/66035526.out TresPerJob=gres/gpu:1 TresPerTask=cpu=8 
+
+logs/66035526.out
+SHA256SUMS: OK
+replay.py: OK
+protocol.md: OK
+checkpoint.npz: OK
+input.json: OK
+dependencies.sha256: OK
+/leonardo_work/AIFAC_P02_1675/l2d/lab/fused2/s2ft_base.py: OK
+/leonardo_work/AIFAC_P02_1675/l2d/lab/fused2/skeleton_moves.py: OK
+/leonardo_work/AIFAC_P02_1675/l2d/lab/fused2/assets/lib-v5.json: OK
+/leonardo_work/AIFAC_P02_1675/l2d/lab/dff/src/differometor_fast/__init__.py: OK
+/leonardo_work/AIFAC_P02_1675/l2d/lab/dff/src/differometor_fast/_cache.py: OK
+/leonardo_work/AIFAC_P02_1675/l2d/lab/dff/src/differometor_fast/_engine.py: OK
+/leonardo_work/AIFAC_P02_1675/l2d/lab/dff/src/differometor_fast/_engine3.py: OK
+/leonardo_work/AIFAC_P02_1675/l2d/lab/dff/src/differometor_fast/_entries.py: OK
+/leonardo_work/AIFAC_P02_1675/l2d/lab/dff/src/differometor_fast/_indexing.py: OK
+/leonardo_work/AIFAC_P02_1675/l2d/lab/dff/src/differometor_fast/_joint.py: OK
+/leonardo_work/AIFAC_P02_1675/l2d/lab/dff/src/differometor_fast/_linalg.py: OK
+/leonardo_work/AIFAC_P02_1675/l2d/lab/dff/src/differometor_fast/_schur.py: OK
+/leonardo_work/AIFAC_P02_1675/l2d/lab/dff/src/differometor_fast/_shared.py: OK
+/leonardo_work/AIFAC_P02_1675/l2d/lab/dff/src/differometor_fast/_shareproof.py: OK
+/leonardo_work/AIFAC_P02_1675/l2d/lab/dff/src/differometor_fast/_sparselu.py: OK
+/leonardo_work/AIFAC_P02_1675/l2d/lab/dff/src/differometor_fast/_sparselu3.py: OK
+/leonardo_work/AIFAC_P02_1675/l2d/lab/dff/src/differometor_fast/_vmaps.py: OK
+/leonardo_work/AIFAC_P02_1675/l2d/lab/dff/src/differometor_fast/grids.py: OK
+/leonardo_work/AIFAC_P02_1675/l2d/lab/dff/src/differometor_fast/health.py: OK
+/leonardo_work/AIFAC_P02_1675/l2d/lab/dff/src/differometor_fast/reference.py: OK
+/leonardo_work/AIFAC_P02_1675/l2d/lab/dff/src/differometor_fast/simulate.py: OK
+/leonardo_work/AIFAC_P02_1675/l2d/lab/dff/src/differometor_fast/uifo.py: OK
+/leonardo_work/AIFAC_P02_1675/l2d/lab/dff/src/differometor_fast/data/gravitune_grids.json: OK
+UIFOProblem topology seed: 354802137
+warm timing {'compile_seconds': 104.17588380293455, 'warm_chunk_seconds': [2.0277170509798452, 2.033253606990911, 2.0014700760366395, 2.012349426979199, 2.029467131011188, 2.033090405049734, 2.001386387972161, 2.0105183920823038, 2.0279411299852654, 2.0329209270421416, 2.0013964490499347, 2.0121360489865765, 2.029383525950834, 2.033300031092949, 2.001619504066184, 2.0103520589182153, 2.027660981984809, 2.0333737359615043, 2.0013945009559393, 2.0121148659382015, 2.029067912022583, 2.0332095589255914, 2.001715646008961, 2.0109301439952105], 'projected_seconds': 8179.0955947361135, 'cutoff_seconds': 11400, 'elapsed_before_arms': 263.99280752800405, 'passes': True}
+ordered-a 50
+ordered-a 82
+ordered-a 150
+ordered-a 300
+ordered-b 50
+ordered-b 82
+ordered-b 150
+ordered-b 300
+reversed 50
+reversed 82
+reversed 150
+reversed 300
+canonical 50
+canonical 82
+
+logs/66035526.err
+
+Top-level campaign files
+.controller.lock
+SHA256SUMS
+attempt.json
+canonical-50.npz
+canonical-82.npz
+checkpoint.npz
+control
+dependencies.sha256
+identity.json
+input.json
+logs
+observer.log
+ordered-a-150.npz
+ordered-a-300.npz
+ordered-a-50.npz
+ordered-a-82.npz
+ordered-a-complete.npz
+ordered-b-150.npz
+ordered-b-300.npz
+ordered-b-50.npz
+ordered-b-82.npz
+ordered-b-complete.npz
+protocol.md
+replay.py
+reversed-150.npz
+reversed-300.npz
+reversed-50.npz
+reversed-82.npz
+reversed-complete.npz
+runtime.json
+submission.json
+timing.json

@@ -1,0 +1,67 @@
+# December 3 morning closeout
+
+The overnight window closed at the scheduled 07:30 Berlin cutoff, 8h 21m after the December 2 23:09 start. No policy earned a 1,200-second BASE comparison. The short deterministic diagnostic and the local response-recovery controls passed their own rules. The full-length replay, protected shortlist, and independent four-hour trial remain unresolved.
+
+## Scheduled checkpoints
+
+Local Codex session records contain the scheduled-task delivery for each checkpoint below. The linked receipts show the work it completed. Times are Berlin. [Delivery and frozen-submission checks](morning-check-20261203-cVa0sX/checkpoint-deliveries.json)
+
+| Scheduled | Actual start | Verified work |
+|---|---:|---|
+| Dec 2 23:45 | 23:46:40 | Recovered the five exact jobs. Original and diagnostic readouts reproduced. The check took about 7 minutes from recovery start. [Recovery](recovery-20261202T234658+0100.log) |
+| Dec 3 00:20 | 00:22:12 | Rescored all nine blind-test endpoints and reported at 00:32:35. The amended panel had already finished at 23:37. [Blind readout](blind/readout.md) |
+| Dec 3 00:50 | 00:50:12 | The route and protected-selection check moved up from 01:30. It validated three route results and the long-replay timeout and reported at 00:59:33. [Route readout](routes/readout.md) |
+| Dec 3 02:15 | 02:15:03 | Recovery started at 02:15:33 and the check ended at 02:24:21. It verified both traces, checked the local replay bundle and completed the 45-call optical diagnostic. [Checkpoint receipts](check-20261203T021533+0100/) |
+| Dec 3 03:30 | 03:30:00 | Recovered and stock-rescored the complete interpolation panel. Results were written by 03:32:13 and the checks finished around 03:36. [Interpolation readout](route-interpolation/readout.md) |
+| Dec 3 07:30 | 07:30:04 | Morning recovery attempt, local readout regeneration, receipt verification, BASE ledger check and closeout. [Morning verification](morning-check-20261203-cVa0sX/retention-and-base.json) |
+
+The earlier 00:55 original-panel readout listed at launch was already covered by the 23:45 scheduled check. The separate HX6 handoff belongs to its existing thread and scope.
+
+## Terminal accounting and retention
+
+The 02:15 accounting poll is the latest successful poll of the five registered IDs. All five returned `COMPLETED 0:0`. The no-clobber recovery attempt this morning ran from 07:30:55 to 07:31:19. Ferranti and Galvani timed out connecting to port 2221. Leonardo denied public-key/GSSAPI authentication. The script returned zero because it logs accounting failures and continues. It retrieved no new accounting or files. Current queue, access and job state beyond the captured receipts remain unverified. [Morning recovery log](morning-check-20261203-cVa0sX/recovery.log) · [Last successful recovery](check-20261203T021533+0100/recovery.log)
+
+| Cluster and job | Purpose | Slurm elapsed |
+|---|---|---:|
+| Ferranti 528717 | Original f4-c1 | 13m 10s |
+| Galvani 3190769 | Original f4-c2 | 8m 19s |
+| Leonardo 65979028 | Original f4-c3 | 8m 57s |
+| Ferranti 528723 | Short replay diagnostic | 8m 37s |
+| Leonardo 65980394 | Short replay diagnostic | 8m 54s |
+| **Total** | **Five one-GPU allocations** | **47m 57s** |
+
+Morning validation matched the five exact job identities to their retained accounting, terminal and result records. It hashed the logs and payloads and reproduced the original and trace readouts byte for byte. It also checked the 02:15 checksum manifest and revalidated the archived route and interpolation receipts, including the missing canonical result for 65983766. The ledger lookup below covers the gap in BASE pairing evidence. [Original readout](morning-check-20261203-cVa0sX/panel.json) · [Diagnostic readout](morning-check-20261203-cVa0sX/trace.json) · [Retention and BASE check](morning-check-20261203-cVa0sX/retention-and-base.json)
+
+## Decisions against the frozen rules
+
+**Original audition panel.** Equal feasibility and a maximum 0.001 loss discrepancy are required for repeat, reverse and canonical comparisons. Same-order discrepancies alone reached 0.07943, 0.11720 and 0.02616. Zero of three cases passed repeatability. Neither the slope nominee rule nor the reject-headroom rule had eligible votes, with two required. Ferranti's raw all-pool loss was 0.02198 versus 0.25249 for the audition. The 0.23051 apparent gain has no valid selection interpretation. [Original protocol](../protocol.md) · [Original readout](morning-check-20261203-cVa0sX/panel.json)
+
+**32-update diagnostic.** Both jobs finished, so the two-case rule applies. Default XLA first differed during the step-50 value-and-gradient call at identical logits, before Adam. Loss differed by 8.63e-11 on Ferranti and 1.57e-10 on Leonardo. Logits first differed at step 51. The default maximum feasible loss differences were 0.01776 and 0.04366. Both deterministic pairs had zero observed gradient, logit, loss and feasibility differences through step 82, with finite gradients throughout. That passes the short stabilization rule. Both runs per mode, including preparation and compilation, took 130.90 s default and 379.06 s deterministic on Ferranti, and 153.53 s and 259.63 s on Leonardo. [Trace protocol](replay-protocol.md) · [Independent trace check](morning-check-20261203-cVa0sX/independent-trace.json)
+
+**Long replay and protected shortlist.** Leonardo 65983766 recorded `TIMEOUT` after 58m 04s on a 55-minute allocation. Its accounting exit field is `0:0`. Stdout records two completed audition repeats. The terminal has a null result hash, and exact remote readback at 00:52 found no result file. There are no committed arm results for the 0.001 repeat and canonical checks. The four challengers remain unevaluated under the protected slate's rule requiring at least 0.03 improvement over the protected rows and both baseline slates. [Timeout and logs](routes/readout.md) · [Protected rule](protected-selection/protocol.md)
+
+**Optical controls.** Stock transfer reconstruction cleared the 1e-6 complex error and 1e-4 score tolerances. The initial local fit failed at its original offsets. The radius recheck reproduced the complete 56-point grid per control and selected the feasible joint offset nearest 0.10 error under the frozen range and loss limits. Both selections used the 0.99 laser factor, with radii of 0.0001° on c1 and 0.000001° on c3. Both fitters passed on both cases at 64 probes per arm. The best feasible points recovered 99.87–99.93% of response error and stayed within +0.000020 loss of the scaled reference, clearing the 90% and +0.01 limits. Scans took 60.45 s and 57.33 s. Fit arms took 56.83–66.14 s each. The power reduction raised the reference loss by 0.12669 and 0.03758 against the full-power archive. The result establishes local response recovery around the scaled operating points. [Original optics](../physics-readout.md) · [Radius and fit receipts](morning-check-20261203-cVa0sX/local-fit.json)
+
+**Blind cap-aware search.** The original c8 setup exceeded the detector cap before either arm ran. Its complete-panel gate is ineligible. In the amended comparison, the mean guided-minus-control loss was +0.007065 at 176 charged stock probes per arm. Zero of three cases cleared the 0.03 guided advantage, with two required. Best candidates trailed the retained endpoints by 1.584–4.143 loss. [Frozen rule and rescored endpoints](blind/readout.md)
+
+**Alternate template routes.** All three jobs completed in 32m 40s to 34m 25s Slurm time. The alternate improved c2 by 0.03951 at 875 updates and c8 by 0.15636 at 750. It lost c9 by 1.36127 at 450. Each retained reference was 1.21–1.75 deeper than the best candidate. The rule required a 0.03 improvement on two complete 2,500-update cases. All three stopped at matched partial cutoffs, so the advancement gate was ineligible. [Frozen rule](routes/protocol.md) · [Stock scores](routes/readout.md)
+
+**Geometry-selected source coverage.** The 27-call CPU check took 97 s. Of 24 feasible selected designs, 21 had hard-power overlap below 0.5. Zero of those were within 0.10 loss of their retained endpoint. This resolves the admission check for these slates. Prospective refinement remains unmeasured. [Source coverage readout](alternate-source/readout.md)
+
+**Fixed-power optical follow-up.** The 45 CPU stock calls and 45 auxiliary simulations took 83.56 summed case seconds. A 1% power reduction admitted no extra neighbor at 0.0001°. Feasible nominal-power moves improved c2 by 0.02274 and c8 by 0.00765. C8 and c9 stayed ill-conditioned at half radius. The equal-cost blind joint/sequential/direct-fit protocol was frozen. Its two-of-three nominal-power 0.03 gate has no execution evidence. [Optical diagnostic](check-20261203T021533+0100/optical-readout.md) · [Blind fit protocol](check-20261203T021533+0100/blind-fit-protocol.md)
+
+**Strong-route interpolation.** All three jobs reached 350 matched updates, totaling 1h 00m 10s Slurm elapsed across the three GPUs. CPU stock scoring verified 36 candidate endpoints and six parents. Interpolants lost to the best retained parents by 1.167, 0.915 and 1.167 loss. Zero of three cases cleared the 0.03 improvement against both control and best parent, with two required. No single deeper design triggered a repeat. These are endpoint tests at the achieved work. [Frozen rule](route-interpolation/protocol.md) · [Stock scores and accounting](route-interpolation/readout.md)
+
+## Evidence required for a 1,200-second BASE comparison
+
+1. **Qualify a candidate mechanism.** For protected selection, complete all four deterministic 250-update arms from the frozen state, including reversal and canonical full pool. Retain each arm durably and check feasibility, finite gradients and the 0.001 loss gate. One exposed f4-c1 result can establish within-case headroom. It cannot change the original panel result. A new selection policy needs a fresh test with the champion protected and actual branch survival logged. For optical fitting, the blind protocol needs a feasible stock gain of at least 0.03 over both controls on two of three nominal-power cases. The overnight evidence produced no eligible policy.
+2. **Qualify the deployment.** The 22-file historical source manifest and the exact step-50 state are frozen. The required grid catalogue initialized locally from the matching evaluator commit, and its historical deployed hash is unavailable. A complete deployment worker and same-GPU warm timing are missing. Measure synchronized chunk and full-pool throughput, compilation and retention separately to size the 2,761 batch evaluations. Freeze exact scheduler identity, hashes, wall limit and terminal retention before any later authorized allocation. [Long confirmation plan](check-20261203T021533+0100/long-confirmation.md)
+3. **Record matched BASE.** The local ledger contained 934 rows and 79 BASE entries at 1,200 seconds. None matched any of the six overnight topology seeds. The archived best endpoints are useful depth references. A policy screen requires freshly recorded BASE and candidate on the same cluster and compatible GPU/runtime with matched topology and optimizer seeds, Objective clock, evaluator, recorder and implementation outside the intervention. Freeze exposed development cases and separate topology and donor-orbit holdouts. Retain paired feasible loss curves and endpoint rescores. The lab gate requires depth beyond noise at 1,200 s, or a level loss result with deeper valley changes beyond an overlapping BASE-rerun null. [BASE ledger receipt](morning-check-20261203-cVa0sX/retention-and-base.json) · [Lab gate](../../../lab/agentkit/gate.py)
+
+## Evidence required for an independent four-hour trial
+
+After a qualifying matched screen, freeze one candidate and a BASE control with independent topology and donor-orbit holdouts. Use separate recorded optimizer seeds and two draws per case for finalists under the standing research guide. Preserve the native 14,400-second Objective schedule and use an evaluator-compatible hardware lane with matched conditions for the two arms. Predeclare the paired endpoint analysis and treatment of infeasible or censored runs. Retain complete timing, feasibility, source and endpoint receipts. Report equal-topology mean feasible endpoint loss, paired differences and uncertainty. The archived Round 4 leading mean of −0.935 is the reference target. Direct competitive comparison needs matching evaluation cases and conditions. No four-hour trial was run in this window. [Standing gate and sampling guidance](../../../docs/agents/research-approach.md) · [Archived Round 4 benchmark](../../../docs/research/2026-10-30-final-round-gap.md)
+
+The morning work was local apart from read-only exact-job recovery attempts. Original receipts and existing jobs were preserved. The local frozen submission ZIP matches its manifest size and SHA-256. No new jobs, retries, remote cleanup, pushes or schedules were issued.
+
+The morning validation finished at 07:36:30 Berlin, about 6m 26s after session start. `make audit` took 4m 40s and exited 2 with 2,864 passing, four skipped, and the same four failures recorded at 02:15. The failing HX3, HX4, HX6 probe and zero-shot tests are listed in the log. Separate artifact, provenance, campaign and compilation checks passed. [Repository audit](morning-check-20261203-cVa0sX/audit.log) · [Artifact checks](morning-check-20261203-cVa0sX/artifact-after-summary.log)

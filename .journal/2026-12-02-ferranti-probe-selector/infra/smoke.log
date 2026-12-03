@@ -1,0 +1,29 @@
+Traceback (most recent call last):
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/campaigns/resilient_remote_tasks.py", line 207, in run_resilient_task
+    return run_detached_task(
+           ^^^^^^^^^^^^^^^^^^
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/campaigns/remote_tasks.py", line 173, in run_detached_task
+    raise RemoteWorkerFailed(state.error or f"remote worker failed with exit {state.exit_code}")
+lab.campaigns.remote_tasks.RemoteWorkerFailed: exit=1 result_exists=True
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/campaigns/mlcloud_smoke_run.py", line 143, in <module>
+    main()
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/campaigns/mlcloud_smoke_run.py", line 131, in main
+    row = run_staged_smoke(
+          ^^^^^^^^^^^^^^^^^
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/campaigns/mlcloud_smoke_run.py", line 94, in run_staged_smoke
+    return run_resilient_task(
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/campaigns/mlcloud_resilient_tasks.py", line 24, in run_resilient_task
+    return _run_resilient_task(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/campaigns/resilient_remote_tasks.py", line 216, in run_resilient_task
+    _recover_failure_result(
+  File "/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/lab/campaigns/resilient_remote_tasks.py", line 147, in _recover_failure_result
+    raise DurableRemoteWorkerFailed(_failure_message(row, str(worker_error)), row) from worker_error
+lab.campaigns.resilient_remote_tasks.DurableRemoteWorkerFailed: TimeoutError: Slurm terminal accounting deadline exceeded: 527488

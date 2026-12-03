@@ -182,6 +182,21 @@ surface; compatible paths require optimizer evaluations on that same slice.
 
 ## Experiment decisions and controls
 
+When testing starts between strong archived routes, score the unmodified
+parents separately from the optimized parent-neighborhood controls. On three
+outcome-exposed topologies, full-route interpolation trailed both comparators
+at 350 matched updates, though all 36 candidate endpoints were feasible.
+Feasibility and endpoint power routes alone cannot establish that the starts
+lead to a deeper basin.
+[December 3 route-interpolation readout](../../.journal/2026-12-02-deeper-search/overnight/route-interpolation/readout.md)
+
+For fixed-power local optical fitting, count Jacobian probes and infeasible
+proposals against the same stock-call budget as direct search. With calibrated
+radii on three exposed topologies, joint two-tuning fitting beat both matched
+controls by the required 0.03 stock loss on zero nominal-power cases. A 1% power
+reduction preserved the ordering of joint fitting and direct stock search.
+[December 3 optical readout](../../.journal/2026-12-03-deep-search-followup/optical/readout.md)
+
 Before compute, state the bottleneck, plausible alternatives, complete policy,
 charged work, comparator, panel, horizon and outcome that changes the next decision.
 Keep mechanics admission separate from the full-budget performance question.
@@ -250,6 +265,52 @@ do not establish the hidden sampling law or predict leaderboard rank.
 
 ## Supported lessons worth carrying forward
 
+- [December 2 fixed-state replay panel](../../.journal/2026-12-02-deeper-search/overnight/overnight.md):
+  repeat the whole continuation before judging a shortlist by canonical row outcomes. In three
+  same-order repeats, initial feasible losses matched within 9e-11 and gradients already differed.
+  Continued feasible losses then differed by 0.026–0.117, above the 0.001 preregistered limit on all
+  three cases. On the exact Ferranti checkpoint, matched H100 and A100 diagnostics first differed
+  in the default XLA value-and-gradient call with identical logits. The first logit difference
+  followed one Adam update later. Deterministic XLA gave exact within-allocation agreement
+  through 32 updates on both GPUs. The first long Leonardo job timed out without the
+  canonical result. A durable follow-up passed repeat, reverse and canonical checks over
+  250 updates. Its best rejected row ranked 39th at step 50 and stock-scored 0.239 loss
+  below the baseline. The frozen four challenger slots missed it. Budget long audits using
+  full-pool throughput and retain each completed arm. Measure full-pool headroom and the
+  frozen selection rule's gain separately before testing a policy on fresh topologies.
+  [Completed replay and stock scores](../../.journal/2026-12-03-deep-search-followup/replay-readout.json).
+
+- [December 3 alternate-route screen](../../.journal/2026-12-02-deeper-search/overnight/routes/readout.md):
+  compare routes at actual matched work and independently stock-score against a strong
+  same-topology final. Two alternates led at their early cutoffs, while all six arm winners
+  trailed their retained finals. Power-share overlap measures routing. Use separate
+  dynamical evidence for attraction-basin claims.
+  A [zero-update source check](../../.journal/2026-12-02-deeper-search/overnight/alternate-source/readout.md)
+  found 21 feasible low-overlap designs, all over 0.10 loss behind the retained final.
+  Measure merit alongside coverage before allocating refinement to geometry-selected starts.
+
+- [December 2 radius-calibrated positive controls](../../.journal/2026-12-02-deeper-search/overnight/adaptive-fit-readout.md):
+  measure the feasible tuning radius before fitting a response. Two archived controls admitted
+  joint tuning offsets at different radii under a 1% laser reduction. At 64 stock probes per
+  arm, both joint and sequential fitting recovered more than 99.8% of the transfer error
+  while meeting the same-point loss tolerance. Validate any blind target separately.
+
+- [December 2 DX1 optical diagnostic](../../.journal/2026-12-02-deeper-search/physics-readout.md):
+  check absolute strain transfer, noise and all power margins before treating a bright template as a
+  useful start. Two archived controls reproduced the stock scorer and complex signal. The selected
+  c2, c8 and c9 DX1 templates showed little cancellation between their designated arm contributions
+  and exceeded the hard-side cap. Recheck all cap groups after uniform laser projection. On c8,
+  the one-step projection still exceeded the detector cap, and a separate common setup sweep
+  found a feasible start. At 176 stock probes per arm in the amended comparison, quantum-noise-to-transfer
+  ranking cleared the 0.03 advantage over direct loss ranking on zero of three cases. Every
+  candidate trailed its retained final. This bounds the tested control chart and work budget.
+  Use matched continuation or response tests for dynamical basin claims. [Amended readout](../../.journal/2026-12-02-deeper-search/overnight/blind/readout.md)
+  In a [fixed-power follow-up](../../.journal/2026-12-02-deeper-search/overnight/check-20261203T021533+0100/optical-readout.md),
+  a 1% laser reduction admitted no extra nearby move. C8 and c9 stayed ill-conditioned
+  when the common/differential tuning radius was halved. Measure feasible margins
+  and response conditioning separately. Use the same feasible operating point and
+  match stock work when testing a response-based policy against direct loss.
+
 - [October 11 Fable review](../research/2026-10-11-handoff-fable.md) (evidence under
   `.journal/day-review-20261011/`, gitignored but kept in this checkout): per-chain lock
   accounting over 59 retained four-hour histories shows that genuine locks (a chain's own
@@ -276,6 +337,19 @@ do not establish the hidden sampling law or predict leaderboard rank.
   equal count its starts are clearly shallower than transplants (best +0.13, 0/10). Samples cannot replace or extend the
   library without donor-conditioned generation (filling a transplant's mismatched cells) or far more data per family.
 
+- [R12 start-pool screens (Dec 1)](../../.journal/day-review-20261011/fused2/data/lab/ideas.jsonl): on 12 paired
+  Leonardo topologies, prioritizing topology-similar donors (`b085`) changed 20-minute loss by +0.004
+  [−0.022, +0.032]. Adding resonance-completed siblings (`b086`) changed it by +0.013 [−0.017, +0.048]. Neither
+  found deeper valleys beyond the same-cluster null. Both variants used BASE's race. These results favor testing
+  different initial operating points over repeating these two ways of choosing or completing donors.
+
+- [Cavity-mirror starts (Dec 1)](../research/2026-12-01-cavity-starts.md): sampling fresh mirrors across
+  transmission scales improved the three pilot cases within the same basins. On the nine remaining cases,
+  20-minute loss changed by +0.017 [−0.045, +0.089]. Same-basin improvements were offset by three moves to
+  shallower basins. This rules out advancing the tested start distribution at this horizon. When the
+  candidate uses an evaluation recorder, compare loss and basin changes against recorded BASE. A basin-based
+  pass requires an overlapping, same-setting BASE rerun.
+
 - [Polish vs valley change (Nov 29)](../research/2026-11-29-landscape-atlas.md): finer checks and more steps polish the
   basin a run is already in; they do not move it to a deeper one. Read any gain with `lab basins` (same-basin polish
   versus valley change, power-share overlap). ffres's 300-s lead (−0.148) is mostly earlier polish and fades by 1,200 s;
@@ -296,6 +370,26 @@ do not establish the hidden sampling law or predict leaderboard rank.
   predicts its gap to its topology's best from other topologies' designs (ρ 0.41–0.70 against a null near 0), which
   is a cross-topology signal a learned prior could use. Power shares via a jitted `power_report` cost 0.04 s per
   design (`lab/analysis/an1_share.py`).
+
+- [Masked spectral donor pilot (Dec 2)](../research/2026-12-02-masked-spectral-starts.md): at 150 matched Adam
+  updates, the masked ranker beat its unmasked counterpart on 3/4 held-out topologies, with one tie. It reached
+  two deeper power routes than static donor ranking and was +0.092 shallower on average. Masking and per-mask
+  selection quotas changed together. Train a future selector on target-side refinement outcomes to test whether
+  it can preserve static donor strength while adding novel starts.
+
+- [Protected commit-slot pilot (Dec 2)](../research/2026-12-02-basin-slot.md): a one-row intervention reached
+  the actual commit on three of six cases. At 1,200 s, mean loss was +0.023 versus recorded Leonardo BASE
+  (−0.047 to +0.096), so the pilot stopped. The layout-distance filter identified distinct candidates in
+  parameter space. A recorded BASE rerun is still needed to judge changes in endpoint routing against chance.
+
+- [Deeper-start diagnostics (Dec 3)](../../.journal/2026-12-02-deeper-search/overnight/morning.md):
+  repeatability failed on all three original development cases. Capture first-call values and gradients
+  at identical state before attributing divergence to the optimizer. Deterministic XLA matched through
+  32 updates on both tested GPUs. Selection attribution still requires the full same-order, reversed
+  and canonical repeats. Retain each arm when it finishes so a later timeout preserves its evidence.
+  The radius-calibrated optical controls recovered the response around reduced-power operating points.
+  Qualify blind proposals with independently rescored feasible loss at matched work before testing a
+  policy against fresh same-cluster BASE.
 
 - [HX5 null calibration (Nov 29)](../research/2026-11-29-hx5-result.md): rerunning one method gives paired differences
   centred on zero with a spread of about 0.08 per topology pair at 20 minutes and 0.04 at 5 minutes; single topologies
@@ -333,6 +427,35 @@ do not establish the hidden sampling law or predict leaderboard rank.
   ports, and −0.817 stays our ceiling. Moving a unit to a same-type position without its connecting spaces makes
   transplant starts clearly worse (+0.26 best merit at 1500 steps), so keep positional transplants. Local structure
   moves are a finishing tool for chains that lock shallow; reaching −0.9 needs a new source of structure.
+
+- [Local EBR-style joint proposal pilot (Nov 18)](../research/2026-11-18-ebr-joint-proposal-pilot.md):
+  a learned energy edits mirror reflectivities, length and power together on one laser-side arm.
+  With 68 matched loss-and-gradient evaluations on each of four held-out topologies, untouched
+  shared donors win all three arms. Among the two edited slots the learned proposals beat
+  their untouched donors on three targets and random joint proposals on two. Keep a random
+  proposal control in the same physical chart and report edited-branch outcomes alongside the
+  overall feasible minimum. This test covers one arm and 16 Adam updates.
+  The [strong-donor follow-up](../research/2026-11-18-ebr-strong-parent.md)
+  preserves the best scouted state and compares spending equal rows on one
+  continuation or on screening and refining four one-arm edits. Continuation
+  wins 6/6 at both 84 and 276 rows, including the two new-to-pilot cases.
+  At 276 rows, grid and learned edits cost +1.308 and +1.345 mean loss.
+  Comparing equal update depth per branch alone would give the edits a win
+  on four cases because it omits the extra screened and refined branches.
+  Use the continuation with its real Adam state as an allocation control
+  and charge every screened and refined row.
+  The [two-arm follow-up](../research/2026-11-18-coupled-optical-arms.md)
+  uses one refined branch per proposed edit across directly coupled
+  beamsplitter ports. At 768 matched rows across 10 cases, coupled donor
+  edits trail continuation by 0.138 with 3 useful wins. The phase grid
+  and carrier-energy shortlist trail by 0.857 and 0.834. Keep exact
+  continuation and an Adam-reset control when attributing wins.
+  At fixed optics, model a fixed local oscillator separately and add
+  complex fields before computing detector power caps. The carrier
+  shortlist increased median starting arm power sevenfold and retained
+  the best exact grid candidate on four cases. Use the field mechanics
+  to construct feasible proposals and validate the ranking against
+  detector loss.
 
 - [NC1 rule-built start classes (Oct 31)](../research/2026-10-31-nc1-d0-result.md): uniform, random-skeleton and
   power-routing starts trail library transplants by 1.1–1.2 in best merit at 1500 steps on all 20 targets, and none
@@ -393,13 +516,29 @@ do not establish the hidden sampling law or predict leaderboard rank.
   warmup on Leonardo with 8 CPUs, so smoke-compile every target before a campaign and fail fast on warmup.
 
 - [LP1 learned start prior (Oct 31)](../research/2026-10-31-lp1-learned-start-prior.md): trees trained on 19
-  targets rank transplanted starts on an unseen target (Spearman +0.30; structure features alone +0.29, donor quality
-  +0.10), so the post-transplant class structure predicts depth across topologies. Alone it trails a 20-step trial
-  (+0.39) and S2fT's audition; as a shortlist (top 128, then 20 steps) it matches trialling every start at about a
-  ninth of the cost. Use it to cut audition cost. It does not transfer to generated starts
-  ([LP2](../research/2026-10-31-lp2-steering-result.md): Spearman +0.01 to +0.02 on NC1's rule-built starts, no gain
-  over random picks, scores them as average library starts), so it cannot steer a generator past the library; that
-  would need labels from outside the library (generate, trial briefly, refit).
+  targets rank transplanted starts on the held-out target (Spearman +0.30; structure only +0.29, donor quality +0.10).
+  Alone they trail a 20-step checkpoint and a library-only S2fT selection surrogate; a shortlist and short checkpoint
+  resembles the full checkpoint in an exploratory comparison of candidate-step cost, not measured wall time.
+  [Raw cross-fold audit](../../../l2d-paper/docs/2026-11-17-transfer-initialization-literature.md)
+  finds training features derived from donors in ten held-out target orbits. The target's own candidate pool excludes
+  its orbit and the training labels belong to other targets; effects of donor exposure are unknown. This is not a
+  donor-orbit-disjoint test, nor a demonstrated four-hour saving. The all-features model and selection surrogate also
+  use fixed historical priors with confirmed same-target lock outcomes in all ten R3 folds; their effect is unmeasured.
+  The structure-only model excludes those prior features. [LP2](../research/2026-10-31-lp2-steering-result.md)
+  finds this structure model ranks NC1 starts near chance. It does not rule out other models or training distributions.
+  A [clean reanalysis](../../../l2d-paper/docs/2026-11-17-transfer-init-result.md) removes that prior and held-out
+  donor orbits, then recomputes training ranks: structure-only mean Spearman is 0.288, versus 0.289 with target-only
+  holdout. The retrospective matched 32-start screen favors the tested tree and retrieval over the tested LLM;
+  [randomized reordering](../../../l2d-paper/docs/2026-11-17-order-diagnostic-result.md) confirms that the same
+  selector favors later list positions, with some recurring choices. The prompt, model, candidate pool and short
+  horizon limit the interpretation; this does not exclude other model or representation families. A
+  [100-pool-per-target reanalysis](../../../l2d-paper/docs/2026-11-17-multipool-result.md) makes the compact-tree
+  advantage over nearest retrieval smaller and uncertain; the richer tree performs better in this exploratory
+  300-step analysis. Both use the same 20 reused targets and need fresh-target and full-horizon confirmation.
+  A [feature ablation](../../../l2d-paper/docs/2026-11-17-feature-ablation-result.md) finds combined structural and
+  donor features outperform each group in an exploratory fixed-tree comparison; this does not identify a causal
+  physical mechanism. A separate [thin-film selector pilot](../../../l2d-paper/docs/2026-11-17-film-selector-result.md) finds a post-hoc target-kind
+  donor table matches both trees on all 24 reused film cases; neither comparison tests cross-family model transfer.
 
 - [Resonance stage 0 (Oct 25)](../research/2026-10-25-resonance-stage0-result.md): on 10 deep
   designs with scrambled tunings, restoring the true state of every Fabry-Perot cavity (resonant,
@@ -854,6 +993,14 @@ future gain, with source cohorts and topology-group validation kept explicit.
 Intervention values require supported action outcomes or controlled branches;
 forecasts alone do not label an unchosen restart or switch. See the
 [October 1 independent review](../research/final-round-20261001/optimization.md).
+The [November 18 branch replay](../research/2026-11-18-branch-retention-replay.md)
+tests fixed-policy continuation on 50 SPRINGFIRST2 runs with target-orbit
+holdouts. At minute 60, the learned score keeps 39 four-hour winners in its
+top two, against 38 for both best feasible loss to date and a two-minute
+audition. One run accounts for the gain. Before the 48-minute halving, the
+audition keeps 45 winners through minute 47, against 37 for the learned score.
+Use the audition as the baseline for a learned selector. Measure allocation
+effects with paired complete policies because replay fixes the logged schedule.
 Analogies and literature should supply a falsifiable mechanism, not another
 framework or untested router.
 

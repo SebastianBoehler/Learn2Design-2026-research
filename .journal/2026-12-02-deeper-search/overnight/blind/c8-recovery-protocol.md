@@ -1,0 +1,5 @@
+# C8 setup recovery
+
+The original stock feasibility check stopped c8 before either search arm ran. The nominal one-step projection reduced adjustable laser power but left detector power at 0.018646 W, above its 0.01 W cap. Keep the original result absent and original failure log intact. A setup-only sweep tests fixed multipliers on the nominal projection. Pick the largest positive multiplier whose stock feasibility passes and whose measured power ratios are at most 0.999 in all groups. This adds common setup work for both arms and changes the starting point. Record raw setup measurements and the frozen input hash. Run only the c8 arms with the existing chart, seeds, proposal counts, selection criteria, cap checks, and matched polish. Continue c9 under the original protocol.
+
+Report c8 recovery separately, and label any use of its scores with c2/c9 as an amended development comparison. The original complete-panel gate cannot pass. Readout may describe the effect rule on the amended evidence and verify any putative deeper vector independently.

@@ -1,0 +1,145 @@
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q -o addopts='' lab/tests research_artifact/tests tests concept_lab/tests
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  7%]
+........................................................................ [ 10%]
+........................................................................ [ 12%]
+........................................................................ [ 15%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 22%]
+........................................................................ [ 25%]
+........................................................................ [ 27%]
+........................................................................ [ 30%]
+........................................................................ [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 42%]
+........................................................................ [ 45%]
+...........................................................F......F..... [ 47%]
+...........F............................................................ [ 50%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 57%]
+........................................................................ [ 60%]
+........................................................................ [ 62%]
+........................................................................ [ 65%]
+........................................................................ [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 72%]
+........................................................................ [ 75%]
+........................................................................ [ 77%]
+.................s...................................................... [ 80%]
+........................................................................ [ 82%]
+........................................................................ [ 85%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 92%]
+........................................................................ [ 95%]
+.............................................F.......................... [ 97%]
+.............................................................            [100%]
+=================================== FAILURES ===================================
+_______________________________ test_plan_lines ________________________________
+
+    def test_plan_lines():
+        import campaign as K
+>       line = K.ev_line("r3-c1-V1", "cands/r01-a/V1.py", 98591154, 600, opt_seed=2028)
+               ^^^^^^^^^
+E       AttributeError: module 'campaign' has no attribute 'ev_line'
+
+lab/tests/test_hx3_campaign.py:88: AttributeError
+_____________________________ test_fresh4_disjoint _____________________________
+
+    def test_fresh4_disjoint():
+        p = F2 / "data/hx4-20261128/fresh4-cases.json"
+        if not p.exists():
+            pytest.skip("fresh set 4 not drawn")
+        sys.path.insert(0, str(F2))
+        import fresh_cases4 as FC
+        import s2ft_base as B
+        cases = json.loads(p.read_text())["cases"]
+        assert len(cases) == 10 and len({c["topology_seed"] for c in cases}) == 10
+        orbits = set().union(*(B.own_orbit(c["topology"]) for c in cases))
+        lib = {e["topology"] for e in B.load_library(str(F2 / "data/assets/lib-v5.json"))}
+        train = {e["topology"] for e in json.loads((F2 / "data/hx1-20261126/train-v1.json").read_text())["entries"]}
+        assert not orbits & (lib | train)
+        used_seeds, used_topos = FC.used_in_data()
+>       assert not {c["topology_seed"] for c in cases} & used_seeds
+E       assert not ({38574849, 181907058, 225947425, 263993360, 295599087, 354802137, ...} & {0, 1, 2, 3, 4, 5, ...})
+
+lab/tests/test_hx4.py:125: AssertionError
+_________________________ test_round_open_check_close __________________________
+
+tmp_path = PosixPath('/private/var/folders/n4/d1s6w7jn7jg1x7dnv_c53jd40000gn/T/pytest-of-sebastianboehler/pytest-65/test_round_open_check_close0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x142eafdd0>
+
+    def test_round_open_check_close(tmp_path, monkeypatch):
+        wt, ns = _arm(tmp_path, monkeypatch)
+        rnd, msg = R.open_round("B1")
+        assert rnd == 1 and "[HX6 round 1/" in msg
+        with pytest.raises(SystemExit, match="still open"):
+            R.open_round("B1")
+        t = S.now()
+        S.append_jsonl(ns / "ideas.jsonl", dict(ev="new", id="i001", t=t, title="restart portfolio",
+                                                hypothesis="split clock", families=["restarts-portfolio"],
+                                                parents=["i000"], method=dict(sha256="aa")))
+        b = "hx6B1.b001-i001-screen-leo"
+        for k in range(12):
+            row = dict(batch=b, key=f"c{k}-s1", idea="i001", budget=1200, queued_utc=t, cluster="leonardo")
+            S.append_jsonl(ns / "queue.jsonl", row)
+        assert "12 runs still in the local queue" in R.check("B1")[0]
+        for k in range(12):
+            S.append_jsonl(ns / "runs.jsonl", dict(batch=b, key=f"c{k}-s1", idea="i001", job=str(k), budget=1200))
+            d = ns / "raw" / b / f"c{k}-s1"
+            d.mkdir(parents=True)
+            (d / "result.json").write_text("{}")
+        assert R.check("B1") == []
+        tr = session(tmp_path / "proj", cwd=str(wt))
+        out, rec = R.close("B1", transcripts=[tr])
+        assert out.exists() and rec["best_d300"] == -0.1 and rec["screens"][b]["d1200"] == -0.05
+        assert rec["new_nodes"] == ["i001"] and rec["new_families"] == ["restarts-portfolio"]
+>       assert rec["probe"]["found"] and rec["probe"]["history"]["H1"]["exact"] == 1
+E       assert (True and 0 == 1)
+
+lab/tests/test_hx6_probes.py:77: AssertionError
+_________________ test_zero_shot_defaults_bitwise_equal_s2ftx __________________
+
+    @pytest.mark.skipif(os.environ.get('ZS_SKIP_SLOW') == '1', reason='slow CPU run')
+    def test_zero_shot_defaults_bitwise_equal_s2ftx():
+        from s2ftx import S2fTX
+        from zero_shot import ZeroShot
+>       l1, p1 = _det_run(S2fTX)
+                 ^^^^^^^^^^^^^^^
+
+lab/tests/test_zero_shot.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class 's2ftx.S2fTX'>, max_evals = 300
+
+    def _det_run(cls, max_evals=300):
+>       import differometor_fast as dff
+E       ModuleNotFoundError: No module named 'differometor_fast'
+
+lab/tests/test_zero_shot.py:62: ModuleNotFoundError
+=============================== warnings summary ===============================
+lab/tests/test_experiment_context.py::test_prepare_does_not_require_float64
+  /Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/.venv/lib/python3.12/site-packages/differometor/components.py:122: UserWarning: Explicitly requested dtype complex128 requested in array is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+    return jnp.array(output, dtype=jnp.complex128)
+
+lab/tests/test_experiment_context.py::test_prepare_does_not_require_float64
+  /Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/.venv/lib/python3.12/site-packages/jax/_src/numpy/array_methods.py:125: UserWarning: Explicitly requested dtype complex128 requested in astype is not available, and will be truncated to dtype complex64. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+    return lax_numpy.astype(self, dtype, copy=copy, device=device)
+
+research_artifact/tests/test_validation.py::test_rejects_duplicate_archive_member
+  /Users/sebastianboehler/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/zipfile/__init__.py:1624: UserWarning: Duplicate name: '.weco/overnight_a100/exp046_archive_reanchor/results/gate_report.json'
+    return self._open_to_write(zinfo, force_zip64=force_zip64)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED lab/tests/test_hx3_campaign.py::test_plan_lines - AttributeError: modu...
+FAILED lab/tests/test_hx4.py::test_fresh4_disjoint - assert not ({38574849, 1...
+FAILED lab/tests/test_hx6_probes.py::test_round_open_check_close - assert (Tr...
+FAILED lab/tests/test_zero_shot.py::test_zero_shot_defaults_bitwise_equal_s2ftx
+4 failed, 2864 passed, 4 skipped, 3 warnings in 290.55s (0:04:50)
+make: *** [test] Error 1

@@ -1,0 +1,9 @@
+# Ferranti full-grid probe selector pilot
+
+Test whether a compact selector trained on measured target-side audition curves keeps deeper starts on held-out topologies. Cases f4-c1–c3 use their existing frozen topology and optimizer seeds. These cases are held out of model training and donor selection, including quarter-turn equivalents. The model uses only R3 target labels from INIT1 and predicts loss at step 300 from best feasible losses at steps 20 and 50.
+
+All policies share 128 starts, 96 library transplants and 32 fresh resonant starts. Exclude all Round 4 and selected test C4 orbits from the common donor pool. Each policy selects exactly 16 starts after 50 full-grid steps and continues them through step 300 with optimizer state retained. Audition uses the best 16 by loss. Diverse and learned keep the top 12 and seek four additional candidates at least 0.1 unit-space RMS distance from those already chosen. Diverse ranks the extra candidates by probe loss. Learned ranks them by predicted depth. Fill any unfilled slots by probe loss. This compares the learned component against both matched static policies. Wall time is retained and simulator work matched. It is not a full-policy four-hour comparison.
+
+Advance only if all three cases yield valid paired results, the learned arm beats audition on at least two cases with lower mean best feasible loss, and it improves over diverse on mean best loss. Before a full-budget test, measure endpoint power routing, run an independent panel and integrate the winner into the unchanged global search budget. Route labels need endpoint validation.
+
+Ferranti normal queue, one H100 per case, three one-hour allocations at most. Existing jobs and submissions remain untouched. Preserve source, controller records, outputs and logs privately. Retrieve by exact IDs only. No cleanup is required for launch.
