@@ -21,6 +21,7 @@ Shares, conditional means (pooled over pairs) and contributions get percentile b
 Valley changes are split into moves to a deeper valley (d < 0 at the horizon) and to a shallower one. The same split
 of BASE against its own same-seed rerun (the HX5 null) is the reference for how often valleys change by chance.
 """
+from itertools import combinations
 import json
 from pathlib import Path
 
@@ -30,6 +31,7 @@ from . import backends as BK
 from . import curves as CV
 from . import design as D
 from . import paths as P
+from . import recording as REC
 from . import runs as RU
 from . import score as S
 
@@ -48,16 +50,16 @@ def run_value(d, key, budget, at_s=None):
     return CV.value(d, key, budget)[0] if at_s is None else CV.curve_at(d, key, at_s)
 
 
-def control_dirs(stage, budget, cluster, exclude_batch=None):
-    """[(raw dir, keys or None)] of BASE on this stage, budget and cluster, in score.control's order."""
+def control_dirs(stage, budget, cluster, exclude_batch=None, record=False):
+    """[(raw dir, keys or None)] of BASE with the same stage, budget, cluster and recorder setting."""
     out = []
     for b, rs in RU.batches().items():
         if b == exclude_batch or rs[0]["idea"] != "i000" or rs[0]["stage"] != stage or rs[0]["budget"] != budget:
             continue
-        keys = {r["key"] for r in rs if r.get("job") and BK.of(r) == cluster}
+        keys = {r["key"] for r in rs if r.get("job") and BK.of(r) == cluster and REC.of(r) == record}
         if keys:
             out.append((P.RAW / b, keys))
-    if cluster == "galvani" and stage == NZ["stage"] and budget == NZ["budget"]:
+    if cluster == "galvani" and not record and stage == NZ["stage"] and budget == NZ["budget"]:
         out.append((NZ["null_dir"] / "raw" / NZ["ref"], None))
     return out
 
@@ -173,13 +175,13 @@ def split(pairs):
 
 
 def null_reference(criterion="route", compute=True, at_s=None, cluster="galvani", stage=None, budget=None,
-                   record=None):
+                   record=False):
     """The same split for BASE against BASE: how often valleys change by chance, on this cluster.
-    Galvani: HX5's same-seed rerun vs its reference. Elsewhere: the two oldest on-cluster lab BASE batches of this
-    stage and budget (and recorder setting, if given), the later split against the earlier, as score's cluster sigma.
+    Unrecorded Galvani: HX5's same-seed rerun vs its reference. Otherwise: the oldest pair of on-cluster lab BASE
+    batches with comparable results at this stage, budget and recorder setting, later against earlier.
     None if the cluster has no such pair."""
     stage, budget = stage or NZ["stage"], int(budget or NZ["budget"])
-    if cluster == "galvani":
+    if cluster == "galvani" and not record:
         if stage != NZ["stage"] or budget != int(NZ["budget"]):
             return None
         ref, null = NZ["null_dir"] / "raw" / NZ["ref"], NZ["null_dir"] / "raw" / NZ["null"]
@@ -193,15 +195,15 @@ def null_reference(criterion="route", compute=True, at_s=None, cluster="galvani"
         for b, rs in sorted(RU.batches().items()):
             if rs[0]["idea"] != "i000" or rs[0]["stage"] != stage or int(rs[0]["budget"]) != budget:
                 continue
-            if record is not None and bool(rs[0].get("record")) != bool(record):
-                continue
-            keys = {r["key"] for r in rs if r.get("job") and BK.of(r) == cluster}
+            keys = {r["key"] for r in rs if r.get("job") and BK.of(r) == cluster and REC.of(r) == record}
             if keys:
                 bs.append((b, keys))
-        if len(bs) < 2:
+        for (b0, k0), (b1, k1) in combinations(bs, 2):
+            pairs, _ = make_pairs(P.RAW / b1, sorted(k1 & k0), [(P.RAW / b0, k0)], budget, at_s)
+            if pairs:
+                break
+        else:
             return None
-        (b0, k0), (b1, k1) = bs[:2]
-        pairs, _ = make_pairs(P.RAW / b1, sorted(k1 & k0), [(P.RAW / b0, k0)], budget, at_s)
         source = f"{cluster} null: BASE {b1} vs BASE {b0}"
     used = classify(pairs, criterion, compute)
     return dict(criterion=used, split=split(pairs), pairs=[_brief(p) for p in pairs], cluster=cluster, source=source)
@@ -215,12 +217,13 @@ def _brief(p):
 def run(batch, at_s=None, cluster=None, criterion="auto", compute=True, null=True):
     cluster, rs = S.batch_rows(batch, cluster)
     stage, budget = rs[0]["stage"], rs[0]["budget"]
+    recorded = REC.setting(rs)
     if at_s is not None and at_s >= budget:
         at_s = None
     pairs, skipped = make_pairs(P.RAW / batch, [r["key"] for r in rs],
-                                control_dirs(stage, budget, cluster, batch), budget, at_s)
+                                control_dirs(stage, budget, cluster, batch, recorded), budget, at_s)
     used = classify(pairs, criterion, compute)
-    ref = null_reference(used, compute, at_s, cluster, stage, budget, rs[0].get("record")) if null else None
+    ref = null_reference(used, compute, at_s, cluster, stage, budget, recorded) if null else None
     return dict(batch=batch, idea=rs[0]["idea"], stage=stage, budget=budget, horizon_s=at_s or budget,
                 cluster=cluster, criterion=used, split=split(pairs), skipped=skipped,
                 pairs=[_brief(p) for p in pairs], null=ref)

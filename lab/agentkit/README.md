@@ -119,6 +119,15 @@ full-fidelity value before its hand-over at 0.40 of the budget, so it shows noth
 - **No external services and no Codabench.** Send no embargoed code to external services other than your own model.
   Never touch Codabench.
 
+## Archived search microscope
+
+Use `bin/lab microscope <run-dir> --at 10800 --window 3600` to inspect the hour before objective second 10,800.
+The command reads `result.json` in the run directory and the recorder files in its sibling `<run-dir>.rec`.
+With `--json`, it returns each available slot snapshot and the best feasible loss at both window boundaries.
+Slot positions describe a snapshot. They do not identify a lineage across snapshots. Logged evaluation counts cover
+the Objective archive. Exact replay, candidate ancestry, and private evaluation counts require instrumentation
+that the current archive lacks. The microscope makes no scheduler calls.
+
 ## Literature and anti-narrowing review
 
 - `lab lit add --title ... --ref <URL|arXiv id> --claim "<one line>" [--family f] [--idea iNNN]` records a

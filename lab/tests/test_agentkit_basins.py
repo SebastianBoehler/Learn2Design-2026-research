@@ -86,6 +86,36 @@ def test_all_polish(labdata, galvani):  # noqa: F811
     assert abs(s["polish_fraction"] - 1) < 1e-9 and "polish carries 100%" in BS.text(r)
 
 
+def test_recorded_basin_pairs_use_recorded_controls(labdata):  # noqa: F811
+    key = "r3-c1-s1"
+    batches = (("b001-i000-screen-leo", "i000", False, -0.5),
+               ("b002-i000-screen-leo", "i000", True, -0.6),
+               ("b003-i001-screen-leo", "i001", True, -0.7))
+    for j, (batch, idea, record, value) in enumerate(batches):
+        P.append_jsonl(P.RUNS, dict(batch=batch, key=key, idea=idea, stage="screen", budget=1200,
+                                    cluster="leonardo", job=str(j + 1), optimizer_seed=1, record=record))
+        x = [0.1 * j, 0.5]
+        write_result(P.RAW / batch, key, [(1100.0, value)], x=x, seed=100)
+        _diag(x, 100, ROUTE_A)
+    result = BS.run(batches[-1][0], compute=False)
+    assert result["split"]["n_pairs"] == 1
+    assert result["split"]["d"] == pytest.approx(-0.1)
+    assert result["pairs"][0]["control"].startswith(batches[1][0])
+
+
+def test_recorded_null_skips_disjoint_batches(labdata):  # noqa: F811
+    for j, case in enumerate(("r3-c1", "r3-c2", "r3-c2")):
+        batch, key = f"b00{j + 1}-i000-screen-leo", f"{case}-s1"
+        P.append_jsonl(P.RUNS, dict(batch=batch, key=key, idea="i000", stage="screen", budget=1200,
+                                    cluster="leonardo", job=str(j + 1), optimizer_seed=1, record=True))
+        x = [0.1 * j, 0.5]
+        write_result(P.RAW / batch, key, [(1100.0, -0.5 - 0.1 * j)], x=x, seed=100)
+        _diag(x, 100, ROUTE_A)
+    result = BS.null_reference(compute=False, cluster="leonardo", record=True)
+    assert result["split"]["n_pairs"] == 1
+    assert result["source"] == "leonardo null: BASE b003-i000-screen-leo vs BASE b002-i000-screen-leo"
+
+
 def test_valley_change_with_ci(labdata, galvani):  # noqa: F811
     i, b = _setup(lambda j: j < 2)
     s = BS.run(b, compute=False)["split"]

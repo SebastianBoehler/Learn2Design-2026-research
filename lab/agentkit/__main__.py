@@ -116,6 +116,10 @@ def _p():
                     "1,200 s and 300 s beside it)")
     cv = sub.add_parser("convergence")
     cv.add_argument("run", help="lab batch name or a directory with <run>/result.json")
+    ms = sub.add_parser("microscope", help="inspect recorded search activity for one archived run")
+    ms.add_argument("run", help="local directory containing result.json")
+    ms.add_argument("--at", type=float, help="objective second to inspect (default: run budget)")
+    ms.add_argument("--window", type=float, required=True, help="lookback in objective seconds")
     ex = sub.add_parser("explore")
     ex.add_argument("--design", action="store_true", help="also endpoint coverage")
     ex.add_argument("--batch")
@@ -196,6 +200,13 @@ def dispatch(a):
         from . import convergence as CV
         r = CV.run(a.run)
         return r, CV.text(r)
+    if a.cmd == "microscope":
+        from . import microscope as MS
+        try:
+            r = MS.inspect(a.run, a.at, a.window)
+        except (OSError, KeyError, ValueError) as error:
+            raise SystemExit(f"microscope: {error}") from error
+        return r, MS.text(r)
     if a.cmd == "explore":
         return _explore(a)
     if a.cmd == "gap":
