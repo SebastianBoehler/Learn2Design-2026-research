@@ -1,0 +1,22 @@
+Matplotlib is building the font cache; this may take a moment.
+UIFOProblem topology seed: 65912857
+f3-c1 {"topology_seed": 65912857, "target": "DBCBAFHBD-SLSSLSDSLSLL", "n": 1616, "lib": {"n": 1616, "lock_frac": 0.686, "lock_at_bound": 0.686, "lock_patterns": 1561, "nn_within_med": 0.4217, "nn_lib_med": 0.4217}, "gm": {"n": 1616, "lock_frac": 0.812, "lock_at_bound": 0.812, "lock_patterns": 1616, "nn_within_med": 0.5454, "nn_lib_med": 0.5937}, "gmsnap": {"n": 1616, "lock_frac": 0.812, "lock_at_bound": 0.812, "lock_patterns": 1616, "nn_within_med": 0.5046, "nn_lib_med": 0.5566}, "gmw2": {"n": 1616, "lock_frac": 0.808, "lock_at_bound": 0.808, "lock_patterns": 1616, "nn_within_med": 0.4106, "nn_lib_med": 0.5089}}
+UIFOProblem topology seed: 543716173
+f3-c2 {"topology_seed": 543716173, "target": "FEFCGHFGG-LSLSLDSSLLLL", "n": 1616, "lib": {"n": 1616, "lock_frac": 0.736, "lock_at_bound": 0.736, "lock_patterns": 1545, "nn_within_med": 0.4215, "nn_lib_med": 0.4215}, "gm": {"n": 1616, "lock_frac": 0.806, "lock_at_bound": 0.806, "lock_patterns": 1616, "nn_within_med": 0.4677, "nn_lib_med": 0.5416}, "gmsnap": {"n": 1616, "lock_frac": 0.806, "lock_at_bound": 0.806, "lock_patterns": 1616, "nn_within_med": 0.4312, "nn_lib_med": 0.5167}, "gmw2": {"n": 1616, "lock_frac": 0.804, "lock_at_bound": 0.804, "lock_patterns": 1616, "nn_within_med": 0.3751, "nn_lib_med": 0.5129}}
+E1129 10:55:03.597912 14004328 slow_operation_alarm.cc:73] Constant folding an instruction is taking > 1s:
+
+  %gather.3 = f64[328048,1,128]{2,1,0} gather(%constant.125, %constant.180), offset_dims={1,2}, collapsed_slice_dims={}, start_index_map={0}, index_vector_dim=1, slice_sizes={1,128}, metadata={op_name="jit(vel)/gather" stack_frame_id=81}
+
+This isn't necessarily a bug; constant-folding is inherently a trade-off between compilation time and speed at runtime. XLA has some guards that attempt to keep constant folding from taking too long, but fundamentally you'll always be able to come up with an input program that takes a long time.
+
+If you'd like to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+E1129 10:55:03.639700 14003654 slow_operation_alarm.cc:140] The operation took 1.046826s
+Constant folding an instruction is taking > 1s:
+
+  %gather.3 = f64[328048,1,128]{2,1,0} gather(%constant.125, %constant.180), offset_dims={1,2}, collapsed_slice_dims={}, start_index_map={0}, index_vector_dim=1, slice_sizes={1,128}, metadata={op_name="jit(vel)/gather" stack_frame_id=81}
+
+This isn't necessarily a bug; constant-folding is inherently a trade-off between compilation time and speed at runtime. XLA has some guards that attempt to keep constant folding from taking too long, but fundamentally you'll always be able to come up with an input program that takes a long time.
+
+If you'd like to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+UIFOProblem topology seed: 1528736143
+f3-c3 {"topology_seed": 1528736143, "target": "EEEEDCGEF-SLSHSLLLLSSL", "n": 1616, "lib": {"n": 1616, "lock_frac": 0.713, "lock_at_bound": 0.713, "lock_patterns": 1545, "nn_within_med": 0.422, "nn_lib_med": 0.422}, "gm": {"n": 1616, "lock_frac": 0.808, "lock_at_bound": 0.808, "lock_patterns": 1616, "nn_within_med": 0.4955, "nn_lib_med": 0.5619}, "gmsnap": {"n": 1616, "lock_frac": 0.808, "lock_at_bound": 0.808, "lock_patterns": 1616, "nn_within_med": 0.4542, "nn_lib_med": 0.5296}, "gmw2": {"n": 1616, "lock_frac": 0.823, "lock_at_bound": 0.823, "lock_patterns": 1614, "nn_within_med": 0.3573, "nn_lib_med": 0.505}}
