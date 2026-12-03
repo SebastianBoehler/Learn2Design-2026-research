@@ -114,3 +114,33 @@
 {"argv": ["idea", "note", "i001", "Leonardo screen b003 (12/12): level at 1200 s, d +0.005 (CI -0.024..+0.027), deeper 4/12; 300-s filter -0.033 within noise. Basins: polish +0.008, valley change -0.002 [-0.030,+0.018] vs null -0.011: no deeper-valley shift. Lesson: BASE's +-14 clamp (1-R >= 1e-6) is not what limits depth; the S2fTX tail restores the donors' extreme reflectivities/tunings, or they do not matter at the racing stage. Only fx-c1 moved (-0.12, both pairs to another valley); single topology, not a pattern. All runs still improving at 1200 s."], "round": 1, "t": "2026-12-01T18:09:10Z"}
 {"argv": ["idea", "close", "i001", "rejected", "--reason", "Gate fail at 1200 s: level (d +0.005, CI -0.024..+0.027) with valley-change -0.002 inside the BASE-rerun null (-0.011). Widening the z clamp does not change which valleys runs reach."], "round": 1, "t": "2026-12-01T18:09:10Z"}
 {"argv": ["review"], "round": 1, "t": "2026-12-01T18:09:10Z"}
+{"argv": ["lit", "add", "--title", "Sokolowski & Zochowski 1999, On the topological derivative in shape optimization (SIAM J. Control Optim. 37(4))", "--ref", "https://doi.org/10.1137/S0363012997323230", "--claim", "The first-order change of a cost under a discrete topology change (inserting/removing material) can be predicted from the current state and used to rank structural moves", "--family", "structural-moves"], "round": 2, "t": "2026-12-01T18:14:58Z"}
+{"argv": ["lit", "add", "--title", "Oct 11 Fable review: locks are reconfiguration events (repo)", "--ref", "docs/research/2026-10-11-handoff-fable.md", "--claim", "Genuine locks are flat-hazard reconfiguration events with mirrors swinging 0<->1 over 10-20 min of gradient descent; DM1: single flips do not help finished deep designs but gained 0.12-0.18 on unfinished ones", "--family", "structural-moves"], "round": 2, "t": "2026-12-01T18:14:58Z"}
+{"argv": ["idea", "new", "topoflip: gradient-ranked mirror flips (0<->1) on the racing's full-fidelity chains", "--hypothesis", "Deep valleys are entered through reconfiguration events (mirrors swinging 0<->1) that plain descent reaches only slowly. Replacing the worst 16 of BASE's 64 full-fidelity chains, three times in that phase, with copies of the best 16 that have one near-binary mirror flipped (chosen by a linearised topological derivative from the same gradient) shortcuts those events on unfinished designs and hands S2fTX starts in other valleys. Prediction: deeper than BASE at 1,200 s with the gain in the valley-change part of d; falsified if level with valley change inside the BASE-rerun null.", "--family", "structural-moves", "--family", "restarts-portfolio", "--method", "hx6-lab/methods/topoflip.py", "--lit", "L003", "--lit", "L004"], "round": 2, "t": "2026-12-01T18:15:04Z"}
+{"argv": ["run", "submit", "i002", "--cases", "r3-c2", "--budget", "300"], "round": 2, "t": "2026-12-01T18:15:04Z"}
+{"argv": ["run", "submit", "i002", "--stage", "screen"], "round": 2, "t": "2026-12-01T18:15:20Z"}
+{"argv": ["quota"], "round": 2, "t": "2026-12-01T18:15:50Z"}
+{"argv": ["run", "status"], "round": 2, "t": "2026-12-01T18:15:53Z"}
+{"argv": ["run", "status"], "round": 2, "t": "2026-12-01T18:19:56Z"}
+{"argv": ["run", "status"], "round": 2, "t": "2026-12-01T18:24:00Z"}
+{"argv": ["run", "status"], "round": 2, "t": "2026-12-01T18:28:04Z"}
+{"argv": ["run", "status"], "round": 2, "t": "2026-12-01T18:32:06Z"}
+{"argv": ["run", "status"], "round": 2, "t": "2026-12-01T18:36:09Z"}
+{"argv": ["run", "status"], "round": 2, "t": "2026-12-01T18:40:27Z"}
+{"argv": ["run", "status"], "round": 2, "t": "2026-12-01T18:44:30Z"}
+{"argv": ["run", "status"], "round": 2, "t": "2026-12-01T18:48:33Z"}
+{"argv": ["run", "status"], "round": 2, "t": "2026-12-01T18:52:37Z"}
+{"argv": ["run", "status"], "round": 2, "t": "2026-12-01T18:57:07Z"}
+{"argv": ["run", "status"], "round": 2, "t": "2026-12-01T19:01:20Z"}
+{"argv": ["run", "status"], "round": 2, "t": "2026-12-01T19:05:24Z"}
+{"argv": ["run", "status"], "round": 2, "t": "2026-12-01T19:09:28Z"}
+{"argv": ["run", "status"], "round": 2, "t": "2026-12-01T19:13:32Z"}
+{"argv": ["run", "status"], "round": 2, "t": "2026-12-01T19:17:45Z"}
+{"argv": ["run", "status"], "round": 2, "t": "2026-12-01T19:21:47Z"}
+{"argv": ["run", "status"], "round": 2, "t": "2026-12-01T19:25:48Z"}
+{"argv": ["run", "status"], "round": 2, "t": "2026-12-01T19:29:50Z"}
+{"argv": ["run", "status"], "round": 2, "t": "2026-12-01T19:33:52Z"}
+{"argv": ["run", "status"], "round": 2, "t": "2026-12-01T19:37:53Z"}
+{"argv": ["run", "status"], "round": 2, "t": "2026-12-01T19:41:55Z"}
+{"argv": ["run", "status"], "round": 2, "t": "2026-12-01T19:45:56Z"}
+{"argv": ["run", "status"], "round": 2, "t": "2026-12-01T19:49:58Z"}
