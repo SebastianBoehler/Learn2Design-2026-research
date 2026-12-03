@@ -27,11 +27,14 @@ only to the `lab` command.
 The target is a lower mean best feasible loss at the official checkpoints (15 min, 1 h, 4 h) on **unseen**
 topologies. The judge is depth at **1,200 s** (owner decision, December 1): screening on the 300-s read made agents
 (HX6 block 1) and our own lab work find faster routes into the same valleys; dozens of ideas were deeper at 300 s and
-level by 1,200 s and at 4 h (b10x, fastrung, split, valleypick). The 4-h gap to the leaders (about 0.24) is a
-design-family problem ([ST1](../../docs/research/2026-11-29-st1-result.md),
-[PB1](../../docs/research/2026-11-30-pb1-result.md), DX1): selection and schedule tweaks
-([GX1](../../docs/research/2026-11-30-gx1-result.md), valleypick, shapepick) ended level, so ideas that change starts
-or structure are what can close it. `bin/lab gap` prints the current state: our best method,
+level by 1,200 s and at 4 h (b10x, fastrung, split, valleypick). **Limit of the screen (December 3 review):** BASE
+scales its schedule to the budget, so a 1,200-s screen is a 12×-compressed run, not the first 20 minutes of a 4-h
+run. It can judge budget-scaled methods only. A method that needs absolute time (a long first phase, like GS1
+global40) has no value at 1,200 s and must be compared at native 4 h (`--stage r4`, two draws) without a screen.
+No known 4-h gain calibrates the screen. The 4-h gap to the leaders (about 0.24) is unexplained: our family's floor
+sits above them ([ST1](../../docs/research/2026-11-29-st1-result.md),
+[PB1](../../docs/research/2026-11-30-pb1-result.md)), their designs are not public, and selection and schedule
+tweaks ([GX1](../../docs/research/2026-11-30-gx1-result.md), valleypick, shapepick) ended level. `bin/lab gap` prints the current state: our best method,
 global40 (GS1-G, Galvani), reaches about −0.66 at 4 h on Round 4. The leaders reach about −0.90 to −0.93, and
 asuka is already at −0.87 after 15 min. The challenge company reports internal methods below −1. Global40 has no
 full-fidelity value before its hand-over at 0.40 of the budget, so it shows nothing at 15 or 30 min.

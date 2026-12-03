@@ -58,7 +58,7 @@ of the public GraviTune dataset, the same pipeline finds a deeper design than th
 comparison exposed missing vacuum noise at open circulator ports in the simulator, which leaves challenge scores
 unaffected. The deep designs share one mechanism: megawatt arms in series whose light mirrors respond to radiation
 pressure, an optomechanical gain the designs cannot do without. They are limited by power: neither polishing them nor
-doubling the power limits brings them to the leaders, whose designs must belong to a different family.
+doubling the power limits brings them to the leaders, whose designs and methods are not public.
 \end{abstract}
 
 \section{Introduction}
@@ -297,7 +297,7 @@ each number to \texttt{docs/publications/numbers.yaml} first. If nothing is conf
 The deep designs we dissected share one layout (Fig.~\ref{fig:physics}). Two or more 4\,km arms run in series,
 usually through a directional beamsplitter, each near the 3.5\,MW limit. Their light 0.01\,kg mirrors respond to
 radiation pressure, and this optomechanical response, ponderomotive squeezing and optical-spring dynamics \citep{kimble2001conversion,buonanno2002optical}, carries the sensitivity:
-switching off the injected squeezer barely changes the loss, while making the mirrors rigid cuts the detected signal
+in these designs every injected squeezer is decoupled from the readout and switching it off barely changes the loss, while making the mirrors rigid cuts the detected signal
 by three to five orders of magnitude; our ablations do not separate the two effects. Without such a gain no design with up to four arms in series would beat Voyager; our best designs sit about 0.85 below the coherent bound for two series arms, a gain beyond the passive limit for their stored
 energy \citep{mizuno1995thesis}. They are not yet instruments: they are tuned to
 the simulator's exact optical loss, and the optical springs that provide the gain leave every one of the 133 designs
@@ -310,14 +310,14 @@ $-0.82$. Polishing these designs for up to 150 more minutes makes all ten deeper
 to 0.063) to a mean of $-0.728$, and the gain shrinks with time. Doubling every power limit, which makes the designs
 infeasible, reaches $-0.809$ after 100 minutes: the components that sat at the limit take the extra power while the
 layout stays, and re-imposing the limits returns the designs to the polish level. The leaders reach $-0.935$ under
-the official limits, deeper than our family with twice the power, so their designs must belong to a different, more
-power-efficient family.
+the official limits, deeper than our family with twice the power. Their final designs are not part of the public
+release, so we cannot say what they do differently.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{F7-physics.pdf}
 \caption{\textbf{Deep designs put megawatts on light mirrors, whose radiation-pressure response carries the sensitivity.}
-(a) Two or more 4\,km arms in series, each near 3.5\,MW, with 0.01\,kg mirrors; the injected squeezer barely matters.
+(a) Two or more 4\,km arms in series, each near 3.5\,MW, with 0.01\,kg mirrors; in this design the injected squeezer barely matters.
 (b) Schematic of the ponderomotive picture; with rigid mirrors the detected signal drops by three to five orders of
 magnitude, and our ablations do not separate squeezing from optical-spring gain.}
 \label{fig:physics}

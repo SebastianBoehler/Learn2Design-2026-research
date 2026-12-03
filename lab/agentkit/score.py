@@ -26,12 +26,12 @@ NZ = P.NOISE
 PLACEHOLDER = dict(sigma=NZ["placeholder_sigma"], n=None, null_mean=None, source=NZ["placeholder_source"])
 
 
-def noise(at_s=None, cluster="galvani", stage=None, budget=None):
+def noise(at_s=None, cluster="galvani", stage=None, budget=None, record=False):
     """Same-code sigma at the null's budget, or at objective second at_s of the null's curves (horizon-matched).
     Pairs where either run has no value by at_s are left out and counted in `missing`. Off Galvani: two on-cluster
     BASE batches of this stage and budget, else the Galvani value marked as transferred."""
     if cluster != "galvani":
-        return _cluster_noise(at_s, cluster, stage or NZ["stage"], budget or NZ["budget"])
+        return _cluster_noise(at_s, cluster, stage or NZ["stage"], budget or NZ["budget"], record)
     if at_s is None or at_s == NZ["budget"]:
         ref, null, h = CV.null_values(NZ["ref"]), CV.null_values(NZ["null"]), NZ["budget"]
     else:
@@ -46,8 +46,8 @@ def noise(at_s=None, cluster="galvani", stage=None, budget=None):
                 f"({NZ['null_dir'].relative_to(P.ROOT)})")
 
 
-def _cluster_noise(at_s, cluster, stage, budget):
-    per = [v for v in _base_batches(stage, budget, cluster, at_s).values() if any(x is not None for x in v.values())]
+def _cluster_noise(at_s, cluster, stage, budget, record=False):
+    per = [v for v in _base_batches(stage, budget, cluster, at_s, record=record).values() if any(x is not None for x in v.values())]
     gal = noise(at_s)
     if len(per) >= 2:
         a, b = per[0], per[1]
@@ -62,7 +62,7 @@ def _cluster_noise(at_s, cluster, stage, budget):
                         source=f"{cluster} null: two lab BASE batches, {len(d)} topologies at {at_s or budget} s")
     if stage != NZ["stage"]:  # e.g. confirm: this cluster's own screen null at the matched horizon
         h = min(at_s or budget, NZ["budget"])
-        own = _cluster_noise(h if h < NZ["budget"] else None, cluster, NZ["stage"], NZ["budget"])
+        own = _cluster_noise(h if h < NZ["budget"] else None, cluster, NZ["stage"], NZ["budget"], record)
         if not own.get("transferred"):
             return dict(own, transferred=True, horizon_s=at_s or budget,
                         source=f"TRANSFERRED from the {cluster} screen null at {h} s ({own['source']})")
@@ -165,7 +165,7 @@ def score(batch, at_s=None, cluster=None):
                        base=sorted(k for k in cand if k in done and not ctl.get(k)))
         cand = {k: v for k, v in cand.items() if k in done and v is not None}
     topo, missing, per = paired(cand, ctl)
-    nz = noise(at_s, cluster, stage, budget)
+    nz = noise(at_s, cluster, stage, budget, record)
     vals = list(topo.values())
     res = dict(batch=batch, idea=rs[0]["idea"], stage=stage, budget=budget, horizon_s=at_s or budget, control=src,
                cluster=cluster, record=record,

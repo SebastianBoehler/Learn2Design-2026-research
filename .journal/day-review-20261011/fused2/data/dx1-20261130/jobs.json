@@ -2300,6 +2300,81 @@
    "wall": "00:30:00",
    "chain": "optB",
    "until": "2026-12-02T12:00"
+  },
+  {
+   "cluster": "leonardo",
+   "batch": "lm1-ts",
+   "id": "66072490",
+   "gpus": 4,
+   "gpu": "A100",
+   "qos": "boost_qos_dbg",
+   "wall": "04:10:00",
+   "partition": "boost_usr_prod",
+   "runs": [
+    "ts-lm-c9",
+    "ts-lm-c2",
+    "ts-lm-c8",
+    "ts-lm-c6"
+   ],
+   "submitted": "2026-12-03T15:09:14+0100"
+  },
+  {
+   "cluster": "leonardo",
+   "batch": "lm1-opt",
+   "id": "66072497",
+   "gpus": 8,
+   "gpu": "A100",
+   "qos": "normal",
+   "wall": "04:35:00",
+   "partition": "boost_usr_prod",
+   "runs": [
+    "lm-c9-proj",
+    "lm-c9-pen",
+    "lm-c2-proj",
+    "lm-c2-pen",
+    "lm-c8-proj",
+    "lm-c8-pen",
+    "lm-c6-proj",
+    "lm-c6-pen"
+   ],
+   "submitted": "2026-12-03T15:09:30+0100"
+  },
+  {
+   "cluster": "leonardo",
+   "batch": "lm1-ts2",
+   "id": "66076219",
+   "gpus": 3,
+   "gpu": "A100",
+   "qos": "boost_qos_dbg",
+   "wall": "04:10:00",
+   "partition": "boost_usr_prod",
+   "runs": [
+    "ts-lm-c3",
+    "ts-lm-c4",
+    "ts-lm-c7"
+   ],
+   "submitted": "2026-12-03T15:49:01+0100"
+  },
+  {
+   "cluster": "leonardo",
+   "batch": "lm1-opt2",
+   "id": "66076233",
+   "gpus": 8,
+   "gpu": "A100",
+   "qos": "normal",
+   "wall": "04:35:00",
+   "partition": "boost_usr_prod",
+   "runs": [
+    "lm-c3-proj",
+    "lm-c3-pen",
+    "lm-c4-proj",
+    "lm-c4-pen",
+    "lm-c7-proj",
+    "lm-c7-pen",
+    "lm-c6-proj-s75",
+    "lm-c6-pen-s75"
+   ],
+   "submitted": "2026-12-03T15:49:58+0100"
   }
  ]
 }

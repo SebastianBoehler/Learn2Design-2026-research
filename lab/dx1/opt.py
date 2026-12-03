@@ -6,8 +6,9 @@
 
 Every row is an Adam chain on the fast core's official objective (sensitivity loss + squashed-ReLU penalty) in the
 chosen chart. --power proj rescales every optimised laser after each step by min(1, (1 - 1e-9) / r), r = the largest
-hard/soft-side power over its limit at the step's evaluation (carrier powers are linear in the laser powers, so this
-puts the arm and soft-side powers on the feasible side; detector power stays under the penalty). Rounds: after
+hard/soft-side power over its limit at the step's evaluation. This is a heuristic, not an exact projection: r is
+measured before the Adam step and applied to the state after it, so the new state can still exceed a limit (local
+check: 3.430 MW -> 3.773 MW), and detector power is left to the penalty. Incumbents are gated by is_feasible. Rounds: after
 --round-steps steps the best --keep fraction of rows (by best feasible loss) continue with their Adam state and the
 others restart fresh. Output: DIR/best.jsonl (top distinct feasible designs, rewritten), DIR/rounds.jsonl (every
 row's endpoint per round), DIR/curve.jsonl, DIR/result.json (fused_runner-like: best, best_bounded, curve).

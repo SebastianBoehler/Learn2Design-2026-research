@@ -10,6 +10,9 @@ and the reflected side refl(i), and the output side o = opp(refl(i)) routed to a
 build_x() turns one template into a bounded parameter vector: path mirrors transparent, X's input / output mirrors as
 power / signal recycling mirrors, X's arm mirrors as input test masses and the next mirror outward as end test masses,
 200 kg masses, 4 km spaces, the chosen laser on, the rest off. Variants randomise transmissions and 0 / 90 deg locks.
+
+Scope (December 3 review): every mass starts at the 200 kg bound, and from there uniform lightening is uphill. Our
+deep designs get +1.45 to +3.20 of loss from 3-8 mirrors below 0.1 kg, so these templates test heavy-mass starts only.
 """
 from __future__ import annotations
 

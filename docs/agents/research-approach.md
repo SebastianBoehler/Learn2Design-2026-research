@@ -265,6 +265,19 @@ do not establish the hidden sampling law or predict leaderboard rank.
 
 ## Supported lessons worth carrying forward
 
+- [December 3 clean-cut review](../../.journal/2026-12-03-clean-cut-review/lead/clean-cut.md): a short screen of a
+  budget-scaled method is a compressed run, not a prefix of the long one. BASE switches fidelity at half the
+  remaining time and anneals over the rest, so a 1,200-s screen ends annealed near −0.62 while the native 4-h run
+  posts its first full-grid value near 2,920 s. Policies that need absolute time score "none" or "fail" there,
+  including GS1 global40, the one confirmed 4-h gain. Calibrate a screen on a known long-horizon positive before
+  using it as a gate, and test slow-start families at native length. On all ten ST1 Round 4 endpoints a block of
+  3–8 mirrors below 0.1 kg carries +1.45 to +3.20 of loss through signal transfer at unchanged power caps; check
+  a constructed start for that response (in-bounds mass ablation) before judging its class. State squeezing
+  results per design: the stock objective propagates squeezing, and our deep designs are decoupled from it.
+  No release contains the leaders' parameter vectors, optimiser or private work. Their public checkpoints are
+  upper bounds; seament logs about as many evaluations as we do. Do not attribute their depth to a prior, an
+  optimiser or a design family.
+
 - [December 2 fixed-state replay panel](../../.journal/2026-12-02-deeper-search/overnight/overnight.md):
   repeat the whole continuation before judging a shortlist by canonical row outcomes. In three
   same-order repeats, initial feasible losses matched within 9e-11 and gradients already differed.
@@ -321,7 +334,8 @@ do not establish the hidden sampling law or predict leaderboard rank.
   screens by lock-by-35-min rather than merit. Physically, deep designs are series-arm
   circulator interferometers read out through a second circulator; injected squeezing is
   decoupled for this class (20 dB changes <1e-6) and quantum noise is ≥85% of every band, so
-  do not spend runs on squeezing, Michelson templates or laser-noise symmetry. The official
+  squeezing and laser-noise symmetry do not help this class (classes with a coupled squeezer route are a separate
+  question; see the December 3 lesson above). The official
   H100 evaluates only ≈10% more than our A100 per 4 h (official Round 3 counts), so A100
   results transfer directly. Statistically, a two-seed Round 3 contrast of −0.079 (SE 0.051)
   replaced a one-seed −0.169; keep two seeds and an outcome-blind cohort before calling a jump.
@@ -329,8 +343,8 @@ do not establish the hidden sampling law or predict leaderboard rank.
 - [Final-round gap (Oct 30)](../research/2026-10-30-final-round-gap.md): the Round 4 leaders reach about −0.9 on every
   topology, one of them with an evaluation count like ours by 60–120 min; 22× our evaluations closes only about a quarter
   of our 0.52 gap. Throughput is secondary. Reaching our own deep basin sooner does not close the gap either: the
-  remaining ~0.24 at 4 h is a design-family problem (see the screen-horizon lesson below), so change starts or
-  structure rather than re-selecting among the same donors.
+  remaining ~0.24 at 4 h is unexplained: our family's floor sits above the leaders (ST1), and their designs are not
+  public. Re-selecting among the same donors has not closed it.
 
 - [GM1 generative starts (Nov 29)](../research/2026-11-29-gm1-result.md): a flow-matching model trained on our ~120
   orbits of solved designs reproduces the lock and per-role values but not the joint operating points that descend; at
@@ -395,7 +409,7 @@ do not establish the hidden sampling law or predict leaderboard rank.
   centred on zero with a spread of about 0.08 per topology pair at 20 minutes and 0.04 at 5 minutes; single topologies
   can swing by 0.2. Score against an on-cluster control; the harness stays a toolkit, with no scripted research loop.
 
-- **Judge ideas at 1,200 s, not 300 s (owner decision, Dec 1).** Screening on the 300-s read rewarded faster routes
+- **A 300-s read rewards a head start; a 1,200-s screen is a compressed run (Dec 1, revised Dec 3).** Screening on the 300-s read rewarded faster routes
   into the same valleys. In HX6 block 1 (`data/hx6-20261130/*/scores.json`) 21 of 30 agent screens were deeper than
   the Leonardo BASE beyond noise at 300 s (best −0.17) and none at 1,200 s, every nominee included; the
   agents optimised the metric we gave them. Our own lab nodes did the same: b10xwide, fastrung, fastrung-lb6,
@@ -404,12 +418,14 @@ do not establish the hidden sampling law or predict leaderboard rank.
   ([GX1](../research/2026-11-30-gx1-result.md)). The toolkit now reports 1,200 s first (1,800 s for confirms), keeps
   300 s as a cheap filter, labels 300-s-only gains `early-polish-only`, and passes an idea only when it is deeper
   beyond noise at 1,200 s or level there with `lab basins` valley changes leaning deeper beyond the BASE-rerun null
-  (`lab/agentkit/gate.py`). Four hours is for finalists, with two draws per case: one draw resolves about 0.06, two
-  about 0.03 (GX1). The 4-h gap to the leaders (~0.24) is a design-family problem: our plateau is the floor of our
-  power-limited family ([ST1](../research/2026-11-29-st1-result.md)), relaxing the limits does not reveal a deeper
-  one within an hour ([PB1](../research/2026-11-30-pb1-result.md)), and DX1 rebuilds the leaders' design class.
-  Selection and schedule tweaks (GX1's commit timing, power term and split; valleypick; the shapepick offline check,
-  25/42 against 28/42 deepest-valley picks) left the result level. Reward ideas that change starts or structure.
+  (`lab/agentkit/gate.py`). That gate applies to budget-scaled methods only: it has no known 4-h positive behind it,
+  and none of 34 recorded 1,200-s scores was deeper beyond noise. A method that needs absolute time goes straight to
+  a native 4-h pair. Four hours takes two draws per case: one draw resolves about 0.06, two about 0.03 (GX1). Our
+  plateau is the floor of our power-limited family ([ST1](../research/2026-11-29-st1-result.md)), and relaxing the
+  limits does not reveal a deeper one within an hour ([PB1](../research/2026-11-30-pb1-result.md)). DX1 tested
+  heavy-mass templates with a stale-state power projection and says nothing about other constructed starts.
+  Selection and schedule tweaks at native 4 h (GX1's commit timing, power term and split; b10x; lab split) left
+  the result level.
 
 - [DM1 skeleton flips (Oct 30)](../research/2026-10-30-dm1-result.md): from our 20 deepest designs, single discrete
   flips (mirror, mass, length, laser, squeezer) with a 300-step re-solve match equal-cost polish (−0.015, CI −0.038 to

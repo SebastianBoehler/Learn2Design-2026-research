@@ -34,6 +34,25 @@ def lock(f, x, idx, t):
     return x
 
 
+def lighten(x, idx, t, rng, mode):
+    """LM1: put light masses on the template's own mirrors before locking (heavy: unchanged)."""
+    if mode != "light":
+        return x
+    from template import MIR, neighbour_mirror
+    r, c = t["center"]
+    names = [f"{MIR[a]}{r}{c}" for a in t["arms"]] + [neighbour_mirror(t["center"], a) for a in t["arms"]]
+    names += [f"{MIR[t['inp']]}{r}{c}", f"{MIR[t['out']]}{r}{c}", f"center{r}{c}"]
+    ks = [idx[(n + "sus", "mass")] for n in names if (n + "sus", "mass") in idx]
+    pick = rng.random(len(ks)) < 0.5
+    if ks and not pick.any():
+        pick[rng.integers(len(ks))] = True
+    x = x.copy()
+    for k, on in zip(ks, pick):
+        if on:
+            x[k] = 10 ** rng.uniform(-2.0, 0.0)
+    return x
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--topology-seed", type=int, required=True)
@@ -41,6 +60,9 @@ def main():
     ap.add_argument("--keep", type=int, default=32)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--mass", default="heavy", choices=["heavy", "light"],
+                    help="light: each Michelson mirror (ETMs, ITMs, PRM, SRM, BS) is 0.01-1 kg with p = 0.5 before "
+                         "locking, at least one; rows are kept in draw order, not by start loss (LM1)")
     a = ap.parse_args()
     import jax
     jax.config.update("jax_enable_x64", True)
@@ -53,20 +75,24 @@ def main():
     rows = []
     for k, t in enumerate(ts):
         idx = {(str(q[0]), str(q[-1])): i for i, q in enumerate(p.optimization_pairs)}
-        X = np.stack([lock(f, build_x(t, p.optimization_pairs, lb, ub, rng), idx, t) for _ in range(a.variants)])
+        X = np.stack([lock(f, lighten(build_x(t, p.optimization_pairs, lb, ub, rng), idx, t, rng, a.mass), idx, t)
+                      for _ in range(a.variants)])
         _, aux = f(X)
         s, fe = np.asarray(aux["sensitivity_loss"]), np.asarray(aux["is_feasible"])
         print(k, t["center"], t["inp"], t["laser"], t["read"], "plain" if t["plain_path"] else "circ",
               "best", round(float(s.min()), 3), "best feasible", round(float(np.where(fe, s, 9).min()), 3),
               "median", round(float(np.median(s)), 3), flush=True)
         hard = np.asarray(aux["power_values"]["hard"]).reshape(len(X), -1)
-        for j in np.argsort(s)[: a.keep]:
+        per = -(-a.keep // max(len(ts), 1))
+        for j in (range(min(per, len(s))) if a.mass == "light" else np.argsort(s)[: a.keep]):
             rows.append(dict(topology_seed=a.topology_seed, best=float(s[j]), feasible=bool(fe[j]), template=k,
                              max_hard_W=float(hard[j].max()), n_hard_gt_1MW=int((hard[j] > 1e6).sum()),
                              best_bounded=X[j].tolist()))
-        rows.sort(key=lambda r: r["best"])
+        if a.mass == "heavy":
+            rows.sort(key=lambda r: r["best"])
         Path(a.out).write_text("".join(json.dumps(r) + "\n" for r in rows[: a.keep]))  # after every template
-    rows.sort(key=lambda r: r["best"])
+    if a.mass == "heavy":
+        rows.sort(key=lambda r: r["best"])
     Path(a.out).write_text("".join(json.dumps(r) + "\n" for r in rows[: a.keep]))
 
 
