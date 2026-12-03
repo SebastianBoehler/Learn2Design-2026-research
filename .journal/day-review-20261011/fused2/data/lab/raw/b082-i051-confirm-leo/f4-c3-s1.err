@@ -1,0 +1,25 @@
+c1_earlywide_runner: tail 2R to prog 0.62; global-frac 0.27; method /leonardo_work/AIFAC_P02_1675/l2d/lab/runs/b082-i051-confirm-leo/f4-c3-s1.earlywide/sw128e.py; RaceContext gains lowfi_compile_async/ready/wait
+hx5 prepare: False None s
+hx5 runner: optimizer seed 1 folded into racing rng and fresh starts; donor table 930c42d13e55 (1616 keys)
+UIFOProblem topology seed: 295599087
+Random seed: 1
+Fatal Python error: Aborted
+
+Current thread 0x00001489f5fae440 (most recent call first):
+  File "/leonardo_work/AIFAC_P02_1675/l2d/venv/lib/python3.11/site-packages/jax/_src/api.py", line 3130 in block_until_ready
+  File "/leonardo_work/AIFAC_P02_1675/l2d/lab/fused2/s2ftx.py", line 193 in _warmup
+  File "/leonardo_work/AIFAC_P02_1675/l2d/lab/src/ct1/algo.py", line 48 in _warmup
+  File "/leonardo_work/AIFAC_P02_1675/l2d/lab/fused2/s2ftx.py", line 146 in optimize
+  File "/leonardo_work/AIFAC_P02_1675/l2d/lab/fused2/fused_runner.py", line 162 in main
+  File "/leonardo_work/AIFAC_P02_1675/l2d/lab/src/ct1/runner.py", line 61 in main
+  File "/leonardo_work/AIFAC_P02_1675/l2d/lab/src/hx5/hx5_runner.py", line 123 in main
+  File "/leonardo_work/AIFAC_P02_1675/l2d/lab/runs/b082-i051-confirm-leo/f4-c3-s1.rec/hx6C1-i006-earlywide_runner.py", line 134 in main
+  File "/leonardo_work/AIFAC_P02_1675/l2d/lab/runs/b082-i051-confirm-leo/f4-c3-s1.rec/hx6C1-i006-earlywide_runner.py", line 138 in <module>
+  File "<frozen runpy>", line 88 in _run_code
+  File "<frozen runpy>", line 98 in _run_module_code
+  File "<frozen runpy>", line 291 in run_path
+  File "/leonardo_work/AIFAC_P02_1675/l2d/lab/methods/514ea3c0d052-514ea3c0d052-rec-hx6C1-i006-earlywide_runner.py", line 33 in main
+  File "/leonardo_work/AIFAC_P02_1675/l2d/lab/methods/514ea3c0d052-514ea3c0d052-rec-hx6C1-i006-earlywide_runner.py", line 37 in <module>
+
+Extension modules: numpy._core._multiarray_umath, numpy.linalg._umath_linalg, jaxlib.cpu_feature_guard, numpy.random._common, numpy.random.bit_generator, numpy.random._bounded_integers, numpy.random._pcg64, numpy.random._generator, numpy.random._mt19937, numpy.random._philox, numpy.random._sfc64, numpy.random.mtrand, PIL._imaging, kiwisolver._cext (total: 14)
+exit 124 2026-12-01T13:26:10Z

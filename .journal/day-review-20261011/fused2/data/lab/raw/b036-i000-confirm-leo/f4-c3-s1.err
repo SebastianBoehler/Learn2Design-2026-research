@@ -1,0 +1,19 @@
+hx5 prepare: False None s
+hx5 runner: optimizer seed 1 folded into racing rng and fresh starts; donor table 930c42d13e55 (1616 keys)
+UIFOProblem topology seed: 295599087
+Random seed: 1
+Fatal Python error: Aborted
+
+Current thread 0x000014b7dc5c0440 (most recent call first):
+  File "/leonardo_work/AIFAC_P02_1675/l2d/venv/lib/python3.11/site-packages/jax/_src/api.py", line 3130 in block_until_ready
+  File "/leonardo_work/AIFAC_P02_1675/l2d/lab/fused2/s2ftx.py", line 193 in _warmup
+  File "/leonardo_work/AIFAC_P02_1675/l2d/lab/src/ct1/algo.py", line 48 in _warmup
+  File "/leonardo_work/AIFAC_P02_1675/l2d/lab/fused2/s2ftx.py", line 146 in optimize
+  File "/leonardo_work/AIFAC_P02_1675/l2d/lab/fused2/fused_runner.py", line 162 in main
+  File "/leonardo_work/AIFAC_P02_1675/l2d/lab/src/ct1/runner.py", line 61 in main
+  File "/leonardo_work/AIFAC_P02_1675/l2d/lab/src/hx5/hx5_runner.py", line 123 in main
+  File "/leonardo_work/AIFAC_P02_1675/l2d/lab/methods/9855dc1e1029-9855dc1e1029-rec-steered-r14.py", line 30 in main
+  File "/leonardo_work/AIFAC_P02_1675/l2d/lab/methods/9855dc1e1029-9855dc1e1029-rec-steered-r14.py", line 37 in <module>
+
+Extension modules: numpy._core._multiarray_umath, numpy.linalg._umath_linalg, jaxlib.cpu_feature_guard, numpy.random._common, numpy.random.bit_generator, numpy.random._bounded_integers, numpy.random._pcg64, numpy.random._generator, numpy.random._mt19937, numpy.random._philox, numpy.random._sfc64, numpy.random.mtrand, PIL._imaging, kiwisolver._cext (total: 14)
+exit 124 2026-11-30T02:58:06Z
