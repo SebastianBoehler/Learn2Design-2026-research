@@ -120,16 +120,16 @@ LAYOUT = [["laser", "mirror", "bs", "mirror"],
           ["mirror", "mirror", "bs", "det"]]
 
 
-def grid(x0, y0, dx, dy, c=INK, s=1.0, wire=BEAM, ww=0.45):
+def grid(x0, y0, dx, dy, c=INK, s=1.0, wire=BEAM, ww=0.45, *, layout=LAYOUT):
     out = []
-    R, C = len(LAYOUT), len(LAYOUT[0])
+    R, C = len(layout), len(layout[0])
     for r in range(R):
         out.append(line(x0, y0 + r*dy, x0 + (C-1)*dx, y0 + r*dy, wire, ww))
     for k in range(C):
         out.append(line(x0 + k*dx, y0, x0 + k*dx, y0 + (R-1)*dy, wire, ww))
     for r in range(R):
         for k in range(C):
-            out.append(glyph(LAYOUT[r][k], x0 + k*dx, y0 + r*dy, c, s))
+            out.append(glyph(layout[r][k], x0 + k*dx, y0 + r*dy, c, s))
     return "".join(out)
 
 

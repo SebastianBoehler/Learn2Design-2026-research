@@ -71,16 +71,16 @@ td.n { text-align: right; font-variant-numeric: tabular-nums }
 <h2 class="a L" style="top:{{S2}}mm"><span class="n">2</span>Key idea: start from solved designs</h2>
 <div class="a L rule" style="top:347.3mm"></div>
 <div class="a L" style="top:350.9mm">{{FIG_IDEA}}</div>
-<div class="a L cap" style="top:437.1mm"><b>Figure 2.</b> Copying solved designs (278; 800 with rotations) lands inside narrow resonance locks: in 20 checked designs, 81% of tunings sit within 0.01° of k·180° (b,&nbsp;schematic).</div>
+<div class="a L cap" style="top:437.1mm"><b>Figure 2.</b> We copy settings at matching positions across layouts (a, circled mirror). The library has 278 solved designs, 800 with rotations. In 20 checked designs, 81% of tunings sit within 0.01° of k·180° (b, schematic).</div>
 
 <h2 class="a L" style="top:{{S3}}mm"><span class="n">3</span>The submitted method</h2>
 <div class="a L rule" style="top:500.9mm"></div>
 <div class="a L" style="top:502.9mm">{{FIG_PIPE}}</div>
 <div class="a st" style="left:22mm;top:600.0mm;padding-left:0;width:128mm"><b>Transfer</b> maps up to 203 of the 800 library entries onto the topology.</div>
 <div class="a st" style="left:163.4mm;top:600.0mm;padding-left:0;width:128mm"><b>Audition</b> races them and 16 random starts; the best 16 continue.</div>
-<div class="a st" style="left:22mm;top:724.0mm;padding-left:0;width:128mm"><b>Refine</b> runs 16 Adam chains; stalled ones restart from fresh donors.</div>
-<div class="a st" style="left:163.4mm;top:724.0mm;padding-left:0;width:128mm"><b>Commit</b> hands the GPU to the best two chains once one is feasible and below 0.</div>
-<div class="a L cap" style="top:765.9mm"><b>Figure 3.</b> Schematic: the submitted method narrows the starts to one or two chains.</div>
+<div class="a st" style="left:22mm;top:724.0mm;padding-left:0;width:128mm"><b>Refine</b> runs two groups of eight Adam chains, with donor restarts.</div>
+<div class="a st" style="left:163.4mm;top:724.0mm;padding-left:0;width:128mm"><b>Commit</b> keeps up to two distinct chains with feasible loss below 0.</div>
+<div class="a L cap" style="top:765.9mm"><b>Figure 3.</b> Schematic. Dots in Commit show successive Adam iterates.</div>
 
 <!-- right column -->
 <h2 class="a R" style="top:{{S1}}mm"><span class="n">4</span>Competition result</h2>

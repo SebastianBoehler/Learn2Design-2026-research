@@ -64,11 +64,16 @@ def fig_idea():
     for dx, dy in [(8, 7), (4, 3.5), (0, 0)]:
         b.append(f'<rect x="{3.6+dx}" y="{14.9+dy}" width="48" height="33" rx="1.5" fill="#fff" stroke="{G1}" stroke-width="0.5"/>')
     b.append(grid(9.9, 21.7, 11.7, 10.8, INK, 0.55, BEAM, 0.3))
+    b.append(circle(21.6, 21.7, 3.2, "none", ACC, 0.5))
     b.append(t(3.6, 63.6, "library: 800 entries", FSS, TX))
     b.append(line(61.5, 33.2, 109, 33.2, G1, 0.6, 'marker-end="url(#ah)"'))
-    b.append(t(85.5, 28.2, "copy by position", FSS, TX, "middle"))
+    b.append(t(85.5, 28.2, "copy settings", FSS, TX, "middle"))
     b.append(f'<rect x="113.5" y="15.6" width="54.5" height="36.1" rx="1.5" fill="#fff" stroke="{ACC}" stroke-width="0.8"/>')
-    b.append(grid(120, 22.5, 13.5, 11.45, ACC, 0.62, BEAM, 0.3))
+    target = [["sqz", "mirror", "dbs", "mirror"],
+              ["laser", "bs", "mirror", "mirror"],
+              ["mirror", "mirror", "bs", "det"]]
+    b.append(grid(120, 22.5, 13.5, 11.45, ACC, 0.62, BEAM, 0.3, layout=target))
+    b.append(circle(133.5, 22.5, 3.2, "none", ACC, 0.5))
     b.append(t(140.7, 57.5, "new topology", FSS, INK, "middle", 600))
     b.append(t(177.5, 6.5, "b  Tunings sit on resonance", FS, INK, weight=600))
     X0, X1, Y1 = 182.8, 269.7, 63.6

@@ -123,12 +123,12 @@ def p_refine(ox=0, oy=OY2):
 
 def p_commit(ox=OX2, oy=OY2):
     b = [ground(ox, oy), head(ox, oy, 4, "Commit")]
-    b.append(t(269.2, oy + 10.2, "from 33%: ≤ 2 chains", FSS, ACC, "end", 600))
+    b.append(t(269.2, oy + 10.2, "from 33%: up to 2 lanes", FSS, ACC, "end", 600))
     for x in MINS:
         b.append(stopped(x, ox, oy))
     s2 = lambda c: cx(c, True)
     b.append(poly(seg(s2(875), s2(950), ox, oy, 120), ACC, 1.4))
-    b += [fdot(s2(c), ox, oy, ACC, 1.25) for c in (875, 887, 896, 903, 920, 928, 940, 950)]
+    b += [fdot(s2(c), ox, oy, ACC, 1.25) for c in (875, 896, 928, 950)]
     b.append(circle(ox + WELL, oy + f(WELL), 0.9, "#fff", G1, 0.4))
     b.append(t(ox + 1.3, oy + 94.2, "at 75%: copy of best, step → 0.002", FSS, ACC, weight=600))
     return "".join(b)
