@@ -77,7 +77,7 @@ def test_submit_on_cluster_records_cluster_and_ledger(labdata, leo):  # noqa: F8
 
 def test_each_cluster_pumped_within_its_own_caps(labdata, leo, monkeypatch):  # noqa: F811
     i = I.new("x", "h", ["population-racing"], method=BASE)
-    leo["leonardo"].running = 39  # all campaigns: one slot left of the 40-job cap
+    leo["leonardo"].running = BK.cap("leonardo")[1] - 1  # all campaigns: one slot left of the user job cap
     r = RU.submit(i, cases=["r3-c1", "r3-c2", "r3-c3"], cluster="leonardo")
     assert len(r["submitted"]) == 1 and r["still_queued"] == 2
     g = RU.submit(i, cases=["r3-c1"])  # Galvani is independent
