@@ -62,7 +62,7 @@ def _p():
     s.add_argument("idea")
     s.add_argument("--method")
     s.add_argument("--kind", choices=("search", "runner"), help="default: the node's recorded kind")
-    s.add_argument("--stage", choices=("screen", "r4", "harvest"), default="screen")
+    s.add_argument("--stage", choices=("screen", "r4", "harvest", "harvest2"), default="screen")
     s.add_argument("--cases", help="comma list of cases (default: all of the stage)")
     s.add_argument("--seeds", help="comma list of optimizer seeds (screen; default 1)")
     s.add_argument("--budget", type=int)

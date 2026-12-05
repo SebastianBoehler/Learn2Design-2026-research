@@ -3,7 +3,8 @@
 `lab/r2/fam1.py` is reskeep256 with 256 of its 1,024 starts replaced by rule-built "leg-chain" starts. This note
 gives the physics behind the rule, what the CPU checks showed, and the run that would decide whether to keep it.
 All of it is CPU work on the stock simulator (x64); scripts and raw outputs are in `.journal/2026-12-05-fam1/`.
-Nothing ran on a cluster, and no four-hour claim is made.
+The study itself ran nothing on a cluster and makes no four-hour claim. The pool test in section 3 finished after
+the module had been committed and submitted (b138, see `STATUS.md`); section 3 and the figure are the later part.
 
 ## 1. Why our designs are shallower where directional beamsplitters are scarce
 
@@ -69,7 +70,9 @@ brightest leg away from a directional beamsplitter holds 0.73 MW.
 
 **What the rule does not deliver.**
 - Only 1 to 4 of 12 rows per case are feasible as written. The usual violation is detector power (the fold leak
-  and the background reach the readout), and on c2 several chains per row push a mirror above 3.5 MW.
+  and the background reach the readout), and on c2 several chains per row push a mirror above 3.5 MW. Links are
+  not always quiet: the largest link centre is 1.7 kW on c9 and 0.29 MW on c2 (2 of 12 rows over the soft cap
+  there), so "links below 400 W" in the module docstring describes most chains, not all.
 - The written starts score +4 to +8, like raw transplants; depth has to come from the optimiser.
 - The signal path is not designed. We first argued that a fold between a horizontal and a vertical leg is a dark
   port for the carrier. The carrier solve does not support that: the links carry 40–160 W (interquartile range). We withdraw that
@@ -79,17 +82,56 @@ brightest leg away from a directional beamsplitter holds 0.73 MW.
 
 ## 3. CPU test against transplants at equal cost
 
-POOL_TEST_SECTION
+**Design** (`pool_test.py`, `pool_readout.py`; c2, c8, c9 and the circulator-rich control c10). Per case a pool
+of 40 rows: 20 resonance-completed transplants as reskeep256 draws them, 10 chain starts written onto the first 10
+of those same donors (paired), and 10 chain starts on fresh resonant rows. Every row gets the same work, which is
+the module's own first two rungs: two races of 50 Adam steps with tunings frozen, learning rate 0.1, on the stock
+objective at 10 frequencies with all three caps enforced (merit = loss when feasible, 1000 + penalty otherwise).
+The cuts are emulated with the module's proportions (768 transplants, 256 templates, keep 512 and then 256).
+Intervals are bootstraps over rows with the four cases pooled. The planned free-tuning stage did not fit the CPU
+budget (about 40 s per step for 40 rows on the shared machine), so the test ends at step 100.
+
+![Best-so-far merit by arm](../../.journal/2026-12-05-fam1/pool-test.png)
+
+**Results at step 100.** All merits are between +0.7 and +4; no row is near the depth that matters.
+
+- *A chain row descends at least as fast as its own donor.* Same donor with and without the chain, both feasible
+  (30 of 40 pairs): −0.68 in best-so-far merit (−0.97 to −0.38), median −0.51 (−1.15 to −0.19). At step 50 it is
+  −0.87 (−1.13 to −0.61) on 27 pairs.
+- *The best rows are level.* Best of 10 rows, chain on donors minus transplants, mean over the four cases: −0.08
+  (−0.24 to +0.72). Rescored at 50 frequencies, the best chain-on-donor row minus the best transplant is −0.09
+  (c2), −0.08 (c8), +0.45 (c9) and +0.04 (c10).
+- *The race keeps chain rows less often.* Share of rows kept at the 512 cut: transplants 0.53 (0.41 to 0.64), chain
+  on donors 0.55 (0.40 to 0.70), chain on fresh rows 0.43 (0.28 to 0.58). At the 256 cut: 0.30 (0.20 to 0.40), 0.18
+  (0.08 to 0.30) and 0.08 (0.00 to 0.18); 0.25 would be parity. Chain rows are feasible less often (30, 0 and 30 %
+  of chain-on-donor rows at the start on c2, c8, c9, against 35, 40 and 75 % of the transplants; 80, 70 and 100 %
+  against 90, 95 and 100 % at step 100), and the cut ranks the top quarter, where their median advantage does not
+  show.
+- *Fresh backgrounds are worse.* Best of 10 rows, chain on fresh rows minus transplants: +0.47 (+0.30 to +1.25).
+  With the kept shares above and the module's half-and-half split, about 32 of the 256 rows that leave the race
+  would be chain rows (64 at parity); with three quarters on donors (`FRESH_SHARE = 0.25`) about 38. We left the
+  module at one half: it was committed (6af42819d) and submitted as b138 before this test finished, and the
+  working-tree file is identical to that source. The smaller fresh share is a suggestion for a successor.
+- *No difference between circulator-poor cases and the control* is resolved at this horizon.
+- *The 10-frequency merit is a fair stand-in here:* for the three best rows per arm and case, the 50-frequency
+  stock loss differs from it by +0.03 on average (−0.08 to +0.12), and all 36 are feasible (c2 was rescored 10
+  free-tuning steps later, when its worker was stopped).
+
+**Plainly.** At equal cost the chain starts are not better than transplants where the race decides: the best rows
+are level and fewer chain rows pass the 256 cut. They are also not the dead weight that fresh rule-built starts
+have been: on the same donor, the chain speeds up the early descent. Forty rows per template arm and 100 steps do
+not separate these readings further, and none of it bears on four-hour depth.
 
 ## 4. The decision-changing check
 
-The CPU test covers the first 100 of roughly 9,000 coarse updates per surviving row, at merits between +1 and +4.
+The CPU test covers the first 100 of roughly 9,000 coarse updates per surviving row, at merits between +0.7 and +4.
 It can say whether the race admits chain starts. It cannot say whether a design with megawatt legs on ordinary
 cells ends deeper. That needs the native horizon.
 
 **Run.** fam1 against reskeep256 at native four hours on c2, c8, c9 and the circulator-rich cases, with the
 topology and optimiser seeds of the existing reskeep256 batches so those serve as controls (one fam1 draw on the
-ten Round-4 cases is about 40 A100-hours; two draws if lanes allow). Read in this order:
+ten Round-4 cases is about 40 A100-hours; two draws if lanes allow). b138 is the first such draw. Read in this
+order:
 
 1. *The module's own log:* "templates kept" at the 512 and 256 cuts and "templates among the 64" at the
    full-fidelity re-rank. If no chain row reaches the 64, the run is reskeep256 on 768 transplants and its

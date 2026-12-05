@@ -30,13 +30,14 @@ cd $R/fused2
   $V -c "import jax,jaxlib;print('jax',jax.__version__,jaxlib.__version__,jax.devices())" 2>&1;
   $V -m pip freeze 2>/dev/null | sha256sum;
   sha256sum $C/*.py $H/*.py $X/*.py $X/donor-diag-table.json $X/train-hx5.json.gz $R/$LAB_METHOD s2ftx.py s2ft_base.py \
-    fused_runner.py fused_kernel.py assets/lib-v5.json;
+    fused_runner.py fused_kernel.py assets/lib-v5.json $(ls assets/lib-v6.json 2>/dev/null);
   find $R/dff/src -name "*.py" | sort | xargs sha256sum | sha256sum; } > "$LAB_OUT/$LAB_NAME.probe.txt"
 S2="--k-steps 32 --commit-rows 4 --eval-equivalent --library assets/lib-v5.json"
 read -r -a REST <<<"${LAB_FLAGS:-}"
 case $LAB_KIND in
   search) cmd=($V $X/hx5_runner.py --policy global --global-frac 0.40 --threshold -0.3 --steered $R/$LAB_METHOD
-               --topology-seed $LAB_T --optimizer-seed $LAB_O --out $LAB_OUT/$LAB_NAME $S2 --budget $LAB_BUD) ;;
+               --topology-seed $LAB_T --optimizer-seed $LAB_O --out $LAB_OUT/$LAB_NAME $S2 --budget $LAB_BUD
+               "${REST[@]}") ;;  # LAB_FLAGS last: e.g. --library assets/lib-v6.json overrides S2's library (LIB6)
   runner) cmd=($V $R/$LAB_METHOD --topology-seed $LAB_T --optimizer-seed $LAB_O --out $LAB_OUT/$LAB_NAME $S2
                --budget $LAB_BUD "${REST[@]}") ;;
   *) echo "bad kind $LAB_KIND" >&2; exit 2 ;;
