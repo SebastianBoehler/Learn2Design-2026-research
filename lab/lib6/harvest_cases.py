@@ -64,7 +64,13 @@ def main():
         for i, l in enumerate((F2 / f"{r}cases.txt").read_text().splitlines(), 1):
             chal[f"{r}-c{i}"] = int(l.split()[1])
     earlier = [c for p in EARLIER for c in json.loads(p.read_text())["cases"]]
-    topo = lambda s: UIFOProblem(size=3, topology_seed=s).topology_string  # noqa: E731
+    from differometor.setups import uifo
+    from dfbench.problems.uifo.uifo_problem import topology_to_string
+
+    def topo(s):  # same seeded draw as UIFOProblem(size=3, topology_seed=s).topology_string, without the problem build
+        _, _, c, b = uifo(size=3, mode="space_modulation", random=True, verbose=True, random_seed=s)
+        return topology_to_string(c, b, 3)
+    assert topo(354802137) == "BHGBCGGFF-LLLSSLSSSLHL", "fast topology draw differs from UIFOProblem (fresh set 4 f4-c1)"
     ctopo = {k: topo(s) for k, s in chal.items()}
     want = sorted({readout(t) for t in ctopo.values()})
     data_seeds, data_topos = used_in_data()

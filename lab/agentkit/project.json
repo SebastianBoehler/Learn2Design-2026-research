@@ -17,7 +17,8 @@
  "case_sets": {
   "dev": ".journal/day-review-20261011/fused2/data/hx4-20261128/dev-cases.json",
   "fresh4": ".journal/day-review-20261011/fused2/data/hx4-20261128/fresh4-cases.json",
-  "r4": ".journal/day-review-20261011/fused2/data/official-round4/r4cases.txt"
+  "r4": ".journal/day-review-20261011/fused2/data/official-round4/r4cases.txt",
+  "harvest6": ".journal/day-review-20261011/fused2/data/lib6-20261205/harvest-cases.json"
  },
  "stages": {
   "screen": {
@@ -41,6 +42,13 @@
     "official"
    ],
    "cases": "r4"
+  },
+  "harvest": {
+   "budget": 14400,
+   "seeds": [
+    1
+   ],
+   "cases": "harvest6"
   }
  },
  "recorder": {
@@ -152,8 +160,8 @@
    "remote_root": "/leonardo_work/AIFAC_P02_1675/l2d/lab",
    "python": "/leonardo_work/AIFAC_P02_1675/l2d/venv/bin/python",
    "python_module": "python/3.11.7",
-   "lab_max_inflight": 76,
-   "user_job_cap": 80,
+   "lab_max_inflight": 150,
+   "user_job_cap": 160,
    "suffix": "leo",
    "deploy": {
     "src/ct1/algo.py": "lab/ct1/algo.py",
