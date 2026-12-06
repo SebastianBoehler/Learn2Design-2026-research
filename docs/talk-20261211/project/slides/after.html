@@ -2,7 +2,7 @@
 <h2>Same chart, our method after the deadline</h2>
 <div style="display:flex; gap:48px; align-items:flex-start; margin-bottom:auto;">
 <div class="chartbox">
-<svg aria-label="Mean best loss against minutes on the ten Round-4 topologies. Leaders as before; our submitted method faded, from +0.33 to −0.42; dashed, our method after the deadline on the fast solver: −0.43 at 15 min, −0.47 at 30, −0.54 at 60, −0.69 at 240." width="1000" height="560" viewBox="0 0 1000 560" style="position:absolute; left:80px; top:0;">
+<svg aria-label="Mean best loss against minutes on the ten Round-4 topologies. Leaders as before; our submitted method faded, from +0.33 to −0.42; dashed, our Dec 1 method on the fast solver: −0.43 at 15 min, −0.54 at 60, −0.69 at 240; solid, with resonance completion (Dec 5, mean of 8 runs): −0.50 at 60, −0.65 at 120, −0.74 at 240." width="1000" height="560" viewBox="0 0 1000 560" style="position:absolute; left:80px; top:0;">
 <rect x="0" y="0" width="62.5" height="560" fill="#A51E37" opacity="0.14"/>
 <line x1="0" y1="160" x2="1000" y2="160" stroke="#D1D5DB" stroke-width="2"/>
 <line x1="0" y1="360" x2="1000" y2="360" stroke="#E5E7EB" stroke-width="2"/>
@@ -11,10 +11,12 @@
 <polyline points="62.5,508.8 125,517.6 250,523.2 500,524.8 750,525.2 1000,526" fill="none" stroke="#C4C8CF" stroke-width="5"/>
 <polyline points="62.5,176.8 125,346 250,473.2 500,528 750,532 1000,534" fill="none" stroke="#374151" stroke-width="6"/>
 <polyline points="62.5,26.4 125,180.8 250,231.2 500,281.2 750,298.8 1000,327.2" fill="none" stroke="#A51E37" stroke-width="5" opacity="0.3"/>
-<polyline points="62.5,330.8 125,348.8 250,376.0 500,412.4 750,416.0 1000,436.8" fill="none" stroke="#A51E37" stroke-width="8" stroke-dasharray="22 12"/>
-<circle cx="62.5" cy="330.8" r="11" fill="#A51E37"/>
-<circle cx="125" cy="348.8" r="9" fill="#A51E37"/>
-<circle cx="1000" cy="436.8" r="9" fill="#A51E37"/>
+<polyline points="62.5,330.8 125,348.8 250,376.0 500,412.4 750,416.0 1000,436.8" fill="none" stroke="#A51E37" stroke-width="6" stroke-dasharray="22 12" opacity="0.45"/>
+<circle cx="62.5" cy="330.8" r="10" fill="#A51E37" opacity="0.45"/>
+<g><polyline points="250,360.4 500,418.4 1000,456.4" fill="none" stroke="#A51E37" stroke-width="9"/>
+<circle cx="250" cy="360.4" r="11" fill="#A51E37"/>
+<circle cx="500" cy="418.4" r="11" fill="#A51E37"/>
+<circle cx="1000" cy="456.4" r="13" fill="#A51E37"/></g>
 </svg>
 <p class="axis" style="left:0; top:144px;">0</p>
 <p class="axis" style="left:0; top:344px;">−0.5</p>
@@ -26,12 +28,12 @@
 <p class="axis" style="left:1000px; top:0;">↓ better</p>
 </div>
 <div style="display:flex; flex-direction:column; gap:28px; width:500px;">
-<p class="lead" style="color:#A51E37;"><b>After the deadline</b> (dashed)<br>−0.43 → −0.54 → −0.69</p>
-<p class="lead" style="color:#374151;">deeper than all but two official means at 15 min, fourth at 30 min; our clock, compile not counted</p>
+<p class="lead" style="color:#A51E37; opacity:0.6;"><b>Dec 1</b> (dashed)<br>−0.43 → −0.54 → −0.69<br><span style="font-size:30px;">would place third at 15 and 30 min</span></p>
+<p class="lead reveal fragment" style="color:#A51E37;"><b>Dec 5</b>, resonance completion<br>−0.50 → −0.65 → <b>−0.74</b><br><span style="font-size:30px;">would place fifth at 4 h, 8 of 8 runs</span></p>
 <p class="lead" style="color:#9CA3AF;"><b>Submitted</b><br>+0.33 → −0.18 → −0.42</p>
 <p class="small">Mean best loss at 15, 60 and 240 min; leaders and submitted from the official release</p>
 </div>
 </div>
-<p class="foot">Dashed: coarse-first with early hand-over, fast solver, our H100s, official topologies and seeds. Not the official evaluation.</p>
-<aside>Back to the chart from the competition part, with one line added. Dashed is our method after the deadline: the coarse-first method with one change found with the research toolkit I show next, which hands its best 32 candidates to the full grid early so that there is a design at 15 minutes. It runs on our fast solver, on H100s on our cluster, on the same ten official topologies and seeds; one run per topology, and not the official evaluation. It is at −0.43 after 15 minutes, where we used to be above zero, and ends at −0.69. At 15 minutes only two official means are deeper, at 30 minutes three, and that is on our own clock, which does not count the three to five minutes of compilation the official clock would. But look at the grey lines: the leaders are still 0.2 to 0.45 ahead at every checkpoint. We closed the early gap; we did not reach their depth.</aside>
+<p class="foot">Fast solver, our GPUs, official topologies and seeds. Dec 5: mean of 8 runs on 3 clusters (−0.72 to −0.76 at 4 h). Not the official evaluation.</p>
+<aside>Back to the chart from the competition part, with one line added. Dashed is our method after the deadline: the coarse-first method with one change found with the research toolkit I show next, which hands its best 32 candidates to the full grid early so that there is a design at 15 minutes. It runs on our fast solver, on H100s on our cluster, on the same ten official topologies and seeds; one run per topology, and not the official evaluation. It is at −0.43 after 15 minutes, where we used to be above zero, and ends at −0.69. That would place third at 15 and 30 minutes and about fifth at four hours. But look at the grey lines: the leaders are still 0.2 to 0.45 ahead at every checkpoint. Click: the solid line is our newest method, with resonance completion and the wider hand-over, averaged over eight runs on three clusters. It has no design before about 50 minutes, because it spends the first hour on the coarse race, and then ends at −0.74; every one of the eight runs, −0.72 to −0.76, would place fifth. We closed the early gap and moved up at four hours; we did not reach their depth.</aside>
 </section>
