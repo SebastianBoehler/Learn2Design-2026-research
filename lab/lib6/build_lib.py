@@ -29,6 +29,26 @@ GLOB = "data/lab/raw/b136-i066-harvest-leo/*/result.json"
 FRESH4 = F2 / "data/hx4-20261128/fresh4-cases.json"
 
 
+PROPS = ["reflectivity", "tuning", "db", "angle", "power", "mass", "length"]  # as UIFOProblem.__init__
+
+
+def fast_topology(seed):
+    """UIFOProblem(size=3, topology_seed=seed).topology_string without the reference simulation or build steps."""
+    from differometor.setups import uifo
+    from dfbench.problems.uifo.uifo_problem import topology_to_string
+    _, _, c, b = uifo(size=3, mode="space_modulation", random=True, verbose=True, random_seed=seed)
+    return topology_to_string(c, b, 3)
+
+
+def fast_pairs(topology):
+    """UIFOProblem(size=3, topology=t).optimization_pairs, same construction minus the simulation (checked below)."""
+    from differometor.setups import uifo, constrain_inter_grid_cell_spaces
+    from dfbench.problems.uifo.uifo_problem import topology_from_string
+    c, b = topology_from_string(topology, 3)
+    _, cpp, _, _ = uifo(size=3, mode="space_modulation", random=True, verbose=True, centers=c, boundaries=b)
+    return constrain_inter_grid_cell_spaces(cpp, PROPS)
+
+
 def excluded():
     f4 = set().union(*(DL.orbit(c["topology"]) for c in json.loads(FRESH4.read_text())["cases"]))
     return DL.r4_orbits() | f4
@@ -53,7 +73,7 @@ def main():
     rows = sorted(((loss, seed, str(Path(f).relative_to(F2)), kv) for (loss, seed, _t, kv), f in runs),
                   key=lambda r: (r[0], r[2]))
     picked = select(rows, DL.MAX_LOSS, DL.PER_TOPOLOGY, DL.MIN_GAP, set())
-    new = [dict(topology=DL.problem(seed).topology_string, topology_seed=seed, loss=round(loss, 6), source=src,
+    new = [dict(topology=fast_topology(seed), topology_seed=seed, loss=round(loss, 6), source=src,
                 lock_prior=DL.PRIOR, kv=kv) for loss, seed, src, kv in picked]
     Lr = np.array([r[0][0] for r in runs]) if runs else np.array([np.nan])
     summary = dict(files=len(files), runs_kept=len(runs), dropped_excluded_orbit=dropped, skipped=skipped,
@@ -62,7 +82,10 @@ def main():
         print(json.dumps(summary, indent=1))
         return
     assert not OUT.exists(), "lib-v6 already built"
-    pairs = lru_cache(None)(lambda t: DL.problem(topology=t).optimization_pairs)
+    pairs = lru_cache(None)(fast_pairs)
+    for loss, seed, src, kv in picked[:2]:  # the fast path must equal the full problem object
+        P = DL.problem(seed)
+        assert P.topology_string == fast_topology(seed) and list(P.optimization_pairs) == list(fast_pairs(P.topology_string))
     new = augment(new, pairs, DL.MAX_LOSS)
     assert not any(e["topology"] in excl for e in new)
     base = json.loads(BASE.read_text())["entries"]
