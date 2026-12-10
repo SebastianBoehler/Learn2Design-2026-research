@@ -1,7 +1,7 @@
 """Render the layout-E deck (slides.py) to PDF (vector, end states) and PPTX (one PNG per slide, identical to the PDF, + notes).
 
-Run: python3 docs/talk-20261211/talk-E/build.py [slide numbers to preview]
-  -> talk-E/out/learn2design-talk-E.{pdf,pptx}, out/png/NN.png
+Run: python3 docs/talk-20261211/workshop-presentation/build.py [slide numbers to preview]
+  -> workshop-presentation/out/Learn2Design-Presentation-Sebastian-Boehler.{pdf,pptx}, out/png/NN.png
 Dec 10: the owner presents static end states (PDF), so no GIFs. ANIMATE=1 in the environment brings back GIF overlays
 in the PPTX (out/gif/NN.gif, play once and hold the end frame, PICKS.md).
 """
@@ -127,7 +127,7 @@ def main(only):
             pg.set_content(head + "".join(f'<div class="pg">{h}</div>' for h in pages) + "</body></html>")
             pg.evaluate("document.fonts.ready")
             pg.wait_for_timeout(1500)
-            pg.pdf(path=str(OUT / "learn2design-talk-E.pdf"), width="1920px", height="1080px", print_background=True,
+            pg.pdf(path=str(OUT / "Learn2Design-Presentation-Sebastian-Boehler.pdf"), width="1920px", height="1080px", print_background=True,
                    margin=dict(top="0", right="0", bottom="0", left="0"))
         br.close()
     if not only:
@@ -148,7 +148,7 @@ def pptx(plan):
             s.shapes.add_picture(str(d["gif"]), Emu(int(x * px)), Emu(int(y * px)), Emu(int(w * px)), Emu(int(h * px)))
         if d["notes"]:
             s.notes_slide.notes_text_frame.text = d["notes"]
-    prs.save(str(OUT / "learn2design-talk-E.pptx"))
+    prs.save(str(OUT / "Learn2Design-Presentation-Sebastian-Boehler.pptx"))
     print("pptx", len(plan), "slides")
 
 

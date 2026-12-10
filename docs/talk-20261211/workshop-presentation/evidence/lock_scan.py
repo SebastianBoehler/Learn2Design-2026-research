@@ -4,7 +4,7 @@ Endpoint: lab batch b141-i072-r4-leo, case r4-c1 (official Round-4 topology and 
 Scan: each of the 3 locked tunings with the largest loss rise at +-0.01 deg, swept over +-0.05 deg, all other settings
 fixed, stock UIFOProblem objective on CPU. Census: tuning distance to the nearest multiple of 180 deg over every
 lib-v6 entry with loss < -0.6 (one orientation per design).
-Run: .venv/bin/python docs/talk-20261211/talk-E/evidence/lock_scan.py -> evidence/lock_scan.json
+Run: .venv/bin/python docs/talk-20261211/workshop-presentation/evidence/lock_scan.py -> evidence/lock_scan.json
 """
 import json, sys
 from pathlib import Path
