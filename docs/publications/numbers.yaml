@@ -21,6 +21,7 @@ transfer:
 faster_solver:
   r4_rerun: {from: -0.418, to: -0.549, delta: -0.131, ci: [-0.24, -0.01], wins: "8 of 10", evals: "about 22x", hardware: "H100 (Ferranti), 4 h", source: "docs/research/2026-10-30-final-round-gap.md:35-37", embargo: challenge, verified: 2026-11-29}
   r3_eval_set: {from: -0.419, to: -0.581, evals: "about 13x", wins: "10 of 10", hardware: "H100 (Ferranti fr3dff), Round-3 topologies and official seeds, 4 h (technical_report/submission-20261104/figures.py:7-9)", source: "technical_report/submission-20261104/r3_s2ft_reference.json vs D/results/dff-20261026/summary.jsonl (l2d-fr3dff-*); recomputed 2026-11-29: means -0.4187 and -0.5810, 10/10 deeper", embargo: challenge, verified: 2026-11-29}
+  r3_eval_counts: {reference_mean: 194587, reference_range: [180836, 201110], fast_mean: 2555920, fast_range: [2043768, 2895874], ratio: 13.1, note: "evaluations per 4 h run, submitted method, H100, ten Round-3 topologies; reference = challenge simulator (our rerun), fast = our solver; talk slides 7 and 16", source: "technical_report/submission-20261104/r3_s2ft_reference.json (eval_count); .journal/day-review-20261011/fused2/data/results/dff-20261026/summary.jsonl (l2d-fr3dff-*, eval_count)", embargo: challenge, verified: 2026-12-09}
   share_of_gap: {value: "about a quarter", note: "0.131 of 0.517; CI spans roughly 2-46% of the gap"}
 
 coarse_first:
@@ -40,7 +41,7 @@ after_challenge:  # poster Fig 4 dashed line and talk slide "after"; NOT the off
   squeezing_scope: {value: "stock objective propagates injected squeezing (Voyager reference quantum ASD x0.32-0.40 at 10 dB); our deep designs are decoupled from every squeezer (loss change <= 2e-5)", note: "never write 'squeezing is inert in this simulator'", source: ".journal/2026-12-03-clean-cut-review/opus/final.md item 4", embargo: challenge, verified: 2026-12-03}
   reskeep_4h: {mean: -0.741, runs: 8, range: [-0.756, -0.723], charged_600s: {mean: -0.724, range: [-0.740, -0.706]}, would_place: "5th (between judewallis -0.789 and penntagon -0.689) on either clock", batches: "b127 b128 b131 b133 (i066, lib-v5), b141 b144 b145 b148 (i072, lib-v6); Leonardo, Galvani A100, Ferranti H100", source: "D/lab/raw via lab.agentkit.curves, recomputed 2026-12-09", embargo: challenge, verified: 2026-12-09}
   reskeep_vs_base_4h: {i066: -0.045, i066_runs: "b127 -0.065, b128 -0.047 (Leonardo), b133 -0.022 (Ferranti); Galvani b131 -0.037 not in ideas log", i072_libv6: -0.053, comparator: "same-cluster BASE = global40 coarse-first, not split", source: "D/lab/ideas.jsonl; STATUS.md Dec 6", embargo: challenge, verified: 2026-12-09}
-  lock_census_dec6: {within_001: 0.825, tunings: 6636, designs: 125, note: "lib-v6 deep designs, partly made by resonance completion; lib-v5 before completion about 0.77; registry lock_share 0.81 on 20 designs", source: "docs/talk-20261211/figures/data/lock_scan.json", embargo: challenge, verified: 2026-12-09}
+  lock_census_dec6: {within_001: 0.825, tunings: 6636, designs: 125, note: "lib-v6 deep designs, partly made by resonance completion; lib-v5 before completion about 0.77; registry lock_share 0.81 on 20 designs", source: "docs/talk-20261211/talk-E/evidence/lock_scan.json", embargo: challenge, verified: 2026-12-09}
   split_behind_leaders: {value: "0.21 to 0.45 at every checkpoint", source: "docs/research/2026-11-30-lab-split-4h.md:30-31", embargo: challenge, verified: 2026-12-01}
 
 toolkit:  # lab/agentkit (talk slides scaffold, microscope)
@@ -51,7 +52,7 @@ toolkit:  # lab/agentkit (talk slides scaffold, microscope)
   gm1_generative: {value: "no-go: flow-matching starts shallower than transplants (best +0.13, 0/10)", source: "docs/research/2026-11-29-gm1-result.md", embargo: challenge, verified: 2026-12-01}
 
 family:
-  circulator_rho_now: {ours: -0.834, first: 0.006, note: "deepest-ever run per Round-4 case (Dec 6) vs directional-beamsplitter cells; ten cases, bootstrap CI ours about -0.99 to -0.35; talk slide 22", source: "docs/talk-20261211/figures/data/circulators.json", embargo: challenge, verified: 2026-12-09}
+  circulator_rho_now: {ours: -0.834, first: 0.006, note: "deepest-ever run per Round-4 case (Dec 6) vs directional-beamsplitter cells; ten cases, bootstrap CI ours about -0.99 to -0.35; talk slide 22", source: "docs/talk-20261211/talk-E/evidence/circulators.json", embargo: challenge, verified: 2026-12-09}
   circulator_rho_ours: {value: -0.80, n: "10 Round-4 cases", note: "Spearman, our best-ever depth vs directional-beamsplitter cell count", source: "docs/research/2026-11-30-pb1-protocol.md:23-24 (check 0)", embargo: challenge, verified: 2026-12-01}
   circulator_rho_first: {value: -0.04, who: seament, others: {asuka: -0.56, wzyfromhust: -0.47}, source: "docs/research/2026-11-30-pb1-protocol.md:24-25", embargo: challenge, verified: 2026-12-01}
   gap_by_circulators: {c10: "0.07 (7 of 9 cells)", c2_c8_c9: "0.33-0.37 (2-3 cells)", source: "docs/research/2026-11-30-pb1-protocol.md:26-27", embargo: challenge, verified: 2026-12-01}

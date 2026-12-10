@@ -1,8 +1,8 @@
 Talk and poster for the Learn2Design session, NeurIPS Sydney, Fri 11 Dec 2026 (session 8:00-10:15 AEDT, C4.2; posters 9:30).
 
-- `project/` — talk deck source, mirror of the Slides artifact https://claude.ai/artifact/PWbZcpwKEmbdhSVVDg2T9P (version 28, 6 Dec: roadmap, lock scan, donor transfer, resonance completion, donor library, all-arms forest plot, Dec 5 line, light-mirror ablation, circulator scatter; figures `figures/dec6_figs.py`, `figures/lock_scan.py`. Version 25, 1 Dec: fundamentals first, competition headline, "After the deadline" divider, coarse-first + Table 1 + Fig 4 dashed line, research-scaffold diagram and instruments, Fig 7, open question). Speaker notes are the `<aside>` in each slide; `project/blobs/` holds the two report figures the deck embeds by asset id. Slides dropped on 1 Dec (timeline, tests, lock, waterphys, profile, compute) are kept in `variants/dropped-20261201/`.
-- `figures/talk_figs.py` — inline SVGs for slides task (strain ASD), uifo (Fig 7) and scaffold (architecture), from the poster sources; outputs in `figures/out/`. Numbers: `docs/publications/numbers.yaml` (sections after_challenge, toolkit, family).
-- `demo/balls-on-landscape-v3.html` — 3D demo, https://claude.ai/artifact/XD38ZrWfNpqpT1Z8xcsbQa (version 3).
+- `talk-E/` — FINAL talk, "How we approached Learn2Design 2026", 23 slides, about 13.5 min (rehearsal Dec 10).
+  - Send or present `talk-E/out/learn2design-talk-E.pdf` (static end states; the `.pptx` next to it shows the same images plus speaker notes).
+  - Rebuild with `python3 docs/talk-20261211/talk-E/build.py` (system Python with Playwright). Slide text lives in `talk-E/slides.py`, notes in `talk-E/talk_notes.py`.
+  - `lib/` holds the chart and animation modules, `src/` the older HTML slides some figures are drawn from, and `evidence/` the lock scan and circulator data behind slides 6 and 21 (cited in `docs/publications/numbers.yaml`).
+  - Every slide number was checked against the runs on Dec 9 and 10. Earlier deck versions (HTML deck, variants, style boards, Dec 6 export) were deleted on Dec 10 so that no outdated version gets sent; they remain in git history before that commit.
 - `poster/A1/` — FINAL A1 poster (61×85 cm), ordered Nov 29 as matte fabric; print file `poster/A1/poster-print-outlined.pdf` (commit 00a4716e). Right QR → github.com/SebastianBoehler/Learn2Design-2026-research (make public with the technical report before Dec 11, after the embargo check).
-- `poster/project/` — earlier poster draft (Design artifact https://claude.ai/artifact/NzCSRWaqgWoeEmEbTTsZAp), 2305x3213 px at 96 dpi.
-- `variants/`, `figures/` — talk variants and figure generators.
