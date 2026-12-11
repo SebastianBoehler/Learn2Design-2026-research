@@ -47,6 +47,35 @@ def _deflate(poles, weights, rho):
     return poles, weights, basis, active, np.setdiff1d(np.arange(len(poles)), active)
 
 
+FALLBACKS = {"dlaed4_bisection": 0, "dense_eigh": 0}
+
+
+def _bisect_root(poles, weights, rho, j):
+    """Root j of 1 + rho * sum(w_i^2 / (d_i - x)) by bisection, measured from the nearer pole as DLAED4 does.
+
+    Used only when DLAED4 reports non-convergence (INFO > 0). Requires rho > 0, ||w|| = 1 and ascending poles; the
+    root lies in (d_j, d_j+1), or in (d_n, d_n + rho) for the last one. Returns the root and d - root."""
+    n = len(poles)
+    if j < n - 1:
+        half = (poles[j + 1] - poles[j]) / 2
+        offset = poles - poles[j]
+        upper = 1 + rho * np.sum(weights ** 2 / (offset - half)) <= 0
+        origin, lo, hi = (j + 1, -half, 0.) if upper else (j, 0., half)
+    else:
+        origin, lo, hi = j, 0., rho
+    offset = poles - poles[origin]
+    for _ in range(2100):
+        mid = (lo + hi) / 2
+        if mid in (lo, hi):
+            break
+        if 1 + rho * np.sum(weights ** 2 / (offset - mid)) > 0:
+            hi = mid
+        else:
+            lo = mid
+    mid = (lo + hi) / 2
+    return poles[origin] + mid, offset - mid
+
+
 def _roots(poles, weights, rho):
     n = len(poles)
     if n == 1:
@@ -64,8 +93,10 @@ def _roots(poles, weights, rho):
         solve(ct.byref(n_c), ct.byref(index), d_ptr, w_ptr,
               shifted[:, j].ctypes.data_as(doublep), ct.byref(rho_c), ct.byref(value), ct.byref(info))
         if info.value != 0:
-            raise FloatingPointError(f"DLAED4 failed at root {j + 1}/{n}, INFO={info.value}")
-        values[j] = value.value
+            FALLBACKS["dlaed4_bisection"] += 1
+            values[j], shifted[:, j] = _bisect_root(poles, weights, rho * norm ** 2, j)
+        else:
+            values[j] = value.value
 
     if n == 2:
         # DLAED4 uses DLAED5, which returns normalized eigenvectors for n=2.
@@ -102,7 +133,13 @@ def rank_one_eigh(poles, vector, sigma, method="secular"):
     if not active.size:
         return d, basis
 
+    if np.any(np.diff(d[active]) <= 0):  # DLAED4 and the bisection both need strictly ascending poles
+        FALLBACKS["dense_eigh"] += 1
+        return np.linalg.eigh(np.diag(poles) + sigma * np.outer(vector, vector))
     values, vectors = _roots(d[active], w[active], sigma * norm ** 2)
+    if not (np.isfinite(values).all() and np.isfinite(vectors).all()):
+        FALLBACKS["dense_eigh"] += 1
+        return np.linalg.eigh(np.diag(poles) + sigma * np.outer(vector, vector))
     full_values = np.concatenate((values, d[inactive]))
     full_vectors = np.column_stack((basis[:, active] @ vectors, basis[:, inactive]))
     order = np.argsort(full_values, kind="stable")

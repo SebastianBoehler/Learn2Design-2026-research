@@ -48,7 +48,7 @@ done
 
 ## Reading the results
 
-- `result.json` records the best feasible loss, curves against Objective time and counted queries, the library and source identities, all lane endpoints, query totals, timing and phase events. A no-feasible run has a null score and a failed status. `queries.jsonl` contains every completed evaluator row, including a batch that returned after Objective stopped admitting results.
+- `result.json` records the best feasible loss, curves against Objective time and counted queries, the library and source identities, all lane endpoints, query totals, timing and phase events. A no-feasible run has a null score and a failed status. `queries.jsonl.gz` (gzip text; pilot b150–b153 wrote plain `queries.jsonl`, compressed afterwards) contains every completed evaluator row, including a batch that returned after Objective stopped admitting results.
 - Per-row timing apportions evaluator and compilation time evenly across the batch. JAX monitoring events supply the compilation duration, including tracing and lowering. The row also records chart time and host optimizer time. Setup happens before the scored Objective clock.
 - `parity.json` contains the exact sampled coordinates, losses, gradient agreement, feasibility and ranks. The gate requires every row to be finite, absolute loss error within `1e-6 + 1e-6 * abs(reference)`, relative gradient norm error at most `1e-4`, cosine at least `0.9999`, and matching feasibility. Rank correlation uses the reference core at both frequencies and does not affect the evaluator gate.
 - Rescoring uses the saved bounded endpoints directly, verifies topology and parameter order, and reports reference loss, sensitivity loss, penalty and physical feasibility.

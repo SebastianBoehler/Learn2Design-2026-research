@@ -1,0 +1,31 @@
+UIFOProblem topology seed: 1211049875
+{"status": "failed", "best": -0.7767492048891516, "eval_count": 23856, "timing": {"evaluator_seconds": 83.27228191774338, "optimizer_seconds": 108.44262528349645, "chart_seconds": 2.513985097175464, "compilation_seconds": 91.42563271522522}, "error": "FloatingPointError: DLAED4 failed at root 182/183, INFO=1"}
+Traceback (most recent call last):
+  File "/weka/gehler/gfh527/learn2design/lab/methods/f05e01019811-cluster_entry.py", line 46, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/weka/gehler/gfh527/learn2design/lab/methods/f05e01019811-cluster_entry.py", line 42, in main
+    return run(rewrite(argv, library))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/weka/gehler/gfh527/learn2design/lab/src/pkg/lab/valley/runner.py", line 237, in main
+    run.execute(log)
+  File "/weka/gehler/gfh527/learn2design/lab/src/pkg/lab/valley/runner.py", line 122, in execute
+    self.query(lanes, log)
+  File "/weka/gehler/gfh527/learn2design/lab/src/pkg/lab/valley/runner.py", line 146, in query
+    accepted, rho = lane.consume(query, sample, row) if logged else (None, None)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/weka/gehler/gfh527/learn2design/lab/src/pkg/lab/valley/lanes.py", line 87, in consume
+    self.step.observe(current.gradient, sample.gradient, displacement)
+  File "/weka/gehler/gfh527/learn2design/lab/src/pkg/lab/valley/step.py", line 95, in observe
+    eigenvalues, rotation = rank_one_eigh(self.eigenvalues, residual, 1 / divisor, self.eig_update)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/weka/gehler/gfh527/learn2design/lab/src/pkg/lab/valley/secular.py", line 99, in rank_one_eigh
+    values, vectors = rank_one_eigh(-poles[::-1], vector[::-1], -sigma)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/weka/gehler/gfh527/learn2design/lab/src/pkg/lab/valley/secular.py", line 105, in rank_one_eigh
+    values, vectors = _roots(d[active], w[active], sigma * norm ** 2)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/weka/gehler/gfh527/learn2design/lab/src/pkg/lab/valley/secular.py", line 67, in _roots
+    raise FloatingPointError(f"DLAED4 failed at root {j + 1}/{n}, INFO={info.value}")
+FloatingPointError: DLAED4 failed at root 182/183, INFO=1
+exit 1 2026-12-11T05:34:18Z

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 from datetime import datetime, timezone
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -17,6 +18,7 @@ import numpy as np
 
 from lab.valley.evaluator import Evaluator, chunk_limit, make_objective
 from lab.valley.lanes import Allocation, Lane, Sample
+from lab.valley.secular import FALLBACKS
 from lab.valley.starts import FUSED, SYMMETRY, make_starts, pair_key
 from lab.valley.step import ADAM_LRS, ADAM_MODES, AdamStep, ValleyStep
 
@@ -44,7 +46,7 @@ def parser():
     p.add_argument("--optimizer-seed", type=int, required=True)
     p.add_argument("--budget", type=float, required=True, help="seconds on the scored Objective clock")
     p.add_argument("--max-evals", type=int, help="maximum number of Objective rows, including starts and probes")
-    p.add_argument("--out", type=Path, required=True, help="directory for result.json and queries.jsonl")
+    p.add_argument("--out", type=Path, required=True, help="directory for result.json and queries.jsonl.gz")
     p.add_argument("--library", type=Path, default=FUSED / "data/assets/lib-v6.json",
                    help="named donor JSON or public dataset.h5")
     p.add_argument("--step", choices=("valley", "adam"), default="valley")
@@ -185,6 +187,7 @@ class Run:
             error = "Objective and lane query accounting disagree"
         if error is None and self.best is None:
             error = "no finite feasible evaluation"
+        r["secular_fallbacks"] = dict(FALLBACKS)
         r.update(status="failed" if error else "success", error=error, finished_utc=now(),
                  best=self.best.sensitivity if self.best else None,
                  best_bounded=self.best.x.tolist() if self.best else None,
@@ -232,7 +235,7 @@ def main(argv=None):
     started = perf_counter()
     error = None
     try:
-        with (a.out / "queries.jsonl").open("x", buffering=1) as log:
+        with gzip.open(a.out / "queries.jsonl.gz", "xt", compresslevel=6) as log:
             run.setup()
             run.execute(log)
     except BaseException as exc:
