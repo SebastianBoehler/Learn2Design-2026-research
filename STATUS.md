@@ -8,7 +8,8 @@
 - **Post-competition.** Global40 remains the toolkit's BASE. Eight complete reskeep256 batches on the same ten
   Round 4 cases average −0.741 at four hours of Objective time (range −0.756 to −0.723). The corresponding mean
   is −0.724 with a fixed 600 s charge. Each batch falls between the official fourth and fifth scores in both
-  readouts. See the [claim ledger](docs/publications/preprint-202612/claim-ledger.md) for clocks and case scope.
+  readouts. The batches ran with our fast solver on Leonardo and Galvani A100s and Ferranti H100s, while the official
+  scores come from the organizers' H100 runs on the challenge simulator, so this is not a placement. See the [claim ledger](docs/publications/preprint-202612/claim-ledger.md) for clocks and case scope.
 - **Publications.** The SPRIND embargo lifted December 11. The [December preprint plan](docs/publications/preprint-202612/plan.md)
   tracks the VALLEY-inspired comparison and the owner's manuscript gates. Use the records below for dated campaign
   observations.

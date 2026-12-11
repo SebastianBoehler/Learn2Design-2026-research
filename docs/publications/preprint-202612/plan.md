@@ -11,7 +11,8 @@ Ferranti) authorized for the pilot. Four hours on held-out topologies only if th
 ## Fixed facts
 
 - Official result, unchanged: Codabench #629, rank 13 of 110, mean feasible loss −0.418 (receipts: claim ledger).
-- The original competition report (`technical_report/submission-20261104/`) is preserved as submitted.
+- The original competition report (`technical_report/submission-20261104/`) is preserved as submitted in git history
+  (commit `3869c68e9`); it was retired from the tree on 2026-12-11.
 - VALLEY code and its refined donor library are not public (`related/README.md`). Our implementation is
   VALLEY-inspired, rebuilt from §3 of the paper; we compare against it, never against "VALLEY" itself.
 - Cluster engine: differometor_fast 0.1.0 (GS1-G tree, Ferranti `lab/dff`). Public difo is 0.2.0; the preprint
@@ -53,8 +54,8 @@ its 15-min and 1-h reads are honest early reads of the 4-h method on the same ha
   (b) Roughness: scatter of the loss at deep points (±1e-12 perturbations) under the reference vs difo. If the
   reference scatter is much larger, VALLEY's roughness rule partly compensates for the reference's accuracy defect.
 - Report minutes-to-reach a fixed loss (e.g. −0.9) beside the 4-h value: speed may matter at 30–60 min and not at 4 h.
-- Wording: "the gap is set early" holds for 2nd/3rd place, not for first place (−0.07 at 15 min, lead built after
-  about 2 h). "Speed is not the main lever" is scoped to our Adam-based method at 4 h.
+- Wording: "the gap is set early" holds for 2nd/3rd place, not for first place (−0.07 at 15 min on VALLEY's 50-topology curve,
+  −0.04 on the official ten-case checkpoints; lead built after about 2 h). "Speed is not the main lever" is scoped to our Adam-based method at 4 h.
 
 ## Outputs
 

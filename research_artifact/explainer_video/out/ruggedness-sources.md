@@ -1,4 +1,6 @@
-# Ruggedness dial: sources (CONFIDENTIAL, under the SPRIND embargo)
+# Ruggedness dial: sources
+
+Written October 25, 2026, under the SPRIND embargo, which lifted December 11, 2026.
 
 The landscape in the segment and in `ruggedness-dial.html` is a **schematic toy** (`studio/rg_land.py`, mirrored in the
 HTML's MODEL block). Each preset is tuned so the toy's cold-start share sits near the measured rate. The toy's own share

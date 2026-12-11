@@ -1,8 +1,14 @@
 # Learn2Design technical report
 
-Living LaTeX draft for the confidential 2--4 page Learn2Design submission report.
-The report is a compiled narrative view; `../research_artifact/` and its raw
-evidence manifest remain authoritative.
+The current technical report is [`arxiv/main.tex`](arxiv/main.tex) (build with `make` in `arxiv/`). The report
+emailed to the organizers for judging on October 29 is in git history at commit `3869c68e9`
+(`submission-20261104/`); [`claim_audit.md`](claim_audit.md) and [`citation_audit/`](citation_audit/README.md)
+audit that version. [`competition_figures/`](competition_figures/) holds the data module the competition figures,
+the story explainer and the number registry read. `draft-20261021/` is an earlier draft.
+
+The rest of this file describes `main.tex` and `sections/`: an early working draft with evidence through
+October 6, 2026, written when N366 was the current submission. It is superseded by `arxiv/main.tex` and kept
+as a record; its status statements describe early October.
 
 ## Build
 
@@ -28,7 +34,7 @@ products are ignored. `make clean` also removes the compiled PDF locally.
 5. Replace the draft method/status paragraph only after the final submission
    candidate and clock interpretation are frozen.
 
-Current draft: **selected verified evidence through September 22, 2026**, retaining
+That draft started from **selected verified evidence through September 22, 2026**, retaining
 the four-page limit. It combines the historical reset motivation with complete
 Native / Fixed+Adam / BASIN / QN comparisons on development topologies423/424.
 This is not an exhaustive update of the immutable EXP076 research snapshot.

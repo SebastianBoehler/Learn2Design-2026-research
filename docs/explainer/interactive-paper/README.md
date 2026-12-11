@@ -1,6 +1,8 @@
 # Interactive paper
 
-A companion to `technical_report/main.tex` for the prize reviewers. It covers the challenge geometry, the
+A companion, built in October 2026 for the prize reviewers, to the early draft in `technical_report/main.tex`
+(superseded by `technical_report/arxiv/main.tex`). Its statements describe Round 3 evidence as of mid-October; the
+official checkpoints before four hours are conservative upper bounds, so its early gaps to rank 1 are bounds. It covers the challenge geometry, the
 gap to rank 1, how the method evolved, a recomputed atlas of every endpoint-library design, the
 physics ablations, lock accounting, paired candidate panels and the negative results.
 

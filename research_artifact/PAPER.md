@@ -1,6 +1,6 @@
 ---
 title: "Learn2Design 2026 optimizer research campaign"
-status: active
+status: historical
 date_created: "2026-08-17"
 last_updated: "2026-09-01"
 ara_schema: "0.1-inspired"
@@ -10,6 +10,12 @@ live_experiment_excluded: "none"
 ---
 
 # Learn2Design optimizer research artifact
+
+> **Historical record (note added December 11, 2026).** This artifact is the September 2026 snapshot
+> through EXP-076 and is superseded. The competition ended with submission 629 (−0.418, rank 13 of 110). The
+> current account of the entry and the follow-up experiments is `technical_report/arxiv/main.tex`; current
+> operational state is in `STATUS.md`. Statements below about running experiments, current submissions and
+> priorities describe September 2026.
 
 This is the tracked, agent-readable research record for the optimizer campaign.
 It preserves scientific logic, exact completed implementations, the branching

@@ -20,7 +20,7 @@
 </div><div class="progress"></div></nav>
 
 <header class="hero">
-  <p class="kicker">Learn2Design 2026 · interactive explainer · Sebastian Böhler <span class="embargo">CONFIDENTIAL · SPRIND EMBARGO</span></p>
+  <p class="kicker">Learn2Design 2026 · interactive explainer · Sebastian Böhler <span class="embargo">OCTOBER 2026 SNAPSHOT</span></p>
   <h1>Drop wide. Keep the deep ones. <em>Then go to the bottom.</em></h1>
   <p class="lede">How an algorithm learned to design gravitational-wave detectors, and what our measurements said along the way. Each section pairs a short clip from our explainer film with a plain explanation and a scene you can play with.</p>
   <div class="hero-stage"><canvas id="hero-canvas"></canvas><span class="hero-legend">each ball is one design · height is its loss · down is better · schematic</span></div>
@@ -202,7 +202,7 @@
   <article class="beat" id="insight">
     <h3>The insight</h3><p class="take">Where the ball starts matters more than how well it walks.</p>
     <div class="watch"><div class="clip" data-clip="insight"></div><div class="prose">
-      <p>Measurements said the same thing. The gap of 0.4–0.7 to the leaders opened within the first 15 minutes of a four-hour run, not through speed. At our endpoints every local move we tested gained at most 0.005.</p>
+      <p>Measurements said the same thing. The gap of 0.4–0.7 to the leaders opened within the first 15 minutes of a four-hour run. At our endpoints every local move we tested gained at most 0.005.</p>
       <p>The run curves below all share one shape: a steep drop into one valley in the first half hour, then slow creep. Whatever valley you reach early is roughly where you finish.</p>
     </div></div>
     <figure class="play" data-plot="curves">
@@ -210,7 +210,7 @@
       <div class="stage"><svg></svg></div>
       <div class="controls"><label>time <input type="range" name="tmin" min="1" max="241" step="1" value="1"></label></div>
       <p class="readout"></p>
-      <p class="cap">Thin lines: each layout; thick: median. Source: technical_report/submission-20261104/r3_s2ft_reference.json (report Fig. 2a).</p>
+      <p class="cap">Thin lines: each layout; thick: median. Source: technical_report/competition_figures/r3_s2ft_reference.json (emailed report Fig. 2a).</p>
     </figure>
     <figure class="play" data-plot="board">
       <div class="play-head"><h4>Where we stood after Round 3</h4><span class="tag measured">measured · official leaderboard</span></div>
@@ -227,7 +227,7 @@
   <article class="beat" id="library">
     <h3>A library of recipes</h3><p class="take">A mirror is still a mirror, in any kitchen.</p>
     <div class="watch"><div class="clip" data-clip="library"></div><div class="prose">
-      <p>Instead of random starts we keep every deep design we have found: 800 of them on 237 layouts, each stored with its four quarter-turn rotations, which leave the loss unchanged. A design is a map from component and property to value, so it can be laid onto any new layout part by part. Anything it doesn't know takes the donor's median. Designs from the target layout itself are excluded.</p>
+      <p>Instead of random starts we keep 278 optimised designs from our earlier campaigns, most also stored in their exact quarter-turn rotations, which leave the loss unchanged: 800 library entries. A design is a map from grid position and property to value, so it can be laid onto any new layout by position, whatever component sits there. A setting the donor lacks takes the donor's median for that property, or the midpoint of its bounds. Designs from the target layout itself are excluded.</p>
       <p>Measured: public-dataset donors beat random starts by 1.08 in loss (6 paired runs), and our own library beat refining the incumbent by 0.28 (16 pairs).</p>
     </div></div>
     <figure class="play" data-viz="library">
@@ -287,7 +287,7 @@
     <h3>Does it work?</h3><p class="take">Changing the starts beat refining the incumbent on 7 of 8 unseen layouts.</p>
     <div class="watch"><div class="clip" data-clip="result"></div><div class="prose">
       <p>On eight fresh layouts never seen in development, replacing the incumbent's starts and screening with our library and audition moved the mean four-hour loss from +0.140 to +0.001. With the screening fixed, growing the library from its third to its fourth version alone moved it from +0.055 to +0.001.</p>
-      <p>Across everything we tried, changes to where the search starts dominated. Changes to the optimizer were at noise level or worse.</p>
+      <p>Across everything we tried before the deadline, changes to where the search starts dominated. The changes to the optimizer we tested were at noise level or worse.</p>
     </div></div>
     <figure class="play" data-plot="panel"><div class="play-head"><h4>8 fresh layouts, paired by layout (loss at 4 h)</h4><span class="tag measured">measured · report Fig. 2b</span></div><div class="stage" style="max-width:520px"><svg></svg></div><p class="readout"></p></figure>
     <figure class="play" data-plot="tried"><div class="play-head"><h4>Everything we tried: candidate − control at 4 h</h4><span class="tag measured">measured · report Table 1</span></div><div class="stage"><svg></svg></div>
@@ -297,14 +297,14 @@
 
 <!-- ============================================================ VI -->
 <section class="act" id="act6">
-  <div class="act-head"><span class="act-num">VI</span><h2>After the deadline <span class="embargo">PRELIMINARY · EMBARGOED</span></h2><p>Our final submission (629) used the method above; its official score was not yet available. Afterwards we rebuilt the simulator's core and took the recipe further.</p></div>
+  <div class="act-head"><span class="act-num">VI</span><h2>After the deadline <span class="embargo">OCTOBER 2026</span></h2><p>Our final submission (629) used the method above; it scored −0.418 in the official final round, rank 13 of 110. Afterwards we rebuilt the simulator's core and took the recipe further.</p></div>
   <article class="beat" id="after">
     <h3>Same clock, many more steps</h3><p class="take">An exact solver, 13–21 times faster.</p>
     <div class="watch"><div class="clip" data-clip="after"></div><div class="prose">
-      <p>We rewrote the simulator's linear algebra and kept its physics: each component touches only its own matrix entries, and each layout's sparse system is factorised once and refined iteratively. On an H100 that is 13–21× the reference throughput with 0.09 instead of 3.36 GB per evaluation, agreeing to about 10⁻¹⁰ in loss.</p>
-      <p>The unchanged final method improves from −0.419 to −0.497 on the same layouts, seeds, GPU and clock (Δ −0.079, SE 0.022, 9 of 10). About 60 % of that comes from corrected numerics, the rest from extra steps. A fused refinement loop adds another −0.054 (8 of 10).</p>
+      <p>We rewrote the simulator's linear algebra and kept its physics: each component touches only its own matrix entries, and each layout's sparse system is factorised once and refined iteratively. In an October 17 H100 benchmark that was 13–21× the reference throughput with 0.09 instead of 3.36 GB per evaluation; on a CPU parity panel it agrees with a refined reference to about 3×10⁻⁹ in relative loss.</p>
+      <p>In a rerun on the ten Round 3 layouts with the official seeds, on an H100 for four hours, the unchanged final method logs about 13 times the evaluations and improves from −0.419 to −0.581, deeper on all ten. The plot shows an earlier October 17 run of the same comparison (fast mean −0.497) and a fused refinement loop; their per-run files are not retained, so treat those bars as indicative.</p>
     </div></div>
-    <figure class="play" data-plot="solver"><div class="play-head"><h4>Same method, faster solver: 10 Round 3 layouts at 4 h</h4><span class="tag measured">measured · report Fig. 3a</span></div><div class="stage" style="max-width:520px"><svg></svg></div></figure>
+    <figure class="play" data-plot="solver"><div class="play-head"><h4>Same method, faster solver: 10 Round 3 layouts at 4 h</h4><span class="tag measured">measured · October 17 run, files not retained</span></div><div class="stage" style="max-width:520px"><svg></svg></div></figure>
   </article>
   <article class="beat" id="bands">
     <h3>Recipes that travel</h3><p class="take">Twenty-six frequency bands, twenty-six deeper designs.</p>
@@ -312,7 +312,7 @@
     <figure class="play" data-plot="bands"><div class="play-head"><h4>Best design per band: ours vs GraviTune's best</h4><span class="tag measured">measured · triple-verified designs</span></div><div class="stage"><svg></svg></div><p class="readout"></p>
       <p class="cap">Squares: GraviTune's best, re-scored on the same objective, pruned designs vacuum-corrected. Circles: ours, each re-evaluated with the reference, a refined reference and our solver. Report Fig. 4.</p></figure>
     <figure class="play" data-plot="transfer"><div class="play-head"><h4>Does the donor matter? 2 h runs, 10 layouts per band</h4><span class="tag measured">measured · report Fig. 3b</span></div><div class="stage"><svg></svg></div></figure>
-    <p class="note">Benchmark-feasible is not instrument-feasible. All 113 of 140 designs analysed so far are dynamically unstable, including GraviTune's and our no-donor controls, and deep designs are sensitive to femtometre-scale errors. Our solver also found missing vacuum noise at open circulator ports in the reference, which makes the deepest pruned GraviTune designs unphysical. Report Sec. 5.</p>
+    <p class="note">Benchmark-feasible is not instrument-feasible. The optical springs leave every one of the 133 designs we analysed with unstable modes (the same check also flags the Advanced LIGO model, whose modes grow far more slowly), and deep designs are sensitive to femtometre-scale errors. Our solver also found missing vacuum noise at open circulator ports in the reference, which makes the deepest pruned GraviTune designs unphysical. Report Sec. 5.</p>
   </article>
 </section>
 
@@ -320,19 +320,19 @@
 <section class="act" id="recap">
   <div class="act-head"><span class="act-num">∎</span><h2>The whole idea in three moves</h2></div>
   <div class="watch"><div class="clip" data-clip="recap"></div><div class="prose">
-    <p>The largest lever was what the search starts from; the second was the simulator. Everything else, including every clever optimizer we tried, was small next to those two.</p>
-    <p>Full write-up: <a href="../../../technical_report/submission-20261104/report.pdf">technical report</a>. Longer film: the 17-minute lesson in <span class="mono">research_artifact/explainer_video/out/</span>.</p>
+    <p>In our experiments up to the end of October, the largest lever was what the search starts from; the second was the simulator. The other changes we tried to our Adam-based search were small next to those two.</p>
+    <p>Full write-up: <a href="../../../technical_report/arxiv/main.tex">technical report</a>. Longer film: the 17-minute lesson in <span class="mono">research_artifact/explainer_video/out/</span>.</p>
   </div></div>
   <div class="moves" data-viz="recap">
     <div class="move"><canvas></canvas><b>Drop wide.</b><span class="readout">library transplants + audition</span></div>
-    <div class="move"><canvas></canvas><b>Keep the deep ones.</b><span class="readout">commit at 33 %</span></div>
+    <div class="move"><canvas></canvas><b>Keep the deep ones.</b><span class="readout">commit from 33 %</span></div>
     <div class="move"><canvas></canvas><b>Go to the bottom.</b><span class="readout">annealing copy at 75 %</span></div>
   </div>
 </section>
 </main>
 
 <footer>
-  Learn2Design 2026 · Sebastian Böhler (University of Tübingen, Sunderlabs). Confidential until the organizers lift the SPRIND embargo.
+  Learn2Design 2026 · Sebastian Böhler (University of Tübingen, Sunderlabs). Written from the October 29 report; the current account is technical_report/arxiv/main.tex.
   Schematic scenes are drawn to explain; measured plots are built by <span class="mono">build_data.py</span> from the report's own inputs, and every number in the prose comes from the technical report or its cited receipts.
 </footer>
 <script type="module" src="app.js"></script>

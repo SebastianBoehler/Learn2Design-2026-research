@@ -1,7 +1,7 @@
 """Figures for the Learn2Design technical report (submission format: 11 pt, single column, 16 cm text width).
 
 Style: tueplots NeurIPS font bundle with the figures4papers semantic palette (blue = our method, red = baselines and
-contrasts, neutral = background). Run from the repo root:  .venv-fig/bin/python technical_report/submission-20261104/figures.py
+contrasts, neutral = background). Run from the repo root:  .venv-fig/bin/python technical_report/competition_figures/figures.py
 
 Data sources (all from our logged runs):
 * r3_s2ft_reference.json: S2fT, original Differometor, H100, the 10 Round 3 topologies with official optimizer seeds,

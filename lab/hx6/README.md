@@ -43,7 +43,7 @@ When the arm replies `HX6 ROUND <n> DONE` (use `t3_thread_wait`):
 `--transcript FILE ...` if a session lives elsewhere. Only Bp arms: `python -m lab.hx6 selfedit Bp1` between `close`
 and the next `open`, send it, wait for `HX6 EDIT DONE`.
 
-Then commit `.journal/day-review-20261011/fused2/data/hx6-20261130/<arm>/` (only these paths) and push to `private`.
+Then commit `.journal/day-review-20261011/fused2/data/hx6-20261130/<arm>/` (only these paths) and push to `origin` (the public research repository) when the owner has authorized pushes.
 
 ## 4. Watch and stop
 

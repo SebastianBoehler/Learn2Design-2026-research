@@ -1,5 +1,9 @@
 # Constraints and evidence boundaries
 
+> **Note added December 11, 2026.** The competition rules below are as recorded in September 2026, when
+> submission 42 was current. The final submission is 629 (`submissions/current/manifest.json`); repository and
+> submission authority is in `AGENTS.md`. The evidence-class and negative-result definitions still apply.
+
 ## Competition rules
 
 - Never modify or upload frozen submission 42 without explicit user authorization.

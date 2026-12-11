@@ -1,6 +1,14 @@
 # Approach explainer (~4 min): outline
 
-CONFIDENTIAL until the organizers lift the SPRIND embargo; prepare now, post after publication.
+Written October 22, 2026, while the SPRIND embargo held; it lifted December 11, 2026.
+
+> **Corrections (December 11, 2026).** Three voice lines in the rendered film overstate the evidence. Beat 6:
+> the first-15-minute gap holds for second and third place in Round 4, while first place was shallower at
+> 15 minutes and overtook them after about two hours; "where you start matters more than how you walk" is our
+> pre-deadline reading for Adam-based search, not a general result. Beat 7: the library holds 278 optimised
+> designs from our campaigns (800 entries with rotations), not every deep design we found. Beat 9: the commit
+> happens at fixed checks from a third of the budget, once a chain is feasible and below zero, for up to two
+> lineages. The current account is `technical_report/arxiv/main.tex`.
 Audience: general tech (LinkedIn). Goal: someone with no optimisation background can retell the method.
 
 ## Rules for every shot
@@ -34,7 +42,7 @@ Audience: general tech (LinkedIn). Goal: someone with no optimisation background
 | 9 | 1:57–2:09 | Commit | A single budget bar; at the 33 % mark every valley but two greys out; two balls get a "fresh momentum" pulse | "At a third of the budget we commit to the two best lineages and give them fresh momentum." | Sec. 2, "Committed refinement" |
 | 10 | 2:09–2:24 | Leader and annealing copy | **Test scene 3**: split; constant vs shrinking strides; magnifier; 12 of 13, by 0.007 | "At three quarters the leader splits. The leader keeps its stride; the copy shortens it, step by step. The copy ends deeper: by a hair, but in twelve of thirteen runs." | Sec. 2; STATUS Oct 16 |
 | 11 | 2:24–2:39 | Does it work? | One paired chart: incumbent vs our pipeline on 8 fresh layouts (+0.140 vs +0.001, better on 7 of 8) | "On eight layouts it had never seen, starting from the library beat refining the incumbent in seven of eight." | Report Fig. `fig_challenge` b; per-layout pairs from `figures.py` `PANEL7` |
-| 12 | 2:39–2:52 | After the deadline (embargo flag) | Speed coin: 13–21× faster exact solver; 26 band tiles fill in | "After the deadline: an exact solver 13 to 21 times faster, and the same recipe found deeper designs in all 26 frequency bands we tried. Preliminary." | Report Sec. 5 |
+| 12 | 2:39–2:52 | After the deadline (post-competition) | Speed coin: 13–21× faster exact solver; 26 band tiles fill in | "After the deadline: an exact solver 13 to 21 times faster, and the same recipe found deeper designs in all 26 frequency bands we tried. Preliminary." | Report Sec. 5 |
 | 13 | 2:52–3:02 | Recap | The three pictures in a row: drop wide · keep the deep ones · go to the bottom | "Drop wide. Keep the deep ones. Then go to the bottom." | Report Sec. 3 |
 
 ## Look tests (Oct 22)

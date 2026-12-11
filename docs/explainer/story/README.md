@@ -1,6 +1,8 @@
 # Story page: the challenge, explained with clips and interactive scenes
 
-CONFIDENTIAL until the organizers lift the SPRIND embargo (Act VI holds post-competition results).
+Written from the report emailed to the organizers on October 29, 2026; the SPRIND embargo lifted December 11. The
+current account of the entry and the follow-up experiments is `technical_report/arxiv/main.tex`. Act VI's solver bars
+come from an October 17 run whose per-run files are not retained.
 
 One scrolling page in six acts. Each section pairs a clip from our explainer films with a plain explanation and a
 scene to play with:

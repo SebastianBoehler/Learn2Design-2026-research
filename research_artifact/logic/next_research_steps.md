@@ -1,4 +1,8 @@
-# Current research direction
+# Research direction (September 2026, historical)
+
+> **Note added December 11, 2026.** This page records the September 2026 direction during Round 2 and is
+> superseded. EXP-082, the resource ceiling and the Round 2 deadline below are no longer active. Current state is
+> in `STATUS.md`; the current report draft is `technical_report/arxiv/main.tex`.
 
 The active deadline, finite resource plan, evidence synthesis and next experiments
 are maintained in [Round 2 execution](../../docs/research/round2.md).

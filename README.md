@@ -6,8 +6,8 @@ a competition for optimizers that design gravitational-wave detector interferome
 Final Codabench submission **629** scored −0.418 in the held-out final round (rank 13 of 110).
 
 **Method in one sentence.** Library-initialized multi-start Adam with donor restarts,
-committing to the two best distinct lineages with fresh Adam moments, then refining the
-leader alongside an exact clone with a faster-annealed learning rate (S2fT, clean-room
+committing at fixed checks to up to two of the best distinct lineages with fresh Adam moments, then
+refining the leader alongside an exact clone with a faster-annealed learning rate (S2fT, clean-room
 implementation).
 
 The [technical report](technical_report/arxiv/main.tex) describes the entry, its corrections and the follow-up

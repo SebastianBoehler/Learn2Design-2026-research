@@ -1,6 +1,6 @@
 # Citation audit of the technical report (October 28, 2026)
 
-Scope: every `\cite` in `technical_report/submission-20261104/report.tex` (26 references, one claim sentence each).
+Scope: every `\cite` in `technical_report/submission-20261104/report.tex` (the emailed report, in git history at `3869c68e9`; 26 references, one claim sentence each).
 Method:
 
 1. **Metadata.** Each entry was checked against Crossref (DOI), the arXiv API (eprint) or a live URL: title, authors,

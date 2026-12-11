@@ -1,6 +1,6 @@
 # Claim audit of the technical report (October 28, 2026)
 
-Every number and claim in `submission-20261104/report.tex` was traced to raw data, the submitted code, the official
+Every number and claim in `submission-20261104/report.tex` (the emailed report, now in git history at `3869c68e9`) was traced to raw data, the submitted code, the official
 round data or a dated research note. Four reviewers split the report by section. Each finding was re-checked against
 the source before the text changed. Citations are audited separately in `citation_audit/README.md`.
 

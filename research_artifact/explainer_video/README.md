@@ -83,11 +83,11 @@ Studio map: `studio/narration.py` (cues and takeaways), `timeline.py` (timing), 
 helpers), `cuts.py` (trailer, loops). Older planning notes: `LESSON.md`, `BEATS.md`, `RESEARCH.md`
 (claims C01–C91 for chapters 1–9), `REVIEW.md`.
 
-## Arcade trailer (Oct 21, confidential)
+## Arcade trailer (Oct 21)
 
 A voiced trailer (full cut 77 s, method-only cut 59 s) of the final method as a ball game on a schematic landscape: cold open,
 drop from the library, the 219 → 96 → 32 → 16 audition, commit at 33 %, leader + annealing copy at 75 %, then
-(embargoed, full cut only) the 13–21× solver and the 26 bands, and an end card. It reuses the studio's camera
+(full cut only) the 13–21× solver and the 26 bands, and an end card. It reuses the studio's camera
 (`g3d.Camera`) and type, in the light house look (contour-shaded surface, OURS balls, SIGNAL only in the deepest valley): `studio/arcade_world.py` (landscape, balls),
 `arcade_hud.py`, `arcade_beats.py` and `arcade_script.py` (voice lines, beat timing, the `CUT` flag).
 
@@ -101,10 +101,9 @@ for CUT in full method; do export CUT
 done
 ```
 
-`CUT=method` leaves out the post-competition beats (speed, worlds). Neither cut may be posted while the report is
-under the organizers' SPRIND embargo. Sources per beat: `out/arcade-trailer-sources.md`.
+`CUT=method` leaves out the post-competition beats (speed, worlds). The SPRIND embargo that kept this material private lifted on December 11, 2026. Sources per beat: `out/arcade-trailer-sources.md`.
 
-## Approach explainer (Oct 22, confidential)
+## Approach explainer (Oct 22)
 
 A ~5 min voiced explainer of our method for a general tech audience, built from the bottom up (detector → how it
 works: interference, power trade-off and caps, cavities, squeezing → knobs →
@@ -124,10 +123,10 @@ done
 ```
 
 The closing slide is exported as a 4K still with `approach.py recap`: [`stills/approach-recap-drop-wide.png`](stills/approach-recap-drop-wide.png).
-`CUT=method` leaves out the post-competition beat (13–21× solver, 26 bands). Nothing may be posted before the
-organizers lift the SPRIND embargo.
+`CUT=method` leaves out the post-competition beat (13–21× solver, 26 bands). The SPRIND embargo that kept this material private lifted on December 11, 2026. Corrections to the
+film's script are listed at the top of [`APPROACH_OUTLINE.md`](APPROACH_OUTLINE.md).
 
-## Ruggedness dial (Oct 25, confidential)
+## Ruggedness dial (Oct 25)
 
 A ~3.4 min voiced segment on what makes a loss landscape rugged: one toy landscape morphs from a bowl to an egg carton,
 the drivers come in one at a time (waves, sharp resonances, power walls, hidden switches, overparameterisation, symmetry),
@@ -144,4 +143,4 @@ $PY rugged_audio.py out/rugged/rugged.wav
 ffmpeg -y -i out/rugged/rugged-silent.mp4 -i out/rugged/rugged.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest out/ruggedness-dial-full.mp4
 ```
 
-The measured rates are post-competition testbed results under the organizers' embargo. Do not post either file.
+The measured rates are post-competition testbed results. The SPRIND embargo that kept this material private lifted on December 11, 2026.

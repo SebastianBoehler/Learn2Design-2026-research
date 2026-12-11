@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Cuts the approach explainer (full cut, 720p, voiced) into one clip per beat for the story page.
 # Beat times come from research_artifact/explainer_video/studio/ap_script.py (CUT=full); clips go to media/ (gitignored).
-# EMBARGO: the full cut contains the post-competition beat 'after'. Keep the page private until the report is public.
+# The full cut contains the post-competition beat 'after' (October 2026 results; the SPRIND embargo lifted 2026-12-11).
 # 'The challenge' (rules) comes from the 17-min lesson master, chapter 2 (studio/timeline.py).
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"

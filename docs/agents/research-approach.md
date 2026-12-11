@@ -504,14 +504,14 @@ do not establish the hidden sampling law or predict leaderboard rank.
   [PZ1 (Nov 4)](../research/2026-11-04-pz1-result.md): the lock must be written in and held at the bound. A log chart
   for mirror tunings beats NC1 power on 20/20 targets but closes only 0.30 of the gap and leaves most tunings off
   resonance. The same lock moved mid-box is lost, and ends behind NC1 power. Library transplants with redrawn
-  tunings also end behind NC1 power, so the lock carries all of the library's advantage. The library itself holds
+  tunings also end behind NC1 power, so at 1,500 steps the library's advantage did not survive losing its tunings. The library itself holds
   97 % of its mirror tunings beyond ±300°. Write resonance at the bound, not mid-range, and do not rely on a
   reparametrisation to find it.
   [KL1 (Nov 5)](../research/2026-11-05-kl1-result.md): a reader that maps every parameter to a physical role and
   draws each value from donors' values for that role (other topologies, no transplant) adds a little beyond the lock
   (role closes 0.74 of the gap, resonly 0.68), and roles beat pooled property ranges by 0.17. The donors' own
   tunings, drawn one at a time, hurt (0.14) and the library stays 0.31 deeper on 20/20: about a quarter of its
-  advantage is joint, and only a model of whole designs, not a per-coordinate table, can supply it.
+  advantage is joint, and the per-coordinate table we tested did not supply it.
   [H2H (Nov 5)](../research/2026-11-05-h2h-result.md): at the official four hours on the ten Round 4 seeds, resonant
   starts without a library trail S2fTX by 0.41 (CI 0.25 to 0.56, 0/10), and giving 8 chains to resonant natives
   costs 0.06. S2fTX itself trails seament by 0.38 (0/10). 1500-step start effects do not predict four-hour depth

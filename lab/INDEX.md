@@ -7,8 +7,9 @@ names follow the campaign that created them. Renaming would break those records.
 
 The submitted method (S2fT, Codabench submission 629) is the `submission.py` inside
 `submissions/final-629/learn2design-submission-CRlean-S2fT-final.zip`. The post-competition
-pipeline (S2fTX) and the fast exact solver are in `.journal/day-review-20261011/fused2/` and
-`fastsim3/`.
+pipeline (S2fTX) is in `.journal/day-review-20261011/fused2/` and the campaign-time fast exact solver in
+`.journal/day-review-20261011/fastsim3/`; the solver's public release is
+[difo](https://github.com/SebastianBoehler/difo).
 
 ## Harness and shared tools (maintained)
 

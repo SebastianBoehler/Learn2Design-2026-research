@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ruggedness Dial</title>
-<!-- Local intuition tool, CONFIDENTIAL (measured rates are embargoed post-competition results). No network access.
+<!-- Local intuition tool (measured rates are post-competition results; the SPRIND embargo lifted 2026-12-11). No network access.
      The landscape is the schematic toy of studio/rg_land.py; keep the MODEL block in step with it. -->
 <style>
 :root{--bg:#F4F1EA;--ink:#17160F;--stone:#6F6B61;--hair:#D3CDBF;--signal:#EA4A16;--ours:#2B7A92;--card:#FBF9F4}
@@ -26,7 +26,7 @@ gradient descent, and the panel counts how many reach the best basin and how man
 <div class="grid"><div><div class="stage"><canvas id="map"></canvas><canvas id="balls"></canvas></div>
 <div class="presets" id="presets"></div>
 <p class="foot">Presets set the toy so its cold-start share sits near each measured rate; the toy shows the mechanism, not those problems' real landscapes.
-Measured rates: post-competition testbeds, under the organizers' embargo.</p></div>
+Measured rates: post-competition testbeds (October 2026).</p></div>
 <div class="panel" id="ctl">
 <div class="row"><button class="go" id="drop">Drop balls</button><label>N <input id="n" type="number" value="200" min="10" max="1000" step="10" style="width:70px"></label><button id="reseed">New starts</button></div>
 <div class="res"><div><b id="succ">–</b><small>cold starts reach the best basin</small></div><div><b id="nb">–</b><small>distinct basins found</small></div><div id="cmp"><small>Pick a preset to compare with a measured rate.</small></div></div>
