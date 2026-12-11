@@ -37,9 +37,10 @@ MAX_LANES = 384  # the paper uses 48; wider arms spend a fast core's extra queri
 def parse_rungs(value):
     if value == "none":
         return ()
-    values = tuple(map(int, value.split(",")))
+    # ':' is the cluster form: sbatch --export splits on ',' and would drop every rung after the first (b164, b165)
+    values = tuple(map(int, value.replace(":", ",").split(",")))
     if not values or values[0] <= 0 or tuple(sorted(set(values))) != values:
-        raise argparse.ArgumentTypeError("rungs must be increasing positive integers, or 'none'")
+        raise argparse.ArgumentTypeError("rungs must be increasing positive integers (',' or ':' separated), or 'none'")
     return values
 
 

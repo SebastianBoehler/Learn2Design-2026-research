@@ -114,6 +114,8 @@ def plan(stage, cases=None, seeds=None):
 
 def submit(idea, method=None, kind=None, stage="screen", cases=None, seeds=None, budget=None, flags="",
            dry=False, _confirm_ok=False, cluster="galvani", record=None):
+    if "," in flags:  # sbatch --export splits on ',' and silently drops the rest (b164, b165 lost their rungs)
+        raise SystemExit("--flags must not contain ','; use ':' inside a value (e.g. --rungs 2000:4000)")
     if stage == "confirm" and not _confirm_ok:
         raise SystemExit("the confirm stage is reached only through `lab confirm` (limited calls per idea)")
     ns = I.nodes()

@@ -16,7 +16,7 @@ mkdir -p -m 700 "$CTL/ledger" "$CTL/reserve" "$R/slurm"
 TASK=$1 NAME=$2 KIND=$3 METHOD=$4 TOPO=$5 OSEED=$6 BUD=$7 OUT=$8 TIME=$9; shift 9; FLAGS="$*"
 [[ "$TASK" =~ ^[A-Za-z0-9._-]+$ && "$NAME" =~ ^[A-Za-z0-9._-]+$ && "$KIND" =~ ^(search|runner)$ ]] || { echo "bad task/name/kind" >&2; exit 2; }
 # FLAGS: plain tokens only; the one path allowed is a donor library outside the engine tree (LIB6, Dec 6 2026)
-[[ "$METHOD" =~ ^methods/[A-Za-z0-9._/-]+\.py$ && ( "$FLAGS" =~ ^[A-Za-z0-9._=,\ -]*$ ||
+[[ "$METHOD" =~ ^methods/[A-Za-z0-9._/-]+\.py$ && ( "$FLAGS" =~ ^[A-Za-z0-9._=:\ -]*$ ||
    "$FLAGS" =~ ^--library\ \.\./libs/[A-Za-z0-9_-]+\.json$ ) ]] || { echo "bad method/flags" >&2; exit 2; }
 [[ "$TOPO" =~ ^[0-9]+$ && "$OSEED" =~ ^[0-9]+$ && "$BUD" =~ ^[0-9]+$ && "$TIME" =~ ^[0-9:]+$ ]] || { echo "bad numbers" >&2; exit 2; }
 [[ "$OUT" == "$R/runs/"* && -f "$R/$METHOD" ]] || { echo "path outside campaign or method missing" >&2; exit 2; }
