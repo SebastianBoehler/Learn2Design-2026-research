@@ -62,3 +62,5 @@ done
 arm settings go in `--flags` as plain tokens (for example `--flags "--step adam --core difo"`). On the clusters the
 fast core is `differometor_fast` 0.1.0 from the GS1-G `dff` tree; the deep-point parity check in
 `.journal/day-review-20261011/fused2/data/valley-20261211/opus-review/` covers both 0.1.0 and difo 0.2.0.
+
+On a 40 GB A100 (Galvani) the reference core needs `--chunk 4`: at 12 rows per call it allocates 34 GiB (job 3222958). difo and 80 GB H100s run the default chunk of 12.
