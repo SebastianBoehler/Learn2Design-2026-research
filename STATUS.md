@@ -16,6 +16,11 @@
 
 ## Dated campaign entries
 
+**December 12, 10:40 Sydney (December 12, 00:40 Berlin) — b166 and partial b167 harvested; donor-free arms just starting.**
+- b166 (Ferranti, Round 4, 48 donor lanes with the roughness rule off) averages −0.912 at 4 h. The two 48-lane donor runs with the rule on (b158, b162) average −0.901 and −0.922. Paired against their per-case mean, the difference is −0.001 ± 0.022, deeper on 5 of 10 cases. At this horizon the rule's effect is below run-to-run noise.
+- b167 (Galvani, VALLEY-inspired on difo, 4 h, harvest set 2): 34 of the 52 kept runs have finished and been pulled. On the 32 topologies that b142 (reskeep256, Leonardo) also completed, b167 averages −0.923 and b142 −0.730: a paired difference of −0.193 ± 0.013, with b167 deeper on all 32. The two batches ran on different A100 machines, so this is a 4 h depth comparison and supports no wall-clock claim.
+- Queue: Ferranti runs b173 c1 and c2 (uniform starts, 192 lanes) and two b169 jobs that started before the Nice change. The other Ferranti jobs are pending: 66 for b169–b177 in total. On Galvani, 16 b167 runs and the first 5 b178 runs (uniform starts on b167's topologies) are running; b178 shares the QOS with the d11 jobs, which this campaign does not manage.
+
 **December 12, 09:20 Sydney (December 11, 23:20 Berlin) — queue reshaped toward donor-free search (owner approved the plan: "Do all of it").** The reviewed runner options (`d3f290704`) are deployed to Ferranti (source_id 73a73908) and Galvani (047197cc); runner.py hashes match the checkout on both.
 
 *Cancelled by exact ID after an ownership check:*

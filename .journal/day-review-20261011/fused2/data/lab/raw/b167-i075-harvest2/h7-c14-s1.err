@@ -99,3 +99,146 @@ E1211 20:40:43.944973  684063 slow_operation_alarm.cc:140] The operation took 4m
 ********************************
 [Compiling module jit_exp for GPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
 ********************************
+E1211 20:49:16.574171  684128 slow_operation_alarm.cc:73] 
+********************************
+[Compiling module jit_div for GPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+E1211 20:50:04.002620  684063 slow_operation_alarm.cc:140] The operation took 2m47.42963315s
+
+********************************
+[Compiling module jit_div for GPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+E1211 21:11:05.074019  684128 slow_operation_alarm.cc:73] 
+********************************
+[Compiling module jit_sinh for GPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+E1211 21:15:04.260334  684063 slow_operation_alarm.cc:140] The operation took 5m59.186487983s
+
+********************************
+[Compiling module jit_sinh for GPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+E1211 21:21:49.500682  684128 slow_operation_alarm.cc:73] 
+********************************
+[Compiling module jit_select_n for GPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+E1211 21:22:58.226490  684063 slow_operation_alarm.cc:140] The operation took 3m8.728664907s
+
+********************************
+[Compiling module jit_select_n for GPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+E1211 21:31:54.305036  684128 slow_operation_alarm.cc:73] 
+********************************
+[Compiling module jit_scatter for GPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+E1211 21:31:54.597633  684063 slow_operation_alarm.cc:140] The operation took 2m0.293935133s
+
+********************************
+[Compiling module jit_scatter for GPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+E1211 21:40:54.616480  684128 slow_operation_alarm.cc:73] 
+********************************
+[Compiling module wrapped_transpose for GPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+E1211 21:47:39.973340  684110 slow_operation_alarm.cc:140] The operation took 8m45.359423724s
+
+********************************
+[Compiling module wrapped_transpose for GPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+E1211 21:49:40.595361  684128 slow_operation_alarm.cc:73] 
+********************************
+[Compiling module jit_solve for GPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+E1211 21:58:08.460572  684063 slow_operation_alarm.cc:140] The operation took 10m27.866948012s
+
+********************************
+[Compiling module jit_solve for GPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+E1211 22:13:46.087480  684128 slow_operation_alarm.cc:73] 
+********************************
+[Compiling module jit_scatter for GPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+E1211 22:16:03.132563  684063 slow_operation_alarm.cc:140] The operation took 4m17.046579984s
+
+********************************
+[Compiling module jit_scatter for GPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+E1211 22:37:56.543748  684128 slow_operation_alarm.cc:73] 
+********************************
+[Compiling module jit_div for GPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+E1211 22:38:36.933674  684063 slow_operation_alarm.cc:140] The operation took 2m40.393107245s
+
+********************************
+[Compiling module jit_div for GPU] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+Fatal Python error: Aborted
+
+Thread 0x00007fabf52fb680 (most recent call first):
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/compiler.py", line 362 in backend_compile_and_load
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/profiler.py", line 359 in wrapper
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/compiler.py", line 746 in _compile_and_write_cache
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/compiler.py", line 478 in compile_or_get_cached
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/interpreters/pxla.py", line 2837 in _cached_compilation
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/interpreters/pxla.py", line 3056 in from_hlo
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/interpreters/pxla.py", line 2510 in compile
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/pjit.py", line 1202 in _pjit_call_impl_python
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/pjit.py", line 1249 in call_impl_cache_miss
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/pjit.py", line 1273 in _pjit_call_impl
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/core.py", line 1205 in process_primitive
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/core.py", line 660 in bind_with_trace
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/core.py", line 648 in _true_bind
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/core.py", line 632 in bind
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/pjit.py", line 145 in _run_python_pjit
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/pjit.py", line 259 in cache_miss
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/traceback_util.py", line 195 in reraise_with_filtered_traceback
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/dispatch.py", line 91 in apply_primitive
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/core.py", line 1205 in process_primitive
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/core.py", line 660 in bind_with_trace
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/core.py", line 648 in _true_bind
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/core.py", line 632 in bind
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/interpreters/batching.py", line 685 in vectorized_batcher
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/interpreters/batching.py", line 260 in process_primitive
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/core.py", line 660 in bind_with_trace
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/core.py", line 648 in _true_bind
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/core.py", line 632 in bind
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/core.py", line 747 in eval_jaxpr
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/core.py", line 324 in jaxpr_as_fun
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/lax/control_flow/conditionals.py", line 495 in _cond_batching_rule
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/interpreters/batching.py", line 260 in process_primitive
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/core.py", line 660 in bind_with_trace
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/core.py", line 648 in _true_bind
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/core.py", line 632 in bind
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/lax/control_flow/conditionals.py", line 177 in _switch_internal
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/lax/control_flow/conditionals.py", line 131 in switch
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/traceback_util.py", line 195 in reraise_with_filtered_traceback
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/differometor/simulate.py", line 109 in <lambda>
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/interpreters/batching.py", line 127 in flatten_fun_for_vmap
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/interpreters/batching.py", line 391 in _batch_inner
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/interpreters/batching.py", line 372 in _batch_outer
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/linear_util.py", line 212 in call_wrapped
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/api.py", line 1210 in vmap_f
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/traceback_util.py", line 195 in reraise_with_filtered_traceback
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/differometor/simulate.py", line 109 in update
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/interpreters/batching.py", line 127 in flatten_fun_for_vmap
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/interpreters/batching.py", line 391 in _batch_inner
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/interpreters/batching.py", line 372 in _batch_outer
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/linear_util.py", line 212 in call_wrapped
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/api.py", line 1210 in vmap_f
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/jax/_src/traceback_util.py", line 195 in reraise_with_filtered_traceback
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/differometor/simulate.py", line 304 in simulate
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/differometor/simulate.py", line 533 in run_simulation_step
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/differometor/simulate.py", line 578 in run
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/differometor/simulate.py", line 601 in run_setups
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/gs1g/venv-cu12/lib64/python3.11/site-packages/dfbench/problems/uifo/uifo_problem.py", line 304 in __init__
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/lab/dff/src/differometor_fast/grids.py", line 141 in make_uifo_problem
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/lab/dff/src/differometor_fast/uifo.py", line 236 in make_fast_problem
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/lab/dff/src/differometor_fast/uifo.py", line 252 in make_fast_objective
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/lab/src/pkg/lab/valley/evaluator.py", line 74 in make_objective
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/lab/src/pkg/lab/valley/runner.py", line 95 in setup
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/lab/src/pkg/lab/valley/runner.py", line 242 in main
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/lab/methods/f05e01019811-cluster_entry.py", line 42 in main
+  File "/mnt/lustre/work/gehler/gfh527/learn2design/sb/lab/methods/f05e01019811-cluster_entry.py", line 46 in <module>
+
+Extension modules: jaxlib.cpu_feature_guard, numpy._core._multiarray_umath, numpy.linalg._umath_linalg, numpy.random._common, numpy.random.bit_generator, numpy.random._bounded_integers, numpy.random._pcg64, numpy.random._generator, numpy.random._mt19937, numpy.random._philox, numpy.random._sfc64, numpy.random.mtrand, PIL._imaging, kiwisolver._cext (total: 14)
+timeout: the monitored command dumped core
+exit 124 2026-12-11T21:41:46Z
