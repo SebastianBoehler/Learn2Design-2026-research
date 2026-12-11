@@ -46,7 +46,7 @@ where runs start or what structure they reach are rewarded.
 - The tool enforces the cluster limits (36 running Galvani jobs across campaigns, a lab share of 16, our own job IDs
   only, Leonardo account 1675 only). Do not work around them, and do not use `ssh`, `sbatch` or `scancel` by hand
   for lab runs.
-- No Codabench actions. No embargoed code to external services other than your own model. Push only to `private`.
+- No Codabench actions. Push to `origin` (the public research repo, branch `main`); `upstream` is the organizers' repo and is read-only.
 
 - Before proposing, look at the landscape: `lab atlas query topologies|basins|bands|timing|cross` shows how many
   power-route basins each topology has, how often our runs reach the deepest one, how long that takes and which

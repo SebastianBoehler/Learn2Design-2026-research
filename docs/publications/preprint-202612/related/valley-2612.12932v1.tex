@@ -1,0 +1,468 @@
+\pdfoutput=1
+\documentclass{article}
+% NeurIPS 2026 style for typography only: [preprint] removes line numbers and anonymization; the
+% "Preprint" notice is replaced below. Size and margins follow the organizers' request (11 pt, 1 in).
+\usepackage[preprint,nonatbib]{neurips_2026}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{wrapfig}
+\usepackage{cite}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={VALLEY: Saddle-Free Quasi-Newton Search for Gravitational-Wave Detector Design},pdfauthor={Sebastian Ament}}
+
+% ---- organizers' format: 11 pt body, 1 in margins; neutral footer notice ----
+\makeatletter
+\renewcommand{\normalsize}{%
+  \@setfontsize\normalsize\@xipt{13}%
+  \abovedisplayskip 7\p@ \@plus 2\p@ \@minus 4\p@
+  \abovedisplayshortskip \z@ \@plus 3\p@
+  \belowdisplayskip \abovedisplayskip
+  \belowdisplayshortskip 4\p@ \@plus 3\p@ \@minus 3\p@}
+\renewcommand{\small}{\@setfontsize\small\@xpt{12}}
+\renewcommand{\footnotesize}{\fontsize{9pt}{11pt}\selectfont}
+\normalsize
+\renewcommand{\@noticestring}{Technical report, Learn2Design-2026 competition (NeurIPS 2026 Competition Track). Codabench: \texttt{seament}.}
+\renewcommand{\@notice}{\enlargethispage{\dimexpr2\baselineskip+8pt\relax}\@float{noticebox}[b]\vspace*{8pt}\footnotesize\@noticestring\end@float}
+\AtBeginDocument{\newgeometry{margin=1in,headheight=12pt,headsep=25pt,footskip=30pt}}
+\setlength{\parskip}{1.5pt plus 1pt}
+\widowpenalty=300 \clubpenalty=300
+\setlength{\intextsep}{4pt plus 2pt minus 2pt}\setlength{\textfloatsep}{6pt plus 2pt minus 4pt}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{-1.4ex \@plus -0.4ex \@minus -0.2ex}{0.8ex \@plus 0.2ex}{\large\bf\raggedright}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}{-1.2ex \@plus -0.3ex \@minus -0.2ex}{0.6ex \@plus 0.2ex}{\normalsize\bf\raggedright}}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}{0.8ex \@plus 0.4ex \@minus 0.2ex}{-1em}{\normalsize\bf}}
+\makeatother
+
+\setlist{nosep,leftmargin=*}
+\algrenewcommand\algorithmicrequire{\textbf{State:}}
+\algrenewcommand\algorithmicensure{\textbf{Constants:}}
+\algrenewcommand\alglinenumber[1]{\footnotesize #1}% line numbers without a colon
+
+% ---- notation: bold lower case = vectors, bold upper case = matrices, italic = scalars ----
+\newcommand{\Val}{\textsc{Valley}}
+\newcommand{\vx}{\bm{x}}  \newcommand{\vy}{\bm{y}}  \newcommand{\vg}{\bm{g}}  \newcommand{\vp}{\bm{p}}
+\newcommand{\vs}{\bm{s}}  \newcommand{\vr}{\bm{r}}  \newcommand{\vu}{\bm{u}}  \newcommand{\vz}{\bm{z}}
+\newcommand{\mB}{\bm{B}}  \newcommand{\mQ}{\bm{Q}}  \newcommand{\mI}{\bm{I}}  \newcommand{\mH}{\bm{H}}
+\newcommand{\mL}{\bm{\Lambda}} \newcommand{\mW}{\bm{W}}
+\newcommand{\T}{^{\!\top}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\R}{\mathbb{R}}
+
+
+% ---- prior-art table marks (Appendix A) ----
+\newcommand{\pY}{\tikz[baseline=-0.55ex]\fill[black] (0,0) circle (2.7pt);}
+\newcommand{\pP}{\tikz[baseline=-0.55ex]{\fill[black] (0,0) -- (90:2.45pt) arc (90:270:2.45pt) -- cycle;
+  \draw[black,line width=0.5pt] (0,0) circle (2.45pt);}}
+\newcommand{\pN}{--}
+
+\title{\Val: Saddle-Free Quasi-Newton Search\\ for Gravitational-Wave Detector Design}
+\author{Sebastian Ament\\ Independent Researcher\\ \href{https://sebastianament.github.io/}{\texttt{sebastianament.github.io}}}
+
+\begin{document}
+\maketitle
+\vspace{-0.75cm}
+
+\begin{abstract}
+We present \Val, an efficient saddle-free quasi-Newton trust-region method for stiff, nonconvex, differentiable
+objectives. \Val\ keeps a curvature model in eigendecomposed form, refines it with symmetric rank-one (SR1) updates, and
+discounts outdated curvature with a forgetting mechanism. It needs only one value-and-gradient
+query per step. Its damped step is Newton-like along stiff directions, gradient-like along soft ones, and descends along negative
+curvature. We applied \Val, with a parameterization adapted to the optics, to the Learn2Design-2026
+competition on gravitational-wave detector design. On the GPU, 48 \Val\ lanes (independent runs) advance in lock-step from public designs that \Val\ itself refined
+offline, and successive halving concentrates the budget on the most promising local optima. The submission ranked first
+in the final evaluation, both on the ten official topologies ($-0.935\pm0.015$) and on the extended 50-topology
+comparison of the top ten teams ($-0.940\pm0.006$), where it found the best design of all teams on 33 topologies and the
+comparison's lowest loss, $-1.055$. Run longer on a single laptop, \Val\ has since reached losses of $-1.18$, $-1.24$ and $-1.32$ on UIFO grid
+sizes 3, 4 and 5, the best we know of.
+\end{abstract}
+
+\section{Introduction}
+Many design problems in science and engineering are smooth yet difficult for local optimization: a few directions are
+extremely stiff, others are flat, and the curvature is indefinite, so first-order methods ride the walls of narrow
+valleys, while Newton's method on such indefinite objectives is attracted to saddle points. The Learn2Design-2026
+competition poses such a problem: a topology of the universal interferometer (UIFO) space of Krenn et al.~\cite{krenn25} fixes the optical components of a
+gravitational-wave detector, leaving $D\approx180$--$205$ continuous
+parameters $\vx\in\R^D$ such as reflectivities, tunings, lengths and laser powers. The loss $f(\vx)$ is the mean over
+50 frequencies of $\log_{10}$ of the strain sensitivity relative to the Voyager reference, plus a penalty on optical
+powers above physical limits (lower is better). Only designs within all limits count, and an algorithm gets four H100 hours per hidden topology. We rely on three observations: (i) a curvature model that steps by the magnitudes of its eigenvalues and forgets stale curvature descends efficiently in narrow, curved valleys; (ii) runs diverge chaotically, so many parallel runs, narrowed late to the most promising, beat one long run; (iii) the best-converged known designs, transferred across topologies, make good initializations.
+
+\section{Related work}
+Trust-region methods~\cite{cgt00,nw06} pair a quadratic model with a step bound adapted to its accuracy. The symmetric rank-one (SR1) update can represent indefinite
+curvature~\cite{cgt91,bks96}. Replacing Hessian eigenvalues by their magnitudes goes back to Greenstadt~\cite{greenstadt67}. In
+saddle-free Newton~\cite{dauphin14}, it makes negative curvature repel rather than attract. Its pairing with SR1-type curvature has recent precedents~\cite{erway15,sonia21,flecs22}. Newton steps damped by the Newton decrement converge globally on self-concordant functions~\cite{nn94,bv04}, and rank-one modifications of a symmetric eigendecomposition reduce to a secular
+equation that can be solved stably~\cite{bns78,ge94}. Successive halving~\cite{karnin13,jamieson16}, popularized by Hyperband~\cite{li18}, discards the worse half of a set of runs.
+
+\section{Method}\label{sec:method}
+\Val\ (\S\ref{sec:valley}) is a general-purpose local optimizer. A parameterization (\S\ref{sec:param}) adapts it to
+detector design. Many lanes (independent runs) run in parallel on the GPU, narrowed by successive halving (\S\ref{sec:lanes}), from public
+designs that \Val\ refined offline (\S\ref{sec:library}). A small rule handles roughness in objective evaluations (\S\ref{sec:robust}).
+
+\subsection{\Val: a saddle-free quasi-Newton method}\label{sec:valley}
+\Val\ minimizes a differentiable $f:\R^D\to\R$, keeping the value $f$ and gradient $\vg=\nabla f(\vx)$ at the current
+iterate $\vx$, a trust radius $\Delta>0$, and a symmetric curvature model $\mB\approx\nabla^2 f$. Its parts are established, but we have not found their combination (Appendix~\ref{app:priorart}): a full SR1 eigensystem maintained by rank-one updates,
+forgetting toward a fixed prior, a floored saddle-free step damped for logarithmic losses, and per-eigenvalue deflation.
+
+\paragraph{Curvature model.} After every query at a trial point $\vx_{\mathrm t}$ with gradient $\vg_{\mathrm t}$, accepted
+or rejected, \Val\ applies the SR1 update
+\begin{equation}\label{eq:sr1}
+  \mB\leftarrow\mB+\sigma\,\vr\vr\T,\qquad \sigma=(\vr\T\vs)^{-1},\qquad \vs=\vx_{\mathrm{t}}-\vx,\qquad \vr=(\vg_{\mathrm{t}}-\vg)-\mB\vs,
+\end{equation}
+skipped when $\abs{\vr\T\vs}\le10^{-8}\norm{\vr}\norm{\vs}$. Initially $\mB_0=10^{-3}\mI$. Unlike BFGS, SR1 keeps
+negative curvature. Because \Val's step (defined below) uses the eigenvalues of $\mB$, \Val\ stores only
+$\mB=\mQ\mL\mQ\T$ (orthogonal $\mQ$, $\mL=\operatorname{diag}(\lambda_1,\dots,\lambda_D)$). A forgetting mechanism pulls
+every eigenvalue toward a small prior curvature, $\mL\leftarrow(1-\beta)\mL+\beta\tau\mI$ ($\beta=0.01$,
+$\tau=10^{-3}$), which gives each curvature estimate a half-life of about 70 queries: valleys curve, so curvature
+measured far behind the current point misleads (Table~\ref{tab:delta}).
+
+\paragraph{Eigen-update.} With $\vz=\mQ\T\vr$, \eqref{eq:sr1} reads $\mQ(\mL+\sigma\vz\vz\T)\mQ\T$, so it suffices to
+diagonalize $\mL+\sigma\vz\vz\T=\mW\mL'\mW\T$ and set $\mQ\leftarrow\mQ\mW$, $\mL\leftarrow\mL'$. We implement the classical
+algorithm of LAPACK's divide-and-conquer eigensolver~\cite{bns78,ge94,li94} in our own code: the new eigenvalues are the roots of the
+secular equation $1+\sigma\sum_i z_i^2/(\lambda_i-\lambda')=0$, the columns of $\mW$ follow from them, and eigenpairs
+that the update leaves unchanged to working precision are \emph{deflated}, that is, removed from the computation. Our
+main change is a deflation tolerance relative to each eigenvalue, $8\epsilon\max(\abs{\lambda_i},10^{-12})$ with machine
+precision $\epsilon$, rather than to a global matrix scale. Deep in a valley, stiff eigenvalues reach $10^{12}$--$10^{16}$, and
+the standard rule discards the soft curvature that steers the step (Table~\ref{tab:delta}).
+
+\paragraph{Step.} \Val's step derives from a Newton step not on $f$ but on $e^{f/\kappa}$ ($\kappa=0.05$), which has the same
+minimizers and a Hessian $\propto\nabla^2f+\kappa^{-1}\vg\vg\T$. With
+$\abs{\mL}=\operatorname{diag}(\max(\abs{\lambda_i},10^{-12}))$ for the curvature, the step is
+\begin{equation}\label{eq:step}
+  \vp(\mu)=-\bigl(\mQ\abs{\mL}\mQ\T+\kappa^{-1}\vg\vg\T+\mu\mI\bigr)^{-1}\vg ,
+\end{equation}
+where the shift $\mu\ge0$, found by bisection, is the smallest that keeps the step in the trust region,
+$\norm{\vp(\mu)}\le\Delta$. The magnitudes $\abs{\mL}$ make the step saddle-free~\cite{dauphin14}: along negative curvature it
+moves downhill, where a Newton step would move toward the saddle point. Without the rank-one term, its component along eigenvector $i$ is
+$-(\mQ\T\vg)_i/(\abs{\lambda_i}+\mu)$: Newton-like where $\abs{\lambda_i}\gg\mu$, gradient-like where
+$\abs{\lambda_i}\ll\mu$.
+
+\paragraph{Damping.} The rank-one term damps the step. Our loss is the logarithm of a sensitivity that varies steeply
+across resonances: where a quadratic model promises a large decrease, near a steep valley wall, the loss flattens out, and an undamped method can waste queries on rejected trials. Without
+the rank-one term, the saddle-free Newton step $\vp_{\mathrm N}=-\mQ\abs{\mL}^{-1}\mQ\T\vg$ predicts the decrease $\delta^2/2$, with
+model Newton decrement $\delta^2=-\vg\T\vp_{\mathrm N}$~\cite{nn94,bv04}. Built from $\vg$, the rank-one term shortens this
+step without turning it: by Sherman--Morrison, $\vp(0)=\vp_{\mathrm N}/(1+\delta^2/\kappa)$, akin to
+the factor $1/(1+\delta)$ of self-concordant analysis~\cite{nn94}, with predicted decrease $\delta^2/(2+2\delta^2/\kappa)<\kappa/2$. Far from a minimizer
+($\delta^2\gg\kappa$) the promised gain thus shrinks to about $\kappa/2$. Near one ($\delta^2\ll\kappa$) the
+factor tends to one, so the damping leaves the quasi-Newton step, already small, intact. We introduced it for robustness: removing it cost about $0.3$ in early versions, but little in the final pipeline.
+
+\paragraph{Trust region.} With predicted decrease $m=\tfrac12(-\vg\T\vp+\mu\norm{\vp}^2)$, the ratio
+$\rho=(f-f_{\mathrm t})/m$ decides: the trial is accepted if $\rho>\eta=10^{-4}$ and $f_{\mathrm t}$ is finite (results were
+insensitive to this threshold between $10^{-6}$ and $10^{-2}$, but accepting every trial was clearly worse). The radius
+shrinks to $0.7\min(\Delta,\norm{\vs})$ if $\rho<0.25$ and grows to $\min(100,4\Delta)$ if $\rho>0.75$ and
+$\norm{\vs}\ge0.8\Delta$ (Algorithm~\ref{alg:valley}).
+
+\begin{algorithm}[t]
+\caption{Core \Val\ loop (one lane). Each iteration costs one value-and-gradient query.}
+\label{alg:valley}
+\small
+\begin{algorithmic}[1]
+\Require $\vx$, $f$, $\vg$, eigenpairs $(\mQ,\mL)$ with $\mQ\mL\mQ\T=10^{-3}\mI$, $\Delta=0.1$; \textbf{constants:} $\kappa=0.05$, $\beta=0.01$, $\tau=10^{-3}$, $\eta=10^{-4}$
+\Loop
+  \State $\vp\gets-\bigl(\mQ\abs{\mL}\mQ\T+\kappa^{-1}\vg\vg\T+\mu\mI\bigr)^{-1}\vg$, smallest $\mu\ge0$ with $\norm{\vp}\le\Delta$
+  \State $(f_{\mathrm t},\vg_{\mathrm t})\gets\bigl(f(\vx+\vp),\nabla f(\vx+\vp)\bigr)$ \Comment{batched across lanes}
+  \State $\vs\gets\vp$;\; $\vr\gets\vg_{\mathrm t}-\vg-\mQ\mL\mQ\T\vs$
+  \If{$\abs{\vr\T\vs}>10^{-8}\norm{\vr}\norm{\vs}$} update $(\mQ,\mL)$ by \eqref{eq:sr1} \Comment{rank-one eigen-update} \EndIf
+  \State $\mL\gets(1-\beta)\mL+\beta\tau\mI$ \Comment{forgetting}
+  \State $m\gets\tfrac12\bigl(-\vg\T\vp+\mu\norm{\vp}^2\bigr)$ \Comment{predicted decrease}
+  \State $\rho\gets(f-f_{\mathrm t})/m$ \Comment{actual-to-predicted decrease ratio}
+  \If{$f_{\mathrm t}$ finite and $\rho>\eta$} $(\vx,f,\vg)\gets(\vx+\vp,f_{\mathrm t},\vg_{\mathrm t})$ \EndIf
+  \If{$\rho<0.25$} $\Delta\gets0.7\min(\Delta,\norm{\vs})$
+  \ElsIf{$\rho>0.75$ and $\norm{\vs}\ge0.8\Delta$} $\Delta\gets\min(100,4\Delta)$ \EndIf
+\EndLoop
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Parameterization and constraints for detector design}\label{sec:param}
+The problem's default unbounded parameterization (\texttt{set\_space\_mode}) maps each parameter separately
+through a logistic sigmoid into its bounds $[\ell_i,h_i]$, which are then reached only as the coordinate tends to
+$\pm\infty$. Masses and lengths, whose bounds span more than four decades, sit deep in its tails. We instead use
+$x_i=\ell_i+(h_i-\ell_i)\sin^2(\pi y_i/2S)$, $S=10$, after taking masses and lengths to log scale, so that bounds are
+reached at finite $y_i$ as ordinary stationary points. Each mirror or beamsplitter has a power reflectivity
+$R\in[0,1]$ and a tuning $t$ (in degrees), which set its complex reflection coefficient $r=\sqrt R\,e^{i\theta}$ with
+phase $\theta=\gamma\pi t/180$, where $\gamma=2$ for mirrors and $\sqrt2$ for beamsplitters. We designed a joint
+parameterization of $R$ and $t$: unconstrained $(a,b)\in\R^2$ whose polar coordinates give the amplitude and phase of $r$:
+\begin{equation}
+  (a,b)=\nu\,(\cos\theta,\sin\theta),\qquad R=\sin^2(\pi\nu/2S),\qquad t=180\,\theta/\gamma\pi .
+\end{equation}
+Radii $\nu=0,S,2S$ give $R=0,1,0$, and near the origin $(a,b)$ is proportional to $(\operatorname{Re}r,\operatorname{Im}r)$.
+At $R=0$, where the tuning has no effect, the origin is an interior point rather than the end of a coordinate, so
+the model sees each mirror as one two-dimensional object (Table~\ref{tab:delta}). Squeezer strength and angle are likewise joint. We keep the problem's default power penalty $\sum_k\phi(P_k/\bar P_k)$,
+$\phi(u)=[u-1]_+/(1+[u-1]_+)$, on the port powers $P_k$, with limits $\bar P_k$ of 3.5\,MW (coated), 2\,kW (uncoated) and 10\,mW (detectors).
+
+\subsection{Many lanes on one GPU, narrowed by successive halving}\label{sec:lanes}
+A single lane is fast but chaotic: two lanes started a rounding error apart soon diverge and end in different
+local optima, and a start's early value barely predicts its final one. Lanes also stop improving once their
+radius collapses at a kink, typically where a port power reaches its limit and the penalty is not differentiable. Both facts favor many cheap descents and deciding late which lanes to continue. Batched \texttt{vmap\_value\_and\_grad\_aux} calls of up to 12 trial points cut the cost per query on an H100 from
+$0.25$\,s to $0.09$\,s.
+
+\paragraph{Successive halving.} After 500, 1k, 2k and 4k queries per lane, lanes are ranked by
+their best feasible value. The better half continues, never fewer than four, and the others pause. The four finalists
+receive about 20k queries each. A finalist whose radius stays below $10^{-12}$ for 256 queries is replaced by the last
+cut's best lane.
+
+\subsection{Warm starts from a \Val-refined public library}\label{sec:library}
+From the public designs in the competition
+repository\footnote{\url{https://github.com/artificial-scientist-lab/Learn2Design-2026}} we keep the best for each of
+12,437 topologies, mostly not yet converged. Offline, \Val\ refined the most promising ones, continuing from each
+design and from others transferred onto its topology. The refined designs ship with the submission.
+
+\paragraph{Transfer to the target.} Before the clock starts, the 48 lane starts for the hidden target are built from
+this library. A topology is a string $T$ of component codes, one per cell of the square $n\times n$ grid (grid size
+$n$) and per boundary port. A design $\vx$ assigns values to names $(c,q)$ of components $c$, named by their cells, and properties $q$.
+The grid's eight symmetries $g\in D_4$ map a topology to an equivalent one and a design
+to its renamed copy.
+\emph{Pool:} take the 48 lowest-loss refined designs $(T_j,\vx_j)$ of $T$'s grid size, at most one
+per $D_4$ orbit, the same for every target of that size. Similar donors arrive better, but the best-converged donors finish better. \emph{Placement:} map donor $j$ by
+$g_j=\arg\max_{g\in D_4}\operatorname{sim}(T,gT_j)$, the fraction of cells holding the same character.
+\emph{Transfer:} each target parameter $(c,q)$ takes its value in $g_j\vx_j$ or, if absent there, the mean of the
+donor's values of property $q$. Transfers keep the donor's mirror lattice and arm cavities but break its laser and readout network: the median arrival (loss $+7.5$) is about as poor as random, yet \Val\ repairs it quickly.
+
+\subsection{Robustness to roughness in objective evaluations}\label{sec:robust}
+Deep in a valley the objective is deterministic but rough: values at nearby points scatter by about $3\times10^{-8}$
+around the smooth trend, so an incumbent whose value sits low in this scatter makes every trial look worse.
+After a rejection whose predicted decrease is below three times the estimated scatter, a lane re-evaluates its
+incumbent at $\vx\pm10^{-12}\vu$ (random unit $\vu$) and replaces its penalty-free loss by the pair's mean (the
+linear term cancels), on about 13\% of queries. The next step with $\rho\ge0.25$ undoes any spurious shrinkage of the radius.
+
+\section{Results}
+\begin{figure}[t]
+\begin{minipage}[b]{0.41\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=3.0cm,xmin=10,xmax=245,ymin=-0.955,ymax=-0.735,ytick={-0.95,-0.9,-0.85,-0.8},clip=true,
+  xtick={15,60,120,180,240},xlabel={elapsed time (minutes)},ylabel={mean best feasible loss},
+  tick label style={font=\scriptsize},label style={font=\scriptsize},legend columns=3,legend style={font=\scriptsize,at={(0.99,0.99)},anchor=north east,/tikz/every even column/.append style={column sep=3pt},draw=none,fill=white,fill opacity=0.85,text opacity=1},
+  axis lines*=left,grid=major,grid style={gray!20}]
+\addplot[very thick,color=blue!75!black,mark=*,mark size=1.4pt] coordinates {(15,-0.070) (30,-0.518) (60,-0.790) (120,-0.917) (180,-0.934) (240,-0.940)};
+\addplot[thick,color=orange!85!black,mark=square*,mark size=1.3pt] coordinates {(15,-0.882) (30,-0.897) (60,-0.910) (120,-0.917) (180,-0.920) (240,-0.922)};
+\addplot[thick,color=gray!70!black,mark=triangle*,mark size=1.5pt] coordinates {(15,-0.838) (30,-0.872) (60,-0.883) (120,-0.888) (180,-0.891) (240,-0.894)};
+\legend{Ours,2nd,3rd}
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Mean best feasible loss on 50 topologies. Ours overtakes after about two hours.}
+\label{fig:curve}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.57\linewidth}
+\centering\footnotesize
+\captionof{table}{Final evaluation: mean best feasible loss $\pm$ SEM, and topologies on which each team found
+the best design of all teams.}
+\label{tab:results}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & \textbf{Ours} & 2nd & 3rd \\
+\midrule
+Official, 10 topologies & $\mathbf{-0.935\pm0.015}$ & $-0.915\pm0.011$ & $-0.904\pm0.012$ \\
+Top ten, 50 topologies & $\mathbf{-0.940\pm0.006}$ & $-0.922\pm0.004$ & $-0.894\pm0.005$ \\
+\midrule
+Best design of 10 (50) & \textbf{7 (33)} & 2 (12) & 1 (5) \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\end{minipage}
+\end{figure}
+Our submission ranked first of 110 teams (Table~\ref{tab:results}). Starting well behind, from the same 48 donors for every target, it overtakes the next teams after about two hours (Figure~\ref{fig:curve}), building its lead during the search. The ingredients that won were \Val's curvature magnitudes and forgetting, many ranked lanes, and warm starts from the refined library (see Table~\ref{tab:delta}, from approximate offline reruns, which reproduce the official mean within 0.011 and whose gaps are not additive).
+
+\begin{table}[h]
+\centering
+\fontsize{8.5}{9.6}\selectfont
+\caption{Loss gaps from replacing one ingredient, positive in favor of the ingredient, with 95\% intervals.}
+\label{tab:delta}\renewcommand{\arraystretch}{0.70}
+\begin{tabularx}{\linewidth}{@{}lXr@{}}
+\toprule
+Ingredient & Replaced by & Loss gap \\
+\midrule
+\Val\ step & Adam~\cite{kingma15} with clipping, best of 24 settings & $0.86$\enspace$(0.77,\,0.95)$ \\
+ & L-BFGS, restarted & $2.64$\enspace$(2.43,\,2.85)$ \\
+ & textbook SR1 trust region~\cite{nw06} & $0.56$\enspace$(0.45,\,0.67)$ \\
+ & SR1 step in \Val's framework: signed, undamped, no forgetting & $0.11$\enspace$(0.08,\,0.14)$ \\
+\quad magnitudes $\abs{\mL}$ & signed eigenvalues & $0.10$\enspace$(0.07,\,0.14)$ \\
+\quad forgetting & none ($\beta=0$) & $0.09$\enspace$(0.07,\,0.11)$ \\
+\quad relative deflation & the standard rule & $0.03$\enspace$(0.02,\,0.04)$ \\
+\quad eigen-update & a fresh eigendecomposition per step & $0.02$\enspace$(0.01,\,0.03)$ \\
+\quad damping & none & $0.01$\enspace$(0.01,\,0.02)$ \\
+48 lanes with successive halving & a single lane & $0.34$\enspace$(0.26,\,0.43)$ \\
+\quad successive halving & no ranking: first 12 starts to 12k queries, 6 at a time & $0.06$\enspace$(0.04,\,0.09)$ \\
+Warm starts & 48 quasi-random (Sobol~\cite{sobol67}) starts & $0.58$\enspace$(0.50,\,0.67)$ \\
+\quad \Val-refined library & the public designs as released & $0.07$\enspace$(0.06,\,0.08)$ \\
+Parameterization & the default sigmoid map, tunings kept periodic & $0.02$\enspace$(0.01,\,0.02)$ \\
+\quad mirror coordinates $(a,b)$ & $R$ and $t$ as separate coordinates & $0.01$\enspace$(0.00,\,0.01)$ \\
+Roughness rule & lanes without the rule & $0.02$\enspace$(0.01,\,0.02)$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Conclusions}
+\begin{wraptable}[3]{r}{0.38\linewidth}
+\vspace{-6pt}\centering\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+UIFO grid size & 3 & 4 & 5 \\
+Best loss & $\mathbf{-1.18}$ & $\mathbf{-1.24}$ & $\mathbf{-1.32}$ \\
+\bottomrule
+\end{tabular}
+\vspace{-10pt}
+\end{wraptable}
+\Val\ is a general-purpose method for stiff, indefinite objectives. Only its parameterization is specific to detectors. Without the time limit, on one Apple M5 MacBook Pro, with perturbed restarts and larger grids initialized from the best smaller-grid designs, it found the best losses we know of per grid size, up to 21 times more sensitive than the Voyager reference, and designs below $-1.0$ on over 260 topologies.
+
+{\small
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}
+\bibitem{flecs22} A. Agafonov, D. Kamzolov, R. Tappenden, A. Gasnikov, M. Tak\'a\v{c}. FLECS: A federated learning second-order
+  framework via compression and sketching. arXiv:2206.02009, 2022.
+\bibitem{barlow22} J.~L. Barlow, S.~C. Eisenstat, N. Jakov\v{c}evi\'c Stor, I. Slapni\v{c}ar. Deflation for the symmetric
+  arrowhead and diagonal-plus-rank-one eigenvalue problems. \emph{SIAM J.\ Matrix Anal.\ Appl.} 43(2):681--709, 2022.
+\bibitem{berglund24} E. Berglund, M. Johansson. Novel limited memory quasi-Newton methods based on optimal matrix
+  approximation. arXiv:2403.02860, 2024.
+\bibitem{softqn25} E. Berglund, J. Zhang, M. Johansson. Soft quasi-Newton: guaranteed positive definiteness by relaxing
+  the secant constraint. \emph{Optim.\ Methods Softw.} 40(4):783--812, 2025.
+\bibitem{bv04} S. Boyd, L. Vandenberghe. \emph{Convex Optimization}. Cambridge University Press, 2004.
+\bibitem{brust17} J. Brust, J.~B. Erway, R.~F. Marcia. On solving L-SR1 trust-region subproblems. \emph{Comput.\ Optim.\
+  Appl.} 66(2):245--266, 2017.
+\bibitem{bns78} J.~R. Bunch, C.~P. Nielsen, D.~C. Sorensen. Rank-one modification of the symmetric eigenproblem.
+  \emph{Numer.\ Math.} 31:31--48, 1978.
+\bibitem{bks96} R.~H. Byrd, H.~F. Khalfan, R.~B. Schnabel. Analysis of a symmetric rank-one trust region method.
+  \emph{SIAM J.\ Optim.} 6(4):1025--1039, 1996.
+\bibitem{cgt91} A.~R. Conn, N.~I.~M. Gould, Ph.~L. Toint. Convergence of quasi-Newton matrices generated by the symmetric
+  rank one update. \emph{Math.\ Program.} 50:177--195, 1991.
+\bibitem{cgt00} A.~R. Conn, N.~I.~M. Gould, Ph.~L. Toint. \emph{Trust-Region Methods}. SIAM, 2000.
+\bibitem{dauphin14} Y.~N. Dauphin, R. Pascanu, C. Gulcehre, K. Cho, S. Ganguli, Y. Bengio. Identifying and attacking the
+  saddle point problem in high-dimensional non-convex optimization. \emph{Advances in Neural Information Processing Systems} 27, 2014.
+\bibitem{erway15} J.~B. Erway, R.~F. Marcia. On efficiently computing the eigenvalues of limited-memory quasi-Newton matrices.
+  \emph{SIAM J.\ Matrix Anal.\ Appl.} 36(3):1338--1359, 2015.
+\bibitem{gouldnocedal98} N.~I.~M. Gould, J. Nocedal. The modified absolute-value factorization norm for trust-region
+  minimization. In \emph{High Performance Algorithms and Software in Nonlinear Optimization}, 225--241, 1998.
+\bibitem{greenstadt67} J. Greenstadt. On the relative efficiencies of gradient methods. \emph{Math.\ Comp.} 21(99):360--367, 1967.
+\bibitem{ge94} M. Gu, S.~C. Eisenstat. A stable and efficient algorithm for the rank-one modification of the
+  symmetric eigenproblem. \emph{SIAM J.\ Matrix Anal.\ Appl.} 15(4):1266--1276, 1994.
+\bibitem{hager01} W.~W. Hager. Minimizing a quadratic over a sphere. \emph{SIAM J.\ Optim.} 12(1):188--208, 2001.
+\bibitem{sonia21} M. Jahani, M. Nazari, R. Tappenden, A. Berahas, M. Tak\'a\v{c}. SONIA: A symmetric blockwise truncated optimization
+  algorithm. \emph{Proc.\ AISTATS}, PMLR 130:487--495, 2021.
+\bibitem{forward15} N. Jakov\v{c}evi\'c Stor, I. Slapni\v{c}ar, J.~L. Barlow. Forward stable eigenvalue decomposition of
+  rank-one modifications of diagonal matrices. \emph{Linear Algebra Appl.} 487:301--315, 2015.
+\bibitem{jamieson16} K. Jamieson, A. Talwalkar. Non-stochastic best arm identification and hyperparameter optimization.
+  \emph{Proc.\ AISTATS}, PMLR 51:240--248, 2016.
+\bibitem{karnin13} Z. Karnin, T. Koren, O. Somekh. Almost optimal exploration in multi-armed bandits. \emph{Proc.\ ICML}, PMLR 28(3):1238--1246, 2013.
+\bibitem{kingma15} D.~P. Kingma, J. Ba. Adam: A method for stochastic optimization. \emph{ICLR}, 2015.
+\bibitem{krenn25} M. Krenn, Y. Drori, R.~X. Adhikari. Digital discovery of interferometric gravitational wave detectors.
+  \emph{Phys.\ Rev.\ X} 15:021012, 2025.
+\bibitem{lai23} B. Lai, D.~S. Bernstein. Exponential resetting and cyclic resetting recursive least squares.
+  \emph{IEEE Control Syst.\ Lett.} 7:985--990, 2023.
+\bibitem{li18} L. Li, K. Jamieson, G. DeSalvo, A. Rostamizadeh, A. Talwalkar. Hyperband: A novel bandit-based approach to
+  hyperparameter optimization. \emph{JMLR} 18(185):1--52, 2018.
+\bibitem{li94} R.-C. Li. Solving secular equations stably and efficiently. Tech.\ Rep.\ UCB/CSD-94-851, University of
+California, Berkeley, 1994.
+\bibitem{more83} J.~J. Mor\'e, D.~C. Sorensen. Computing a trust region step. \emph{SIAM J.\ Sci.\ Stat.\ Comput.}
+  4(3):553--572, 1983.
+\bibitem{nn94} Yu. Nesterov, A. Nemirovskii. \emph{Interior-Point Polynomial Algorithms in Convex Programming}. SIAM, 1994.
+\bibitem{nw06} J. Nocedal, S.~J. Wright. \emph{Numerical Optimization}, 2nd ed. Springer, 2006.
+\bibitem{lrsfn21} T. O'Leary-Roseberry, N. Alger, O. Ghattas. Low rank saddle free Newton: a scalable method for
+  stochastic nonconvex optimization. arXiv:2002.02881, 2021.
+\bibitem{paternain19} S. Paternain, A. Mokhtari, A. Ribeiro. A Newton-based method for nonconvex optimization with fast
+  evasion of saddle points. \emph{SIAM J.\ Optim.} 29(1):343--368, 2019.
+\bibitem{salgado88} M. Salgado, G. Goodwin, R. Middleton. Modified least squares algorithm incorporating
+  exponential resetting and forgetting. \emph{Int.\ J.\ Control} 47(2):477--491, 1988.
+\bibitem{simpson22} C.~R. Simpson. Regularized saddle-free Newton: saddle avoidance and efficient implementation.
+  Master's thesis, University of Colorado Boulder, 2022.
+\bibitem{sobol67} I.~M. Sobol'. On the distribution of points in a cube and the approximate evaluation of integrals.
+  \emph{USSR Comput.\ Math.\ Math.\ Phys.} 7(4):86--112, 1967.
+\end{thebibliography}}
+
+% =====================================================================================================
+\clearpage
+\appendix
+\section{Prior art: the seven ingredients}\label{app:priorart}
+\Val\ (\S\ref{sec:valley}) combines seven ingredients:
+\begin{enumerate}[label=\textbf{I\arabic*},leftmargin=2.2em,itemsep=1pt]
+\item \emph{Signed SR1 model}: $\mB\leftarrow\mB+\sigma\vr\vr\T$ \eqref{eq:sr1}, which keeps negative curvature.
+\item \emph{Full eigenbasis kept by rank-one eigen-updates}: $\mB=\mQ\mL\mQ\T$, $\mQ\leftarrow\mQ\mW$.
+\item \emph{Forgetting toward a fixed prior}: $\mB\leftarrow(1-\beta)\mB+\beta\tau\mI$.
+\item \emph{Floored eigenvalue magnitudes in the step}: $\mQ\abs{\mL}\mQ\T$ with $\abs{\lambda_i}$ floored at $10^{-12}$.
+\item \emph{Gradient damping term in the step matrix}: $\kappa^{-1}\vg\vg\T$.
+\item \emph{Scalar shift for a Euclidean trust radius}: $+\mu\mI$, the smallest $\mu\ge0$ with $\norm{\vp(\mu)}\le\Delta$.
+\item \emph{Deflation tolerance relative to each eigenvalue}: $8\epsilon\max(\abs{\lambda_i},10^{-12})$.
+\end{enumerate}
+The table marks, for each method we inspected, whether it uses each ingredient as specified (\pY), something related
+but different (\pP), or neither (\pN). The notes below the table explain each column.
+
+\begin{center}
+\fontsize{8.5}{10}\selectfont\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & \textbf{I1} & \textbf{I2} & \textbf{I3} & \textbf{I4} & \textbf{I5} & \textbf{I6} & \textbf{I7} \\[-1pt]
+Method & {\scriptsize SR1} & {\scriptsize eigen-upd.} & {\scriptsize forgetting} & {\scriptsize $\abs{\mL}$} &
+  {\scriptsize $\kappa^{-1}\vg\vg\T$} & {\scriptsize $\mu\mI$} & {\scriptsize rel.\ defl.} \\
+\midrule
+Greenstadt 1967~\cite{greenstadt67}                 & \pN & \pN & \pN & \pP & \pN & \pN & \pN \\
+Saddle-free Newton~\cite{dauphin14}                 & \pN & \pN & \pN & \pP & \pN & \pP & \pN \\
+Paternain et al.~\cite{paternain19}                 & \pN & \pN & \pN & \pY & \pN & \pN & \pN \\
+Erway--Marcia~\cite{erway15}                        & \pY & \pP & \pP & \pP & \pN & \pP & \pN \\
+L-SR1 trust region, Brust et al.~\cite{brust17}     & \pY & \pP & \pP & \pN & \pN & \pY & \pN \\
+SONIA~\cite{sonia21}                                & \pP & \pP & \pP & \pY & \pN & \pN & \pN \\
+FLECS, SR1 option~\cite{flecs22}                    & \pY & \pN & \pN & \pY & \pN & \pN & \pN \\
+FLECS, moving-average option~\cite{flecs22}         & \pP & \pN & \pP & \pY & \pN & \pN & \pN \\
+Low-rank saddle-free Newton~\cite{lrsfn21}          & \pN & \pP & \pN & \pP & \pN & \pP & \pN \\
+Regularized saddle-free Newton~\cite{simpson22}     & \pN & \pN & \pN & \pP & \pN & \pN & \pN \\
+Soft quasi-Newton~\cite{softqn25}                   & \pN & \pN & \pN & \pP & \pN & \pN & \pN \\
+Berglund--Johansson~\cite{berglund24}               & \pN & \pP & \pN & \pN & \pN & \pY & \pN \\
+Exponential-resetting RLS~\cite{salgado88,lai23}    & \pN & \pN & \pP & \pN & \pN & \pN & \pN \\
+Mor\'e--Sorensen~\cite{more83}; Hager~\cite{hager01} & \pN & \pN & \pN & \pN & \pN & \pY & \pN \\
+Gould--Nocedal~\cite{gouldnocedal98}                & \pN & \pN & \pN & \pP & \pN & \pP & \pN \\
+Barlow et al.~\cite{barlow22}                       & \pN & \pP & \pN & \pN & \pN & \pN & \pN \\
+Jakov\v{c}evi\'c Stor et al.~\cite{forward15}       & \pN & \pP & \pN & \pN & \pN & \pN & \pP \\
+\midrule
+\textbf{\Val}               & \pY & \pY & \pY & \pY & \pY & \pY & \pY \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{By ingredient.}
+\begin{enumerate}[label=\textbf{I\arabic*},leftmargin=2.2em,itemsep=2pt,before=\interlinepenalty10000\relax]
+\item \emph{Signed SR1.} As specified in \mbox{Erway--Marcia}~\cite{erway15}, the L-SR1 trust region of Brust
+  et al.~\cite{brust17}, and the SR1 option of FLECS~\cite{flecs22}. SONIA~\cite{sonia21} and the moving-average option
+  of FLECS build a block SR1-type model from fresh samples instead of updating it after every query. FLECS offers its
+  SR1 update and its moving average as alternatives, never in one algorithm.
+\item \emph{Eigen-updates.} No inspected optimizer keeps the full eigenbasis by rank-one updates.
+  \mbox{Erway--Marcia}~\cite{erway15} and Brust et al.~\cite{brust17} update a compact limited-memory representation and solve
+  a small eigenproblem. SONIA~\cite{sonia21} recomputes a small eigensystem, and low-rank saddle-free
+  Newton~\cite{lrsfn21} approximates the Hessian's eigensystem by randomized methods. \mbox{Berglund--Johansson}~\cite{berglund24} keep a
+  limited-memory BFGS model as an eigendecomposition plus a fitted shift. Barlow et al.~\cite{barlow22} and
+  Jakov\v{c}evi\'c Stor et al.~\cite{forward15} study the rank-one eigen-update itself, an established numerical
+  primitive~\cite{bns78,ge94}, outside any optimizer.
+\item \emph{Forgetting.} No inspected quasi-Newton method decays its curvature toward a fixed prior.
+  \mbox{Erway--Marcia}~\cite{erway15}, Brust et al.~\cite{brust17} and SONIA~\cite{sonia21} drop old curvature by limited
+  memory or resampling. The moving average of FLECS~\cite{flecs22} decays it toward freshly sampled curvature.
+  Exponential resetting in recursive least squares~\cite{salgado88,lai23} uses \Val's rule, but on an information
+  matrix rather than a quasi-Newton model.
+\item \emph{Floored magnitudes.} As specified in Paternain et al.~\cite{paternain19}, SONIA~\cite{sonia21} and
+  FLECS~\cite{flecs22}. Greenstadt~\cite{greenstadt67} and saddle-free Newton~\cite{dauphin14} take magnitudes without
+  a hard floor. Regularized saddle-free Newton~\cite{simpson22} smooths them as $(\mH^2+c\mI)^{1/2}$, and low-rank
+  saddle-free Newton~\cite{lrsfn21} shifts them as $\abs{\mH}+\gamma\mI$ with a constant $\gamma$.
+  \mbox{Gould--Nocedal}~\cite{gouldnocedal98} take magnitudes of factorization pivots rather than eigenvalues. The secant
+  update of soft quasi-Newton~\cite{softqn25} is positive definite by construction and learns negative measured
+  curvature as if it were positive. It keeps no signed model and takes no eigenvalue magnitudes.
+  \mbox{Erway--Marcia}~\cite{erway15} propose magnitudes with a threshold as an application of their eigenvalue computation, without building an optimizer.
+\item \emph{Gradient damping.} Not found in any inspected method.
+\item \emph{Euclidean trust shift.} As specified in Brust et al.~\cite{brust17}, \mbox{Berglund--Johansson}~\cite{berglund24},
+  and the trust-region solvers of \mbox{Mor\'e--Sorensen}~\cite{more83} and Hager~\cite{hager01}. Saddle-free
+  Newton~\cite{dauphin14} and \mbox{Gould--Nocedal}~\cite{gouldnocedal98} measure the step in another norm, that of
+  $\abs{\mH}$ or of a factorization, so their shift is not $\mu\mI$. Low-rank saddle-free Newton~\cite{lrsfn21} adds
+  $\gamma\mI$ with a constant $\gamma$, whereas \Val\ chooses $\mu$ at every step from the trust radius.
+  \mbox{Erway--Marcia}~\cite{erway15} propose a trust-region solver as an application.
+\item \emph{Relative deflation.} Not found as specified. Jakov\v{c}evi\'c Stor et al.~\cite{forward15} make accuracy
+  decisions per eigenpair but use no matching deflation tolerance. Barlow et al.~\cite{barlow22} refine deflation with
+  a global scale.
+\end{enumerate}
+
+\end{document}

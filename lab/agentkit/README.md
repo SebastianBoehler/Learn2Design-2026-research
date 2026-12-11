@@ -119,8 +119,7 @@ full-fidelity value before its hand-over at 0.40 of the budget, so it shows noth
   at 1,200 s (or `--force` with a logged reason); a gain seen only at the 300-s filter does not qualify. Every
   request is logged in the tree before anything is submitted. `lab confirm iNNN --read` scores at 1,800 s with
   1,200 s and 300 s beside it.
-- **No external services and no Codabench.** Send no embargoed code to external services other than your own model.
-  Never touch Codabench.
+- **No Codabench.** Never touch Codabench. (The SPRIND embargo lifted on 2026-12-11; the repository is public.)
 
 ## Archived search microscope
 
@@ -191,5 +190,5 @@ that the current archive lacks. The microscope makes no scheduler calls.
 | GPU ledger, source identity | `.../data/lab/gpu_ledger_galvani.json`, `.../data/lab/galvani-source-identity.json` |
 | remote root | Galvani `/mnt/lustre/work/gehler/gfh527/learn2design/sb/lab` |
 
-Commit your node's method file and the `data/lab/` files after each decision, and push to `private` only. Never
+Commit your node's method file and the `data/lab/` files after each decision, and push to `origin` (the public research repo). Never
 `git stash` or reset in this shared checkout.
