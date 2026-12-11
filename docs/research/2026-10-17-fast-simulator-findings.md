@@ -1,5 +1,7 @@
 # Fast exact simulator and what it buys (October 16–17, 2026)
 
+**Correction (2026-12-11).** The October 17 H100 fast-arm receipts could not be located for the audit, so the reported −0.497 mean and roughly 5× evaluation ratio remain unverified. The separately retained later Round 3 rerun logged 13.1× the reference evaluations and reached −0.581. [Claim ledger C1 and C5](../publications/preprint-202612/claim-ledger.md#post-deadline-tests)
+
 Post-competition research. All numbers below come from raw run files; the evidence paths are given per section.
 Code: `.journal/day-review-20261011/fastsim/` (v1), `fastsim/v2/`, `fastsim3/` (parity, objective swap, runner);
 packaged as the standalone project `~/Documents/GitHub/differometor-fast` (local commit `1c2745e`).

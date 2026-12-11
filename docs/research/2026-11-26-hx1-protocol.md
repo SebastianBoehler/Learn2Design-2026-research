@@ -1,5 +1,7 @@
 # HX1 protocol: can an agent search over start/search methods reach the leaders' early depth? (November 26, 2026)
 
+**Correction (2026-12-11).** The throughput estimate is from the four-hour S2fT rerun, which logged 23.75× the evaluations. The lock-share estimate is from the 1,500-step PF1 intervention. H2H found a larger transplant advantage at four hours, and first place's official curve reaches about −0.92 by two hours. [Claim ledger A3, C4 and E2–E3](../publications/preprint-202612/claim-ledger.md)
+
 Written before any HX1 score was seen. The owner approved building and launching the pilot on November 26
 ("yes build and launch the pilot") with a budget of at most 80 USD of model calls at list price and at most
 40 A100-hours on Leonardo (`aifac_p02_1675`). We stop and report before either is exceeded.

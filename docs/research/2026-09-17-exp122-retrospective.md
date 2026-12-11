@@ -1,5 +1,7 @@
 # EXP122 retrospective: useful initialization versus fragile trajectories
 
+**Correction (2026-12-11).** The later numerical audit checked the retained first-two-gradient arrays on both lanes for blocks 2 and 3. Those arrays support a prefix comparison. The cause of the endpoint spread remains unresolved. [Numerical review](2026-09-17-exp122-numerical-review.md)
+
 Scope: source-bound worker/gate receipts, targeted code inspection and historical
 reports. Not independent revalidation of every raw result or retained array.
 Primary receipt: `run_data/exp122/observation-20260916-223452.json`.

@@ -1,5 +1,7 @@
 # Per-band plateau vs deep basin (plain language)
 
+**Correction (2026-12-11).** The retained band profiles verify +0.447 for the selected shallow arms and −0.569 for case 6. The corpus evidence is a broadband score of about −0.40, with no retained frequency profile to support the claimed mid-band value. [Retained profiles and missing series](learn2design-band-basin-explain.md#measured-update-tip-402217f3--402217f33226)
+
 **Punchline:** Most N runs aren’t “almost there.” Across GW frequency bands they sit on a flat mediocre sensitivity curve (~**+0.45**). Good corpus designs and our own **case-6** sit near **−0.5** from ~190 Hz to 5 kHz. That ~**1.0** gap is bigger than what squeezing can buy (~0.5 for a perfect 10 dB squeezer), so it’s a **different basin**—geometry / resonances / power routing—not a late polish miss.
 
 ## What a “per-band profile” is here

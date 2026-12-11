@@ -1,5 +1,7 @@
 # DX1 protocol: does a feasible design at ≤ −0.90 exist within our reach on a Round 4 topology? (November 30, 2026)
 
+**Correction (2026-12-11).** The −0.686 mean describes ST1’s frozen November 28 panel and the continuations used Adam. The later nominal-cap best-per-case archive averaged −0.809 across runs. Published evaluation counts leave the other teams’ unlogged work unresolved. [Claim ledger G8–G9](../publications/preprint-202612/claim-ledger.md)
+
 **Question.** The leaders reach −0.95 to −0.99 on the ten official Round 4 topologies. Our best feasible design per
 case averages −0.686, polish reaches −0.728, and doubling every power limit reaches only −0.809
 ([ST1](2026-11-29-st1-result.md)). DX1 is an existence search with no time budget: find at least one feasible

@@ -1,5 +1,7 @@
 # N plateau vs case-6 basin — deep dive
 
+**Correction (2026-12-11).** The 1.02 mid-band difference is measured on the selected Round 3 diagnostic endpoints. The proposed structural causes remain hypotheses. Official checkpoints bound scores and logged calls do not measure total work. Later S2fT reruns showed a throughput benefit for that method. [Claim ledger A4 and C4–C5](../../publications/preprint-202612/claim-ledger.md)
+
 **Tip:** `402217f3` · **Repo:** `SebastianBoehler/Learn2Design-2026-research`  
 **Deadline:** 15 Oct 2026 AoE · **Fallback:** N366 (unchanged)
 

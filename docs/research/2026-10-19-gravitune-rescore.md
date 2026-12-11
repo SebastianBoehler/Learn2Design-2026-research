@@ -1,5 +1,7 @@
 # GraviTune dataset re-scored on the competition objective (2026-10-19)
 
+**Correction (2026-12-11).** The −1.135 pruned-graph score comes from missing vacuum noise at open circulator ports. With vacuum restored, that design scores +0.610 and the best of the 144 reproduced pruned graphs scores −0.503. The full-grid comparison is unaffected. [Vacuum-corrected rescore](2026-10-19-pruning-study.md#bottom-line)
+
 Question: how deep are the best broadband 3x3 UIFO designs in the full GraviTune dataset
 (Klimesch & Krenn, MIT, 5,901 HDF5 files) when scored with the competition objective, and how
 do they compare with our designs? Method: `tools/gravitune_rescore.py` (scan, map, re-score).

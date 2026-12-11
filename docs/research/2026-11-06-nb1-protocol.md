@@ -1,5 +1,7 @@
 # NB1 protocol: the neighbourhood rule in UIFO (pre-registered November 6, 2026)
 
+**Correction (2026-12-11).** The cited QAOA neighbourhood result was withdrawn because the random pool for each draw was reused across all 24 instances. The UIFO design uses topology-specific seeds and remains a separate test. [November 6 QAOA correction](../../STATUS.md)
+
 **Status.** Written and committed before any NB1 run on a cluster. The user asked for the launch ("Yep launch /
 queue leonardo that's what the budget is for") after the Mac part of the cross-family test was registered
 (l2d-paper `docs/2026-11-06-nbhd-protocol.md`, 90894f5). It runs on Leonardo, `aifac_p02_1675` only. This is

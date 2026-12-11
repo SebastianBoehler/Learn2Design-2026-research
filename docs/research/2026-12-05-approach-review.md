@@ -1,5 +1,7 @@
 # Approach review — synthesis (Dec 5, 2026)
 
+**Correction (2026-12-11).** Eight reskeep256 batches on the same ten Round 4 cases averaged −0.741 at four hours of Objective time and −0.724 with a fixed 600-second charge. These post-competition fast-simulator results fall between official fourth and fifth on different clocks. The gain against BASE changes both width and schedule. The design-family explanation remains a hypothesis. [Claim ledger F1–F2 and G8–G9](../publications/preprint-202612/claim-ledger.md)
+
 Sources: [fable-final.md](../../.journal/2026-12-05-approach-review/fable-final.md) (physics and mechanism), [gpt-final.md](../../.journal/2026-12-05-approach-review/gpt-final.md) (optimisation and
 statistics), debate in [board.md](../../.journal/2026-12-05-approach-review/board.md), 11:18–11:49. Local analysis only. Fable's CPU ablations are
 single-coordinate moves without re-optimisation on two or three endpoints.

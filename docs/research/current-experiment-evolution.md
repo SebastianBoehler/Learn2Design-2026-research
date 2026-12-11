@@ -1,5 +1,7 @@
 # Current experiment evolution
 
+**Correction (2026-12-11).** The campaign labels below record historical catalog states. The October 3 four-wave campaign completed, GADE ended by cancellation, and the original FIFTH2 start window expired. Use the dated terminal records and the current status for campaign state. [Campaign closure entries](../../STATUS.md)
+
 Generated from the historical experiment catalog and the current campaign records. The frozen EXP-076 narrative snapshot and its exploration tree remain unchanged.
 
 Campaign summaries link to their preregistration and result/status record.

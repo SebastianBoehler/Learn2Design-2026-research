@@ -36,10 +36,10 @@ a null result is still informative.
 
 1. **"Speed is not the main lever"** (arXiv §6.1 heading). This was measured only with S2fT, an Adam-based method that is
    still descending at 240 min. Our own dose-response is roughly log-linear: 5× evaluations gave −0.078 and 13× gave
-   −0.162 on Round 3, and 22× gave −0.131 on Round 4. That is about 0.03–0.045 per doubling (derived). VALLEY's own
+   −0.162 on Round 3, and about 24× (23.75×) gave −0.131 on Round 4. That is about 0.03–0.045 per doubling (derived). VALLEY's own
    curve gains 0.127 from 60 to 120 min and 0.023 from 120 to 240 min. Its value of speed is therefore *horizon-dependent*:
    large before about 2 h, small at 4 h. At 30 min, 5–10× cheaper queries could move VALLEY from −0.52 to about −0.9.
-   **Rewrite the heading as "For our Adam-based method, 22× evaluations close about a quarter of the gap."**
+   **Rewrite the heading as "For our Adam-based method, about 24× evaluations close about a quarter of the gap."**
 2. **"The gap is set early" / "the lever is reaching the deep basin early"** (arXiv §5, §6.2). First place was
    *not* deep early (−0.07 at 15 min, −0.52 at 30 min on 50 topologies) and built its lead after about 2 h. The
    coarse-first motivation is weakened for the winner. It holds only for 2nd and 3rd place. State this explicitly.
@@ -200,7 +200,7 @@ not competition-valid (own simulator)" label.
 | 3 Submitted method and official result (frozen; checkpoint figure) | main | yes (reuse F3/F4) |
 | 4 Why transfer works: resonance locks (F2) and how they relate to VALLEY's arrival observation | main | yes |
 | 5 Exact fast simulation: one paragraph plus a throughput/accuracy table citing difo; the reference-accuracy defect | main | yes |
-| 6 Throughput by optimiser: the S2fT dose-response (5×, 13×, 22×) **and** the VALLEY-inspired pilot (curves against queries and wall time, cost split) | main | S2fT part yes; pilot after Stage 1 |
+| 6 Throughput by optimiser: the S2fT dose-response (5×, 13×, about 24×) **and** the VALLEY-inspired pilot (curves against queries and wall time, cost split) | main | S2fT part yes; pilot after Stage 1 |
 | 7 Deep-design physics, power limits, instability; the ceiling claim only after 2.5 | main | after 2.5 |
 | 8 Negative results table (each with optimiser and horizon) | main (table) | yes |
 | 9 Statistics and limitations (noise calibration, upper-bound checkpoints, clusters) | main, short | yes |

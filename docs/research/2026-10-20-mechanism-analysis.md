@@ -1,5 +1,7 @@
 # How the deep 3×3 UIFO designs reach their sensitivity, and what transfers between bands (2026-10-20)
 
+**Correction (2026-12-11).** The light-mirror and squeezer ablations describe the dissected family. The inferred donor is a nearest neighbour, and the passive floor applies to the specified coherent-input model. Later stock rescoring found a coupled squeezing adjustment on c9 worth 0.098. [DX1 correction](2026-12-01-dx1-result.md)
+
 Scope: physics *inside differometor's model* (dfbench `UIFOProblem`, 1064 nm, quantum + 4e-9·P amplitude +
 1e-8·f·P frequency noise, power caps 3.5 MW hard side / 2 kW soft side incl. every circulator port). The
 separate Finesse 3 cross-check (commit 74cc006) reports that all 19 designs it checked reproduce; this note does

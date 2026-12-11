@@ -1,5 +1,7 @@
 # Lab round 2: hand-over frames, breadth and low-band races (November 30, 2026, ~01:00 UTC)
 
+**Correction (2026-12-11).** The low-band screen measured differences in endpoint power routes. The Leonardo route-change count was within the later same-cluster rerun spread. Candidate ancestry at the race cut remains unobserved. [Cluster null revision](2026-11-30-lab-r7-refinement-plan.md#fix-lab-basins-uses-each-clusters-own-null-commit-369cd4b8)
+
 **Question.** Round 1 found that racing at full fidelity from second zero (ffrace, ffres, ffknn) is ~0.14 deeper at
 300 s but ~0.05 shallower at 900–1,200 s (`2026-11-29-lab-multicluster-r1-screens.md`). Can we keep the early depth
 without the later loss, and can the race choose deeper power-route basins? The atlas says the deepest basin is reached

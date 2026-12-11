@@ -1,5 +1,7 @@
 # Check A: does the topology's longest series chain limit depth? (November 26, 2026)
 
+**Correction (2026-12-11).** The leaders' official ten-case means range from −0.935 to −0.904. The census rules out requiring three directly linked directional-beamsplitter legs for leader-level scores on these cases. It does not bound other routes or establish a family ceiling. [Claim ledger A2 and G8](../publications/preprint-202612/claim-ledger.md)
+
 **Question.** The Round 4 leaders reach about −0.93 mean loss on every UIFO target; our deepest designs stall near
 −0.82 with arms at the 3.5 MW limit. The physics review read deep designs as one carrier routed through two or three
 long arms in series, joined at directional-beamsplitter (dbs) cells, and estimated that a third series arm is worth

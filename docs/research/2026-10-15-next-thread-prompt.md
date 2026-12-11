@@ -1,4 +1,7 @@
 You are taking over the Learn2Design-2026 research in this checkout
+
+**Correction (2026-12-11).** Submission 557 and the action list belong to the October 15 handoff. The final submission was 629, which scored −0.418 and placed 13th of 110. [Final result](../../STATUS.md#readout-as-of-december-11-2026)
+
 (/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026; use it, not a fresh clone — evidence is gitignored under
 .journal/ and run_data/). Read AGENTS.md, then docs/research/2026-10-15-handoff.md end to end, then the last entries of
 .journal/day-review-20261011/fable-log.md (Oct 15).

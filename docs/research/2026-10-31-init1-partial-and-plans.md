@@ -1,5 +1,7 @@
 # INIT1 partial readout, why half of INIT1 overran, and the INIT1b and NC1 plans (October 31, 2026)
 
+**Correction (2026-12-11).** The −0.119 is a retrospective oracle contrast on 10 of 20 completed cases, including older-core Round 3 controls. The matched Round 4 contrast is −0.072 across three cases after excluding the stalled c9 control. A completed INIT1b rerun and an executable cheap oracle replacement remain unverified. [Claim ledger E1 and U4](../publications/preprint-202612/claim-ledger.md)
+
 INIT1 was predeclared in the fable-log on Oct 30 at 13:05. Raw data: `.journal/day-review-20261011/fused2/data/init1-20261030/`.
 - `raw/` mirrors `$R/fused2/runs-init1` and holds the 20 sweeps, the 20 finished runs, oracle libraries and logs.
 - `e4-controls/` holds the Round 3 control runs from Oct 18–19.

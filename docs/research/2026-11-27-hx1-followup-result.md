@@ -1,5 +1,7 @@
 # HX1 follow-up result: four hours, twenty more rounds, a second replicate and fresh topologies (November 27, 2026)
 
+**Correction (2026-12-11).** The reported 30-minute level with seament compares an A100 run with the organizer's H100 checkpoint upper bounds. It cannot establish a tie. The measured replicate reversal and matched fresh-set contrasts retain their own scopes. [Claim ledger A4 and D9](../publications/preprint-202612/claim-ledger.md)
+
 **Status and setup.**
 - *Protocol:* [follow-up protocol](2026-11-27-hx1-followup-protocol.md), committed as 9ab259c9 before any follow-up
   score, with dated deviations (A moved to Galvani with a matched control; S2fTX warmup hang on Galvani; two Galvani

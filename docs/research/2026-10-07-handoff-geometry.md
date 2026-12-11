@@ -1,5 +1,7 @@
 # Handoff: design-space geometry and new search directions
 
+**Correction (2026-12-11).** The 0.02 repeat spread describes the original replay sample. Later exact-449 repeats differed by as much as 0.208 on the dated panel. The repeat comparison combines optimizer seed and runtime variation. [Exact-449 repeat audit](overview-20261008-morning.md#exact-449-repeats-revise-the-noise-assumption)
+
 October 7, 2026, 13:45 Berlin. Written for a fresh thread. Final deadline: October 15
 AoE (last upload before it is scored on 10 private topologies). Submission N366 is
 unchanged and remains the fallback.

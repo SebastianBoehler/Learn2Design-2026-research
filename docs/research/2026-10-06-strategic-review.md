@@ -1,5 +1,7 @@
 # Strategic review: where the gap to the top three comes from
 
+**Correction (2026-12-11).** Round 3 checkpoint upper bounds and logged call intervals describe the released records. They cannot establish an exact early gap, equal private work, or that late refinement cannot matter. Matched S2fT reruns later measured a four-hour throughput effect. [Claim ledger A4 and C4–C5](../publications/preprint-202612/claim-ledger.md)
+
 October 6, 2026. Independent review (Claude) of the challenge, the repository's
 history and the official Round 3 data, with short Galvani diagnostics. Final
 deadline: October 15 AoE. This document supersedes nothing frozen; it argues for

@@ -1,5 +1,7 @@
 # ST1 protocol: is our −0.6 to −0.7 plateau the floor of our design family or a late-search failure? (November 28, 2026)
 
+**Correction (2026-12-11).** The Round 4 fast rerun logged 23.75× as many evaluations. ST1 starts were frozen on November 28, and its continuation arms measure Adam under the tested caps. The test does not identify an optimizer-independent floor. [Claim ledger C4 and G8–G9](../publications/preprint-202612/claim-ledger.md)
+
 Pre-registration, committed before any scored ST1 run. Owner approval: November 28, 2026, evening (campaign ST1,
 relayed by the coordinating thread). Post-competition research; no Codabench action.
 

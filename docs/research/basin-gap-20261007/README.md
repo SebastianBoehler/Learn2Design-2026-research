@@ -1,5 +1,7 @@
 # N plateau vs case-6 basin (2026-10-07)
 
+**Correction (2026-12-11).** The 1.02 mid-band difference compares eleven selected diagnostic arms with one case-6 endpoint. The 10 dB estimate applies to an ideal shot-noise case. These measurements do not identify a basin boundary or the effect of coupled optical retuning. [Coupled squeezing check](../2026-12-01-dx1-result.md)
+
 Measured at tip `402217f3` from retained Round 3 diagnostics
 (`run_data/r3diag-20261006/`, `diagnostics.log10_ratio_by_frequency`).
 

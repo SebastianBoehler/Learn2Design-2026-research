@@ -1,5 +1,7 @@
 # PZ1 protocol: the lock as start value, as parametrisation, and as the library's share (pre-registered November 2, 2026)
 
+**Correction (2026-12-11).** Copied tunings can supply a good phase prior, while the target topology still determines the coupled operating point. The bound protection rationale concerns the tested sigmoid-Adam chart. [Claim ledger E3 and G4](../publications/preprint-202612/claim-ledger.md)
+
 **Status.** Written and committed before any PZ1 run on a cluster. Nothing is submitted. Launch needs the user's go
 for this campaign on Leonardo, account `aifac_p02_1675` only. This is exploration toward the paper topic.
 

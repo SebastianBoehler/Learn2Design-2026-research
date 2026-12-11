@@ -1,5 +1,7 @@
 # O6 QAOA MaxCut transfer: result (October 27, 2026)
 
+**Correction (2026-12-11).** The 24-graph comparison reuses each of five optimiser seeds across graphs. Its INTERP and layer-shuffle comparisons describe those shared draws and do not establish that donor ordering carries no information in general. [Executed arm seeding](../../lab/transfer/o6_qaoa/arms.py#L95)
+
 Protocol: [2026-10-25-o6-qaoa-protocol.md](2026-10-25-o6-qaoa-protocol.md), written before any campaign run.
 Campaign: Galvani jobs 3002651–3002859 (209 jobs, all COMPLETED), code a297065a + 351680c2.
 Raw: `lab/transfer/o6_qaoa/campaign/` (runs, reference chains, archive, Slurm logs, `submitted.txt`).

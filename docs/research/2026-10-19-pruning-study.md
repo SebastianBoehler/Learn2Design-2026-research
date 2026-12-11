@@ -1,5 +1,7 @@
 # Does pruning make deep UIFO designs deeper? (2026-10-19)
 
+**Correction (2026-12-11).** The loss-removal result covers four pruned designs after 300 Adam steps. Binding hard-side power limits in those designs do not establish an optimizer-independent floor. [Claim ledger G8–G9](../publications/preprint-202612/claim-ledger.md#post-deadline-tests)
+
 Question: GraviTune's deepest broadband designs are pruned ("simplified") graphs that score -1.135 on the
 competition objective, against -0.407 for their best full-template design and -0.828 for ours
 ([GraviTune re-score](2026-10-19-gravitune-rescore.md)). Would pruning deepen our designs, and why?
