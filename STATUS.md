@@ -16,6 +16,20 @@
 
 ## Dated campaign entries
 
+**December 12, 09:20 Sydney (December 11, 23:20 Berlin) — queue reshaped toward donor-free search (owner approved the plan: "Do all of it").** The reviewed runner options (`d3f290704`) are deployed to Ferranti (source_id 73a73908) and Galvani (047197cc); runner.py hashes match the checkout on both.
+
+*Cancelled by exact ID after an ownership check:*
+- Ferranti b168 (192 lanes on the reference evaluator, 538529–538538; 538529 had run 6 min), b170 (384 donor lanes, 538549–538558) and b172 (donor lanes with late cuts, 538570–538579).
+- Galvani: the 44 pending b167 harvest jobs (3223740–3223785). The running ones complete, giving 52 harvest-set-2 topologies for b167.
+- Reasons: b168 cannot pass its first cut on the reference budget; Fable's schedule replay prices the cut schedule at about 0.004 (b170/b172); the donor library that b167 would have fed is dropped.
+
+*Kept:* b169 (replication of b163) and b171 (384 donor lanes, pairs with b174), both lowered to Nice 1000 so the donor-free arms run first; b173–b175.
+
+*Added:*
+- Ferranti b176, chart-uniform starts, 192 lanes (pairs with b173; 539271–539280).
+- Ferranti b177, uniform starts, 768 lanes, `--allocation recycle --rungs 2000 --slots 24` (539281–539290; the submit line shows the full flags).
+- Galvani b178, uniform starts, 192 lanes, on the 52 harvest-set-2 topologies of b167 (paired per topology on the same cluster with b167's donor starts; 3225412–3225464).
+
 **December 12, 08:40 Sydney (December 11, 22:40 Berlin) — Fable theory note in ([VALLEY theory, donor-free next steps](docs/research/2026-12-12-valley-theory-fable.md)).** CPU-only, from the 4-h Round 4 logs and exact derivatives at the endpoints; parent spot checks matched (b158/b162 per-case gap 0.035, max 0.11; ranker correlations; batch labels corrected). Main reads:
 - Curvature spans more than 15 decades at every depth. VALLEY's shifted solve acts as a linearly implicit Euler step, which is why it beats an explicit method such as Adam.
 - Every 4-h best is a KKT point on 7–26 port-power limits, so exact second-order polish has nothing left to gain.
