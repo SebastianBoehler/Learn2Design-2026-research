@@ -174,3 +174,12 @@ def make_starts(path, target, pairs, bounds, count, exclude_target=True):
         lineage.append(dict(donor=entry["topology"], placed=placed, mirror=mirrored, turns=turns,
                             donor_loss=entry["loss"], source=entry.get("source")))
     return np.stack(designs), lineage, receipt
+
+
+def uniform_starts(bounds, count, seed):
+    """Donor-free starts: each lane uniform inside the stock parameter box (the organizers' random-search
+    distribution), from a stream separate from the lanes' own generators so lane noise is unchanged."""
+    lo, hi = (np.asarray(b, dtype=np.float64) for b in bounds)
+    rng = np.random.default_rng([int(seed), 0x5EED])
+    designs = lo + (hi - lo) * rng.uniform(0.001, 0.999, size=(count, lo.size))
+    return designs, [], dict(kind="uniform", seed=int(seed), margin=0.001)

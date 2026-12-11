@@ -19,7 +19,7 @@ import numpy as np
 from lab.valley.evaluator import Evaluator, chunk_limit, make_objective
 from lab.valley.lanes import Allocation, Lane, Sample
 from lab.valley.secular import FALLBACKS
-from lab.valley.starts import FUSED, SYMMETRY, make_starts, pair_key
+from lab.valley.starts import FUSED, SYMMETRY, make_starts, pair_key, uniform_starts
 from lab.valley.step import ADAM_LRS, ADAM_MODES, AdamStep, ValleyStep
 
 
@@ -53,6 +53,8 @@ def parser():
     p.add_argument("--out", type=Path, required=True, help="directory for result.json and queries.jsonl.gz")
     p.add_argument("--library", type=Path, default=FUSED / "data/assets/lib-v6.json",
                    help="named donor JSON or public dataset.h5")
+    p.add_argument("--starts", choices=("donors", "uniform"), default="donors",
+                   help="donors: library transplants (paper); uniform: donor-free draws inside the parameter box")
     p.add_argument("--step", choices=("valley", "adam"), default="valley")
     p.add_argument("--core", choices=("reference", "difo"), default="reference")
     p.add_argument("--nfreq", type=int, choices=(50, 10), default=50)
@@ -98,8 +100,11 @@ class Run:
         self.chart = self.evaluator.chart
         target = self.obj._problem.topology_string
         pairs = self.obj.optimization_pairs
-        starts, lineage, library = make_starts(a.library, target, pairs, self.obj.bounds, a.lanes,
-                                               not a.allow_target_donor)
+        if a.starts == "uniform":
+            starts, lineage, library = uniform_starts(self.obj.bounds, a.lanes, a.optimizer_seed)
+        else:
+            starts, lineage, library = make_starts(a.library, target, pairs, self.obj.bounds, a.lanes,
+                                                   not a.allow_target_donor)
         ids = np.random.SeedSequence(a.optimizer_seed).spawn(a.lanes)
         coordinates = self.chart.inverse(starts)
         for i, (y, seed) in enumerate(zip(coordinates, ids, strict=True)):
