@@ -75,10 +75,10 @@ shasum -a 256 submissions/final-629/learn2design-submission-CRlean-S2fT-final.zi
 See [`lab/README.md`](lab/README.md) for the local harness (`python -m lab.experiment`).
 Campaigns ran on the Tübingen ML Cloud (Galvani A100, Ferranti H100); cluster notes are in
 [`docs/operations/mlcloud.md`](docs/operations/mlcloud.md). Post-competition work uses a fast
-frequency-domain simulator now published as [difo](https://github.com/SebastianBoehler/difo). See that
-repository for source-install instructions. Earlier campaign code imports `differometor_fast`, the legacy
-distribution named by this repository's `fast` extra. The legacy distribution was unavailable on public
-PyPI at the December 11 check. See the [solver comparison](docs/publications/numbers.yaml) for measured
+frequency-domain simulator, [difo](https://github.com/SebastianBoehler/difo), installed from PyPI with
+`pip install -e ".[fast]"` (pins `difo==0.2.0`; `import difo`). Campaign code from before December 2026
+imports the same solver under its legacy name `differometor_fast` (0.1.x), which runs from the cluster
+engine trees and is not on PyPI. See the [solver comparison](docs/publications/numbers.yaml) for measured
 agreement and model differences.
 
 `make audit` runs the tests and artifact checks; the artifact checks read raw results that are not all tracked.

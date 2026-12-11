@@ -2,10 +2,9 @@
 
 This research implementation follows §3 and Table 2 of [Sebastian Ament's VALLEY paper](../../docs/publications/preprint-202612/related/valley-2612.12932v1.tex). The paper describes an offline-refined donor library and leaves several implementation details open. This pilot uses a supplied library and records the choices below.
 
-Run the commands from the repository root. Set `PYTHONPATH` to the local difo source checkout. The current checkout publishes the former `differometor_fast` interface as `difo`; `--core difo` falls back to `differometor_fast` (0.1.x, the cluster engine trees) and records the package in `core.package`.
+Run the commands from the repository root after `pip install -e ".[fast]"`, which installs `difo==0.2.0` from PyPI. `--core difo` imports `difo` and falls back to its legacy name `differometor_fast` (0.1.x, the cluster engine trees); `core.package` records which one ran.
 
 ```sh
-export PYTHONPATH="$HOME/Documents/GitHub/differometor-fast/src"
 export JAX_PLATFORMS=cpu OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 valley_library=.journal/day-review-20261011/fused2/data/assets/lib-v6.json
 valley_output=$(mktemp -d /tmp/valley-pilot.XXXXXX)

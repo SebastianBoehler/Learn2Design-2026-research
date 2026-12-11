@@ -34,8 +34,9 @@ namespaces = false
 
 [project.optional-dependencies]
 # Our research code (lab/, tools/, research_artifact/, technical_report/). The fast exact solver
-# is its own package (`fast`); the transfer, mechanism and fused2 code needs it.
-fast = ["differometor-fast[dfbench]>=0.2"]
+# is its own package, difo on PyPI (`fast`). Campaign code before December 2026 imports it under
+# its legacy name `differometor_fast` (0.1.x, kept in the cluster engine trees).
+fast = ["difo[dfbench]==0.2.0"]
 research = [
     "matplotlib>=3.9",
     "scipy>=1.13",
