@@ -2,6 +2,8 @@
 
 Reviewed 2026-12-11. **47 verified · 8 mismatches · 9 unverifiable · 3 stale.**
 
+**Update (2026-12-11, after this audit):** the owner confirmed the SPRIND embargo lifted; the repository is public and the arXiv source sets `\embargofalse`. The paragraph below is the audit's original reading.
+
 SPRIND written lift unverified in local records. The arXiv source still sets embargotrue. Retain challenge handling for scores, designs, seeds and this ledger even where organizer tables have a public mirror. Public-only difo and GraviTune inputs do not change the challenge release status. [STATUS.md:85](/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/STATUS.md:85) [STATUS.md:153](/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/STATUS.md:153) [README.md:12](/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/docs/publications/README.md:12) [RELEASE.md:16](/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/technical_report/arxiv/RELEASE.md:16) [main.tex:22](/Users/sebastianboehler/Documents/GitHub/Learn2Design-2026/technical_report/arxiv/main.tex:22)
 
 CSV and JSON recomputation used .venv/bin/python. Official endpoints use grouped score_loss values and sample SEM. Paired 95% bootstrap intervals resample complete case differences using the frozen readout’s seed/count where available. Objective curves use best feasible full-grid loss observed by the named mark. Displayed score differences are candidate minus control unless the text states a gain. No simulator rerun was used.
