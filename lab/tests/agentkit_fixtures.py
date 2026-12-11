@@ -18,6 +18,13 @@ def labdata(tmp_path, monkeypatch):
             monkeypatch.setattr(P, name, d / v.relative_to(real))
     from lab.agentkit import recording as REC  # recorder default off here; test_atlas_recorder covers it on
     monkeypatch.setitem(REC.CFG, "default", False)
+    # The tests pin the cap values they were written against; the live project config may raise them.
+    monkeypatch.setattr(P, "GALVANI_CAP", 36)
+    monkeypatch.setattr(P, "LAB_MAX", 34)
+    for cluster, (lab_max, user_cap) in {"ferranti": (30, 36), "leonardo": (170, 175)}.items():
+        if cluster in P.CLUSTERS:
+            monkeypatch.setitem(P.CLUSTERS[cluster], "lab_max_inflight", lab_max)
+            monkeypatch.setitem(P.CLUSTERS[cluster], "user_job_cap", user_cap)
     return d
 
 

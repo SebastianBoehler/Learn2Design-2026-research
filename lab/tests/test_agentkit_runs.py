@@ -44,7 +44,7 @@ def test_caps_queue_locally_and_pump(labdata, galvani, monkeypatch):  # noqa: F8
     assert st[r["batch"]]["states"] == {"COMPLETED": 3}
 
 
-def test_room():
+def test_room(labdata):  # noqa: F811  (pins GALVANI_CAP 36, LAB_MAX 34)
     assert guard.galvani_room(36, 0) == 0 and guard.galvani_room(40, 0) == 0
     assert guard.galvani_room(30, P.LAB_MAX - 2) == 2
 
