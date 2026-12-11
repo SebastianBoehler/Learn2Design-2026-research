@@ -1,6 +1,6 @@
 ---
 name: l2d-research
-description: Use when searching for better Learn2Design global-search methods (deeper early on unseen topologies) — proposing, running, scoring or confirming a method, or reviewing which ideas and design basins have been covered. Drives the `lab` toolkit.
+description: Use when searching for better Learn2Design global-search methods (lower four-hour feasible loss on unseen topologies) — proposing, running, scoring or confirming a method, or reviewing which ideas and design basins have been covered. Drives the `lab` toolkit.
 ---
 
 # Learn2Design method research with `lab`
@@ -10,11 +10,9 @@ The `lab` CLI does everything; this skill only tells you how to use it. In this 
 evaluation contract, noise, guardrails and the project config. `AGENTS.md` and `STATUS.md` still govern the
 repository.
 
-**Goal:** a lower mean best feasible loss at 15 min, 1 h and 4 h on unseen topologies. Run `lab gap` to see the
-current state. global40 (our best) reaches about −0.66 at 4 h on Round 4; the leaders reach about −0.93. That gap is
-unexplained: our family's floor sits above the leaders (ST1, PB1) and their designs are not public. Selection and
-schedule tweaks (GX1's commit timing, power term and split, valleypick, shapepick) ended level. Ideas that change
-where runs start or what structure they reach are rewarded.
+**Goal:** a lower mean best feasible loss at four hours on unseen topologies. Read `STATUS.md` for the
+submission and later results. Use `lab gap` to inspect local and official curves, checking coverage and clocks.
+Global40 is the toolkit's BASE. The repeated reskeep256 result is on the reused Round 4 development cases.
 
 **Rules**
 
@@ -26,27 +24,24 @@ where runs start or what structure they reach are rewarded.
   reason not to.
 - Each idea is one node: `lab idea new ... --hypothesis ... --family ... --method <file>`. Record every run,
   score and decision on that node. The tree is append-only.
-- `lab score <batch> --record` is the judge, **at 1,200 s**. It prints that primary read first, then the 300-s read,
-  which is only a cheap filter: a gain at 300 s that is level by 1,200 s is labelled `early-polish-only` (a faster
-  route into the same valleys; most 300-s gains in HX6 block 1 and our lab ended this way). If the primary read says
-  WITHIN NOISE, the effect is not established; noise σ is about 0.08 per topology pair at 1,200 s.
-- The 1,200-s screen is a 12×-compressed run of a budget-scaled method, not the first 20 minutes of a 4-h run. An
-  idea that needs absolute time (a long first phase) cannot be judged by it: compare it at native 4 h instead
-  (`--stage r4`, two draws) and say so on the node.
-- An idea passes the gate when it is deeper than BASE beyond noise at 1,200 s, or level at 1,200 s with valley
-  changes leaning deeper beyond the BASE-rerun null in `lab basins --record`. `lab confirm` requires the pass.
-- Depth is decided by which valley a run ends in. After scoring, run `lab basins <batch> --record`: it splits d
-  into polish (same power-route basin as BASE's endpoint) and valley change, with CIs and the BASE-rerun null as
-  reference. A gain carried by polish is refinement, not better global search; `lab review` flags it.
+- For a screen, `lab score <batch> --record` prints **1,200 s** first and the 300-s filter beside it.
+  `early-polish-only` records a 300-s lead beyond noise that did not persist at the primary horizon.
+  The Galvani BASE rerun gives σ about 0.08 per topology pair at 1,200 s. Check the source printed with each score.
+- The 1,200-s screen compresses BASE's schedule by 12×. Use native runs for four-hour comparisons. Matched
+  query-count comparisons can diagnose slow starts. Record the choice on the node.
+- An idea passes the screen gate when it is deeper than BASE beyond noise at 1,200 s, or level at 1,200 s with
+  valley changes leaning deeper beyond the BASE-rerun null in `lab basins --record`.
+- Use `lab basins <batch> --record` to split paired differences by endpoint similarity. Check the
+  criterion and availability of a matched BASE-rerun null before comparing splits. Use retained candidate
+  identities and matched continuation to test how a policy reached its final route.
 - Do not refine one lineage while its scores stay within noise. Check `lab explore`, then draft in an
   under-explored family. Use web and literature search for directions.
-- Confirm (fresh set 4, judged at 1,800 s) only after the gate passes. You get at most 2 confirm calls per idea, and
-  every call is logged. Close a node as `confirmed` only after `lab confirm <id> --read`. Four hours (`--stage r4`)
-  is for finalists after a read confirm, with two draws per case (one draw resolves only about 0.06).
-- The tool enforces the cluster limits (36 running Galvani jobs across campaigns, a lab share of 16, our own job IDs
-  only, Leonardo account 1675 only). Do not work around them, and do not use `ssh`, `sbatch` or `scancel` by hand
-  for lab runs.
-- No Codabench actions. Push to `origin` (the public research repo, branch `main`); `upstream` is the organizers' repo and is read-only.
+- Confirm uses fresh set 4 at 1,800 s. The tool allows at most two confirm calls per idea, requires a pass or
+  an explicit `--force` reason, and logs each call. Read the result before closing a node as confirmed.
+- The tool enforces the cluster limits in `lab/agentkit/project.json` and restricts job actions to the
+  authorized scope. Use the toolkit for lab runs.
+- Follow `AGENTS.md` for cluster, Codabench and push authority. `origin` is the public research repository and
+  `upstream` is read-only.
 
 - Before proposing, look at the landscape: `lab atlas query topologies|basins|bands|timing|cross` shows how many
   power-route basins each topology has, how often our runs reach the deepest one, how long that takes and which

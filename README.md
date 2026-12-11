@@ -10,8 +10,9 @@ committing to the two best distinct lineages with fresh Adam moments, then refin
 leader alongside an exact clone with a faster-annealed learning rate (S2fT, clean-room
 implementation).
 
-The [technical report](technical_report/submission-20261104/report.pdf) is the narrative; this
-repository holds the code, the decision records and the raw evidence behind it.
+The [submitted report](technical_report/submission-20261104/report.pdf) records the competition entry.
+The [arXiv draft](technical_report/arxiv/main.tex) includes corrections and follow-up experiments.
+This repository holds the code, decision records and retained evidence.
 
 ## What is here
 
@@ -32,8 +33,8 @@ repository holds the code, the decision records and the raw evidence behind it.
 | [`tools/`](tools/) | GraviTune re-scoring scripts (ours) and the organizers' submission validator |
 | `learn2design/`, `dataset/`, `competition_data/`, `docs/dfbench*`, [`upstream/`](upstream/) | Organizer scaffold, docs and data (see below) |
 
-`run_data/` (raw receipts, ~136 GB) is mostly not tracked; the receipts that decisions
-cite are tracked or copied into `submissions/`.
+Most raw campaign data lives in local `run_data/` and `.journal/` directories. The public clone includes the
+submitted package and its receipts, along with selected research evidence.
 
 ## Quick start
 
@@ -73,9 +74,11 @@ shasum -a 256 submissions/final-629/learn2design-submission-CRlean-S2fT-final.zi
 See [`lab/README.md`](lab/README.md) for the local harness (`python -m lab.experiment`).
 Campaigns ran on the Tübingen ML Cloud (Galvani A100, Ferranti H100); cluster notes are in
 [`docs/operations/mlcloud.md`](docs/operations/mlcloud.md). Post-competition work uses a fast
-exact reimplementation of the simulator, released separately as
-[`differometor-fast`](https://github.com/SebastianBoehler/differometor-fast) (`pip install differometor-fast`,
-or the `fast` extra below): a drop-in for differometor, `import differometor_fast as df`.
+frequency-domain simulator now published as [difo](https://github.com/SebastianBoehler/difo). See that
+repository for source-install instructions. Earlier campaign code imports `differometor_fast`, the legacy
+distribution named by this repository's `fast` extra. The legacy distribution was unavailable on public
+PyPI at the December 11 check. See the [solver comparison](docs/publications/numbers.yaml) for measured
+agreement and model differences.
 
 `make audit` runs the tests and artifact checks; the artifact checks read raw results that are not all tracked.
 

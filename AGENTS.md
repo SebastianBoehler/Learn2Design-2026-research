@@ -10,7 +10,7 @@ Read before changing this checkout:
 5. Relevant entries via `research_artifact/catalog/README.md`; follow the raw
    receipts for the specific question rather than loading the entire history.
 
-The living paper is `technical_report/main.tex`. `research_artifact/PAPER.md`,
+The working arXiv draft is `technical_report/arxiv/main.tex`. `research_artifact/PAPER.md`,
 dated plans and old persona prompts are historical evidence, not active advice.
 
 ## Scope and authority
@@ -29,7 +29,10 @@ dated plans and old persona prompts are historical evidence, not active advice.
 - Keep topology and optimizer seeds separate. Retain topology/base and executed
   source identity; record fork lineage when comparing branched continuations.
 
-## Resource and submission authority
+## Repository, resource and submission authority
+
+- `origin` is the public research repository. `upstream` is the organizers'
+  repository and its push URL is disabled. Push only when authorized.
 
 - Never launch, inspect, modify or stop cloud resources without a user request
   for the specific campaign action. Existing campaign authority stays scoped.

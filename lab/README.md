@@ -74,8 +74,9 @@ primary comparison; win count, dispersion and harm are diagnostics. No score or
 local report authorizes a submission upload. Keep stress and outcome-blind panels
 separate when their sampling claims differ.
 
-The agent toolkit (`bin/lab`, [lab/agentkit/README.md](agentkit/README.md)) adds `lab basins <batch>`: the paired
-difference against BASE split into same-basin polish and valley change, with the BASE-rerun null as reference.
+The agent toolkit (`bin/lab`, [lab/agentkit/README.md](agentkit/README.md)) adds `lab basins <batch>`. It splits
+the paired score by endpoint power-route overlap and reports the same split for an available matched BASE-rerun
+null. Check which overlap criterion the command used before comparing splits.
 
 ## Existing code and maintenance
 
@@ -91,7 +92,7 @@ Run focused `lab/tests/test_experiment*.py` tests while developing these boundar
 then `make audit` for the repository. If system make is unavailable:
 
 ```bash
-PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q -o addopts='' lab/tests research_artifact/tests
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q -o addopts='' lab/tests research_artifact/tests tests concept_lab/tests
 .venv/bin/python research_artifact/tools/validate_artifact.py
 .venv/bin/python -m lab.doctor
 .venv/bin/python -m lab.analysis.current_graph audit

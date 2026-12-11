@@ -1,5 +1,7 @@
 # Closing the final-round gap: where −0.418 loses to −0.9, and what to run (October 30, 2026)
 
+**Correction (2026-12-11).** The Round 4 rerun logged 23.75× as many evaluations (about 24×). The gain measures S2fT at four hours. Intermediate checkpoints are upper bounds, and the timing and power observations do not decompose the leader gap. See [claim ledger A4, C4, G8 and U1](../publications/preprint-202612/claim-ledger.md).
+
 Post-competition research. Submission 629 is unchanged; no Codabench action. The INIT1 campaign below was
 launched on Galvani at the human's request in this session ("feel free to on galvani run follow up exp").
 Running log: `.journal/day-review-20261011/fable-log.md`, Oct 28 13:26 onward and Oct 30 13:05.

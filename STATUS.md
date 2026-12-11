@@ -1,5 +1,20 @@
 # Current Learn2Design status
 
+## Readout as of December 11, 2026
+
+- **Competition.** Final Codabench submission 629 (S2fT) scored −0.418 in the official ten-case Round 4
+  evaluation, rank 13 of 110. The [manifest](submissions/current/manifest.json) records the artifact and historical
+  upload state. The [submitted report](technical_report/submission-20261104/report.pdf) records the entry.
+- **Post-competition.** Global40 remains the toolkit's BASE. Eight complete reskeep256 batches on the same ten
+  Round 4 cases average −0.741 at four hours of Objective time (range −0.756 to −0.723). The corresponding mean
+  is −0.724 with a fixed 600 s charge. Each batch falls between the official fourth and fifth scores in both
+  readouts. See the [claim ledger](docs/publications/preprint-202612/claim-ledger.md) for clocks and case scope.
+- **Publications.** The SPRIND embargo lifted December 11. The [December preprint plan](docs/publications/preprint-202612/plan.md)
+  tracks the VALLEY-inspired comparison and the owner's manuscript gates. Use the records below for dated campaign
+  observations.
+
+## Dated campaign entries
+
 **December 6, 09:40 Berlin — cross-cluster replicates scored (owner re-authed all clusters).** 4-h d against same-cluster BASE (CI, deeper count): Ferranti reskeep256 on lib-v6 i072 b148 −0.051 (−0.086 to −0.018) 9/10 (all runs lib-v6, sha ca079e77); Ferranti reskeep256 lib-v5 b133 −0.022 (−0.050 to +0.005) 6/10; Galvani reskeep512 b132 −0.018 (−0.054 to +0.025) 7/10; Galvani resprotect b139 −0.021 (−0.066 to +0.018) 5/10; Galvani fam1 b140 −0.039 (−0.099 to +0.018) 7/10. Every arm stays in the −0.02 to −0.06 band on every cluster; the plateau holds. Ferranti resfinal b149 still running (started late on priority).
 
 **December 6, 08:50 Berlin — lib-v6 basin splits (share metric, recorded).** Valley-change part of d against the Leonardo BASE-vs-BASE null (valley −0.007, CI lower −0.042): reskeep256 on lib-v6 b141 −0.060 (−0.105 to −0.024) and b145 −0.052 (−0.086 to −0.022) lean deeper beyond the null, b144 −0.038 does not; resfinal b147 −0.040 and b146 −0.020 do not; BASE on lib-v6 b143 −0.016, not beyond. Polish carries 0–8 % of each reskeep256-family gain: as on lib-v5 (b127), the arm's gain is mostly reaching other, deeper valleys, and the deeper library does not enlarge it. Galvani and Ferranti still unreachable from the Mac (connection timeout at 08:45), so b132, b133, b139, b140, b148, b149 remain unscored.

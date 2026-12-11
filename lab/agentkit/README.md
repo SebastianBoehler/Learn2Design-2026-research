@@ -24,20 +24,19 @@ only to the `lab` command.
 
 ## Goal
 
-The target is a lower mean best feasible loss at the official checkpoints (15 min, 1 h, 4 h) on **unseen**
-topologies. The judge is depth at **1,200 s** (owner decision, December 1): screening on the 300-s read made agents
-(HX6 block 1) and our own lab work find faster routes into the same valleys; dozens of ideas were deeper at 300 s and
-level by 1,200 s and at 4 h (b10x, fastrung, split, valleypick). **Limit of the screen (December 3 review):** BASE
-scales its schedule to the budget, so a 1,200-s screen is a 12×-compressed run, not the first 20 minutes of a 4-h
-run. It can judge budget-scaled methods only. A method that needs absolute time (a long first phase, like GS1
-global40) has no value at 1,200 s and must be compared at native 4 h (`--stage r4`, two draws) without a screen.
-No known 4-h gain calibrates the screen. The 4-h gap to the leaders (about 0.24) is unexplained: our family's floor
-sits above them ([ST1](../../docs/research/2026-11-29-st1-result.md),
-[PB1](../../docs/research/2026-11-30-pb1-result.md)), their designs are not public, and selection and schedule
-tweaks ([GX1](../../docs/research/2026-11-30-gx1-result.md), valleypick, shapepick) ended level. `bin/lab gap` prints the current state: our best method,
-global40 (GS1-G, Galvani), reaches about −0.66 at 4 h on Round 4. The leaders reach about −0.90 to −0.93, and
-asuka is already at −0.87 after 15 min. The challenge company reports internal methods below −1. Global40 has no
-full-fidelity value before its hand-over at 0.40 of the budget, so it shows nothing at 15 or 30 min.
+The target is a lower mean best feasible loss at four hours on unseen topologies. Use the earlier
+checkpoints to describe convergence. The screen's primary horizon is **1,200 s** (owner decision, December 1).
+Several HX6 block 1 and lab gains at 300 s did not persist at the primary horizon. BASE scales its schedule to
+the budget, so a 1,200-s screen compresses the schedule by 12×. Use native runs for four-hour comparisons.
+Use matched query counts to diagnose slow starts in query-based schedules.
+
+Global40 (GS1-G, Galvani, about −0.662 at four hours) is the toolkit's BASE. Eight complete reskeep256
+batches on the same ten Round 4 topologies averaged −0.741 at four hours of Objective time (range −0.756 to
+−0.723). These are repeated development draws across three clusters, using lib-v5 or lib-v6. The official
+top three scored −0.935, −0.915 and −0.904. See [STATUS](../../STATUS.md) for the readout and
+the [VALLEY paper](https://arxiv.org/abs/2612.12932) for the first-place method. `bin/lab gap` shows local
+and official curves. Check per-checkpoint coverage before comparing means. Earlier official checkpoints are
+upper bounds. Global40 starts reporting full-grid scores only after its coarse phase.
 
 ## Evaluation contract and noise
 
@@ -48,60 +47,61 @@ full-fidelity value before its hand-over at 0.40 of the budget, so it shows noth
   CT1/S2fTX flags (`--topology-seed --optimizer-seed --out --budget --k-steps 32 --commit-rows 4 --eval-equivalent
   --library assets/lib-v5.json` plus `--flags`) and writes `<out>/result.json` in the fused_runner schema.
   `lab/gx1/gx1_runner.py` shows the pattern.
-- **Stages.** There are three:
-  - `screen`: 12 development topologies (R3 c1–c5, c7–c9; fx-c1..c4), seed 1, 1,200 s.
-  - `confirm`: fresh set 4 (f4-c1..c10), seeds 1 and 2, 1,800 s. This stage is only reachable through `lab confirm`.
+- **Stages.** The comparison stages are:
+  - `screen`: 12 development topologies (R3 c1–c5, c7–c9; fx-c1..c4), default seed 1, 1,200 s.
+  - `confirm`: fresh set 4 (f4-c1..c10), seeds 1 and 2, 1,800 s. Enter through `lab confirm`.
   - `r4`: the ten official Round 4 cases with their official seeds, 14,400 s.
 
-  Each run is one Galvani A100 (GS1-G's CUDA 12 venv) on the cold official clock. Expect about 13 minutes of
-  start-up outside the budget.
+  `harvest` and `harvest2` collect four-hour endpoints on their own donor-harvest panels.
+  The toolkit defaults to Galvani A100 and also supports Leonardo A100 and Ferranti H100. Scores use local
+  Objective time. Record compilation and overhead separately when comparing with organizer runs.
 - **Value.** The value of a run is its best feasible loss at the budget on the objective clock. A failed run has no
-  value. One missing value means the batch gets no score.
-- **Control.** The control is BASE (node `i000`) on the same cases, seeds and budget. On the screen it is HX5's
-  `screen-ref`, which uses the same executed sources (checked by `lab run identity`), plus any lab BASE batches.
-- **Noise.** The noise is the HX5 null: BASE run twice on the 12 screen topologies. σ is the SD of the per-topology
-  same-code differences, currently **0.078** (`lab noise`). Before the null existed, the placeholder was GS1's
-  same-method spread of about 0.1 per case at 4 h.
+  value at its final horizon. At intermediate checkpoints the score reports available pairs and missing values.
+- **Control.** The control is BASE (node `i000`) on the same cluster, stage, budget, cases and seed keys, with the
+  same recorder setting. The unrecorded Galvani screen also uses HX5's `screen-ref`.
+- **Noise.** The default Galvani screen null reruns BASE on 12 topologies. σ is the SD of same-code differences
+  per topology, about 0.08 at 1,200 s. Read `lab noise` for the calibration and source used in a comparison.
 - **What `lab score` reports.** It reports d (method − BASE, mean over topologies), a bootstrap 95 % CI, the noise SE
   = σ/√pairs, d/SE, and the topologies won. It prints **WITHIN NOISE** when the CI contains 0 or |d| < 2 SE. With
   12 screen topologies the SE is about 0.023, so a screen effect smaller than about 0.05 is not resolved.
 - **Horizons and the pass gate** (`lab/agentkit/gate.py`, project config `score`). Without `--at`, `lab score B`
   reports the stage's **primary horizon** first (screen 1,200 s, confirm 1,800 s, r4 4 h), then the secondary reads
-  (the **300-s filter**, and 1,200 s for a confirm), then a gate and a label. The 300-s read is a cheap first filter
-  for broken or slow ideas; it is not the judge. The gate is **pass** when the idea is deeper than BASE beyond noise
+  (300 s for screen, 1,200 and 300 s for confirm, 1 h and 15 min for r4), then a gate and a label when applicable. Use the 300-s read as a cheap
+  screen filter for broken or slow ideas. The gate is **pass** when the idea is deeper than BASE beyond noise
   at the primary horizon, or when it is level there (not shallower beyond noise) and the recorded `lab basins` split
   at that horizon has its valley-change component below zero beyond the on-cluster BASE-rerun null (CI upper bound
   below 0 and the estimate below the null's interval). It is **pending** while a level idea has no basins split,
   and **fail** otherwise. An idea deeper beyond noise at 300 s but not at the primary horizon gets the label
-  **early-polish-only**: a faster route into the same valleys. `--record` writes the secondary reads first and the
-  primary last, with the gate and label on it. `--at S` still gives exactly one horizon, as before.
+  **early-polish-only**. The label records the checkpoint pattern. Inspect endpoint overlap and ancestry to test a mechanism.
+  `--record` saves secondary reads first and the primary read last, with the gate and label. `--at S` gives one horizon.
 - **Polish vs valley change.** `lab basins B [--at S] [--record]` (or `lab score B --basins`) pairs each run with
-  its BASE control and asks whether the two endpoints share a basin. Default criterion `share`: the overlap of the
-  designs' hard-side carrier-power shares per component (ST1 diagnostics, CPU, ~10 s per endpoint, cached in
-  `data/lab/diag/`) is at least 0.5. ST1's known same-routing arms overlap 0.70-0.99 with their starts; the older
+  its BASE control and compares endpoint routes. The default `auto` uses `share` when diagnostics are available
+  and falls back to parameter distance otherwise. The `share` criterion labels a pair as the same route when
+  overlap of per-component hard-side carrier-power shares is at least 0.5 (ST1 diagnostics cached in
+  `data/lab/diag/`). ST1's known same-routing arms overlap 0.70-0.99 with their starts; the older
   `route` rule (family + legs > 1 MW) flips on 3/10 pure-polish pairs, and unit distance < 0.05 never holds even for
   BASE against its own rerun. d splits additively into polish (same basin) + valley change (to a deeper or a
-  shallower valley), with bootstrap CIs over topologies, next to the same split of the HX5 BASE-rerun null
-  (`lab basins --null`). Basins come from the budget endpoints (the only saved design), also with `--at`.
+  shallower valley), with bootstrap CIs over topologies. The tool shows a matched BASE-rerun null when available
+  (`lab basins --null`). This diagnostic uses budget endpoints, including with `--at`.
   `--record` puts the split on the node (`idea tree`) together with the null's valley-change component, which the
   pass gate reads; `lab review` warns `gain-mostly-polish` when polish carries most of a gain, and notes when valley
   changes do.
 - **Horizons.** A 1,200-s screen does not settle 4 h, and a 300-s read does not settle 1,200 s. Use `lab convergence`
-  to see whether runs were still improving at their end. The `r4` stage is for finalists only (after a read
-  confirm), with **two draws per case**: one draw per case resolves differences of about 0.06, two resolve about
-  0.03 ([GX1](../../docs/research/2026-11-30-gx1-result.md)). The toolkit's r4 stage runs the official seeds (one
-  draw); a second draw needs a runner with draw seeds (`lab/gx1/gx1_runner.py` shows the pattern) and a matching
-  BASE draw.
+  to see whether runs were still improving at their end. Use `r4` for native four-hour comparisons when authorized,
+  including methods the screen cannot judge. The default r4 stage runs the official seeds. Repeating those seeds
+  measures run variability; for new optimizer-seed draws, record the seeds in the runner and match the controls.
 
 ## Guardrails (enforced by the tool)
 
 - **Galvani share.** Runs enter Slurm only while our running Galvani jobs (all campaigns) plus lab jobs pending in
-  Slurm stay ≤ 36, and lab's own pending-or-running jobs stay ≤ `LAB_MAX` (16). The rest wait in the local queue.
+  Slurm stay within `galvani.running_cap_all_campaigns` (36), and lab's own pending-or-running jobs stay
+  within `galvani.lab_max_inflight` (34 in the checked-in config). The rest wait in the local queue.
   `lab run status` moves queued runs in when there is room. Other campaigns (GX1, HX5, ST2, GM1) share the 36.
 - **Only our own jobs.** The tool queries and pulls only job IDs recorded in `fused2/data/lab/runs.jsonl`. It never
   cancels a released job, and it never uses or touches HV1, `r11e*`, `fusion-fulltargets045` or other users' jobs.
-- **Submission control plane.** Every job goes through `lab/agentkit/galvani/submit.sh`: held submit with a nonce, a
-  no-clobber ledger, `scontrol` verification, then release of that job only (`docs/operations/mlcloud.md`).
+- **Submission control plane.** Galvani uses `lab/agentkit/galvani/submit.sh`. Leonardo and Ferranti use
+  `lab/agentkit/slurm/submit.sh`. Both scripts submit held jobs with a nonce, keep a no-clobber ledger, verify the job
+  with `scontrol` and release that job only (`docs/operations/mlcloud.md`).
 - **Source identity.** Every run records its method sha256, git commit and diff hash, and the remote source
   identity. Methods are staged content-addressed (`methods/<sha12>-<name>`).
 - **GPU accounting.** GPU-h (Slurm elapsed × 1 GPU) go to `fused2/data/lab/gpu_ledger_<cluster>.json` (Galvani and
@@ -119,7 +119,8 @@ full-fidelity value before its hand-over at 0.40 of the budget, so it shows noth
   at 1,200 s (or `--force` with a logged reason); a gain seen only at the 300-s filter does not qualify. Every
   request is logged in the tree before anything is submitted. `lab confirm iNNN --read` scores at 1,800 s with
   1,200 s and 300 s beside it.
-- **No Codabench.** Never touch Codabench. (The SPRIND embargo lifted on 2026-12-11; the repository is public.)
+- **Submission authority.** Use the toolkit for authorized cluster work. Codabench changes require separate
+  approval under [AGENTS.md](../../AGENTS.md).
 
 ## Archived search microscope
 
@@ -153,7 +154,7 @@ that the current archive lacks. The microscope makes no scheduler calls.
 
   It ends with a recommendation: **DIVERGE** (draft in an untried family, research it first, prefer ideas that
   change starts or structure), **CHECK** (a level node without a basins split: run `lab basins --record`) and/or
-  **DEEPEN** (confirm a node that passes the gate; four hours only after a read confirm, two draws per case). These
+  **DEEPEN** (confirm a node that passes the gate when that screen fits the method). These
   are advice, not blocks. Only the cluster caps and the confirm/holdout limits (with the gate) are enforced.
 
 ## The loop
@@ -163,8 +164,8 @@ that the current archive lacks. The microscope makes no scheduler calls.
    you use with `lab lit add`.
 2. **Propose.** Run `lab idea new "<title>" --hypothesis "<falsifiable claim>" --family <f> [--family <g>]
    [--parent iNNN] --method <file> --lit L00k`. If no family fits, add one with `lab family add <name> --desc ...`.
-3. **Run.** Use `lab run submit iNNN [--cases ...] [--seeds 1,2] [--stage screen|r4]`. Try `--dry-run` first.
-   Start with a few cases to catch crashes, then run the full screen.
+3. **Run.** For authorized batches use `lab run submit iNNN [--cases ...] [--stage screen|r4]`. Try `--dry-run`
+   first. Use `--seeds 1,2` for extra screen seeds. Smoke-test a few cases before running the planned panel.
 4. **Wait.** Call `lab run status` (it also pumps the queue) and `lab budget`. A screen run takes about 35 min of
    wall time once it starts.
 5. **Score.** Run `lab run pull --batch B`, then `lab score B --record` (1,200 s primary, 300-s filter, gate and
@@ -190,5 +191,5 @@ that the current archive lacks. The microscope makes no scheduler calls.
 | GPU ledger, source identity | `.../data/lab/gpu_ledger_galvani.json`, `.../data/lab/galvani-source-identity.json` |
 | remote root | Galvani `/mnt/lustre/work/gehler/gfh527/learn2design/sb/lab` |
 
-Commit your node's method file and the `data/lab/` files after each decision, and push to `origin` (the public research repo). Never
-`git stash` or reset in this shared checkout.
+Record the method and decision in the toolkit. Follow [AGENTS.md](../../AGENTS.md) for authorized pushes
+to `origin`. Never `git stash` or reset in this shared checkout.

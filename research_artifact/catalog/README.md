@@ -2,9 +2,10 @@
 
 `experiments.json` records historical campaign decisions and evidence pointers.
 Its status strings are not live scheduler observations or permanent restrictions
-on which algorithms may be researched. `STATUS.md` is the current entry point.
+on which algorithms may be researched. Start with the [current readout](../../STATUS.md) for the final
+submission and later results.
 
-`current_campaigns.json` is the living overlay for post-snapshot campaigns. Each
+`current_campaigns.json` is the overlay for campaigns registered after the frozen snapshot. Each
 record binds its state and decision to a source fingerprint, protocol, result or
 status record, local receipt paths, and reproduction scope. Add lineage edges
 only when the preregistration or result record supports them. Run
@@ -35,12 +36,13 @@ See [research approach](../../docs/agents/research-approach.md).
 For the connection to living scientific records and agentic reproducibility,
 see the [Wang et al. citation note](../../docs/research/2026-10-17-living-scientific-records.md).
 It maps the paper's accessible abstract to our artifact structure and distinguishes
-local retention from a verified complete public release.
+local retention from the contents of the public repository. Some receipts point into local `run_data/` or
+`.journal/`; use the recorded reproduction scope to see which checks can run from a public clone.
 
 For agent evaluation on verifiable physics calculations, see the
 [TheoPhysEval reading note](../../docs/research/2026-10-18-theophyseval.md).
 It separates calculation success from research judgment and optimizer performance.
-# October 8 updated overview
+## October 8 historical overview
 
 The [full chart report](../../output/pdf/Learn2Design-overview-20261008-full.pdf) and
 [evidence summary](../../docs/research/overview-20261008-full.md) use local evidence

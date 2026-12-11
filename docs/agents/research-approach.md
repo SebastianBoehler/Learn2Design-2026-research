@@ -1,6 +1,6 @@
 # Research approach
 
-Revised October 10, 2026. `STATUS.md` holds current operational state and
+Revised December 11, 2026. `STATUS.md` holds current operational state and
 submission decisions. This guide holds reusable reasoning; dated reports and
 original gate outcomes remain historical evidence.
 
@@ -203,12 +203,13 @@ Keep mechanics admission separate from the full-budget performance question.
 Architectural comparisons may change several components; attributing a gain to one
 component requires a suitable intervention, not just a plausible explanation.
 
-**S is submission 213**, identified by `submissions/history/submission-213.json`.
-The current submitted artifact is N (449, the regular-module rebuild of 366), identified by
-`submissions/current/manifest.json`; method letters retain their original campaign identity.
-Qualify reused method letters by campaign/source. For a replacement decision,
-compare the complete candidate with S and any stronger complete reference relevant
-to the claim. Reproduce strong external baselines early, with attribution.
+Submission 629 (S2fT) is the final submitted artifact. The
+[artifact manifest](../../submissions/current/manifest.json) records its upload state at the time.
+Use the [final result](../../STATUS.md) for the organizer's evaluation. S (213) and
+N (449, the regular-module rebuild of 366) retain their historical campaign identities.
+Name the executed source for reused method letters. For a replacement decision,
+compare the complete candidate with the strongest complete reference relevant to
+the claim. Reproduce strong external baselines early, with attribution.
 
 Reuse comparable controls: same topology/base, seeds, horizon and materially
 comparable runtime. Rerun or replicate when it answers a variance or comparability
@@ -269,14 +270,15 @@ do not establish the hidden sampling law or predict leaderboard rank.
   budget-scaled method is a compressed run, not a prefix of the long one. BASE switches fidelity at half the
   remaining time and anneals over the rest, so a 1,200-s screen ends annealed near −0.62 while the native 4-h run
   posts its first full-grid value near 2,920 s. Policies that need absolute time score "none" or "fail" there,
-  including GS1 global40, the one confirmed 4-h gain. Calibrate a screen on a known long-horizon positive before
+  including GS1 global40, the toolkit's four-hour BASE. Calibrate a screen on a known long-horizon positive before
   using it as a gate, and test slow-start families at native length. On all ten ST1 Round 4 endpoints a block of
   3–8 mirrors below 0.1 kg carries +1.45 to +3.20 of loss through signal transfer at unchanged power caps; check
   a constructed start for that response (in-bounds mass ablation) before judging its class. State squeezing
   results per design: the stock objective propagates squeezing, and our deep designs are decoupled from it.
-  No release contains the leaders' parameter vectors, optimiser or private work. Their public checkpoints are
-  upper bounds; seament logs about as many evaluations as we do. Do not attribute their depth to a prior, an
-  optimiser or a design family.
+  The organizer release contains scores and checkpoint upper bounds. First place now describes its
+  saddle-free quasi-Newton search and offline-refined donors in the [VALLEY paper](https://arxiv.org/abs/2612.12932).
+  Use the paper's ablations for claims about its pipeline. The released scores alone cannot identify the
+  other leaders' methods or optical designs.
 
 - [December 2 fixed-state replay panel](../../.journal/2026-12-02-deeper-search/overnight/overnight.md):
   repeat the whole continuation before judging a shortlist by canonical row outcomes. In three
@@ -335,21 +337,22 @@ do not establish the hidden sampling law or predict leaderboard rank.
   circulator interferometers read out through a second circulator; injected squeezing is
   decoupled for this class (20 dB changes <1e-6) and quantum noise is ≥85% of every band, so
   squeezing and laser-noise symmetry do not help this class (classes with a coupled squeezer route are a separate
-  question; see the December 3 lesson above). The official
-  H100 evaluates only ≈10% more than our A100 per 4 h (official Round 3 counts), so A100
-  results transfer directly. Statistically, a two-seed Round 3 contrast of −0.079 (SE 0.051)
+  question; see the December 3 lesson above). That Round 3 comparison found about 10% more evaluations
+  on the official H100 than in the A100 runs it compared. Pair on the same cluster for small effects and
+  qualify deployment on the target hardware. Statistically, a two-seed Round 3 contrast of −0.079 (SE 0.051)
   replaced a one-seed −0.169; keep two seeds and an outcome-blind cohort before calling a jump.
 
-- [Final-round gap (Oct 30)](../research/2026-10-30-final-round-gap.md): the Round 4 leaders reach about −0.9 on every
-  topology, one of them with an evaluation count like ours by 60–120 min; 22× our evaluations closes only about a quarter
-  of our 0.52 gap. Throughput is secondary. Reaching our own deep basin sooner does not close the gap either: the
-  remaining ~0.24 at 4 h is unexplained: our family's floor sits above the leaders (ST1), and their designs are not
-  public. Re-selecting among the same donors has not closed it.
+- [Final-round gap (Oct 30)](../research/2026-10-30-final-round-gap.md): for submitted S2fT on the ten Round 4
+  cases, the Ferranti H100 rerun logs about 24× as many evaluations and closes about a quarter of the 0.516 gap
+  to first at four hours. This measures the submitted Adam-based method at its four-hour horizon. Second and
+  third place were already below our final mean at the 15-minute checkpoint. First place's displayed mean
+  moves from −0.042 at 15 minutes to −0.920 at two hours and −0.935 at four hours. Compare published early
+  checkpoints as upper bounds and test speed separately for other optimizers and horizons.
 
 - [GM1 generative starts (Nov 29)](../research/2026-11-29-gm1-result.md): a flow-matching model trained on our ~120
   orbits of solved designs reproduces the lock and per-role values but not the joint operating points that descend; at
-  equal count its starts are clearly shallower than transplants (best +0.13, 0/10). Samples cannot replace or extend the
-  library without donor-conditioned generation (filling a transplant's mismatched cells) or far more data per family.
+  equal count its starts are shallower than transplants (best +0.13, 0/10 in the tested short screen). Donor-conditioned
+  generation and more data per family remain untested alternatives.
 
 - [R12 start-pool screens (Dec 1)](../../.journal/day-review-20261011/fused2/data/lab/ideas.jsonl): on 12 paired
   Leonardo topologies, prioritizing topology-similar donors (`b085`) changed 20-minute loss by +0.004
@@ -364,10 +367,10 @@ do not establish the hidden sampling law or predict leaderboard rank.
   candidate uses an evaluation recorder, compare loss and basin changes against recorded BASE. A basin-based
   pass requires an overlapping, same-setting BASE rerun.
 
-- [Polish vs valley change (Nov 29)](../research/2026-11-29-landscape-atlas.md): finer checks and more steps polish the
-  basin a run is already in; they do not move it to a deeper one. Read any gain with `lab basins` (same-basin polish
-  versus valley change, power-share overlap). ffres's 300-s lead (−0.148) is mostly earlier polish and fades by 1,200 s;
-  a method aimed at global search must show valley changes to deeper basins, not only depth.
+- [Polish vs valley change (Nov 29)](../research/2026-11-29-landscape-atlas.md): use `lab basins` to split paired gains by
+  endpoint power-share overlap. ffres's 300-s lead (−0.148) fades by 1,200 s. The endpoint split does not trace
+  which row won or establish that a full-grid check can only polish. Test the selection cut on matched candidate
+  states with identities recorded at handover.
 
 - [Landscape atlas (Nov 29–30)](../research/2026-11-29-landscape-atlas.md): on 698 endpoints over 70 topologies, about
   7.5 power-route basins per topology; the deepest holds a third of runs and 87 % of basins were reached by one run only;
@@ -380,7 +383,7 @@ do not establish the hidden sampling law or predict leaderboard rank.
   runs per arm, one run's final valley is mostly chance. BASE rerun with the same seed on another cluster shares the
   valley on 3/10 cases, and split or b10x shares one with BASE in 14/40 pairs, so compare valley outcomes over
   replicates, not single runs. Runs often reach the deepest known valley and leave it (9 of 40 runs; 30/40 commits
-  hold it), so the lever is keeping a found deep valley, not finding it. A design's spectral shape (lf minus its mean)
+  hold it), so retaining a deep state is one lever to test in that pipeline. A design's spectral shape (lf minus its mean)
   predicts its gap to its topology's best from other topologies' designs (ρ 0.41–0.70 against a null near 0), which
   is a cross-topology signal a learned prior could use. Power shares via a jitted `power_report` cost 0.04 s per
   design (`lab/analysis/an1_share.py`).
@@ -418,14 +421,14 @@ do not establish the hidden sampling law or predict leaderboard rank.
   ([GX1](../research/2026-11-30-gx1-result.md)). The toolkit now reports 1,200 s first (1,800 s for confirms), keeps
   300 s as a cheap filter, labels 300-s-only gains `early-polish-only`, and passes an idea only when it is deeper
   beyond noise at 1,200 s or level there with `lab basins` valley changes leaning deeper beyond the BASE-rerun null
-  (`lab/agentkit/gate.py`). That gate applies to budget-scaled methods only: it has no known 4-h positive behind it,
-  and none of 34 recorded 1,200-s scores was deeper beyond noise. A method that needs absolute time goes straight to
-  a native 4-h pair. Four hours takes two draws per case: one draw resolves about 0.06, two about 0.03 (GX1). Our
-  plateau is the floor of our power-limited family ([ST1](../research/2026-11-29-st1-result.md)), and relaxing the
-  limits does not reveal a deeper one within an hour ([PB1](../research/2026-11-30-pb1-result.md)). DX1 tested
-  heavy-mass templates with a stale-state power projection and says nothing about other constructed starts.
-  Selection and schedule tweaks at native 4 h (GX1's commit timing, power term and split; b10x; lab split) left
-  the result level.
+  (`lab/agentkit/gate.py`). None of the 34 screens counted on December 3 went deeper beyond noise. Use
+  that gate for the tested budget-scaled schedules. Compare four-hour results at native length. For query-based
+  schedules, matched query counts can diagnose slow starts. Use repeated draws and matching controls for small effects.
+  ST1's frozen ten-design panel with the tested Adam polish gained 0.042 at nominal caps in 150 minutes.
+  Doubling the caps improved the same panel under relaxed feasibility. PB1's separate power-release experiment
+  and DX1's heavy-mass templates bound only their tested continuations. Mapping an optimizer-independent floor
+  requires other steps and other starts. GX1 commit timing, power term, split and b10x ended level at native four
+  hours. Later reskeep256 repeats reached deeper four-hour means than their same-cluster BASE controls.
 
 - [DM1 skeleton flips (Oct 30)](../research/2026-10-30-dm1-result.md): from our 20 deepest designs, single discrete
   flips (mirror, mass, length, laser, squeezer) with a 300-step re-solve match equal-cost polish (−0.015, CI −0.038 to
@@ -440,7 +443,7 @@ do not establish the hidden sampling law or predict leaderboard rank.
 - [DM2 block rebuilds and TS1 typed starts (Oct 31)](../research/2026-10-31-dm2-ts1-result.md): rebuilding a whole
   cell or port (random or same-type transplant, 600-step re-solve) beats equal-cost polish only slightly (−0.014, CI
   −0.031 to −0.001), never hurts, and equals single flips; gains sit on unfinished designs and are mostly boundary
-  ports, and −0.817 stays our ceiling. Moving a unit to a same-type position without its connecting spaces makes
+  ports, and these arms did not beat the tested panel's −0.817 endpoint. Moving a unit to a same-type position without its connecting spaces makes
   transplant starts clearly worse (+0.26 best merit at 1500 steps), so keep positional transplants. Local structure
   moves are a finishing tool for chains that lock shallow; reaching −0.9 needs a new source of structure.
 
@@ -488,15 +491,14 @@ do not establish the hidden sampling law or predict leaderboard rank.
   topology do not create the structure that transplants carry, so a new structure source has to put structure into
   the start itself.
 
-- [PF0 power census (Nov 1)](../research/2026-11-01-pf1-design.md): library endpoints are phase-locked (81 % of
-  tunings within 0.01° of a multiple of 180°), routed (every one has at least two arms above 3 MW, 16 of 20 in series
-  through a directional beamsplitter) and close to bang-bang; NC1 and GC1 finals are none of these (3–4 % resonant,
-  no series pair). In the sigmoid parametrisation Adam cannot find a lock hundredths of a degree wide from a mid-range
-  tuning, so a physics-built start has to write the lock in. Routing to megawatt arms works on R3 c2 only once the
-  tunings are resonant. [PF1 (Nov 2)](../research/2026-11-02-pf1-result.md): setting every tuning of NC1's power
+- [PF0 power census (Nov 1)](../research/2026-11-01-pf1-design.md): 81 % of tunings in 20 selected library
+  designs were within 0.01° of a multiple of 180°. Each design carries at least two arms above 3 MW; 16 have
+  a series pair through a directional beamsplitter. The 180° grid is a census convention and a mirror phase
+  period. Ordinary beamsplitter reflected phase depends on incidence angle. In the tested sigmoid-Adam starts,
+  starting near resonance helped recover megawatt routing, including on R3 c2. Copying carries a phase prior
+  onto the changed topology. Feasibility and the coupled operating point still need to be established. [PF1 (Nov 2)](../research/2026-11-02-pf1-result.md): setting every tuning of NC1's power
   starts to resonance closes 0.68 (CI 0.60 to 0.76) of their gap to library transplants at 1500 steps on 20/20
-  targets; a written-in series chain and a routing stage add nothing detectable. Start any library-free UIFO method
-  from resonant tunings. Routing follows the lock: resonant finals carry megawatt series arms like the library's
+  targets; a written-in series chain and a routing stage add nothing detectable. Use resonant tunings as a control for new library-free starts. Routing follows the lock: resonant finals carry megawatt series arms like the library's
   (2.2 legs above 3 MW, series pair in 90 %). The remaining 0.4 is a population effect (library 8th best below 0 on 19/20 targets,
   resonant 8th best +0.17 to +0.37 everywhere), not lock or routing.
   [PZ1 (Nov 4)](../research/2026-11-04-pz1-result.md): the lock must be written in and held at the bound. A log chart
@@ -513,15 +515,17 @@ do not establish the hidden sampling law or predict leaderboard rank.
   [H2H (Nov 5)](../research/2026-11-05-h2h-result.md): at the official four hours on the ten Round 4 seeds, resonant
   starts without a library trail S2fTX by 0.41 (CI 0.25 to 0.56, 0/10), and giving 8 chains to resonant natives
   costs 0.06. S2fTX itself trails seament by 0.38 (0/10). 1500-step start effects do not predict four-hour depth
-  here; the gap to rank 1 is in the main loop, not the start.
+  in this comparison. The starts and main loop can both contribute to the remaining gap. VALLEY's published
+  ablations show gains from its step, refined library and multi-lane search within its own pipeline.
 
 - [HX1 agent search (Nov 27)](../research/2026-11-26-hx1-result.md): 40 agent-written search methods (two arms, one
   with assigned families and a stagnation switch) all converged on the lock plus a successive-halving race over
   library transplants; assigned families widened coverage (12 vs 4 families) but none outside that recipe competed.
-  Coarse 5–10-point frequency grids track the 50-point merit (correlation 0.999 on locked transplants) and make a
-  cheap screen: the best method (10-frequency racing) is 0.14 deeper than S2fTX at 30 minutes on the Round 4 seeds,
-  level with seament and still 0.42 behind asuka. Use coarse grids for screening; do not expect method search alone to
-  reach the leaders' 15-minute depth.
+  Coarse grids sample the same band on their own grids. The shallow feasible transplant check gives strong
+  rank agreement, while the deep endpoint diagnostic finds coarse winners as low as ranks 20–22 on the full grid.
+  HX1's 10-frequency entry was 0.14 deeper than S2fTX at 30 minutes on Round 4. Its displayed value was close to
+  seament's published upper bound and 0.42 above asuka's. Check feasible top-k recall before using a coarse
+  ranking to cut near-converged lanes.
 
 - [Leonardo qualification (Oct 31)](../research/2026-10-31-leonardo-qualification.md): Leonardo computes the same
   objective (step-0 merits equal to 2e-9), but CUDA 12 and 13 builds round differently and optimisation amplifies it,
