@@ -1,0 +1,251 @@
+"""Research runner for a paper-based, VALLEY-inspired Learn2Design pilot."""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import sys
+from time import perf_counter
+
+if not __package__:  # Lab runner methods are also launched by script path.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+import jax
+import numpy as np
+
+from lab.valley.evaluator import Evaluator, chunk_limit, make_objective
+from lab.valley.lanes import Allocation, Lane, Sample
+from lab.valley.starts import FUSED, SYMMETRY, make_starts, pair_key
+from lab.valley.step import ADAM_LRS, ADAM_MODES, AdamStep, ValleyStep
+
+
+def scalar(value):
+    return float(value) if value is not None and np.isfinite(value) else None
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def parse_rungs(value):
+    if value == "none":
+        return ()
+    values = tuple(map(int, value.split(",")))
+    if not values or values[0] <= 0 or tuple(sorted(set(values))) != values:
+        raise argparse.ArgumentTypeError("rungs must be increasing positive integers, or 'none'")
+    return values
+
+
+def parser():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--topology-seed", type=int, required=True)
+    p.add_argument("--optimizer-seed", type=int, required=True)
+    p.add_argument("--budget", type=float, required=True, help="seconds on the scored Objective clock")
+    p.add_argument("--max-evals", type=int, help="maximum number of Objective rows, including starts and probes")
+    p.add_argument("--out", type=Path, required=True, help="directory for result.json and queries.jsonl")
+    p.add_argument("--library", type=Path, default=FUSED / "data/assets/lib-v6.json",
+                   help="named donor JSON or public dataset.h5")
+    p.add_argument("--step", choices=("valley", "adam"), default="valley")
+    p.add_argument("--core", choices=("reference", "difo"), default="reference")
+    p.add_argument("--nfreq", type=int, choices=(50, 10), default=50)
+    p.add_argument("--lanes", type=int, default=48)
+    p.add_argument("--chunk", type=int, help="defaults to 4 on macOS CPU and 12 elsewhere")
+    p.add_argument("--eig-update", choices=("secular", "fresh"), default="secular")
+    p.add_argument("--rungs", type=parse_rungs, default=(500, 1000, 2000, 4000))
+    p.add_argument("--finalist-queries", type=int, default=0,
+                   help="per-lane cap; 0 (default) runs finalists to the clock, which gave ~20k on the paper's H100")
+    p.add_argument("--finalist-queries-mode", choices=("total", "additional"), default="total")
+    p.add_argument("--roughness-scatter", type=float, default=3e-8, help="0 disables roughness probes")
+    p.add_argument("--beamsplitter-gamma", type=float, default=np.sqrt(2.))
+    p.add_argument("--penalty-weight", type=float, default=1.)
+    p.add_argument("--allow-target-donor", action="store_true",
+                   help="keep the target's own D4 orbit in the donor pool (leaks on library topologies)")
+    p.add_argument("--adam-lr", type=float, default=ADAM_LRS[1], help=f"development grid {ADAM_LRS}; default 0.01")
+    p.add_argument("--adam-clip", type=float, default=1., help="global gradient norm before moment update")
+    p.add_argument("--adam-mode", choices=ADAM_MODES, default="plain",
+                   help="plain: Adam moves on every finite trial; trust: inside VALLEY's acceptance and radius")
+    p.add_argument("--k-steps", type=int, default=32, help=argparse.SUPPRESS)
+    p.add_argument("--commit-rows", type=int, default=4, help=argparse.SUPPRESS)
+    p.add_argument("--eval-equivalent", action="store_true", help=argparse.SUPPRESS)
+    return p
+
+
+class Run:
+    def __init__(self, args, result):
+        self.args, self.result = args, result
+        self.obj = self.chart = None
+        self.lanes = []
+        self.evaluated = self.batches = 0
+        self.setup_s = self.scored_wall = 0.
+        self.best = None
+        self.timing = dict(evaluator_seconds=0., optimizer_seconds=0., chart_seconds=0., compilation_seconds=0.)
+        self.phase_log = result["phase_log"]
+        self.curve, self.curve_queries = result["curve"], result["curve_queries"]
+
+    def setup(self):
+        started = perf_counter()
+        a = self.args
+        self.obj, core = make_objective(a.topology_seed, a.core, a.nfreq, a.budget, a.max_evals, a.penalty_weight)
+        self.evaluator = Evaluator(self.obj, a.beamsplitter_gamma)
+        self.chart = self.evaluator.chart
+        target = self.obj._problem.topology_string
+        pairs = self.obj.optimization_pairs
+        starts, lineage, library = make_starts(a.library, target, pairs, self.obj.bounds, a.lanes,
+                                               not a.allow_target_donor)
+        ids = np.random.SeedSequence(a.optimizer_seed).spawn(a.lanes)
+        coordinates = self.chart.inverse(starts)
+        for i, (y, seed) in enumerate(zip(coordinates, ids, strict=True)):
+            step = ValleyStep(len(y), a.eig_update) if a.step == "valley" else AdamStep(len(y), a.adam_lr, a.adam_clip, a.adam_mode)
+            self.lanes.append(Lane(i, y, step, np.random.default_rng(seed), a.roughness_scatter))
+        self.result.update(core=core, library=library, topology=target, donors=lineage,
+                           optimization_keys=list(map(pair_key, pairs)), devices=[str(d) for d in jax.devices()],
+                           initial_y_sha256=hashlib.sha256(coordinates.tobytes()).hexdigest())
+        self.allocation = Allocation(self.lanes, a.rungs, a.finalist_queries, a.finalist_queries_mode)
+        self.setup_s = perf_counter() - started
+
+    def execute(self, log):
+        obj = self.obj
+        started = perf_counter()
+        obj.start_logging()
+        try:
+            self.phase_log.append(dict(phase="starts", t=0., lanes=len(self.lanes)))
+            while self.allocation.active and not obj.budget_exceeded:
+                active = self.allocation.active
+                for offset in range(0, len(active), self.args.chunk):
+                    if obj.budget_exceeded:
+                        break
+                    lanes = active[offset:offset + self.args.chunk]
+                    if self.args.max_evals is not None:
+                        lanes = lanes[:obj.evals_left]
+                    self.query(lanes, log)
+                self.phase_log.extend(self.allocation.advance(obj.time_elapsed))
+        finally:
+            self.scored_wall = perf_counter() - started
+            self.phase_log.append(dict(phase="return", t=obj.time_elapsed))
+
+    def query(self, lanes, log):
+        start = perf_counter()
+        proposals = [lane.propose() for lane in lanes]
+        coordinates = np.stack([query.y for query in proposals])
+        proposal_seconds = perf_counter() - start
+        batch = self.evaluator.evaluate(coordinates)
+        self.evaluated += len(lanes)
+        self.batches += 1
+        self.timing["evaluator_seconds"] += batch.evaluation_seconds
+        self.timing["chart_seconds"] += batch.chart_seconds
+        self.timing["compilation_seconds"] += batch.compilation_seconds
+        self.timing["optimizer_seconds"] += proposal_seconds
+        for i, (lane, query) in enumerate(zip(lanes, proposals, strict=True)):
+            row = self.evaluated - len(lanes) + i + 1
+            sample = Sample(batch.bounded[i], float(batch.losses[i]), batch.gradients[i],
+                            float(batch.sensitivity[i]), float(batch.penalties[i]), bool(batch.feasible[i]))
+            start = perf_counter()
+            logged = batch.logged_at is not None
+            accepted, rho = lane.consume(query, sample, row) if logged else (None, None)
+            algebra = perf_counter() - start
+            self.timing["optimizer_seconds"] += algebra
+            if logged and lane.best_query == row and lane.best_loss < (self.best.sensitivity if self.best else np.inf):
+                self.best = sample
+                # A batch completes on one Objective timestamp. The query
+                # curve uses the row's stable position within that batch.
+                self.curve.append([batch.logged_at, sample.sensitivity])
+                self.curve_queries.append([row, sample.sensitivity])
+            count = len(lanes)
+            record = dict(query=row, lane=lane.number, lane_queries=lane.queries, batch=self.batches,
+                          phase=query.kind, scored=logged, objective_seconds=batch.logged_at,
+                          returned_seconds=batch.elapsed,
+                          evaluator_seconds=batch.evaluation_seconds / count,
+                          chart_seconds=batch.chart_seconds / count,
+                          compilation_seconds=batch.compilation_seconds / count,
+                          optimizer_seconds=proposal_seconds / count + algebra,
+                          loss=scalar(sample.loss), sensitivity=scalar(sample.sensitivity),
+                          penalty=scalar(sample.penalty), feasible=sample.feasible, accepted=accepted,
+                          rho=scalar(rho), radius=lane.radius, best=scalar(self.best.sensitivity if self.best else None))
+            log.write(json.dumps(record, allow_nan=False) + "\n")
+
+    def finish(self, error):
+        r = self.result
+        counted = self.obj.eval_count if self.obj is not None else 0
+        endpoints = []
+        for lane in self.lanes:
+            final = lane.current
+            best = lane.best
+            if final is None:
+                unqueried = np.asarray(self.chart.forward(lane.y)).tolist()
+            endpoints.append(dict(
+                lane=lane.number, state=lane.state, queries=lane.queries, trials=lane.trials, probes=lane.probes,
+                rejected=lane.rejections, radius=lane.radius, final_loss=scalar(final.loss) if final else None,
+                final_feasible=final.feasible if final else None,
+                final_bounded=final.x.tolist() if final else unqueried,
+                best_query=lane.best_query, best_loss=scalar(lane.best_loss),
+                best_bounded=best.x.tolist() if best else None))
+        if error is None and counted != sum(lane.queries for lane in self.lanes):
+            error = "Objective and lane query accounting disagree"
+        if error is None and self.best is None:
+            error = "no finite feasible evaluation"
+        r.update(status="failed" if error else "success", error=error, finished_utc=now(),
+                 best=self.best.sensitivity if self.best else None,
+                 best_bounded=self.best.x.tolist() if self.best else None,
+                 eval_count=counted, log_call_count=self.obj.log_call_count if self.obj else 0,
+                 evaluations_total=self.evaluated, lanes=endpoints, setup_seconds=self.setup_s,
+                 objective_seconds_at_return=self.scored_wall, timing=self.timing,
+                 evals_per_second=self.evaluated / max(self.scored_wall, 1e-9))
+
+
+def label(path, root):
+    """Repo-relative name of a hashed source; absolute outside the tree (cluster engine trees)."""
+    path = path.resolve()
+    return str(path.relative_to(root)) if path.is_relative_to(root) else str(path)
+
+
+def main(argv=None):
+    p = parser()
+    a = p.parse_args(argv)
+    max_chunk = chunk_limit()
+    if a.chunk is None:
+        a.chunk = max_chunk
+    if not (a.budget > 0 and np.isfinite(a.budget) and a.optimizer_seed >= 0 and
+            1 <= a.lanes <= 48 and 1 <= a.chunk <= max_chunk and
+            (a.max_evals is None or a.max_evals >= 1) and a.finalist_queries >= 0):
+        p.error(f"require positive finite budget, nonnegative optimizer seed, 1–48 lanes and 1–{max_chunk} rows per call")
+    if min(a.roughness_scatter, a.penalty_weight) < 0 or min(a.adam_lr, a.adam_clip) <= 0 or not np.isfinite(
+        [a.roughness_scatter, a.penalty_weight, a.adam_lr, a.adam_clip, a.beamsplitter_gamma]
+    ).all():
+        p.error("roughness scatter and penalty weight must be nonnegative; Adam LR and clip must be positive")
+    if (a.k_steps, a.commit_rows) != (32, 4):
+        p.error("--k-steps and --commit-rows accept only the standard agentkit runner values")
+    a.out.mkdir(parents=True, exist_ok=True)
+    result_path = a.out / "result.json"
+    if result_path.exists():
+        p.error(f"{result_path} already exists")
+    sources = [*sorted(Path(__file__).parent.glob("*.py")), SYMMETRY]
+    root = Path(__file__).resolve().parents[2]
+    result = dict(schema="learn2design.valley-inspired.v1", task=a.out.name, topology_seed=a.topology_seed,
+                  optimizer_seed=a.optimizer_seed, optimizer=a.step, budget=a.budget, started_utc=now(),
+                  phase_log=[], curve=[], curve_queries=[], adam_lr_grid=ADAM_LRS,
+                  config={k: str(v) if isinstance(v, Path) else v for k, v in vars(a).items()},
+                  sources_sha256={label(path, root): hashlib.sha256(path.read_bytes()).hexdigest()
+                                  for path in sources})
+    run = Run(a, result)
+    started = perf_counter()
+    error = None
+    try:
+        with (a.out / "queries.jsonl").open("x", buffering=1) as log:
+            run.setup()
+            run.execute(log)
+    except BaseException as exc:
+        error = f"{type(exc).__name__}: {exc}"
+        raise
+    finally:
+        run.finish(error)
+        result["wall_seconds"] = perf_counter() - started
+        with result_path.open("x") as handle:
+            json.dump(result, handle, allow_nan=False, default=str)
+        print(json.dumps({key: result[key] for key in ("status", "best", "eval_count", "timing", "error")}), flush=True)
+    return int(result["status"] != "success")
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
