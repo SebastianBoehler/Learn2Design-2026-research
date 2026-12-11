@@ -102,15 +102,16 @@ Voyager's); below zero beats Voyager. Schematic.}
 
 \section{Why starting from solved designs works: resonance locks}\label{sec:why}
 A cavity in these designs is only useful on resonance, and the resonance is narrow. The 2\,kW limit on uncoated optics
-bounds the transmission of a coupler in front of a 3.5\,MW arm, which limits the arm's linewidth to about 7\,Hz; in
-tuning, the lock is less than 0.1$^\circ$ wide and repeats every 180$^\circ$. Solved designs sit inside these locks: in 20
+bounds the transmission of a coupler in front of a 3.5\,MW arm, which in our model of a saturated arm limits its
+half-width to about 7\,Hz; in the tuning of a mirror, the lock is less than 0.1$^\circ$ wide and repeats every 180$^\circ$. Solved designs sit inside these locks: in 20
 checked library designs, 81\,\% of all tunings lie within 0.01$^\circ$ of a multiple of 180$^\circ$
 (Fig.~\ref{fig:transfer}b). Gradient descent from a generic start rarely finds such a window.
 
 Transfer keeps the locks because a tuning's effect on the carrier does not depend on the arm length: the tuning is a
 sub-wavelength position offset, while the macroscopic length acts only on the signal sidebands. A donor's tunings
-therefore stay on resonance on a topology whose arms differ, and a design copied onto the new topology arrives locked
-(Fig.~\ref{fig:transfer}a).
+therefore stay near resonance on a topology whose arms differ, and a design copied onto the new topology starts at or
+near its locks (Fig.~\ref{fig:transfer}a). The copy is a prior, not a guarantee: the new topology changes how the
+cavities couple, which can move the operating point or break feasibility.
 
 We tested this reading directly. On 20 topologies we took generic starts and set every tuning onto resonance, changing
 nothing else. After 1,500 Adam steps this alone closes 68\,\% (95\,\% CI 60--76\,\%) of the gap between generic and
@@ -123,7 +124,7 @@ designs grown from resonant starts ended with such arms about as often as librar
 \centering
 \includegraphics[width=\linewidth]{F2-transfer.pdf}
 \caption{\textbf{Copying a solved design lands inside narrow resonance locks that generic search rarely finds.}
-(a) A library design is copied onto the new topology by position. (b) Tunings of solved designs sit in locks less
+(a) A library design is copied onto the new topology by position. (b) Mirror tunings of solved designs sit in locks less
 than 0.1$^\circ$ wide at multiples of 180$^\circ$ (schematic); in 20 checked library designs, 81\,\% of tunings lie
 within 0.01$^\circ$ of one. (c) Measured on 20 topologies after 1,500 Adam steps: setting the tunings of generic
 starts onto resonance closes 68\,\% of their gap to transferred starts (whisker: 95\,\% CI).}
@@ -136,20 +137,27 @@ The submitted method turns many transferred starts into one or two deep chains i
 
 \textbf{Transfer.} Our earlier campaigns left 278 optimised designs, each a map from component and property to value.
 Most are also stored in their exact quarter-turn grid rotations, which preserve the loss, giving 800 library entries.
-A library design is copied onto the new topology by grid position, matching components and properties; unmatched properties take the
-donor's median. Up to 203 of the 800 entries are transferred, ordered by each donor's record in earlier runs. A run
+A library design is copied onto the new topology by grid position: each parameter takes the donor's value under the
+same key (cell position and property), whatever component sits there; a key the donor lacks takes the donor's median
+for that property, or the midpoint of its bounds if the donor has none. Up to 203 of the 800 entries are transferred,
+ordered by each donor's record in earlier runs. A run
 never starts from designs of its own topology or its rotations.
 
 \textbf{Audition.} The transferred starts and 16 random starts race through a short successive-halving audition
-\citep{jamieson2016successive,li2018hyperband}: all run a few Adam steps \citep{kingma2015adam}, the better half
-continues, and the best 16 are admitted as chains. In practice all 16 admitted chains were transferred starts, so the
-library decides which basins a run explores.
+\citep{jamieson2016successive,li2018hyperband}: three rungs of 20, 30 and 40 Adam steps \citep{kingma2015adam}, with
+fixed cuts to 96 and then 32 survivors by feasibility-aware merit; the random starts are exempt from the cuts. Sixteen
+chains are then admitted from the transferred starts, ranked by audition merit and each donor's record, at most two
+per donor topology; random starts fill in only when too few transferred starts qualify. In practice all 16 admitted
+chains were transferred starts, so the library decides which basins a run explores.
 
-\textbf{Refine.} The 16 chains run in parallel; stalled chains restart from fresh donors.
+\textbf{Refine.} The 16 chains run in parallel in two groups of eight. Until the commit, the weaker half of each
+group is replaced at half and four fifths of the budget, and library donors are transplanted into the three weakest
+chains of a group: in one group when it stagnates, in the other on a fixed schedule.
 
-\textbf{Commit.} From a third of the budget, as soon as one chain is feasible and below zero, the best two chains
-receive the whole GPU with fresh optimizer state. From three quarters of the budget, the leader
-continues beside a copy whose step size anneals.
+\textbf{Commit.} At fixed checks from a third of the budget (0.33, 0.38, \ldots, 0.58), once one chain is feasible
+and below zero, up to two of the best distinct chains restart from their best points with fresh optimizer state and
+receive the whole GPU; replacement and transplants stop. From three quarters of the budget, the leader continues
+beside a copy whose step size anneals linearly to 0.002.
 
 \textbf{Development and attribution.} We developed the method on the ten topologies of Round 3, the last public
 round, working with AI coding agents in a human-steered loop \citep{karpathy2026autoresearch,jiang2025aide}. Our
@@ -183,22 +191,22 @@ In the final round the submitted method scored $-0.418$ (standard error 0.055 ov
 the 110 teams averaged below zero. The three leading teams reached $-0.935$, $-0.915$ and $-0.904$
 (Fig.~\ref{fig:result}). The gap is set early. Two of the top three are deep within 15 minutes and first place by two
 hours, while our runs are still descending at four hours. The official checkpoints before four hours are conservative
-upper bounds, so each early curve may lie deeper than plotted, and the difference of $-0.178$ and $-0.783$ at one
-hour (0.61) is not itself a bound. A bound follows from the fact that the best loss only decreases: our four-hour
+upper bounds, so each early curve may lie deeper than plotted, and the difference of the plotted values at one hour
+($-0.178$ and $-0.783$, 0.60 apart) is neither an exact gap nor a bound on it. A bound follows from the fact that the best loss only decreases: our four-hour
 score is a lower bound on our earlier values, and two of the leaders were deeper at 15 minutes, and first place at
 one hour, than our mean at four hours. The gap is not driven by a few topologies: at four hours every one of the
 leaders' runs is deeper than every one of ours (Fig.~\ref{fig:result}b). We suspect that our method spends the first
-hour re-solving the operating point on the new topology, even though transferred starts arrive locked.
+hour re-solving the operating point on the new topology, even though transferred starts begin near their locks.
 
 
 \section{After the deadline}\label{sec:after}
 \subsection{Speed is not the main lever}
 We wrote an exact solver for the same simulator. It evaluates each component only on its own matrix entries and
-factorises the system with a fixed sparse pattern per topology, which gives the submitted method about 22 times the evaluations in the same four hours.
+factorises the system with a fixed sparse pattern per topology, which gives the submitted method about 24 times the logged evaluations in the same four hours.
 Rerunning the unchanged submitted method on the Round-4 topologies with the official seeds, on an H100 of the
 Ferranti cluster for four hours,
-yields about 22 times the evaluations and improves the mean from $-0.418$ to $-0.549$, a paired gain of 0.131
-(95\,\% CI 0.01 to 0.24), deeper on 8 of 10 topologies (Fig.~\ref{fig:solver}). Against the 0.517 gap to first
+yields about 24 times the logged evaluations and improves the mean from $-0.418$ to $-0.549$, a paired gain of 0.131
+(95\,\% CI 0.01 to 0.24), deeper on 8 of 10 topologies (Fig.~\ref{fig:solver}). Against the 0.516 gap to first
 place, this is about a quarter, and the CI spans roughly 2 to 46\,\% of the gap. On the Round-3 topologies, our
 development set, with about 13 times the evaluations, the same comparison moves the mean from $-0.419$ to $-0.581$,
 deeper on all ten. Speed helps, but many times the evaluations leave most of
@@ -207,7 +215,7 @@ the gap open.
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{F5-solver.pdf}
-\caption{\textbf{About 22 times the evaluations close only about a quarter of the gap.} Mean loss at four hours on
+\caption{\textbf{About 24 times the evaluations close only about a quarter of the gap.} Mean loss at four hours on
 the ten Round-4 topologies with the official seeds, one run each on an H100: the submitted method (official), the same
 method on our faster solver (Ferranti), and first place. Whisker: 95\,\% bootstrap CI of the paired gain, which
 spans roughly 2 to 46\,\% of the gap (8 of 10 topologies deeper).}
@@ -216,9 +224,9 @@ spans roughly 2 to 46\,\% of the gap (8 of 10 topologies deeper).}
 
 \subsection{Structure early matters: a coarse-first method}
 If the gap opens in the first minutes, the lever is reaching the deep basin early. In a separate campaign a coding
-agent (Claude Sonnet 5.5) proposed search methods in rounds, scored on Round-3 development topologies; of its proposals,
-the \emph{coarse-first method} was the deepest at 30 minutes. It follows every
-transferred start on a coarse grid of 10 of the 50 frequencies, stops the starts that stay high, and checks the best
+agent (Claude Sonnet 5.5) proposed search methods in rounds, scored at 15 minutes on two Round-3 development
+topologies; in the follow-up comparisons at 30 minutes the \emph{coarse-first method} was the deepest of its proposals. It follows every
+transferred start on a coarse grid of 10 frequencies spanning the same band (scoring uses 50), stops the starts that stay high, and checks the best
 on the full grid (Fig.~\ref{fig:coarse}a). The coarse grid costs a fifth of a full evaluation (0.20), and on four
 topologies with 192 transferred designs each it ranks designs like the full loss, with a Spearman correlation of at
 least 0.993 in every snapshot. The method screens all transferred starts of a larger library of about 1,200 entries,
@@ -241,7 +249,7 @@ an official H100 checkpoint and therefore an upper bound.
 \centering
 \includegraphics[width=\linewidth]{F6-coarse.pdf}
 \caption{\textbf{Following every start on a coarse grid makes the early search deeper.} (a) The coarse-first method
-(schematic): it starts at all transferred designs on a grid of 10 of the 50 frequencies (a fifth of the cost), stops
+(schematic): it starts at all transferred designs on a grid of 10 frequencies over the same band (a fifth of the cost), stops
 the starts stuck in shallow basins ($\times$, restarted beside the best) and checks the best on the full grid, which polishes its valley but does not change it. (b) Best feasible
 loss per topology, one run per method, paired by topology and seed, both methods on the faster solver: Round 4 and held-out topologies at
 30 minutes (Leonardo A100, submitted method on its own 30-minute schedule) and Round 4 at four hours (Galvani A100).
@@ -298,15 +306,17 @@ The deep designs we dissected share one layout (Fig.~\ref{fig:physics}). Two or 
 usually through a directional beamsplitter, each near the 3.5\,MW limit. Their light 0.01\,kg mirrors respond to
 radiation pressure, and this optomechanical response, ponderomotive squeezing and optical-spring dynamics \citep{kimble2001conversion,buonanno2002optical}, carries the sensitivity:
 in these designs every injected squeezer is decoupled from the readout and switching it off barely changes the loss, while making the mirrors rigid cuts the detected signal
-by three to five orders of magnitude; our ablations do not separate the two effects. Without such a gain no design with up to four arms in series would beat Voyager; our best designs sit about 0.85 below the coherent bound for two series arms, a gain beyond the passive limit for their stored
-energy \citep{mizuno1995thesis}. They are not yet instruments: they are tuned to
+by three to five orders of magnitude; our ablations do not separate the two effects. In an idealised model of up to four arms in series with coherent input and the stored energy the power limits allow,
+no design without such a gain beats Voyager; our best designs sit about 0.85 below that model's coherent bound for
+two series arms, a gain beyond the passive limit for their stored energy \citep{mizuno1995thesis}. They are not yet instruments: they are tuned to
 the simulator's exact optical loss, and the optical springs that provide the gain leave every one of the 133 designs
 we analysed with unstable modes (our check also flags the Advanced LIGO model, whose modes grow about 300 times more
 slowly).
 
-Our designs in this family are limited by power. Our deepest four-hour design on each Round-4 topology, from any of
-our runs, sits at the 3.5\,MW limit on nine of ten topologies; their mean is $-0.686$ and the deepest reaches
-$-0.82$. Polishing these designs for up to 150 more minutes makes all ten deeper, but only by 0.042 (95\,\% CI 0.025
+Our designs in this family are limited by power. We took our deepest four-hour design on each Round-4 topology from
+all our runs up to 28 November; it sits at the 3.5\,MW limit on nine of ten topologies, their mean is $-0.686$ and
+the deepest reaches $-0.82$. Runs since then went deeper on some topologies, so this panel is a fixed reference,
+not our current best. Polishing these designs for up to 150 more minutes makes all ten deeper, but only by 0.042 (95\,\% CI 0.025
 to 0.063) to a mean of $-0.728$, and the gain shrinks with time. Doubling every power limit, which makes the designs
 infeasible, reaches $-0.809$ after 100 minutes: the components that sat at the limit take the extra power while the
 layout stays, and re-imposing the limits returns the designs to the polish level. The leaders reach $-0.935$ under
@@ -326,8 +336,8 @@ magnitude, and our ablations do not separate squeezing from optical-spring gain.
 \section{Limitations}\label{sec:limits}
 Each method ran once per topology. The same method on the same topology and seed varies by about 0.1 at four hours,
 and by up to 0.33 on one Round-4 topology, so differences of a few hundredths between methods are not resolved. The
-official checkpoints before four hours are conservative upper bounds, which makes the early gap a bound rather than an
-exact value. The comparisons span clusters and GPUs: the faster-solver comparison pairs the official H100 runs with our
+official checkpoints before four hours are conservative upper bounds, so a difference between two early curves is
+neither exact nor a bound; only the four-hour scores bound the earlier values from below. The comparisons span clusters and GPUs: the faster-solver comparison pairs the official H100 runs with our
 reruns on Ferranti H100s, the coarse-first comparisons ran on A100s of Leonardo (30 minutes) and Galvani (four hours),
 and absolute values on A100s do not transfer to the official H100 runs. In the held-out comparison the coarse-first clock includes
 compilation while the rerun's starts at its first evaluation, which favours the rerun. The coarse-first method uses a

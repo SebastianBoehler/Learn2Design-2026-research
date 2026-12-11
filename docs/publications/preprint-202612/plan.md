@@ -1,5 +1,9 @@
 # December 2026 preprint: working plan (exploration, not a decision)
 
+**Owner decision 2026-12-11:** no preprint text and no draft rewrites until the VALLEY replication, the speed
+comparison and the push-further experiments are in. Length, structure and content are decided after the data.
+The ledger's eight mismatches and three stale items (`claim-ledger.md`) are applied at that rewrite, not before.
+
 Owner request 2026-12-11: an arXiv preprint around our contribution; VALLEY (Ament, arXiv:2612.12932, first place)
 as related work; a paired pilot of {Adam, VALLEY-inspired} × {reference evaluator, difo}; ML Cloud (Galvani,
 Ferranti) authorized for the pilot. Four hours on held-out topologies only if the pilot justifies it.

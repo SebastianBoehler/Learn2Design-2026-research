@@ -8,7 +8,7 @@ competition:
   first_place_4h: {value: -0.935, sem: 0.015, who: seament, embargo: challenge, source: "figs_right.py SER (organizer data)", verified: 2026-11-29}
   second_place_4h: {value: -0.915, who: asuka, embargo: challenge, source: "figs_right.py SER", verified: 2026-11-29}
   third_place_4h: {value: -0.904, who: wzyfromhust, embargo: challenge, source: "figs_right.py SER", verified: 2026-11-29}
-  gap_at_1h: {value: 0.61, note: "ours -0.178 vs seament -0.783 at 60 min; official pre-4h checkpoints are upper bounds", embargo: challenge, verified: 2026-11-29}
+  gap_at_1h: {value: 0.60, raw: 0.6046, note: "ours -0.178 vs seament -0.783 at 60 min; difference of two upper bounds: neither exact nor a bound (ledger A4, 2026-12-11)", embargo: challenge, verified: 2026-11-29}
   teams_below_zero: {value: "24 of 110", source: "docs/research/2026-10-30-final-round-gap.md:14-15", embargo: challenge}
   leaders_about: {value: -0.9, note: "rounded level of the top three (-0.935, -0.915, -0.904)", source: "docs/research/2026-10-30-final-round-gap.md:12-13", embargo: challenge, verified: 2026-11-29}
 
@@ -19,10 +19,10 @@ transfer:
   resonance_closes_gap: {value: 0.68, ci: [0.60, 0.76], n: "20 topologies, 1,500 steps", source: "docs/research/2026-11-02-pf1-result.md:19", embargo: challenge, verified: 2026-11-29}
 
 faster_solver:
-  r4_rerun: {from: -0.418, to: -0.549, delta: -0.131, ci: [-0.24, -0.01], wins: "8 of 10", evals: "about 22x", hardware: "H100 (Ferranti), 4 h", source: "docs/research/2026-10-30-final-round-gap.md:35-37", embargo: challenge, verified: 2026-11-29}
+  r4_rerun: {from: -0.418, to: -0.549, delta: -0.131, ci: [-0.24, -0.01], wins: "8 of 10", evals: "about 24x (23.75x logged evaluations, ledger C4 2026-12-11)", hardware: "H100 (Ferranti), 4 h", source: "docs/research/2026-10-30-final-round-gap.md:35-37", embargo: challenge, verified: 2026-11-29}
   r3_eval_set: {from: -0.419, to: -0.581, evals: "about 13x", wins: "10 of 10", hardware: "H100 (Ferranti fr3dff), Round-3 topologies and official seeds, 4 h (technical_report/submission-20261104/figures.py:7-9)", source: "technical_report/submission-20261104/r3_s2ft_reference.json vs D/results/dff-20261026/summary.jsonl (l2d-fr3dff-*); recomputed 2026-11-29: means -0.4187 and -0.5810, 10/10 deeper", embargo: challenge, verified: 2026-11-29}
   r3_eval_counts: {reference_mean: 194587, reference_range: [180836, 201110], fast_mean: 2555920, fast_range: [2043768, 2895874], ratio: 13.1, note: "evaluations per 4 h run, submitted method, H100, ten Round-3 topologies; reference = challenge simulator (our rerun), fast = our solver; talk slides 7 and 16", source: "technical_report/submission-20261104/r3_s2ft_reference.json (eval_count); .journal/day-review-20261011/fused2/data/results/dff-20261026/summary.jsonl (l2d-fr3dff-*, eval_count)", embargo: challenge, verified: 2026-12-09}
-  share_of_gap: {value: "about a quarter", note: "0.131 of 0.517; CI spans roughly 2-46% of the gap"}
+  share_of_gap: {value: "about a quarter", note: "0.131 of 0.516 (raw 0.5163); CI spans roughly 2-46% of the gap"}
 
 coarse_first:
   r4_30min: {coarse_first: -0.561, rerun: -0.442, delta: -0.119, ci: [-0.157, -0.081], wins: "10 of 10", hardware: "fast solver, A100 (Leonardo)", source: "D/gs1-20261128/readout.txt:30-38", embargo: challenge, verified: 2026-11-29}
@@ -31,7 +31,7 @@ coarse_first:
   behind_second_30min: {delta: 0.333, ci: [0.271, 0.391], wins: "0 of 10", note: "coarse-first (rep2-long-30) - asuka, Round 4, 30 min", source: "D/gs1-20261128/readout.txt:40", embargo: challenge, verified: 2026-11-29}
   library_n: {value: 1184, source: "D/hx3-20261128/raw/final-5/f3-c1-rep2-long.json (library_n)", embargo: challenge, verified: 2026-11-29}
   author: {value: "written by a Claude Sonnet 5.5 worker in the HX1 harness, replicate 2", source: "docs/research/2026-11-26-hx1-protocol.md:64; docs/research/2026-11-27-hx1-followup-result.md:40-49", embargo: public}
-  coarse_grid: {frequencies: "10 of 50", cost: 0.20, spearman_min: 0.993, n: "4 topologies x 192 designs", source: "docs/research/2026-11-27-hx3-checks.md:50-54", embargo: challenge}
+  coarse_grid: {frequencies: "10 log-spaced over the same band (own grid, not a subset; only the two ends coincide); 50 for scoring", cost: 0.20, spearman_min: 0.993, n: "4 topologies x 192 designs", source: "docs/research/2026-11-27-hx3-checks.md:50-54", embargo: challenge}
   official_30min: {value: -0.052, note: "stock solver, H100, upper bound", embargo: challenge}
 
 after_challenge:  # poster Fig 4 dashed line and talk slide "after"; NOT the official evaluation
@@ -76,7 +76,7 @@ vacuum:
   best_pruned_with_vacuum: {value: -0.503, note: "barely pruned (161 parameters); 20 of 305 scored pruned designs beat the full-template best -0.413", source: "docs/research/2026-10-20-gravitune-bands-rescore.md (coverage); G broadband.simplified.vac.best = -0.50343", embargo: public, verified: 2026-11-30}
 
 ceiling:  # ST1 (Leonardo, 10 Round-4 cases) and the R4 fast-core designs
-  starts: {mean: -0.686, deepest: -0.820, deepest_rounded: -0.82, at_hard_limit: "9 of 10", note: "deepest feasible 4 h endpoint per Round-4 case, any of our runs", source: "docs/research/2026-11-29-st1-result.md:14-15,48; docs/research/2026-10-30-final-round-gap.md (9 of 10 at 3.5 MW)", embargo: challenge, verified: 2026-11-30}
+  starts: {mean: -0.686, deepest: -0.820, deepest_rounded: -0.82, at_hard_limit: "9 of 10", note: "ST1 panel: deepest feasible 4 h endpoint per Round-4 case from runs up to 2026-11-28; later runs went deeper on some cases (ledger G8)", source: "docs/research/2026-11-29-st1-result.md:14-15,48; docs/research/2026-10-30-final-round-gap.md (9 of 10 at 3.5 MW)", embargo: challenge, verified: 2026-11-30}
   polish_150min: {mean: -0.728, delta: -0.042, ci: [-0.063, -0.025], wins: "10 of 10", source: "docs/research/2026-11-29-st1-result.md:23", embargo: challenge, verified: 2026-11-30}
   limits_x2_100min: {mean: -0.809, delta: -0.123, feasible: false, source: "docs/research/2026-11-29-st1-result.md:24", embargo: challenge, verified: 2026-11-30}
   relax_reimpose: {mean: -0.727, vs_polish: 0.001, source: "docs/research/2026-11-29-st1-result.md:26,32", embargo: challenge, verified: 2026-11-30}
@@ -95,6 +95,7 @@ physics:
 submitted_method:
   donor_exclusion: {value: "target's own topology and its C4 rotations (own orbit)", source: "run_data/day-review-20261011/crlean-s2ft/package/submission.py:13,173-181,551", embargo: challenge, verified: 2026-11-29}
   audition_steps: {value: "20, then +30, then +40 Adam steps (successive halving to 16)", source: "submission.py; deck funnel notes", embargo: challenge}
+  commit_checks: {value: [0.33, 0.38, 0.43, 0.48, 0.53, 0.58], max_chains: 2, note: "commit at the first check with a feasible chain below zero; up to two distinct chains", source: "run_data/submission-CRlean-S2fT-final-20261016/submission.py:636 (ledger B4)", verified: 2026-12-11}
   anneal_copy: {value: "at progress 0.75 a clone of the leader whose learning rate anneals linearly to 0.002", source: "submissions/current/manifest.json policy", embargo: challenge, verified: 2026-11-29}
   ours_15min_official: {value: 0.334, note: "official checkpoint mean, upper bound", source: "figs_right.py SER", embargo: challenge, verified: 2026-11-29}
   band: {value: "20 Hz to 5 kHz, 50 log-spaced frequencies", source: "docs/dfbench/Problems.md", embargo: public}
