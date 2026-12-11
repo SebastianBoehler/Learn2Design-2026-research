@@ -19,8 +19,8 @@
 \renewcommand{\topfraction}{.9}\renewcommand{\textfraction}{.07}\renewcommand{\floatpagefraction}{.85}
 
 % ---- Release switches (see RELEASE.md) --------------------------------------------------------
-\newif\ifembargo \embargotrue      % set \embargofalse once the SPRIND embargo is lifted
-\newif\ifnewest  \newesttrue       % set \newestfalse to drop the "Newest results" subsection
+\newif\ifembargo \embargofalse     % SPRIND embargo lifted 2026-12-11
+\newif\ifnewest  \newestfalse      % set \newesttrue to show the "Newest results" subsection
 \newcommand{\repourl}{\url{https://github.com/SebastianBoehler/Learn2Design-2026-research}}
 % -----------------------------------------------------------------------------------------------
 
@@ -49,16 +49,18 @@ our entry, which starts the search from solved designs: a library of our own opt
 new topology, and the method narrows these starts to one or two chains. Transfer works because solved designs sit in
 narrow resonance locks that a generic start rarely finds; snapping generic starts onto resonance alone closes about two
 thirds of their gap to transferred starts. The submitted method placed 13th of 110 teams with a mean loss of
-$-0.418$, while the three leading teams reached about $-0.9$; two of them were deeper within 15 minutes than our runs
-at four hours. After the deadline we measured two levers. A faster exact solver, with many times the evaluations,
-closes about a quarter of the gap. A coarse-first method written by a coding agent, which follows every start on a
+$-0.418$, while the three leading teams reached about $-0.9$; two of them were deeper within 15 minutes than our mean
+at four hours, and first place overtook them after about two hours. After the deadline we measured two levers. For
+the submitted Adam-based method, a faster exact solver with about 24 times the evaluations closes about a quarter of
+the gap. A coarse-first method written by a coding agent, which follows every start on a
 coarse frequency grid, is deeper than the submitted method at 30 minutes on all ten final-round topologies and on nine
 of ten held-out topologies; at four hours its advantage shrinks and is no longer resolved. On the 26 frequency bands
 of the public GraviTune dataset, the same pipeline finds a deeper design than the dataset's best on every band; the
 comparison exposed missing vacuum noise at open circulator ports in the simulator, which leaves challenge scores
-unaffected. The deep designs share one mechanism: megawatt arms in series whose light mirrors respond to radiation
-pressure, an optomechanical gain the designs cannot do without. They are limited by power: neither polishing them nor
-doubling the power limits brings them to the leaders, whose designs and methods are not public.
+unaffected. The deep designs we dissected share one mechanism: megawatt arms in series whose light mirrors respond to
+radiation pressure, an optomechanical gain without which, in an idealised model, they could not beat Voyager. Under
+Adam polishing they are limited by power: neither longer polishing nor doubling the power limits brings them to the
+leaders, whose designs are not public.
 \end{abstract}
 
 \section{Introduction}
@@ -70,8 +72,8 @@ This report documents our entry and what we learned after the deadline. It descr
 family and makes no claim that the approach generalises to other families.
 
 Our entry rests on one observation: in this task, where a run starts matters a great deal. We define the task (Sec.~\ref{sec:task}), explain why starting from solved designs works
-(Sec.~\ref{sec:why}), describe the submitted method (Sec.~\ref{sec:method}) and show that its gap to the leaders opens
-in the first minutes (Sec.~\ref{sec:result}). After the deadline, a faster solver closed only part of that gap, and
+(Sec.~\ref{sec:why}), describe the submitted method (Sec.~\ref{sec:method}) and show where its gap to the leaders opens
+(Sec.~\ref{sec:result}). After the deadline, a faster solver closed only part of that gap for our method, and
 structuring the early search made it deeper at 30 minutes, an advantage not resolved at four hours, and the
 pipeline found deeper designs than a public dataset on all its frequency bands (Sec.~\ref{sec:after}). Finally we
 describe how the deep designs work and what limits them (Sec.~\ref{sec:physics}).
@@ -123,7 +125,7 @@ designs grown from resonant starts ended with such arms about as often as librar
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{F2-transfer.pdf}
-\caption{\textbf{Copying a solved design lands inside narrow resonance locks that generic search rarely finds.}
+\caption{\textbf{Copying a solved design starts the search near narrow resonance locks that generic search rarely finds.}
 (a) A library design is copied onto the new topology by position. (b) Mirror tunings of solved designs sit in locks less
 than 0.1$^\circ$ wide at multiples of 180$^\circ$ (schematic); in 20 checked library designs, 81\,\% of tunings lie
 within 0.01$^\circ$ of one. (c) Measured on 20 topologies after 1,500 Adam steps: setting the tunings of generic
@@ -173,12 +175,13 @@ of our repository.
 \caption{\textbf{The submitted method narrows many transferred starts to one or two chains.} Each panel is the loss
 along one setting: shallow valleys and one narrow deep well (schematic). (1) Up to 203 library entries are transferred
 onto the topology. (2) They race with 16 random starts; starts stuck in shallow basins stop. (3) 16 Adam chains
-refine; weak ones restart from fresh donors. (4) From a third of the budget, the GPU goes to the best two chains once
-one is feasible and below zero; from three quarters, a copy of the best continues with an annealed step.}
+refine in two groups; weak ones are replaced or receive library donors. (4) At fixed checks from a third of the budget,
+once one chain is feasible and below zero, up to two of the best chains get the GPU; from three quarters, a copy of the
+best continues with an annealed step.}
 \label{fig:method}
 \end{figure}
 
-\section{Competition result: the gap is set early}\label{sec:result}
+\section{Competition result}\label{sec:result}
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{F4-result.pdf}
@@ -189,51 +192,49 @@ before four hours are conservative upper bounds. (b) Official four-hour score of
 \end{figure}
 In the final round the submitted method scored $-0.418$ (standard error 0.055 over ten runs), rank 13 of 110; 24 of
 the 110 teams averaged below zero. The three leading teams reached $-0.935$, $-0.915$ and $-0.904$
-(Fig.~\ref{fig:result}). The gap is set early. Two of the top three are deep within 15 minutes and first place by two
-hours, while our runs are still descending at four hours. The official checkpoints before four hours are conservative
+(Fig.~\ref{fig:result}). Two of the top three are deep within 15 minutes; first place starts behind them and
+overtakes after about two hours \citep{ament2026valley}. Our runs are still descending at four hours. The official checkpoints before four hours are conservative
 upper bounds, so each early curve may lie deeper than plotted, and the difference of the plotted values at one hour
 ($-0.178$ and $-0.783$, 0.60 apart) is neither an exact gap nor a bound on it. A bound follows from the fact that the best loss only decreases: our four-hour
 score is a lower bound on our earlier values, and two of the leaders were deeper at 15 minutes, and first place at
 one hour, than our mean at four hours. The gap is not driven by a few topologies: at four hours every one of the
-leaders' runs is deeper than every one of ours (Fig.~\ref{fig:result}b). We suspect that our method spends the first
-hour re-solving the operating point on the new topology, even though transferred starts begin near their locks.
+leaders' runs is deeper than every one of ours (Fig.~\ref{fig:result}b).
 
 
 \section{After the deadline}\label{sec:after}
-\subsection{Speed is not the main lever}
+\subsection{A faster solver for the submitted method}
 We wrote an exact solver for the same simulator. It evaluates each component only on its own matrix entries and
-factorises the system with a fixed sparse pattern per topology, which gives the submitted method about 24 times the logged evaluations in the same four hours.
+factorises the system with a fixed sparse pattern per topology.
 Rerunning the unchanged submitted method on the Round-4 topologies with the official seeds, on an H100 of the
 Ferranti cluster for four hours,
 yields about 24 times the logged evaluations and improves the mean from $-0.418$ to $-0.549$, a paired gain of 0.131
 (95\,\% CI 0.01 to 0.24), deeper on 8 of 10 topologies (Fig.~\ref{fig:solver}). Against the 0.516 gap to first
 place, this is about a quarter, and the CI spans roughly 2 to 46\,\% of the gap. On the Round-3 topologies, our
 development set, with about 13 times the evaluations, the same comparison moves the mean from $-0.419$ to $-0.581$,
-deeper on all ten. Speed helps, but many times the evaluations leave most of
-the gap open.
+deeper on all ten. For this Adam-based method, many times the evaluations leave most of the gap open. The
+measurement does not transfer to other optimizers: first place reports that replacing its quasi-Newton step by Adam
+costs 0.86 in its own pipeline \citep{ament2026valley}.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{F5-solver.pdf}
-\caption{\textbf{About 24 times the evaluations close only about a quarter of the gap.} Mean loss at four hours on
+\caption{\textbf{For the submitted method, about 24 times the evaluations close about a quarter of the gap.} Mean loss at four hours on
 the ten Round-4 topologies with the official seeds, one run each on an H100: the submitted method (official), the same
 method on our faster solver (Ferranti), and first place. Whisker: 95\,\% bootstrap CI of the paired gain, which
 spans roughly 2 to 46\,\% of the gap (8 of 10 topologies deeper).}
 \label{fig:solver}
 \end{figure}
 
-\subsection{Structure early matters: a coarse-first method}
-If the gap opens in the first minutes, the lever is reaching the deep basin early. In a separate campaign a coding
+\subsection{A coarse-first method}
+In a separate campaign a coding
 agent (Claude Sonnet 5.5) proposed search methods in rounds, scored at 15 minutes on two Round-3 development
 topologies; in the follow-up comparisons at 30 minutes the \emph{coarse-first method} was the deepest of its proposals. It follows every
 transferred start on a coarse grid of 10 frequencies spanning the same band (scoring uses 50), stops the starts that stay high, and checks the best
-on the full grid (Fig.~\ref{fig:coarse}a). The coarse grid costs a fifth of a full evaluation (0.20), and on four
-topologies with 192 transferred designs each it ranks designs like the full loss, with a Spearman correlation of at
-least 0.993 in every snapshot. The method screens all transferred starts of a larger library of about 1,200 entries,
+on the full grid (Fig.~\ref{fig:coarse}a). The coarse grid costs a fifth of a full evaluation (0.20). On four
+topologies with 192 transferred designs each, snapshots of mostly shallow designs rank on it like on the full loss
+(Spearman correlation at least 0.993); among the deepest designs the agreement is weaker. The method screens all transferred starts of a larger library of about 1,200 entries,
 runs a long coarse Adam phase with a full-grid step every 24 steps, and periodically restarts weak starts beside the
 best.
-Full-grid checks only polish the valley a start is already in; the gain comes from following many starts cheaply, so
-the right valleys are found sooner.
 
 We compare it with the submitted method rerun on the same faster solver and GPU type, one run per topology, paired
 by topology and seed (Fig.~\ref{fig:coarse}b). At 30 minutes the coarse-first method is deeper on every Round-4
@@ -248,9 +249,9 @@ an official H100 checkpoint and therefore an upper bound.
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{F6-coarse.pdf}
-\caption{\textbf{Following every start on a coarse grid makes the early search deeper.} (a) The coarse-first method
+\caption{\textbf{Following every start on a coarse grid makes the search deeper at 30 minutes.} (a) The coarse-first method
 (schematic): it starts at all transferred designs on a grid of 10 frequencies over the same band (a fifth of the cost), stops
-the starts stuck in shallow basins ($\times$, restarted beside the best) and checks the best on the full grid, which polishes its valley but does not change it. (b) Best feasible
+the starts stuck in shallow basins ($\times$, restarted beside the best) and checks the best on the full grid. (b) Best feasible
 loss per topology, one run per method, paired by topology and seed, both methods on the faster solver: Round 4 and held-out topologies at
 30 minutes (Leonardo A100, submitted method on its own 30-minute schedule) and Round 4 at four hours (Galvani A100).
 Deltas are paired means with 95\,\% bootstrap CIs; one held-out topology dominates the held-out mean.}
@@ -313,15 +314,16 @@ the simulator's exact optical loss, and the optical springs that provide the gai
 we analysed with unstable modes (our check also flags the Advanced LIGO model, whose modes grow about 300 times more
 slowly).
 
-Our designs in this family are limited by power. We took our deepest four-hour design on each Round-4 topology from
+Under Adam polishing, our designs in this family are limited by power. We took our deepest four-hour design on each Round-4 topology from
 all our runs up to 28 November; it sits at the 3.5\,MW limit on nine of ten topologies, their mean is $-0.686$ and
 the deepest reaches $-0.82$. Runs since then went deeper on some topologies, so this panel is a fixed reference,
 not our current best. Polishing these designs for up to 150 more minutes makes all ten deeper, but only by 0.042 (95\,\% CI 0.025
 to 0.063) to a mean of $-0.728$, and the gain shrinks with time. Doubling every power limit, which makes the designs
 infeasible, reaches $-0.809$ after 100 minutes: the components that sat at the limit take the extra power while the
 layout stays, and re-imposing the limits returns the designs to the polish level. The leaders reach $-0.935$ under
-the official limits, deeper than our family with twice the power. Their final designs are not part of the public
-release, so we cannot say what they do differently.
+the official limits, deeper than our family with twice the power. Their final designs are not public; first place
+describes its method, a saddle-free quasi-Newton search from refined donors \citep{ament2026valley}, so this limit may
+belong to the optimizer rather than to the design family.
 
 \begin{figure}[!htbp]
 \centering
