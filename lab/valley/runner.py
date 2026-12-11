@@ -31,6 +31,9 @@ def now():
     return datetime.now(timezone.utc).isoformat()
 
 
+MAX_LANES = 384  # the paper uses 48; wider arms spend a fast core's extra queries on more starts
+
+
 def parse_rungs(value):
     if value == "none":
         return ()
@@ -52,7 +55,7 @@ def parser():
     p.add_argument("--step", choices=("valley", "adam"), default="valley")
     p.add_argument("--core", choices=("reference", "difo"), default="reference")
     p.add_argument("--nfreq", type=int, choices=(50, 10), default=50)
-    p.add_argument("--lanes", type=int, default=48)
+    p.add_argument("--lanes", type=int, default=48, help=f"paper: 48; up to {MAX_LANES} for wide arms on fast cores")
     p.add_argument("--chunk", type=int, help="defaults to 4 on macOS CPU and 12 elsewhere")
     p.add_argument("--eig-update", choices=("secular", "fresh"), default="secular")
     p.add_argument("--rungs", type=parse_rungs, default=(500, 1000, 2000, 4000))
@@ -210,9 +213,9 @@ def main(argv=None):
     if a.chunk is None:
         a.chunk = max_chunk
     if not (a.budget > 0 and np.isfinite(a.budget) and a.optimizer_seed >= 0 and
-            1 <= a.lanes <= 48 and 1 <= a.chunk <= max_chunk and
+            1 <= a.lanes <= MAX_LANES and 1 <= a.chunk <= max_chunk and
             (a.max_evals is None or a.max_evals >= 1) and a.finalist_queries >= 0):
-        p.error(f"require positive finite budget, nonnegative optimizer seed, 1–48 lanes and 1–{max_chunk} rows per call")
+        p.error(f"require positive finite budget, nonnegative optimizer seed, 1–{MAX_LANES} lanes and 1–{max_chunk} rows per call")
     if min(a.roughness_scatter, a.penalty_weight) < 0 or min(a.adam_lr, a.adam_clip) <= 0 or not np.isfinite(
         [a.roughness_scatter, a.penalty_weight, a.adam_lr, a.adam_clip, a.beamsplitter_gamma]
     ).all():
