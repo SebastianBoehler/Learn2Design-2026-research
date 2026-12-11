@@ -81,3 +81,18 @@ class Chart:
             y[..., i] = r * np.cos(theta)
             y[..., j] = r * np.sin(theta)
         return y
+
+
+def chart_uniform(chart, count, seed):
+    """Donor-free starts drawn uniformly in chart coordinates (``--starts chart-uniform``; not in the paper).
+
+    Scalars uniform on [0, S], the chart's canonical branch, so each u = sin^2 follows the arcsine law
+    (box parameters pile up near their bounds; length and mass do so in log space). Each mirror
+    (reflectivity, tuning) and squeezer (db, angle) pair is uniform in radius on [0, S] and in angle."""
+    rng = np.random.default_rng([int(seed), 0xC4A7])
+    y = rng.uniform(0., SCALE, size=(count, chart.low.size))
+    for i, j, _ in (chart.optics, chart.squeezers):
+        radius = rng.uniform(0., SCALE, size=(count, len(i)))
+        angle = rng.uniform(-np.pi, np.pi, size=(count, len(i)))
+        y[:, i], y[:, j] = radius * np.cos(angle), radius * np.sin(angle)
+    return y

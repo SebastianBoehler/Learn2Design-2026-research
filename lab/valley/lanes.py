@@ -168,3 +168,62 @@ class Allocation:
                     next_active.append(lane)
             self.active = next_active
         return events
+
+
+class RecyclingAllocation:
+    """One cut at ``rung`` queries per lane, ``slots`` finalists, and slots recycled down the ranked reserve.
+
+    Not in the paper (``--allocation recycle``; from the Dec 12 theory note, lab/valley_next/fable). A finalist
+    leaves its slot once its best feasible loss gained less than ``tolerance`` over its last ``window``
+    queries, or once its radius stayed below 1e-12 for 256 queries. The best paused lane takes the slot and
+    continues from its own state. With an empty reserve a lane keeps running, so batches never idle."""
+
+    def __init__(self, lanes, rung, slots, window, tolerance):
+        self.active = list(lanes)
+        self.rung, self.slots, self.window, self.tolerance = rung, slots, window, tolerance
+        self.reserve = []
+        self.cut_done = False
+        self.marks = {}  # lane number -> (queries, best) checkpoints, at most one per window/8 queries
+
+    rank = staticmethod(Allocation.rank)
+
+    def _settled(self, lane):
+        marks = self.marks.setdefault(lane.number, [(lane.queries, lane.best_loss)])
+        if lane.queries - marks[-1][0] >= self.window / 8:
+            marks.append((lane.queries, lane.best_loss))
+        while len(marks) > 1 and lane.queries - marks[1][0] >= self.window:
+            marks.pop(0)
+        old_queries, old_best = marks[0]
+        if lane.queries - old_queries < self.window:
+            return False
+        if not math.isfinite(lane.best_loss):
+            return True  # a full window in the slot without a feasible point (review F1, Dec 12)
+        return math.isfinite(old_best) and old_best - lane.best_loss < self.tolerance
+
+    def advance(self, now):
+        events = []
+        self.active = [lane for lane in self.active if lane.state == "active"]
+        if not self.cut_done:
+            if self.active and min(lane.queries for lane in self.active) >= self.rung:
+                ranked = sorted(self.active, key=self.rank)
+                kept, cut = ranked[:self.slots], ranked[self.slots:]
+                for lane in cut:
+                    lane.state = "paused"
+                self.active, self.reserve, self.cut_done = kept, cut, True
+                events.append(dict(phase="halving", t=now, queries_per_lane=self.rung,
+                                   kept=[lane.number for lane in kept], cut=[lane.number for lane in cut]))
+                events.append(dict(phase="finalists", t=now, lanes=[lane.number for lane in kept]))
+            return events
+        next_active = []
+        for lane in self.active:
+            collapsed = lane.streak >= COLLAPSE_QUERIES
+            if self.reserve and (collapsed or self._settled(lane)):
+                substitute = self.reserve.pop(0)
+                lane.state, substitute.state = "retired", "active"
+                next_active.append(substitute)
+                events.append(dict(phase="replacement", t=now, lane=lane.number, substitute=substitute.number,
+                                   reason="collapsed" if collapsed else "settled", lane_queries=lane.queries))
+            else:
+                next_active.append(lane)
+        self.active = next_active
+        return events

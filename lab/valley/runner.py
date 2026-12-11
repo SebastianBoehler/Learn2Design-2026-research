@@ -17,7 +17,8 @@ import jax
 import numpy as np
 
 from lab.valley.evaluator import Evaluator, chunk_limit, make_objective
-from lab.valley.lanes import Allocation, Lane, Sample
+from lab.valley.chart import chart_uniform
+from lab.valley.lanes import Allocation, Lane, RecyclingAllocation, Sample
 from lab.valley.secular import FALLBACKS
 from lab.valley.starts import FUSED, SYMMETRY, make_starts, pair_key, uniform_starts
 from lab.valley.step import ADAM_LRS, ADAM_MODES, AdamStep, ValleyStep
@@ -31,7 +32,8 @@ def now():
     return datetime.now(timezone.utc).isoformat()
 
 
-MAX_LANES = 384  # the paper uses 48; wider arms spend a fast core's extra queries on more starts
+RECYCLE = dict(slots=24, settle_window=16000, settle_tolerance=3e-4)  # Dec 12 replay: window 16k, tolerance 3e-4
+MAX_LANES = 1536  # the paper uses 48; wider arms spend a fast core's extra queries on more starts
 
 
 def parse_rungs(value):
@@ -53,8 +55,20 @@ def parser():
     p.add_argument("--out", type=Path, required=True, help="directory for result.json and queries.jsonl.gz")
     p.add_argument("--library", type=Path, default=FUSED / "data/assets/lib-v6.json",
                    help="named donor JSON or public dataset.h5")
-    p.add_argument("--starts", choices=("donors", "uniform"), default="donors",
-                   help="donors: library transplants (paper); uniform: donor-free draws inside the parameter box")
+    p.add_argument("--starts", choices=("donors", "uniform", "chart-uniform"), default="donors",
+                   help="donors: library transplants (paper); uniform: donor-free draws inside the parameter box; "
+                        "chart-uniform: donor-free draws uniform in chart coordinates (mirror and squeezer pairs uniform in "
+                        "polar radius and angle)")
+    p.add_argument("--allocation", choices=("halving", "recycle"), default="halving",
+                   help="halving: the paper's rungs; recycle: one cut at the single --rungs value, --slots "
+                        "finalists, settled finalists hand their slot to the best paused lane")
+    p.add_argument("--slots", type=int, help=f"recycle: finalist slots after the cut (default {RECYCLE['slots']}; "
+                                            "a multiple of --chunk keeps every call full)")
+    p.add_argument("--settle-window", type=int,
+                   help=f"recycle: queries over which a finalist must gain (default {RECYCLE['settle_window']})")
+    p.add_argument("--settle-tolerance", type=float,
+                   help=f"recycle: minimum gain over the window (default {RECYCLE['settle_tolerance']}); a finalist "
+                        "with no feasible point after a full window also leaves its slot")
     p.add_argument("--step", choices=("valley", "adam"), default="valley")
     p.add_argument("--core", choices=("reference", "difo"), default="reference")
     p.add_argument("--nfreq", type=int, choices=(50, 10), default=50)
@@ -100,20 +114,28 @@ class Run:
         self.chart = self.evaluator.chart
         target = self.obj._problem.topology_string
         pairs = self.obj.optimization_pairs
-        if a.starts == "uniform":
-            starts, lineage, library = uniform_starts(self.obj.bounds, a.lanes, a.optimizer_seed)
+        if a.starts == "chart-uniform":
+            coordinates = chart_uniform(self.chart, a.lanes, a.optimizer_seed)
+            lineage, library = [], dict(kind="chart-uniform", seed=a.optimizer_seed)
         else:
-            starts, lineage, library = make_starts(a.library, target, pairs, self.obj.bounds, a.lanes,
-                                                   not a.allow_target_donor)
+            if a.starts == "uniform":
+                starts, lineage, library = uniform_starts(self.obj.bounds, a.lanes, a.optimizer_seed)
+            else:
+                starts, lineage, library = make_starts(a.library, target, pairs, self.obj.bounds, a.lanes,
+                                                       not a.allow_target_donor)
+            coordinates = self.chart.inverse(starts)
         ids = np.random.SeedSequence(a.optimizer_seed).spawn(a.lanes)
-        coordinates = self.chart.inverse(starts)
         for i, (y, seed) in enumerate(zip(coordinates, ids, strict=True)):
             step = ValleyStep(len(y), a.eig_update) if a.step == "valley" else AdamStep(len(y), a.adam_lr, a.adam_clip, a.adam_mode)
             self.lanes.append(Lane(i, y, step, np.random.default_rng(seed), a.roughness_scatter))
         self.result.update(core=core, library=library, topology=target, donors=lineage,
                            optimization_keys=list(map(pair_key, pairs)), devices=[str(d) for d in jax.devices()],
                            initial_y_sha256=hashlib.sha256(coordinates.tobytes()).hexdigest())
-        self.allocation = Allocation(self.lanes, a.rungs, a.finalist_queries, a.finalist_queries_mode)
+        if a.allocation == "recycle":
+            self.allocation = RecyclingAllocation(self.lanes, a.rungs[0], a.slots, a.settle_window,
+                                                  a.settle_tolerance)
+        else:
+            self.allocation = Allocation(self.lanes, a.rungs, a.finalist_queries, a.finalist_queries_mode)
         self.setup_s = perf_counter() - started
 
     def execute(self, log):
@@ -206,6 +228,22 @@ class Run:
                  evals_per_second=self.evaluated / max(self.scored_wall, 1e-9))
 
 
+def recycle_problem(a):
+    """Fill the recycle defaults in place; return an error message or None."""
+    keys = tuple(RECYCLE)
+    if a.allocation != "recycle":
+        given = [k for k in keys if getattr(a, k) is not None]
+        return f"--{given[0].replace('_', '-')} applies only to --allocation recycle" if given else None
+    for key in keys:
+        if getattr(a, key) is None:
+            setattr(a, key, RECYCLE[key])
+    if not (len(a.rungs) == 1 and 1 <= a.slots < a.lanes and a.settle_window >= 8
+            and a.settle_tolerance >= 0 and np.isfinite(a.settle_tolerance) and a.finalist_queries == 0):
+        return ("--allocation recycle needs exactly one --rungs value, 1 <= --slots < --lanes, --settle-window >= 8, "
+                "a finite nonnegative --settle-tolerance and --finalist-queries 0")
+    return None
+
+
 def label(path, root):
     """Repo-relative name of a hashed source; absolute outside the tree (cluster engine trees)."""
     path = path.resolve()
@@ -226,6 +264,9 @@ def main(argv=None):
         [a.roughness_scatter, a.penalty_weight, a.adam_lr, a.adam_clip, a.beamsplitter_gamma]
     ).all():
         p.error("roughness scatter and penalty weight must be nonnegative; Adam LR and clip must be positive")
+    problem = recycle_problem(a)
+    if problem:
+        p.error(problem)
     if (a.k_steps, a.commit_rows) != (32, 4):
         p.error("--k-steps and --commit-rows accept only the standard agentkit runner values")
     a.out.mkdir(parents=True, exist_ok=True)
