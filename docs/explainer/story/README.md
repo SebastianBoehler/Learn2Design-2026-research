@@ -21,7 +21,7 @@ loss numbers. **Measured** plots read `story.json`, built from the report's own 
 ## Build and view
 
 ```bash
-.venv-fig/bin/python docs/explainer/story/build_data.py   # story.json (reuses technical_report/submission-20261104/figures.py loaders)
+.venv-fig/bin/python docs/explainer/story/build_data.py   # story.json (reuses technical_report/competition_figures/figures.py loaders)
 docs/explainer/story/cut_clips.sh                         # media/ (gitignored): one clip + poster per beat, ~25 MB
 python3 -m http.server 8766 --bind 127.0.0.1             # from the repo root; open /docs/explainer/story/
 ```
@@ -40,5 +40,5 @@ and the lesson master `learn2design-lesson-16x9.mp4`). Beat times come from `stu
 | `evidence.js` | Measured plots: Round 3 curves and leaderboard, fresh panel, report Table 1, solver, bands, transfer |
 | `app.js` | Theme, lazy clips (muted autoplay, captions burned in), act navigation, scene wiring |
 
-Numbers in the prose come from `technical_report/submission-20261104/report.tex` or the receipts it cites; the
+Numbers in the prose come from the report emailed to the organizers (git history, `3869c68e9`) or the receipts it cites; the
 power limits and cavity facts from `research_artifact/explainer_video/RESEARCH.md` (C13, C83, d2 cut).

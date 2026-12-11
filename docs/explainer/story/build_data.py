@@ -3,9 +3,8 @@
 Run from the repo root (needs the figure venv, since it reuses figures.py loaders):
     .venv-fig/bin/python docs/explainer/story/build_data.py
 
-Sources: technical_report/submission-20261104/figures.py (r3_s2ft_reference.json, FAST_S2FT, FAST_S2FTX, PANEL7, band
+Sources: technical_report/competition_figures/figures.py (r3_s2ft_reference.json, FAST_S2FT, FAST_S2FTX, PANEL7, band
 runs, verified band designs, GraviTune re-score) and competition_data/round3/leaderboard.csv (other teams by rank only).
-EMBARGO: the 'after' block holds post-competition results; keep the page private until the report is public.
 """
 import csv
 import importlib.util
@@ -15,7 +14,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[3]
-REPORT = ROOT / "technical_report/submission-20261104"
+REPORT = ROOT / "technical_report/competition_figures"
 spec = importlib.util.spec_from_file_location("figures", REPORT / "figures.py")
 fig = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(fig)

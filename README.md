@@ -10,8 +10,9 @@ committing to the two best distinct lineages with fresh Adam moments, then refin
 leader alongside an exact clone with a faster-annealed learning rate (S2fT, clean-room
 implementation).
 
-The [submitted report](technical_report/submission-20261104/report.pdf) records the competition entry.
-The [arXiv draft](technical_report/arxiv/main.tex) includes corrections and follow-up experiments.
+The [technical report](technical_report/arxiv/main.tex) describes the entry, its corrections and the follow-up
+experiments. The report we emailed to the organizers for judging (October 29) is not part of the current tree; it is
+in git history at commit `3869c68e9` under `technical_report/submission-20261104/`.
 This repository holds the code, decision records and retained evidence.
 
 ## What is here
@@ -21,7 +22,7 @@ This repository holds the code, decision records and retained evidence.
 | [`submissions/`](submissions/) | Manifests for every uploaded package; [`final-629/`](submissions/final-629/) holds the exact submitted ZIP, source, endpoint library and receipts |
 | [`lab/`](lab/INDEX.md) | Research code: experiment harness, campaign packages, analysis, tests (`lab/tests`); [`INDEX.md`](lab/INDEX.md) says what is maintained and what is frozen |
 | [`research_artifact/`](research_artifact/catalog/README.md) | Experiment catalog, frozen evidence, validators, explainer film sources |
-| [`technical_report/`](technical_report/README.md) | Submitted report (`submission-20261104/`), claim audit, earlier drafts; attribution in `sections/attribution.tex` |
+| [`technical_report/`](technical_report/README.md) | Technical report (`arxiv/`), data module for the competition figures (`competition_figures/`), claim audit, earlier drafts; attribution in `sections/attribution.tex` |
 | [`docs/research/`](docs/research/) | Dated research notes, reviews and handoffs |
 | [`docs/log/`](docs/log/README.md) | Research log with predeclared decision rules, launches and results (from Oct 11) |
 | [`docs/explainer/`](docs/explainer/) | Concept lab, interactive paper, search explorer |
@@ -52,10 +53,10 @@ Run a 30-second local optimization on one public case (real physics, CPU is fine
   --topology-seed 143798382 --optimizer-seed 29 --seconds 30 --output run_data/local-random-search
 ```
 
-Rebuild the report's figures from the tracked results:
+Rebuild the competition figures from the tracked results:
 
 ```bash
-.venv/bin/python technical_report/submission-20261104/figures.py
+.venv/bin/python technical_report/competition_figures/figures.py
 ```
 
 `make lint` checks the maintained code; campaign sources stay as they ran (see

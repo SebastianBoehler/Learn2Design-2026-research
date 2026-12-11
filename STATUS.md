@@ -4,7 +4,7 @@
 
 - **Competition.** Final Codabench submission 629 (S2fT) scored −0.418 in the official ten-case Round 4
   evaluation, rank 13 of 110. The [manifest](submissions/current/manifest.json) records the artifact and historical
-  upload state. The [submitted report](technical_report/submission-20261104/report.pdf) records the entry.
+  upload state. The [technical report](technical_report/arxiv/main.tex) describes the entry; the version emailed for judging is in git history (`3869c68e9`).
 - **Post-competition.** Global40 remains the toolkit's BASE. Eight complete reskeep256 batches on the same ten
   Round 4 cases average −0.741 at four hours of Objective time (range −0.756 to −0.723). The corresponding mean
   is −0.724 with a fixed 600 s charge. Each batch falls between the official fourth and fifth scores in both

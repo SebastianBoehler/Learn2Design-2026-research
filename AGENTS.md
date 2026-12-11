@@ -20,7 +20,9 @@ dated plans and old persona prompts are historical evidence, not active advice.
   universal competition restrictions. See the research guide before reusing them.
 - Frozen raw and its source identity outrank derived reports and chat summaries.
   `STATUS.md` holds current operational state; old handoffs retain their dates.
-- Preserve submitted artifacts, raw, `.weco/` and completed source bundles.
+- Preserve the submitted package (`submissions/`), raw, `.weco/` and completed source bundles.
+  The report emailed to the organizers is retired from the tree (git history, `3869c68e9`);
+  `technical_report/arxiv/main.tex` is the technical report.
   Active campaign manifests also protect working-tree files until retention
   closes. Coordinate changes to shared frozen modules; use safe surfaces first.
 - `lab/` contains reusable research code and campaign implementations. Reuse a

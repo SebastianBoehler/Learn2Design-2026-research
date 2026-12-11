@@ -12,7 +12,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
-sys.path.insert(0, str(ROOT / "technical_report/submission-20261104"))
+sys.path.insert(0, str(ROOT / "technical_report/competition_figures"))
 
 
 def data():
@@ -23,7 +23,7 @@ def data():
     s = (HERE.parent / "src/lock.html").read_text()
     pts = re.search(r'<polyline points="([^"]+)"', s).group(1).split()
     lock = [((float(x) - 480) / 97.5, 3 - (float(y) - 30) / 110) for x, y in (p.split(",") for p in pts)]
-    ref = {int(c): r["best"] for c, r in json.load(open(ROOT / "technical_report/submission-20261104/r3_s2ft_reference.json")).items()}
+    ref = {int(c): r["best"] for c, r in json.load(open(ROOT / "technical_report/competition_figures/r3_s2ft_reference.json")).items()}
     fast = R.fast_runs("fr3dff")
     return dict(runs=runs, grid=grid, mean=mean, lock=lock, ref=ref, fast=fast)
 
