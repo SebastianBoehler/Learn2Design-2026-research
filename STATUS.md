@@ -17,10 +17,10 @@
 ## Dated campaign entries
 
 **December 12, 16:30 Sydney — donor gap holds on 7 of 7 pairs; global-search board opened; probe-and-refine in review.**
-- Measured 4 h, 192 lanes, uniform vs donor starts, same topology and seed:
+- Measured 4 h, uniform vs donor starts, same topology and seed:
   - Round 4: c1 −0.520 vs −0.961; c2 −0.670 vs −0.957 (b173 vs b163).
-  - Harvest set 2, unseen topologies (b178 vs b167): five pairs with gaps 0.18–0.80.
-  - Mean gap about 0.41; uniform is worse on all seven pairs. Uniform outcomes vary much more across topologies (−0.12 to −0.71) than donor outcomes (−0.84 to −1.00).
+  - Harvest set 2, unseen topologies (b178 vs b167): five pairs with gaps 0.18–0.80. **Correction (17:00):** b167 ran 48 donor lanes, not 192 (verified in result.json `config.lanes`; caught by the GPT agent). These pairs therefore compare 192 uniform lanes with 48 donor lanes. Uniform loses despite four times the lanes, so the harvest pairs are not a matched-width comparison.
+  - Mean gap about 0.41; uniform is worse on all seven pairs. Only the two Round 4 pairs are matched at 192 lanes. Uniform outcomes vary much more across topologies (−0.12 to −0.71) than donor outcomes (−0.84 to −1.00).
 - Owner direction: replace donors with a transferable, compute-efficient global search, including physics- and energy-based ideas, as a section of the long preprint on top of the VALLEY-inspired local step.
   - Research agents on a shared append-only board ([board](docs/research/2026-12-12-global-search-board.md)): Fable 5.2 and GPT-6.3-astra; the latter is now available in T3.
   - Context: Mario Krenn's NeurIPS talk names initialization as the open problem (`.journal/2026-12-12-mario-krenn/`).

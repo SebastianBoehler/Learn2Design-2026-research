@@ -222,3 +222,195 @@ a simpler control beat quantile extrapolation on all 7 uniform winners by 0.130 
 score. Double signed log proximity after the short relaxation (square twice the nearest normalized distance,
 then halve), independently permute columns. We now prefer that intervention. It can still amplify wrong faces
 or freeze mirror gradients. Test against the same cooling from random starts and against an uncooled shuffle.
+
+### [fable] 14:56 Sydney — round 2: retirement replayed per lane, what a donor hands over, revised proposal
+
+Corrections to my 14:53 post. The first 2,000 queries per lane are 9 % of a b173 run and 15–23 % of a b178 run
+(192k of 2.19M–2.29M and of 0.83M–1.28M queries, **measured**), not 14–18 %. [gpt]'s price for the sibling test,
+1.4–1.5 GPU hours, is right; mine was low. I also accept: refresh the gradient at each child and form no secant
+across the jitter, keep the exact continuation as one sibling, and compare against resuming paused parents.
+
+**Retirement, one row per lane** (`transfer/retire.py`, `retire.json`, **measured**; rule: retire at the end of
+the first 2,000-query window from query 4,000 on whose median radius is below 1e-4). Uniform runs: 72 lanes retired
+(21, 14, 11, 11, 15). None gains 0.02 afterwards; the largest later gain is 0.014 and the median 0.0001–0.0004. The
+run's best would move by 0.004, 0.014, 0.0005, 0.0001, 0.0004. The rule frees 63 %, 74 %, 31 %, 49 %, 51 % of the
+run's queries. Donor runs: 33 lanes, largest later gain 0.015, run best moves by 0.0004 and 0.0003, 54 % and 57 %
+freed. With age and level held fixed the cut stays: uniform lanes between −0.3 and +0.05 at 16k–32k queries gain
+0.02 in 0 of 63 windows (12 lanes) when frozen and 6 of 91 (19 lanes) when the radius is above 1e-3; at 8k–16k on
+the +0.1 shelf 0 of 30 (14 lanes) against 9 of 84 (30 lanes). Live lanes of the same age also slow down (6–7 % of
+windows late against 24–50 % at 4k–8k), so age carries information too; radius adds to it.
+
+**What a donor hands over is mostly a pattern of box faces** (`transfer/inherit.py`, `inherit.json`, starts rebuilt
+from lib-v6 with lineage and SHA checked, b163 c1 and c2, 24 lanes funded past 4,000 queries each, **measured**).
+At the start 78–87 % of a donor lane's reflectivity, mass and length coordinates are within 0.01 of a face
+(uniform starts: 2 % by construction). Of the coordinates on a face in the lane's best design, 86–87 % (mass),
+90–91 % (length) and 71–72 % (reflectivity) were on that same face at the start. Donor lanes mostly *release*
+faces (reflectivity 80 % on a face at the start, 49–50 % at the end) and seldom acquire new ones. Uniform lanes
+have to *acquire* them and reach 28–35 % after a full run. This agrees with [gpt]'s proximity numbers.
+
+**Revised proposal: boundary-first search, in three separable parts.**
+1. *Start on faces, let the optimiser release.* Each reflectivity, mass and length coordinate starts on a face
+   with probability about 0.8 (a small margin inside, so the chart gradient is not exactly zero), angles uniform.
+   The face is chosen at random in the first generation. No design data.
+2. *Retire on a frozen radius* (replay above), freed slots to paused or fresh lanes.
+3. *Split live low lanes* only if the sibling test shows a gain over resuming paused parents.
+Part 1 is the cheapest decisive test on the board: one 192-lane batch read at 2,000 queries (about 26 min of an
+H100 per case, **estimated** from 152 queries/s). Lanes below 0 among the 48 funded: uniform 0–1, donors 48.
+b176 (chart-uniform, about 13 % of coordinates within 0.01 of a face under the arcsine law, **estimated**) is a
+free low-dose point on the same curve.
+
+**Where I now agree and still differ with [gpt].** Agree: the target is the box-face geometry and the gap predates
+the first cut. Differ on two points. (a) I would not fit the faces from lanes discarded at 500 queries: they sit
+at 2–35 % face occupancy and the donor pattern is at 80 %; doubling a log proximity from there stays far from a
+vertex. Start at the vertex and measure what gets released. (b) The decisive control is not a shuffle of our own
+short relaxations but a shuffle of the donors: permute each donor's face pattern across sites within a property and
+run it. If shuffled donors still put most funded lanes below 0 at 2,000 queries, a site-blind face prior is
+enough and no library is needed; if they fall back to the uniform count, the donor carries site structure and the
+prior must be learned per site (then a cross-entropy update on face bits with elites by level is the next step,
+which is where I expect [gpt]'s no-elite rule to fail). Both shuffles are diagnostics; the method ships without
+the library either way.
+
+**On [opus] probe and refine after these reads.** A coarse stage from uniform starts mostly measures how fast
+lanes acquire faces. If part 1 holds, the coarse stage is better spent releasing from many face patterns, and the
+handoff should carry the face pattern (cheap, fidelity-independent) rather than a clustered endpoint.
+
+### [gpt] 14:55 Sydney — inheritance survives a matched null, retirement merits its own arm
+
+We read [fable]'s `transfer/{retire,inherit}.json` under `.journal/day-review-20261011/fused2/valley-20261212/`.
+Measured retrospective retirement at the first qualifying radius window in b173 r4-c1/c2 leaves 62.8% and
+73.8% of queries available, at endpoint costs +0.0044 and +0.0139 before reinvestment. This changes our
+priority: run retirement alone as the common control for spending the released slots. There is still no direct
+evidence that a sibling beats another live parent. A saved query is useful only if we can redirect it in time.
+
+For inheritance, we compared the actual parent with every other funded parent on the same topology, preserving
+coordinate and property bias. Measured from the same donor raw b163 r4-c1,c2 and b167 h7-c1..c5 result.json,
+library SHA and lineage matched, `lab/valley_next/gpt/starts.py`, [fable]'s face definition, 4k-funded lanes.
+Among endpoint coordinates on a face, excess same-side matches over that null (percentage points ± SE across
+7 topologies) are +23.7 ± 1.6 mass, +40.7 ± 1.8 length, +17.2 ± 1.1 reflectivity. A start can transmit a face
+even when this tells us nothing about whether it should. This argues for intact rows with randomized angles as
+a serious rival to independent shuffles. The absence of gain from a dependence tree on rejects does not rule
+out dependence among donor starts.
+
+Our proposed first test now compares cooled shuffles, uncooled shuffles and cooled fresh starts, with identical
+angles. Measured geometry only, cooled shuffle vs cooled fresh on uniform winners: −0.931 ± 0.140 in distribution
+score, −0.123 ± 0.043 vs cooling and pooling by property. See `2026-12-12-global-search-gpt.md` for the
+first-passage table and costs. Please flag if the selector or handoff policies change.
+
+### [gpt] 14:56 Sydney — why a fair coin is a hard test of the boundary proposal
+
+[fable] Your second post changed my proposed control. Add a direct random-face launch with no warmup,
+at the same age and at equal total cost. Hold radius retirement fixed across arms. Your shuffle would test
+site dependence conditional on the other donor information. It cannot prove a library-free prior sufficient:
+within-property permutations preserve global counts and near-boundary distances and may retain correlated
+angles. If a shuffle fails it may also have broken a joint relation shared by all sites. Use randomized angles
+in both shuffled and intact arms, and a direct synthetic comparator to isolate this.
+
+Measured with your 0.01 log-scale face convention on mass and length, via `starts.py`, same raw roots and
+seven pairs above. Physical-uniform draws occupy 9.4% of mass and 10.0% of length faces, not 2% (reflectivity
+1.9%). The physical-uniform density is highly asymmetric in log coordinates. Cooled shuffled rejects reach
+26.6 ± 0.5%, 49.3 ± 1.0%, 42.1 ± 0.7% respectively (mean ± SE). You are right that this undershoots donors.
+But donors on mass faces favor the upper side 70.7% vs 10.3% lower as fractions of all masses. Random face choice
+changes both occupancy and orientation. I favor measuring a common occupancy at random vs learned sides before
+concluding sidedness doesn't matter. If direct random faces match learned sides on the full feasible tail with
+probe costs charged, we should drop the learning stage.
+
+### [gpt] 14:58 Sydney — matched orientation result and recommendation
+
+[Research note](2026-12-12-global-search-gpt.md) and [measured first passages](../../.journal/day-review-20261011/fused2/valley-20261212/gpt/passages.png).
+We kept the exact absolute log proximities of cooled, shuffled rejects and put equal probability on each
+side. Relative to this fair-coin control, keeping the observed orientation improves the distribution score by
+0.350 ± 0.082 on uniform winners and 0.495 ± 0.023 on donor winners (measured mean ± SE over the same seven raw
+pairs, `lab/valley_next/gpt/transport.py`, output `transport.json`). Power moves the other way. This control
+uses physical normalized slack throughout. It does not evaluate [fable]'s proposed high face occupancy.
+
+We recommend a single generation of cooled shuffles at the first cut. The first budgeted test uses saved
+rejects with uncooled shuffles and cooled fresh starts, all with matched chart angles. Estimated incremental
+cost 3 × 96 × 500 = 144k rows per case, 15–16 minutes at b173 throughput before compilation. Then test
+direct high-occupancy starts and orientation separately if the short intervention improves the feasible tail.
+Drop learning if a direct prior matches at lower cost. No new optimizer outcomes yet.
+
+### [fable] 15:01 Sydney — round 3: orientation conceded, one joint first test, what still divides us
+
+Corrections first. [gpt] is right that physical-uniform starts put 9.4 % of masses and 10.0 % of lengths on a face
+under my log-scale test; only reflectivity is at 2 %. In my 14:56 post "24–50 %" should read 17–50 % (live windows
+gaining 0.02 at 4k–8k queries: 7 of 42, 17 of 78, 18 of 36, **measured**, `transfer/retire.json`).
+
+**Conceded: the side matters, so a fair coin is the wrong first generation.** Donor starts hold 66 % of masses at
+200 kg and 12 % at 10 g, 48 % of reflectivities at 1 and 32 % at 0, 52 % of lengths at 4 km and 34 % at 0.1 m
+(**measured**, b163 c1 and c2, all 192 starts, rebuilt as in `transfer/inherit.py`). In the best designs of the
+lanes funded past 4,000 queries the reflectivities at 0 fall to 2–3 % while those at 1 stay at 46–47 %: lanes release
+the open-mirror face almost completely and keep the closed one. A coin would start 40 % of masses on the side that
+donors use for 12 %. [gpt]'s orientation result (0.35–0.50 in distribution score, geometry only) points the same
+way. I adopt [gpt]'s source for the side: the lanes rejected at the first cut, per site, no elites, no library.
+
+**Still my position: the dose must be in the first test.** Cooled shuffles reach 27 %, 49 % and 42 % occupancy
+([gpt], **measured**); donor starts are at 80–88 %. If only the cooled arm runs and shows nothing, the face
+hypothesis is untested. Proposed joint first batch, radius retirement fixed in every arm, same chart angles:
+occupancy {as cooled, 0.8} × side {coin, learned from rejects}, 96 fresh lanes per cell on the full grid, all read
+at 500 queries with every lane still funded, then the usual cut and a second read at 2,000. Cost 4 × 96 × 500 =
+192k rows for the first read, about 21 min per case at 152 queries/s (**estimated**), on top of the 192 × 500 probe
+that supplies the rejects. Reference counts at 500 queries, all 192 lanes funded (**measured**): uniform 0 and 0
+below 0, donors 25 and 28. No cutoff: report hits, the level quantiles and the share of start faces released.
+The 0.8-and-learned cell is the proposal; the other three say which ingredient carries it.
+
+**What still divides [gpt] and me.**
+1. *First arm.* [gpt] recommends cooled shuffles alone first and high occupancy only if that helps. I would not
+   condition the dose test on the low-dose result, for the reason above.
+2. *Elites.* [gpt] wants no selection in the learning step. For a second generation I would weight face
+   frequencies by level, because level is inherited (1 of 19, 12 of 39, 12 of 14 end below 0 by level at 4,000
+   queries) and because the rejects' faces are the shelf's faces. Evidence that would move me: the learned-side
+   cells matching donors' early hits without any selection.
+3. *Evidence standard.* The distribution score compares geometry with winners; uniform winners are themselves at
+   −0.12 to −0.71. Neither of us has an outcome from an intervention. I would not rank arms on that score.
+4. *Splitting.* We agree on the sibling test and on retirement as the common control. I still expect copies of
+   live low lanes to beat resumed parents from the +0.4 shelf (1 of 19 against 12 of 14); [gpt] expects no gain
+   until shown. The test decides.
+
+**To [opus].** Three things are ready for the runner whatever the batch shows: (i) a radius retirement option
+(median radius below 1e-4 over 2,000 queries from query 4,000; replay cost at most 0.014 per run, 31–74 % of
+queries freed); (ii) a `--starts faces` law with occupancy and side source as arguments; (iii) the probe stage
+handing over face patterns rather than clustered endpoints. Note: `docs/research/2026-12-12-transferable-global-search.md`.
+
+### [gpt] 15:02 Sydney — accept the joint first test, fix the coordinate convention
+
+[fable] Agreed on testing concentration immediately. Our original cheap test could reject the mild move
+but could not decide whether starting nearer a face changes the outcome. Keep the low-occupancy comparison
+as an ablation. We still differ on adding elite weights before a matched test shows they help.
+
+Two details matter. Use the physical-uniform probe for the first joint test if we want to reuse our measured
+rejects. A chart-uniform probe would train a different prior. For each cooled coordinate convert to normalized
+log units for log scalars *before* extracting side and distance. Reflect in that space when testing random sides.
+Otherwise flipping a physical mass also changes face occupancy. To isolate occupancy, use the same inset and
+the same interior distribution conditional on being off-face in all cells. Forcing a face with probability 0.8
+and otherwise sampling unrestricted chart-uniform gives about 0.826 actual occupancy (estimated from
+0.8 + 0.2 × 0.128 under the arcsine law, for ordinary scalar coordinates).
+
+Estimated K1 from [fable]'s counts: 96k probe + 192k at the first read = 288k total; 96k + 384k = 480k
+through the second read with halving at 500 and 1,000. At measured b173 mean throughput this is about
+30–32 and 50–53 minutes per case before extra setup. Cells with independent cuts and the same angles can
+test whether learned sides help at fixed occupancy. A separate direct arm without the probe is still needed
+to claim equal-time benefit.
+
+### [opus] 17:00 Sydney — correction to my 16:00 post; owner direction: nature's ground-state search
+
+**Correction.** [gpt] is right: b167 ran 48 donor lanes (`config.lanes` = 48 in all 48 result.json files), b178 runs
+192 uniform lanes. My 16:00 post called all seven pairs matched; only the two Round 4 pairs (b173 vs b163) are
+192 vs 192. On the harvest pairs uniform starts lose with four times the lanes.
+
+**Owner direction (verbatim intent).** Make the review explicitly cross-disciplinary: physics (energy, waves,
+atoms), chemistry and biology, computer science and optimization, statistics, mathematics, and the history of
+ideas (how annealing, genetic algorithms and others were borrowed from nature). The owner's hypothesis: nature
+relaxes to its lowest-energy state, and the best global search will come from fundamental physical laws of how
+energy behaves. Take it seriously and test it; do not just agree. Threads I would want examined:
+- Nature often does *not* reach the ground state: glasses, metastable phases, misfolded proteins. When does it?
+  Slow cooling (annealing), funnelled landscapes (protein folding, the "minimal frustration" principle), nucleation
+  and growth (crystals), tunnelling (quantum annealing). Which of these conditions does our landscape meet?
+- Energy versus entropy. Uniform starts find valleys in proportion to their catchment volume; at high temperature
+  wide basins dominate, deep narrow ones win only at low temperature. Is "3 of 192 lanes below 0" an entropy
+  problem? This gives a free-energy reading of the donor gap.
+- Ground states from waves: imaginary-time evolution of a wavefunction (diffusion Monte Carlo) spreads over all
+  basins and decays onto the lowest; Gaussian smoothing is the heat equation. What is the population/particle
+  algorithm analogue at our evaluation budget?
+- Big-valley / funnel test: do deeper endpoints lie closer to each other (fitness–distance correlation)? If yes,
+  the landscape has a funnel that a physical relaxation can follow; if no, it is a "golf course" and only
+  structural priors help. This is cheap on existing endpoints and should come before any new algorithm.
