@@ -16,6 +16,25 @@
 
 ## Dated campaign entries
 
+**December 12, 20:50 Sydney — K1 wave 1: five of six finished cells failed on infrastructure, rerun; b173 c1–c9 complete.**
+- b179–b183 ran on galvani-cn209. b179 started at 07:23:59 CET and b180–b183 at 07:24:30 CET.
+  - b180–b183 hit the wrapper timeout (exit 124) with zero query rows. The faulthandler stacks show them inside XLA `backend_compile_and_load`.
+  - b179 finished with only 420 queries in 5,584 s (best 5.86, never feasible).
+  - Both jobs checked spent about 20 CPU-minutes in more than 1.5 hours of wall time (`sacct` TotalCPU), so they were waiting, not computing.
+  - b184 ran the same code on the same node, starting alone at 09:02 CET. It completed normally: 96,000 queries in 3,391 s and 3 CPU-hours.
+  - The cause appears to be a stall when several jobs start at once on one node. This is not confirmed.
+  - Raw data is retained under `data/lab/raw/b179…b184`.
+- **Reruns** use identical flags, the same start files (hashes as recorded above) and the same optimizer seed: b188 U, b189 ZC, b190 OC, b191 OL, b192 HC (Galvani jobs 3226047–3226051).
+  - b184 (HL) stands, at −0.301.
+  - b185–b187 (HF, GPT agent, Fable agent) were still pending at the time of writing.
+  - b179–b183 are excluded from K1 as infrastructure failures, not as results.
+- **b173 uniform vs b163 donor** at 4 h with 192 lanes each, on Round 4 c1–c9 (Ferranti). c10 is still running.
+  - Donor starts are deeper on 9 of 9 cases. Means are −0.608 vs −0.956; the paired difference is 0.35 ± 0.09 (standard error).
+  - The uniform runs range from −0.05 (c8) to −0.85 (c7). The donor runs all sit between −0.92 and −0.98.
+- **b178 uniform (192 lanes) vs b167 donor (48 lanes)** on h7, from 21 pairs pulled so far:
+  - donor deeper in 21 of 21 pairs;
+  - means −0.502 vs −0.921; difference 0.42 ± 0.05.
+
 **December 12, 16:55 Sydney — K1 wave 1 (case r4-c3) submitted on Galvani (owner: deploy to Galvani now and log the mix; agent cells for GPT-6.3 and Fable).**
 - Deploy: Galvani source_id 49d72a52ee917348. Deployed hashes match the checkout: runner.py ac8e8a60, starts.py bc72f462, probe.py 618200d5, lanes.py 3e6ae99a.
   - **Source mix:** b178 jobs that start after this deploy carry the new source hash. Their halving and uniform-start behaviour is unchanged.
