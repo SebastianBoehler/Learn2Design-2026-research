@@ -16,6 +16,30 @@
 
 ## Dated campaign entries
 
+**December 13, 02:30 Sydney — K1 wave 1 (r4-c3) read out: one held-out case, no boundary-first or agent cell beats uniform.**
+- Reruns b188–b192 completed normally on cn207, cn214 and cn229, each in about 23 minutes. So did b185–b187.
+  - All nine cells logged 96,000 full-fidelity rows.
+- The readout comes from `lab/valley_next/k1/readout.py` (query logs).
+- Best feasible loss at job end:
+
+  | Cell | Batch | Best feasible loss |
+  |---|---|---|
+  | U | b188 | −0.405 |
+  | HL | b184 | −0.301 |
+  | HC | b192 | −0.075 |
+  | HF | b185 | −0.009 |
+  | ZC | b189 | +0.005 |
+  | Fable agent | b187 | +0.071 |
+  | OC | b190 | +0.079 |
+  | OL | b191 | +0.145 |
+  | GPT agent | b186 | +0.402 |
+
+- In every cell the median funded lane at 2,000 queries sits at +0.34 to +0.42, the plateau the c1–c2 analysis found for uniform lanes.
+  - No lane in any cell passes −0.5.
+  - Each cell's best value comes from one or two lanes, so this one case reads as noise, not as a ranking.
+- Bound starts raise feasibility at query 1, from 12 of 96 (U) to 94–96 of 96 (OL, HL, HF, GPT). The protocol does not read this as descent.
+- The GPT cell's textbook Fabry–Perot Michelson starts all stalled near +0.40. This is the plateau the Fable agent had reported for that recipe on proxy topologies.
+
 **December 12, 20:50 Sydney — K1 wave 1: five of six finished cells failed on infrastructure, rerun; b173 c1–c9 complete.**
 - b179–b183 ran on galvani-cn209. b179 started at 07:23:59 CET and b180–b183 at 07:24:30 CET.
   - b180–b183 hit the wrapper timeout (exit 124) with zero query rows. The faulthandler stacks show them inside XLA `backend_compile_and_load`.
