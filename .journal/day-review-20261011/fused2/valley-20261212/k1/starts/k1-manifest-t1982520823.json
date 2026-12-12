@@ -1,0 +1,427 @@
+{
+ "schema": "learn2design.k1.manifest.v2",
+ "seed": 677695510,
+ "source": {
+  "task": "r4-c10-s677695510",
+  "run_out": "/weka/gehler/gfh527/learn2design/lab/runs/b173-i075-r4-fer/r4-c10-s677695510",
+  "topology": "EFFHHGHDC-LLSLSLHLLSSL",
+  "topology_seed": 1982520823,
+  "optimizer_seed": 677695510,
+  "lanes": 192,
+  "cut_queries": 500,
+  "cut_lanes": [
+   0,
+   2,
+   4,
+   5,
+   6,
+   7,
+   9,
+   11,
+   15,
+   18,
+   22,
+   25,
+   28,
+   31,
+   36,
+   39,
+   42,
+   44,
+   46,
+   47,
+   48,
+   49,
+   51,
+   58,
+   59,
+   60,
+   62,
+   64,
+   65,
+   67,
+   74,
+   75,
+   78,
+   80,
+   81,
+   84,
+   86,
+   88,
+   89,
+   90,
+   92,
+   93,
+   94,
+   96,
+   97,
+   98,
+   99,
+   103,
+   104,
+   105,
+   106,
+   107,
+   109,
+   110,
+   111,
+   118,
+   121,
+   122,
+   124,
+   125,
+   127,
+   129,
+   130,
+   131,
+   132,
+   134,
+   136,
+   138,
+   139,
+   140,
+   142,
+   145,
+   146,
+   147,
+   148,
+   149,
+   150,
+   154,
+   157,
+   158,
+   160,
+   161,
+   163,
+   165,
+   167,
+   168,
+   169,
+   176,
+   179,
+   182,
+   183,
+   185,
+   186,
+   188,
+   190,
+   191
+  ],
+  "result_sha256": "4280809e45c09e8f119acf05e64f8e1c65ec100368b4e1880069786d4e12cb7a",
+  "core_source_sha256": "6ff71c25bf5f8a10074075b15efd87d2dbe9179c3c4342daa385bcbdf49f9c02",
+  "dfbench_version": "0.3.3"
+ },
+ "lanes": 96,
+ "parameters": 183,
+ "nonangular": 128,
+ "polar_pairs": 55,
+ "edge": 0.01,
+ "inset": 0.001,
+ "fixed_upper": {
+  "mass": 0.93,
+  "reflectivity": 0.73,
+  "power": 0.23,
+  "length": 0.56,
+  "db": 0.5
+ },
+ "shared_angles_sha256": "d9fb4ab300a7d141d2392948e8dda276822bbce23f438378b58bde4725271765",
+ "numpy": "2.5.2",
+ "rejects": {
+  "occupancy": {
+   "all": {
+    "lower": 0.023111979166666668,
+    "upper": 0.17529296875
+   },
+   "db": {
+    "lower": 0.0026041666666666665,
+    "upper": 0.020833333333333332
+   },
+   "length": {
+    "lower": 0.027994791666666668,
+    "upper": 0.21875
+   },
+   "mass": {
+    "lower": 0.0010416666666666667,
+    "upper": 0.13208333333333333
+   },
+   "power": {
+    "lower": 0.2916666666666667,
+    "upper": 0.04017857142857143
+   },
+   "reflectivity": {
+    "lower": 0.007965686274509803,
+    "upper": 0.2346813725490196
+   }
+  },
+  "upper_share_at_start": {
+   "db": 0.5286458333333334,
+   "length": 0.9947916666666666,
+   "mass": 0.9941666666666666,
+   "power": 0.5119047619047619,
+   "reflectivity": 0.48876633986928103
+  },
+  "upper_share_at_cut": {
+   "db": 0.4765625,
+   "length": 0.6861979166666666,
+   "mass": 0.9858333333333333,
+   "power": 0.23214285714285715,
+   "reflectivity": 0.7379493464052288
+  },
+  "feasible_at_cut": 77,
+  "with_feasible_best": 88
+ },
+ "cells": {
+  "k1-zero-coin": {
+   "file": "k1-zero-coin/t1982520823.json",
+   "sha256": "374352dc25ddc084d72bbf57afeaf15298bd98c68670d3f35a3acb667bb9cd8f",
+   "designs_sha256": "0743a3f11c19cfb3ab60b75b20b5f3a69ed05ec73d7072afc83a48b8417e520f",
+   "concentration": "zero",
+   "side": "coin",
+   "occupancy": {
+    "all": {
+     "lower": 0.0,
+     "upper": 0.0
+    },
+    "db": {
+     "lower": 0.0,
+     "upper": 0.0
+    },
+    "length": {
+     "lower": 0.0,
+     "upper": 0.0
+    },
+    "mass": {
+     "lower": 0.0,
+     "upper": 0.0
+    },
+    "power": {
+     "lower": 0.0,
+     "upper": 0.0
+    },
+    "reflectivity": {
+     "lower": 0.0,
+     "upper": 0.0
+    }
+   },
+   "upper_share": {
+    "db": 0.4869791666666667,
+    "length": 0.5110677083333334,
+    "mass": 0.48833333333333334,
+    "power": 0.49851190476190477,
+    "reflectivity": 0.5053104575163399
+   },
+   "flags": "--step valley --core difo --starts file --start-file k1-zero-coin --lanes 96 --rungs 500:1000 --finalist-queries 2000"
+  },
+  "k1-observed-learned": {
+   "file": "k1-observed-learned/t1982520823.json",
+   "sha256": "374e4f99f81aee4d29b43fc74132805eae9da140288ed6ad20d2e587d42d0e81",
+   "designs_sha256": "91301b37d9341f28f1715c8807681abcb767a9d9be8b40def266f14b02d3cb99",
+   "concentration": "observed",
+   "side": "learned",
+   "occupancy": {
+    "all": {
+     "lower": 0.099365234375,
+     "upper": 0.2632649739583333
+    },
+    "db": {
+     "lower": 0.078125,
+     "upper": 0.08854166666666667
+    },
+    "length": {
+     "lower": 0.22200520833333334,
+     "upper": 0.27734375
+    },
+    "mass": {
+     "lower": 0.014583333333333334,
+     "upper": 0.25125
+    },
+    "power": {
+     "lower": 0.42857142857142855,
+     "upper": 0.13095238095238096
+    },
+    "reflectivity": {
+     "lower": 0.10049019607843138,
+     "upper": 0.30249183006535946
+    }
+   },
+   "upper_share": {
+    "db": 0.4765625,
+    "length": 0.548828125,
+    "mass": 0.9385416666666667,
+    "power": 0.23214285714285715,
+    "reflectivity": 0.7379493464052288
+   },
+   "flags": "--step valley --core difo --starts file --start-file k1-observed-learned --lanes 96 --rungs 500:1000 --finalist-queries 2000"
+  },
+  "k1-observed-coin": {
+   "file": "k1-observed-coin/t1982520823.json",
+   "sha256": "bce51677abf7e299dce2f92cb5f0bf124fa75d814174c8810c969efcc2b3a8a1",
+   "designs_sha256": "6cf7b26d4de05b453b0e6df89c3180e3320592c766a38cfd09c3680b2dd7e07a",
+   "concentration": "observed",
+   "side": "coin",
+   "occupancy": {
+    "all": {
+     "lower": 0.182861328125,
+     "upper": 0.17976888020833334
+    },
+    "db": {
+     "lower": 0.1015625,
+     "upper": 0.06510416666666667
+    },
+    "length": {
+     "lower": 0.24869791666666666,
+     "upper": 0.2506510416666667
+    },
+    "mass": {
+     "lower": 0.13270833333333334,
+     "upper": 0.133125
+    },
+    "power": {
+     "lower": 0.28273809523809523,
+     "upper": 0.2767857142857143
+    },
+    "reflectivity": {
+     "lower": 0.20404411764705882,
+     "upper": 0.198937908496732
+    }
+   },
+   "upper_share": {
+    "db": 0.4869791666666667,
+    "length": 0.5110677083333334,
+    "mass": 0.48833333333333334,
+    "power": 0.49851190476190477,
+    "reflectivity": 0.5053104575163399
+   },
+   "flags": "--step valley --core difo --starts file --start-file k1-observed-coin --lanes 96 --rungs 500:1000 --finalist-queries 2000"
+  },
+  "k1-high-learned": {
+   "file": "k1-high-learned/t1982520823.json",
+   "sha256": "803fcb708e3ba83fbe3f4aca2bbe785c82db72285aff5719cb6bed630bd2e132",
+   "designs_sha256": "b5977a25aea61e5a0b7eeea4aef8cdcb090fbea8c6969642b1ae61913b63b98b",
+   "concentration": "high",
+   "side": "learned",
+   "occupancy": {
+    "all": {
+     "lower": 0.19474283854166666,
+     "upper": 0.6039225260416666
+    },
+    "db": {
+     "lower": 0.4375,
+     "upper": 0.3880208333333333
+    },
+    "length": {
+     "lower": 0.3665364583333333,
+     "upper": 0.4283854166666667
+    },
+    "mass": {
+     "lower": 0.049166666666666664,
+     "upper": 0.75125
+    },
+    "power": {
+     "lower": 0.6041666666666666,
+     "upper": 0.1800595238095238
+    },
+    "reflectivity": {
+     "lower": 0.20833333333333334,
+     "upper": 0.5896650326797386
+    }
+   },
+   "upper_share": {
+    "db": 0.4765625,
+    "length": 0.548828125,
+    "mass": 0.9385416666666667,
+    "power": 0.23214285714285715,
+    "reflectivity": 0.7379493464052288
+   },
+   "flags": "--step valley --core difo --starts file --start-file k1-high-learned --lanes 96 --rungs 500:1000 --finalist-queries 2000"
+  },
+  "k1-high-coin": {
+   "file": "k1-high-coin/t1982520823.json",
+   "sha256": "d30376a2130836de3d34bc65ed3f4d416dcb64ab83dfc841a717e3e61f38902a",
+   "designs_sha256": "e0b852b6b37bcf5dd3d1e92b342900c5e649ecad0728f8169090f3fc76ab47ae",
+   "concentration": "high",
+   "side": "coin",
+   "occupancy": {
+    "all": {
+     "lower": 0.4024251302083333,
+     "upper": 0.396240234375
+    },
+    "db": {
+     "lower": 0.421875,
+     "upper": 0.4036458333333333
+    },
+    "length": {
+     "lower": 0.3854166666666667,
+     "upper": 0.4095052083333333
+    },
+    "mass": {
+     "lower": 0.41020833333333334,
+     "upper": 0.3902083333333333
+    },
+    "power": {
+     "lower": 0.40029761904761907,
+     "upper": 0.38392857142857145
+    },
+    "reflectivity": {
+     "lower": 0.39889705882352944,
+     "upper": 0.3991013071895425
+    }
+   },
+   "upper_share": {
+    "db": 0.4869791666666667,
+    "length": 0.5110677083333334,
+    "mass": 0.48833333333333334,
+    "power": 0.49851190476190477,
+    "reflectivity": 0.5053104575163399
+   },
+   "flags": "--step valley --core difo --starts file --start-file k1-high-coin --lanes 96 --rungs 500:1000 --finalist-queries 2000"
+  },
+  "k1-high-fixed": {
+   "file": "k1-high-fixed/t1982520823.json",
+   "sha256": "8ddcff2e02062347fb755538874421456883de07d4c1ef0af636fca6b2a05cee",
+   "designs_sha256": "0d44062ada1d98c03a3a89cb0a9129f3acce4ca3508331116dd61ee58d8829a9",
+   "concentration": "high",
+   "side": "fixed",
+   "occupancy": {
+    "all": {
+     "lower": 0.19759114583333334,
+     "upper": 0.60107421875
+    },
+    "db": {
+     "lower": 0.4166666666666667,
+     "upper": 0.4088541666666667
+    },
+    "length": {
+     "lower": 0.3671875,
+     "upper": 0.427734375
+    },
+    "mass": {
+     "lower": 0.06,
+     "upper": 0.7404166666666666
+    },
+    "power": {
+     "lower": 0.5997023809523809,
+     "upper": 0.18452380952380953
+    },
+    "reflectivity": {
+     "lower": 0.20690359477124182,
+     "upper": 0.5910947712418301
+    }
+   },
+   "upper_share": {
+    "db": 0.5078125,
+    "length": 0.548828125,
+    "mass": 0.9264583333333334,
+    "power": 0.22916666666666666,
+    "reflectivity": 0.7389705882352942
+   },
+   "flags": "--step valley --core difo --starts file --start-file k1-high-fixed --lanes 96 --rungs 500:1000 --finalist-queries 2000"
+  }
+ },
+ "generator_sha256": {
+  "make_cells.py": "b68e955dabcc90b9c30caa4b1c8c0ffba534c71850d18f1d5616fb64b4efe7f0",
+  "space.py": "53f5a57ec2d3832cd1fa1abbe9f81eec43975ee1d2face5834703b6f5d6149e7",
+  "launch.py": "733183561b6df8d4a1fbe144b1b794a0728c57b918996a4fce7d2cb3ca36f329",
+  "transport.py": "aef994578b53972a99726ea91242c0bf54b7b0d7ecd778fd93592a8bbcd0e063"
+ }
+}

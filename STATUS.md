@@ -16,6 +16,30 @@
 
 ## Dated campaign entries
 
+**December 13, 02:55 Sydney — K1 wave 2 (algorithmic cells, c4–c10) submitted on Galvani; agent round 2 on c3 started (owner: "launch algorithmic cells but also agent round 2 follow ups").**
+- **Cells:** `make_cells` and `export_rejects` were run on b173 r4-c4…c10. The manifests are `k1/starts/k1-manifest-t<seed>.json`.
+  - The 42 start files on Galvani `$R/starts` match their local sha256 (all match).
+  - Face occupancy: observed 0.33–0.38, high 0.79–0.80.
+- **Batches** (one per cell, 7 cases each, budget 5400 s, flags as in wave 1, Galvani jobs 3226638–3226689, source unchanged since the 16:55 deploy):
+
+  | Cell | Batch |
+  |---|---|
+  | U | b193 |
+  | ZC | b194 |
+  | OC | b195 |
+  | OL | b196 |
+  | HC | b197 |
+  | HL | b198 |
+  | HF | b199 |
+
+- **No round-1 agent cells for c4–c10.** This was the owner's choice after c3.
+  - The contrasts A − HL and A − U therefore rest on c3 only.
+- **Agent round 2 (adaptive arm, c3)** follows `lab/valley_next/k1/AGENT_TASK_R2.md`.
+  - Each agent gets only its own round-1 start file and job record (`k1/agent-<name>/round1/`, copied from b186 and b187).
+  - It gets zero objective evaluations on any topology, and the development run data is no longer allowed.
+  - Fresh GPT-6.3 and Fable sessions are running. Their hashes go here before submission.
+  - Round 2 is reported against the rows of both rounds (192,000 per agent), never in the single-round contrasts.
+
 **December 13, 02:30 Sydney — K1 wave 1 (r4-c3) read out: one held-out case, no boundary-first or agent cell beats uniform.**
 - Reruns b188–b192 completed normally on cn207, cn214 and cn229, each in about 23 minutes. So did b185–b187.
   - All nine cells logged 96,000 full-fidelity rows.
