@@ -16,6 +16,31 @@
 
 ## Dated campaign entries
 
+**December 12, 16:55 Sydney — K1 wave 1 (case r4-c3) submitted on Galvani (owner: deploy to Galvani now and log the mix; agent cells for GPT-6.3 and Fable).**
+- Deploy: Galvani source_id 49d72a52ee917348. Deployed hashes match the checkout: runner.py ac8e8a60, starts.py bc72f462, probe.py 618200d5, lanes.py 3e6ae99a.
+  - **Source mix:** b178 jobs that start after this deploy carry the new source hash. Their halving and uniform-start behaviour is unchanged.
+  - Ferranti is untouched.
+- c3 inputs:
+  - cells from b173 r4-c3 (topology seed 872225868);
+  - manifest `k1/starts/k1-manifest-t872225868.json` sha256 5fb1af8f…;
+  - rejects export 4fa30e22….
+  - The six start sets on `$R/starts` match their local sha256.
+- Batches, budget 5400 s, one job each:
+
+  | Batch | Cell | Job | Start-set sha256 |
+  |---|---|---|---|
+  | b179 | U (uniform) | 3225955 | — |
+  | b180 | zero-coin | 3225956 | e70f80f3… |
+  | b181 | observed-coin | 3225957 | bae2fdee… |
+  | b182 | observed-learned | 3225958 | ef46011e… |
+  | b183 | high-coin | 3225959 | 133f1a8b… |
+  | b184 | high-learned | 3225960 | c3549f6b… |
+  | b185 | high-fixed | 3225961 | aa5a4bb4… |
+  | b186 | agent GPT-6.3 | 3225962 | f46d5bd9… (on Galvani as `k1-agentgpt-r1`) |
+
+- GPT agent: 160 s wall time, 0 objective evaluations. It wrote physics-designed starts: 56 Fabry–Perot Michelsons at center21, 16 directional-splitter variants, 12 Michelsons at center11 and 12 adapted rejects.
+- The Fable agent cell is pending. No K1 result is pulled before both agent hashes are recorded here.
+
 **December 12, 16:20 Sydney — K1 built and reviewed; not deployed.**
 - Built: runner `--starts file --start-file NAME` (bare names resolved in `$VALLEY_STARTS` or `$R/starts`, outside the source tree), `lab/valley_next/k1/` (cell generator, reject export, validator, agent task and operator brief) and the [K1 protocol](docs/research/2026-12-12-k1-protocol.md).
 - Cells:
