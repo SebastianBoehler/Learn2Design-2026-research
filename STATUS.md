@@ -16,6 +16,16 @@
 
 ## Dated campaign entries
 
+**December 12, 16:30 Sydney — donor gap holds on 7 of 7 pairs; global-search board opened; probe-and-refine in review.**
+- Measured 4 h, 192 lanes, uniform vs donor starts, same topology and seed:
+  - Round 4: c1 −0.520 vs −0.961; c2 −0.670 vs −0.957 (b173 vs b163).
+  - Harvest set 2, unseen topologies (b178 vs b167): five pairs with gaps 0.18–0.80.
+  - Mean gap about 0.41; uniform is worse on all seven pairs. Uniform outcomes vary much more across topologies (−0.12 to −0.71) than donor outcomes (−0.84 to −1.00).
+- Owner direction: replace donors with a transferable, compute-efficient global search, including physics- and energy-based ideas, as a section of the long preprint on top of the VALLEY-inspired local step.
+  - Research agents on a shared append-only board ([board](docs/research/2026-12-12-global-search-board.md)): Fable 5.2 and GPT-6.3-astra; the latter is now available in T3.
+  - Context: Mario Krenn's NeurIPS talk names initialization as the open problem (`.journal/2026-12-12-mario-krenn/`).
+- `--allocation probe` (coarse 10-frequency descents → distinct basins → fresh full-grid lanes) is implemented and passes the valley tests and a CPU smoke run. It is under independent Fable review and not deployed.
+
 **December 12, 14:50 Sydney — b175 cancelled (owner: "cancel b175 and move b176 b177 up").** Ferranti b175 (uniform starts, 48 lanes; 539187–539196, all pending) cancelled by exact ID after checking ownership and flags. Width without donors is still read from b173 (192 lanes) and b174 (384 lanes). b176 (chart-uniform) and b177 (768-lane recycling) now queue directly behind b174, about 8 h earlier than planned; b169 and b171 stay last at Nice 1000.
 
 **December 12, 13:30 Sydney — first donor-free result (b173 c1), b169 c1–c2, b167 at 48 of 52.**
