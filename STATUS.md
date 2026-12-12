@@ -16,6 +16,14 @@
 
 ## Dated campaign entries
 
+**December 12, 13:30 Sydney — first donor-free result (b173 c1), b169 c1–c2, b167 at 48 of 52.**
+- b173 r4-c1 (192 lanes, uniform starts, 4 h): −0.520. On the same case and seed, 192 donor lanes (b163) reach −0.961, and the 4 h best of the 48-lane donor run (b158) is −0.895.
+  - Best by time, b173 vs b163: 15 min +0.191 vs −0.691; 1 h −0.471 vs −0.951; 4 h −0.520 vs −0.961.
+  - Only three of the 192 uniform lanes ever go below 0 (−0.520, −0.395, −0.279). The 12 finalist slots were replaced 12 times as lanes collapsed.
+  - One case only. It is in line with VALLEY's own ablation, which prices 48 Sobol starts instead of donors at 0.58.
+- b169 (replication of b163, 192 donor lanes): c1 −0.962 and c2 −0.937; b163 has −0.961 and −0.957 on the same cases.
+- b167: 48 of 52 runs pulled. On 46 topologies paired with b142 it averages −0.924 against −0.721 (−0.204 ± 0.011), deeper on all 46.
+
 **December 12, 10:40 Sydney (December 12, 00:40 Berlin) — b166 and partial b167 harvested; donor-free arms just starting.**
 - b166 (Ferranti, Round 4, 48 donor lanes with the roughness rule off) averages −0.912 at 4 h. The two 48-lane donor runs with the rule on (b158, b162) average −0.901 and −0.922. Paired against their per-case mean, the difference is −0.001 ± 0.022, deeper on 5 of 10 cases. At this horizon the rule's effect is below run-to-run noise.
 - b167 (Galvani, VALLEY-inspired on difo, 4 h, harvest set 2): 34 of the 52 kept runs have finished and been pulled. On the 32 topologies that b142 (reskeep256, Leonardo) also completed, b167 averages −0.923 and b142 −0.730: a paired difference of −0.193 ± 0.013, with b167 deeper on all 32. The two batches ran on different A100 machines, so this is a 4 h depth comparison and supports no wall-clock claim.
