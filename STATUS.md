@@ -16,6 +16,8 @@
 
 ## Dated campaign entries
 
+**December 12, 14:50 Sydney — b175 cancelled (owner: "cancel b175 and move b176 b177 up").** Ferranti b175 (uniform starts, 48 lanes; 539187–539196, all pending) cancelled by exact ID after checking ownership and flags. Width without donors is still read from b173 (192 lanes) and b174 (384 lanes). b176 (chart-uniform) and b177 (768-lane recycling) now queue directly behind b174, about 8 h earlier than planned; b169 and b171 stay last at Nice 1000.
+
 **December 12, 13:30 Sydney — first donor-free result (b173 c1), b169 c1–c2, b167 at 48 of 52.**
 - b173 r4-c1 (192 lanes, uniform starts, 4 h): −0.520. On the same case and seed, 192 donor lanes (b163) reach −0.961, and the 4 h best of the 48-lane donor run (b158) is −0.895.
   - Best by time, b173 vs b163: 15 min +0.191 vs −0.691; 1 h −0.471 vs −0.951; 4 h −0.520 vs −0.961.
