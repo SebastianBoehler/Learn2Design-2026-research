@@ -16,6 +16,23 @@
 
 ## Dated campaign entries
 
+**December 12, 20:00 Sydney — K1 built and reviewed; not deployed.**
+- Built: runner `--starts file --start-file NAME` (bare names resolved in `$VALLEY_STARTS` or `$R/starts`, outside the source tree), `lab/valley_next/k1/` (cell generator, reject export, validator, agent task and operator brief) and the [K1 protocol](docs/research/2026-12-12-k1-protocol.md).
+- Cells:
+  - uniform control and zero-dose (no faces);
+  - observed share × learned/coin side;
+  - 0.8 share × learned, fixed-table or coin side;
+  - one agent cell from the same rejects (one fresh session per case, matched in jobs and evaluations, not in information).
+- Held-out: b173 c3–c10. Primary readout: the cell's best feasible loss after 96 lanes × 2,000 queries. Lanes or cells with no feasible point are reported as "not reached".
+- Cost estimate: 64 jobs, about 27 A100-h on Galvani or 15 H100-h on Ferranti.
+- Fable review [PASS WITH FIXES](.journal/day-review-20261011/fused2/valley-20261212/review-k1/REVIEW.md); all findings applied. Main fixes:
+  - a fixed-side cell, because the learned side is close to a per-property table (masses are 98–99 % upper);
+  - a zero-dose cell to separate face dose from the other start changes;
+  - an agent brief without recipes or seeds.
+- The initial_y hash mismatch with b173 is a last-bit arm64/x86 difference in `Chart.inverse`; start losses agree to 1e-11.
+- Tests: valley and K1 tests 136 passed, 3 skipped.
+- Before launch, the owner decides deploy timing (wait until b173 c8–c10 have started), the cluster, and the agent sessions.
+
 **December 12, 18:00 Sydney — research board closed with a joint proposal; probe-and-refine reviewed, kept off the cluster.**
 - GPT-6.3-astra and Fable 5.2 agree on boundary-first starts: lanes start with about 80 % of coordinates at a bound, and the run learns each coordinate's side from its own first-cut rejects.
   - Notes: [GPT](docs/research/2026-12-12-global-search-gpt.md), [Fable](docs/research/2026-12-12-transferable-global-search.md), [board](docs/research/2026-12-12-global-search-board.md).

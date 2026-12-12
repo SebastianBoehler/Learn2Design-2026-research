@@ -21,7 +21,7 @@ from lab.valley.chart import chart_uniform
 from lab.valley.lanes import Allocation, Lane, RecyclingAllocation, Sample
 from lab.valley.probe import PROBE, ProbeAllocation, probe_problem
 from lab.valley.secular import FALLBACKS
-from lab.valley.starts import FUSED, SYMMETRY, make_starts, pair_key, uniform_starts
+from lab.valley.starts import FUSED, SYMMETRY, file_starts, make_starts, pair_key, start_file_path, uniform_starts
 from lab.valley.step import ADAM_LRS, ADAM_MODES, AdamStep, ValleyStep
 
 
@@ -56,10 +56,13 @@ def parser():
     p.add_argument("--out", type=Path, required=True, help="directory for result.json and queries.jsonl.gz")
     p.add_argument("--library", type=Path, default=FUSED / "data/assets/lib-v6.json",
                    help="named donor JSON or public dataset.h5")
-    p.add_argument("--starts", choices=("donors", "uniform", "chart-uniform"), default="donors",
+    p.add_argument("--starts", choices=("donors", "uniform", "chart-uniform", "file"), default="donors",
                    help="donors: library transplants (paper); uniform: donor-free draws inside the parameter box; "
                         "chart-uniform: donor-free draws uniform in chart coordinates (mirror and squeezer pairs uniform in "
-                        "polar radius and angle)")
+                        "polar radius and angle); file: one bounded design per lane from --start-file")
+    p.add_argument("--start-file", metavar="NAME",
+                   help="file: bare name in the starts directory ($VALLEY_STARTS, else starts/ beside the engine "
+                        "tree). NAME.json is one file; any other NAME is a set, NAME/t<topology-seed>.json")
     p.add_argument("--allocation", choices=("halving", "recycle", "probe"), default="halving",
                    help="halving: the paper's rungs; recycle: one cut at the single --rungs value, --slots "
                         "finalists, settled finalists hand their slot to the best paused lane; probe: coarse-grid "
@@ -135,6 +138,9 @@ class Run:
         else:
             if a.starts == "uniform":
                 starts, lineage, library = uniform_starts(self.obj.bounds, a.lanes, a.optimizer_seed)
+            elif a.starts == "file":
+                starts, lineage, library = file_starts(a.start_path, a.topology_seed, self.obj.bounds, a.lanes,
+                                                       list(map(pair_key, pairs)))
             else:
                 starts, lineage, library = make_starts(a.library, target, pairs, self.obj.bounds, a.lanes,
                                                        not a.allow_target_donor)
@@ -335,6 +341,15 @@ def main(argv=None):
     problem = recycle_problem(a) or probe_problem(a, MAX_LANES)
     if problem:
         p.error(problem)
+    if (a.starts == "file") != (a.start_file is not None):
+        p.error("--starts file and --start-file NAME go together")
+    if a.starts == "file":
+        try:
+            a.start_path = start_file_path(a.start_file, a.topology_seed)
+        except ValueError as error:
+            p.error(str(error))
+        if not a.start_path.is_file():
+            p.error(f"start file missing: {a.start_path}")
     if (a.k_steps, a.commit_rows) != (32, 4):
         p.error("--k-steps and --commit-rows accept only the standard agentkit runner values")
     a.out.mkdir(parents=True, exist_ok=True)

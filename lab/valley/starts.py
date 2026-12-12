@@ -183,3 +183,52 @@ def uniform_starts(bounds, count, seed):
     rng = np.random.default_rng([int(seed), 0x5EED])
     designs = lo + (hi - lo) * rng.uniform(0.001, 0.999, size=(count, lo.size))
     return designs, [], dict(kind="uniform", seed=int(seed), margin=0.001)
+
+
+START_SCHEMA = "learn2design.valley.starts.v1"
+
+
+def start_file_path(name, topology_seed, directory=None):
+    """Where ``--start-file NAME`` lives. NAME is a bare name inside one fixed directory ($VALLEY_STARTS, else
+    ``starts`` beside the engine tree: ``$R/starts`` on the clusters), because the cluster job flags admit no
+    path separator. ``NAME.json`` is one file; any other NAME is a set with one file per topology,
+    ``NAME/t<topology_seed>.json``, so that one batch flag serves every case."""
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", name or ""):
+        raise ValueError(f"start file {name!r} must be a bare name of letters, digits, '.', '_' and '-' "
+                         "(no path separators); it is looked up in the starts directory")
+    root = Path(directory or os.environ.get("VALLEY_STARTS") or FUSED.parent / "starts")
+    return root / name if name.endswith(".json") else root / name / f"t{int(topology_seed)}.json"
+
+
+def file_starts(path, topology_seed, bounds, count, keys=None):
+    """Starts read from a JSON start file (``--starts file``): {schema, topology_seed, designs, provenance},
+    one bounded design per lane in lane order. Checked and never clipped: the topology seed, the shape
+    (lanes, parameters), finite values strictly inside the box, and the parameter order when the file names it."""
+    raw = Path(path).read_bytes()
+    data = json.loads(raw)
+    if not isinstance(data, dict) or data.get("schema") != START_SCHEMA:
+        raise ValueError(f"{path}: expected a JSON object with schema {START_SCHEMA!r}")
+    if type(data.get("topology_seed")) is not int or data["topology_seed"] != int(topology_seed):
+        raise ValueError(f"{path}: topology_seed {data.get('topology_seed')!r} is not this run's {topology_seed}")
+    if keys is not None and data.get("optimization_keys") not in (None, list(keys)):
+        raise ValueError(f"{path}: optimization_keys differ from this topology's parameter order")
+    if not isinstance(data.get("provenance"), dict):
+        raise ValueError(f"{path}: provenance must be an object saying who made the starts and from what")
+    lo, hi = (np.asarray(b, dtype=np.float64) for b in bounds)
+    try:
+        designs = np.array(data.get("designs"))
+    except ValueError:
+        designs = np.array(None)
+    if designs.dtype.kind not in "fi" or designs.shape != (count, lo.size):
+        raise ValueError(f"{path}: designs must be a {count} x {lo.size} array of numbers "
+                         f"(--lanes x parameters); found shape {designs.shape}, type {designs.dtype}")
+    designs = designs.astype(np.float64)
+    if not np.isfinite(designs).all():
+        raise ValueError(f"{path}: designs contain nonfinite values")
+    outside = np.argwhere(~((designs > lo) & (designs < hi)))
+    if len(outside):
+        lane, column = map(int, outside[0])
+        raise ValueError(f"{path}: {len(outside)} values are not strictly inside the bounds; first is lane {lane}, "
+                         f"parameter {column}: {designs[lane, column]!r} outside ({lo[column]!r}, {hi[column]!r})")
+    return designs, [], dict(kind="file", name=Path(path).name, path=str(path), schema=START_SCHEMA, lanes=count,
+                             sha256=hashlib.sha256(raw).hexdigest(), provenance=data["provenance"])
