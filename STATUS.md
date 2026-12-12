@@ -39,6 +39,11 @@
   - It gets zero objective evaluations on any topology, and the development run data is no longer allowed.
   - Fresh GPT-6.3 and Fable sessions are running. Their hashes go here before submission.
   - Round 2 is reported against the rows of both rounds (192,000 per agent), never in the single-round contrasts.
+  - **GPT-6.3 round 2:** `k1-agentgpt-r2`, sha256 810d6a8b361d0618…; 201 s; 0 evaluations; validator exit 0.
+    - Submitted as b200 (job 3226703).
+    - Its account of round 1: all 96 starts were feasible, all 12 reject-derived starts were cut at 500, and none of the 56 direct Fabry–Perot lanes broke +0.41.
+    - Composition: 14 unchanged round-1 points (12 best feasible, 2 end points), 60 variations around four leaders, 10 narrowed arm couplers and 12 long detector-cavity transfers.
+    - It noted that the per-row `best` field in the query log is job-wide, not per lane.
 
 **December 13, 02:30 Sydney — K1 wave 1 (r4-c3) read out: one held-out case, no boundary-first or agent cell beats uniform.**
 - Reruns b188–b192 completed normally on cn207, cn214 and cn229, each in about 23 minutes. So did b185–b187.
