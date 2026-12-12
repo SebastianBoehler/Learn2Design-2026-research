@@ -16,6 +16,19 @@
 
 ## Dated campaign entries
 
+**December 13, 11:30 Sydney — Agent round-2 continuation controls (review test B); literature review on agentic physics design.**
+- **b202 / b203** (Galvani jobs 3227770–3227771, c3, wave-1 flags) restart all 96 round-1 end points (`final_bounded`, lane order) of the GPT (b186) and Fable (b187) cells with fresh optimizer state.
+  - Start files `k1-continue-{gpt,fable}-r1`, sha256 97c40819… and 28d1a4a4…; the copies on Galvani match.
+  - These controls price accumulated local work without agent revision. Agent round 2 (b200/b201) counts as learning only if it beats its own control.
+- GPT's review is `docs/research/2026-12-13-agentic-design-review.md` (35 references, verified):
+  - no published evidence that a language model improves starts for a fixed detector optimizer at matched cost;
+  - donor-free photonics gains (GLOnet, guided diffusion) change the search, not only the starts;
+  - Urania did not isolate its operators.
+  - Proposed next: an edit screen selected by the simulator (test A).
+- **Pending:**
+  - 4-hour `k1-high-learned-n768` + recycle on Ferranti c1–c10. The generator is `lab/valley_next/k1/scale_cells.py`; Ferranti is redeployed (source_id c1e7a69a…, equal to Galvani); the start files are on Ferranti and match. It awaits the Fable review.
+  - The Fable review of LLMs as optimizers.
+
 **December 13, 10:10 Sydney — Ferranti: b169 replicates the donor result; b177 is the best uniform variant; b171 failed on configuration.**
 - **b169** repeats b163 (donor, 192 lanes, Nice 1000). Mean −0.952 against −0.957, difference +0.006 ± 0.009 over 10 cases.
   - The donor 4-hour result reproduces, with a between-run noise of about 0.01.
