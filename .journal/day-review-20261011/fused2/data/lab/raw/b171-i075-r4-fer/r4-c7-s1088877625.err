@@ -1,0 +1,24 @@
+UIFOProblem topology seed: 837922359
+{"status": "failed", "best": null, "eval_count": 0, "timing": {"evaluator_seconds": 0.0, "optimizer_seconds": 0.0, "chart_seconds": 0.0, "compilation_seconds": 0.0}, "error": "ValueError: library has only 208 distinct usable donor orbits; need 384"}
+Traceback (most recent call last):
+  File "/weka/gehler/gfh527/learn2design/lab/methods/f05e01019811-cluster_entry.py", line 46, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/weka/gehler/gfh527/learn2design/lab/methods/f05e01019811-cluster_entry.py", line 42, in main
+    return run(rewrite(argv, library))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/weka/gehler/gfh527/learn2design/lab/src/pkg/lab/valley/runner.py", line 289, in main
+    run.setup()
+  File "/weka/gehler/gfh527/learn2design/lab/src/pkg/lab/valley/runner.py", line 124, in setup
+    starts, lineage, library = make_starts(a.library, target, pairs, self.obj.bounds, a.lanes,
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/weka/gehler/gfh527/learn2design/lab/src/pkg/lab/valley/starts.py", line 169, in make_starts
+    donors, receipt = load_pool(path, count, orbit(target) if exclude_target else None)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/weka/gehler/gfh527/learn2design/lab/src/pkg/lab/valley/starts.py", line 162, in load_pool
+    pool, size = _select_pool(entries, count, exclude), len(entries)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/weka/gehler/gfh527/learn2design/lab/src/pkg/lab/valley/starts.py", line 129, in _select_pool
+    raise ValueError(f"library has only {len(unique)} distinct usable donor orbits; need {count}")
+ValueError: library has only 208 distinct usable donor orbits; need 384
+exit 1 2026-12-12T16:20:17Z

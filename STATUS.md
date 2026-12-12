@@ -16,6 +16,18 @@
 
 ## Dated campaign entries
 
+**December 13, 10:10 Sydney — Ferranti: b169 replicates the donor result; b177 is the best uniform variant; b171 failed on configuration.**
+- **b169** repeats b163 (donor, 192 lanes, Nice 1000). Mean −0.952 against −0.957, difference +0.006 ± 0.009 over 10 cases.
+  - The donor 4-hour result reproduces, with a between-run noise of about 0.01.
+- **b177** (uniform, 768 lanes, `--allocation recycle --rungs 2000 --slots 24`):
+  - mean −0.744, range −0.61 to −0.83;
+  - against b163: +0.21 ± 0.02, donor deeper on 10 of 10;
+  - against b173 uniform: −0.18 ± 0.09, deeper on 6 of 10.
+  - It closes about half of the uniform-to-donor gap. This is the strongest donor-free baseline so far, ahead of b174 (−0.638) and b176 (−0.634).
+- **b171** (donor, 384 lanes) failed at start on all 10 cases (jobs 538559–538569, about 30 s each). The error is `library has only 208 distinct usable donor orbits; need 384`.
+  - The configuration was impossible as submitted. It has not been rerun.
+- **Galvani:** the K1 wave-2 cells are now running. The b178 tail (c47–c52) is running.
+
 **December 13, 03:20 Sydney — Ferranti 4-hour readouts on Round 4 c1–c10 (b163 donor mean −0.957).**
 
 | Batch | Start and allocation | Mean | Difference to b163 | Difference to b173 |
