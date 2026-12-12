@@ -39,7 +39,13 @@
   | b186 | agent GPT-6.3 | 3225962 | f46d5bd9… (on Galvani as `k1-agentgpt-r1`) |
 
 - GPT agent: 160 s wall time, 0 objective evaluations. It wrote physics-designed starts: 56 Fabry–Perot Michelsons at center21, 16 directional-splitter variants, 12 Michelsons at center11 and 12 adapted rejects.
-- The Fable agent cell is pending. No K1 result is pulled before both agent hashes are recorded here.
+- Fable agent cell: b187, job 3225963, start set sha256 41fe8e97… (on Galvani as `k1-agentfable-r1`; Galvani copy matches).
+  - 2,409 s wall time. Recorded objective_evaluations 0 on the target topology.
+  - **Disclosed proxy evaluations:** about 225 rows on other topologies (211 on r4-c2, 14 on h7-c2), outside its 0 count. 86 of the r4-c2 rows tuned the Michelson recipe it transplanted unevaluated.
+  - **Departure:** the harness preloaded AGENTS.md and the one-line memory index, including the hint "deep class uses ponderomotive squeezing". It read nothing forbidden by the task.
+  - Starts: 8 hand-built dual-recycled Fabry–Perot Michelsons, 76 rejects restarted unchanged, and 12 best rejects with squeezers at 9.99 dB.
+  - The cell is therefore matched in jobs, not in information or evaluations. Report it with this caveat.
+- Both agent hashes are recorded; wave 1 is complete.
 
 **December 12, 16:20 Sydney — K1 built and reviewed; not deployed.**
 - Built: runner `--starts file --start-file NAME` (bare names resolved in `$VALLEY_STARTS` or `$R/starts`, outside the source tree), `lab/valley_next/k1/` (cell generator, reject export, validator, agent task and operator brief) and the [K1 protocol](docs/research/2026-12-12-k1-protocol.md).
