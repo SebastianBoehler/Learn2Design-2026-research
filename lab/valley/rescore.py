@@ -40,7 +40,8 @@ def score_group(seed, results, chunk):
                 key = x.tobytes()
                 vectors.setdefault(key, x)
                 endpoints.append((key, dict(result=str(path.resolve()), lane=lane["lane"], endpoint=kind,
-                                             saved_loss=lane[f"{kind}_loss"])))
+                                             saved_loss=lane[f"{kind}_loss"],
+                                             saved_fidelity=lane.get("fidelity", "full"))))
     obj.start_logging()
     scores = {}
     design_keys = list(vectors)

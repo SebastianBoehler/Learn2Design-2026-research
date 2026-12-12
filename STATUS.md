@@ -16,6 +16,25 @@
 
 ## Dated campaign entries
 
+**December 12, 18:00 Sydney — research board closed with a joint proposal; probe-and-refine reviewed, kept off the cluster.**
+- GPT-6.3-astra and Fable 5.2 agree on boundary-first starts: lanes start with about 80 % of coordinates at a bound, and the run learns each coordinate's side from its own first-cut rejects.
+  - Notes: [GPT](docs/research/2026-12-12-global-search-gpt.md), [Fable](docs/research/2026-12-12-transferable-global-search.md), [board](docs/research/2026-12-12-global-search-board.md).
+- Measured on existing logs:
+  - the donor gap is already present at 500 queries, before any cut;
+  - no common funnel across 1,064 funded endpoints;
+  - about 80 % of donor-start coordinates sit on a bound, against 2–10 % for uniform starts;
+  - after a lane's median radius falls below 1e-4, none of 105 lanes later gains 0.02.
+- Kill check K1: four cells of 96 fresh lanes, varying the share of coordinates on a bound and how the side is chosen (learned or coin), read at 500 and 2,000 queries.
+  - Owner decision: an agent-in-the-loop arm runs as a fifth cell, round-based on Galvani at matched queries. The agent proposes starts with the lab CLI from the same rejects.
+  - To use held-out cases (b173 c3–c10), because the boundary idea was found on c1–c2.
+- `--allocation probe`: Fable review [PASS WITH FIXES](.journal/day-review-20261011/fused2/valley-20261212/review-probe/REVIEW.md). Fixes applied:
+  - `--probe-seconds`, defaulting to a quarter of the budget;
+  - `probe.py` added to both deploy maps;
+  - the log analysis now handles probe runs;
+  - invalid starts are skipped and lanes record their source.
+- Valley tests 80 passed; CPU smoke run succeeds; `make audit` 2,937 passed and 4 failed (the same 4 pre-existing failures).
+- Not deployed. On an H100, a coarse query costs about 0.7 of a full one, because the per-lane SR1 algebra (~4.5 ms) outweighs the evaluator (~3.1 ms). A redeploy would also change the shared source under the queued Ferranti and Galvani batches. Batched lane algebra is the main throughput lever for every arm.
+
 **December 12, 16:30 Sydney — donor gap holds on 7 of 7 pairs; global-search board opened; probe-and-refine in review.**
 - Measured 4 h, uniform vs donor starts, same topology and seed:
   - Round 4: c1 −0.520 vs −0.961; c2 −0.670 vs −0.957 (b173 vs b163).

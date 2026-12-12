@@ -101,7 +101,7 @@ def analyse(run):
                   for k, v in lanes.items()}
     halvings = []
     for event in result["phase_log"]:
-        if event["phase"] != "halving":
+        if event["phase"] != "halving" or event.get("stage") == "probe":  # probe lanes have no scored rows
             continue
         rung = event["queries_per_lane"]; members = event["kept"] + event["cut"]
         at = []
@@ -121,7 +121,7 @@ def analyse(run):
                              best_cut_lane_final=cut_best, best_kept_final=min(kept_final)))
     finalists = []
     for e in result["phase_log"]:
-        if e["phase"] == "finalists":
+        if e["phase"] == "finalists" and e.get("stage") != "probe":
             for k in e["lanes"]:
                 lane = lanes[k]; n = np.asarray(lane["n"]); rad = np.asarray(lane["radius"])
                 sens = np.where(np.asarray(lane["feas"]), np.asarray(lane["sens"]), math.inf)

@@ -46,6 +46,7 @@ class Lane:
         self.best_query = None
         self.pending = self.restore_radius = None
         self.state = "active"
+        self.fidelity = "full"  # "coarse" only for --allocation probe lanes on the 10-frequency grid
 
     def propose(self):
         if self.current is None:

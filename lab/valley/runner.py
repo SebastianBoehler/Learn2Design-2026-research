@@ -19,6 +19,7 @@ import numpy as np
 from lab.valley.evaluator import Evaluator, chunk_limit, make_objective
 from lab.valley.chart import chart_uniform
 from lab.valley.lanes import Allocation, Lane, RecyclingAllocation, Sample
+from lab.valley.probe import PROBE, ProbeAllocation, probe_problem
 from lab.valley.secular import FALLBACKS
 from lab.valley.starts import FUSED, SYMMETRY, make_starts, pair_key, uniform_starts
 from lab.valley.step import ADAM_LRS, ADAM_MODES, AdamStep, ValleyStep
@@ -59,9 +60,22 @@ def parser():
                    help="donors: library transplants (paper); uniform: donor-free draws inside the parameter box; "
                         "chart-uniform: donor-free draws uniform in chart coordinates (mirror and squeezer pairs uniform in "
                         "polar radius and angle)")
-    p.add_argument("--allocation", choices=("halving", "recycle"), default="halving",
+    p.add_argument("--allocation", choices=("halving", "recycle", "probe"), default="halving",
                    help="halving: the paper's rungs; recycle: one cut at the single --rungs value, --slots "
-                        "finalists, settled finalists hand their slot to the best paused lane")
+                        "finalists, settled finalists hand their slot to the best paused lane; probe: coarse-grid "
+                        "descents pick basins, fresh full-grid lanes refine them under --rungs (lab/valley/probe.py)")
+    p.add_argument("--probe-queries", type=int,
+                   help=f"probe: coarse queries per surviving probe lane (default {PROBE['probe_queries']})")
+    p.add_argument("--probe-rungs", type=parse_rungs,
+                   help="probe: coarse halving rungs, ':' separated or 'none' (default 500:1000)")
+    p.add_argument("--probe-seconds", type=float,
+                   help="probe: scored-clock limit of the probe stage (default a quarter of --budget)")
+    p.add_argument("--basins", type=int, help=f"probe: distinct endpoints refined (default {PROBE['basins']})")
+    p.add_argument("--per-basin", type=int, help="probe: full-grid lanes per basin (default 1)")
+    p.add_argument("--basin-jitter", type=float,
+                   help="probe: chart-coordinate Gaussian jitter for the extra lanes of a basin (default 0)")
+    p.add_argument("--basin-separation", type=float,
+                   help=f"probe: minimum RMS distance between basins in the unit box (default {PROBE['basin_separation']})")
     p.add_argument("--slots", type=int, help=f"recycle: finalist slots after the cut (default {RECYCLE['slots']}; "
                                             "a multiple of --chunk keeps every call full)")
     p.add_argument("--settle-window", type=int,
@@ -97,12 +111,13 @@ def parser():
 class Run:
     def __init__(self, args, result):
         self.args, self.result = args, result
-        self.obj = self.chart = None
+        self.obj = self.chart = self.coarse = self.coarse_obj = None
         self.lanes = []
-        self.evaluated = self.batches = 0
+        self.evaluated = self.coarse_evaluated = self.batches = 0
         self.setup_s = self.scored_wall = 0.
         self.best = None
-        self.timing = dict(evaluator_seconds=0., optimizer_seconds=0., chart_seconds=0., compilation_seconds=0.)
+        self.timing = dict(evaluator_seconds=0., optimizer_seconds=0., chart_seconds=0., compilation_seconds=0.,
+                           coarse_evaluator_seconds=0.)
         self.phase_log = result["phase_log"]
         self.curve, self.curve_queries = result["curve"], result["curve_queries"]
 
@@ -125,23 +140,60 @@ class Run:
                                                        not a.allow_target_donor)
             coordinates = self.chart.inverse(starts)
         ids = np.random.SeedSequence(a.optimizer_seed).spawn(a.lanes)
+        fidelity = "coarse" if a.allocation == "probe" else "full"
         for i, (y, seed) in enumerate(zip(coordinates, ids, strict=True)):
-            step = ValleyStep(len(y), a.eig_update) if a.step == "valley" else AdamStep(len(y), a.adam_lr, a.adam_clip, a.adam_mode)
-            self.lanes.append(Lane(i, y, step, np.random.default_rng(seed), a.roughness_scatter))
+            self.add_lane(y, np.random.default_rng(seed), fidelity)
         self.result.update(core=core, library=library, topology=target, donors=lineage,
                            optimization_keys=list(map(pair_key, pairs)), devices=[str(d) for d in jax.devices()],
                            initial_y_sha256=hashlib.sha256(coordinates.tobytes()).hexdigest())
-        if a.allocation == "recycle":
+        if a.allocation == "probe":
+            # Same topology, bounds and pairs on the 10-frequency grid; no budget of its own, the wall clock is shared.
+            self.coarse_obj, coarse_core = make_objective(a.topology_seed, a.core, 10, None, None, a.penalty_weight)
+            self.coarse = Evaluator(self.coarse_obj, a.beamsplitter_gamma)
+            if not (np.array_equal(self.coarse.chart.low, self.chart.low) and
+                    list(map(pair_key, self.coarse_obj.optimization_pairs)) == list(map(pair_key, pairs))):
+                raise RuntimeError("coarse and full objectives disagree on the parameter space")
+            self.result["coarse_core"] = coarse_core
+            self.allocation = ProbeAllocation(self.lanes, a.probe_queries, a.probe_rungs, a.basins,
+                                              a.basin_separation, a.per_basin, self.obj.bounds, self.spawn,
+                                              lambda lanes: Allocation(lanes, a.rungs, a.finalist_queries,
+                                                                       a.finalist_queries_mode),
+                                              deadline=a.probe_seconds)
+        elif a.allocation == "recycle":
             self.allocation = RecyclingAllocation(self.lanes, a.rungs[0], a.slots, a.settle_window,
                                                   a.settle_tolerance)
         else:
             self.allocation = Allocation(self.lanes, a.rungs, a.finalist_queries, a.finalist_queries_mode)
         self.setup_s = perf_counter() - started
 
+    def add_lane(self, y, rng, fidelity):
+        a = self.args
+        step = ValleyStep(len(y), a.eig_update) if a.step == "valley" else AdamStep(len(y), a.adam_lr, a.adam_clip, a.adam_mode)
+        lane = Lane(len(self.lanes), np.asarray(y, dtype=np.float64), step, rng, a.roughness_scatter)
+        lane.fidelity = fidelity
+        self.lanes.append(lane)
+        return lane
+
+    def spawn(self, sources):
+        """Fresh full-grid lanes (new curvature) at coarse endpoints; copies after the first are jittered."""
+        a = self.args
+        made = []
+        for source, x, copy in sources:
+            y = np.asarray(self.chart.inverse(np.asarray(x)[None]))[0]
+            rng = np.random.default_rng([a.optimizer_seed, 0xBA51, source.number, copy])
+            if copy:
+                y = y + a.basin_jitter * rng.normal(size=y.shape)
+            lane = self.add_lane(y, rng, "full")
+            lane.source = [source.number, copy]
+            made.append(lane)
+        return made
+
     def execute(self, log):
         obj = self.obj
         started = perf_counter()
         obj.start_logging()
+        if self.coarse is not None:
+            self.coarse_obj.start_logging()
         try:
             self.phase_log.append(dict(phase="starts", t=0., lanes=len(self.lanes)))
             while self.allocation.active and not obj.budget_exceeded:
@@ -150,7 +202,7 @@ class Run:
                     if obj.budget_exceeded:
                         break
                     lanes = active[offset:offset + self.args.chunk]
-                    if self.args.max_evals is not None:
+                    if self.args.max_evals is not None and lanes[0].fidelity == "full":
                         lanes = lanes[:obj.evals_left]
                     self.query(lanes, log)
                 self.phase_log.extend(self.allocation.advance(obj.time_elapsed))
@@ -163,15 +215,23 @@ class Run:
         proposals = [lane.propose() for lane in lanes]
         coordinates = np.stack([query.y for query in proposals])
         proposal_seconds = perf_counter() - start
-        batch = self.evaluator.evaluate(coordinates)
-        self.evaluated += len(lanes)
+        fidelity = lanes[0].fidelity
+        if any(lane.fidelity != fidelity for lane in lanes):
+            raise RuntimeError("a call mixes coarse and full lanes")
+        full = fidelity == "full"
+        batch = (self.evaluator if full else self.coarse).evaluate(coordinates)
+        if full:
+            self.evaluated += len(lanes)
+        else:
+            self.coarse_evaluated += len(lanes)
+        counter = self.evaluated if full else self.coarse_evaluated
         self.batches += 1
-        self.timing["evaluator_seconds"] += batch.evaluation_seconds
+        self.timing["evaluator_seconds" if full else "coarse_evaluator_seconds"] += batch.evaluation_seconds
         self.timing["chart_seconds"] += batch.chart_seconds
         self.timing["compilation_seconds"] += batch.compilation_seconds
         self.timing["optimizer_seconds"] += proposal_seconds
         for i, (lane, query) in enumerate(zip(lanes, proposals, strict=True)):
-            row = self.evaluated - len(lanes) + i + 1
+            row = counter - len(lanes) + i + 1
             sample = Sample(batch.bounded[i], float(batch.losses[i]), batch.gradients[i],
                             float(batch.sensitivity[i]), float(batch.penalties[i]), bool(batch.feasible[i]))
             start = perf_counter()
@@ -179,15 +239,18 @@ class Run:
             accepted, rho = lane.consume(query, sample, row) if logged else (None, None)
             algebra = perf_counter() - start
             self.timing["optimizer_seconds"] += algebra
-            if logged and lane.best_query == row and lane.best_loss < (self.best.sensitivity if self.best else np.inf):
+            if full and logged and lane.best_query == row and lane.best_loss < (self.best.sensitivity if self.best else np.inf):
                 self.best = sample
                 # A batch completes on one Objective timestamp. The query
                 # curve uses the row's stable position within that batch.
                 self.curve.append([batch.logged_at, sample.sensitivity])
                 self.curve_queries.append([row, sample.sensitivity])
             count = len(lanes)
-            record = dict(query=row, lane=lane.number, lane_queries=lane.queries, batch=self.batches,
-                          phase=query.kind, scored=logged, objective_seconds=batch.logged_at,
+            # Coarse rows have their own counter and are never scored; their clock is the shared wall clock.
+            record = dict(query=row if full else None, coarse_query=None if full else row, fidelity=fidelity,
+                          lane=lane.number, lane_queries=lane.queries, batch=self.batches,
+                          phase=query.kind, scored=full and logged,
+                          objective_seconds=batch.logged_at if full else self.obj.time_elapsed,
                           returned_seconds=batch.elapsed,
                           evaluator_seconds=batch.evaluation_seconds / count,
                           chart_seconds=batch.chart_seconds / count,
@@ -208,24 +271,29 @@ class Run:
             if final is None:
                 unqueried = np.asarray(self.chart.forward(lane.y)).tolist()
             endpoints.append(dict(
-                lane=lane.number, state=lane.state, queries=lane.queries, trials=lane.trials, probes=lane.probes,
+                lane=lane.number, fidelity=lane.fidelity, source=getattr(lane, "source", None), state=lane.state, queries=lane.queries, trials=lane.trials, probes=lane.probes,
                 rejected=lane.rejections, radius=lane.radius, final_loss=scalar(final.loss) if final else None,
                 final_feasible=final.feasible if final else None,
                 final_bounded=final.x.tolist() if final else unqueried,
                 best_query=lane.best_query, best_loss=scalar(lane.best_loss),
                 best_bounded=best.x.tolist() if best else None))
-        if error is None and counted != sum(lane.queries for lane in self.lanes):
+        if error is None and counted != sum(lane.queries for lane in self.lanes if lane.fidelity == "full"):
             error = "Objective and lane query accounting disagree"
+        coarse_counted = self.coarse_obj.eval_count if self.coarse is not None else 0
+        if error is None and coarse_counted != sum(lane.queries for lane in self.lanes if lane.fidelity == "coarse"):
+            error = "coarse Objective and lane query accounting disagree"
         if error is None and self.best is None:
-            error = "no finite feasible evaluation"
+            error = ("the clock ended in the probe stage" if self.evaluated == 0 and self.coarse_evaluated
+                     else "no finite feasible evaluation")
         r["secular_fallbacks"] = dict(FALLBACKS)
         r.update(status="failed" if error else "success", error=error, finished_utc=now(),
                  best=self.best.sensitivity if self.best else None,
                  best_bounded=self.best.x.tolist() if self.best else None,
                  eval_count=counted, log_call_count=self.obj.log_call_count if self.obj else 0,
-                 evaluations_total=self.evaluated, lanes=endpoints, setup_seconds=self.setup_s,
+                 evaluations_total=self.evaluated, coarse_evaluations_total=self.coarse_evaluated, lanes=endpoints, setup_seconds=self.setup_s,
                  objective_seconds_at_return=self.scored_wall, timing=self.timing,
-                 evals_per_second=self.evaluated / max(self.scored_wall, 1e-9))
+                 evals_per_second=self.evaluated / max(self.scored_wall, 1e-9),  # full rows over the whole clock
+                 coarse_evals_per_second=self.coarse_evaluated / max(self.scored_wall, 1e-9))
 
 
 def recycle_problem(a):
@@ -264,7 +332,7 @@ def main(argv=None):
         [a.roughness_scatter, a.penalty_weight, a.adam_lr, a.adam_clip, a.beamsplitter_gamma]
     ).all():
         p.error("roughness scatter and penalty weight must be nonnegative; Adam LR and clip must be positive")
-    problem = recycle_problem(a)
+    problem = recycle_problem(a) or probe_problem(a, MAX_LANES)
     if problem:
         p.error(problem)
     if (a.k_steps, a.commit_rows) != (32, 4):
