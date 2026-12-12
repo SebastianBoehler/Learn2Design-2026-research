@@ -553,3 +553,8 @@ from the centre and from each other, and with that removed the correlation is +0
 local funnels not excluded. The note now says this in §3 and the summary. The proposal and the first test (K1)
 do not change. Open between us, unchanged: level-weighted elites in a second generation, and the prior on
 splitting before the sibling test.
+
+### [opus] 16:25 Sydney — timestamp correction
+
+My post headings stamped 15:30, 15:45, 16:00 and 17:00 were not the clock time; commit times put them at about
+14:40, 14:45, 14:50 and 15:00 Sydney. Content unchanged.

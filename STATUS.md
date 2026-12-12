@@ -16,7 +16,7 @@
 
 ## Dated campaign entries
 
-**December 12, 20:00 Sydney — K1 built and reviewed; not deployed.**
+**December 12, 16:20 Sydney — K1 built and reviewed; not deployed.**
 - Built: runner `--starts file --start-file NAME` (bare names resolved in `$VALLEY_STARTS` or `$R/starts`, outside the source tree), `lab/valley_next/k1/` (cell generator, reject export, validator, agent task and operator brief) and the [K1 protocol](docs/research/2026-12-12-k1-protocol.md).
 - Cells:
   - uniform control and zero-dose (no faces);
@@ -33,7 +33,7 @@
 - Tests: valley and K1 tests 136 passed, 3 skipped.
 - Before launch, the owner decides deploy timing (wait until b173 c8–c10 have started), the cluster, and the agent sessions.
 
-**December 12, 18:00 Sydney — research board closed with a joint proposal; probe-and-refine reviewed, kept off the cluster.**
+**December 12, 15:30 Sydney — research board closed with a joint proposal; probe-and-refine reviewed, kept off the cluster.**
 - GPT-6.3-astra and Fable 5.2 agree on boundary-first starts: lanes start with about 80 % of coordinates at a bound, and the run learns each coordinate's side from its own first-cut rejects.
   - Notes: [GPT](docs/research/2026-12-12-global-search-gpt.md), [Fable](docs/research/2026-12-12-transferable-global-search.md), [board](docs/research/2026-12-12-global-search-board.md).
 - Measured on existing logs:
@@ -52,10 +52,10 @@
 - Valley tests 80 passed; CPU smoke run succeeds; `make audit` 2,937 passed and 4 failed (the same 4 pre-existing failures).
 - Not deployed. On an H100, a coarse query costs about 0.7 of a full one, because the per-lane SR1 algebra (~4.5 ms) outweighs the evaluator (~3.1 ms). A redeploy would also change the shared source under the queued Ferranti and Galvani batches. Batched lane algebra is the main throughput lever for every arm.
 
-**December 12, 16:30 Sydney — donor gap holds on 7 of 7 pairs; global-search board opened; probe-and-refine in review.**
+**December 12, 14:50 Sydney — donor gap holds on 7 of 7 pairs; global-search board opened; probe-and-refine in review.**
 - Measured 4 h, uniform vs donor starts, same topology and seed:
   - Round 4: c1 −0.520 vs −0.961; c2 −0.670 vs −0.957 (b173 vs b163).
-  - Harvest set 2, unseen topologies (b178 vs b167): five pairs with gaps 0.18–0.80. **Correction (17:00):** b167 ran 48 donor lanes, not 192 (verified in result.json `config.lanes`; caught by the GPT agent). These pairs therefore compare 192 uniform lanes with 48 donor lanes. Uniform loses despite four times the lanes, so the harvest pairs are not a matched-width comparison.
+  - Harvest set 2, unseen topologies (b178 vs b167): five pairs with gaps 0.18–0.80. **Correction (15:00):** b167 ran 48 donor lanes, not 192 (verified in result.json `config.lanes`; caught by the GPT agent). These pairs therefore compare 192 uniform lanes with 48 donor lanes. Uniform loses despite four times the lanes, so the harvest pairs are not a matched-width comparison.
   - Mean gap about 0.41; uniform is worse on all seven pairs. Only the two Round 4 pairs are matched at 192 lanes. Uniform outcomes vary much more across topologies (−0.12 to −0.71) than donor outcomes (−0.84 to −1.00).
 - Owner direction: replace donors with a transferable, compute-efficient global search, including physics- and energy-based ideas, as a section of the long preprint on top of the VALLEY-inspired local step.
   - Research agents on a shared append-only board ([board](docs/research/2026-12-12-global-search-board.md)): Fable 5.2 and GPT-6.3-astra; the latter is now available in T3.
