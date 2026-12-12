@@ -16,6 +16,19 @@
 
 ## Dated campaign entries
 
+**December 13, 03:20 Sydney — Ferranti 4-hour readouts on Round 4 c1–c10 (b163 donor mean −0.957).**
+
+| Batch | Start and allocation | Mean | Difference to b163 | Difference to b173 |
+|---|---|---|---|---|
+| b173 | uniform, 192 lanes | −0.569 | +0.39 ± 0.09, donor deeper on 10 of 10 | — |
+| b174 | uniform, 384 lanes, rungs 1k:2k:4k:8k | −0.638 | +0.32 ± 0.07, 10 of 10 | −0.07 ± 0.11, deeper on 7 of 10 |
+| b176 | chart-uniform, 192 lanes | −0.634 | +0.32 ± 0.04, 10 of 10 | −0.07 ± 0.11, deeper on 3 of 10 |
+
+- Neither more lanes nor chart-uniform sampling closes much of the donor gap. Their gains over b173 are within noise.
+- b176 has the narrowest spread: −0.48 to −0.84.
+- **b178 vs b167** on h7, 33 pairs so far: donor deeper on 33 of 33; difference 0.43 ± 0.04.
+- b177 (768 lanes, recycle) is running; b169 and b171 are queued.
+
 **December 13, 02:55 Sydney — K1 wave 2 (algorithmic cells, c4–c10) submitted on Galvani; agent round 2 on c3 started (owner: "launch algorithmic cells but also agent round 2 follow ups").**
 - **Cells:** `make_cells` and `export_rejects` were run on b173 r4-c4…c10. The manifests are `k1/starts/k1-manifest-t<seed>.json`.
   - The 42 start files on Galvani `$R/starts` match their local sha256 (all match).
@@ -44,6 +57,18 @@
     - Its account of round 1: all 96 starts were feasible, all 12 reject-derived starts were cut at 500, and none of the 56 direct Fabry–Perot lanes broke +0.41.
     - Composition: 14 unchanged round-1 points (12 best feasible, 2 end points), 60 variations around four leaders, 10 narrowed arm couplers and 12 long detector-cavity transfers.
     - It noted that the per-row `best` field in the query log is job-wide, not per lane.
+  - **Fable round 2:** `k1-agentfable-r2`, sha256 ebedbe1a9d5fbe69…; 580 s; 0 evaluations (no simulator call); validator exit 0.
+    - Submitted as b201 (job 3226723).
+    - Its account of round 1:
+      - its 8 hand-built Michelsons stalled at about 0.42 because all masses sat on the 199.9 kg face;
+      - the 7 lanes that broke the shelf all drove 2–6 mirror masses to the 0.01 kg floor, and all were still descending at 2,000 queries;
+      - neither squeezer level nor reject rank predicted depth.
+    - Composition:
+      - 39 continuations of the 7 deep lanes, with family sizes capped;
+      - 57 shelf tickets: 32 end points, plus 25 copies with their in-transit mass set to 0.011 kg.
+      - Every start is a round-1 end point or an edit of one.
+    - Its frozen `method` text has three wording errors it corrected in its report: 34 lanes on the shelf, not 41; gains up to 0.010; lane 37 dropped over its last 200 queries.
+    - AGENTS.md and the memory index were preloaded by the harness; it states it did not act on them.
 
 **December 13, 02:30 Sydney — K1 wave 1 (r4-c3) read out: one held-out case, no boundary-first or agent cell beats uniform.**
 - Reruns b188–b192 completed normally on cn207, cn214 and cn229, each in about 23 minutes. So did b185–b187.
