@@ -16,6 +16,19 @@
 
 ## Dated campaign entries
 
+**December 13, 12:40 Sydney — E1 seed spread and E6 program-writing agents (owner: "run E1 and also the program-writing agent").**
+- **E1, b205** (Galvani jobs 3227787–3227789): U cell on r4-c3, K1 flags, optimizer seeds 101, 102 and 103.
+  - Together with b188 (official seed) this gives the spread of the best-of-96 readout from seed alone.
+  - `lab/agentkit/paths.py` `runs_for` now lets explicit seeds replace the official seed. Agentkit tests: 126 passed.
+- **E6:** fresh GPT-6.3 and Fable sessions each write a start program, `generate(rejects, n, seed)`, under `lab/valley_next/k1/AGENT_TASK_PROG.md`.
+  - Inputs: the c3 rejects plus the development rejects of c1 and c2.
+  - No objective evaluations on any topology.
+  - The harness is `lab/valley_next/k1/run_program.py` (isolated interpreter, determinism check, runner loader), with tests in `lab/tests/test_valley_k1_program.py`.
+  - **Planned draws per program**, each on its case's own rejects with no new session:
+    - c3 with seeds 1 and 2;
+    - held-out c4 and c5 with seed 1, compared with wave-2 cells b193–b199 there.
+  - The program hashes go here before any draw is submitted.
+
 **December 13, 11:30 Sydney — Agent round-2 continuation controls (review test B); literature review on agentic physics design.**
 - **b202 / b203** (Galvani jobs 3227770–3227771, c3, wave-1 flags) restart all 96 round-1 end points (`final_bounded`, lane order) of the GPT (b186) and Fable (b187) cells with fresh optimizer state.
   - Start files `k1-continue-{gpt,fable}-r1`, sha256 97c40819… and 28d1a4a4…; the copies on Galvani match.

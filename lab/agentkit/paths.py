@@ -76,8 +76,8 @@ def official_cases(name):
 def runs_for(stage, seeds=None):
     """[(key, case, topology seed, optimizer seed)] for a stage. Keys are "<case>-s<seed>" as in HX5."""
     st = STAGES[stage]
-    if st["seeds"] == ("official",):
-        return [(f"{c}-s{o}", c, t, o) for c, t, o in official_cases(st["cases"])]
+    if st["seeds"] == ("official",):  # explicit seeds replace the official optimizer seed (seed-spread runs)
+        return [(f"{c}-s{o}", c, t, o) for c, t, off in official_cases(st["cases"]) for o in (seeds or (off,))]
     src = CASE_SETS[st["cases"]]
     return [(f"{c}-s{o}", c, t, o) for c, t in _cases_json(src) for o in (seeds or st["seeds"])]
 
