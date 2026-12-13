@@ -16,6 +16,11 @@
 
 ## Dated campaign entries
 
+**December 13, 17:40 Sydney — b204 read: boundary-first starts at 4 h are shallower than uniform.** Ferranti 540753–540762, all COMPLETED at 4:00:3x, status success, no dense-eigh fallbacks. [Readout](.journal/day-review-20261011/fused2/valley-20261212/b204/readout.txt), per the [review's plan](.journal/day-review-20261011/fused2/valley-20261212/review-scale/REVIEW.md).
+- End of budget, c3–c10 (primary): b204 mean −0.631 against b177 (uniform, same 768 lanes and recycle) −0.735; paired difference +0.10 ± 0.04, b204 deeper only on c7. With c1–c2: −0.669 vs −0.744. Without the c5 outlier (−0.24 vs −0.61) the gap is +0.07 and b204 is still shallower on 6 of 7.
+- At the cut (768 × 2,000 rows, equal for both): +0.13 ± 0.06 against b204 on c3–c10. b204 reached its cut earlier on 7 of 10 cases (mean about 11,100 s against 11,800 s), so its finalists had more clock and still ended shallower. Charging the 96,000 reject rows (14,400 s minus b173's first-cut time) moves the c3–c10 mean to −0.609.
+- Reading: the four-hour test agrees with the K1 screens. Concentrating starts on the bounds with learned sides is feasible from query 1 but makes worse finalists; uniform remains the best donor-free start, and the donor gap (b163 −0.957) is unchanged. Scope: one draw per case of one cell (high-learned) at one rung; other boundary laws were not run at 4 h.
+
 **December 13, 15:40 Sydney — K1 wave 2 read on c4–c9 (c10 partial); HF and the agent/E1/E6 jobs still pending.**
 - b193–b198 completed with 96,000 rows per case (five jobs took about 1 h instead of 25 min, all with full rows); HL c10 (3226682) running; b199 HF and b200–b209 pending on Galvani priority. [Readout](.journal/day-review-20261011/fused2/valley-20261212/k1/readout-wave2.txt).
 - Best feasible at job end, one optimizer seed per case. Mean over c3–c9 (c3 from wave 1): U −0.02, OC +0.02, HC +0.05, ZC +0.06, HL +0.07, OL +0.18. Per-case winner: U on c3, c7, c8; OC on c4, c6, c9; HL on c5.
