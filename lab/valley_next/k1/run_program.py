@@ -29,6 +29,7 @@ sys.stdout.write(json.dumps([[float(v) for v in row] for row in designs]))
 
 def draw(program, rejects_path, n, seed, timeout=600):
     """The program's designs for one case and seed, from a fresh isolated interpreter."""
+    program, rejects_path = Path(program).resolve(), Path(rejects_path).resolve()
     out = subprocess.run([sys.executable, "-I", "-c", CHILD, str(program), str(rejects_path), str(n), str(seed)],
                          capture_output=True, text=True, timeout=timeout, cwd=Path(program).resolve().parent)
     if out.returncode:

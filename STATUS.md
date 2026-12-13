@@ -28,6 +28,13 @@
     - c3 with seeds 1 and 2;
     - held-out c4 and c5 with seed 1, compared with wave-2 cells b193–b199 there.
   - The program hashes go here before any draw is submitted.
+  - **GPT-6.3 program:** `k1/prog-gpt/program.py`, sha256 95a30286558661920f39…; 206 s; 0 evaluations. It imports only math, re and numpy (read before running).
+    - Start law: it embeds matched Fabry–Perot Michelsons with about 4 km arms and heavy mirrors along short, disjoint laser and readout routes, and falls back to edited better-ranked rejects where routing fails.
+    - It reports that AGENTS.md and the memory index were preloaded, and that it did not act on them.
+    - Draws submitted on Galvani, jobs 3227797–3227800 (copies match):
+      - b206 `k1-prog-gpt-s1`: c3, plus held-out c4 and c5;
+      - b207 `k1-prog-gpt-s2`: c3.
+    - Harness fix before the draws: `run_program` now resolves relative paths (the child process runs in the program's directory).
 
 **December 13, 11:30 Sydney — Agent round-2 continuation controls (review test B); literature review on agentic physics design.**
 - **b202 / b203** (Galvani jobs 3227770–3227771, c3, wave-1 flags) restart all 96 round-1 end points (`final_bounded`, lane order) of the GPT (b186) and Fable (b187) cells with fresh optimizer state.
