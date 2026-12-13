@@ -16,6 +16,8 @@
 
 ## Dated campaign entries
 
+**December 14, 01:55 Sydney — b178 complete: uniform vs donor on h7 at 4 h.** All 52 Galvani jobs COMPLETED with status success; b167 has results for 48 (none for c14, c17, c36, c50). Over the 48 pairs, uniform with 192 lanes (b178) averages −0.489 and the donor library with 48 lanes (b167) −0.924; difference 0.435 ± 0.038, donor deeper on 47 of 48 (gaps −0.04 to +1.02). The 33-pair interim read (0.43 ± 0.04) stands. No lab jobs are queued on Galvani or Ferranti.
+
 **December 13, 21:30 Sydney — E1, agent round 2 and E6 read; one Fable result shifts the typical lane.** All Galvani jobs b199–b209 COMPLETED with 96,000 rows. [Readout](.journal/day-review-20261011/fused2/valley-20261212/k1/readout-r2-e1-e6.txt).
 - **E1:** uniform on c3 with three more seeds gives +0.117, +0.143, +0.124 against −0.405 at the official seed. The best-of-96 readout at 2,000 queries varies by about 0.5 from seed alone, so the single-seed wave 1 and wave 2 rankings (gaps of 0.1–0.4) are within noise. Wave 2 completed with HF (c3–c9 mean +0.09) and HL c10 (−0.03).
 - **Agent round 2 on c3:** GPT did not improve (+0.400, against +0.213 for continuing its own round-1 lanes). Fable reached −0.172 against −0.048 for its continuation control, with the funded lanes' median at +0.02 against +0.34. Fable's 24 finalists are 22 copies and edits of round 1's two deepest lanes: in effect branching on the best basins, the K3 idea, chosen by the agent from its own record.
