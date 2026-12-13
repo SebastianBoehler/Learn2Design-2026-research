@@ -13,6 +13,7 @@
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
 #SBATCH --output=/weka/gehler/gfh527/learn2design/lab/slurm/%x-%j.out
+#SBATCH --exclude=mlcbm002  # Dec 14 2026: jax cuda12 plugin fails there and runs fall back to CPU (b210 c1/c2, b212 c8/c9)
 set -euo pipefail
 umask 077
 R=/weka/gehler/gfh527/learn2design/lab
@@ -42,6 +43,11 @@ case $LAB_KIND in
   *) echo "bad kind $LAB_KIND" >&2; exit 2 ;;
 esac
 echo "cmd ${cmd[*]}" >> "$LAB_OUT/$LAB_NAME.probe.txt"
+# Fail fast when JAX sees no GPU: a CPU fallback runs the whole budget at ~10 rows/s instead of ~150 (Dec 14 2026).
+if ! $V -c "import jax,sys; sys.exit(0 if any(d.platform == 'gpu' for d in jax.devices()) else 1)" >/dev/null 2>&1; then
+  echo "no GPU visible to JAX on $(hostname); run not started" > "$LAB_OUT/$LAB_NAME.err"
+  exit 3
+fi
 set +e
 timeout --signal=ABRT --kill-after=60 $(( LAB_BUD + 2400 )) "${cmd[@]}" > "$LAB_OUT/$LAB_NAME.err" 2>&1
 echo "exit $? $(date -u +%FT%TZ)" >> "$LAB_OUT/$LAB_NAME.err"
