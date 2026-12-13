@@ -17,6 +17,7 @@ import jax
 import numpy as np
 
 from lab.valley.evaluator import Evaluator, chunk_limit, make_objective
+from lab.valley.branch import BRANCH, BranchingAllocation, branch_problem
 from lab.valley.chart import chart_uniform
 from lab.valley.lanes import Allocation, Lane, RecyclingAllocation, Sample
 from lab.valley.probe import PROBE, ProbeAllocation, probe_problem
@@ -63,10 +64,11 @@ def parser():
     p.add_argument("--start-file", metavar="NAME",
                    help="file: bare name in the starts directory ($VALLEY_STARTS, else starts/ beside the engine "
                         "tree). NAME.json is one file; any other NAME is a set, NAME/t<topology-seed>.json")
-    p.add_argument("--allocation", choices=("halving", "recycle", "probe"), default="halving",
+    p.add_argument("--allocation", choices=("halving", "recycle", "probe", "branch"), default="halving",
                    help="halving: the paper's rungs; recycle: one cut at the single --rungs value, --slots "
                         "finalists, settled finalists hand their slot to the best paused lane; probe: coarse-grid "
-                        "descents pick basins, fresh full-grid lanes refine them under --rungs (lab/valley/probe.py)")
+                        "descents pick basins, fresh full-grid lanes refine them under --rungs (lab/valley/probe.py); branch: recycle "
+                        "plus periodic copies of the best finalists into the worst slots (lab/valley/branch.py)")
     p.add_argument("--probe-queries", type=int,
                    help=f"probe: coarse queries per surviving probe lane (default {PROBE['probe_queries']})")
     p.add_argument("--probe-rungs", type=parse_rungs,
@@ -86,6 +88,14 @@ def parser():
     p.add_argument("--settle-tolerance", type=float,
                    help=f"recycle: minimum gain over the window (default {RECYCLE['settle_tolerance']}); a finalist "
                         "with no feasible point after a full window also leaves its slot")
+    p.add_argument("--branch-every", type=int,
+                   help=f"branch: queries per finalist between rounds (default {BRANCH['branch_every']})")
+    p.add_argument("--branch-kill", type=int,
+                   help=f"branch: worst finalists replaced per round (default {BRANCH['branch_kill']}; 0 is recycle)")
+    p.add_argument("--branch-jitter", type=float,
+                   help=f"branch: chart-coordinate Gaussian jitter of a copy (default {BRANCH['branch_jitter']})")
+    p.add_argument("--branch-cap", type=int,
+                   help=f"branch: most slots one family may hold (default {BRANCH['branch_cap']})")
     p.add_argument("--step", choices=("valley", "adam"), default="valley")
     p.add_argument("--core", choices=("reference", "difo"), default="reference")
     p.add_argument("--nfreq", type=int, choices=(50, 10), default=50)
@@ -168,6 +178,10 @@ class Run:
         elif a.allocation == "recycle":
             self.allocation = RecyclingAllocation(self.lanes, a.rungs[0], a.slots, a.settle_window,
                                                   a.settle_tolerance)
+        elif a.allocation == "branch":
+            self.allocation = BranchingAllocation(self.lanes, a.rungs[0], a.slots, a.settle_window,
+                                                  a.settle_tolerance, a.branch_every, a.branch_kill, a.branch_cap,
+                                                  self.branch)
         else:
             self.allocation = Allocation(self.lanes, a.rungs, a.finalist_queries, a.finalist_queries_mode)
         self.setup_s = perf_counter() - started
@@ -193,6 +207,16 @@ class Run:
             lane.source = [source.number, copy]
             made.append(lane)
         return made
+
+    def branch(self, parent, x, copy):
+        """A fresh full-grid lane (new curvature) at a parent's best design, jittered in chart coordinates."""
+        a = self.args
+        y = np.asarray(self.chart.inverse(np.asarray(x)[None]))[0]
+        rng = np.random.default_rng([a.optimizer_seed, 0xB4A7C4, parent.number, copy])
+        y = y + a.branch_jitter * rng.normal(size=y.shape)
+        lane = self.add_lane(y, rng, "full")
+        lane.source = [parent.number, copy]
+        return lane
 
     def execute(self, log):
         obj = self.obj
@@ -277,7 +301,7 @@ class Run:
             if final is None:
                 unqueried = np.asarray(self.chart.forward(lane.y)).tolist()
             endpoints.append(dict(
-                lane=lane.number, fidelity=lane.fidelity, source=getattr(lane, "source", None), state=lane.state, queries=lane.queries, trials=lane.trials, probes=lane.probes,
+                lane=lane.number, fidelity=lane.fidelity, source=getattr(lane, "source", None), family=getattr(lane, "family", None), state=lane.state, queries=lane.queries, trials=lane.trials, probes=lane.probes,
                 rejected=lane.rejections, radius=lane.radius, final_loss=scalar(final.loss) if final else None,
                 final_feasible=final.feasible if final else None,
                 final_bounded=final.x.tolist() if final else unqueried,
@@ -305,15 +329,15 @@ class Run:
 def recycle_problem(a):
     """Fill the recycle defaults in place; return an error message or None."""
     keys = tuple(RECYCLE)
-    if a.allocation != "recycle":
+    if a.allocation not in ("recycle", "branch"):
         given = [k for k in keys if getattr(a, k) is not None]
-        return f"--{given[0].replace('_', '-')} applies only to --allocation recycle" if given else None
+        return f"--{given[0].replace('_', '-')} applies only to --allocation recycle or branch" if given else None
     for key in keys:
         if getattr(a, key) is None:
             setattr(a, key, RECYCLE[key])
     if not (len(a.rungs) == 1 and 1 <= a.slots < a.lanes and a.settle_window >= 8
             and a.settle_tolerance >= 0 and np.isfinite(a.settle_tolerance) and a.finalist_queries == 0):
-        return ("--allocation recycle needs exactly one --rungs value, 1 <= --slots < --lanes, --settle-window >= 8, "
+        return (f"--allocation {a.allocation} needs exactly one --rungs value, 1 <= --slots < --lanes, --settle-window >= 8, "
                 "a finite nonnegative --settle-tolerance and --finalist-queries 0")
     return None
 
@@ -338,7 +362,7 @@ def main(argv=None):
         [a.roughness_scatter, a.penalty_weight, a.adam_lr, a.adam_clip, a.beamsplitter_gamma]
     ).all():
         p.error("roughness scatter and penalty weight must be nonnegative; Adam LR and clip must be positive")
-    problem = recycle_problem(a) or probe_problem(a, MAX_LANES)
+    problem = recycle_problem(a) or branch_problem(a) or probe_problem(a, MAX_LANES)
     if problem:
         p.error(problem)
     if (a.starts == "file") != (a.start_file is not None):
