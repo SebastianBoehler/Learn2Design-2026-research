@@ -36,7 +36,11 @@
     - c3–c10 are primary; c1–c2 are development cases. This is a single arm, so it tests the package, not learning from rejects.
 - **Pending (earlier):**
   - 4-hour `k1-high-learned-n768` + recycle on Ferranti c1–c10 (now b204, above). The generator is `lab/valley_next/k1/scale_cells.py`; Ferranti is redeployed (source_id c1e7a69a…, equal to Galvani); the start files are on Ferranti and match. It awaits the Fable review.
-  - The Fable review of LLMs as optimizers.
+  - Fable's review of LLMs as optimizers is done: `docs/research/2026-12-13-llm-optimizer-review.md` (53 references; metadata checked, several read at abstract level only).
+    - No paper tests coordinates proposed by a language model as starts for a gradient optimizer above about 20 dimensions with 10⁴ or more evaluations; K1 is a new measurement.
+    - Results at scale come from models writing programs, as AlphaEvolve did with an initializer.
+    - Greedy continuation is the documented default of a model reading its own history, as our round-2 agents did.
+    - Proposed checks are E1–E8. E3, the continuation control, is b202/b203.
 
 **December 13, 10:10 Sydney — Ferranti: b169 replicates the donor result; b177 is the best uniform variant; b171 failed on configuration.**
 - **b169** repeats b163 (donor, 192 lanes, Nice 1000). Mean −0.952 against −0.957, difference +0.006 ± 0.009 over 10 cases.
