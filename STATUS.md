@@ -35,6 +35,16 @@
       - b206 `k1-prog-gpt-s1`: c3, plus held-out c4 and c5;
       - b207 `k1-prog-gpt-s2`: c3.
     - Harness fix before the draws: `run_program` now resolves relative paths (the child process runs in the program's directory).
+  - **Fable program:** `k1/prog-fable/program.py`, sha256 8d7156d7ca32b43d2a53…; 1,784 s; 0 evaluations. It imports only math, re and numpy (read before running).
+    - Start law:
+      - 60 lanes: Michelsons with a 50 % beamsplitter, about 4 km resonant arms, dark-fringe offset, heavy optics, and laser power at 25–80 % of the tightest limit;
+      - 12 lanes: random, power-scaled to start feasible;
+      - 24 lanes: the lowest-loss feasible rejects, continued.
+    - It includes its own plane-wave carrier power model (port powers only, no sensitivity), written from the public component conventions. The model reproduces the `feasible` flag of all 288 development rejects.
+    - It reports that AGENTS.md and the memory index were preloaded, and that it did not act on them.
+    - Draws submitted on Galvani (copies match):
+      - b208 `k1-prog-fable-s1`: c3, plus held-out c4 and c5;
+      - b209 `k1-prog-fable-s2`: c3.
 
 **December 13, 11:30 Sydney — Agent round-2 continuation controls (review test B); literature review on agentic physics design.**
 - **b202 / b203** (Galvani jobs 3227770–3227771, c3, wave-1 flags) restart all 96 round-1 end points (`final_bounded`, lane order) of the GPT (b186) and Fable (b187) cells with fresh optimizer state.

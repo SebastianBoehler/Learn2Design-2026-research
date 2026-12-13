@@ -1,0 +1,24 @@
+{
+  "agent": "T3 Code / Claude Agent, claude-fable-5-2",
+  "wall_seconds": 1784,
+  "objective_evaluations": 0,
+  "inputs": [
+    "lab/valley_next/k1/AGENT_TASK_PROG.md",
+    ".journal/day-review-20261011/fused2/valley-20261212/k1/prog-fable/rejects-t872225868.json",
+    ".journal/day-review-20261011/fused2/valley-20261212/k1/prog-fable/rejects-t23618854.json",
+    ".journal/day-review-20261011/fused2/valley-20261212/k1/prog-fable/rejects-t1163171564.json",
+    "lab/valley/README.md",
+    "lab/valley/chart.py",
+    ".venv/lib/python3.12/site-packages/dfbench/problems/uifo/uifo_problem.py (read)",
+    ".venv/lib/python3.12/site-packages/dfbench/problems/base_problem.py (read)",
+    ".venv/lib/python3.12/site-packages/differometor/setups.py (read: voyager, aligo, uifo, constrain_inter_grid_cell_spaces, Setup.space)",
+    ".venv/lib/python3.12/site-packages/differometor/components.py (read: thresholds, space, laser, mirror/beamsplitter/directional matrices, reflection and transmission coefficients)",
+    ".venv/lib/python3.12/site-packages/differometor/utils.py (read: calculate_powers, calculate_sensitivities, sensitivity_qamplfreq_noise)",
+    ".venv/lib/python3.12/site-packages/differometor/build.py (read: how spaces, lasers and detectors enter the system matrix)",
+    "command: importlib.util.find_spec for dfbench, differometor, difo (locates the packages; nothing imported or run)",
+    "command: ls, wc, grep, sed, date on the files above",
+    "command: .venv/bin/python scratch scripts outside the repo (explore1.py, explore2.py: statistics of the three rejects files; validate.py: my carrier-power model against the rejects' feasible flags; test1.py, test2.py: program.py on the three rejects files; test3.py, test4.py: program.py on 30 synthetic topology strings, half with a balanced-homodyne detector, with parameter lists I built by hand and checked against the three real key sets). They import numpy, json and program.py only",
+    "command: .venv/bin/python -m lab.valley_next.k1.run_program <dir>/program.py --rejects <each of the three rejects files> --seed 1 --agent check --out <scratch dir outside the repo> --report <dir>/report.json (source not read)"
+  ],
+  "method": "Three families per topology, all from physics and the rejects, no simulator. F1 (60 of 96 when a layout exists): a Michelson routed through the grid. A real beamsplitter cell at 50 %, two equal arms of about 4 km, one horizontal and one vertical, so the strain signal is differential and laser frequency and amplitude noise are common; end mirrors closed; arm input mirrors and a power-recycling mirror on resonance with log-uniform transmissions (some lanes without either); the second arm a quarter wave off for the dark fringe, plus a small end-mirror offset that leaves 0.5-5 mW of carrier on the detector; heavy masses on these optics; a nearly transparent signal-recycling mirror as a seed the polar chart can grow. The route from one laser to the input and from the dark port to the detector is searched over beamsplitter modes (all-transmit or all-reflect), directional-beamsplitter routing and bounces off closed mirrors; layouts whose nominal arm power is low (stray paths) are dropped. Laser power is set to 25-80 % of the tightest mirror or beamsplitter power limit. F2 (12; 72 when no layout exists): random interferometers (box- or chart-uniform reflectivity, uniform or resonance-lattice tunings, weak squeezing) with all laser powers scaled together to 30-90 % of the limits, so the lane starts feasible with a live penalty gradient. F3 (24): the lowest-loss feasible rejects, continued from their 500-query points. Why: by my carrier model the feasible reject designs sit at 0.99-1.00 of a power limit, most often a mirror or beamsplitter limit with the detector at about 0.5-0.8 of its 10 mW, in random cavities; a symmetric dark-port interferometer is the structure that carries high arm power while the detector stays dark, and it cancels laser noise. The power statements come from a plane-wave carrier model written into program.py from the public component conventions (port powers only, no sensitivity or loss). It reproduces the feasible flag of all 288 reject designs in the three files. If the topology cannot be modelled the program falls back to rejects plus low-power box draws. Not measured: the loss of any of these starts, and the balanced-homodyne branch on a real rejects file (none of the three has one; it ran on synthetic parameter lists only). The harness preloaded project instructions (AGENTS.md) and a memory index into my context. I did not act on their content about this problem and did not open the files they point to."
+}
