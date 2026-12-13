@@ -16,6 +16,12 @@
 
 ## Dated campaign entries
 
+**December 14, 10:45 Sydney — final batch queued (owner: "one final batch … then I can start writing the preprint").** Early b212 read (branching at 192 lanes, 7 of 10 cases): deeper than b177 on all 7 (c3–c7 −0.085 ± 0.021); the cut falls near 3k s, giving 22–29 rounds. b213 (recycle at 192 lanes) separates branching from the earlier cut and is still running. Final batch, Ferranti, Round 4 c1–c10, official seeds, 14,400 s, existing reviewed code (source 510b3f8395c5e0b9), CPU smoke of each new configuration passed:
+- b216 (542184–542193): exact repeat of b212, a second draw (GPU nondeterminism makes it independent).
+- b217 (542194–542203): branching at 96 lanes (`--starts uniform --lanes 96 --allocation branch --rungs 2000 --slots 24`): earlier cut, more rounds.
+- b218 (542204–542213): donor starts with branching at 192 lanes; context against b163/b169 (donor halving, −0.957/−0.952).
+- Read with b212/b213, b214 (b210 c1/c2) and b215 (b212 c8/c9). After this the challenge experiments close and the preprint starts (plan gate, Dec 14).
+
 **December 14, 10:20 Sydney — b211 read: branching at 768 lanes is level with recycle; it gains only where the cut leaves time.** All ten jobs on GPU, status success. [Readout](.journal/day-review-20261011/fused2/valley-20261212/review-branch/readout-b211.txt).
 - c3–c10: b211 − b177 = +0.02 ± 0.03, branch deeper on 3 of 8 (means −0.714 against −0.735). In every case the run's best lane is a copy, and 8–10 families survive to the end.
 - The cut fell at 9.8–12.5k s, leaving 5–15 rounds. Branch is ahead on the three cases with the most rounds (c7 with 15, c4 with 12, c10 with 9: −0.07, −0.03, −0.08) and behind on the five with 5–10 rounds (+0.03 to +0.10). Across c3–c10, the correlation between rounds and the difference is −0.66 on 8 cases. b212 against b213 (cut near 3k s) tests the long-time regime directly.
