@@ -16,6 +16,15 @@
 
 ## Dated campaign entries
 
+**December 14, 03:00 Sydney — Fable program at 4 h and K3 branching queued on Ferranti (owner: "launch both, Fable program at 4h and K3 branching").** Round 4 c1–c10, official seeds, 14,400 s, VALLEY-inspired on difo.
+- **b210, Fable start program** (541626–541635): `--starts file --start-file k1-prog-fable-s1-n768 --lanes 768 --allocation recycle --rungs 2000 --slots 24`, the b177/b204 setup with only the starts changed. Draw: program sha 8d7156d7…, seed 1, n = 768 on each case's 96 rejects (outside the budget, as in b204). At n = 768 the frozen program's own split gives 480 Michelson, 192 random power-scaled and 96 continued rejects (at n = 96: 60/12/24). Pairs: b177 (uniform) and b204 (boundary-first).
+- **K3 branching** (`--allocation branch`, `lab/valley/branch.py`): recycle plus rounds every 2,000 queries per finalist. The worst 8 of 24 finalists leave, and each freed slot gets a fresh lane at a top finalist's best feasible design (new curvature, 1e-5 chart jitter), with at most 3 slots per family (so at least 8 families). This is a restart at the best design, not the design note's state-copying sibling test (review F4).
+  - [Review](.journal/day-review-20261011/fused2/valley-20261212/review-branch/REVIEW.md): PASS WITH FIXES. F1 (the family cap could be exceeded) is fixed, with a randomised property test that fails on the old logic. `--branch-kill 0` reproduces recycle's query stream exactly. The deploy manifest now ships branch.py.
+  - b211, branch at 768 lanes (541642–541651): pairs with b177; identical up to the cut, which falls at about 11–12.6k s, leaving roughly 5–12 rounds.
+  - b212, branch at 192 lanes (541652–541661), and b213, recycle at 192 lanes (541662–541671): cut near 3k s, so branching runs most of the clock.
+- **Source mix (owner approved):** Ferranti redeployed to source 507863708ce3fc7e while b210 c5–c10 were pending. b210 c1–c4 started on c1e7a69a0df800f8, the rest run the new tree, whose recycle path is unchanged.
+- **Readout:** best at the end per case against the pair, with the number of rounds, copies and copy queries, and the families left at the end.
+
 **December 14, 01:55 Sydney — b178 complete: uniform vs donor on h7 at 4 h.** All 52 Galvani jobs COMPLETED with status success; b167 has results for 48 (none for c14, c17, c36, c50). Over the 48 pairs, uniform with 192 lanes (b178) averages −0.489 and the donor library with 48 lanes (b167) −0.924; difference 0.435 ± 0.038, donor deeper on 47 of 48 (gaps −0.04 to +1.02). The 33-pair interim read (0.43 ± 0.04) stands. No lab jobs are queued on Galvani or Ferranti.
 
 **December 13, 21:30 Sydney — E1, agent round 2 and E6 read; one Fable result shifts the typical lane.** All Galvani jobs b199–b209 COMPLETED with 96,000 rows. [Readout](.journal/day-review-20261011/fused2/valley-20261212/k1/readout-r2-e1-e6.txt).
