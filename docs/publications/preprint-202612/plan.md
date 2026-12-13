@@ -4,6 +4,16 @@
 comparison and the push-further experiments are in. Length, structure and content are decided after the data.
 The ledger's eight mismatches and three stale items (`claim-ledger.md`) are applied at that rewrite, not before.
 
+**Owner decision 2026-12-14 (gate after b210–b213):** the Fable start program at 4 h (b210 against b177/b204)
+and K3 branching (b211 against b177; b212 against b213) decide the next step. If either shows a paired gain on
+c3–c10 that is clear against its uncertainty and points to a further lever (for example the 192-lane branch gaining
+more than the 768-lane one, or the program's gain holding on held-out cases), we spend about one more day pushing
+it. Otherwise the challenge work closes and the preprint starts. The preprint is a refined follow-up to the
+technical report submitted to the organizers. It covers the post-deadline results: the VALLEY-inspired step on our
+fast solver (replication, speed), donor-free transferable global search (start laws, agent-written starts and
+programs, branching), and what these runs show about the landscape. The readout reports effect sizes with
+uncertainty; the go/no-go is read from them together with the owner, not from a fixed cutoff.
+
 Owner request 2026-12-11: an arXiv preprint around our contribution; VALLEY (Ament, arXiv:2612.12932, first place)
 as related work; a paired pilot of {Adam, VALLEY-inspired} × {reference evaluator, difo}; ML Cloud (Galvani,
 Ferranti) authorized for the pilot. Four hours on held-out topologies only if the pilot justifies it.
