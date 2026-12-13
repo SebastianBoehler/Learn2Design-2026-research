@@ -16,6 +16,12 @@
 
 ## Dated campaign entries
 
+**December 13, 15:40 Sydney — K1 wave 2 read on c4–c9 (c10 partial); HF and the agent/E1/E6 jobs still pending.**
+- b193–b198 completed with 96,000 rows per case (five jobs took about 1 h instead of 25 min, all with full rows); HL c10 (3226682) running; b199 HF and b200–b209 pending on Galvani priority. [Readout](.journal/day-review-20261011/fused2/valley-20261212/k1/readout-wave2.txt).
+- Best feasible at job end, one optimizer seed per case. Mean over c3–c9 (c3 from wave 1): U −0.02, OC +0.02, HC +0.05, ZC +0.06, HL +0.07, OL +0.18. Per-case winner: U on c3, c7, c8; OC on c4, c6, c9; HL on c5.
+- No cell is better than uniform across cases, and the learned-side cells (OL, HL) are the weakest. HL's second place on c3 did not transfer. Bounds starts still give feasibility from query 1 (HL 85–96 of 96 lanes against 1–15 for U), but every cell's median lane sits near +0.4 and no lane passes −0.5 on any case.
+- Scope: a 2,000-query screen with one seed per case; E1 (b205) gives the seed-alone spread on c3. It does not decide the four-hour question; b204 (Ferranti, 3 h in) does.
+
 **December 13, 12:40 Sydney — E1 seed spread and E6 program-writing agents (owner: "run E1 and also the program-writing agent").**
 - **E1, b205** (Galvani jobs 3227787–3227789): U cell on r4-c3, K1 flags, optimizer seeds 101, 102 and 103.
   - Together with b188 (official seed) this gives the spread of the best-of-96 readout from seed alone.
