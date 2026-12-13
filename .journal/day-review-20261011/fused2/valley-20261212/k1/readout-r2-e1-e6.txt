@@ -1,0 +1,33 @@
+K1 follow-ups, read December 13 2026 ~21:30 Sydney. Best feasible at job end; depth = Q1/median/Q3 of the 24 lanes funded to 2,000 queries.
+Generated with lab.valley_next.k1.readout.cell on raw/<batch>/<key>.
+
+E1 seed spread, uniform (U) on r4-c3, same K1 flags
+  b188 official seed  best -0.405  feas@1 12  depth +0.390/+0.410/+0.420
+  b205 seed 101       best +0.117  feas@1 10  depth +0.359/+0.408/+0.417
+  b205 seed 102       best +0.143  feas@1  4  depth +0.389/+0.406/+0.409
+  b205 seed 103       best +0.124  feas@1  7  depth +0.357/+0.406/+0.409
+
+Agent round 2 on r4-c3 (round 2 reuses round 1's 96,000 rows; controls continue every round-1 lane's end point)
+  GPT   r1 b186  best +0.402  feas@1 96  depth +0.406/+0.414/+0.417
+  GPT   r2 b200  best +0.400  feas@1 88  depth +0.401/+0.401/+0.401
+  GPT   ctl b202 best +0.213  feas@1 75  depth +0.401/+0.402/+0.406
+  Fable r1 b187  best +0.071  feas@1 86  depth +0.351/+0.401/+0.409
+  Fable r2 b201  best -0.172  feas@1 77  depth +0.001/+0.022/+0.030
+  Fable ctl b203 best -0.048  feas@1 84  depth +0.202/+0.339/+0.373
+  Fable r2 finalists: 22 of 24 are copies/edits of round-1 lanes 22 and 88 (round-1 bests +0.071, +0.114);
+  best is a 1e-5 rad jitter of lane 22 (-0.172); the exact continuation of lane 22 reached +0.025.
+
+E6 program-written starts (zero evaluations when writing; one draw per seed)
+  c3 GPT   s1 b206  best +0.140  feas@1 96  depth +0.404/+0.409/+0.418
+  c3 GPT   s2 b207  best +0.240  feas@1 96  depth +0.394/+0.406/+0.407
+  c3 Fable s1 b208  best -0.144  feas@1 96  depth +0.138/+0.139/+0.140
+  c3 Fable s2 b209  best -0.191  feas@1 96  depth +0.137/+0.138/+0.139
+  c4 GPT   s1 b206  best +0.376  feas@1 96  depth +0.406/+0.417/+0.418   (96,971 rows)
+  c4 Fable s1 b208  best +0.033  feas@1 96  depth +0.319/+0.372/+0.388
+  c5 GPT   s1 b206  best +0.233  feas@1 96  depth +0.320/+0.380/+0.387
+  c5 Fable s1 b208  best -0.173  feas@1 95  depth +0.138/+0.241/+0.372
+  Fable finalists on c3 are almost all Michelson-family lanes (indices 30-59) sitting on a common +0.138 shelf;
+  the best lane per draw is a Michelson lane that left the shelf (35 on s1, 49 on s2; 9 on c5); c4's best is a continued reject (84).
+  Wave-2 comparison on c4 (U +0.098, OC -0.144, HC -0.104, HF -0.096) and c5 (U +0.186, HL -0.066, HC -0.009).
+
+Wave 2 completion: HF b199 c4-c10 best -0.096 +0.142 +0.344 +0.220 -0.061 +0.095 +0.203; HL c10 (b198) -0.026.
