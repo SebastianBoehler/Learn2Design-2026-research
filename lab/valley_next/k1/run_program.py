@@ -53,7 +53,7 @@ def make(program, rejects_path, seed, agent, lanes=96, out=OUT / "starts", repor
                       rejects_sha256=hashlib.sha256(rejects_raw).hexdigest(), topology=rejects["topology"],
                       generator="lab.valley_next.k1.run_program", **{k: accounting[k] for k in
                       ("wall_seconds", "objective_evaluations", "inputs", "method") if k in accounting})
-    name = f"k1-prog-{agent}-s{int(seed)}"
+    name = f"k1-prog-{agent}-s{int(seed)}" + (f"-n{int(lanes)}" if int(lanes) != 96 else "")  # 96 = K1 lane count
     path = Path(out) / name / f"t{rejects['topology_seed']}.json"
     text = json.dumps(dict(schema=START_SCHEMA, topology_seed=rejects["topology_seed"], topology=rejects["topology"],
                            optimization_keys=keys, provenance=provenance, designs=designs), allow_nan=False) + "\n"

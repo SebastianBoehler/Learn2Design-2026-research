@@ -39,7 +39,7 @@ def test_program_output_is_written_and_loads(tmp_path):
     prog, rej = setup(tmp_path, GOOD)
     out = run_program.make(prog, rej, 3, "test", lanes=12, out=tmp_path / "s")
     data = json.loads(open(out["file"]).read())
-    assert out["start_file"] == "k1-prog-test-s3" and len(data["designs"]) == 12
+    assert out["start_file"] == "k1-prog-test-s3-n12" and len(data["designs"]) == 12
     assert data["provenance"]["kind"] == "agent-program" and data["provenance"]["seed"] == 3
     other = run_program.make(prog, rej, 4, "test", lanes=12, out=tmp_path / "s")
     assert np.array(json.loads(open(other["file"]).read())["designs"]).tolist() != data["designs"]
