@@ -16,6 +16,11 @@
 
 ## Dated campaign entries
 
+**December 14, 10:20 Sydney — b211 read: branching at 768 lanes is level with recycle; it gains only where the cut leaves time.** All ten jobs on GPU, status success. [Readout](.journal/day-review-20261011/fused2/valley-20261212/review-branch/readout-b211.txt).
+- c3–c10: b211 − b177 = +0.02 ± 0.03, branch deeper on 3 of 8 (means −0.714 against −0.735). In every case the run's best lane is a copy, and 8–10 families survive to the end.
+- The cut fell at 9.8–12.5k s, leaving 5–15 rounds. Branch is ahead on the three cases with the most rounds (c7 with 15, c4 with 12, c10 with 9: −0.07, −0.03, −0.08) and behind on the five with 5–10 rounds (+0.03 to +0.10). Across c3–c10, the correlation between rounds and the difference is −0.6 on 8 cases. b212 against b213 (cut near 3k s) tests the long-time regime directly.
+- Pairing caveat: b211 and b177 share their starts (equal `initial_y_sha256`), but the query streams first differ at row 6 by 1e-15 in the loss (GPU floating-point nondeterminism, amplified by the trust-region dynamics), so the finalists differ. Each 4-h run is a fresh draw from the same starts. There is no repeat of b177, so per-case differences include run-to-run noise of unknown size.
+
 **December 14, 09:45 Sydney — b210 read: the Fable start program is not better than uniform at 4 h; its random power-scaled family carries the depth.** All b210 jobs on c3–c10 ran on GPU; c1–c2 rerun as b214. [Readout](.journal/day-review-20261011/fused2/valley-20261212/k1/readout-b210.txt).
 - End of budget, c3–c10: b210 − b177 (uniform) = +0.17 ± 0.09, b210 deeper on 3 of 8; b210 − b204 = +0.07 ± 0.08. At the cut, b210 is slightly ahead of b177 (−0.04 ± 0.06, 5 of 8) and reaches the cut earlier on every case (9.6–11.8k s against 10.7–12.7k s).
 - The split by case follows the program's start families (lanes 0–479 Michelson, 480–671 random power-scaled, 672–767 continued rejects). Michelson lanes win the cut (12–50 of the finalists) and stall near −0.2 on every case. The best lane is a random power-scaled one on c4, c6, c7, c9 and c10 (−0.79, −0.31, −0.80, −0.72, −0.81). Where no such lane went deep (c5, c6, c8), the run ends at −0.23 to −0.31.
