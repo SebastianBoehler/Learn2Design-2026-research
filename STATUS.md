@@ -25,8 +25,17 @@
   - donor-free photonics gains (GLOnet, guided diffusion) change the search, not only the starts;
   - Urania did not isolate its operators.
   - Proposed next: an edit screen selected by the simulator (test A).
-- **Pending:**
-  - 4-hour `k1-high-learned-n768` + recycle on Ferranti c1–c10. The generator is `lab/valley_next/k1/scale_cells.py`; Ferranti is redeployed (source_id c1e7a69a…, equal to Galvani); the start files are on Ferranti and match. It awaits the Fable review.
+- **b204 submitted (12:00 Sydney):** Ferranti jobs 540753–540762, Round 4 c1–c10, 14,400 s, flags `--starts file --start-file k1-high-learned-n768 --lanes 768 --allocation recycle --rungs 2000 --slots 24`. It pairs with b177 (uniform, same flags and seeds) and b163/b169 (donor).
+  - Fable review: PASS WITH FIXES (`valley-20261212/review-scale/REVIEW.md`).
+    - F1, the deploy: done before submission.
+    - F5, exact side-law test: added.
+  - **Readout plan from the review:**
+    - b177's cut fell at 10,714–12,653 s, with 0–1 replacements on 7 of 10 cases, so the run is mostly a 768 × 2,000 screen. The primary contrast is best feasible loss at the cut (equal rows); the job-end best is secondary.
+    - Report the cut time and finalist seconds per case.
+    - The 96,000 b173 probe rows (788–900 s, about 6 % of budget) are free to this arm. Also read b204's curve at 14,400 s minus b173's first-cut time.
+    - c3–c10 are primary; c1–c2 are development cases. This is a single arm, so it tests the package, not learning from rejects.
+- **Pending (earlier):**
+  - 4-hour `k1-high-learned-n768` + recycle on Ferranti c1–c10 (now b204, above). The generator is `lab/valley_next/k1/scale_cells.py`; Ferranti is redeployed (source_id c1e7a69a…, equal to Galvani); the start files are on Ferranti and match. It awaits the Fable review.
   - The Fable review of LLMs as optimizers.
 
 **December 13, 10:10 Sydney — Ferranti: b169 replicates the donor result; b177 is the best uniform variant; b171 failed on configuration.**

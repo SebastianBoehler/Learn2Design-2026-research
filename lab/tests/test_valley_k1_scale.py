@@ -41,3 +41,13 @@ def test_deterministic_named_by_lanes_and_unknown_cells_refused(tmp_path):
     assert a["file"].endswith("k1-high-learned-n768/t77.json")
     with pytest.raises(ValueError):
         scale_cells.make(run, "observed-learned", 768, tmp_path / "x")
+
+
+def test_side_law_equals_the_k1_learned_cell_column_shares_exactly(tmp_path):
+    run, result, space = run_dir(tmp_path)
+    cut = make_cells.load_cut(run)[1]
+    k1 = space.fractions(make_cells.build(result, cut, 9)[2]["high", "learned"])
+    points = np.array([lane["final_bounded"] for lane in cut])
+    s = ~space.angular
+    law = scale_cells.side_law(points[:, s], space.lo[s], space.hi[s], space.logs[s], 9)
+    np.testing.assert_array_equal(law, (k1 > .5).mean(axis=0))
