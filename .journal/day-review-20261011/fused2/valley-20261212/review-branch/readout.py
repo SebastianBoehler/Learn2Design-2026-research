@@ -14,7 +14,7 @@ for f in sorted(glob.glob(f"{RAW}/{branch}/r4-c*/result.json"), key=lambda p: in
     copies = [l for l in a["lanes"] if l.get("family") is not None]
     best = min(a["lanes"], key=lambda l: l["best_loss"] if l["best_loss"] is not None else 9)
     fams = rounds[-1]["families"] if rounds else None
-    ok = a["devices"] == ["cuda:0"] and a["status"] == "success"
+    ok = all(r["devices"] == ["cuda:0"] and r["status"] == "success" for r in (a, b))
     print(f"c{c:<3} {branch[:4]} {a['best']:+.3f}  {pair[:4]} {b['best']:+.3f}  diff {a['best']-b['best']:+.3f} | cut {cut and round(cut)} s, "
           f"rounds {len(rounds)}, copies {len(copies)} (median q {S.median([l['queries'] for l in copies]) if copies else 0:.0f}), "
           f"families at end {fams}, best lane {best['lane']} {'copy' if best.get('family') is not None else 'original'}{'' if ok else '  NOT GPU/SUCCESS'}")

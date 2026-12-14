@@ -1,0 +1,21 @@
+# 2026-12-14 12:48 AEDT b212 (branch, 192 lanes) partial readouts; b212 c8/c9 and b213 c3/c4 are CPU fallback (mlcbm002), excluded
+
+## b212 vs b213-i075-r4-fer
+c1   b212 -0.823  b213 -0.673  diff -0.150 | cut 2874 s, rounds 29, copies 32 (median q 42001), families at end 9, best lane 222 copy
+c2   b212 -0.846  b213 -0.644  diff -0.202 | cut 3191 s, rounds 24, copies 33 (median q 30001), families at end 8, best lane 215 copy
+c3   b212 -0.912  b213 +0.202  diff -1.115 | cut 3044 s, rounds 23, copies 37 (median q 29815), families at end 10, best lane 223 copy  NOT GPU/SUCCESS
+c4   b212 -0.837  b213 +0.263  diff -1.101 | cut 3116 s, rounds 24, copies 27 (median q 34282), families at end 11, best lane 214 copy  NOT GPU/SUCCESS
+c5   b212 -0.774  b213 -0.748  diff -0.027 | cut 2848 s, rounds 22, copies 38 (median q 25001), families at end 11, best lane 216 copy
+c6   b212 -0.838  b213 -0.841  diff +0.003 | cut 2877 s, rounds 25, copies 38 (median q 28703), families at end 9, best lane 225 copy
+c3-c10 so far: b212 - b213 = -0.012 ± 0.015 (se), branch deeper on 1/2
+
+## b212 vs b177-i075-r4-fer
+c1   b212 -0.823  b177 -0.793  diff -0.030 | cut 2874 s, rounds 29, copies 32 (median q 42001), families at end 9, best lane 222 copy
+c2   b212 -0.846  b177 -0.768  diff -0.078 | cut 3191 s, rounds 24, copies 33 (median q 30001), families at end 8, best lane 215 copy
+c3   b212 -0.912  b177 -0.830  diff -0.082 | cut 3044 s, rounds 23, copies 37 (median q 29815), families at end 10, best lane 223 copy
+c4   b212 -0.837  b177 -0.775  diff -0.062 | cut 3116 s, rounds 24, copies 27 (median q 34282), families at end 11, best lane 214 copy
+c5   b212 -0.774  b177 -0.607  diff -0.167 | cut 2848 s, rounds 22, copies 38 (median q 25001), families at end 11, best lane 216 copy
+c6   b212 -0.838  b177 -0.764  diff -0.074 | cut 2877 s, rounds 25, copies 38 (median q 28703), families at end 9, best lane 225 copy
+c7   b212 -0.767  b177 -0.725  diff -0.042 | cut 2924 s, rounds 26, copies 30 (median q 32715), families at end 11, best lane 218 copy
+c10  b212 -0.801  b177 -0.677  diff -0.124 | cut 2394 s, rounds 33, copies 33 (median q 28001), families at end 10, best lane 220 copy
+c3-c10 so far: b212 - b177 = -0.092 ± 0.019 (se), branch deeper on 6/6
