@@ -16,6 +16,13 @@
 
 ## Dated campaign entries
 
+**December 14, 23:40 Sydney — b219 read: the gain is branching, not the smaller lane count.** All results used are on GPU; the CPU-fallback runs are replaced by their reruns (b212 c8 by b215; b213 c3/c4/c7/c8 by b219). b212 c9 is still running (541840). [Readout](.journal/day-review-20261011/fused2/valley-20261212/review-branch/readout-b212-b213.txt); the readout now merges rerun batches per case.
+- Branch against recycle, both at 192 lanes (b212 − b213), c3–c8 and c10: −0.110 ± 0.057, branch deeper on 5 of 7 (level on c6, behind on c8 by 0.07). On development cases c1 and c2, branch is ahead by 0.15 and 0.20.
+- Recycle at 192 lanes against 768 lanes (b213 − b177), c3–c10: +0.034 ± 0.045, deeper on 3 of 8. Fewer lanes and an earlier cut alone do not help.
+- Branch at 192 lanes against the 768-lane recycle reference (b212 − b177), c3–c8 and c10: −0.067 ± 0.029, deeper on 6 of 7.
+- Reading: branching pays when the cut leaves time for many rounds (22–33 here, against 5–15 in b211, where it was level). Single draws per case and GPU nondeterminism apply; b216, the b212 repeat, measures run-to-run noise.
+- b214 (b210 c1/c2 rerun, GPU): c1 −0.316, c2 −0.851. 30 of our jobs remain pending (b216–b218).
+
 **December 14, 15:25 Sydney — b219 moved to the front of our Ferranti queue (owner: "feel free").** `scontrol top 542255,542256,542257,542258` reorders only our own pending jobs, so the b212-vs-b213 control finishes first. Running and on GPU: b213 c9/c10 (541670, 541671) and b214 c1/c2 (541837, 541838); 36 of our jobs still pending, cluster-wide 91 running and 288 pending.
 
 **December 14, 12:55 Sydney — b212 complete; mlcbm002 hit four more b213 jobs; rerun b219 queued (owner: "Fix all").** b213 was submitted before the node exclusion and GPU guard existed, and Slurm keeps the script from submission time. Its c3 and c4 (541664, 541665) completed on CPU and are invalid; c7 and c8 (541668, 541669) were running on CPU and were cancelled by exact ID. `ExcNodeList=mlcbm002` was set on the still-pending c9 and c10 (541670, 541671). b219 (542255–542258) reruns b213 c3, c4, c7 and c8 with the same flags on source 510b3f8395c5e0b9 (job script only differs from b213's 507863708ce3fc7e). Ferranti is congested: at 12:55, 0 of our 40 jobs were running and the cluster had 306 pending. [Readout](.journal/day-review-20261011/fused2/valley-20261212/review-branch/readout-b212.txt).
