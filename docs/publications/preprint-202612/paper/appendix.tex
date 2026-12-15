@@ -1,0 +1,74 @@
+\input{table-solver.tex}
+\clearpage
+\appendix
+\section{Run records and solver comparison}\label{sec:runs}
+\small
+The search code is in
+\texttt{lab/valley/}. The analysis directory is \texttt{docs/publications/preprint-202612/paper/}.
+Its \texttt{numbers.json} maps each search variant and topology to a batch and run key.
+Batch b163 supplies the designs in Figs.~\ref{fig:design} and~\ref{fig:transfer}.
+
+\begin{table}[!ht]
+\centering\small
+\caption{\textbf{Quasi-Newton runs.} Each Round-4 row covers c1--c10.
+For the main comparisons we use c3--c10 only. Paired batch identifiers denote complementary
+sets of runs. The last two rows cover the same 52 additional topologies.}
+\label{tab:runs}
+\begin{tabular}{@{}llrllr@{}}
+\toprule
+Batch & Starts & Lanes & Allocation & Hardware and solver & Runs\\
+\midrule
+b158 & Library & 48 & Halving & H100, fast & 10\\
+b159 & Library & 48 & Halving & H100, reference & 10\\
+b163 & Library & 192 & Halving & H100, fast & 10\\
+b169 & Library & 192 & Halving, repeat & H100, fast & 10\\
+b173 & Random & 192 & Halving & H100, fast & 10\\
+b213, b219 & Random & 192 & Trimming & H100, fast & 10\\
+b212, b215 & Random & 192 & Branching & H100, fast & 10\\
+b216 & Random & 192 & Branching, repeat & H100, fast & 10\\
+b177 & Random & 768 & Trimming & H100, fast & 10\\
+b211 & Random & 768 & Branching & H100, fast & 10\\
+\midrule
+b167 & Library & 48 & Halving & A100, fast & 48\\
+b178 & Random & 192 & Halving & A100, fast & 52\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{What the faster solver changed}
+We paired b158 and b159 by topology, optimiser seed and starting coordinates.
+Both used the same halving schedule and batches of up to 12 queries.
+The table below gives means over all ten topologies. Loss is the best value judged feasible
+during each run. The three timed operations exclude coordinate transformations and other overhead.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Mean loss at} & Queries & \multicolumn{3}{c}{Mean time in seconds}\\
+\cmidrule(lr){2-4}\cmidrule(l){6-8}
+Solver & 20 min & 120,000 queries & 4 h & in 4 h & Solver & Optimiser & Compile\\
+\midrule
+\SolverRows
+\bottomrule
+\end{tabular}
+\end{center}
+
+The four-hour difference (fast minus reference) was $-0.018\pm0.014$. On a separate CPU check
+with the 50-frequency reference simulator, six fast and nine reference endpoints passed the power
+limits. The five pairs that passed on both sides gave a rescored difference of $-0.003\pm0.025$.
+We cannot establish a four-hour advantage from these pairs.
+
+\subsection*{Development control}
+On A100s we tested both solvers with quasi-Newton and plain Adam (b154, b160 and b156, b161, respectively).
+Adam used a learning rate of 0.01 and gradient norm clipping at 1. We matched the 48 starts, coordinates and halving
+schedule. Reference batches held four queries and fast batches held twelve. One of twelve reference
+Adam runs failed to finish compilation. On the eleven complete cases the four-hour differences
+(fast minus reference) were $-0.032\pm0.007$ for quasi-Newton and $-0.198\pm0.031$ for Adam,
+using each solver's feasibility test. This Adam control lacked the restarts and schedule of our entry.
+
+\subsection*{Recomputing the results}
+The scripts \texttt{analysis.py} and \texttt{solver\_comparison.py} read the saved run records.
+\texttt{rescore\_best.py} checks endpoints and \texttt{design\_data.py} computes the optical tests.
+\texttt{figures\_story.py} draws Figures 1--4 and \texttt{figures.py} draws Figures 5--6.
+Reanalysis requires the run records outside the source archive.

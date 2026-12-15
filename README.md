@@ -5,6 +5,10 @@ a competition for optimizers that design gravitational-wave detector interferome
 (UIFO setups simulated with Differometor) within a four-hour GPU budget.
 Final Codabench submission **629** scored −0.418 in the held-out final round (rank 13 of 110).
 
+**Preprint draft** · [Reusing optimised designs across gravitational-wave interferometer topologies](docs/publications/preprint-202612/paper/main.pdf)
+· [Reproduce the figures and tables](docs/publications/preprint-202612/paper/README.md)
+· [Claim ledger](docs/publications/preprint-202612/claim-ledger.md#preprint-2026-12-15)
+
 **Method in one sentence.** Library-initialized multi-start Adam with donor restarts,
 committing at fixed checks to up to two of the best distinct lineages with fresh Adam moments, then
 refining the leader alongside an exact clone with a faster-annealed learning rate (S2fT, clean-room

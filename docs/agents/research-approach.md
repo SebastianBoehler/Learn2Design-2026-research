@@ -182,6 +182,15 @@ surface; compatible paths require optimizer evaluations on that same slice.
 
 ## Experiment decisions and controls
 
+When comparing solvers, pair initial coordinates and seeds, then compare the
+same query count and the same elapsed time. Check endpoint feasibility
+separately from loss agreement. In the [December solver comparison](../publications/preprint-202612/paper/solver-comparison.json)
+the mean loss difference at 120,000 queries was 0.0044, while the 20-minute
+difference was 0.751. Only five of ten pairs passed both endpoint checks on
+the CPU reference simulator. For mirror-mass interventions, filter by component
+type as well as mass. A beamsplitter on c9 also has a suspension below 1 kg.
+[Physics and feasibility receipts](../publications/preprint-202612/claim-ledger.md#revisions-after-independent-review)
+
 When testing starts between strong archived routes, score the unmodified
 parents separately from the optimized parent-neighborhood controls. On three
 outcome-exposed topologies, full-route interpolation trailed both comparators

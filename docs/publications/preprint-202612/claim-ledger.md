@@ -243,3 +243,81 @@ Line numbers refer to the reviewed `technical_report/arxiv/main.tex`. The audit 
 - **0.993 coarse-grid rank correlation** · Verified for shallow feasible snapshots. The deep-endpoint test found coarse winners at full-grid ranks 20–22. See D1 and D12.
 - **0.224 at 30 minutes on fresh set 3** · One case drives a large part of the mean. Removing it changes the effect to 0.160, with unequal clock origins. See D4.
 - **5th-place-equivalent** · All eight repeated reskeep256 case means fit the official fourth-to-fifth interval, even with charged-time sensitivity checks. The reuse of cases, method, hardware and clock differences limit the ordinal interpretation. See F1 and F2.
+
+## Preprint (2026-12-15)
+
+The [manuscript](paper/main.tex) combines the challenge entry with later experiments.
+The [reproduction guide](paper/README.md) maps Table 2 to the repository.
+[analysis.py](paper/analysis.py) reads the quasi-Newton results under
+`.journal/day-review-20261011/fused2/data/lab/raw/<batch>/<key>/result.json`.
+We use the first successful GPU result per case in batch order. We used c1 and c2 to develop the random-start
+methods. Earlier replay work on all ten informed the trimming rule, so c3–c10 are a retrospective panel.
+
+| Claim | Receipt |
+|---|---|
+| Branch vs trim, 192 lanes, c3–c10 (`\BrTr*`) | `numbers.json` contrasts.branch_vs_trim_192; batches b212+b215 vs b213+b219; source fingerprints in individual run records |
+| Development c1/c2 deeper by 0.150, 0.202 | contrasts.branch_vs_trim_192_development, runs.uniform-192-{branch,trim} |
+| Lane count alone (`\LaneOnly*`) | contrasts.trim_192_vs_768 (b213+b219 vs b177) |
+| Branch 768 vs trim 768 (`\BrBig*`) | contrasts.branch_vs_trim_768 (b211 vs b177) |
+| Boundary-first, agent program vs uniform 768 | contrasts.boundary_vs_uniform_768, program_vs_uniform_768 (b204; b210+b214) |
+| Branching repeat (`\BrRep*`, `\BrTrRep*`) | contrasts.branch_192_repeat (c1–c10), branch_repeat_vs_trim_192 (c3–c10); b216, same sources and seeds as b212/b215 |
+| VALLEY halving from 192 uniform starts (`\BrHalv*`, `\TrHalv*`) | contrasts.branch_vs_halving_192, trim_vs_halving_192; b173 (runner 72cb8b92, same seeds) |
+| Reference-feasible sensitivity (`\LaneOnlyRef*`, `\BrVsBigRef*`) | contrasts.*_ref; layouts dropped where rescore-best.json marks a design infeasible |
+| Expanded check of 110 saved endpoints (includes development and excluded methods). Max difference < 2.6e-4. Eleven reference penalties > 0 and < 3e-10 in b158/b169/b173/b177 | numbers.json rescore; paper/rescore-best.json |
+| Harvest set: four donor runs crashed (core dump, timeout) | raw/b167-i075-harvest2/h7-c{14,17,36,50}-s1.err |
+| Donor repeat on c3–c10 (`\DonRep*`) | contrasts.donor_192_repeat (b169 minus b163) |
+| Donor 192 vs branch 192 (`\DonBr*`) | contrasts.donor_vs_branch_192 |
+| Harvest set 2, donor-48 vs uniform-192 (`\HSeven*`) | contrasts.h7_donor_vs_uniform (b167, b178 `-i075-harvest2`, Galvani A100, seed 1) |
+| Checkpoints at 1, 2, 4 h; cut times; rounds; families; best lane is a copy | numbers.json checkpoints and runs.*.{first_cut_seconds, branch_rounds, final_families, best_lane_is_copy} |
+| Throughput and time split | runs.*.{evaluations, evals_per_second, timing} |
+| Table 1 only. Of 72 endpoints, 63 passed. Largest absolute difference 3.504e-5, largest penalty 2.223e-10 rounded up | [paper/rescore-best.json](paper/rescore-best.json) from [paper/rescore_best.py](paper/rescore_best.py) |
+| CPU fallback: eight runs, four excluded, four cancelled, all rerun | numbers.json excluded; `*.probe.txt` and `*.err` next to each raw run; Slurm IDs in `runs.jsonl` |
+| Library lib-v6: 1,996 entries, 577 designs, 208 layouts, 473 rotated; no R4 or h7 layout; last 95 from b136 (96 Leonardo A100 runs, 408 recorded GPU-h) | `.journal/day-review-20261011/fused2/data/lib6-20261205/lib-v6-manifest.json`, `gpu_ledger_leonardo.json` |
+| Branching copies per round (`\Copy*`): every run starts with two rounds of 8; on c3–c10, 205 of 389 rounds (192 lanes, 16 runs) copy nothing; 27–50 copies per run | numbers.json runs.*.branch_copies (phase_log `copies`) |
+| Donor vs uniform, both 192 lanes with halving (`\DonUni*`): −0.394 ± 0.112, 8/8 | contrasts.donor_vs_uniform_192_halving (b163 vs b173) |
+| Branching without c10 (`\BrTrNoTen*`, `\BrTrRepNoTen*`): −0.062 ± 0.034, −0.072 ± 0.041 | contrasts.*_no_c10 |
+| Boundary-first (b204) and agent-program (b210/b214) starts use each layout's 96 b173 first-cut rejects (~96,000 queries outside the budget); agent saw c3 rejects; left out of Table 1 | STATUS.md b204/b210 entries; `lab/valley_next/k1/AGENT_TASK_PROG.md` |
+| Throughput: H100 119–202 queries/s, A100 21–114 | numbers.json runs.*.evals_per_second |
+| Library build compute: 408 recorded A100-h for the 96 b136 runs (384 nominal) | `.journal/day-review-20261011/fused2/data/lab/gpu_ledger_leonardo.json` (sum of a100_h, batch b136) |
+| Not in the manuscript (dropped 2026-12-15: the 768 advantage already exists at the cut, −0.095 ± 0.071, and the longer-clock estimate is borrowed): late drop of 768-lane trimming (`\Pc*`): 29–61 min left after the cut; last-10-min drop > 0.02 on 2/8 layouts; at cut+30 min −0.71 (768) vs −0.61 (192); proxy further gain 0.07 from 192-lane trimming after the same time since its cut (estimate, not a run) | numbers.json post_cut (analysis.py `post_cut`) |
+| Donor placement: best of four rotations, copy same component at same place, else donor mean per property | `lab/valley/starts.py` (`placement`, `transfer`) |
+| VALLEY warm-start ablation 0.58 | [related/valley-2612.12932v1.tex](related/valley-2612.12932v1.tex) line 298 |
+| Lux description and −1.162 | feyer.ai/news/lux, read 2026-12-14 |
+| Submission 629, rank 13 of 110, −0.418; first place −0.935 | claims A1, A2 above; `submissions/current/manifest.json` |
+
+### Revisions after independent review
+
+- The submitted package and official result are unchanged. Earlier results draw on A1–A6, C3–C4,
+  D3/D5/D6, E2–E3 and G3–G9. The 68% result concerns search merit with sigmoid-bound protection.
+  The four-hour comparison instead measures feasible loss. The two grids share only their endpoints.
+- Figures 1 and 2 use [design-data.json](paper/design-data.json) from b163 and the reference simulator.
+  The largest absolute squeezer change was 0.012197. The c3 light mirrors peaked at 685,797 W.
+  The c9 intervention raised loss by 3.27016 after restricting it to eight mirrors and leaving the
+  centre beamsplitter mass unchanged.
+  Lowering mr31 by 3.1623e-6 degrees raised loss by 0.12403. All 76 positive offsets failed the power test.
+  Of 18,569 mirror tunings with reflectivity at least 1%, 14,553 lay within 0.01 degrees of a multiple of 180.
+  The census counts 577 designs once each and excludes beamsplitters.
+- Figures 3 and 4 use `official-round4/{runs,leaderboard,checkpoint_summary,seeds}.csv`,
+  `r4-dff-20261029` and `numbers.json`. The two official means in Figure 4 cover c3–c10 only.
+  Figures 5 and 6 use run curves, branching events and paired endpoints, including b216.
+  Both branching comparisons share the same trimming controls. The original paired 95% t interval
+  is −0.221 to +0.016. At 768 starts, branching minus trimming is +0.021 ± 0.025.
+- Solver checks use `valley-20261211/opus-review/deep-parity-summary.json` under the data root.
+  At the ten mapped central points, both versions have absolute loss error below 2.2e-6 and relative
+  gradient error below 5.1e-5. Feasibility matched on 33 points per topology. This check is separate
+  from the endpoint failures in Table 1.
+- [solver_comparison.py](paper/solver_comparison.py) verifies the starting coordinate hashes,
+  topology and optimiser seeds and halving schedule. Its [results](paper/solver-comparison.json)
+  cover b158/b159 on ten H100 cases, `valley-20261211/r4-best-rescore.json` and the eleven complete
+  b154/b160/b156/b161 A100 development cases. The compilation timeout was b161 r3-c5.
+  At 120,000 queries, the H100 mean losses were −0.88748 and −0.88305. At four hours the five
+  pairs passing both CPU reference checks differed by −0.00251 ± 0.02476.
+- The manuscript excludes b217 and b218. Before adding either, include complete reference checks,
+  update the endpoint counts and verify the prose, figures and appendix against the new comparisons.
+
+Dated provenance, from git and GitHub push events (record only; the manuscript makes no priority statement):
+repository public 2026-08-17; donor transfer 2026-09-04 (`7dfe02ee1`); first branching experiment 2026-09-05
+(`6409fc4ab`); Codabench submission 629 on 2026-10-16; fast solver in the technical report 2026-10-21 (`81cca5296`);
+report emailed to the organizers 2026-10-29; restarts next to the best designs described in the report 2026-11-29;
+VALLEY-inspired runner 2026-12-11 (`3f041eb46`); branching in that runner pushed 2026-12-13 15:20 UTC (`b8b981459`);
+Lux announced about 2026-12-14 13:00 UTC.

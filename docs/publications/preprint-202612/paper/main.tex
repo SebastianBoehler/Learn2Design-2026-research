@@ -1,0 +1,257 @@
+% Learn2Design 2026: public write-up of our entry and the work after the deadline (December 2026).
+% Challenge-time numbers: docs/publications/numbers.yaml (check with ../../check_numbers.py main.tex).
+% Post-deadline numbers: numbers.tex from analysis.py; receipts in ../claim-ledger.md, section "Preprint (2026-12-15)".
+% Figures F1-F4: figures_story.py; F5-F6: figures.py. Build: make (pdflatex + bibtex).
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath,booktabs,graphicx,xcolor,microtype}
+\usepackage{placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks,pdfencoding=auto]{hyperref}
+\usepackage[font=small,labelfont=bf,skip=6pt]{caption}
+\widowpenalty=10000 \clubpenalty=10000
+% Paragraphs never break across pages; at most one float at the top of a page.
+\interlinepenalty=10000 \raggedbottom
+\renewcommand{\topfraction}{0.8}\renewcommand{\textfraction}{0.12}\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{1}\setcounter{bottomnumber}{0}\setcounter{totalnumber}{2}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\graphicspath{{figs/}}
+\definecolor{acc}{HTML}{A51E37}
+\newcommand{\loss}{\mathcal{L}}
+\input{numbers.tex}
+\input{figdata.tex}
+\hypersetup{pdftitle={Reusing optimised designs across gravitational-wave interferometer topologies},
+  pdfauthor={Sebastian B\"ohler}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Reusing optimised designs across\\[2pt] gravitational-wave interferometer topologies\par}
+\vspace{12pt}
+{\large Sebastian B\"ohler\par}
+\vspace{4pt}
+University of T\"ubingen\par
+\vspace{1pt}
+{\small\href{mailto:s.boehler@student.uni-tuebingen.de}{\texttt{s.boehler@student.uni-tuebingen.de}}\par}
+\vspace{6pt}
+{\small December 2026\par}
+\end{center}
+\vspace{2pt}
+
+\begin{abstract}
+\noindent How much of an interferometer design can we reuse when the optical layout changes?
+Our Learn2Design 2026 entry copied settings from previously optimised detectors and refined them with Adam.
+It placed 13th of 110 teams with a mean feasible loss of $-0.418$ over ten unseen topologies.
+After the competition we compared library and random starts under the same four-hour budget,
+using a quasi-Newton method inspired by the winning entry, VALLEY. With 192 starts and the same
+elimination schedule, the library gave lower loss on all eight evaluation topologies.
+The mean difference was \DonUniMean{} $\pm$ \DonUniSe\ (one standard error).
+On the six pairs that also passed an independent feasibility check, it was \DonUniRefMean{} $\pm$ \DonUniRefSe.
+From 192 random starts, copying successful designs during the run beat resuming paused searches
+on six of eight topologies. We saw no such gain at 768 starts. In a separate comparison with 48
+library starts, our faster solver reached a mean loss of $-0.887$ in 20 minutes. The reference
+solver reached $-0.883$ in four hours.
+\end{abstract}
+
+\section{Introduction}
+Two interferometers can share the same grid of mirrors and optical paths yet route light quite differently.
+Replacing a beamsplitter can change which cavities build up power and which signals reach the detector.
+A design copied from one grid to another can therefore violate a power limit before the first optimisation step.
+Why start there at all?
+
+In one design, changing a single mirror's tuning by a few millionths of a degree increased
+noise by a third. A library preserves combinations of such precisely tuned settings.
+We ask how much that information helps on a
+different topology, and how much of the benefit we can recover by copying designs found during the run itself.
+
+Learn2Design 2026 \citep{learn2design2026challenge} gave each team four hours per topology on one H100 GPU.
+We first describe the physics behind our choice of starting points and the Adam search we submitted.
+We then use the released topologies to compare starting points, search strategies and simulation speed.
+Only the submitted search received an official score.
+
+\section{The design problem}\label{sec:task}
+The benchmark fixes a $3{\times}3$ grid of optical cells and the components at its edges
+(Fig.~\ref{fig:design}a). We choose about two hundred continuous settings, including reflectivities,
+mirror masses, path lengths, laser powers and squeezing. A mirror's \emph{tuning} sets its microscopic
+displacement in units of optical phase. The simulator treats this separately from the macroscopic path length.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{F1-design.pdf}
+\caption{\textbf{Where the power flows and which settings matter.}
+(a) The original 192-start library run on topology \ShowCase\ (Sec.~\ref{sec:qn}).
+Line width increases with log carrier power at the connecting ports. Red paths carry over 1\,MW.
+Bars denote mirrors and diagonally divided squares denote beamsplitters. At the edges, squares,
+circles and diamonds denote lasers, squeezers and detectors. The ring marks the mirror in Fig.~\ref{fig:transfer}.
+(b) Strain noise sampled at 200 frequencies for display. The 50-frequency loss is \ShowLoss.
+(c) Each row shows two separate changes to one endpoint, with all other settings fixed.
+We turned off all squeezers or set every mirror lighter than 1\,kg to 200\,kg. Red marks \ShowCase.}
+\label{fig:design}
+\end{figure}
+
+The reference simulator, Differometor through dfbench \citep{differometor2025,dfbench2025}, computes
+the strain amplitude spectral density $S(f)$. The loss compares it with the proposed Voyager detector
+\citep{adhikari2020cryogenic} at 50 logarithmically spaced frequencies from 20\,Hz to 5\,kHz,
+\[
+  \loss=\frac{1}{50}\sum_{i=1}^{50}\log_{10}\frac{S(f_i)}{S_\mathrm{Voyager}(f_i)}.
+\]
+Lower is better. A reduction of 0.1 corresponds to about 21\,\% less noise in the geometric mean.
+Power limits are 3.5\,MW on coated optics, 2\,kW on uncoated optics and 10\,mW at the detector.
+The score averages the lowest feasible loss logged on each topology. The four-hour clock starts
+when logging begins, within a total runtime limit of four hours and thirty minutes.
+
+We developed our entry on the ten public Round-3 topologies. The ten Round-4 topologies (c1--c10)
+were hidden until after the final evaluation. We used c1 and c2 to develop the later random-start methods
+and report their comparisons on c3--c10. An earlier choice of when to replace a stalled search drew on
+replays of all ten. The eight evaluation topologies therefore give a retrospective comparison.
+
+We pair runs by topology. Unless stated otherwise, $\pm$ denotes one standard error across topologies,
+the sample standard deviation of the paired differences divided by $\sqrt{n}$. This measures variation
+across the cases we ran. It does not isolate variability between repeats. We give paired bootstrap
+95\,\% confidence intervals (CIs) for the earlier experiments.
+
+\section{What transfers between topologies?}\label{sec:why}
+For a simple 4\,km cavity operating at 3.5\,MW, the 2\,kW limit on the input side implies a
+half-width of about 7\,Hz under the single-cavity approximation. The corresponding resonance spans
+less than $0.1^\circ$ in mirror tuning. The carrier phase at a mirror repeats every $180^\circ$.
+Coupling several cavities changes the operating point, so copying the tuning preserves a useful
+phase setting without guaranteeing that the new design is resonant or feasible.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{F2-resonance.pdf}
+\caption{\textbf{One mirror's sensitivity and the distribution of library settings.}
+(a) The reference simulator reports noise loss separately from power violations. Dashed segments
+touch an infeasible sample. The dot marks a feasible decrease of $3.16\times10^{-6}$ degrees.
+(b) Cumulative fraction of mirror tunings within the stated distance of a multiple of $180^\circ$.
+The step near $0.0006^\circ$ includes settings concentrated just inside the $\pm360^\circ$ bounds.
+The dashed curve gives the probability for a uniform draw.}
+\label{fig:transfer}
+\end{figure}
+
+The full design can be much more sensitive. We varied only the circled mirror in Fig.~\ref{fig:design},
+which carries \ScanMw\,MW. Lowering its tuning by $3.16\times10^{-6}$ degrees raised the loss by 0.124.
+Every increase we tested, starting at $10^{-7}$ degrees, exceeded a power limit
+(Fig.~\ref{fig:transfer}a). This scan measures the response of the entire detector near a constraint.
+
+In our expanded library, \LibPct\,\% of \LibTunings\ mirror tunings lay within $0.01^\circ$ of a multiple
+of $180^\circ$, compared with about 0.01\,\% for a uniform draw (Fig.~\ref{fig:transfer}b).
+We counted each of the \LibDesigns\ designs once, excluded mirrors below 1\,\% reflectivity
+and omitted beamsplitters because their phase convention depends on incidence angle.
+The distance measures how settings cluster. It cannot establish resonance in a coupled system.
+
+Could we dispense with the library by initialising tunings at resonant bounds?
+On 20 topologies this closed 68\,\% (95\,\% CI 60 to 76\,\%) of the gap between random and copied starts
+in the best search merit after 1,500 Adam steps. Merit includes a penalty for power violations.
+The sigmoid mapping also suppressed subsequent changes near the bounds, so this test combined two effects.
+In a separate four-hour comparison on the ten Round-4 topologies, the bound initialisation produced
+a mean feasible loss 0.41 higher than copying designs (95\,\% CI 0.25 to 0.56).
+
+\section{An Adam search with library starts}\label{sec:entry}
+We submitted a multi-start Adam search \citep{kingma2015adam} as Codabench entry 629.
+Our library contained 278 optimised designs, or 800 entries including rotations.
+A start copied each setting by grid position and property from a different topology.
+For a missing match we used the source design's median for that property, or the midpoint of the
+allowed range if the property was absent. We had used the parallel Adam search of
+\citet{imbernoulli2026parallel} as an early baseline.
+
+Up to 203 library starts and 16 random starts ran for 20, 30 and 40 Adam steps in successive rounds.
+We kept 96 and then 32 candidates, protecting the 16 random starts at both cuts. All 16 searches admitted
+to the next stage came from the library in ten Round-3 reference reruns.
+They ran in two groups of eight. We replaced weaker searches with copies or new library starts.
+
+After one third of the budget, once a feasible design scored below zero, we restarted up to two
+distinct lineages from their best points with fresh Adam moments. At three quarters of the budget
+a copy of the leader continued alongside it, with its learning rate decreasing to 0.002.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{F3-result.pdf}
+\caption{\textbf{The official final round.} (a) Mean best feasible loss at checkpoints with all ten
+runs recorded. The vertical range omits \TeamsAbove\ teams whose means stayed above 0.6.
+Early checkpoints are upper bounds. (b) All 110 final scores by rank. Triangles mark values above 0.8.}
+\label{fig:result}
+\end{figure}
+
+Our entry placed 13th of 110 with a mean feasible loss of $-0.418$ (standard error 0.055).
+Only 24 teams averaged below zero. The top three scored $-0.935$, $-0.915$ and $-0.904$.
+By the first checkpoint at 15 minutes, two teams had already improved on our four-hour mean
+(Fig.~\ref{fig:result}). At four hours, even the worst individual result of the top three
+was lower than our best \citep{learn2design2026challenge}.
+
+\section{What limits detector sensitivity?}\label{sec:physics}
+Several low-loss designs we examined during the challenge connected two or more 4\,km arms in series,
+often through a directional beamsplitter. The arms stored megawatts of optical power.
+Light mirrors elsewhere in the network could move appreciably under radiation pressure.
+Making the mirrors rigid reduced the detected signal by three to five orders of magnitude in these tests.
+We could not separate the contributions of ponderomotive squeezing and optical springs
+\citep{kimble2001conversion,buonanno2002optical}.
+
+We tested the ten endpoints from our first 192-start quasi-Newton library runs
+(Fig.~\ref{fig:design}c). Making all mirrors below 1\,kg heavier increased loss by \HeavyLo\ to \HeavyHi.
+Turning off every injected squeezer changed loss by less than \NoSqMax\ in absolute value.
+High power and low mass need not coincide. On \ShowCase, the four light mirrors each carried
+at most 0.69\,MW, well below the \ScanMw\,MW at the mirror we scanned.
+
+Power limits alone cannot explain where our Adam searches stopped. Nine of ten selected Adam
+endpoints reached the 3.5\,MW limit. After 100 more minutes with doubled limits,
+the mean fell from $-0.686$ to $-0.809$. These designs violated the original limits. Later searches with a larger library and a
+different optimiser reached lower loss under the original limits. Practical stability remains a
+separate problem. A linearised model without feedback predicted unstable modes in all 133 designs
+we checked, including designs from other sources.
+
+\input{experiments.tex}
+
+\section{Related and concurrent work}
+Successive halving \citep{jamieson2016successive} and Hyperband \citep{li2018hyperband} allocate
+more work to promising candidates. Population-based training \citep{jaderberg2017pbt} also copies
+and perturbs successful candidates. Our branching rule copies the design and resets the optimiser.
+
+VALLEY \citep{ament2026valley} won the challenge with 48 starts from an offline-refined library.
+Ament reports that replacing those designs with quasi-random starts increased loss by 0.58.
+Our comparison uses a different library, uniform random starts and a larger population.
+Feyer reports a mean of $-1.162$ on Round 4 with Lux \citep{feyer2026lux}, which combines
+library and random starts, perturbed restarts and its own simulator. The announcement gives
+no Round-4 ablation that would attribute its result to any one of these choices.
+
+\section{Limitations}
+We used one or two runs per topology. Repeating only the branching side leaves both estimates
+sensitive to the same trimming runs. The difference between branching and trimming at 192 starts
+is uncertain, and we cannot infer how either would perform on a longer clock.
+Our power checks concern numerical feasibility in the benchmark. They do not address feedback
+control or the optical losses of a physical instrument.
+
+\section{Conclusion and outlook}
+On these interferometer topologies, a library provided starting points that the search struggled
+to recover within four hours. Even when we allowed random searches to copy their best designs,
+the library retained an advantage on every evaluation topology. With 48 library starts,
+faster simulation mainly shortened the time to a good design. With random starts, the first cut
+left time for many more rounds of copying at 192 starts than at 768.
+
+Two questions remain open.
+Does branching help when searches already start from library designs? Which settings transfer
+when the optical design family or the target sensitivity changes?
+
+\section*{Code and data}
+Our research repository \citep{boehler2026repo} includes the submitted package, search code and a
+machine-readable \href{https://github.com/SebastianBoehler/Learn2Design-2026-research/tree/main/research_artifact/catalog}{experiment catalogue}.
+Drawing on the Agent-Native Research Artifact approach of \citet{liu2026ara}, we document which
+experiments motivated later trials, which served as controls and why we abandoned some branches.
+The catalogue links to protocols and results where available. The analysis scripts in
+Appendix~\ref{sec:runs} use per-run records of seeds, loss curves and final designs.
+The solver is available separately \citep{boehler2026difo}.
+
+\section*{Acknowledgements}
+We thank Prof.\ Dr.\ Peter Gehler (T\"ubingen AI Center) for compute support and the organizers for the simulator,
+benchmark and dataset. We used the T\"ubingen ML Cloud and thank the EuroHPC Joint Undertaking for access to Leonardo
+at CINECA through the AI Factory Playground award \mbox{EHPC-AIF-2026PG01-1675}.
+
+\begingroup
+\raggedright\small
+\setlength{\bibsep}{3pt}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\endgroup
+
+\input{appendix.tex}
+\end{document}
