@@ -42,16 +42,17 @@ University of T\"ubingen\par
 \noindent How much of an interferometer design can we reuse when the optical layout changes?
 Our Learn2Design 2026 entry copied settings from previously optimised detectors and refined them with Adam.
 It placed 13th of 110 teams with a mean feasible loss of $-0.418$ over ten unseen topologies.
-After the competition we compared library and random starts under a four-hour budget using a
-quasi-Newton method inspired by VALLEY. With 192 starts, the library gave lower loss on all eight
-evaluation topologies under both allocation rules. The mean advantage was
-\DonUniAbs{} $\pm$ \DonUniSe\ (one standard error) with successive halving and
-\LibRandomAbs{} $\pm$ \LibRandomSe\ with branching, which copies successful designs during the run.
+After the competition we tested a quasi-Newton search inspired by VALLEY on the released topologies.
+Our lowest four-hour mean loss came from branching, which copies successful designs during the run.
+With 192 library starts, it averaged \LibAllocA\ on the eight evaluation topologies and
+\LibAllA\ across all ten, including the two development topologies.
+Its advantage over successive halving was uncertain. Under both rules, library starts beat random
+starts on all eight evaluation topologies. The mean advantage was \LibRandomAbs{} $\pm$ \LibRandomSe\
+(one standard error) with branching and \DonUniAbs{} $\pm$ \DonUniSe\ with halving.
 All eight branching pairs passed an independent feasibility check. Six halving pairs passed,
 with a mean advantage of \DonUniRefAbs{} $\pm$ \DonUniRefSe.
-Branching from library designs gave the lowest mean loss (\LibAllocA), though its advantage over
-halving was uncertain. With 48 library starts, our faster solver reached a mean loss of $-0.887$
-in 20 minutes. The reference solver reached $-0.883$ in four hours.
+With 48 library starts, our faster solver reached a mean loss of $-0.887$ in 20 minutes.
+The reference solver reached $-0.883$ in four hours.
 \end{abstract}
 
 \section{Introduction}
@@ -224,13 +225,13 @@ Our power checks address numerical feasibility in the benchmark. They do not add
 control or the optical losses of a physical instrument.
 
 \section{Conclusion and outlook}
-Library starts improved on random starts on every evaluation topology under both halving and
-branching. Once we used the library, the two rules gave similar mean losses. With random starts,
-an earlier cut alone did not guarantee lower loss.
+Branching from 192 library starts gave our lowest mean loss after four hours (\LibAllocA\ on eight
+evaluation topologies, \LibAllA\ on all ten including the two development cases).
+Library starts beat random starts on all eight under both rules. From identical library starts,
+branching beat halving on just \LibAllocDeeper\ of \LibAllocN.
 
-A direct test of copying would fix the initial designs, first cut and finalist count, then compare
-resuming paused searches with copying successful ones. Another open question is which settings
-transfer across optical design families or target sensitivities.
+To isolate the effect of copying, we would fix the starts, first cut and finalist count.
+We still need to test which settings transfer across optical design families or target sensitivities.
 
 \section*{Code and data}
 Our research repository \citep{boehler2026repo} includes the submitted package, search code and a
