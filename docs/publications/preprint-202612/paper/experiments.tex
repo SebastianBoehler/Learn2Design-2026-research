@@ -1,8 +1,7 @@
 \section{Search after the deadline}\label{sec:after}
-Figure~\ref{fig:ladder} puts the official results and our later H100 experiments on the same
-eight topologies. Our entry on the faster solver averaged \LadSolver. A quasi-Newton search
-from random settings averaged \LadHalv. Combining quasi-Newton steps with library starts
-gave \LadLib. Several choices changed between these runs. Below we compare them in pairs.
+Figure~\ref{fig:ladder} compares four-hour runs on c3--c10. Our Adam entry averaged \LadSolver\
+on the faster solver. With 192 library starts, quasi-Newton search averaged \LadLib\ with
+successive halving and \LadLibBranch\ with branching. We compare these allocation rules below.
 
 \begin{figure}[t]
 \centering
@@ -72,10 +71,9 @@ the means differed by only 0.004 (Appendix~\ref{sec:runs}).
 
 \begin{table}[t]
 \centering\small
-\caption{\textbf{Search strategies on \CommonCases.} Each row gives the mean best loss judged feasible by
-the fast solver after four hours on one H100 per topology. The last column subtracts 192-start branching
-from each row (mean $\pm$ standard error). A dagger marks a row with at least one endpoint that exceeded
-a power limit on the reference simulator.}
+\caption{\textbf{Search strategies on \CommonCases.} We report mean best feasible loss after four hours on one H100
+per topology, as scored by the fast solver. Differences are paired against branching from 192 random starts
+(mean $\pm$ standard error). A dagger marks a row with at least one failure of the reference power check.}
 \label{tab:variants}
 \input{table-arms.tex}
 \end{table}
@@ -84,16 +82,14 @@ With 192 starts, matched seeds and identical halving schedules, library starts g
 \DonUniA\ against \DonUniB\ for random starts (Table~\ref{tab:variants}). The difference was
 \DonUniMean{} $\pm$ \DonUniSe, favouring the library on all \DonUniNWord\ topologies.
 A repeat of the library runs changed the mean by \DonRepMean{} $\pm$ \DonRepSe.
-Across all ten final-round cases the 192-start library runs averaged \QLib\ million queries,
-about \QRatio\ times the \QFirst\ evaluations logged by first place. The similar loss values in
-Fig.~\ref{fig:ladder} thus came with very different evaluation counts.
+Over all ten topologies, halving from 192 library starts averaged \QLib\ million queries,
+about \QRatio\ times the \QFirst\ evaluations logged by first place.
 
-We rescored the \TabN\ endpoints in Table~\ref{tab:variants} on the 50-frequency reference simulator.
-All noise losses agreed within \TabMaxDiff, but only \TabFeas\ endpoints passed its power limits.
-The remaining penalties were below $3\times10^{-10}$. We kept the original run scores in the table
-and repeated the comparison on pairs that passed both checks. The library advantage held on all
-\DonUniRefNWord\ such pairs (\DonUniRefMean{} $\pm$ \DonUniRefSe). Every original 192-start library,
-192-start branching and 192-start trimming endpoint passed.
+Of \TabN\ endpoints in Table~\ref{tab:variants}, \TabFeas\ passed the 50-frequency reference power check,
+including all branching endpoints. Noise losses agreed within \TabMaxDiff. The remaining penalties
+were below $3\times10^{-10}$. We retain the in-run scores in the table. Library starts still beat
+random starts under halving on all \DonUniRefNWord\ pairs that passed both checks
+(\DonUniRefMean{} $\pm$ \DonUniRefSe).
 
 On 52 additional generated topologies we compared 48 library starts with 192 random starts on A100s.
 Four library runs failed. Of the \HSevenN\ complete pairs, \HSevenDeeper\ favoured the library
@@ -101,31 +97,29 @@ Four library runs failed. Of the \HSevenN\ complete pairs, \HSevenDeeper\ favour
 as their source.
 
 \subsection{Branching near the best designs}\label{sec:branch}
-Can a search build its own starting points within four hours? We first replaced halving with
-\emph{trimming}. After 2,000 queries per lane we kept the best 24 and paused the rest in rank order.
-When a finalist stalled, the highest-ranked paused lane resumed from its own state.
-
-We treated a gain below $3\times10^{-4}$ or no feasible design over 16,000 queries as a stall.
-We also replaced lanes whose step radius stayed below $10^{-12}$ for 256 queries.
-From 192 random starts, trimming improved on halving by \TrHalvAbs{} $\pm$ \TrHalvSe.
+\emph{Trimming} kept the best 24 lanes after 2,000 queries per lane and paused the rest in rank order.
+When a finalist gained less than $3\times10^{-4}$ over 16,000 queries, went that long without a feasible
+point or reached a step radius below $10^{-12}$ for 256 queries, the highest-ranked paused lane
+resumed from its own state. With 192 random starts, trimming improved on halving by
+\TrHalvAbs{} $\pm$ \TrHalvSe.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{F5-branching.pdf}
 \caption{\textbf{When the search reallocates its budget.}
-(a) Mean best feasible loss on c3--c10. The bars at the bottom span the earliest to latest
-first cut for each branching strategy. Only the dashed black curve uses library starts.
-(b) One dot per round in the original and repeat 192-start branching runs. We displaced dots
-slightly in the vertical direction to show overlapping counts.}
+(a) Mean best feasible loss on c3--c10.
+Bars span the first cut times for branching from 192 and 768 random starts.
+(b) Each dot is one round of branching from 192 random starts, including the repeat.
+Vertical jitter separates overlapping counts.}
 \label{fig:branch}
 \end{figure}
 
-\emph{Branching} adds periodic copying to trimming. Each time all finalists have made 2,000 more
-queries since entering or since the last round, we replace up to eight of the worst with copies of
-the best. Each copy starts at its parent's best feasible design with a fresh curvature estimate and
-independent Gaussian offsets of standard deviation $10^{-5}$ in optimiser coordinates.
-A family can occupy at most three slots. Each of the first two rounds replaced eight lanes,
-but \CopySmallZero\ of \CopySmallRounds\ rounds made no copies (Fig.~\ref{fig:branch}b).
+\emph{Branching} adds periodic copying to trimming. After each finalist has made 2,000 more
+queries, we replace up to eight of the worst with copies of the best. Copies start from their
+parent's best feasible design with fresh curvature estimates and independent Gaussian offsets
+(standard deviation $10^{-5}$ in optimiser coordinates). Each family can occupy at most three slots.
+With 192 random starts, each of the first two rounds replaced eight lanes, yet \CopySmallZero\ of
+\CopySmallRounds\ rounds made no copies (Fig.~\ref{fig:branch}b).
 
 At one hour, branching and trimming from the same 192 random starts averaged \CkBrSOne\ and
 \CkTrSOne. By four hours branching finished lower on \BrTrDeeper\ of \BrTrN\ topologies
@@ -141,16 +135,19 @@ Without it the differences were \BrTrNoTenMean{} $\pm$ \BrTrNoTenSe\ and
 \caption{\textbf{Paired four-hour results.} Lines connect the two methods on each topology.
 Differences subtract the second method from the first and exclude the shaded development cases.
 Diamonds show the branching repeat against the same control. Daggers mark endpoints that failed
-the reference power check. Panel (c) changes both the source of the starts and the allocation rule.}
+the reference power check. Panel (c) holds the branching rule fixed and varies the source of the starts.}
 \label{fig:paired}
 \end{figure}
 
-Increasing the number of random starts delayed the first cut (Fig.~\ref{fig:branch}a).
-With 768 starts, only \RoundsBigLo\ to \RoundsBigHi\ branching rounds fit in the budget,
-compared with \RoundsSmallLo\ to \RoundsSmallHi\ at 192. At 768 starts branching finished
-\BrBigMean{} $\pm$ \BrBigSe\ above trimming. Branching from 192 starts finished
-\BrVsBigAbs{} $\pm$ \BrVsBigSe\ below trimming from 768, or \BrVsBigRefAbs{} $\pm$ \BrVsBigRefSe\
-on the six reference-feasible pairs. Simply trimming from 192 rather than 768 starts gave
-a difference of \LaneOnlyMean{} $\pm$ \LaneOnlySe\ (Fig.~\ref{fig:paired}b).
-Library starts with halving still beat 192-start branching on all eight topologies,
-by \DonBrAbs{} $\pm$ \DonBrSe\ on average (Fig.~\ref{fig:paired}c).
+With 768 random starts, only \RoundsBigLo--\RoundsBigHi\ branching rounds fit before the deadline,
+against \RoundsSmallLo--\RoundsSmallHi\ at 192 (Fig.~\ref{fig:branch}a). At 768 starts, branching finished
+\BrBigMean{} $\pm$ \BrBigSe\ above trimming. Trimming alone differed little between 192 and 768 starts
+(Fig.~\ref{fig:paired}b). Starting with 96 random designs instead of 192 let branching begin earlier on every topology.
+The smaller pool lowered loss on \BrSmallDeeper\ of \BrSmallN\ but raised the mean by \BrSmallAbs{} $\pm$ \BrSmallSe,
+largely because of c3 and c6.
+
+With branching fixed at 192 starts, library designs outperformed random starts on all eight topologies
+(\LibRandomMean{} $\pm$ \LibRandomSe, Fig.~\ref{fig:paired}c). From the same library starts,
+branching beat halving on \LibAllocDeeper\ of \LibAllocN\ topologies. The paired difference was \LibAllocMean{} $\pm$ \LibAllocSe\
+(95\,\% paired $t$ interval \LibAllocTLo\ to \LibAllocTHi). All 20 endpoints in these two library batches passed the reference check.
+Including the two development topologies, branching averaged \LibAllA\ against \LibAllB\ for halving and had lower loss on \LibAllDeeper\ of \LibAllN.

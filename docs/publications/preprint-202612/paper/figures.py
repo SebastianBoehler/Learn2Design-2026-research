@@ -3,7 +3,7 @@
 Run from the repository root after analysis.py:
   .venv/bin/python docs/publications/preprint-202612/paper/figures.py
 Writes figs/F5-branching.pdf and figs/F6-paired.pdf; figures_story.py draws F1-F4.
-One colour per method in F4-F6: branching red, library starts black, trimming greys, Adam brown.
+One colour per method in F4-F6: random branching red, library starts black or teal, trimming greys, Adam brown.
 """
 import json
 import os
@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 RAW = ".journal/day-review-20261011/fused2/data/lab/raw"
 N = json.load(open(os.path.join(HERE, "numbers.json")))
 ACC, INK, GREY, LIGHT = "#A51E37", "#222222", "#8a8a8a", "#d4d4d4"
-COLOR = {"uniform-192-branch": ACC, "uniform-768-branch": "#d98c9a", "uniform-192-trim": "#5c5c5c",
+COLOR = {"donor-192-branch": "#00695e", "uniform-192-branch": ACC, "uniform-768-branch": "#d98c9a", "uniform-192-trim": "#5c5c5c",
          "uniform-768-trim": "#ababab", "uniform-192-halving": "#7d6b9e", "donor-192-halving": INK, "adam": "#806039"}
 plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "Times", "STIXGeneral"],
                      "mathtext.fontset": "stix", "font.size": 8.5, "axes.linewidth": 0.6,
@@ -59,7 +59,7 @@ def dumbbell(ax, a_arm, b_arm, a_lab, b_lab, title, contrast, extra=None):
             ax.scatter(i + 0.22, E[c], s=13, marker="D", fc="white", ec=ACC, lw=0.7, zorder=3)
     ax.set_xticks(range(10), [f"c{i}" for i in range(1, 11)], fontsize=7)
     ax.axvspan(-0.5, 1.5, color="#f4f4f4", zorder=0, lw=0)
-    ax.set_xlim(-0.6, 9.6), ax.set_ylim(-1.02, -0.33)
+    ax.set_xlim(-0.6, 9.6), ax.set_ylim(-1.04, -0.33)
     k = N["contrasts"][contrast]
     ax.set_title(f"{title}\nc3–c10: {k['mean']:+.3f} ± {k['se']:.3f}, n = {k['n']}".replace("-", "\u2212"),
                  fontsize=7.5, loc="left")
@@ -76,8 +76,8 @@ def f6():
              extra=("uniform-192-branch-repeat", "branching, 192, repeat"))
     dumbbell(axs[1], "uniform-192-trim", "uniform-768-trim", "trimming, 192", "trimming, 768",
              "(b) Lane count alone", "trim_192_vs_768")
-    dumbbell(axs[2], "donor-192-halving", "uniform-192-branch", "library, 192", "branching, 192",
-             "(c) Library starts vs branching, 192", "donor_vs_branch_192")
+    dumbbell(axs[2], "donor-192-branch", "uniform-192-branch", "library starts", "random starts",
+             "(c) Branching from 192 starts", "library_branch_vs_random_branch")
     axs[0].set_ylabel("best feasible loss at 4 h (lower is better)")
     for ax in axs:
         ax.text(0.5, -0.36, "dev.", ha="center", va="top", fontsize=6.5, color=GREY)

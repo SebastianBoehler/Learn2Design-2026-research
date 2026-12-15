@@ -182,6 +182,13 @@ surface; compatible paths require optimizer evaluations on that same slice.
 
 ## Experiment decisions and controls
 
+Compare starting designs under the same allocation rule. In the
+[final branching comparisons](../publications/preprint-202612/claim-ledger.md#final-branching-comparisons-2026-12-16),
+library starts beat random starts on all eight evaluation layouts under both halving and branching at
+192 starts. The library comparison across allocation rules also changed the first cut and the number
+of finalists. To measure copying alone, keep those fixed. An earlier first branch did not reliably
+improve results when we reduced random starts from 192 to 96.
+
 When comparing solvers, pair initial coordinates and seeds, then compare the
 same query count and the same elapsed time. Check endpoint feasibility
 separately from loss agreement. In the [December solver comparison](../publications/preprint-202612/paper/solver-comparison.json)

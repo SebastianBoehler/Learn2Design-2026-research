@@ -4,6 +4,8 @@ import statistics as st
 
 
 MACROS = [  # (macro, contrast) -> \<macro>Mean, Se, N, Deeper
+    ("BrSmall", "branch_96_vs_192"), ("LibRandom", "library_branch_vs_random_branch"),
+    ("LibAlloc", "library_branch_vs_halving"), ("LibAll", "donor_branch_vs_donor_halving"),
     ("BrTr", "branch_vs_trim_192"), ("LaneOnly", "trim_192_vs_768"), ("BrVsBig", "branch_192_vs_trim_768"),
     ("BrBig", "branch_vs_trim_768"), ("Bound", "boundary_vs_uniform_768"), ("Prog", "program_vs_uniform_768"),
     ("DonRep", "donor_192_repeat"), ("DonBr", "donor_vs_branch_192"), ("HSeven", "h7_donor_vs_uniform"),
@@ -88,11 +90,11 @@ def write_macros(out, path):
     q = [r["evaluations"] for r in out["runs"]["donor-192-halving"].values()]
     lines += [nc("QLib", f"{st.mean(q) / 1e6:.1f}"), nc("QFirst", f"{FIRST_EVALS:,.0f}".replace(",", "{,}")),
               nc("QRatio", round(st.mean(q) / FIRST_EVALS))]
-    # 95 % paired t interval for the branching gain (n - 1 degrees of freedom)
-    c = out["contrasts"]["branch_vs_trim_192"]
-    tq = T975[c["n"] - 1]
-    lines += [nc("BrTrTLo", tex_number(c["mean"] - tq * c["se"], True)),
-              nc("BrTrTHi", tex_number(c["mean"] + tq * c["se"], True))]
+    for name, key in (("BrTr", "branch_vs_trim_192"), ("LibAlloc", "library_branch_vs_halving")):
+        c = out["contrasts"][key]
+        margin = T975[c["n"] - 1] * c["se"]
+        lines += [nc(name + "TLo", tex_number(c["mean"] - margin, True)),
+                  nc(name + "THi", tex_number(c["mean"] + margin, True))]
     open(path, "w").write("\n".join(lines) + "\n")
 
 

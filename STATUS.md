@@ -16,6 +16,16 @@
 
 ## Dated campaign entries
 
+**December 16, 05:13 Sydney — final Ferranti batches complete.** Slurm recorded successful exits for
+all 34 jobs in b216–b219 and an empty account queue. All 20 new H100 endpoints from b217 and b218
+passed the 50-frequency reference check. With 192 starts and branching, the library improved on random
+starts on all eight evaluation layouts (−0.169 ± 0.030). From matching library designs, branching
+averaged −0.972 versus −0.957 for halving on c3–c10. The paired interval includes zero. Reducing
+random starts to 96 brought the first branch forward but raised mean loss by 0.077 ± 0.096.
+The [preprint](docs/publications/preprint-202612/paper/main.pdf) now includes both batches.
+The [ledger](docs/publications/preprint-202612/claim-ledger.md#final-branching-comparisons-2026-12-16)
+records the contrasts, controls and endpoint checks. No arXiv submission.
+
 **December 15, Sydney — [merged preprint](docs/publications/preprint-202612/paper/main.tex) revised locally after review.** On c3–c10 with 192 starts and matched halving, library minus random was −0.394 ± 0.112 across eight pairs and −0.380 ± 0.128 across the six that passed both reference checks. The two branching estimates share the same trimming controls. The original 95% paired interval includes zero. The [ledger](docs/publications/preprint-202612/claim-ledger.md#preprint-2026-12-15) separates the 72 Table 1 endpoints from the broader 110-endpoint check. The [build guide](docs/publications/preprint-202612/paper/README.md) covers the six figures, run records and standalone archive. No push or submission.
 
 **December 15, 18:05 Sydney — b216 (repeat of 192-lane branching) complete, all ten on GPU: the gain replicates.** Repeat vs recycle-192 on c3–c10: −0.107 ± 0.050, deeper on 6 of 8 (original −0.103 ± 0.050, 6 of 8); repeat vs original over c1–c10: −0.002 ± 0.028, per-layout sd of the run difference 0.089 (donor repeat 0.027), so single donor-free runs are about three times noisier and per-layout winners flip between draws. Same executed sources and seeds as b212/b215. Preprint rebuilt with the repeat (abstract, Sec. 5.2, Fig. 2a diamonds, limitations, Table 2); query logs still copying. b217 c1/c2 running; b218 queued behind b217.

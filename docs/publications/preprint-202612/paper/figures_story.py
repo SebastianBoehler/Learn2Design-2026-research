@@ -203,20 +203,21 @@ def f4():
               ("Random starts\nHalving", q("uniform-192-halving"), COLOR["uniform-192-halving"], False),
               ("Random starts\nBranching", q("uniform-192-branch"), COLOR["uniform-192-branch"], False),
               ("Library starts\nHalving", q("donor-192-halving"), COLOR["donor-192-halving"], False),
+              ("Library starts\nBranching", q("donor-192-branch"), COLOR["donor-192-branch"], False),
               ("First place", off["seament"], INK, True)]
     fig, ax = plt.subplots(figsize=(6.75, 1.94))
     header = ax.get_xaxis_transform()
-    for left, right, title in [(0, 1, "Our entry (Adam)"), (2, 4, "Quasi-Newton (192 starts)"), (5, 5, "VALLEY")]:
+    for left, right, title in [(0, 1, "Our entry (Adam)"), (2, 5, "Quasi-Newton (192 starts)"), (6, 6, "VALLEY")]:
         ax.text((left + right) / 2, 1.39, title, transform=header, ha="center", weight="bold")
         ax.plot([left - 0.45, right + 0.45], [1.35, 1.35], transform=header, color=MID, lw=0.55, clip_on=False)
 
     # Keep the topology order fixed across columns, leaving the centre clear for the mean.
-    side = np.linspace(0.12, 0.36, len(EVAL) // 2)
+    side = np.linspace(0.135, 0.39, len(EVAL) // 2)
     offsets = np.r_[-side[::-1], side]
     for i, (lab, d, col, official) in enumerate(ladder):
         vals = np.array([d[c] for c in EVAL])
         m = vals.mean()
-        ax.text(i, 1.22, lab, transform=header, ha="center", va="center", linespacing=1.05)
+        ax.text(i, 1.22, lab, fontsize=8, transform=header, ha="center", va="center", linespacing=1.05)
         ax.text(i, 1.055, MINUS(m), transform=header, ha="center", va="center", color=col, weight="bold", fontsize=9.5)
         ax.scatter(i + offsets, vals, s=12, color="#959595", ec="none", zorder=2)
         ax.scatter(i, m, s=38, fc="white" if official else col, ec=col, lw=1.2, zorder=3)
@@ -228,7 +229,7 @@ def f4():
     ax.spines["bottom"].set_visible(False)
     ax.grid(axis="y", color="#dedede", lw=0.45, zorder=0)
     for i in range(1, len(ladder)):
-        ax.axvline(i - 0.5, ymax=1.31, clip_on=False, color="#bdbdbd" if i in (2, 5) else "#e4e4e4", lw=0.5)
+        ax.axvline(i - 0.5, ymax=1.31, clip_on=False, color="#bdbdbd" if i in (2, 6) else "#e4e4e4", lw=0.5)
     save(fig, "F4-ladder.pdf")
     lo = min(min(d[c] for c in EVAL) for _, d, *_ in ladder)
     hi = max(max(d[c] for c in EVAL) for _, d, *_ in ladder)
@@ -254,8 +255,8 @@ def macros(a, b, c3, d):
              nc("LibPct", round(100 * b["within_001"])),
              nc("LibTunings", f"{b['n_tunings']:,}".replace(",", "{,}")), nc("LibDesigns", b["designs"]),
              nc("ScanMw", f"{b['mw']:.1f}"), nc("TeamsAbove", c3["above"])]
-    lines += [nc(k, m(v)) for k, v in zip(("LadEntry", "LadSolver", "LadHalv", "LadBranch", "LadLib", "LadFirst"),
-                                         d.values())]
+    lines += [nc(k, m(v)) for k, v in zip(("LadEntry", "LadSolver", "LadHalv", "LadBranch", "LadLib", "LadLibBranch", "LadFirst"),
+                                         d.values(), strict=True)]
     open(os.path.join(HERE, "figdata.tex"), "w").write("\n".join(lines) + "\n")
 
 

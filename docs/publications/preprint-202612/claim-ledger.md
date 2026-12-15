@@ -263,14 +263,14 @@ methods. Earlier replay work on all ten informed the trimming rule, so c3–c10 
 | Branching repeat (`\BrRep*`, `\BrTrRep*`) | contrasts.branch_192_repeat (c1–c10), branch_repeat_vs_trim_192 (c3–c10); b216, same sources and seeds as b212/b215 |
 | VALLEY halving from 192 uniform starts (`\BrHalv*`, `\TrHalv*`) | contrasts.branch_vs_halving_192, trim_vs_halving_192; b173 (runner 72cb8b92, same seeds) |
 | Reference-feasible sensitivity (`\LaneOnlyRef*`, `\BrVsBigRef*`) | contrasts.*_ref; layouts dropped where rescore-best.json marks a design infeasible |
-| Expanded check of 110 saved endpoints (includes development and excluded methods). Max difference < 2.6e-4. Eleven reference penalties > 0 and < 3e-10 in b158/b169/b173/b177 | numbers.json rescore; paper/rescore-best.json |
+| Expanded check of 130 saved endpoints (includes development and excluded methods). Max difference < 2.6e-4. Eleven reference penalties > 0 and < 3e-10 in b158/b169/b173/b177 | numbers.json rescore; paper/rescore-best.json |
 | Harvest set: four donor runs crashed (core dump, timeout) | raw/b167-i075-harvest2/h7-c{14,17,36,50}-s1.err |
 | Donor repeat on c3–c10 (`\DonRep*`) | contrasts.donor_192_repeat (b169 minus b163) |
 | Donor 192 vs branch 192 (`\DonBr*`) | contrasts.donor_vs_branch_192 |
 | Harvest set 2, donor-48 vs uniform-192 (`\HSeven*`) | contrasts.h7_donor_vs_uniform (b167, b178 `-i075-harvest2`, Galvani A100, seed 1) |
 | Checkpoints at 1, 2, 4 h; cut times; rounds; families; best lane is a copy | numbers.json checkpoints and runs.*.{first_cut_seconds, branch_rounds, final_families, best_lane_is_copy} |
 | Throughput and time split | runs.*.{evaluations, evals_per_second, timing} |
-| Table 1 only. Of 72 endpoints, 63 passed. Largest absolute difference 3.504e-5, largest penalty 2.223e-10 rounded up | [paper/rescore-best.json](paper/rescore-best.json) from [paper/rescore_best.py](paper/rescore_best.py) |
+| Table 1 only. Of 88 endpoints, 79 passed. Largest absolute difference 2.169e-4, largest penalty 2.223e-10 rounded up | [paper/rescore-best.json](paper/rescore-best.json) from [paper/rescore_best.py](paper/rescore_best.py) |
 | CPU fallback: eight runs, four excluded, four cancelled, all rerun | numbers.json excluded; `*.probe.txt` and `*.err` next to each raw run; Slurm IDs in `runs.jsonl` |
 | Library lib-v6: 1,996 entries, 577 designs, 208 layouts, 473 rotated; no R4 or h7 layout; last 95 from b136 (96 Leonardo A100 runs, 408 recorded GPU-h) | `.journal/day-review-20261011/fused2/data/lib6-20261205/lib-v6-manifest.json`, `gpu_ledger_leonardo.json` |
 | Branching copies per round (`\Copy*`): every run starts with two rounds of 8; on c3–c10, 205 of 389 rounds (192 lanes, 16 runs) copy nothing; 27–50 copies per run | numbers.json runs.*.branch_copies (phase_log `copies`) |
@@ -299,8 +299,8 @@ methods. Earlier replay work on all ten informed the trimming rule, so c3–c10 
   The census counts 577 designs once each and excludes beamsplitters.
 - Figures 3 and 4 use `official-round4/{runs,leaderboard,checkpoint_summary,seeds}.csv`,
   `r4-dff-20261029` and `numbers.json`. The two official means in Figure 4 cover c3–c10 only.
-  Figures 5 and 6 use run curves, branching events and paired endpoints, including b216.
-  Both branching comparisons share the same trimming controls. The original paired 95% t interval
+  Figure 4 includes library branching from b218. Figures 5 and 6 use run curves, branching events and paired endpoints, including b216 and b218.
+  The original and repeat 192-start random branching comparisons share the same trimming controls. The original paired 95% t interval
   is −0.221 to +0.016. At 768 starts, branching minus trimming is +0.021 ± 0.025.
 - Solver checks use `valley-20261211/opus-review/deep-parity-summary.json` under the data root.
   At the ten mapped central points, both versions have absolute loss error below 2.2e-6 and relative
@@ -312,8 +312,28 @@ methods. Earlier replay work on all ten informed the trimming rule, so c3–c10 
   b154/b160/b156/b161 A100 development cases. The compilation timeout was b161 r3-c5.
   At 120,000 queries, the H100 mean losses were −0.88748 and −0.88305. At four hours the five
   pairs passing both CPU reference checks differed by −0.00251 ± 0.02476.
-- The manuscript excludes b217 and b218. Before adding either, include complete reference checks,
-  update the endpoint counts and verify the prose, figures and appendix against the new comparisons.
+### Final branching comparisons (2026-12-16)
+
+[Batch b217](../../../.journal/day-review-20261011/fused2/data/lab/raw/b217-i075-r4-fer)
+and [batch b218](../../../.journal/day-review-20261011/fused2/data/lab/raw/b218-i075-r4-fer)
+each contain ten successful four-hour H100 runs. The 20 saved designs passed the
+[50-frequency reference checks](paper/rescore-best.json). Both batches match b212/b215 on
+executed source hashes, topology and optimiser seeds. Apart from the output path,
+only the number of lanes (b217) or the source of the starts (b218) changed.
+
+| Comparison | Paired in-run mean difference ± standard error | Key in [numbers.json](paper/numbers.json) under `contrasts` |
+|---|---|---|
+| 96 minus 192 random starts with branching, c3–c10 | +0.077 ± 0.096, lower on 4/8 | `branch_96_vs_192` |
+| Library minus random starts with 192-way branching, c3–c10 | −0.169 ± 0.030, lower on 8/8 | `library_branch_vs_random_branch` |
+| Branching minus halving from the same 192 library starts, c3–c10 | −0.016 ± 0.013, lower on 5/8, paired 95% t interval [−0.047, +0.016] | `library_branch_vs_halving` |
+| Same library comparison including c1 and c2 | −0.021 ± 0.011, lower on 7/10, means −0.978 and −0.957 | `donor_branch_vs_donor_halving` |
+
+The first branching round occurred earlier in b217 than in b212/b215 on each evaluation layout
+(`phase_log` in each `result.json`). The largest losses relative to 192 starts were on c3 and c6.
+The initial coordinate hashes in b218 and b163 agree on all ten layouts. Their search code versions,
+cut schedules and finalist counts differ. This comparison does not isolate copying.
+On c3–c10 the in-run difference is −0.015503 and the reference-rescored difference is −0.015494.
+The paper uses in-run scores consistently. Neither comparison establishes a reliable advantage.
 
 Dated provenance, from git and GitHub push events (record only; the manuscript makes no priority statement):
 repository public 2026-08-17; donor transfer 2026-09-04 (`7dfe02ee1`); first branching experiment 2026-09-05

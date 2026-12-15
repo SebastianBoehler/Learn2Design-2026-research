@@ -42,15 +42,16 @@ University of T\"ubingen\par
 \noindent How much of an interferometer design can we reuse when the optical layout changes?
 Our Learn2Design 2026 entry copied settings from previously optimised detectors and refined them with Adam.
 It placed 13th of 110 teams with a mean feasible loss of $-0.418$ over ten unseen topologies.
-After the competition we compared library and random starts under the same four-hour budget,
-using a quasi-Newton method inspired by the winning entry, VALLEY. With 192 starts and the same
-elimination schedule, the library gave lower loss on all eight evaluation topologies.
-The mean difference was \DonUniMean{} $\pm$ \DonUniSe\ (one standard error).
-On the six pairs that also passed an independent feasibility check, it was \DonUniRefMean{} $\pm$ \DonUniRefSe.
-From 192 random starts, copying successful designs during the run beat resuming paused searches
-on six of eight topologies. We saw no such gain at 768 starts. In a separate comparison with 48
-library starts, our faster solver reached a mean loss of $-0.887$ in 20 minutes. The reference
-solver reached $-0.883$ in four hours.
+After the competition we compared library and random starts under a four-hour budget using a
+quasi-Newton method inspired by VALLEY. With 192 starts, the library gave lower loss on all eight
+evaluation topologies under both allocation rules. The mean advantage was
+\DonUniAbs{} $\pm$ \DonUniSe\ (one standard error) with successive halving and
+\LibRandomAbs{} $\pm$ \LibRandomSe\ with branching, which copies successful designs during the run.
+All eight branching pairs passed an independent feasibility check. Six halving pairs passed,
+with a mean advantage of \DonUniRefAbs{} $\pm$ \DonUniRefSe.
+Branching from library designs gave the lowest mean loss (\LibAllocA), though its advantage over
+halving was uncertain. With 48 library starts, our faster solver reached a mean loss of $-0.887$
+in 20 minutes. The reference solver reached $-0.883$ in four hours.
 \end{abstract}
 
 \section{Introduction}
@@ -215,22 +216,21 @@ library and random starts, perturbed restarts and its own simulator. The announc
 no Round-4 ablation that would attribute its result to any one of these choices.
 
 \section{Limitations}
-We used one or two runs per topology. Repeating only the branching side leaves both estimates
-sensitive to the same trimming runs. The difference between branching and trimming at 192 starts
-is uncertain, and we cannot infer how either would perform on a longer clock.
-Our power checks concern numerical feasibility in the benchmark. They do not address feedback
+We ran each strategy once or twice per topology. Both comparisons of branching with trimming at
+192 starts share the same trimming runs. For library starts, branching and halving used identical
+initial coordinates but different versions of the search code. Branching also changed the first cut
+and kept 24 finalists instead of 12. This comparison cannot isolate the effect of copying.
+Our power checks address numerical feasibility in the benchmark. They do not address feedback
 control or the optical losses of a physical instrument.
 
 \section{Conclusion and outlook}
-On these interferometer topologies, a library provided starting points that the search struggled
-to recover within four hours. Even when we allowed random searches to copy their best designs,
-the library retained an advantage on every evaluation topology. With 48 library starts,
-faster simulation mainly shortened the time to a good design. With random starts, the first cut
-left time for many more rounds of copying at 192 starts than at 768.
+Library starts improved on random starts on every evaluation topology under both halving and
+branching. Once we used the library, the two rules gave similar mean losses. With random starts,
+an earlier cut alone did not guarantee lower loss.
 
-Two questions remain open.
-Does branching help when searches already start from library designs? Which settings transfer
-when the optical design family or the target sensitivity changes?
+A direct test of copying would fix the initial designs, first cut and finalist count, then compare
+resuming paused searches with copying successful ones. Another open question is which settings
+transfer across optical design families or target sensitivities.
 
 \section*{Code and data}
 Our research repository \citep{boehler2026repo} includes the submitted package, search code and a
@@ -246,6 +246,7 @@ We thank Prof.\ Dr.\ Peter Gehler (T\"ubingen AI Center) for compute support and
 benchmark and dataset. We used the T\"ubingen ML Cloud and thank the EuroHPC Joint Undertaking for access to Leonardo
 at CINECA through the AI Factory Playground award \mbox{EHPC-AIF-2026PG01-1675}.
 
+\clearpage
 \begingroup
 \raggedright\small
 \setlength{\bibsep}{3pt}
