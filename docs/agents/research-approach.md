@@ -182,6 +182,48 @@ surface; compatible paths require optimizer evaluations on that same slice.
 
 ## Experiment decisions and controls
 
+For [Lux comparisons](../research/2026-12-20-lux-figures.md), identify grid size,
+readout count, component set, offline library charges and the aggregation across paths.
+Use the paired 4×4 control for its library effect. Compare warm full-gradient throughput
+separately from time to feasible loss. The latter also depends on screening and allocation.
+
+When tuning [Metal batch size](../research/2026-12-20-metal-scaling.md), count
+both designs per second and steps per path. The full-gradient solver processes
+32 designs at a time. The optimizer's parallel updates helped at widths 8–32.
+At width two, each path still took over five times as many steps per second as
+at width 32. Compare feasible endpoints at matched wall time before widening
+the late search. Keep a fixed-cut control when testing dynamic allocation.
+
+In the [adaptive replacement study](../research/2026-12-20-metal-pools.md), reopening
+improved two weak searches but delayed a recovering incumbent. Keep a continuation
+control from the same state and charge every new screen. Include recent loss progress
+as a control for geometry-based scheduling. The geometry predictor's development
+advantage disappeared on ten fresh layouts.
+
+For mixed starts, test reserved places against advancing only transfers from the same
+screened pool. In the [bounded Metal study](../research/2026-12-20-lux-matched.md), the
+eight-transfer rule matched eight physical designs exactly and improved two at the
+second cut. All ten one-minute hybrid winners descended from transfers. Keep the
+cost of the offline library visible. Report both the first time the all-layout mean
+reaches a threshold and the fraction of individual layouts that reach it. A median
+over successful layouts can hide failures. Separate search time from process startup,
+independent verification and the effect of concentrating earlier on fewer candidates.
+
+Separate the value of moving a lane from the value of selecting it. In the
+[donor-free search study](../research/2026-12-20-donor-free-search.md), low-curvature probes
+improved some individual designs but never changed the surviving pair on ten fresh layouts.
+Charge probes against continuation, include a reset at the same point and keep a live cut
+control in the same batch. Replaying a different batch shape changed some trajectories.
+For short donor-free screens, include transmission-scaled mirror tuning and mixed masses
+alongside uniform and heavy-mass starts. Track feasibility at the cut as well as final loss.
+
+When changing optical lengths, rescore the whole shortlist on a denser frequency grid before
+selecting a design. In the [local grid study](../research/2026-12-20-grid-search.md), the
+50-frequency leader with longer arms ranked seventh of eight at 4,000 frequencies. The winner
+at 200 frequencies stayed first at 1,000 and 4,000. Report length limits separately from the
+power flag. For donor-free selection, keep a fixed feasible-loss cut as a control. Rewarding
+gradient reversal and high directional curvature missed more eventual winners in a short replay.
+
 Compare starting designs under the same allocation rule. In the
 [final branching comparisons](../publications/preprint-202612/claim-ledger.md#final-branching-comparisons-2026-12-16),
 library starts beat random starts on all eight evaluation layouts under both halving and branching at

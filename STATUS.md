@@ -16,6 +16,53 @@
 
 ## Dated campaign entries
 
+**December 20, Berlin — [Metal scaling and donor-free allocation](docs/research/2026-12-20-metal-scaling.md).**
+On three 3×3 layouts, median paired simulator throughput changed by +4.1% at
+16 designs and +5.3% at 2,048. At 32 paths, parallel optimizer updates
+raised median warm search throughput from 378 to 529 designs/s. One and two paths saw
+no reliable improvement. At 1,792 gradients on ten new donor-free layouts, dynamic
+selection averaged 0.3688 versus 0.4037 with a fixed cut. All 20 endpoints passed
+stock checks. One layout drove 81% of the gain. The timed search keeps its default
+selection policy. Local source changes only.
+
+**December 20, Berlin — [Lux figure audit](docs/research/2026-12-20-lux-figures.md)
+and [adaptive Metal search](docs/research/2026-12-20-metal-pools.md).**
+Lux's four-hour Round 4 mean was −1.162. The separate 24-hour means were −1.13351
+for a paid library on 15 paired 4×4 layouts and −1.244831 on ten 3×3 layouts with
+four readouts and 36 inline squeezers. The local 60-second adaptive study on
+the ten Round 4 layouts averaged −0.8443, with all endpoints independently verified.
+Two new transfers rescued the weakest layouts. The offline library cost is separate.
+The mean first crossed −0.8 on Metal at 43.61 seconds per layout. A donor-free
+replay on ten new layouts favored recent progress over a geometry predictor.
+See the [figure data](docs/research/data/2026-12-20-lux-figures/) and Appendix C.
+No cloud runs, publication or submission changes.
+
+**December 20, Berlin — [bounded Round 4 search on Apple Silicon](docs/research/2026-12-20-lux-matched.md).**
+With the stock 3×3 bounds and power limits, the hybrid beat fresh starts on nine of ten layouts
+at 20 seconds (−0.453 versus −0.008). At 60 seconds it averaged −0.591. Six layouts reached
+−0.8 and two reached −0.9. The public DIFO 0.3.1 wheel reproduced the fastest case's −0.9
+crossing at 3,210 evaluations in 17.1 search seconds. All 30 primary and paired endpoints
+passed stock checks. The earlier four-hour H100 mean of −0.978 and Lux's reported −1.162
+remain lower. [Appendix B](docs/publications/preprint-202612/paper/appendix.tex) and the
+local source archive include the new comparison. No submission changed.
+
+**December 20, Berlin — [donor-free search and lane selection](docs/research/2026-12-20-donor-free-search.md).**
+At 2,048 queries per layout, starts with transmission-scaled tuning and mixed masses beat uniform
+starts on all ten released cases and the earlier structured sampler on eight. All 60 initialization
+winners passed stock checks. On ten fresh layouts, paid low-curvature probes never changed which
+two lanes advanced. A large projected step on released case 2 led to −0.81078 with 4 km limits
+and −1.28610 with 40 km limits at 4,000 frequencies. The latter exceeds six length bounds.
+These are local screens. The four-hour method and submission remain unchanged.
+
+**December 20, Berlin — [local grid and allocation screen](docs/research/2026-12-20-grid-search.md).**
+On case 2, raising the segment limit to 40 km and retuning produced a design scoring −1.33565
+on the stock 50 frequencies and −1.32819 at 4,000 frequencies. Eight lengths exceed the competition
+bounds. Reopening the four-hour b216 uniform-start case 4 endpoint with longer arms reached
+−1.17515 at 4,000 frequencies. Neither 4×4 nor 5×5 transfer improved direct 3×3 continuation on case 2.
+In a separate donor-free replay, structured starts beat uniform starts on 8/10 released layouts
+at the same fixed cut.
+The new runs are short screens. No change to the competition entry or DIFO release.
+
 **December 16, 05:13 Sydney — final Ferranti batches complete.** Slurm recorded successful exits for
 all 34 jobs in b216–b219 and an empty account queue. All 20 new H100 endpoints from b217 and b218
 passed the 50-frequency reference check. With 192 starts and branching, the library improved on random
