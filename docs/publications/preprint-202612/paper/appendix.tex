@@ -74,3 +74,144 @@ The scripts \texttt{analysis.py} and \texttt{solver\_comparison.py} read the sav
 \texttt{rescore\_best.py} checks endpoints and \texttt{design\_data.py} computes the optical tests.
 \texttt{figures\_story.py} draws Figures 1--4 and \texttt{figures.py} draws Figures 5--6.
 Reanalysis requires the run records outside the source archive.
+
+\clearpage
+\section{How far can a short search get on Apple Silicon?}\label{sec:metal}
+
+We ran a separate exploratory study on an Apple M4 Max using a development version of
+DIFO with Metal optical solves and CPU host calculations. We used all ten released
+Round-4 topologies, including the development cases, once per method with the published
+seed pairs. We kept the original parameter bounds, including the 4\,km length limit,
+the three power limits and the 50-frequency objective.
+
+\paragraph{Starts and cost.}
+We took 48 designs from earlier four-hour A100 runs on other topologies (batch b167).
+We excluded the target topologies and their rotations and reflections from both this
+set and its source library. Four rotations of each design supplied 192 starts.
+Preparing these designs cost 192 A100-hours in addition to the earlier library work.
+The times below measure search on the target after this investment.
+
+We screened the 192 transfers alongside 64 fresh designs with mirror detuning
+scaled by transmission. We advanced the six transfers and two fresh designs with
+lowest penalised loss in their respective groups. The control screened 256 fresh designs,
+including the same 64, and advanced eight. After 128 and 384 queries per surviving
+trajectory we kept four and two, respectively, by best feasible loss. After 768 queries,
+and every 1,024 thereafter, we kept the better trajectory and restarted the other
+from a perturbation of the better trajectory's best design. We stepped ten chart units along the negative gradient projected onto
+the half of the SR1 eigenvectors with smallest absolute eigenvalues.
+
+\paragraph{Clock and verification.}
+Each run started in a new process. The clock began after problem and solver construction
+and included start generation, lazy compilation and optimisation. We discarded any batch
+that returned after the time limit. We independently evaluated the selected designs
+with the reference simulator on CPU outside the search clock. All passed the parameter
+and power checks. The table gives mean best feasible loss and its standard error across
+ten topologies. Counts include all topologies reaching each threshold by that time.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Search & Seconds per topology & Mean loss & $\leq -0.7$ & $\leq -0.8$ & $\leq -0.9$\\
+\midrule
+Fresh & 20 & $-0.008\pm0.097$ & 0 & 0 & 0\\
+\midrule
+Hybrid & 5 & $+0.287\pm0.145$ & 0 & 0 & 0\\
+& 10 & $-0.306\pm0.155$ & 1 & 1 & 0\\
+& 20 & $-0.453\pm0.151$ & 6 & 1 & 1\\
+& 30 & $-0.525\pm0.139$ & 6 & 3 & 1\\
+& 60 & $-0.591\pm0.141$ & 7 & 6 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At 20 seconds the hybrid improved on the control on nine topologies (paired difference
+$-0.445\pm0.104$). On c5, loss first reached $-0.8$ at 6.2 seconds and $-0.9$ at
+15.4 seconds. Only c6 also reached $-0.9$, at 57.3 seconds. On c2, c8 and c9,
+loss remained above $-0.5$ after a minute.
+
+We repeated c5 with the released \texttt{difo} 0.3.1 wheel. The search again reached
+$-0.9$ after 3,210 evaluations (17.1 seconds). The entire process including setup and
+a 24-second search took 26.9 seconds. The reference simulator gave $-0.912$ for the
+saved design. We selected c5 after seeing the results, so this checks reproducibility
+on the fastest topology.
+
+\paragraph{Which starts mattered?}
+All 20 trajectories surviving the second cut came from transfers. In a follow-up we
+kept the same mixed pool and assigned all eight places to transfers. At the second cut
+(2,304 evaluations including screening) the mean was $-0.387$, compared with $-0.311$
+for six transfers and two fresh starts and $+0.226$ for the fresh control.
+The eight-transfer rule returned identical designs on eight topologies and improved
+on c7 and c9. This comparison ends before the first restart.
+
+\paragraph{Comparison with the longer runs.}
+The ten-topology mean of the recorded losses first reached $-0.5$ after 25.8 seconds per
+topology, compared with 393.1 seconds in b218. These times use each search's own
+feasibility checks. The libraries, initial allocation, compilation costs and hardware
+differed. We cannot attribute the time difference to the solver alone. The 60-second
+mean remained above our four-hour mean of \LibAllA\ and the $-1.162$ reported for Lux
+\citep{feyer2026lux}. We have no corresponding early-time measurements for Lux.
+
+\clearpage
+\section{Reopening the search on a difficult topology}\label{sec:replacement}
+
+We followed up the one-minute experiment in Appendix~\ref{sec:metal} with a rule that
+allows a second search to challenge weak incumbents. We chose the threshold after seeing
+the first experiment. These are development results on all ten known topologies.
+
+\paragraph{Search rule.}
+The first 256 designs were unchanged. We advanced eight transfers, the better
+short-run choice in Appendix~\ref{sec:metal}. If the best feasible loss after 2,304
+evaluations exceeded $-0.3$, we screened the four rotations of each of the 208
+topologies in the source library. We used one design per topology, excluding the
+targets and their rotations and reflections. The two libraries share ancestry.
+The earlier 48 runs used starts from 48 of the 208 source topologies.
+
+Of 832 new candidates, the eight with lowest penalised loss received 128 queries each.
+The best four received another 256 each. We then selected two trajectories from
+these four and the two incumbents by best feasible loss. This cost 2,880 evaluations
+including screening. The remaining update rule, physical limits and clock followed
+Appendix~\ref{sec:metal}. We used DIFO 0.3.1 on the M4 Max.
+
+\paragraph{A common evaluation budget.}
+The rule triggered on c2, c8 and c9. On each we ran a control from the same
+eight transfers, continuing without the second pool. Improving losses, trajectory
+identifiers and evaluation counts matched exactly through evaluation 2,304.
+The other seven topologies share the same records because the rule took no action.
+The table reports best feasible loss on the search solver. Each mean includes all ten.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{Loss after 6,144 evaluations}\\
+\cmidrule(l){2-5}
+Rule & c2 & c8 & c9 & Mean\\
+\midrule
+Continue & $+0.028$ & $+0.334$ & $-0.759$ & $-0.616$\\
+Reopen weak searches & $-0.654$ & $-0.795$ & $-0.654$ & $-0.787$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+On c2 and c8 the winning transfer came from the second pool. On c9 the original
+trajectory continued to improve. Diverting evaluations to a second pool delayed
+that improvement.
+
+\paragraph{One minute per topology.}
+The reference simulator accepted all ten endpoints. Mean loss was $-0.844\pm0.020$,
+compared with $-0.591\pm0.141$ in Appendix~\ref{sec:metal}. Five improved and five
+regressed. The three cases that reopened improved from $+0.024$ to $-0.814$ on average.
+The other seven averaged $-0.855$ before and $-0.857$ after. This comparison combines
+the change in the initial allocation with the new rule. Machine load varied between runs.
+The largest absolute discrepancy between the search and reference losses was $1.02\times10^{-4}$.
+
+\paragraph{Evaluations and time.}
+The mean of the ten recorded losses reached $-0.8$ after 43.6 seconds per topology,
+compared with 1,964 seconds in b218. The one-minute searches averaged 151 evaluations
+per second including forward-only screens. Batch b218 averaged 162 evaluations per
+second over four hours. Its first cut followed 384,000 gradient evaluations, whereas
+the short search screened 256 starts and made its first cut among the eight survivors
+after 1,024 further evaluations. At 6,144 evaluations, each of the 192 trajectories in
+b218 had received only 32 queries. The earlier threshold crossing reflects how
+the search used evaluations. A hardware comparison would require matching the solver,
+batch sizes, initial designs and allocation. The one-minute search still fell short
+of both b218 and Lux.

@@ -34,3 +34,15 @@ only the inputs needed to typeset the paper.
 - The matched 48-lane solver analysis uses the earlier independent checks in
   `valley-20261211/r4-best-rescore.json` under the same data directory.
   Timing is from the runs. Rebuilding the document does not run an optimiser.
+
+## Apple Silicon follow-up
+
+Appendix B reports a separate local experiment. The [study and records](../../../research/2026-12-20-lux-matched.md)
+include the search clocks, seed pairs, designs and CPU checks. Its table uses the
+ten-case means and sample standard errors in the study, outside the four-hour
+analysis above. The [Metal runner](../../../../lab/valley_next/metal_match/README.md)
+uses the packaged solver interface.
+
+Appendix C covers [adaptive replacement](../../../research/2026-12-20-metal-pools.md)
+with the released DIFO 0.3.1 wheel. The [Lux figure audit](../../../research/2026-12-20-lux-figures.md)
+separates the published four-hour benchmark from the 24-hour grid and library experiments.
